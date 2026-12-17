@@ -6,24 +6,18 @@
   "type": "ONBEMAND RUIMTEVLIEGTUIG · GEVLOGEN",
   "first": "USA-261 / AFSPC-5 — 718 dagen in een baan, Shuttle Landing Facility van KSC",
   "description": "Vierde X-37B-vlucht. Gelanceerd op 2015-05-20 15:05 UTC van CCAFS SLC-41 met Atlas V 501 AV-054; eerste OTV-landing op het Kennedy Space Center Shuttle Landing Facility (dezelfde 4,6 km lange baan die eerder door de Space Shuttle-orbiter werd gebruikt) op 2017-05-07 11:47 UTC. Vervoerde het AFRL Hall-effect-thruster-experiment (XR-5A, ionische voortstuwing) en een NASA Materials Exposure Test bed.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 501 (AV-054) vanaf CCAFS SLC-41, 2015-05-20.",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-054) vanaf CCAFS SLC-41, 2015-05-20."
     },
-    {
-      "met": 359,
+    "on-orbit-ops": {
       "label": "OPERATIES IN DE BAAN",
-      "note": "Apogeum ~325 km; geclassificeerde payload-operaties.",
-      "type": "info"
+      "note": "Apogeum van ongeveer 325 km volgens amateurwaarnemingen (niet gepubliceerd); geclassificeerde operaties met de lading."
     },
-    {
-      "met": 718,
+    "landing": {
       "label": "LANDING",
-      "note": "Autonome landingsmanoeuvre op KSC Shuttle Landing Facility 2017-05-07.",
-      "type": "nominal"
+      "note": "Autonome landingsmanoeuvre op KSC Shuttle Landing Facility 2017-05-07."
     }
-  ]
+  }
 }

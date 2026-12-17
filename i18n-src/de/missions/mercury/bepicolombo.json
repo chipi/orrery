@@ -6,69 +6,50 @@
   "type": "ORBITER · AKTIV",
   "first": "Erste gemeinsame Planetenmission von Europa und Japan; zweites Raumschiff, das jemals den Merkur umkreist (nach Messenger)",
   "description": "Gemeinsame Mission der ESA und JAXA zum Merkur, gestartet am 2018-10-20 — benannt nach dem italienischen Mathematiker Giuseppe (Bepi) Colombo, der die Mehrfach-Vorbeiflug-Flugbahn von Mariner 10 entwarf. Die 8-jährige Anflugphase nutzt 9 Gravitationsunterstützungen (Erde 2020, Venus 2020, Venus 2021, dann sechs Merkur-Vorbeiflüge 2021–2025) sowie kontinuierlichen ionenelektrischen Schub vom Mercury Transfer Module, um das enorme Gefälle des Sonnengravitationsfelds zwischen Erd- und Merkurorbit abzubauen. Das MTM wurde am 2026-09-03 abgeworfen, und der Stapel schwenkte am 2026-11-21 in die Merkurumlaufbahn ein; die beiden Orbiter — ESAs MPO (Planetenoberfläche + Zusammensetzung) und JAXAs Mio (Magnetosphäre) — sollen sich am 9.–10. Dezember 2026 trennen, die wissenschaftlichen Operationen beginnen im April 2027. Tests der Allgemeinen Relativitätstheorie durch Funksignallaufzeit-Tracking in Merkurs starkem Sonnengravitationsfeld sind ebenfalls geplant.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Ariane 5 ECA hebt BepiColombo von Kourou zu seiner 8-jährigen Ionenreise zum Merkur ab.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA hebt BepiColombo von Kourou zu seiner 8-jährigen Ionenreise zum Merkur ab."
     },
-    {
-      "met": 538,
+    "flyby-1": {
       "label": "ERDE-VORBEIFLUG",
-      "note": "Einzelne Erde-Gravitationsunterstützung startet die Gravitationsunterstützungs-Kette im inneren System.",
-      "type": "nominal"
+      "note": "Einzelne Erde-Gravitationsunterstützung startet die Gravitationsunterstützungs-Kette im inneren System."
     },
-    {
-      "met": 726,
+    "flyby-2": {
       "label": "VENUS-VORBEIFLUG #1",
-      "note": "Erste Venus-Gravitationsunterstützung.",
-      "type": "nominal"
+      "note": "Erste Venus-Gravitationsunterstützung."
     },
-    {
-      "met": 1025,
+    "flyby-3": {
       "label": "VENUS-VORBEIFLUG #2",
-      "note": "Zweite Venus-Gravitationsunterstützung startet die Merkur-Annäherungsphase.",
-      "type": "nominal"
+      "note": "Zweite Venus-Gravitationsunterstützung startet die Merkur-Annäherungsphase."
     },
-    {
-      "met": 1077,
+    "flyby-4": {
       "label": "MERKUR-VORBEIFLUG #1",
-      "note": "Erster von sechs Merkur-Gravitationsunterstützungen.",
-      "type": "nominal"
+      "note": "Erster von sechs Merkur-Gravitationsunterstützungen."
     },
-    {
-      "met": 2954,
-      "label": "EINSCHWENKEN IN DIE MERKURUMLAUFBAHN",
-      "note": "Am 21. Nov. 2026 im Orbit; MPO und Mio trennen sich am 9.–10. Dez. (geplant); Wissenschaft ab April 2027.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1342,
+    "flyby-5": {
       "label": "Merkur Nr. 2 — Swing-by",
       "description": "Größte Annäherung 200 km am 2022-06-23."
     },
-    {
-      "met": 1703,
+    "flyby-6": {
       "label": "Merkur Nr. 3 — Swing-by",
       "description": "Größte Annäherung 236 km am 2023-06-19. Kontrollpunkt zur Flugmitte — die Inbetriebnahme der Instrumente geht auf den Bahnabschnitten in großer Höhe weiter."
     },
-    {
-      "met": 2146,
+    "flyby-7": {
       "label": "Merkur Nr. 4 — Swing-by",
       "description": "Größte Annäherung 165 km am 2024-09-04. Der bislang engste Vorbeiflug der BepiColombo-Serie; die Nähe bringt eine erhebliche Brems-∆v."
     },
-    {
-      "met": 2234,
+    "flyby-8": {
       "label": "Merkur Nr. 5 — Swing-by",
       "description": "Größte Annäherung 37 626 km am 2024-12-01. Vorletzter Merkur-Vorbeiflug — die letzten beiden Swing-bys verkleinern die Bahn auf die für den Einfang nötige Geometrie."
     },
-    {
-      "met": 2272,
+    "flyby-9": {
       "label": "Merkur Nr. 6 — Swing-by",
       "description": "Letzter Vorbeiflug am 2025-01-08. Ein am 26. April 2024 entdeckter Fehler in der Stromversorgung der Triebwerke verzögerte die Ankunft um rund 11 Monate und verschob das Einschwenken in die Umlaufbahn von Dezember 2025 auf November 2026."
+    },
+    "edl-or-oi": {
+      "label": "EINSCHWENKEN IN DIE MERKURUMLAUFBAHN",
+      "note": "Am 21. Nov. 2026 im Orbit; MPO und Mio trennen sich am 9.–10. Dez. (geplant); Wissenschaft ab April 2027."
     }
-  ]
+  }
 }

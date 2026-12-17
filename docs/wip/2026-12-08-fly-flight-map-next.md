@@ -4,6 +4,11 @@ Note for the next release (after 0.9.13), written 2026-12-08. The operator asked
 the Lab's flight maps could appear during a flight on /fly, and so tie /fly and the Lab together.
 Assessment only: nothing is built. Decide scope with the operator before starting.
 
+> **Superseded 2026-12-15** by the CAPCOM wall design (`2026-12-14-0.9.14/OPEN.md`, "Flight map
+> and the CAPCOM wall"). Two claims below are stale: the Apollo 11 LOI and MCC-2 times were fixed in
+> 0.9.13 (`d37b6ef54fc`: 3.16 d, 1.115 d), and the /fly budget is 405 KB eager in
+> `scripts/route-budget.json`, not 395.
+
 ## What exists today
 
 - **The Lab flight maps** (`src/lib/lab/flight-maps.ts`, drawn by `FlightMapCanvas.svelte`): six

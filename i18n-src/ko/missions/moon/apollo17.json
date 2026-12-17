@@ -12,66 +12,47 @@
   "type": "유인 착륙선 · 로버 · 비행 완료",
   "first": "달에 간 마지막 유인 임무(유일하게 지질학자가 탄 Apollo)",
   "description": "인류가 다른 세계를 마지막으로 찾은 것은 50년도 더 전입니다. 서넌과 슈미트는 표면에서 75시간을 보냈고, LRV로 35.7 km를 주행했으며, 시료 110.5 kg을 가져왔습니다. 슈미트는 달 위를 걸은 사람 중 유일하게 정식 훈련을 받은 과학자(지질학자)였고, 특히 쇼티 분화구의 주황색 화산 유리를 비롯한 그의 발견은 달 지질학을 다시 썼습니다. 서넌이 마지막으로 사다리를 오르기 전에 남긴 말: '우리는 올 때와 같은 모습으로 떠납니다. 신의 뜻이라면 우리는 돌아올 것입니다.' 이제 그 약속을 지키는 일은 Artemis IV가 맡습니다.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "발사",
-      "note": "Saturn V(AS-512) KSC LC-39A에서 1972-12-07 발사 — 유일한 Apollo 야간 발사.",
-      "type": "nominal"
+      "note": "Saturn V(AS-512) KSC LC-39A에서 1972-12-07 발사 — 유일한 Apollo 야간 발사."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "달 이행 주입.",
-      "type": "nominal"
+      "note": "달 이행 주입."
     },
-    {
-      "met": 3.7,
-      "label": "LOI",
-      "note": "달 궤도 진입.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.6,
-      "label": "착지",
-      "note": "달 착륙선 Challenger가 타우루스-리트로 계곡 Valley에 착륙 1972-12-11 19:54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.76,
-      "label": "첫 EVA",
-      "note": "서넌과 슈미트 첫 달면 EVA 시작(총 22h 4m의 셋 중).",
-      "type": "info"
-    },
-    {
-      "met": 7.8,
-      "label": "상승",
-      "note": "서넌: '우리는 우리가 왔던 것처럼 떠납니다, 신의 뜻이라면 우리는 돌아올 것입니다.'",
-      "type": "nominal"
-    },
-    {
-      "met": 12.6,
-      "label": "해상 착수",
-      "note": "CM America가 우주비행사들을 태평양으로 귀환시키다 1972-12-19.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (3단)",
-  "flight_events": [
-    {
-      "met": 1.27,
+    "tcm-1": {
       "label": "MCC-2",
       "description": "첫 궤도 수정."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-3",
       "description": "달 궤도 진입 전 접근 단계 정밀 조정."
     },
-    {
-      "met": 9.75,
+    "loi": {
+      "label": "LOI",
+      "note": "달 궤도 진입."
+    },
+    "descent-start": {
+      "label": "착지",
+      "note": "달 착륙선 Challenger가 타우루스-리트로 계곡 Valley에 착륙 1972-12-11 19:54 UTC."
+    },
+    "first-eva": {
+      "label": "첫 EVA",
+      "note": "서넌과 슈미트 첫 달면 EVA 시작(총 22h 4m의 셋 중)."
+    },
+    "ascent": {
+      "label": "상승",
+      "note": "서넌: '우리는 우리가 왔던 것처럼 떠납니다, 신의 뜻이라면 우리는 돌아올 것입니다.'"
+    },
+    "tei": {
       "label": "지구 귀환 궤도 진입",
       "description": "1972-12-16. SPS 분사가 달 궤도 75시간과 표면 체류 3일을 마친 Apollo 17을 집으로 보낸다."
+    },
+    "earth-return": {
+      "label": "해상 착수",
+      "note": "CM America가 우주비행사들을 태평양으로 귀환시키다 1972-12-19."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (3단)"
 }

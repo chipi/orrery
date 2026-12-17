@@ -6,38 +6,35 @@
   "type": "ORBITER · ACTIEF",
   "first": "Eerste missie naar een metaalrijke asteroïde van klasse M; eerste interplanetaire ruimtevaartuig dat Hall-effectmotoren gebruikt",
   "description": "Psyche vliegt naar de blootliggende nikkel-ijzerkern van een gedifferentieerde protoplaneet — een metalen lichaam van 226 km dat mogelijk het beste bereikbare analoog is van de kern van onze eigen Aarde. Gelanceerd op 2023-10-13 op een Falcon Heavy vanaf Kennedy LC-39A. Vier SPT-140 Hall-effect-ionenmotoren laten het traject naar buiten spiralen; een zwaartekrachtassist bij Mars in mei 2026 (dichtste nadering 4.609 km) leverde de energie die ionenstuwing alleen niet op tijd kon opbrengen. Aankomst gepland in 2029-08, gevolgd door een afdaling van 26 maanden in vier baanfasen (A → B → C → D) waarin de zwaartekracht, het magnetisme, de topografie en de samenstelling van de asteroïde in kaart worden gebracht. Als de hypothese van de metaalkern klopt, ziet Psyche er anders uit dan alles wat we eerder bezochten — kaal metalen oppervlak, ijzersulfideafzettingen, niets van de puinhoopchaos van gewone asteroïden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Falcon Heavy vanaf Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy vanaf Kennedy LC-39A."
     },
-    {
-      "met": 30,
+    "tli-or-tmi-2": {
       "label": "IONENCRUISE BEGINT",
-      "note": "Vier Hall-effectionenmotoren nemen het over. Continue versnelling met lage stuwkracht gedurende meer dan 4 jaar.",
-      "type": "info"
+      "note": "Vier Hall-effectionenmotoren nemen het over. Continue versnelling met lage stuwkracht gedurende meer dan 4 jaar."
     },
-    {
-      "met": 945,
+    "flyby": {
       "label": "MARS-ZWAARTEKRACHTASSIST",
-      "note": "2026-05-15. Dichtste nadering 4.609 km — flyby van Mars voltooid.",
-      "type": "info"
+      "note": "2026-05-15. Dichtste nadering 4.609 km — flyby van Mars voltooid."
     },
-    {
-      "met": 2118,
-      "label": "PSYCHE-AANKOMST",
-      "note": "Invangen door zwaartekracht met ionenstuwing in een baan van 700 km. Missie van 26 maanden, vier baanfasen.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "tweede trap van de Falcon Heavy",
-  "flight_events": [
-    {
-      "met": 1500,
+    "tcm": {
       "label": "Verfijning onderweg",
       "description": "Baanverfijning halverwege de reis. De ionenstuwing gaat door."
+    },
+    "arrival": {
+      "label": "PSYCHE-AANKOMST",
+      "note": "Invangen door zwaartekracht met ionenstuwing in een baan van 700 km. Missie van 26 maanden, vier baanfasen."
+    },
+    "tli-or-tmi-1": {
+      "label": "Vertrek van de Aarde",
+      "description": "De tweede trap van de Falcon Heavy brengt Psyche op ontsnappingssnelheid. De ionenmotoren nemen het binnen enkele uren na de scheiding over; de voortdurende acceleratie met lage stuwkracht bepaalt de hele overgang."
+    },
+    "edl-or-oi": {
+      "label": "Psyche-baaninsertie",
+      "description": "Gravitationele vangst in een hoge baan (700 km hoogte) met ionenstuwkracht. Tijdens de daaropvolgende missie van 26 maanden daalt Psyche af via vier baanfasen (A → B → C → D), waarbij de zwaartekracht, het magnetisme, de topografie en de samenstelling van de planetoïde in kaart worden gebracht. Als de hypothese van een metalen kern klopt, zal Psyche fundamenteel anders eruitzien dan elk ander klein hemellichaam dat we tot nu toe hebben gezien: een blootliggend metalen oppervlak met ijzersulfide-afzettingen, zonder de puinhoopchaos van typische planetoïden."
     }
-  ]
+  },
+  "vehicle_stage": "tweede trap van de Falcon Heavy"
 }

@@ -80,34 +80,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Proton-K / Blok D",
-        "description": "Baikonur Cosmodrome, 1970-09-12. Luna 16 — first robotic lunar sample return. Launched 14 months after Apollo 11's crewed sample return demonstrated that the Soviet Luna program was a viable lower-risk alternative path."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Blok D upper stage burn places Luna 16 on translunar trajectory."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 5,
-        "type": "tcm",
-        "label": "Mid-course correction + lunar orbit insertion",
-        "description": "Approach burn + orbital capture into a 110-km circular lunar orbit."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 8,
-        "type": "edl_or_oi",
-        "label": "Lunar powered descent + sample collection — Mare Fecunditatis",
-        "description": "1970-09-20. Soft landing in the Sea of Fertility (0.51°S, 56.36°E). Extendable drill arm collected 101 g of regolith from a depth of ~35 cm — the first robotic sample return from another world."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 9,
-        "type": "arrival",
-        "label": "Ascent + Earth return — Kazakhstan",
-        "description": "Ascender lifted off 1970-09-21 with the sample capsule. Capsule re-entered Earth's atmosphere 1970-09-24, parachuted to landing in Kazakhstan. Samples scientifically analysed in the USSR + later partially exchanged with NASA for Apollo samples."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ],
     "cislunar_profile": {

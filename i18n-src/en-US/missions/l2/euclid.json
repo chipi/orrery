@@ -6,61 +6,61 @@
   "type": "DARK UNIVERSE SURVEY · ACTIVE",
   "first": "The first ESA science mission to send its data home on the 26 GHz K-band from Sun–Earth L2",
   "description": "Euclid, ESA's survey telescope for dark matter and dark energy, left Cape Canaveral on a Falcon 9 on 1 July 2023 at 15:12 UTC. The first stage landed on the drone ship A Shortfall of Gravitas about eight minutes later; the second stage burned twice and released Euclid 41 minutes after liftoff on its way to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun. The next day it made its first course correction, 2.14 m/s. In July the team warmed its optics to drive off ice, switched on the instruments and took the first test images; a second, much smaller correction followed about three weeks after launch. Euclid needed no insertion burn at the end: its path led it into a large halo orbit round L2, and by late July ESA counted it as arrived at its destination orbit. From there it maps billions of galaxies to trace how dark matter and dark energy shaped the Universe.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-1": {
       "label": "LAUNCH",
       "note": "Falcon 9 from SLC-40, Cape Canaveral, 1 July 2023, 15:12 UTC.",
-      "type": "nominal"
+      "title": "Launch from SLC-40",
+      "description": "1 July 2023 at 15:12 UTC, Falcon 9 from Cape Canaveral."
     },
-    {
-      "met": 0.00556,
+    "launch-2": {
       "label": "FIRST STAGE LANDS",
       "note": "On the drone ship A Shortfall of Gravitas, about 8 min after liftoff.",
-      "type": "nominal"
+      "title": "First stage lands",
+      "description": "Booster B1080 landed on the drone ship A Shortfall of Gravitas about eight minutes after liftoff."
     },
-    {
-      "met": 0.02847,
+    "separation": {
       "label": "EUCLID SEPARATES",
       "note": "At 15:53 UTC, 41 min after liftoff.",
-      "type": "nominal"
+      "title": "Euclid separates",
+      "description": "Released at 15:53 UTC, 41 minutes after liftoff; its signal came through New Norcia four minutes later."
     },
-    {
-      "met": 1,
+    "tcm-1": {
       "label": "COURSE CORRECTION 1",
       "note": "2 July: 2.14 m/s to trim the launch.",
-      "type": "nominal"
+      "title": "Course correction 1",
+      "description": "On 2 July, one day into the mission, 2.14 m/s to remove the launcher's dispersion (time of day not published)."
     },
-    {
-      "met": 3,
+    "phasing-1": {
       "label": "DE-ICING",
       "note": "4 to 8 July: the optics warmed to drive off ice.",
-      "type": "nominal"
+      "title": "De-icing",
+      "description": "From 4 to 8 July the optics were warmed to drive off ice brought from Earth."
     },
-    {
-      "met": 10,
+    "phasing-2": {
       "label": "INSTRUMENTS WAKE",
       "note": "11 to 12 July: the visible-light imager switched on.",
-      "type": "nominal"
+      "title": "Instruments wake",
+      "description": "The visible-light imager was switched on on 11 and 12 July."
     },
-    {
-      "met": 14,
+    "phasing-3": {
       "label": "FIRST TEST IMAGES",
       "note": "15 to 18 July: the first engineering images.",
-      "type": "nominal"
+      "title": "First test images",
+      "description": "From 15 to 18 July both instruments took their first engineering images."
     },
-    {
-      "met": 21,
+    "tcm-2": {
       "label": "COURSE CORRECTION 2",
       "note": "About three weeks after launch: 0.19 m/s.",
-      "type": "nominal"
+      "title": "Course correction 2",
+      "description": "About three weeks after launch, 0.19 m/s (date not published)."
     },
-    {
-      "met": 26.37,
+    "edl-or-oi": {
       "label": "AT L2",
       "note": "Late July: in its halo orbit, reached without an insertion burn.",
-      "type": "nominal"
+      "title": "At L2",
+      "description": "In its halo orbit round L2, reached without an insertion burn; ESA counts it as arrived in the window 19 to 28 July (drawn at 28 July)."
     }
-  ],
+  },
   "vehicle_stage": "Falcon 9 second stage"
 }

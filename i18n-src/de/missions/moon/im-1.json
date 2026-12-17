@@ -6,25 +6,19 @@
   "type": "KOMMERZIELLER LANDER · UMGEKIPPT, BETRIEBSFÄHIG",
   "first": "Ein kommerzieller Lander auf dem Mond: Er landete umgekippt und arbeitete trotzdem",
   "description": "IM-1 war die erste Mondmission von Intuitive Machines, durchgeführt für das Programm Commercial Lunar Payload Services der NASA mit sechs NASA-Nutzlasten. Ihr Nova-C-Lander mit dem Namen Odysseus startete am 2024-02-15 auf einer Falcon 9, schwenkte am 2024-02-21 in die Mondumlaufbahn ein und landete am 2024-02-22 um 23:23:53 UTC nahe dem Krater Malapert A. Er landete und arbeitete, kam aber umgekippt zum Stillstand, in einer Neigung von etwa 30 Grad. Er arbeitete etwa sieben Tage lang, bis zur Mondnacht; Intuitive Machines gab das Missionsende am 2024-02-29 bekannt.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Falcon 9 vom LC-39A, 2024-02-15.",
-      "type": "nominal"
+      "note": "Falcon 9 vom LC-39A, 2024-02-15."
     },
-    {
-      "met": 6,
+    "arrival": {
       "label": "EINSCHWENKEN IN DIE MONDUMLAUFBAHN",
-      "note": "Odysseus schwenkt am 2024-02-21 in die Mondumlaufbahn ein.",
-      "type": "nominal"
+      "note": "Odysseus schwenkt am 2024-02-21 in die Mondumlaufbahn ein."
     },
-    {
-      "met": 7,
+    "edl-or-oi": {
       "label": "LANDUNG",
-      "note": "Landet am 2024-02-22 nahe Malapert A und kommt umgekippt zum Stillstand.",
-      "type": "nominal"
+      "note": "Landet am 2024-02-22 nahe Malapert A und kommt umgekippt zum Stillstand."
     }
-  ],
+  },
   "vehicle_stage": "Zweite Stufe der Falcon 9"
 }

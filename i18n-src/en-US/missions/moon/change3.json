@@ -6,11 +6,35 @@
   "type": "UNCREWED LANDER + ROVER · FLOWN",
   "first": "First Chinese soft landing on the Moon; deployed Yutu, China's first lunar rover",
   "description": "Chang'e 3 was the first lander (the third mission) of CNSA's Chang'e programme and the first successful soft landing on the Moon since the Soviet Luna 24 in 1976 — a 37-year gap. The Long March 3B launched on a direct lunar trajectory in December 2013, with a single mid-course correction before lunar orbit insertion. The lander touched down in Mare Imbrium on 14 December and deployed the Yutu (Jade Rabbit) rover, which operated for 31 months despite a mobility failure ending its drive on lunar day 2. Chang'e 3's lander continued imaging for years afterward.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Long March 3B from Xichang 2013-12-01.", "type": "nominal" },
-    { "met": 0.01, "label": "TLI", "note": "Direct trans-lunar injection on the LM-3B upper stage.", "type": "nominal" },
-    { "met": 5, "label": "LUNAR ORBIT INSERTION", "note": "Capture into 100-km circular lunar orbit 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "LANDING", "note": "Touched down in Mare Imbrium at 13:11 UTC on 2013-12-14, after a 12-minute powered descent from 15 km and a brief hover at 100 m to pick a clear spot. The first soft landing on the Moon since Luna 24 in 1976; China became the third country to land there.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Long March 3B from Xichang 2013-12-01.",
+      "title": "Launch — Long March 3B/E",
+      "description": "Xichang, China, 2013-12-01. Chang'e 3 — CNSA's first lunar soft-lander mission, carrying the Yutu rover. First soft landing on the Moon since Soviet Luna 24 (1976) — 37 years."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Direct trans-lunar injection on the LM-3B upper stage.",
+      "title": "Trans-lunar injection",
+      "description": "Long March 3B/E third-stage burn sends Chang'e 3 directly on a translunar trajectory."
+    },
+    "loi": {
+      "label": "LUNAR ORBIT INSERTION",
+      "note": "Capture into 100-km circular lunar orbit 2013-12-06.",
+      "title": "Lunar orbit insertion",
+      "description": "2013-12-06. A braking burn captures Chang'e 3 into a 100-km circular lunar orbit; a second burn on 2013-12-10 lowers perilune to 15 km for the landing."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Touched down in Mare Imbrium at 13:11 UTC on 2013-12-14, after a 12-minute powered descent from 15 km and a brief hover at 100 m to pick a clear spot. The first soft landing on the Moon since Luna 24 in 1976; China became the third country to land there.",
+      "title": "Lunar powered descent + landing — Mare Imbrium",
+      "description": "2013-12-14. Lander descended autonomously using LIDAR + camera-based hazard avoidance — China's first soft landing on another world. Touched down in Mare Imbrium (44.12°N, 19.51°W) at 13:11 UTC after a brief hover at 100 m; Yutu drove onto the surface 7 h 24 min later."
+    },
+    "arrival": {
+      "label": "Yutu rover surface operations",
+      "description": "Yutu (\"Jade Rabbit\") drove down the lander's ramp at 20:35 UTC on 2013-12-14, 7 h 24 min after touchdown; on 15 December lander and rover photographed each other. Yutu drove 114.8 m before a mechanism failure stopped it, 42 days after landing; the lander kept working for years."
+    }
+  },
   "vehicle_stage": "Long March 3B/E with YZ-1 upper stage"
 }

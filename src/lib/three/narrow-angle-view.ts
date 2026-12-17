@@ -6,6 +6,7 @@
  * streaks in PIA00452 do.
  */
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /** The render layer of the narrow-angle view; nothing else in the helio scene uses it. */
 export const NARROW_ANGLE_LAYER = 7;
@@ -30,7 +31,7 @@ function bandTexture(): THREE.Texture {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 64;
-  const g = c.getContext('2d')!;
+  const g = c.getContext('2d', TEXTURE_2D)!;
   const across = g.createLinearGradient(0, 0, 0, 64);
   across.addColorStop(0, 'rgba(0,0,0,0)');
   across.addColorStop(0.5, 'rgba(255,255,255,1)');
@@ -66,15 +67,20 @@ export function createNarrowAngleView(scene: THREE.Scene) {
   );
   band.renderOrder = 1;
   dot.renderOrder = 2;
+  const sprites = new THREE.Group();
   for (const s of [dot, band]) {
     s.layers.set(NARROW_ANGLE_LAYER);
-    scene.add(s);
+    sprites.add(s);
   }
+  scene.add(sprites);
   const ndc = new THREE.Vector3();
   const sunNdc = new THREE.Vector3();
   const saved = { pos: new THREE.Vector3(), quat: new THREE.Quaternion(), fov: 0, mask: 0 };
 
   return {
+    /** The dot and the band, for the cruise warm-up: drawn by a camera on their layer alone, they
+     *  see none of the scene's lights, and their programs are keyed that way. */
+    sprites,
     /**
      * Turns `camera` into the craft's camera at `craft`, looking at `earth` with `fovDeg`, for one
      * render; `restore` puts it back. The Sun is at the scene origin.
@@ -121,8 +127,8 @@ export function createNarrowAngleView(scene: THREE.Scene) {
       camera.layers.mask = saved.mask;
     },
     dispose() {
+      scene.remove(sprites);
       for (const s of [dot, band]) {
-        scene.remove(s);
         s.material.map?.dispose();
         s.material.dispose();
       }

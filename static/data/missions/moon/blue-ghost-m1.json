@@ -67,34 +67,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Falcon 9 (rideshare)",
-        "description": "Kennedy Space Center LC-39A, 2025-01-15, 06:11 UTC (1:11 a.m. EST). Separation into a highly elliptical Earth orbit came at 2:17 a.m. EST."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 25,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection (about day 25)",
-        "description": "About 25 days in Earth orbit, raising the orbit, came before the lunar transit of about four days; Firefly gives the durations, not the burn time."
+        "time_precision": "day",
+        "kind": "tli_or_tmi",
+        "severity": "info"
       },
       {
+        "id": "loi",
         "met_days": 29.82,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "2025-02-14, 01:51 UTC (13 February, 7:51 p.m. CST): a 4 min 15 s burn on the RCS thrusters and the main engine, into an elliptical lunar orbit."
+        "time_precision": "hour",
+        "kind": "loi",
+        "severity": "nominal"
       },
       {
+        "id": "descent-start",
         "met_days": 46.09,
-        "type": "descent_start",
-        "label": "Powered descent begins",
-        "description": "2025-03-02, 08:22 UTC, after a descent orbit insertion burn at 100 km perilune on 2025-03-01. The braking burn took about nine minutes, cutting the speed from about 1,700 m/s to about 40 m/s."
+        "time_precision": "hour",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 46.1,
-        "type": "edl_or_oi",
-        "label": "Lunar touchdown in Mare Crisium",
-        "description": "2025-03-02, 08:34 UTC, near Mons Latreille at 18.5623 N, 61.8103 E, within the 100 m landing target and upright. The main engine shut off at 08:32 UTC; RCS thrusters slowed the last metres to about 1 m/s. It worked for more than 14 days, until sunset on 2025-03-16."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ],
     "cislunar_profile": {

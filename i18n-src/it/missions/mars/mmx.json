@@ -6,59 +6,51 @@
   "type": "RESTITUZIONE CAMPIONE FOBOS · ATTIVA",
   "first": "Primo campione ritornato da una luna marziana",
   "description": "Martian Moons eXploration è il piano della JAXA per atterrare su Fobos, raccogliere circa 10 g di regolite e riportarla sulla Terra. I campioni potrebbero risolvere una questione dibattuta da tempo: Fobos e Deimos sono asteroidi catturati o frammenti di un antico impatto sullo stesso Marte? La missione include anche un rover franco-tedesco per la mobilità sulla superficie di Fobos — un modello operativo del tutto diverso da qualsiasi cosa le missioni Hayabusa abbiano fatto su Itokawa o Ryugu. I ritardi del lanciatore H3 della JAXA hanno fatto slittare il lancio dal 2024 al 2026; MMX è partita il 19 ottobre 2026 e l'ingresso in orbita attorno a Marte è previsto per agosto 2027.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Volo 10 dell'H3 da Tanegashima, 19 ottobre 2026 — il primo H3 a inviare una sonda verso un altro pianeta.",
-      "type": "nominal"
+      "note": "Volo 10 dell'H3 da Tanegashima, 19 ottobre 2026 — il primo H3 a inviare una sonda verso un altro pianeta."
     },
-    {
-      "met": 286,
-      "label": "INSERIMENTO NELL'ORBITA DI MARTE",
-      "note": "Cattura nell'orbita di Marte; trasferimento sulla quasi-orbita di Fobos nei mesi successivi.",
-      "type": "nominal"
-    },
-    {
-      "met": 986,
-      "label": "DISPIEGAMENTO DEL ROVER",
-      "note": "Rover DLR/CNES (~25 kg) rilasciato sulla superficie di Fobos per studi in situ.",
-      "type": "info"
-    },
-    {
-      "met": 1351,
-      "label": "CAMPIONE DI FOBOS",
-      "note": "MMX atterra su Fobos; ~10 g di regolite raccolti.",
-      "type": "info"
-    },
-    {
-      "met": 1716,
-      "label": "RITORNO SULLA TERRA",
-      "note": "La capsula di rientro con i campioni arriva sulla Terra intorno al 2031.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "secondo stadio dell'H3-24L",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Prima accensione di pulizia dopo l'immissione verso Marte."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 250,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 275,
+    "tcm-4": {
       "label": "TCM-4 — ultima prima dell'inserimento in orbita marziana",
       "description": "Puntamento finale di avvicinamento."
+    },
+    "arrival": {
+      "label": "INSERIMENTO NELL'ORBITA DI MARTE",
+      "note": "Cattura nell'orbita di Marte; trasferimento sulla quasi-orbita di Fobos nei mesi successivi."
+    },
+    "rover-deploy": {
+      "label": "DISPIEGAMENTO DEL ROVER",
+      "note": "Rover DLR/CNES (~25 kg) rilasciato sulla superficie di Fobos per studi in situ."
+    },
+    "phobos-sample": {
+      "label": "CAMPIONE DI FOBOS",
+      "note": "MMX atterra su Fobos; ~10 g di regolite raccolti."
+    },
+    "earth-return": {
+      "label": "RITORNO SULLA TERRA",
+      "note": "La capsula di rientro con i campioni arriva sulla Terra intorno al 2031."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "Lo stadio superiore H3 ha immesso MMX sulla sua traiettoria di trasferimento verso Marte; JAXA ha confermato la separazione 71 minuti e 13 secondi dopo il decollo."
+    },
+    "edl-or-oi": {
+      "label": "Raccolta del campione su Phobos",
+      "description": "Previsto per il 2030, dopo che il rover Idefix sarà atterrato nel 2029. MMX scenderà sulla superficie di Phobos, raccoglierà ≥10 g di regolite con i suoi campionatori a carotaggio e pneumatici, e poi ripartirà. I campioni torneranno sulla Terra nel 2031: saranno il primo materiale proveniente da una luna di Marte e dovrebbero contribuire a chiarire se Phobos sia un asteroide catturato o detriti di un impatto gigantesco su Marte."
     }
-  ]
+  },
+  "vehicle_stage": "secondo stadio dell'H3-24L"
 }

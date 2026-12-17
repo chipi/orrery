@@ -6,49 +6,43 @@
   "type": "ORBITADOR · ACTIVA",
   "first": "Primera misión de Europa a otro planeta; el orbitador de Marte de mayor vida operativa fuera de la NASA",
   "description": "La primera misión de la ESA a un planeta que no fuera la Tierra. El orbitador ha producido el registro continuo más largo de la atmósfera de Marte, mapeando depósitos de hielo de agua, plumas de metano y el clima tridimensional del planeta. Beagle 2, el aterrizador británico que transportaba, llegó a la superficie pero nunca desplegó completamente los paneles solares — declarado perdido en 2004, encontrado intacto por el Mars Reconnaissance Orbiter de la NASA en 2015. El orbitador está en su tercera década de operaciones.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Soyuz-FG / Fregat desde Baikonur.",
-      "type": "nominal"
+      "note": "Soyuz-FG / Fregat desde Baikonur."
     },
-    {
-      "met": 2,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria."
     },
-    {
-      "met": 200,
-      "label": "LIBERACIÓN DE BEAGLE 2",
-      "note": "El aterrizador se separa del orbitador para el descenso independiente.",
-      "type": "nominal"
-    },
-    {
-      "met": 206,
-      "label": "INSERCIÓN ORBITAL EN MARTE",
-      "note": "Encendido del motor principal de 37 minutos captura al orbitador en órbita marciana el día de Navidad de 2003.",
-      "type": "nominal"
-    },
-    {
-      "met": 212,
-      "label": "BEAGLE 2 EN SILENCIO",
-      "note": "Primera señal esperada no recibida; el aterrizador se da por perdido.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "etapa superior Fregat",
-  "flight_events": [
-    {
-      "met": 47.38,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 110,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Ajuste a mitad del crucero."
+    },
+    "tcm-4": {
+      "label": "LIBERACIÓN DE BEAGLE 2",
+      "note": "El aterrizador se separa del orbitador para el descenso independiente."
+    },
+    "arrival": {
+      "label": "INSERCIÓN ORBITAL EN MARTE",
+      "note": "Encendido del motor principal de 37 minutos captura al orbitador en órbita marciana el día de Navidad de 2003."
+    },
+    "beagle-2-silent": {
+      "label": "BEAGLE 2 EN SILENCIO",
+      "note": "Primera señal esperada no recibida; el aterrizador se da por perdido."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-marciana",
+      "description": "El encendido de la etapa superior Fregat en T+90 minutos envía a Mars Express por una trayectoria de transferencia tipo Hohmann de 6,5 meses."
+    },
+    "edl-or-oi": {
+      "label": "Inserción orbital en Marte",
+      "description": "«2003-12-25 — Día de Navidad. El encendido de 37 minutos del motor principal situó a Mars Express en una órbita inicial de unos 250 × 150 000 km, que después se ajustó a la órbita científica operativa casi polar de unos 298 × 10 107 km. Beagle 2 se había separado seis días antes y aterrizó el mismo día (2003-12-25), pero no llegó a desplegar por completo sus paneles solares; el fallo no se descubrió hasta 2015, a partir de imágenes de HiRISE de la MRO. Más tarde, el radar MARSIS de Mars Express cartografió hielo bajo la superficie y, en 2018, detectó un reflector radar brillante bajo la capa polar sur, que se interpretó como un lago subglacial, una interpretación que todavía se discute.»"
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Fregat"
 }

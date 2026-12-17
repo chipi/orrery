@@ -6,24 +6,18 @@
   "type": "AVION SPATIAL SANS ÉQUIPAGE · RÉALISÉE",
   "first": "USA-212 — 224 jours en orbite, base aérienne de Vandenberg",
   "description": "Premier vol du programme X-37B Orbital Test Vehicle construit par Boeing. Lancé le 2010-04-22 à 23:52 UTC depuis le Cap Canaveral SLC-41 sur Atlas V 501 AV-012 ; premier retour en orbite autonome d'un avion spatial orbital depuis la rentrée atmosphérique du Buran 1.01 en 1988. Amerrissage à base aérienne de Vandenberg le 2010-12-03 à 09:16 UTC après 224 jours. Charges utiles et paramètres orbitaux classifiés.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 501 (AV-012) depuis CCAFS SLC-41 le 2010-04-22.",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-012) depuis CCAFS SLC-41 le 2010-04-22."
     },
-    {
-      "met": 112,
+    "on-orbit-ops": {
       "label": "OPS EN ORBITE",
-      "note": "Apogée ~287 km ; opérations de charge utile classifiées.",
-      "type": "info"
+      "note": "Apogée d'environ 287 km d'après le suivi amateur (non publié) ; opérations de charge utile classifiées."
     },
-    {
-      "met": 224,
+    "landing": {
       "label": "ATTERRISSAGE",
-      "note": "Atterrissage autonome sur piste à base aérienne de Vandenberg le 2010-12-03.",
-      "type": "nominal"
+      "note": "Atterrissage autonome sur piste à base aérienne de Vandenberg le 2010-12-03."
     }
-  ]
+  }
 }

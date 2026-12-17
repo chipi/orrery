@@ -25,11 +25,16 @@ const PANELS: Array<{ type: string; url: string }> = [
 async function openFromHero(page: Page) {
   const hero = page.locator('.panel-hero-btn').first();
   await expect(hero).toBeVisible({ timeout: 30_000 });
-  // Some panels ignore a hero click in their first 400 ms (open-gesture guard).
+  // Some panels ignore a hero click in their first 400 ms (open-gesture guard), so click again if
+  // nothing opened, but never once the viewer is up. On a 3D page the click alone takes ~1 s locally
+  // (Playwright waits for the hero to hold still across frames the software renderer draws slowly)
+  // and the viewer follows ~200 ms later; on the CI runner a 1 s wait per attempt ran out and the
+  // retry clicked into an opening viewer (/iss, docker-e2e on main, three runs).
+  const lightbox = page.locator('.lightbox-root');
   await expect(async () => {
-    await hero.click();
-    await expect(page.locator('.lightbox-root')).toBeVisible({ timeout: 1_000 });
-  }).toPass({ timeout: 10_000 });
+    if (!(await lightbox.isVisible())) await hero.click();
+    await expect(lightbox).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 20_000 });
 }
 
 async function expectImageLoaded(page: Page) {

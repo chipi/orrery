@@ -6,18 +6,18 @@
   "type": "LANDER · FLOWN",
   "first": "Longest surface survival of any Venus mission (127 min); first colour panoramic images and first audio from another planet's surface",
   "description": "The peak of the Soviet Venera program. Venera 13 launched 1981-10-30 and landed 1982-03-01 at 7.5°S 303°E in the Phoebe Regio highlands. Surface conditions at touchdown: 457 °C, 89 atm, sulfuric-acid haze. The lander survived 127 minutes — about four times its 32-minute design life — returning the first colour panoramas from another planet's surface, recording wind microphone audio, and using its drill + onboard X-ray fluorescence spectrometer to determine that the basalt at the landing site was a weakly differentiated leucite alkaline composition. Twin spacecraft Venera 14 performed identical operations at a separate site five days later. The Venera series (1967–1983) remains the only successful surface program at Venus to date.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Proton-K / D-1 lifts Venera 13 from Baikonur on a 122-day cruise.",
-      "type": "nominal"
+      "title": "Launch — Proton-K / 4-stage Block D",
+      "description": "Baikonur Cosmodrome, 1981-10-30. Soviet Venus mission carrying a lander designed to survive Venus's 460°C, 90-bar surface environment. Venera 13 + 14 are twin spacecraft launched 5 days apart; both landed successfully."
     },
-    {
-      "met": 122,
+    "edl-or-oi": {
       "label": "VENUS SURFACE LANDING",
       "note": "Touchdown in Phoebe Regio at 7.5°S 303°E; 127 minutes of surface operations under 457 °C / 89 atm.",
-      "type": "nominal"
+      "title": "Venus landing + surface operations",
+      "description": "Soft-landed 1982-03-01 at Phoebe Regio. Transmitted for 127 minutes from the surface — about four times its 32-minute design life — and returned the first colour panoramic images of Venus's surface, sampled the soil with an X-ray fluorescence spectrometer, and recorded the first audio from the surface of another planet (wind on Venus's microphone). The lander succumbed to the heat after ~2 hours."
     }
-  ]
+  }
 }

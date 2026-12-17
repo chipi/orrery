@@ -70,6 +70,11 @@ export interface FlybyShotContext {
    *  A repeat pass holds a different hero angle (`heroVariant`), so a run of passes of one body
    *  (BepiColombo's six at Mercury) never shows the same frame twice in a row. */
   repeatIndex?: number;
+  /** The source puts closest approach over the body's lit side (Rosetta over Java in the
+   *  afternoon): the hero frames the full disc. The path's daily samples cannot say which side a
+   *  2,000 km pass was on, and the repeat cycle had put Rosetta's third Earth pass on the night
+   *  side. */
+  daySide?: boolean;
 }
 
 /** The hero angle a pass holds (runbook rule 3: repetition varies its shot). Each repeat changes
@@ -172,7 +177,7 @@ function shipKinematics(ctx: FlybyShotContext, atMet: number): Kinematics | null
 /** HERO — the composed planet-dominant frame (flyby-camera-plan), held at
  *  the iconic moment. Returns null when the trajectory can't compose it. */
 export function heroShot(ctx: FlybyShotContext): ShotFrame | null {
-  const variant = heroVariant(ctx.repeatIndex);
+  const variant = ctx.daySide ? 'fullDisc' : heroVariant(ctx.repeatIndex);
   if (variant === 'horizon') {
     const h = horizonShot(ctx);
     if (h) return h;

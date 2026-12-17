@@ -6,53 +6,43 @@
   "type": "月背着陆器 · 漫游车 · 運用中",
   "first": "月の裏側への初の軟着陸",
   "description": "月の裏側は地球と直接電波で見通せません。そこに宇宙機を着陸させるため、中国はまずQueqiao中継衛星を、地球・月ラグランジュ点L2を周回するハロー軌道に打ち上げました。この地点からは月の裏側と地球の両方が同時に見えます。この基盤が整ったことで、Chang'e 4は月の裏側に軟着陸した初の宇宙機となりました。Yutu-2ローバーは2019年1月から運用されており、2024年時点で約1.6 km走行して、史上最も長く運用されている月面ローバーです。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "西昌からのLong March 3B。",
-      "type": "nominal"
+      "note": "西昌からのLong March 3B。"
     },
-    {
-      "met": 5,
-      "label": "月球轨道插入",
-      "note": "月周回軌道投入。",
-      "type": "nominal"
-    },
-    {
-      "met": 27,
-      "label": "着陆",
-      "note": "ランダーがフォン・カルマン・クレーターに2019-01-03に着陸 — 裏側への最初の宇宙機。すべての通信はQueqiao中継衛星を通じて地球-月 L2経由で行われる。",
-      "type": "nominal"
-    },
-    {
-      "met": 27.01,
-      "label": "YUTU-2 配備完了",
-      "note": "ローバーがスロープを下った。",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Long March 3B 第3段",
-  "flight_events": [
-    {
-      "met": 1.19,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "最初の軌道修正。"
     },
-    {
-      "met": 2.08,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "巡航中間の精密化。"
     },
-    {
-      "met": 2.97,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "巡航中間の精密化。"
     },
-    {
-      "met": 4.9,
+    "tcm-4": {
       "label": "MCC-4——月周回軌道投入前の最後",
       "description": "月周回軌道投入前の最終接近照準。"
+    },
+    "arrival": {
+      "label": "月球轨道插入",
+      "note": "月周回軌道投入。"
+    },
+    "edl-or-oi": {
+      "label": "着陆",
+      "note": "ランダーがフォン・カルマン・クレーターに2019-01-03に着陸 — 裏側への最初の宇宙機。すべての通信はQueqiao中継衛星を通じて地球-月 L2経由で行われる。"
+    },
+    "yutu-2-deployed": {
+      "label": "YUTU-2 配備完了",
+      "note": "ローバーがスロープを下った。"
+    },
+    "tli-or-tmi": {
+      "label": "月遷移軌道投入",
+      "description": "Long March 3B/E の第3段噴射により、Chang'e 4 は月へ向かう直接的な月遷移軌道に乗せられる。"
     }
-  ]
+  },
+  "vehicle_stage": "Long March 3B 第3段"
 }

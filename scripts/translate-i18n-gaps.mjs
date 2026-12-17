@@ -13,7 +13,7 @@
  *   - earth-objects (name, short, description, scale_fact)
  *   - planets       (name, type, fact, bio)
  *   - science/**    (title, intro_sentence, narrative_101, body_paragraphs, diagram_caption, plus optional `formula_caption`, `references`, `see_also`)
- *   - missions/**   (name, type, first, description, optional events[])
+ *   - missions/**   (name, type, first, description, optional events{})
  *   - fleet/**      (name, tagline, description, best_known_for)
  *
  * Re-runs are safe — existing non-empty overlay files are skipped.
@@ -23,6 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import './lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { translationClient, translationModel } from './lib/translate-model.mjs';
@@ -179,7 +180,7 @@ const TOOLS = {
 - "type" — a short status/kind label (e.g. "CREWED LANDER · PLANNED"): translate the words, keep the · separators and any ALL-CAPS status convention.
 - "first" — a one-line summary; translate.
 - "dispatch" (optional) — a one-paragraph editorial lead in the field-historian voice; translate it fully, preserving the tone and any em-dashes.
-- "events" (optional array) — translate each event's "label" + "note"; pass "met" (number) + "type" (enum) through verbatim; preserve count + order.`,
+- "events" (optional object keyed by event id) — translate each event's "label", "title", "note" and "description" where present; keep every id (the keys) verbatim and omit no event.`,
     schema: {
       name: {
         name: 'submit_translation',
@@ -193,16 +194,16 @@ const TOOLS = {
             dispatch: { type: 'string' },
             description: { type: 'string' },
             events: {
-              type: 'array',
-              items: {
+              type: 'object',
+              additionalProperties: {
                 type: 'object',
                 properties: {
-                  met: { type: 'number' },
                   label: { type: 'string' },
+                  title: { type: 'string' },
                   note: { type: 'string' },
-                  type: { type: 'string' },
+                  description: { type: 'string' },
                 },
-                required: ['met', 'label', 'note', 'type'],
+                required: ['label'],
               },
             },
           },

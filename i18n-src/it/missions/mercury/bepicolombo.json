@@ -6,69 +6,50 @@
   "type": "ORBITALE · ATTIVA",
   "first": "Prima missione planetaria congiunta Europa + Giappone; secondo veicolo spaziale in orbita attorno a Mercurio (dopo Messenger)",
   "description": "Missione congiunta ESA / JAXA verso Mercurio, lanciata il 2018-10-20 — intitolata al matematico italiano Giuseppe (Bepi) Colombo, che progettò la traiettoria a sorvoli multipli di Mariner 10. La crociera di 8 anni sfrutta 9 fionde gravitazionali (Terra 2020, Venere 2020, Venere 2021, poi sei sorvoli di Mercurio 2021–2025) più la spinta ionica continua del Mercury Transfer Module per smaltire l'enorme gradiente gravitazionale solare tra le orbite della Terra e di Mercurio. L'MTM è stato sganciato il 2026-09-03 e lo stack è entrato in orbita attorno a Mercurio il 2026-11-21; i due orbiter — l'MPO dell'ESA (superficie del pianeta + composizione) e il Mio della JAXA (magnetosfera) — dovrebbero separarsi il 9–10 dicembre 2026, con le operazioni scientifiche da aprile 2027. Sono previsti anche test della relatività generale tramite misure radioscientifiche di distanza, nel forte ambiente gravitazionale solare di Mercurio.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Ariane 5 ECA solleva BepiColombo da Kourou per la sua crociera ionica di 8 anni verso Mercurio.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA solleva BepiColombo da Kourou per la sua crociera ionica di 8 anni verso Mercurio."
     },
-    {
-      "met": 538,
+    "flyby-1": {
       "label": "SORVOLO TERRESTRE",
-      "note": "Una singola fionda gravitazionale terrestre inizia la catena di fionde gravitazionali nel sistema interno.",
-      "type": "nominal"
+      "note": "Una singola fionda gravitazionale terrestre inizia la catena di fionde gravitazionali nel sistema interno."
     },
-    {
-      "met": 726,
+    "flyby-2": {
       "label": "SORVOLO VENERE #1",
-      "note": "Prima fionda gravitazionale di Venere.",
-      "type": "nominal"
+      "note": "Prima fionda gravitazionale di Venere."
     },
-    {
-      "met": 1025,
+    "flyby-3": {
       "label": "SORVOLO VENERE #2",
-      "note": "Seconda fionda gravitazionale di Venere inizia la fase di avvicinamento a Mercurio.",
-      "type": "nominal"
+      "note": "Seconda fionda gravitazionale di Venere inizia la fase di avvicinamento a Mercurio."
     },
-    {
-      "met": 1077,
+    "flyby-4": {
       "label": "SORVOLO MERCURIO #1",
-      "note": "Prima delle sei fionde gravitazionali di Mercurio.",
-      "type": "nominal"
+      "note": "Prima delle sei fionde gravitazionali di Mercurio."
     },
-    {
-      "met": 2954,
-      "label": "INSERIMENTO IN ORBITA DI MERCURIO",
-      "note": "In orbita dal 21 nov 2026; MPO e Mio si separano il 9–10 dic (previsto); scienza da aprile 2027.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1342,
+    "flyby-5": {
       "label": "Mercurio n. 2 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 200 km il 2022-06-23."
     },
-    {
-      "met": 1703,
+    "flyby-6": {
       "label": "Mercurio n. 3 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 236 km il 2023-06-19. Punto di controllo a metà crociera: la messa in servizio degli strumenti prosegue sui tratti ad alta quota."
     },
-    {
-      "met": 2146,
+    "flyby-7": {
       "label": "Mercurio n. 4 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 165 km il 2024-09-04. Il sorvolo più ravvicinato finora della serie di BepiColombo; la vicinanza aggiunge un notevole ∆v di frenata."
     },
-    {
-      "met": 2234,
+    "flyby-8": {
       "label": "Mercurio n. 5 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 37 626 km il 2024-12-01. Penultimo sorvolo di Mercurio: le ultime due fionde riducono l'orbita alla geometria necessaria per la cattura."
     },
-    {
-      "met": 2272,
+    "flyby-9": {
       "label": "Mercurio n. 6 — fionda gravitazionale",
       "description": "Ultimo sorvolo il 2025-01-08. Un guasto all'alimentazione dei propulsori individuato il 26 aprile 2024 ha ritardato l'arrivo di circa 11 mesi, spostando l'inserimento in orbita da dicembre 2025 a novembre 2026."
+    },
+    "edl-or-oi": {
+      "label": "INSERIMENTO IN ORBITA DI MERCURIO",
+      "note": "In orbita dal 21 nov 2026; MPO e Mio si separano il 9–10 dic (previsto); scienza da aprile 2027."
     }
-  ]
+  }
 }

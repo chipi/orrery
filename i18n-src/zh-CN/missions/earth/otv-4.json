@@ -6,24 +6,18 @@
   "type": "无人航天飞机 · 已飞行",
   "first": "USA-261 / AFSPC-5 — 在轨718天，KSC航天飞机着陆设施",
   "description": "X-37B第四次飞行。2015-05-20 15:05 UTC 搭乘 Atlas V 501 AV-054 从 CCAFS SLC-41 发射；2017-05-07 11:47 UTC，首次有 OTV 着陆在肯尼迪航天中心航天飞机着陆设施（Space Shuttle 轨道器此前使用的同一条4.6 km跑道）。携带 AFRL 霍尔效应推进器实验（XR-5A，离子推进）以及 NASA 材料暴露试验平台。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Atlas V 501 (AV-054) 从 CCAFS SLC-41 发射，2015-05-20。",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-054) 从 CCAFS SLC-41 发射，2015-05-20。"
     },
-    {
-      "met": 359,
+    "on-orbit-ops": {
       "label": "在轨运行",
-      "note": "远地点约325 km；机密载荷作业。",
-      "type": "info"
+      "note": "远地点约325千米（据业余爱好者跟踪估算，官方未公布）；有效载荷运行情况保密。"
     },
-    {
-      "met": 718,
+    "landing": {
       "label": "着陆",
-      "note": "2017-05-07在KSC航天飞机着陆设施进行自主跑道着陆。",
-      "type": "nominal"
+      "note": "2017-05-07在KSC航天飞机着陆设施进行自主跑道着陆。"
     }
-  ]
+  }
 }

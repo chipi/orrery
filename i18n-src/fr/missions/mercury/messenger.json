@@ -6,51 +6,38 @@
   "type": "ORBITEUR · RÉALISÉE",
   "first": "Premier engin spatial à se placer en orbite autour de Mercure ; première carte complète de la surface de la planète la plus intérieure",
   "description": "MESSENGER (MErcury Surface, Space ENvironment, GEochemistry, and Ranging) a utilisé six assistances gravitationnelles sur sept ans — la Terre, Vénus deux fois, Mercure trois fois — pour ralentir et entrer en orbite autour de Mercure le 2011-03-18. Protégé par un écran thermique avec l'écran à 370 °C et la sonde derrière à une température proche de l'ambiante (~20 °C). Les découvertes incluaient de la glace d'eau dans les cratères polaires permanemment ombragés, des formations géologiques « creux » jusqu'alors inconnues, et la confirmation que le noyau de fer de Mercure occupe environ 85 % du rayon de la planète (le plus grand rapport noyau-rayon de toute planète du système solaire). La mission s'est terminée par un impact contrôlé sur la surface de Mercure le 2015-04-30 après l'épuisement du carburant.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Un Delta II 7925H place MESSENGER sur une trajectoire à six survols.",
-      "type": "nominal"
+      "note": "Un Delta II 7925H place MESSENGER sur une trajectoire à six survols."
     },
-    {
-      "met": 364,
+    "flyby-1": {
       "label": "ASSISTANCE GRAVITATIONNELLE DE LA TERRE",
-      "note": "Première des six assistances gravitationnelles qui ralentissent la trajectoire pour permettre l'entrée en orbite autour de Mercure.",
-      "type": "nominal"
+      "note": "Première des six assistances gravitationnelles qui ralentissent la trajectoire pour permettre l'entrée en orbite autour de Mercure."
     },
-    {
-      "met": 2418.03,
-      "label": "INSERTION EN ORBITE DE MERCURE",
-      "note": "L'allumage du moteur principal place MESSENGER en orbite autour de Mercure après sept ans de croisière.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 812,
+    "flyby-2": {
       "label": "Vénus n° 1 — assistance gravitationnelle",
       "description": "Approche minimale de 3 000 km le 2006-10-24. Survol de vérification des instruments à mi-croisière."
     },
-    {
-      "met": 1036,
+    "flyby-3": {
       "label": "Vénus n° 2 — assistance gravitationnelle",
       "description": "Approche minimale de 338 km le 2007-06-05 — un passage bien plus profond que le n° 1, qui retire une vitesse héliocentrique importante."
     },
-    {
-      "met": 1259,
+    "flyby-4": {
       "label": "Mercure n° 1 — assistance gravitationnelle",
       "description": "Approche minimale de 200 km le 2008-01-14. Première sonde à visiter Mercure depuis le troisième survol de Mariner 10 en 1975. Elle a renvoyé de nouvelles images de l'hémisphère que Mariner 10 n'avait jamais vu."
     },
-    {
-      "met": 1525,
+    "flyby-5": {
       "label": "Mercure n° 2 — assistance gravitationnelle",
       "description": "Approche minimale de 200 km le 2008-10-06. Achève la cartographie de l'hémisphère jusque-là non observé — au troisième survol, plus de 95 % de la surface de Mercure était imagée pour la première fois de l'histoire."
     },
-    {
-      "met": 1883,
+    "flyby-6": {
       "label": "Mercure n° 3 — assistance gravitationnelle",
       "description": "Approche minimale de 228 km le 2009-09-29. Dernier survol avant la mise en orbite — la trajectoire était désormais réglée pour la capture en orbite de Mercure 17 mois plus tard."
+    },
+    "edl-or-oi": {
+      "label": "INSERTION EN ORBITE DE MERCURE",
+      "note": "L'allumage du moteur principal place MESSENGER en orbite autour de Mercure après sept ans de croisière."
     }
-  ]
+  }
 }

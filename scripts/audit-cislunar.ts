@@ -13,6 +13,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cislunarEventTimes, moonEciPos } from '../src/lib/orbital/cislunar/cislunar-geometry';
+import { readMissionEvents } from './lib/mission-events-file';
 
 const DIR = resolve(import.meta.dirname, '..', 'static/data/missions/moon');
 const only = new Set(process.argv.slice(2));
@@ -38,9 +39,9 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json') && x !== 'ind
   const m = JSON.parse(readFileSync(resolve(DIR, f), 'utf8'));
   if (only.size && !only.has(m.id)) continue;
   const wps: Wp[] | undefined = m.flight?.cislunar_profile?.waypoints_km;
-  const events: { type: string; met_days: number; label?: string }[] = m.flight?.events ?? [];
+  const events = readMissionEvents(resolve(DIR, f)).flight;
   if (!wps || wps.length < 2) continue;
-  const parked = moonEciPos(cislunarEventTimes(m.flight?.events).arrival ?? m.transit_days ?? 0);
+  const parked = moonEciPos(cislunarEventTimes(events).arrival ?? m.transit_days ?? 0);
   const moonDist = (p: number[], met: number): number => {
     const mo = moonEciPos(met);
     return Math.min(

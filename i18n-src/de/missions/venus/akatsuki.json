@@ -6,55 +6,51 @@
   "type": "ORBITER · GEFLOGEN",
   "first": "Aus einem 5-jährigen Sonnenorbit-Wartezustand befreit, um bei einem Ausweichversuch eine Venusumlaufbahn zu erreichen; der einzige aktive Venusorbiter in seinen letzten Betriebsjahren",
   "description": "Akatsuki — »Morgenröte« — war Japans erste Venussonde. Gestartet 2010-05-20 von Tanegashima auf einer H-IIA 202, zusammen mit dem Sonnensegel-Demonstrator IKAROS. Das geplante Einschwenkmanöver in die Venusumlaufbahn 2010-12-07 scheiterte, als Salzablagerungen ein Rückschlagventil zwischen dem Helium-Drucktank und dem Treibstofftank verstopften; das mit Treibstoff unterversorgte Triebwerk lief oxidatorreich und überhitzte, und die Sonde ging etwa 152 Sekunden nach Brennbeginn in den Safe-Mode. JAXA hielt die Sonde fünf Jahre lang im Sonnenorbit am Leben, führte zwölf Korrekturmanöver durch, bis zum nächsten Venusbegegnungsfenster. Am 2015-12-07 platzierte ein 1228-Sekunden-Brennvorgang mit vier Lageregelungstriebwerken — ursprünglich nicht für Orbitaleinschwenkung vorgesehen — Akatsuki in eine stark elliptische 400 × 440.000-km-Umlaufbahn mit 3° Inklination. Eine der dramatischsten Missionsrettungen in der Raumfahrtgeschichte. Der Kontakt ging 2024 verloren; JAXA erklärte den Betrieb am 2025-09-18 für beendet.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "H-IIA 202 von Tanegashima, zusammen mit IKAROS-Sonnensegel.",
-      "type": "nominal"
+      "note": "H-IIA 202 von Tanegashima, zusammen mit IKAROS-Sonnensegel."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Flugbahnkorrektur.",
-      "type": "nominal"
+      "note": "Erste Flugbahnkorrektur."
     },
-    {
-      "met": 201,
-      "label": "VOI-1 FEHLSCHLAG",
-      "note": "2010-12-07. OME-Drosselungsanomalie 152s nach Brennbeginn; Sonde fliegt in Sonnenorbit vorbei.",
-      "type": "warning"
-    },
-    {
-      "met": 1000,
-      "label": "SONNENORBIT-WARTEZUSTAND",
-      "note": "12 Manöver über 5 Jahre zur Erhaltung einer Venuswiederbegegnungsbahn.",
-      "type": "info"
-    },
-    {
-      "met": 2027,
-      "label": "VOI-R2 ERFOLG",
-      "note": "2015-12-07. RCS-Triebwerk 1228s Brennphase in 400 × 440.000 km, 3° Umlaufbahn.",
-      "type": "info"
-    },
-    {
-      "met": 2200,
-      "label": "WISSENSCHAFTSBETRIEB",
-      "note": "UV/IR-Wolkenmerkmalsvererfolgung; Superrotationsstudien; bogenförmige Gravitationswellen über Aphrodite Terra. Kontakt 2024 verloren; Betrieb am 2025-09-18 für beendet erklärt.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "zweite Stufe der H-IIA 202",
-  "flight_events": [
-    {
-      "met": 120,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 195,
+    "tcm-3": {
       "label": "TCM-3 — letzte vor dem Einschwenken in die Venusumlaufbahn",
       "description": "Letzte Korrektur vor der Ankunft."
+    },
+    "arrival-1": {
+      "label": "VOI-1 FEHLSCHLAG",
+      "note": "2010-12-07. OME-Drosselungsanomalie 152s nach Brennbeginn; Sonde fliegt in Sonnenorbit vorbei."
+    },
+    "phasing": {
+      "label": "SONNENORBIT-WARTEZUSTAND",
+      "note": "12 Manöver über 5 Jahre zur Erhaltung einer Venuswiederbegegnungsbahn."
+    },
+    "arrival-2": {
+      "label": "VOI-R2 ERFOLG",
+      "note": "2015-12-07. RCS-Triebwerk 1228s Brennphase in 400 × 440.000 km, 3° Umlaufbahn."
+    },
+    "science-operations": {
+      "label": "WISSENSCHAFTSBETRIEB",
+      "note": "UV/IR-Wolkenmerkmalsvererfolgung; Superrotationsstudien; bogenförmige Gravitationswellen über Aphrodite Terra. Kontakt 2024 verloren; Betrieb am 2025-09-18 für beendet erklärt."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Venus-Injektion",
+      "description": "Die zweite Stufe der H-IIA bringt Akatsuki auf einen direkten 6-monatigen Transferflug zur Venus. Das Orbit Maneuvering Engine (OME) war für die geplante VOI reserviert."
+    },
+    "anomaly": {
+      "label": "VOI-1-Ausfall – Heliumrückschlagventil durch Salzablagerung blockiert",
+      "description": "Etwa 152 Sekunden nach Beginn der geplanten 720 Sekunden langen VOI-Zündung ging die Sonde in den Sicherheitsmodus: Salzablagerungen hatten ein Rückschlagventil zwischen dem Heliumdruckspeicher und dem Treibstofftank blockiert. Das Orbit Maneuvering Engine (OME) erhielt dadurch zu wenig Treibstoff, lief mit Oxidatorüberschuss und überhitzte sich. Akatsuki flog an der Venus vorbei und geriet in eine Umlaufbahn um die Sonne. Wiederherstellungsplan: Das Raumfahrzeug wird in der Sonnenumlaufbahn am Leben erhalten, bis sich das nächste Venus-Begegnungsfenster (2015 oder 2016) öffnet. Danach soll die VOI-Manöver erneut versucht werden, diesmal mit den Lageregelungsdüsen."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken in die Venus-Umlaufbahn – Wiederherstellung der RCS",
+      "description": "Die 1228 Sekunden lange Zündung mit vier Lageregelungsdüsen (ursprünglich für etwa 50 m/s Delta-v ausgelegt; tatsächlich 244 m/s) brachte Akatsuki in eine stark elliptische, prograde Umlaufbahn von 400 × 440.000 km mit 3° Inklination. Die JAXA bestätigte den Erfolg von VOI-R2 am folgenden Tag. Die Wiederherstellung zählt zu den dramatischsten Missionsrettungen in der Geschichte der Raumfahrt. Akatsuki kartierte die UV- und IR-Wolkenstrukturen der Venus, bestätigte bogenförmige Schwerewellen über Aphrodite Terra und lieferte eine kontinuierliche Verfolgung der Superrotation, bis der Kontakt 2024 abbrach. Die JAXA erklärte den Betrieb am 18.09.2025 für abgeschlossen."
     }
-  ]
+  },
+  "vehicle_stage": "zweite Stufe der H-IIA 202"
 }

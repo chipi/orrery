@@ -56,5 +56,52 @@
       "id": "lc-39b",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch-apollo",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "docking",
+        "met_days": 1.85,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "joint-ops",
+        "met_days": 2,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "undock",
+        "met_days": 3.8168,
+        "time_precision": "minute",
+        "source": "https://www.nasa.gov/missions/apollo-soyuz/the-apollo-soyuz-mission (final undock 15:26:12 GMT 19 Jul)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "soyuz-19-lands",
+        "met_days": 5.6256,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "splashdown-apollo",
+        "met_days": 9.06,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

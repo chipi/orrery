@@ -45,6 +45,7 @@ import {
   type LaunchEntryMinimal,
 } from './validate-data-helpers.js';
 import { TRANSLATED_LOCALES } from './lib/locales.mjs';
+import { eventHash } from './lib/event-source.mjs';
 import {
   buildEntityThumbs,
   serialize,
@@ -1834,6 +1835,12 @@ if (docFailed > 0) {
 // number of `events[].type === 'tcm'` must match. Catches drift when
 // one side is updated without the other.
 let missionDriftFailed = 0;
+// ADR-107: an event without a `source` is allowed only as it was migrated (the baseline, which
+// only shrinks): an edited or new event needs one.
+const sourceBaseline = JSON.parse(
+  readFileSync('scripts/data/event-source-baseline.json', 'utf8'),
+) as Record<string, Record<string, string>>;
+const baselineUsed = new Set<string>();
 console.log('\nValidating mission flight-data consistency (v0.1.10)...');
 for (const dest of missionDataDirs) {
   const dir = join(DATA_ROOT, 'missions', dest);
@@ -1842,21 +1849,100 @@ for (const dest of missionDataDirs) {
     const m = JSON.parse(readFileSync(join(dir, file), 'utf8')) as {
       flight?: {
         cruise?: { tcm_count?: number };
-        events?: Array<{ type: string }>;
+        events?: Array<{ id: string; kind: string; met_days: number; source?: string }>;
       };
     };
+    const events = m.flight?.events ?? [];
+    const missionKey = `${dest}/${file.replace(/\.json$/, '')}`;
+    for (const e of events) {
+      if (e.source) continue;
+      const want = sourceBaseline[missionKey]?.[e.id];
+      if (want) baselineUsed.add(`${missionKey}|${e.id}`);
+      if (want && want === eventHash(e)) continue;
+      console.error(
+        `  ✗ ${missionKey}: event ${e.id} has no source${want ? ' (changed since the migration baseline)' : ''}`,
+      );
+      missionDriftFailed++;
+    }
+    // Events run in flight order: /fly numbers them and finds NEXT by position. Equal METs keep
+    // file order (compton-gro, hubble). Voyager 2's Neptune sat after Triton until 2026-12-15.
+    for (let i = 1; i < events.length; i++) {
+      if (events[i].met_days < events[i - 1].met_days) {
+        console.error(
+          `  ✗ ${dest}/${file}: events[${i}] met_days ${events[i].met_days} is before events[${i - 1}] ${events[i - 1].met_days}`,
+        );
+        missionDriftFailed++;
+      }
+    }
+    // None at 0.0001 or 0.001 d: those were placeholders (9 s and 86 s after launch) standing in
+    // for orbit insertions 5-10 minutes up (event audit, 2026-12-15).
+    for (const e of events)
+      if (e.met_days === 0.0001 || e.met_days === 0.001) {
+        console.error(
+          `  ✗ ${dest}/${file}: event ${e.id} met_days ${e.met_days} is a placeholder, not a sourced time`,
+        );
+        missionDriftFailed++;
+      }
+    // ADR-107: ids are unique; every event has English text in the en-US overlay, and no locale
+    // keeps text for an id the list does not have (it would never be shown).
+    const ids = new Set<string>();
+    for (const e of events) {
+      if (ids.has(e.id)) {
+        console.error(`  ✗ ${dest}/${file}: event id ${e.id} is used twice`);
+        missionDriftFailed++;
+      }
+      ids.add(e.id);
+    }
+    for (const loc of readdirSync('i18n-src')) {
+      const overlayPath = join('i18n-src', loc, 'missions', dest, file);
+      if (!existsSync(overlayPath)) continue;
+      const text =
+        (JSON.parse(readFileSync(overlayPath, 'utf8')) as { events?: Record<string, unknown> })
+          .events ?? {};
+      for (const id of Object.keys(text))
+        if (!ids.has(id)) {
+          console.error(
+            `  ✗ ${overlayPath}: text for event ${id}, which ${dest}/${file} does not have`,
+          );
+          missionDriftFailed++;
+        }
+      if (loc === 'en-US')
+        for (const id of ids)
+          if (!(id in text)) {
+            console.error(`  ✗ ${overlayPath}: no text for event ${id}`);
+            missionDriftFailed++;
+          }
+      // The chip and the plan row fit an English label of 80 characters (the cap the base
+      // record's label had before ADR-107); a translation may run longer.
+      if (loc === 'en-US')
+        for (const [id, t] of Object.entries(
+          text as Record<string, { label?: string; title?: string }>,
+        ))
+          for (const k of ['label', 'title'] as const)
+            if ((t[k]?.length ?? 0) > 80) {
+              console.error(`  ✗ ${overlayPath}: event ${id} ${k} is over 80 characters`);
+              missionDriftFailed++;
+            }
+    }
     const target = m.flight?.cruise?.tcm_count;
     if (target == null) continue;
-    const events = m.flight?.events ?? [];
-    const actual = events.filter((e) => e.type === 'tcm').length;
+    const actual = events.filter((e) => e.kind === 'tcm').length;
     if (actual !== target) {
       console.error(`  ✗ ${dest}/${file}: tcm_count=${target} but events.tcm.length=${actual}`);
       missionDriftFailed++;
     }
   }
 }
+for (const [mk, evs] of Object.entries(sourceBaseline))
+  for (const id of Object.keys(evs))
+    if (!baselineUsed.has(`${mk}|${id}`)) {
+      console.error(
+        `  ✗ scripts/data/event-source-baseline.json: ${mk} ${id} is stale (the event is gone or has a source); remove it`,
+      );
+      missionDriftFailed++;
+    }
 if (missionDriftFailed === 0) {
-  console.log('  ✓ All flight-data tcm-counts consistent');
+  console.log('  ✓ All flight-data tcm-counts consistent, events in MET order');
 }
 
 // ─── Mission trajectory-thumbnail coverage (#390) ─────────────────

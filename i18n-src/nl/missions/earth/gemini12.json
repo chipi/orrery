@@ -11,24 +11,22 @@
   "first": "EVA-probleem opgelost — Aldrins ruimtewandelingen; laatste Gemini",
   "dispatch": "Bij de laatste Gemini was één probleem nog onopgelost: ruimtewandelen werkte niet. De vluchten tussen Ed White en Gemini 12 hadden EVA veranderd in een reeks uitputtende bijna-mislukkingen — astronauten die vochten voor elke beweging, oververhit raakten en zonder tijd kwamen te zitten. Buzz Aldrin loste het op, en de oplossing was voorbereiding: hij oefende het hele gebeuren onder water tot het routine was, en het ruimtevaartuig werd uitgerust met handgrepen, voetsteunen en kabels zodat hij iets had om tegen te werken. Ruim vijf uur lang buiten deed hij gewone taken kalm en kwam hij onvermoeid terug — bewijs dat EVA betrouwbaar gemaakt kon worden. Het was het laatste punt op de Gemini-checklist, en daarmee sloot het programma af, nadat het NASA alles had geleerd wat de Maan zou vereisen.",
   "description": "James Lovell en Buzz Aldrin vlogen de laatste Gemini, 11-15 november 1966. Aldrins drie EVA's, samen 5 h 30 m — ondersteund door training onder water, handgrepen en voetsteunen — toonden eindelijk aan dat in de ruimte nuttig werk gedaan kon worden en losten de EVA-problemen van eerdere vluchten op. 59 banen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Titan II GLV (GT-12) vanaf Cape Canaveral LC-19, 1966-11-11 20:46 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-12) vanaf Cape Canaveral LC-19, 1966-11-11 20:46 UTC."
     },
-    {
-      "met": 0.5,
+    "agena-docking": {
+      "label": "AGENA-KOPPELING",
+      "note": "Lovell koppelt aan het Agena-doelvoertuig 4 uur en 14 minuten na de lancering, om 01:00 UTC op 12 november 1966."
+    },
+    "eva-mastered": {
       "label": "EVA GEMEESTERD",
-      "note": "Aldrins EVA’s (5 u 30 m in totaal) met handgrepen + onderwatertraining bewijzen dat ruimtewandelen routine kan zijn.",
-      "type": "info"
+      "note": "Aldrins EVA’s (5 u 30 m in totaal) met handgrepen + onderwatertraining bewijzen dat ruimtewandelen routine kan zijn."
     },
-    {
-      "met": 4,
+    "splashdown": {
       "label": "WATERLANDING",
-      "note": "Waterlanding in de Atlantische Oceaan na 4 dagen / 59 banen — de laatste Gemini.",
-      "type": "nominal"
+      "note": "Waterlanding in de Atlantische Oceaan na 3 dagen en 22 uur / 59 banen: de laatste Gemini."
     }
-  ]
+  }
 }

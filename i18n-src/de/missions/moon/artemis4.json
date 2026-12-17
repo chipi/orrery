@@ -6,61 +6,43 @@
   "type": "LANDER MIT BESATZUNG · GEPLANT",
   "first": "Erste bemannte Mondlandung seit Apollo 17 (1972)",
   "description": "Seit der Planänderung der NASA vom Februar 2026 ist Artemis IV die Mission, die Menschen zurück auf die Mondoberfläche bringt – die erste bemannte Landung seit Apollo 17 im Jahr 1972 und die erste bemannte Landung in der Nähe des Südpols. Die SLS startet bei ihrem letzten Flug mit der Übergangsoberstufe Orion mit vier Besatzungsmitgliedern zum Mond. In der Mondumlaufbahn treffen sie auf einen kommerziellen Lander – das Starship von SpaceX oder den Blue Moon von Blue Origin, ausgewählt nach den Kopplungstests von Artemis III –, und zwei Astronauten steigen in die Region des Südpols ab für etwa eine Woche Oberflächenarbeit, während zwei an Bord von Orion bleiben. Der Südpol ist das Ziel, weil seine dauerhaft beschatteten Krater Wassereis enthalten, das künftige Missionen zu Trinkwasser, Sauerstoff und Raketentreibstoff verarbeiten könnten. Die NASA hat neun mögliche Landeregionen ermittelt. Geplant für Anfang 2028; die Besatzung ist noch nicht benannt.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "SLS-EINFÜHRUNG",
-      "note": "Orion startet vom KSC LC-39B mit einer vierköpfigen Besatzung.",
-      "type": "nominal"
+      "note": "Orion startet vom KSC LC-39B mit einer vierköpfigen Besatzung."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunare Injektion.",
-      "type": "nominal"
+      "note": "Translunare Injektion."
     },
-    {
-      "met": 4,
-      "label": "NRHO-ANKUNFT",
-      "note": "Orion erreicht eine hohe Mondumlaufbahn und trifft auf den wartenden Lander.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "ABSTIEG",
-      "note": "Transfer von 2 Besatzungsmitgliedern zum Lander; Motorischer Abstieg zum Mondsüdpol.",
-      "type": "info"
-    },
-    {
-      "met": 12,
-      "label": "AUFSTIEG",
-      "note": "Der Lander kehrt nach etwa einer Woche Oberflächenbetrieb in die Mondumlaufbahn zurück.",
-      "type": "nominal"
-    },
-    {
-      "met": 14,
-      "label": "TEI",
-      "note": "Trans-Earth-Injektion.",
-      "type": "nominal"
-    },
-    {
-      "met": 18,
-      "label": "WASSERUNG",
-      "note": "Orion wassert im Pazifischen Ozean.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "SLS ICPS (Interim Cryogenic Propulsion Stage, kryogene Übergangsstufe)",
-  "flight_events": [
-    {
-      "met": 1.48,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Erste Kurskorrektur."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Feinkorrektur in der Anflugphase."
+    },
+    "loi": {
+      "label": "NRHO-ANKUNFT",
+      "note": "Orion erreicht eine hohe Mondumlaufbahn und trifft auf den wartenden Lander."
+    },
+    "descent-start": {
+      "label": "ABSTIEG",
+      "note": "Transfer von 2 Besatzungsmitgliedern zum Lander; Motorischer Abstieg zum Mondsüdpol."
+    },
+    "ascent": {
+      "label": "AUFSTIEG",
+      "note": "Der Lander kehrt nach etwa einer Woche Oberflächenbetrieb in die Mondumlaufbahn zurück."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth-Injektion."
+    },
+    "earth-return": {
+      "label": "WASSERUNG",
+      "note": "Orion wassert im Pazifischen Ozean."
     }
-  ]
+  },
+  "vehicle_stage": "SLS ICPS (Interim Cryogenic Propulsion Stage, kryogene Übergangsstufe)"
 }

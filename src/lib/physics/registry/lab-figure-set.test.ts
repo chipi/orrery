@@ -33,5 +33,7 @@ describe('the Lab figure set the route budget counts', () => {
     );
     // and the budget is not padded: it is that number exactly
     expect(budget).toBe(most);
-  });
+    // It runs every goal's formulas: 2.9 s alone under coverage and past the 5 s default in the
+    // full coverage run (2026-12-15).
+  }, 20_000);
 });

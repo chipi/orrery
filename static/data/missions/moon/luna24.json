@@ -81,60 +81,76 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Proton-K / Blok D",
-        "description": "Baikonur Cosmodrome, 1976-08-09. Luna 24 — the final mission of the Soviet Luna program and the last soft lunar landing of any nation until China's Chang'e 3 (2013), 37 years later."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.1,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Blok D upper stage burn places Luna 24 on translunar trajectory."
+        "time_precision": "day",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 1.5,
-        "type": "tcm",
-        "label": "Mid-course correction 1",
-        "description": "First trajectory refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-2",
         "met_days": 4,
-        "type": "tcm",
-        "label": "Mid-course correction 2",
-        "description": "Approach-phase refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "loi",
         "met_days": 5,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "1976-08-14. Captured into a 115-km circular lunar orbit.",
+        "time_precision": "day",
+        "kind": "loi",
+        "severity": "nominal",
         "dv_km_s": 0.7
       },
       {
+        "id": "descent-start",
         "met_days": 9,
-        "type": "descent_start",
-        "label": "Powered descent + sample collection — Mare Crisium",
-        "description": "1976-08-18. Soft landing in the Sea of Crises (12.71°N, 62.21°E). Deep drill collected 170 g of regolith from 2 m depth — much deeper than Luna 16's 35 cm."
+        "time_precision": "day",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "drilling",
+        "met_days": 9.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "ascent",
         "met_days": 10,
-        "type": "ascent",
-        "label": "Ascent — sample capsule liftoff",
-        "description": "1976-08-19. Ascender lifted off with the sample capsule, heading back to Earth on a direct trajectory."
+        "time_precision": "day",
+        "kind": "ascent",
+        "severity": "nominal"
       },
       {
+        "id": "tei",
         "met_days": 10.02,
-        "type": "tei",
-        "label": "Trans-Earth injection",
-        "description": "Direct return trajectory — no return rendezvous needed.",
+        "time_precision": "hour",
+        "kind": "tei",
+        "severity": "nominal",
         "dv_km_s": 2.7
       },
       {
+        "id": "earth-return",
         "met_days": 13,
-        "type": "earth_return",
-        "label": "Sample capsule landing — Western Siberia",
-        "description": "1976-08-22. Capsule re-entered Earth's atmosphere, parachuted to landing in western Siberia. The 170 g sample was analysed at the Vernadsky Institute; later partially exchanged with the United States for Apollo samples. The Soviet lunar program closed with Luna 24."
+        "time_precision": "day",
+        "kind": "earth_return",
+        "severity": "info"
       }
     ],
     "cislunar_profile": {

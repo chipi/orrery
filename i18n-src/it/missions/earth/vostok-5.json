@@ -10,24 +10,22 @@
   "type": "ORBITA TERRESTRE CON EQUIPAGGIO · COMPLETATA",
   "first": "Volo orbitale terrestre in solitaria più lungo — 4 giorni e 23 ore, 81 orbite",
   "description": "Volo di 81 orbite e 4 giorni 23 ore di Valerij Bykovskij — tuttora la più lunga missione orbitale terrestre in solitaria della storia. Lanciato il 1963-06-14 alle 11:59 UTC; volò la seconda metà della missione insieme a Vostok 6 (Tereškova, lanciata 2 giorni dopo). La durata prevista di 8 giorni fu accorciata per preoccupazioni legate a radiazioni da brillamento solare e a un lento decadimento orbitale. Atterrò il 1963-06-19 alle 11:06 UTC vicino a Karatal dopo la separazione del paracadute.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Vostok-K da Bajkonur, sito 1, 1963-06-14 11:59 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K da Bajkonur, sito 1, 1963-06-14 11:59 UTC."
     },
-    {
-      "met": 2,
+    "vostok-6-join": {
       "label": "SI AGGIUNGE VOSTOK 6",
-      "note": "Vostok 6 (Tereškova) lanciato il 1963-06-16 alle 09:30 UTC.",
-      "type": "info"
+      "note": "Vostok 6 (Tereškova) lanciato il 1963-06-16 alle 09:30 UTC."
     },
-    {
-      "met": 4.965,
+    "closest-approach": {
+      "label": "AVVICINAMENTO MASSIMO",
+      "note": "Intorno alle 09:40 UTC del 16 giugno 1963 Vostok 6 passa a circa 5 km da Vostok 5, una stima a occhio."
+    },
+    "eject-land": {
       "label": "EIEZIONE + ATTERRAGGIO",
-      "note": "Atterrato nei pressi di Karatal il 1963-06-19 alle 11:06 UTC dopo 81 orbite.",
-      "type": "nominal"
+      "note": "Atterrato nei pressi di Karatal il 1963-06-19 alle 11:06 UTC dopo 81 orbite."
     }
-  ]
+  }
 }

@@ -42,5 +42,39 @@
       "id": "titan-ii-glv",
       "role": "launcher"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "agena-docking",
+        "met_days": 0.1764,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "eva-mastered",
+        "met_days": 0.8118,
+        "time_precision": "minute",
+        "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-104A (standup EVA GET 19:29)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 3.9406,
+        "time_precision": "minute",
+        "source": "NSSDCA 1966-104A (duration 3d 22h 34m 31s)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

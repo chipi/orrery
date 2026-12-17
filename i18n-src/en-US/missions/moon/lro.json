@@ -6,11 +6,55 @@
   "type": "ORBITER · ACTIVE",
   "first": "Highest-resolution lunar maps ever made",
   "description": "Orbiting the Moon since 2009 at 50 km mean lunar altitude, LRO's narrow-angle camera images at 50 cm/pixel — high enough to see Apollo descent stages, rover tracks, and astronaut footpaths still preserved in the regolith. It found Lunokhod 1 thirty-nine years after the rover went dark. It identified 200+ candidate landing sites for Artemis. The water ice deposits at the lunar south pole that drive every modern lunar programme were quantified by LRO instruments. A scout mission that became the foundation of the modern lunar era.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Atlas V 401 from Cape Canaveral SLC-41 (carried LCROSS impactor as secondary).", "type": "nominal" },
-    { "met": 5, "label": "LOI", "note": "Lunar orbit insertion 2009-06-23.", "type": "nominal" },
-    { "met": 90, "label": "PRIME MISSION", "note": "1-year exploration phase (NASA programme) begins.", "type": "info" },
-    { "met": 455, "label": "EXTENDED SCIENCE", "note": "Mission extended to multi-year science phase under NASA SMD.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Atlas V 401 from Cape Canaveral SLC-41 (carried LCROSS impactor as secondary).",
+      "title": "Launch — Atlas V 401",
+      "description": "Cape Canaveral, 2009-06-18. LRO (Lunar Reconnaissance Orbiter) — NASA's lunar surveyor for the modern era. Co-launched with LCROSS, which impacted into Cabeus crater 4 months later to confirm water ice in permanently-shadowed regions."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "Centaur upper stage burn places LRO on a 4-day translunar coast."
+    },
+    "tcm-1": {
+      "label": "MCC-1",
+      "description": "First mid-course correction after TLI."
+    },
+    "tcm-2": {
+      "label": "MCC-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "MCC-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "MCC-4",
+      "description": "Approach-phase refinement."
+    },
+    "tcm-5": {
+      "label": "MCC-5 — final pre-LOI",
+      "description": "Final approach targeting before lunar orbit insertion."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion 2009-06-23.",
+      "title": "Lunar approach",
+      "description": "Pre-LOI checkout phase."
+    },
+    "edl-or-oi": {
+      "label": "Lunar orbit insertion",
+      "description": "2009-06-23. Series of 4 burns over 4 days captured LRO into a 30 × 216 km polar mapping orbit. The 0.5-m/pixel LROC NAC imaging — still operating 17 years later — gave the first true high-resolution global Moon map and located every Apollo landing site to within a few metres."
+    },
+    "prime-mission": {
+      "label": "PRIME MISSION",
+      "note": "1-year exploration phase (NASA programme) begins."
+    },
+    "extended-science": {
+      "label": "EXTENDED SCIENCE",
+      "note": "Mission extended to multi-year science phase under NASA SMD."
+    }
+  },
   "vehicle_stage": "Centaur upper stage (Atlas V 401)"
 }

@@ -6,12 +6,51 @@
   "type": "ORBITER · FLOWN",
   "first": "Joint NASA-DoD lunar mission; first hints of water ice at lunar poles",
   "description": "Designed primarily as a Strategic Defense Initiative technology demonstrator, Clementine spent 10 weeks in lunar orbit returning the first systematic global topographic and multispectral map of the Moon. Bistatic radar measurements at the lunar south pole produced the first tantalising hints of water ice — a disputed result; Lunar Prospector (hydrogen), LCROSS and Chandrayaan-1 later found evidence for water ice. The follow-on mission to flyby the asteroid Geographos failed when a thruster malfunction depleted the spacecraft's propellant.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Titan II G from Vandenberg AFB.", "type": "nominal" },
-    { "met": 25, "label": "LOI", "note": "Lunar orbit insertion 1994-02-19.", "type": "nominal" },
-    { "met": 30, "label": "MAPPING BEGIN", "note": "Systematic multispectral and topographic mapping starts.", "type": "info" },
-    { "met": 95, "label": "DEPARTURE", "note": "Departs lunar orbit for Geographos asteroid flyby.", "type": "nominal" },
-    { "met": 100, "label": "THRUSTER FAIL", "note": "Onboard thruster malfunction depletes propellant; asteroid encounter cancelled.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Titan II G from Vandenberg AFB.",
+      "title": "Launch — Titan II",
+      "description": "Vandenberg AFB, 1994-01-25. Clementine — joint US Department of Defense / NASA mission. Originally designed to test SDI (Strategic Defense Initiative) sensors against an asteroid, with the Moon as a calibration target. First US lunar mission after Apollo 17 (21 years)."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "1994-02-03, after an eight-day checkout in low Earth orbit. The STAR 37FM solid motor sent Clementine into a phasing loop that passed Earth twice before reaching the Moon."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "First post-TLI cleanup."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3 — final pre-LOI",
+      "description": "Final approach targeting before lunar orbit insertion."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion 1994-02-19.",
+      "title": "Lunar approach",
+      "description": "Pre-LOI checkout phase."
+    },
+    "edl-or-oi": {
+      "label": "Lunar orbit insertion",
+      "description": "1994-02-19. Captured into a 415 × 2,940 km polar orbit. Mapped the lunar surface at multiple wavelengths over 71 days — first global high-resolution multispectral lunar map. Bi-static radar experiment data was later interpreted (controversially) as evidence of water ice at the lunar south pole — a disputed hint that spurred later ice searches."
+    },
+    "mapping-begin": {
+      "label": "MAPPING BEGIN",
+      "note": "Systematic multispectral and topographic mapping starts."
+    },
+    "departure": {
+      "label": "DEPARTURE",
+      "note": "Departs lunar orbit for Geographos asteroid flyby."
+    },
+    "thruster-fail": {
+      "label": "THRUSTER FAIL",
+      "note": "Onboard thruster malfunction depletes propellant; asteroid encounter cancelled."
+    }
+  },
   "vehicle_stage": "Star-37 kick stage carried by the spacecraft (Titan II G to low Earth orbit)"
 }

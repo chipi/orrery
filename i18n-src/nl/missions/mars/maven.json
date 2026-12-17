@@ -6,58 +6,51 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Eerste missie gewijd aan het bestuderen van hoe Mars zijn atmosfeer verloor",
   "description": "MAVEN — Mars Atmosphere and Volatile Evolution — beantwoordt de vraag 'waar is de lucht van Mars heen gegaan?' Zijn elliptische baan duikt in de bovenste atmosfeer en bemonstert ionen en neutralen terwijl de zonnewind ze wegstript. Bevindingen: Mars verliest ongeveer 100 g atmosfeer per seconde aan de ruimte — over miljarden jaren is dat genoeg om het ontbrekende klimaat te verklaren. Het ruimtevaartuig diende ook als cruciaal relais voor de voertuigen op het oppervlak, waaronder Curiosity en Perseverance, tot het in december 2025 het contact verloor; NASA verklaarde de missie in juni 2026 voor beëindigd.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 401 vanuit Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 401 vanuit Cape Canaveral SLC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste trajectcorrectie.",
-      "type": "nominal"
+      "note": "Eerste trajectcorrectie."
     },
-    {
-      "met": 308,
-      "label": "MARS-BAAN INSERTIE",
-      "note": "33-minuten hoofdmotorontsteking vangt MAVEN in een 35-uurs elliptische wetenschapsbaan.",
-      "type": "nominal"
-    },
-    {
-      "met": 350,
-      "label": "EERSTE WETENSCHAP",
-      "note": "Begint met 'diepe duik'-campagnes om de atmosfeer te bemonsteren, tot periapsishoogten van ~125 km.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 55,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 94.6,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Bijstelling halverwege de reis."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 134.2,
+    "tcm-5": {
       "label": "TCM-5",
       "description": "Bijstelling in de naderingsfase."
     },
-    {
-      "met": 200,
-      "label": "TCM-6 — laatste brandstap voor de intrede in een baan om Mars",
+    "tcm-6": {
+      "label": "TCM-6 — laatste ontsteking voor de intrede in een baan om Mars",
       "description": "Scherpt de naderingsrichting aan voor de intrede in een baan om Mars."
+    },
+    "arrival": {
+      "label": "MARS-BAAN INSERTIE",
+      "note": "33-minuten hoofdmotorontsteking vangt MAVEN in een 35-uurs elliptische wetenschapsbaan."
+    },
+    "first-science": {
+      "label": "EERSTE WETENSCHAP",
+      "note": "Begint met 'diepe duik'-campagnes om de atmosfeer te bemonsteren, tot periapsishoogten van ~125 km."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "Een ontsteking van de Centaur-bovenste trap zet MAVEN op een overgang van 10 maanden naar Mars."
+    },
+    "edl-or-oi": {
+      "label": "Mars-baaninsertie",
+      "description": "Een ontsteking van de hoofdmotor van 33 minuten bracht MAVEN in een elliptische baan van 35 uur. Die baan werd later bijgesteld tot een wetenschappelijke baan van 4,5 uur, tussen 150 en 6.200 km. MAVEN verloor het contact op 2025-12-06, en NASA verklaarde de missie op 2026-06-03 voor beëindigd; tot die tijd diende het ook als relais voor de rovers Perseverance en Curiosity."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap (Atlas V 401)"
 }

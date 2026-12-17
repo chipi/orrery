@@ -13,6 +13,7 @@
  * `.visible` / `scene.add(...)` all work unchanged.
  */
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -88,7 +89,7 @@ export class BoldArrow extends THREE.Object3D {
     if (!canvas) return;
     canvas.width = W;
     canvas.height = H;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', TEXTURE_2D);
     if (ctx) {
       ctx.font = '700 34px "Space Mono", monospace';
       ctx.textAlign = 'center';

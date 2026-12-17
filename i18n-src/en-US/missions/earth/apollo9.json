@@ -6,48 +6,34 @@
   "type": "CREWED EARTH-ORBIT · FLOWN",
   "first": "First crewed LM flight — Earth-orbit LM separation + rendezvous tests",
   "description": "The first crewed flight of the Lunar Module. In Earth orbit, McDivitt and Schweickart undocked LM Spider from CSM Gumdrop, flew up to 183 km away over six hours, then rendezvous and re-docked — every step of the lunar-rendezvous procedure tested without the option of bringing the crew home in the CSM if anything went wrong. Schweickart did an EVA of about 38 minutes on the LM porch, demonstrating the Apollo EVA spacesuit + PLSS backpack design that the Moonwalking crews would use. Scott did a stand-up EVA from the CSM hatch. With LM hardware and rendezvous procedures verified, NASA was clear to send Apollo 10 to the Moon two months later.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
-      "note": "Saturn V (AS-504) from Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — third Saturn V flight, first crewed launch carrying LM.",
-      "type": "nominal"
+      "note": "Saturn V (AS-504) from Kennedy Space Center LC-39A 1969-03-03 16:00 UTC: the fourth Saturn V flight and the first crewed launch carrying a lunar module."
     },
-    {
-      "met": 0.13,
+    "csm-lm-extraction": {
       "label": "CSM-LM EXTRACTION",
-      "note": "CSM Gumdrop turns around + docks with LM Spider in the SLA adapter — first crewed transposition + docking. All Apollo lunar missions repeat this maneuver.",
-      "type": "nominal"
+      "note": "CSM Gumdrop turns around + docks with LM Spider in the SLA adapter — first crewed transposition + docking. All Apollo lunar missions repeat this maneuver."
     },
-    {
-      "met": 4.2,
-      "label": "LM SEPARATION",
-      "note": "McDivitt + Schweickart undock Spider, fly up to 183 km from Gumdrop over six hours. First crewed flight where the spacecraft + crew aren't both attached to a re-entry vehicle.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+    "eva": {
       "label": "EVA",
-      "note": "Schweickart does EVA of about 38 min on LM porch. Scott stand-up EVA from CSM hatch. First validation of Apollo PLSS backpack.",
-      "type": "info"
+      "note": "Schweickart does EVA of about 38 min on LM porch. Scott stand-up EVA from CSM hatch. First validation of Apollo PLSS backpack."
     },
-    {
-      "met": 4.5,
+    "lm-separation": {
+      "label": "LM SEPARATION",
+      "note": "McDivitt and Schweickart undock Spider and fly up to 183 km from Gumdrop over six hours: the first crewed flight of a lunar module."
+    },
+    "rendezvous-redock": {
       "label": "RENDEZVOUS + REDOCK",
-      "note": "Spider rendezvous + redocks with Gumdrop, completing the lunar-procedure dress rehearsal in Earth orbit.",
-      "type": "nominal"
+      "note": "Spider rendezvous + redocks with Gumdrop, completing the lunar-procedure dress rehearsal in Earth orbit."
     },
-    {
-      "met": 5,
+    "lm-jettison": {
       "label": "LM JETTISON",
-      "note": "Spider descent stage deorbited (reentered March 1969, Indian Ocean); ascent stage was fired to depletion and boosted to a high orbit — it decayed 1981.",
-      "type": "nominal"
+      "note": "Spider descent stage deorbited (reentered March 1969, Indian Ocean); ascent stage was fired to depletion and boosted to a high orbit — it decayed 1981."
     },
-    {
-      "met": 10.04,
+    "splashdown": {
       "label": "SPLASHDOWN",
-      "note": "CM splashed down in North Atlantic 1969-03-13 17:00 UTC after 151 orbits. Recovery by USS Guadalcanal.",
-      "type": "nominal"
+      "note": "CM splashed down in North Atlantic 1969-03-13 17:00 UTC after 151 orbits. Recovery by USS Guadalcanal."
     }
-  ]
+  }
 }

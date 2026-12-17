@@ -6,30 +6,22 @@
   "type": "BESATZUNGSGERECHTER TEST · UNBEMANNT · GEFLOGEN",
   "first": "Chinas erster Shenzhou-Orbitaltest — öffnete den Weg zur bemannten Raumfahrt der Volksrepublik China",
   "description": "Jungfernflug des Shenzhou-Programms für bemannte Raumfahrzeuge. Gestartet 1999-11-19 22:30 UTC von Jiuquan bei der Jungfernfahrt der bemannten Long March 2F (CZ-2F). Die Kapsel absolvierte 14 Umläufe in einer Bahn von 195 × 315 km mit 42,6° Inklination und landete am 1999-11-20 19:41 UTC zur Bergung in der Inneren Mongolei. Transportierte eine Dummy-Nutzlast und etwa 100 kg Samen, die der Weltraumumgebung ausgesetzt wurden. Markierte Chinas Engagement, der UdSSR / USA in unabhängige bemannte Raumfahrt zu folgen; führte nach drei weiteren unbemannten Tests zu Shenzhou 5 (2003) mit Yang Liwei.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Jungfernflug der Long March 2F von Jiuquan LA-4 am 1999-11-19 22:30 UTC.",
-      "type": "nominal"
+      "note": "Jungfernflug der Long March 2F von Jiuquan LA-4 am 1999-11-19 22:30 UTC."
     },
-    {
-      "met": 0.001,
+    "orbit": {
       "label": "UMLAUFBAHN",
-      "note": "14-Orbit-Flug in 195 × 315 km, 42,6° Inklination.",
-      "type": "nominal"
+      "note": "14-Orbit-Flug in 195 × 315 km, 42,6° Inklination."
     },
-    {
-      "met": 0.875,
+    "de-orbit": {
       "label": "DEORBIT",
-      "note": "Rückzündung des Servicemodul über Afrika.",
-      "type": "nominal"
+      "note": "Zündung der Bremsrakete des Servicemoduls, gesteuert vom Verfolgungsschiff Yuan Wang 3 vor Namibia."
     },
-    {
-      "met": 0.882,
+    "recovery": {
       "label": "BERGUNG",
-      "note": "Kapsel landete in Dorbod Banner, Innere Mongolei, am 1999-11-20 19:41 UTC.",
-      "type": "nominal"
+      "note": "Kapsel landete in Dorbod Banner, Innere Mongolei, am 1999-11-20 19:41 UTC."
     }
-  ]
+  }
 }

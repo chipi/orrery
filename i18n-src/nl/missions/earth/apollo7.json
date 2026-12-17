@@ -11,30 +11,22 @@
   "type": "BEMAND AARDBAAN · GEVLOGEN",
   "first": "Eerste bemande Apollo-vlucht — aardbaan-CSM-test",
   "description": "De eerste bemande Apollo-vlucht, 21 maanden na de brand bij Apollo 1 (1967-01-27) die Grissom, White en Chaffee op de lanceerplaats het leven kostte. Apollo 7 testte de herontworpen Block II Command and Service Module in een baan om de aarde — levensondersteuning, stroomvoorziening, voortstuwing (SPS vuurde acht keer), thermische regeling, en de allereerste live tv-uitzending ooit vanuit een bemand Amerikaans ruimtevaartuig. Schirra (verkouden + de hele vlucht prikkelbaar) gaf Houston tegenspraak over een vraag over de helm bij terugkeer, wat bijdroeg aan het besluit van Mission Control dat geen van de drie bemanningsleden ooit nog zou vliegen. De vlucht van 10 dagen en 20 uur baande de weg voor de gok van Apollo 8 met een maanbaan twee maanden later.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn IB (AS-205) vanaf Cape Kennedy LC-34, 1968-10-11 15:02 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB (AS-205) vanaf Cape Kennedy LC-34, 1968-10-11 15:02 UTC."
     },
-    {
-      "met": 0.1,
+    "orbit-insert": {
       "label": "BAANINBRENGING",
-      "note": "CSM scheidt zich af van S-IVB in een aardebaan van 228 × 285 km, inclinatie 31,6°. SPS-ontstekingsreeks (8 ontstekingen over 11 dagen) valideert de voortstuwing die LOI + TEI bij de Maan zal uitvoeren.",
-      "type": "nominal"
+      "note": "Insertie 10 min 27 s na lancering in een aardebaan van 228 × 282 km, inclinatie 31,6°. Acht SPS-ontstekingen over 11 dagen valideren de motor die later LOI en TEI bij de Maan zal uitvoeren."
     },
-    {
-      "met": 1.2,
+    "first-live-tv": {
       "label": "EERSTE LIVE-TV",
-      "note": "\"Hallo vanuit de prachtige Apollo-ruimte hoog boven alles.\" Eerste live-tv-uitzending vanuit een bemand Amerikaans ruimtevaartuig.",
-      "type": "info"
+      "note": "\"Hallo vanuit de prachtige Apollo-ruimte hoog boven alles.\" Eerste live-tv-uitzending vanuit een bemand Amerikaans ruimtevaartuig."
     },
-    {
-      "met": 10.8,
+    "splashdown": {
       "label": "WATERLANDING",
-      "note": "CM plonsde neer in de Noord-Atlantische Oceaan op 1968-10-22 11:11 UTC na 163 banen / 7,4 miljoen km / 10 d 20 h. Bergingsoperatie door USS Essex.",
-      "type": "nominal"
+      "note": "CM plonsde neer in de Noord-Atlantische Oceaan op 1968-10-22 11:11 UTC na 163 banen / 7,4 miljoen km / 10 d 20 h. Bergingsoperatie door USS Essex."
     }
-  ]
+  }
 }

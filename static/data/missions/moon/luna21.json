@@ -79,34 +79,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Proton-K / Blok D",
-        "description": "Baikonur Cosmodrome, 1973-01-08. Luna 21 — carried Lunokhod 2, the second + final Soviet lunar rover."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Blok D upper stage burn places Luna 21 on translunar trajectory."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 4,
-        "type": "tcm",
-        "label": "Mid-course correction + lunar orbit insertion",
-        "description": "Approach burn + capture into 90 × 100 km lunar orbit."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 7,
-        "type": "edl_or_oi",
-        "label": "Lunar soft landing + Lunokhod 2 deployment — Le Monnier crater",
-        "description": "1973-01-15. Landed in Le Monnier crater (26.00°N, 30.41°E). Lunokhod 2 drove 39 km over 4 lunar days — the longest distance any extraterrestrial rover travelled until the Mars Opportunity rover broke the record in 2014."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 8,
-        "type": "arrival",
-        "label": "Lunokhod 2 surface operations",
-        "description": "Mission ended 1973-05 when soil contamination on a thermal panel caused overheating. Lunokhod 1 (1970) and Lunokhod 2 (1973) remain the only Soviet lunar rovers; Lunokhod 1 predated Apollo’s Lunar Roving Vehicle (1971) by months, while Lunokhod 2 followed the first Apollo rover drive (Apollo 15, July 1971) by about a year and a half."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ],
     "cislunar_profile": {

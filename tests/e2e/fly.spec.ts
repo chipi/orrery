@@ -195,34 +195,51 @@ test.describe('/fly — URL mission loading (RFC-004)', () => {
   });
 });
 
+/** The wall shows over the cruise, not the opening card: proceed past it on every device. */
+async function enterCruise(page: Page): Promise<void> {
+  const skip = page.locator('[data-testid="fly-opening-skip"]').first();
+  await skip.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
+  if (await skip.isVisible().catch(() => false)) {
+    await skip.click();
+    await skip.waitFor({ state: 'detached', timeout: 10_000 });
+  }
+}
+
 test.describe('/fly — CAPCOM mode', () => {
-  test('CAPCOM panel is always visible when a mission is loaded (v0.1.7)', async ({
+  test('the CAPCOM wall shows over the cruise: LED, map and flight plan (0.9.14)', async ({
     page,
     isMobile,
   }) => {
     await gotoFly(page);
-    // Desktop: CAPCOM panel renders directly below the 2D/3D toggle (ADR-026,
-    // no toggle button). Mobile: it folds into the EVENTS tab of the bottom bar.
+    await enterCruise(page);
+    // Desktop: a column on the right. Mobile: the CAPCOM tab of the bottom bar.
     if (isMobile) {
       await page
         .locator('.fly-mtab')
-        .filter({ hasText: /events/i })
+        .filter({ hasText: /^\s*CAP\s*$/ })
         .first()
         .click();
       await page.waitForTimeout(250);
     }
     const panel = page.getByRole('complementary', { name: /CAPCOM monitoring/i });
     await expect(panel).toBeVisible();
-    await expect(panel).toContainText(/MISSION EVENTS/i);
-    await expect(panel).toContainText(/COMMUNICATIONS/i);
-    await expect(panel).toContainText(/ANOMALY MONITOR/i);
+    const wall = panel.locator('[data-testid="capcom-wall"]');
+    await expect(wall.locator('[data-testid="capcom-met"]')).toHaveText(
+      /^(\d{3}:\d{2}|D\d+ \d{2}:\d{2})$/,
+    );
+    // The demo flight has no date: no launch instant, so no UTC — never a guessed one.
+    await expect(wall.locator('[data-testid="capcom-utc"]')).toHaveText('—');
+    // By attribute: a landscape phone hides the map (UXD-059 §6), and a role query skips it.
+    await expect(wall.locator('[role="img"][aria-label^="Flight map"]')).toBeAttached();
+    await expect(panel).toContainText(/FLIGHT PLAN/i);
   });
 
-  test('CAPCOM panel surfaces ORRERY DEMO events for the default mission', async ({
+  test('the CAPCOM plan marks the ORRERY DEMO events flown as the clock passes them', async ({
     page,
     isMobile,
   }) => {
     await gotoFly(page);
+    await enterCruise(page);
     if (isMobile) {
       // The MISSION scrubber and the EVENTS (CAPCOM) panel are mutually
       // exclusive on mobile, so advance the clock via the MISSION scrubber
@@ -231,22 +248,27 @@ test.describe('/fly — CAPCOM mode', () => {
       await page.locator('input[type="range"][aria-label*="timeline" i]').fill('0.3');
       await page
         .locator('.fly-mtab')
-        .filter({ hasText: /events/i })
+        .filter({ hasText: /^\s*CAP\s*$/ })
         .first()
         .click();
       await page.waitForTimeout(250);
       const panel = page.getByRole('complementary', { name: /CAPCOM monitoring/i });
       await expect(panel).toBeVisible();
-      await expect(panel).toContainText(/LAUNCH/i, { timeout: 5_000 });
+      await expect(panel.locator('[data-n="1"]')).toHaveAttribute('data-state', 'past', {
+        timeout: 5_000,
+      });
       await expect(panel).toContainText(/TMI BURN/i);
     } else {
       const panel = page.getByRole('complementary', { name: /CAPCOM monitoring/i });
       await expect(panel).toBeVisible();
-      // Skip ahead so events have fired.
+      // Skip ahead so events have flown: the plan marks them, and NEXT moves on.
       await page.getByRole('button', { name: /pause/i }).click();
       await page.locator('input[type="range"][aria-label*="timeline" i]').fill('0.3');
-      await expect(panel).toContainText(/LAUNCH/i, { timeout: 5_000 });
+      await expect(panel.locator('[data-n="1"]')).toHaveAttribute('data-state', 'past', {
+        timeout: 5_000,
+      });
       await expect(panel).toContainText(/TMI BURN/i);
+      await expect(panel.locator('li[data-state="next"]')).toHaveCount(1);
     }
   });
 });
@@ -463,7 +485,8 @@ test.describe('/fly — flight params HUD readout (v0.1.7 / ADR-027)', () => {
     // At simDay = dep_day, the next event is the launch or TLI burn
     // (both very early). The label should match one of the canonical
     // mission events.
-    await expect(nextEvent).toContainText(/T\+\d+d/i);
+    // A countdown on the wall's clock: Curiosity flies 254 days, so days and hours.
+    await expect(nextEvent).toContainText(/T\u2212D\d+ \d{2}:\d{2}/);
   });
 
   test('Mars 3 (sparse-data) surfaces structural events in the ticker', async ({ page }) => {

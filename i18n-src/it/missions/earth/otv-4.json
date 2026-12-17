@@ -6,24 +6,18 @@
   "type": "AEREO SPAZIALE SENZA EQUIPAGGIO · COMPLETATA",
   "first": "USA-261 / AFSPC-5 — 718 giorni in orbita, Shuttle Landing Facility del KSC",
   "description": "Quarto volo dell'X-37B. Lanciato il 2015-05-20 alle 15:05 UTC da CCAFS SLC-41 su un Atlas V 501 AV-054; primo atterraggio di un OTV alla Shuttle Landing Facility del Kennedy Space Center (la stessa pista da 4,6 km precedentemente usata dagli orbiter dello Space Shuttle) il 2017-05-07 alle 11:47 UTC. Trasportava l'esperimento di propulsore a effetto Hall dell'AFRL (XR-5A, propulsione ionica) e un banco di prova per esposizione dei materiali della NASA.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 501 (AV-054) da CCAFS SLC-41, 2015-05-20.",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-054) da CCAFS SLC-41, 2015-05-20."
     },
-    {
-      "met": 359,
+    "on-orbit-ops": {
       "label": "OPERAZIONI IN ORBITA",
-      "note": "Apogeo ~325 km; operazioni del carico utile classificate.",
-      "type": "info"
+      "note": "Apogeo di circa 325 km secondo il tracciamento amatoriale (non pubblicato); operazioni con carico utile classificato."
     },
-    {
-      "met": 718,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Atterraggio autonomo sulla pista al KSC Shuttle Landing Facility 2017-05-07.",
-      "type": "nominal"
+      "note": "Atterraggio autonomo sulla pista al KSC Shuttle Landing Facility 2017-05-07."
     }
-  ]
+  }
 }

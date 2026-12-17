@@ -6,38 +6,35 @@
   "type": "ORBITEUR · ACTIVE",
   "first": "Première mission vers un astéroïde de classe M riche en métaux ; premier engin interplanétaire à utiliser des propulseurs à effet Hall",
   "description": "Psyche vise le noyau de nickel-fer exposé d'une proto-planète différenciée — un corps métallique de 226 km qui pourrait être l'analogue le plus proche du noyau terrestre qu'il soit possible d'atteindre. Lancée le 2023-10-13 sur une Falcon Heavy depuis le LC-39A de Kennedy. Quatre propulseurs ioniques à effet Hall SPT-140 font spiraler la trajectoire vers l'extérieur ; une assistance gravitationnelle de Mars en mai 2026 (approche minimale à 4 609 km) a apporté l'énergie que la seule poussée ionique n'aurait pas pu fournir à temps. Arrivée prévue en 2029-08, suivie d'une descente de 26 mois en quatre phases orbitales (A → B → C → D) cartographiant la gravité, le magnétisme, la topographie et la composition de l'astéroïde. Si l'hypothèse du noyau métallique est juste, Psyche ne ressemblera à rien de ce que nous avons déjà visité — surface de métal nu, dépôts de sulfure de fer, rien du chaos des amas de débris typique des astéroïdes.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Falcon Heavy depuis Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy depuis Kennedy LC-39A."
     },
-    {
-      "met": 30,
+    "tli-or-tmi-2": {
       "label": "DÉBUT DU CROISIÈRE IONIQUE",
-      "note": "Quatre propulseurs ioniques à effet Hall prennent le relais. Accélération continue à faible poussée sur plus de 4 ans.",
-      "type": "info"
+      "note": "Quatre propulseurs ioniques à effet Hall prennent le relais. Accélération continue à faible poussée sur plus de 4 ans."
     },
-    {
-      "met": 945,
+    "flyby": {
       "label": "ASSISTANCE GRAVITATIONNELLE DE MARS",
-      "note": "2026-05-15. Approche minimale 4 609 km — survol de Mars terminé.",
-      "type": "info"
+      "note": "2026-05-15. Approche minimale 4 609 km — survol de Mars terminé."
     },
-    {
-      "met": 2118,
-      "label": "ARRIVÉE À PSYCHE",
-      "note": "Capture gravitationnelle en orbite à 700 km grâce à la poussée ionique. Mission de 26 mois, quatre phases orbitales.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "deuxième étage du Falcon Heavy",
-  "flight_events": [
-    {
-      "met": 1500,
+    "tcm": {
       "label": "Affinage de croisière",
       "description": "Affinage de trajectoire à mi-croisière. La poussée ionique continue."
+    },
+    "arrival": {
+      "label": "ARRIVÉE À PSYCHE",
+      "note": "Capture gravitationnelle en orbite à 700 km grâce à la poussée ionique. Mission de 26 mois, quatre phases orbitales."
+    },
+    "tli-or-tmi-1": {
+      "label": "Départ de la Terre",
+      "description": "Le deuxième étage du Falcon Heavy communique à Psyche la vitesse de libération. Les propulseurs ioniques prennent le relais dans les heures qui suivent la séparation : une accélération continue à faible poussée façonne l'ensemble du transfert."
+    },
+    "edl-or-oi": {
+      "label": "Insertion de Psyche en orbite",
+      "description": "Capture gravitationnelle par poussée ionique sur une orbite haute (altitude de 700 km). Au cours des 26 mois de mission qui suivent, Psyche descendra à travers quatre phases orbitales (A → B → C → D), cartographiant la gravité, le magnétisme, la topographie et la composition de l'astéroïde. Si l'hypothèse d'un noyau métallique se confirme, Psyche se distinguera radicalement de tous les petits corps que nous avons observés jusqu'ici : une surface métallique à nu, parsemée de dépôts de sulfure de fer, sans rien du chaos de amas de débris qui caractérise la plupart des astéroïdes."
     }
-  ]
+  },
+  "vehicle_stage": "deuxième étage du Falcon Heavy"
 }

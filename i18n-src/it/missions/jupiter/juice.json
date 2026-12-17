@@ -7,47 +7,34 @@
   "first": "Il più grande veicolo spaziale interplanetario costruito in Europa; primo veicolo spaziale mai messo in orbita attorno a una luna di un altro pianeta (Ganimede, 2034)",
   "description": "JUICE — ammiraglia di classe L dell'ESA, lanciata il 2023-04-14. La crociera di 8 anni utilizza una delle sequenze di fionde gravitazionali più complesse mai realizzate: una prima assoluta, la fionda gravitazionale Luna-Terra del 2024-08-19, poi Venere il 2025-08-31 e altri due passaggi ravvicinati della Terra nel 2026 e nel 2029. L'inserimento in orbita attorno a Giove è previsto per il 2031-07-21. Dopo 35 sorvoli ravvicinati di Europa, Ganimede e Callisto nell'arco di 3,5 anni, JUICE effettuerà una manovra verso un'orbita dedicata attorno a Ganimede il 2034-12-31 — il primo veicolo spaziale mai messo in orbita attorno a una luna di un altro pianeta. La missione termina nel 2035 con l'impatto su Ganimede. Scienza primaria: esistenza e proprietà degli oceani sotterranei nelle lune galileiane ghiacciate, composizione della calotta di ghiaccio e riscaldamento mareale, e struttura della magnetosfera gioviana.",
   "dispatch": "JUICE rappresenta un capolavoro dell'ingegneria spaziale europea — il più ambizioso programma di esplorazione dei mondi ghiacciati di Giove mai concepito. Con il suo lancio dal cosmodromo di Kourou nell'aprile 2023, questa sonda ha iniziato un viaggio di otto anni che la porterà a compiere la più complessa sequenza di fionde gravitazionali mai tentata, sfruttando la Luna, la Terra, e Venere per raggiungere il gigante gassoso. Una volta giunta a Giove nel 2031, JUICE condurrà una campagna senza precedenti di osservazione ravvicinata dei tre grandi satelliti ghiacciati — Europa, Ganimede e Callisto — cercando segni di oceani subsuperficiali e condizioni che potrebbero ospitare forme di vita. L'apice della missione giungerà nel 2034, quando JUICE entrerà in orbita attorno a Ganimede, diventando il primo veicolo spaziale della storia umana a orbitare attorno a una luna di un altro pianeta.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Il vettore Ariane 5 ECA decolla da Kourou con JUICE a bordo.",
-      "type": "nominal"
+      "note": "Il vettore Ariane 5 ECA decolla da Kourou con JUICE a bordo."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "SORVOLO LUNA-TERRA",
-      "note": "Prima fionda gravitazionale Luna-Terra — Luna e Terra in un'unica manovra.",
-      "type": "nominal"
+      "note": "Prima fionda gravitazionale Luna-Terra — Luna e Terra in un'unica manovra."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "SORVOLO VENERE",
-      "note": "Fionda gravitazionale di Venere nel ritorno verso due ulteriori passaggi della Terra.",
-      "type": "nominal"
+      "note": "Fionda gravitazionale di Venere nel ritorno verso due ulteriori passaggi della Terra."
     },
-    {
-      "met": 3020,
-      "label": "INSERIMENTO IN ORBITA GIOVIANA",
-      "note": "L'accensione del motore principale inserisce JUICE in orbita attorno a Giove per il tour delle lune ghiacciate.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 934.4903,
+    "milestone": {
       "label": "3I/ATLAS — una cometa interstellare",
       "description": "Novembre 2025. Juice osservò la cometa interstellare 3I/ATLAS dal 2 al 25 novembre; il suo massimo avvicinamento alla cometa fu il 4 novembre, a circa 0,4 UA (circa 60 milioni di km)."
     },
-    {
-      "met": 1263,
+    "flyby-3": {
       "label": "Terra n. 2 — fionda gravitazionale",
-      "description": "Settembre 2026. Fornisce energia per il terzo tratto della crociera verso Giove."
+      "description": "Massimo avvicinamento di 8.641 km il 28/09/2026. Fornisce energia per il terzo tratto della crociera verso Giove."
     },
-    {
-      "met": 2106,
+    "flyby-4": {
       "label": "Terra n. 3 — fionda gravitazionale",
       "description": "Gennaio 2029. Ultima fionda gravitazionale prima della traiettoria diretta verso Giove: aggiunge gli ultimi ~5 km/s necessari per la lunga crociera fino all'arrivo nel 2031."
+    },
+    "edl-or-oi": {
+      "label": "INSERIMENTO IN ORBITA GIOVIANA",
+      "note": "L'accensione del motore principale inserisce JUICE in orbita attorno a Giove per il tour delle lune ghiacciate."
     }
-  ]
+  }
 }

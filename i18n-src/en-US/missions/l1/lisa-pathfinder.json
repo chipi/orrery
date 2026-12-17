@@ -6,49 +6,49 @@
   "type": "GRAVITATIONAL-WAVE TECHNOLOGY TEST · FLOWN",
   "first": "ESA's test that two free-floating test masses could be held in free fall and measured, as the basis for a space gravitational-wave observatory",
   "description": "LISA Pathfinder, ESA's test of the technology for a gravitational-wave observatory in space, left Kourou on a Vega on 3 December 2015 at 04:04 UTC and separated 1 hour 45 minutes later into an orbit of 200 km by 1,540 km. Its propulsion module raised the apogee in six burns from 7 to 12 December, and the spacecraft reached its orbit around the Sun-Earth L1 point, about 1.5 million km from Earth, on 22 January 2016, where it dropped the module. Its two test masses were released on 15 and 16 February and science began on 1 March, planned for six months and run for 16. The masses held in free fall to about ten billionths of a billionth of Earth's gravity. The mission concluded on 30 June 2017.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Vega VV06 from Kourou, 3 December 2015, 04:04 UTC.",
-      "type": "nominal"
+      "title": "Launch from Kourou",
+      "description": "3 December 2015 at 04:04 UTC, Vega flight VV06 from French Guiana."
     },
-    {
-      "met": 0.0733,
+    "separation": {
       "label": "SEPARATION",
       "note": "1 h 45 min after liftoff, in a 200 km by 1,540 km orbit.",
-      "type": "nominal"
+      "title": "Separation from Vega",
+      "description": "1 hour 45 minutes 33 seconds after liftoff, into an orbit of 200 km by 1,540 km at about 6.5 degrees."
     },
-    {
-      "met": 4,
+    "phasing-1": {
       "label": "ORBIT RAISING",
       "note": "Six apogee-raising burns from 7 to 12 December 2015.",
-      "type": "nominal"
+      "title": "Orbit raising begins",
+      "description": "From 7 to 12 December 2015 the propulsion module made six burns that raised the apogee; the sixth sent the spacecraft on its way to L1."
     },
-    {
-      "met": 50,
+    "arrival-1": {
       "label": "ARRIVAL AT L1",
       "note": "22 January 2016, 1.5 million km from Earth; propulsion module jettisoned.",
-      "type": "nominal"
+      "title": "Arrival at L1",
+      "description": "On 22 January 2016, 50 days after launch, the spacecraft reached its orbit around the Sun-Earth L1 point, 1.5 million km from Earth, and jettisoned the propulsion module."
     },
-    {
-      "met": 74,
+    "phasing-2": {
       "label": "TEST MASSES FREE",
       "note": "Released on 15 and 16 February 2016.",
-      "type": "nominal"
+      "title": "Test masses released",
+      "description": "The first test mass was freed from its holding device on 15 February 2016 and the second on 16 February; both floated free inside the spacecraft."
     },
-    {
-      "met": 89,
+    "phasing-3": {
       "label": "SCIENCE BEGINS",
       "note": "1 March 2016; 16 months of operations followed.",
-      "type": "nominal"
+      "title": "Science operations begin",
+      "description": "The science phase started on 1 March 2016. It was planned for six months and ran for 16."
     },
-    {
-      "met": 575,
+    "arrival-2": {
       "label": "MISSION CONCLUDED",
       "note": "30 June 2017; final command on 18 July.",
-      "type": "nominal"
+      "title": "Mission concluded",
+      "description": "Operations ended on 30 June 2017; the final command followed on 18 July."
     }
-  ],
+  },
   "vehicle_stage": "Vega AVUM fourth stage"
 }

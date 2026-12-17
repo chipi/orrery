@@ -12,66 +12,47 @@
   "type": "ATERRIZADOR TRIPULADO · RÓVER · REALIZADA",
   "first": "Última misión tripulada a la Luna (y único Apollo con un geólogo entrenado)",
   "description": "La última vez que humanos visitaron otro mundo — hace más de medio siglo. Cernan y Schmitt pasaron 75 horas en la superficie, condujeron el LRV 35,7 km y trajeron 110,5 kg de muestras. Schmitt fue el único científico entrenado (geólogo) que jamás caminó sobre la Luna, y sus hallazgos — en particular el vidrio volcánico naranja en el cráter Shorty — reformularon la geología lunar. Las últimas palabras de Cernan antes de subir la escalera por última vez: \"Nos vamos como vinimos, y, Dios mediante, volveremos\". Ahora Artemis IV debe cumplir esa promesa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-512) desde KSC LC-39A 1972-12-07 — único lanzamiento nocturno de Apollo.",
-      "type": "nominal"
+      "note": "Saturn V (AS-512) desde KSC LC-39A 1972-12-07 — único lanzamiento nocturno de Apollo."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "ITL",
-      "note": "Inyección translunar.",
-      "type": "nominal"
+      "note": "Inyección translunar."
     },
-    {
-      "met": 3.7,
-      "label": "ILO",
-      "note": "Inserción en órbita lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.6,
-      "label": "ATERRIZAJE",
-      "note": "El Módulo Lunar Challenger aterriza en el valle Taurus-Littrow 1972-12-11 19:54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.76,
-      "label": "PRIMERA EVA",
-      "note": "Cernan y Schmitt comienzan la primera de tres EVA lunares (total 22h 4m).",
-      "type": "info"
-    },
-    {
-      "met": 7.8,
-      "label": "ASCENSO",
-      "note": "Cernan: \"Nos vamos como vinimos, y, Dios mediante, volveremos\".",
-      "type": "nominal"
-    },
-    {
-      "met": 12.6,
-      "label": "AMERIZAJE",
-      "note": "El módulo de mando America devuelve a la tripulación al océano Pacífico el 1972-12-19.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (tercera etapa)",
-  "flight_events": [
-    {
-      "met": 1.27,
+    "tcm-1": {
       "label": "MCC-2",
       "description": "Primera corrección de trayectoria."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-3",
       "description": "Ajuste de la fase de aproximación antes de la inserción en órbita lunar."
     },
-    {
-      "met": 9.75,
+    "loi": {
+      "label": "ILO",
+      "note": "Inserción en órbita lunar."
+    },
+    "descent-start": {
+      "label": "ATERRIZAJE",
+      "note": "El Módulo Lunar Challenger aterriza en el valle Taurus-Littrow 1972-12-11 19:54 UTC."
+    },
+    "first-eva": {
+      "label": "PRIMERA EVA",
+      "note": "Cernan y Schmitt comienzan la primera de tres EVA lunares (total 22h 4m)."
+    },
+    "ascent": {
+      "label": "ASCENSO",
+      "note": "Cernan: \"Nos vamos como vinimos, y, Dios mediante, volveremos\"."
+    },
+    "tei": {
       "label": "Inyección transterrestre",
       "description": "1972-12-16. El encendido del SPS devuelve al Apollo 17 a casa tras 75 horas en órbita lunar y tres días en la superficie."
+    },
+    "earth-return": {
+      "label": "AMERIZAJE",
+      "note": "El módulo de mando America devuelve a la tripulación al océano Pacífico el 1972-12-19."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (tercera etapa)"
 }

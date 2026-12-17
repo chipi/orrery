@@ -67,40 +67,46 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Falcon 9 Block 5",
-        "description": "Cape Canaveral SLC-40, 2024-10-07. Hera departs on an Earth-escape trajectory toward the Didymos binary system."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.01,
-        "type": "tli_or_tmi",
-        "label": "Trans-asteroid injection",
-        "description": "The Falcon 9 upper stage places Hera on an interplanetary transfer toward Didymos, routed via a 2025 Mars gravity assist."
+        "time_precision": "hour",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 20,
-        "type": "tcm",
-        "label": "DSM-1",
-        "description": "First deep-space maneuver refines the interplanetary transfer toward the 2025 Mars gravity assist."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "flyby",
         "met_days": 156,
-        "type": "flyby",
-        "label": "Mars gravity assist",
-        "description": "A Mars flyby in March 2025 bends Hera's path toward Didymos and yields a bonus flyby of the Martian moon Deimos."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 509,
-        "type": "tcm",
-        "label": "DSM-2",
-        "description": "Second deep-space manoeuvre, in February 2026 after the Mars flyby, lining Hera up for its November 2026 rendezvous with Didymos."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 782,
-        "type": "arrival",
-        "label": "Didymos rendezvous",
-        "description": "Hera arrives at the Didymos binary and begins its detailed survey of Dimorphos and the DART impact crater."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ],
     "interplanetary_profile": {

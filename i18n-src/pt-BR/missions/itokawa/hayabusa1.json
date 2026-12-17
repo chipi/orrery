@@ -7,55 +7,47 @@
   "first": "Primeira amostra de asteroide jamais retornada à Terra (~1.500 grãos de poeira de Itokawa, menos de um miligrama no total)",
   "description": "O Hayabusa (japonês para \"falcão\") da JAXA realizou a mais heróica missão de resgate no espaço jamais empreendida. Lançado em 2003-05-09 em um M-V-5 com quatro propulsores iônicos μ10 — os primeiros motores iônicos de descarga por micro-ondas já voados. Chegou ao asteroide próximo à Terra 25143 Itokawa em 2005-09-12 — um aglomerado de escombros de 540×270×210 m. Dois pousos (2005-11-20 e 25), ambos com falhas nos projéteis coletores de amostra, embora o regolito tenha sido lançado para o cone coletor mesmo assim. Então um vazamento de hidrazina danificou o controle de atitude, dois de seus três rodas de reação falharam, comunicações perdidas por sete semanas, a janela de retorno à Terra atrasou três anos. Os engenheiros montaram um único motor iônico funcionando a partir das metades sobreviventes de dois motores danificados e levaram o Hayabusa de volta à Terra. A cápsula de amostra recuperada em Woomera, AUS, em 2010-06-13 retornou ~1.500 grãos de poeira de Itokawa (menos de um miligrama no total) — confirmando a composição tipo S e a estrutura de aglomerado de escombros do asteroide, e provando que o retorno de amostra de asteroide era possível.",
   "dispatch": "O Hayabusa (japonês para \"falcão\") da JAXA realizou a mais heróica missão de resgate no espaço jamais empreendida — lançado em 2003 com quatro propulsores iônicos μ10, os primeiros motores iônicos de descarga por micro-ondas já voados. Sua jornada para o asteroide 25143 Itokawa foi marcada por contratempos dramáticos: vazamento de hidrazina, falha de rodas de reação e perda de comunicações. Mas em uma demonstração notável de engenhosidade humana, os engenheiros montaram um motor iônico funcionando a partir de duas unidades danificadas e trouxeram a sonda de volta. Em 2010, a cápsula de amostra retornou ~1.500 grãos de poeira de Itokawa — a primeira amostra de asteroide jamais trazida à Terra — abrindo o caminho para futuras missões de retorno de amostra e revelando os segredos composicionais do espaço próximo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "M-V-5 do Centro Espacial de Uchinoura.",
-      "type": "nominal"
+      "note": "M-V-5 do Centro Espacial de Uchinoura."
     },
-    {
-      "met": 376,
+    "flyby": {
       "label": "ASSISTÊNCIA GRAVITACIONAL TERRESTRE",
-      "note": "2004-05-19.",
-      "type": "info"
+      "note": "2004-05-19."
     },
-    {
-      "met": 857,
+    "arrival": {
       "label": "CHEGADA EM ITOKAWA",
-      "note": "2005-09-12. Manutenção de estação na posição de entrada a 20 km.",
-      "type": "info"
+      "note": "2005-09-12. Manutenção de estação na posição de entrada a 20 km."
     },
-    {
-      "met": 925.67,
+    "edl-or-oi": {
       "label": "POUSOS",
-      "note": "Dois contatos com a superfície em 2005-11-20 e 25. Projéteis coletores de amostra não dispararam conforme o comando.",
-      "type": "warning"
+      "note": "Dois contatos com a superfície em 2005-11-20 e 25. Projéteis coletores de amostra não dispararam conforme o comando."
     },
-    {
-      "met": 944,
+    "anomaly": {
       "label": "TENTATIVA DE RECUPERAÇÃO",
-      "note": "Vazamento de hidrazina, 2 rodas de reação inoperantes, comunicações perdidas por 7 semanas.",
-      "type": "warning"
+      "note": "Vazamento de hidrazina, 2 rodas de reação inoperantes, comunicações perdidas por 7 semanas."
     },
-    {
-      "met": 1447,
+    "tli-or-tmi-2": {
       "label": "COMEÇA O CRUZEIRO DE VOLTA",
-      "note": "2007-04-25. A Hayabusa inicia o cruzeiro de volta pleno com motores iônicos, orientada pela última roda de reação, jatos de gás frio de xenônio e a pressão da luz solar; a chegada à Terra passa de 2007 para 2010.",
-      "type": "nominal"
+      "note": "2007-04-25. A Hayabusa inicia o cruzeiro de volta pleno com motores iônicos, orientada pela última roda de reação, jatos de gás frio de xenônio e a pressão da luz solar; a chegada à Terra passa de 2007 para 2010."
     },
-    {
-      "met": 1900,
+    "tcm": {
       "label": "MOTOR IÔNICO FRANKENSTEIN",
-      "note": "Um motor funcionando montado a partir das metades sobreviventes de dois motores danificados.",
-      "type": "info"
+      "note": "Um motor funcionando montado a partir das metades sobreviventes de dois motores danificados."
     },
-    {
-      "met": 2592,
+    "earth-return": {
       "label": "RETORNO DE AMOSTRA",
-      "note": "2010-06-13. ~1.500 grãos de poeira de Itokawa (menos de um miligrama no total) recuperados em Woomera. Primeira amostra de asteroide jamais retornada.",
-      "type": "info"
+      "note": "2010-06-13. ~1.500 grãos de poeira de Itokawa (menos de um miligrama no total) recuperados em Woomera. Primeira amostra de asteroide jamais retornada."
+    },
+    "tli-or-tmi-1": {
+      "label": "Injeção trans-asteroide",
+      "description": "O quarto estágio do M-V-5 coloca a Hayabusa em uma trajetória heliocêntrica em direção ao asteroide Itokawa."
+    },
+    "descent-start": {
+      "label": "Pouso em Itokawa",
+      "description": "2005-11-19 21:10 UTC (06:10 JST, 20 de novembro). A Hayabusa cai em queda livre nos últimos metros após a liberação do marcador-alvo a 54 m e toca Itokawa a cerca de 10 cm/s, quicando duas vezes e permanecendo sobre a superfície por cerca de 30 minutos; o projétil do amostrador não foi disparado."
     }
-  ],
+  },
   "vehicle_stage": "quarto estágio do M-V-5 (KM-V2)"
 }

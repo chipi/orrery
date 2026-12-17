@@ -1,20 +1,20 @@
 {
-  "ar|missions/earth/starship-flight-5.json|events.4.note": {
+  "ar|missions/earth/starship-flight-5.json|events.splashdown.note": {
     "why": "\"1 h 5 min\" is \"ساعة و5 دقائق\" (an hour and 5 minutes): the one is the word \"ساعة\"",
     "en": "7ee63315ba",
     "tr": "47cd8fc30e"
   },
-  "ar|missions/l2/gaia.json|events.1.note": {
+  "ar|missions/l2/gaia.json|events.launch-2.note": {
     "why": "Arabic writes \"one minute\" as the noun دقيقة (a minute) with no digit: \"بعد دقيقة و58 ثانية\"; the 1 is carried by the word, as in the reviewed Roman overlay \"ساعة و23 دقيقة\"",
     "en": "27eb613b70",
     "tr": "8d06a4c321"
   },
-  "ar|missions/l2/roman.json|events.3.note": {
+  "ar|missions/l2/roman.json|events.phasing-1.note": {
     "why": "\"1 h 23 min\" is \"ساعة و23 دقيقة\" (an hour and 23 minutes): the one is the word \"ساعة\"",
     "en": "9fe391e853",
     "tr": "03bf08fa7c"
   },
-  "ar|missions/l2/spektr-rg.json|events.2.note": {
+  "ar|missions/l2/spektr-rg.json|events.launch-3.note": {
     "why": "Arabic writes \"1 h 37 min\" as the noun ساعة (an hour) with no digit: \"ساعة و37 دقيقة\"; the 1 is carried by the word, as in the reviewed Roman and Gaia overlays",
     "en": "dc08dc3953",
     "tr": "a0d241e90a"
@@ -24,12 +24,12 @@
     "en": "061c8546bb",
     "tr": "c0b50704f2"
   },
-  "ar|missions/mars/escapade.json|events.0.note": {
+  "ar|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "7e38a3db58"
   },
-  "ar|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "ar|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "4419eb37de"
@@ -109,12 +109,17 @@
     "en": "15282e3d0f",
     "tr": "48b129496a"
   },
+  "de|missions/bennu/osiris-rex.json|events.tli-or-tmi-1.description": {
+    "why": "'1 year later' is written as 'a year later' in words; the time is the same.",
+    "en": "74cf8c838b",
+    "tr": "910fcca865"
+  },
   "de|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",
     "tr": "0634054bb2"
   },
-  "de|missions/mars/escapade.json|events.0.note": {
+  "de|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "438776f779"
@@ -124,7 +129,7 @@
     "en": "472062b96c",
     "tr": "843361da4b"
   },
-  "de|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "de|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "428df1e55f"
@@ -134,17 +139,22 @@
     "en": "15282e3d0f",
     "tr": "12d137799a"
   },
+  "es|missions/bennu/osiris-rex.json|events.tli-or-tmi-1.description": {
+    "why": "'1 year later' is written as 'a year later' in words; the time is the same.",
+    "en": "74cf8c838b",
+    "tr": "fe2cc9472c"
+  },
   "es|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",
     "tr": "828539fb1a"
   },
-  "es|missions/mars/escapade.json|events.0.note": {
+  "es|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "b792f8b88c"
   },
-  "es|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "es|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "6c9b14e924"
@@ -169,17 +179,22 @@
     "en": "905db83811",
     "tr": "c16d87ad7d"
   },
+  "fr|missions/bennu/osiris-rex.json|events.tli-or-tmi-1.description": {
+    "why": "'1 year later' is written as 'a year later' in words; the time is the same.",
+    "en": "74cf8c838b",
+    "tr": "f97778086f"
+  },
   "fr|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",
     "tr": "66d00d038a"
   },
-  "fr|missions/mars/escapade.json|events.0.note": {
+  "fr|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "9af4061987"
   },
-  "fr|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "fr|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "78686de699"
@@ -199,12 +214,12 @@
     "en": "061c8546bb",
     "tr": "e2ac647ac5"
   },
-  "hi|missions/mars/escapade.json|events.0.note": {
+  "hi|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "c70507494b"
   },
-  "hi|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "hi|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "17415a5813"
@@ -214,17 +229,22 @@
     "en": "15282e3d0f",
     "tr": "5838cd3ac4"
   },
+  "it|missions/bennu/osiris-rex.json|events.tli-or-tmi-1.description": {
+    "why": "'1 year later' is written as 'a year later' in words; the time is the same.",
+    "en": "74cf8c838b",
+    "tr": "4704f25bd6"
+  },
   "it|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",
     "tr": "55e8c7a18b"
   },
-  "it|missions/mars/escapade.json|events.0.note": {
+  "it|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "cec966390c"
   },
-  "it|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "it|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "2e2273a992"
@@ -249,7 +269,7 @@
     "en": "061c8546bb",
     "tr": "6b40869b50"
   },
-  "ja|missions/mars/escapade.json|events.0.note": {
+  "ja|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "e3f27c6fca"
@@ -259,12 +279,12 @@
     "en": "6c803b1cfa",
     "tr": "c502f9e7e7"
   },
-  "ja|missions/mars/mmx.json|events.0.note": {
+  "ja|missions/mars/mmx.json|events.launch.note": {
     "why": "Japan-time date: 19 October 2026 UTC is 20 October JST; the Japanese text says 20 October (日本時間)",
     "en": "e3de9ddd9f",
     "tr": "befb076c0f"
   },
-  "ja|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "ja|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "72919150c6"
@@ -304,12 +324,17 @@
     "en": "061c8546bb",
     "tr": "7319a0e48b"
   },
-  "ko|missions/mars/escapade.json|events.0.note": {
+  "ko|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "3a86763604"
   },
-  "ko|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "ko|missions/moon/apollo11.json|events.tcm.description": {
+    "why": "The check reads 'MCC-2만' (only MCC-2) as 2만 = 20,000; the text has MCC-2 and the 4 planned MCCs as in the English.",
+    "en": "c70a96ca72",
+    "tr": "3c6fa5d757"
+  },
+  "ko|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "cff09da637"
@@ -344,17 +369,22 @@
     "en": "45a320259b",
     "tr": "ba24505e0f"
   },
+  "nl|missions/bennu/osiris-rex.json|events.tli-or-tmi-1.description": {
+    "why": "'1 year later' is written as 'a year later' in words; the time is the same.",
+    "en": "74cf8c838b",
+    "tr": "0c7042d3ff"
+  },
   "nl|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",
     "tr": "2e9c7aa43d"
   },
-  "nl|missions/mars/escapade.json|events.0.note": {
+  "nl|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "0e7853afe5"
   },
-  "nl|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "nl|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "b246f58919"
@@ -374,12 +404,12 @@
     "en": "061c8546bb",
     "tr": "e167c7e6c8"
   },
-  "pt-BR|missions/mars/escapade.json|events.0.note": {
+  "pt-BR|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "8035ac222d"
   },
-  "pt-BR|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "pt-BR|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "46bcaec813"
@@ -399,12 +429,17 @@
     "en": "061c8546bb",
     "tr": "d3f18d844e"
   },
-  "ru|missions/mars/escapade.json|events.0.note": {
+  "ru|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "f8230ec521"
   },
-  "ru|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "ru|missions/mercury/mariner10.json|events.tcm-1.description": {
+    "why": "5:08 p.m. PST is written 17:08 on the 24-hour clock; the time is the same.",
+    "en": "6280eda491",
+    "tr": "583619ff22"
+  },
+  "ru|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "08dd2c21b9"
@@ -419,17 +454,22 @@
     "en": "889e695fb0",
     "tr": "21bcacfb8f"
   },
+  "sr-Cyrl|missions/bennu/osiris-rex.json|events.tli-or-tmi-1.description": {
+    "why": "'1 year later' is written as 'a year later' in words; the time is the same.",
+    "en": "74cf8c838b",
+    "tr": "25e6920646"
+  },
   "sr-Cyrl|missions/mars/escapade.json|description": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "061c8546bb",
     "tr": "fc88201b99"
   },
-  "sr-Cyrl|missions/mars/escapade.json|events.0.note": {
+  "sr-Cyrl|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "6fe4fc52c6"
   },
-  "sr-Cyrl|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "sr-Cyrl|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "381c3bec34"
@@ -449,12 +489,12 @@
     "en": "061c8546bb",
     "tr": "fa2f5268db"
   },
-  "zh-CN|missions/mars/escapade.json|events.0.note": {
+  "zh-CN|missions/mars/escapade.json|events.launch.note": {
     "why": "Launch time 3:55 pm EST is written 15:55 EST in a 24-hour locale (3 + pm = 15); same instant, 20:55 UTC unchanged. Where listed, an extra date token is the same '7 and 9 September 2027' written as a date (ja/ko/zh-CN 9月7日と9日).",
     "en": "d1fb89f213",
     "tr": "b49c77cd2e"
   },
-  "zh-CN|missions/sun/falcon-heavy-demo.json|events.0.note": {
+  "zh-CN|missions/sun/falcon-heavy-demo.json|events.launch.note": {
     "why": "Planned window 1:30-4:00 pm EST (SpaceX press kit) is written 13:30-16:00 EST in a 24-hour locale (1:30 + pm = 13:30, 4:00 + pm = 16:00); same window, the UTC liftoff time 20:45 is unchanged.",
     "en": "e0ee672df1",
     "tr": "3ac934863b"

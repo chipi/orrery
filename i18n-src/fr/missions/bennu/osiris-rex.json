@@ -6,50 +6,47 @@
   "type": "RETOUR D'ÉCHANTILLON · RÉALISÉE",
   "first": "Plus grand échantillon d'astéroïde jamais rapporté (121,6 g de Bénou, livré à la Terre 2023-09-24)",
   "description": "OSIRIS-REx a réalisé l'une des opérations les plus précises jamais tentées à proximité d'un astéroïde. Lancé 2016-09-08 depuis Cap Canaveral sur un Atlas V 411, il a utilisé une assistance gravitationnelle terrestre en 2017 pour faire pivoter son plan orbital sur l'inclinaison de 6° de Bénou, et a rejoint l'astéroïde carbonacé proche de la Terre de 492 m 2018-12-03. Après un stationnement à ~19 km, il a ensuite atteint une orbite record à 680 m au-dessus de la surface (930 m du centre de l'astéroïde, 2019-06) — l'orbite de vaisseau spatial la plus proche jamais effectuée autour de n'importe quel corps céleste. Il a passé deux ans à cartographier la surface jonchée de rochers de Bénou et à découvrir des éjections de particules actives. 2020-10-20 le bras préleveur Touch-and-Go est descendu sur le site Nightingale, a tiré du gaz N₂ à la surface et a attrapé un panache — s'enfonçant de 50 cm dans une surface de « fluide de tas de décombres ». La capsule de retour d'échantillon a livré 121,6 g de matériau de Bénou à l'Utah 2023-09-24. Le vaisseau spatial lui-même a été immédiatement rebaptisé OSIRIS-APEX, en route vers un rendez-vous avec Apophis en 2029.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 411 depuis Cap Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 depuis Cap Canaveral SLC-41."
     },
-    {
-      "met": 379,
+    "flyby": {
       "label": "ASSISTANCE GRAVITATIONNELLE TERRESTRE",
-      "note": "2017-09-22, 17 237 km au-dessus de l'Antarctique — fait pivoter le plan orbital sur l'inclinaison de 6° de Bénou.",
-      "type": "info"
+      "note": "2017-09-22, 17 237 km au-dessus de l'Antarctique — fait pivoter le plan orbital sur l'inclinaison de 6° de Bénou."
     },
-    {
-      "met": 816,
-      "label": "RENDEZ-VOUS AVEC BENNU",
-      "note": "Arrive à Bénou ; maintien à poste à ~19 km, puis resserrement progressif jusqu'à une orbite record à 680 m au-dessus de la surface (930 m du centre de l'astéroïde, 2019-06) — l'orbite d'engin spatial la plus proche jamais réalisée autour d'un corps céleste.",
-      "type": "info"
-    },
-    {
-      "met": 1503,
-      "label": "PRÉLÈVEMENT D'ÉCHANTILLON TAG",
-      "note": "2020-10-20. Le bras Touch-and-Go s'enfonce de 50 cm dans la surface du tas de décombres ; prélève 121,6 g.",
-      "type": "info"
-    },
-    {
-      "met": 1705,
-      "label": "DÉPART DE BENNU",
-      "note": "2021-05-10. Croisière de 2,5 ans vers la Terre.",
-      "type": "nominal"
-    },
-    {
-      "met": 2572,
-      "label": "RETOUR D'ÉCHANTILLON",
-      "note": "2023-09-24. La SRC se pose en parachute dans l'Utah Test and Training Range ; le vaisseau spatial devient OSIRIS-APEX.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 700,
+    "tcm": {
       "label": "Manœuvre d'approche",
       "description": "Premier allumage de la phase d'approche. Il ralentit OSIRIS-REx pour égaler la vitesse héliocentrique de Bennu en vue du rendez-vous."
+    },
+    "arrival": {
+      "label": "RENDEZ-VOUS AVEC BENNU",
+      "note": "Arrive à Bénou ; maintien à poste à ~19 km, puis resserrement progressif jusqu'à une orbite record à 680 m au-dessus de la surface (930 m du centre de l'astéroïde, 2019-06) — l'orbite d'engin spatial la plus proche jamais réalisée autour d'un corps céleste."
+    },
+    "edl-or-oi-2": {
+      "label": "PRÉLÈVEMENT D'ÉCHANTILLON TAG",
+      "note": "2020-10-20. Le bras Touch-and-Go s'enfonce de 50 cm dans la surface du tas de décombres ; prélève 121,6 g."
+    },
+    "tli-or-tmi-2": {
+      "label": "DÉPART DE BENNU",
+      "note": "2021-05-10. Croisière de 2,5 ans vers la Terre."
+    },
+    "earth-return": {
+      "label": "RETOUR D'ÉCHANTILLON",
+      "note": "2023-09-24. La SRC se pose en parachute dans l'Utah Test and Training Range ; le vaisseau spatial devient OSIRIS-APEX."
+    },
+    "tli-or-tmi-1": {
+      "label": "Injection trans-astéroïde",
+      "description": "L'allumage de l'étage supérieur Centaur place OSIRIS-REx sur une trajectoire héliocentrique préréglée pour bénéficier, un an plus tard, d'une assistance gravitationnelle terrestre, afin d'obtenir l'énergie nécessaire pour correspondre à l'inclinaison de Bennu."
+    },
+    "edl-or-oi-1": {
+      "label": "Insertion en orbite autour de Bennu",
+      "description": "La séquence d'allumages d'approche place OSIRIS-REx sur une orbite de circumnavigation de 1,4 km — la plus proche jamais atteinte par un engin spatial autour d'un corps céleste. Pendant environ deux ans et demi, la sonde a cartographié Bennu, en dressant une carte de sa surface couverte de blocs rocheux avec un détail sans précédent. Elle a découvert des éjections actives de particules à partir de l'astéroïde — une catégorie de comportement jusqu'alors inconnue."
+    },
+    "descent-start": {
+      "label": "Contact de l'échantillonnage sur Bennu (TAG)",
+      "description": "2020-10-20 22:08 UTC (18:08 EDT). Après avoir quitté l'orbite d'environ 770 m à 17 h 50 UTC, ainsi que les allumages Checkpoint et Matchpoint, la tête d'échantillonnage touche Nightingale pendant environ 6 secondes, déclenche son jet d'azote, puis s'éloigne."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur (Atlas V 411)"
 }

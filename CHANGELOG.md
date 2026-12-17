@@ -10,6 +10,125 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
+## [0.9.14] — 2026-12-17
+
+Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106.
+
+### Added
+
+- **/fly: Galileo's Shoemaker-Levy 9 beat draws the impacts** on Jupiter's southern hemisphere:
+  21 fireballs (NASA SVS 3636, "at least 21 discernable fragments"), each fading into a dark scar.
+- **/fly: Enceladus' moon pass draws the south-pole plume** Cassini's beat names.
+- **/fly: Galileo's probe and Huygens leave their craft at the release beat**, drift off and stay
+  gone for the rest of the film (shown again when scrubbed back).
+- **/fly: 67P and Arrokoth have two lobes and a neck; Ryugu and Bennu an equatorial ridge** (ESA,
+  NASA), instead of one stretched rock for every small body.
+- **Sourced events for Shenzhou 5, STS-1 and Challenger** (11, in 14 locales): Shenzhou 5's orbit
+  insertion, module separation, retrofire and entry; STS-1's OMS-2, payload bay doors and
+  deorbit; Challenger's smoke puff, first flame, tank breach and "go at throttle up" (Rogers
+  Commission, NASA).
+
+### Changed
+
+- **/fly: the CAPCOM wall** (UXD-059) replaces the events ticker, the communications panel and
+  the anomaly monitor: an LED clock (MET, UTC from the real launch time, the next event's number
+  and countdown), a flight map with the events numbered on the path, and the whole numbered
+  flight plan. It shows over the cruise and the coast; on a phone the EVENTS tab is now CAP, as the desktop chip, and the coast act keeps HUD and CAP above the film.
+  The HUD's NEXT row counts down (`T−003:07`) instead of `T+2d`.
+- **Mission events are one list** (ADR-107): `flight.events` in the base record holds every event
+  (1,139 in 174 missions) with an id, `time_precision`, `kind`, `severity` and, for 55, a source;
+  each locale's overlay keys its text by id. The overlays' `events[]` / `flight_events[]` and the
+  merge by MET are gone. Editorial moments are the new `note` kind: on the CAPCOM wall, not on the
+  scene. Apollo 11's touchdown and powered descent are now two events, not one dropped as a
+  duplicate. 1,579 event texts that showed English in a locale are translated. A new or edited
+  event needs a `source` (validate-data; the migrated ones are in a shrink-only baseline).
+- **The CAPCOM wall's UTC column follows each event's precision** (ADR-107): the time to the minute,
+  `≈19:00` for an hour, the date alone for a day, "—" without a launch instant. A pre-launch event
+  prints T−: Gemini 6A's pad shutdown is now at T−070:43 (12 December 1965, 14:54 UTC, NASA), not at
+  the launch.
+- **/fly: the play bar numbers the events as the CAPCOM wall does** (operator 2026-12-16): one pip
+  per event of the one list, close ones grouped ("4–6"), NEXT ringed, a note hollow; ascent and
+  descent beats and flight-director stages stay as faint ticks. A note shows its text in a caption
+  as the film passes it, or on a click on its pip. On desktop HUD, CAP and 2D sit in the play bar,
+  above the launch and coast films that covered them at the top right.
+- **The CAPCOM wall's map keeps its numbered marks readable**: a group is a pill fitted to its
+  numbers instead of a disc that grew with them (Rosetta's covered half the map), groups merge until
+  none overlap, and no mark is drawn off the map's edge (Cassini, Dawn). Checked on 13 missions.
+- **/fly: Parker Solar Probe and Solar Orbiter fly on to their last event** (Parker's 22nd
+  perihelion, 2024-12-24; Solar Orbiter's first polar imaging, 2026-02-18) on JPL Horizons paths,
+  instead of stopping at their first perihelion with four events "after the film".
+- **The Lab's flight maps draw filled craft silhouettes in the filmstrip** (Saturn V roll pattern,
+  gold Kapton on the LM, a probe with its dish and wings, an aeroshell), and Get to Mars no longer
+  stacks ORBIT INSERTION on MARS or TRANS-MARS INJECTION on its path. A label above its dot takes
+  its leader under its last line.
+- **/fly: the coast HUD's (i) chips take a click again.**
+- **/fly: a quick SKIP holds the film until the cruise has linked its shaders**, so no program
+  links in view after it.
+- **/fly: the Moon cruise no longer rebuilds its trajectory tubes every frame** (Apollo 11, phone
+  profile: script 23.8-37.1 ms a frame, now 8.7-13.7).
+- **/fly: the descent's ground texture is computed in a Web Worker.**
+- **3D scenes: canvases that only feed a texture stay in CPU memory** (`TEXTURE_2D`). Phone
+  profile, worst frame: Apollo 11's descent opening 450-483 ms, now 167-250; STS-1's launch
+  1,083-1,100 ms, now 700-983.
+- **/fly: the launch is prepared while the opening screen waits** (its data, ascent and launcher
+  model). STS-1, phone profile: the launch's worst opening frame 633-750 ms, now 400-417.
+- **/fly: Vega 1's balloon and Voyager 1's narrow-angle camera link their shaders with the cruise**,
+  not when the film reaches them.
+- **/fly: the moon-pass view links its shaders with the cruise**: built at its beat, it linked
+  5-8 programs in view (Cassini at Enceladus, Galileo at Io, Juno at Europa, Rosetta at 67P); now
+  0. Every act opening and the other beats measured 0 already.
+- **3D scenes on a software renderer (SwiftShader, llvmpipe) do not multisample** unless a tier
+  is chosen: /explore's multisampled scene target (0.9.12) drew 10 fps there, 30 without. It was
+  why the /explore e2e tests ran about 1.5x longer since 0.9.12.
+
+### Fixed
+
+- **/fly launch on a phone:** scrubbed back from the cruise with a panel open, the launch showed
+  the desktop HUD (dossier, telemetry and flight plan on each other); a phone keeps the compact
+  frame.
+- **/fly coast:** the coast's HUD chip sat under the play bar and could not be pressed.
+- **/fly descent on a phone:** the touchdown caption no longer covers the readout strip, and a
+  descent entered with the panels open keeps the compact layout (the title ran into the clock, the
+  dossier over the RETRO chip).
+- **/fly: the launch instant is resolved when a mission is applied**, not only when its launch
+  starts, and is cleared when the next mission is applied (it was kept from the previous one).
+- **Translations: a UI message whose `{placeholder}` was translated is refused**
+  (`translate-quality.mjs`); the check found seven in this release's new strings.
+- **Image-based lighting on every 3D scene after the first:** the environment map was shared
+  across WebGL contexts, so each /fly act after the cruise drew with none. High and cinematic
+  quality only.
+- **/fly HUD: the ETA is the day of the ARRIVAL beside it**, not the film's end (Parker read
+  ARRIVAL 2018-11-05 beside its 22nd perihelion's day).
+- **/fly: a beat card's date counts its MET from the launch instant**: Cassini's Huygens release
+  read 2004-12-24, the day before.
+- **/fly: Rosetta's wake-up frames the craft** (it was a speck 10 million km from 67P), and its
+  third Earth pass shows the lit side it flew over (ESA), not a night disc.
+- **/fly: the comet tail's sheath glows and fades** instead of drawing a grey band with hard edges.
+- **Lab flight maps: labels clear the Sun's label, their dots and each other's leaders** (Plan a
+  deep-space mission, Leave the solar system, Apollo).
+- **Mission data corrected from the sources**: Hayabusa2's first surface images came from two
+  MINERVA-II1 rovers, not three (JAXA); Dawn's Ceres capture at 12:39 UTC (JPL); JUICE's Moon and
+  Earth passes at 750 and 6,840 km (ESA); Vega 1's balloon 46.5 hours; Vega 2 names the Soviet
+  Intercosmos; Apollo 11's touchdown at 102:45:39.9 GET, after the descent start (NASA SP-4029).
+- **STS-1 flew 36 orbits** (NASA history), not 37 revolutions, in all 14 languages.
+- **/fly: a flight's own sourced event replaces its launcher profile's beat**: the Shuttle profile
+  is STS-68's (OMS-2 at T+35), so STS-1 showed it beside its own OMS-2 at T+44 (its mission
+  report); the launch HUD and the play bar now show STS-1's.
+- **/fly: CAP is disabled in the acts with no CAPCOM wall** (the opening, launch, descent and
+  recovery): it read pressed there and opened nothing.
+- **The CAPCOM wall's map is framed to the flight**: Giotto's and the Vegas' flights sat on the
+  Sun at the centre of a map out to Halley's orbit; Voyager 1's ARRIVAL ring touched the top edge.
+- **/fly: the play bar's event numbers are 11 px**, the type floor (they were 10).
+
+### Security
+
+- **vite 8.1.7** for GHSA-p4f5-76q4-ffq7 (critical: a network-exposed dev server permits remote
+  code execution); the pin was 8.1.6.
+
+### Docs
+
+- **ADR-106:** no shader program links while a /fly scene is in view (closes RFC-042).
+
 ## [0.9.13] — 2026-12-12
 
 A release about the films and the figures. /fly's iconic missions stop at their great moments,

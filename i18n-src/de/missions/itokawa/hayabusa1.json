@@ -6,55 +6,47 @@
   "type": "PROBENRÜCKKEHR · GEFLOGEN",
   "first": "Erste jemals zur Erde zurückgebrachte Asteroidenprobe (~1.500 Körner Itokawa-Staub, weniger als ein Milligramm gesamt)",
   "description": "JAXAs Hayabusa (Japanisch für „Falke\") führte die heroischste Rettungsmission in der Raumfahrtgeschichte durch. Gestartet 2003-05-09 auf einer M-V-5 mit vier μ10-Ionentriebwerken — den ersten je geflogenen Mikrowellen-Ionentriebwerken. Kam am 2005-09-12 beim 540×270×210-m-Trümmerhaufen-Asteroiden 25143 Itokawa an. Zwei Landungen (2005-11-20 + 25), beide mit Ausfällen der Probensammel-Projektile, aber Regolith wurde trotzdem ins Sammelhorn gewirbelt. Dann lähmte ein Hydrazin-Leck die Lageregelung, zwei von drei Reaktionsrädern fielen aus, die Kommunikation brach für sieben Wochen ab, das Rückkehrfenster zur Erde verschob sich um drei Jahre. Ingenieure setzten ein funktionierendes Ionentriebwerk aus den überlebenden Hälften zweier beschädigter Triebwerke zusammen und brachten Hayabusa zur Erde zurück. Die Probenkapsel, die am 2010-06-13 bei Woomera AUS geborgen wurde, enthielt ~1.500 Körner Itokawa-Staub (weniger als ein Milligramm gesamt) — was die S-Typ-Zusammensetzung des Asteroiden und die Trümmerhaufen-Struktur bestätigte und bewies, dass Asteroidenprobenrückkehr möglich ist.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "M-V-5 vom Raumfahrtzentrum Uchinoura.",
-      "type": "nominal"
+      "note": "M-V-5 vom Raumfahrtzentrum Uchinoura."
     },
-    {
-      "met": 376,
+    "flyby": {
       "label": "ERDE-SWING-BY",
-      "note": "2004-05-19.",
-      "type": "info"
+      "note": "2004-05-19."
     },
-    {
-      "met": 857,
+    "arrival": {
       "label": "ITOKAWA-ANKUNFT",
-      "note": "2005-09-12. Stationsposten in 20-km-Gateposition.",
-      "type": "info"
+      "note": "2005-09-12. Stationsposten in 20-km-Gateposition."
     },
-    {
-      "met": 925.67,
+    "edl-or-oi": {
       "label": "LANDUNGEN",
-      "note": "Zwei Oberflächenkontakte 2005-11-20 + 25. Probensammel-Projektile zünden nicht auf Kommando.",
-      "type": "warning"
+      "note": "Zwei Oberflächenkontakte 2005-11-20 + 25. Probensammel-Projektile zünden nicht auf Kommando."
     },
-    {
-      "met": 944,
+    "anomaly": {
       "label": "RETTUNGSVERSUCH",
-      "note": "Hydrazin-Leck, 2 Reaktionsräder defekt, Kommunikation 7 Wochen unterbrochen.",
-      "type": "warning"
+      "note": "Hydrazin-Leck, 2 Reaktionsräder defekt, Kommunikation 7 Wochen unterbrochen."
     },
-    {
-      "met": 1447,
+    "tli-or-tmi-2": {
       "label": "RÜCKFLUG BEGINNT",
-      "note": "2007-04-25. Hayabusa beginnt den vollen Rückflug mit Ionenantrieb, gesteuert mit dem letzten Reaktionsrad, Xenon-Kaltgasdüsen und dem Druck des Sonnenlichts; die Ankunft an der Erde verschiebt sich von 2007 auf 2010.",
-      "type": "nominal"
+      "note": "2007-04-25. Hayabusa beginnt den vollen Rückflug mit Ionenantrieb, gesteuert mit dem letzten Reaktionsrad, Xenon-Kaltgasdüsen und dem Druck des Sonnenlichts; die Ankunft an der Erde verschiebt sich von 2007 auf 2010."
     },
-    {
-      "met": 1900,
+    "tcm": {
       "label": "IONENTRIEBWERK-FRANKENSTEIN",
-      "note": "Ein funktionierendes Triebwerk aus überlebenden Hälften zweier beschädigter Triebwerke zusammengesetzt.",
-      "type": "info"
+      "note": "Ein funktionierendes Triebwerk aus überlebenden Hälften zweier beschädigter Triebwerke zusammengesetzt."
     },
-    {
-      "met": 2592,
+    "earth-return": {
       "label": "PROBENRÜCKKEHR",
-      "note": "2010-06-13. ~1.500 Körner Itokawa-Staub (weniger als ein Milligramm gesamt) bei Woomera geborgen. Erste jemals zurückgebrachte Asteroidenprobe.",
-      "type": "info"
+      "note": "2010-06-13. ~1.500 Körner Itokawa-Staub (weniger als ein Milligramm gesamt) bei Woomera geborgen. Erste jemals zurückgebrachte Asteroidenprobe."
+    },
+    "tli-or-tmi-1": {
+      "label": "Transfer zum Asteroiden",
+      "description": "Die vierte Stufe der M-V-5 bringt Hayabusa auf eine heliozentrische Flugbahn zum Asteroiden Itokawa."
+    },
+    "descent-start": {
+      "label": "Landung auf Itokawa",
+      "description": "2005-11-19 21:10 UTC (20. November, 06:10 JST). Hayabusa fällt die letzten Meter frei, nachdem der Zielmarker bei 54 m abgesetzt wurde, und berührt Itokawa mit etwa 10 cm/s; die Sonde prallt zweimal auf und ruht etwa 30 Minuten auf der Oberfläche. Das Projektil des Probennehmers wurde nicht abgefeuert."
     }
-  ],
+  },
   "vehicle_stage": "vierte Stufe der M-V-5 (KM-V2)"
 }

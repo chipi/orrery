@@ -6,64 +6,47 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Gezamenlijke maanmissie van NASA en het DoD; eerste aanwijzingen voor waterijs aan de maanpolen",
   "description": "Hoofdzakelijk ontworpen als een technologiedemonstrator voor het Strategic Defense Initiative, bracht Clementine 10 weken in maanbaan door en gaf de eerste systematische wereldwijde topografische en multispectrale kaart van de Maan terug. Bistatische radarmetingen aan de maanzuidpool produceerden de eerste verleidelijke hints van waterijs — een omstreden resultaat; Lunar Prospector (waterstof), LCROSS en Chandrayaan-1 vonden later aanwijzingen voor waterijs. De vervolgmissie voor een scheervlucht langs de planetoïde Geographos mislukte toen een stuwraketstoring de drijfstof van het ruimtevaartuig uitputte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Titan II G vanuit Vandenberg Air Force Base.",
-      "type": "nominal"
+      "note": "Titan II G vanuit Vandenberg Air Force Base."
     },
-    {
-      "met": 25,
-      "label": "LOI",
-      "note": "Maanbaan-insertie 1994-02-19.",
-      "type": "nominal"
-    },
-    {
-      "met": 30,
-      "label": "KARTERING BEGINT",
-      "note": "Systematische multispectrale en topografische kartering begint.",
-      "type": "info"
-    },
-    {
-      "met": 95,
-      "label": "VERTREK",
-      "note": "Vertrekt uit maanbaan voor Geographos planetoïde-flyby.",
-      "type": "nominal"
-    },
-    {
-      "met": 100,
-      "label": "STUWRAKETSTORING",
-      "note": "Aan boord stuwraketstoring put drijfstof uit; planetoïde-ontmoeting geannuleerd.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "kicktrap Star-37 van de sonde (Titan II G tot een lage baan om de aarde)",
-  "flight_events": [
-    {
-      "met": 9,
+    "tli-or-tmi": {
       "label": "Injectie richting de maan",
       "description": "1994-02-03, na acht dagen testen in een lage baan om de aarde. De vastebrandstofmotor STAR 37FM bracht Clementine in een fasebaan die twee keer langs de aarde voerde voordat ze de maan bereikte."
     },
-    {
-      "met": 10,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Eerste opruimcorrectie na de injectie richting de maan."
     },
-    {
-      "met": 10.24,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 12.75,
+    "tcm-3": {
       "label": "TCM-3 — laatste voor de intrede in een baan om de maan",
       "description": "Laatste naderingsrichting voor de intrede in een baan om de maan."
     },
-    {
-      "met": 25.05,
+    "arrival": {
+      "label": "LOI",
+      "note": "Maanbaan-insertie 1994-02-19."
+    },
+    "edl-or-oi": {
       "label": "Intrede in een baan om de maan",
       "description": "1994-02-19. Ingevangen in een polaire baan van 415 × 2.940 km. Bracht het maanoppervlak 71 dagen lang in meerdere golflengten in kaart — de eerste wereldwijde multispectrale maankaart met hoge resolutie. Gegevens van een bistatisch radarexperiment werden later (omstreden) uitgelegd als aanwijzing voor waterijs bij de zuidpool van de maan — de ontdekking die LRO en alle latere ijszoekmissies in gang zette."
+    },
+    "mapping-begin": {
+      "label": "KARTERING BEGINT",
+      "note": "Systematische multispectrale en topografische kartering begint."
+    },
+    "departure": {
+      "label": "VERTREK",
+      "note": "Vertrekt uit maanbaan voor Geographos planetoïde-flyby."
+    },
+    "thruster-fail": {
+      "label": "STUWRAKETSTORING",
+      "note": "Aan boord stuwraketstoring put drijfstof uit; planetoïde-ontmoeting geannuleerd."
     }
-  ]
+  },
+  "vehicle_stage": "kicktrap Star-37 van de sonde (Titan II G tot een lage baan om de aarde)"
 }

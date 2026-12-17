@@ -6,59 +6,51 @@
   "type": "RETOUR D'ÉCHANTILLON PHOBOS · ACTIVE",
   "first": "Retour du premier échantillon d'une lune martienne",
   "description": "L'exploration des lunes martiennes est le plan de JAXA pour atterrir sur Phobos, récupérer environ 10 g de régolithe et le ramener à la maison. Les échantillons pourraient résoudre une question longtemps débattue : Phobos et Déimos sont-ils des astéroïdes capturés ou des fragments d'un ancien impact sur Mars lui-même ? La mission comprend également un rover franco-allemand pour la mobilité de surface de Phobos – un modèle opérationnel totalement différent de tout ce que les missions Hayabusa ont réalisé à Itokawa ou Ryugu. Les retards du lanceur H3 de la JAXA ont repoussé le lancement de 2024 à 2026 ; MMX a décollé le 19 octobre 2026 et doit se placer en orbite martienne en août 2027.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Vol 10 du H3 depuis Tanegashima, 19 octobre 2026 — le premier H3 à envoyer une sonde vers une autre planète.",
-      "type": "nominal"
+      "note": "Vol 10 du H3 depuis Tanegashima, 19 octobre 2026 — le premier H3 à envoyer une sonde vers une autre planète."
     },
-    {
-      "met": 286,
-      "label": "INSERTION EN ORBITE DE MARS",
-      "note": "Capture en orbite de Mars ; transfert vers la quasi-orbite de Phobos au cours des mois suivants.",
-      "type": "nominal"
-    },
-    {
-      "met": 986,
-      "label": "DÉPLOIEMENT DU ROVER",
-      "note": "Rover DLR/CNES (~25 kg) lâché sur la surface de Phobos pour des études in situ.",
-      "type": "info"
-    },
-    {
-      "met": 1351,
-      "label": "ÉCHANTILLON DE PHOBOS",
-      "note": "MMX atterrit sur Phobos ; ~10 g de régolithe collecté.",
-      "type": "info"
-    },
-    {
-      "met": 1716,
-      "label": "RETOUR SUR TERRE",
-      "note": "La capsule de rentrée contenant l'échantillon arrive sur Terre vers 2031.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "deuxième étage du H3-24L",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Premier allumage de nettoyage après l'injection vers Mars."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 250,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 275,
+    "tcm-4": {
       "label": "TCM-4 — dernière avant l'insertion en orbite martienne",
       "description": "Visée d'approche finale."
+    },
+    "arrival": {
+      "label": "INSERTION EN ORBITE DE MARS",
+      "note": "Capture en orbite de Mars ; transfert vers la quasi-orbite de Phobos au cours des mois suivants."
+    },
+    "rover-deploy": {
+      "label": "DÉPLOIEMENT DU ROVER",
+      "note": "Rover DLR/CNES (~25 kg) lâché sur la surface de Phobos pour des études in situ."
+    },
+    "phobos-sample": {
+      "label": "ÉCHANTILLON DE PHOBOS",
+      "note": "MMX atterrit sur Phobos ; ~10 g de régolithe collecté."
+    },
+    "earth-return": {
+      "label": "RETOUR SUR TERRE",
+      "note": "La capsule de rentrée contenant l'échantillon arrive sur Terre vers 2031."
+    },
+    "tli-or-tmi": {
+      "label": "Injection vers Mars",
+      "description": "L'étage supérieur H3 a placé MMX sur sa trajectoire de transfert vers Mars ; la JAXA a confirmé la séparation 71 minutes et 13 secondes après le décollage."
+    },
+    "edl-or-oi": {
+      "label": "Collecte d'échantillons sur Phobos",
+      "description": "Prévu en 2030, après l'atterrissage du rover Idefix en 2029. MMX descendra à la surface de Phobos, prélèvera ≥10 g de régolithe à l'aide de ses échantillonneurs par carottage et pneumatiques, puis redécollera. Les échantillons reviendront sur Terre en 2031 — les premiers matériaux provenant d'une lune de Mars, qui devraient permettre de trancher si Phobos est un astéroïde capturé ou les débris d'un impact géant sur Mars."
     }
-  ]
+  },
+  "vehicle_stage": "deuxième étage du H3-24L"
 }

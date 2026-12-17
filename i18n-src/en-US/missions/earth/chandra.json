@@ -6,37 +6,37 @@
   "type": "SHUTTLE-DEPLOYED X-RAY OBSERVATORY · ACTIVE",
   "first": "The Shuttle flight that launched the Chandra X-ray Observatory on an upper stage, commanded by Eileen Collins, the first woman to command a Shuttle mission",
   "description": "STS-93 launched Columbia from pad 39B on 23 July 1999 at 04:31 UTC with the Chandra X-ray Observatory on its Inertial Upper Stage, at 50,162 lb the heaviest payload launched on the Shuttle. Eileen Collins was the first woman to command a Shuttle mission; Steven Hawley, who had deployed Hubble on STS-31, was aboard. Scrubs on 20 and 22 July came first. During the launch a pin broke in main engine 3 and a short hit an electrical bus, yet all three engines ran to cutoff. At 11:47:01 UTC the crew released Chandra and its stage from the tilt table; the stage fired twice, then Chandra's own engine five times to reach its working orbit. Columbia landed at Kennedy Space Center on 27 July. Chandra still operates, reaching 139,000 km above Earth.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Columbia from pad 39B, 23 July 1999, 04:31 UTC, after scrubs on 20 and 22 July.",
-      "type": "nominal"
+      "title": "Launch — Columbia, Collins commanding",
+      "description": "23 July 1999 at 04:31 UTC (204:04:30:59.984 GMT, 12:31 a.m. EDT) from pad 39B, after scrubs on 20 July (hydrogen reading in the aft compartment) and 22 July (weather). Eileen Collins was the first woman to command a Shuttle mission."
     },
-    {
-      "met": 0.0001,
+    "anomaly": {
       "label": "ENGINE LEAK, BUS SHORT",
       "note": "A loose pin broke three hydrogen cooling tubes in engine 3, and a half-second short hit AC bus 1; all three engines ran to cutoff, 16 ft/s short.",
-      "type": "warning"
+      "title": "Engine leak and electrical short at liftoff",
+      "description": "About 5 s after engine start a loose pin in main engine 3 broke three hydrogen cooling tubes; the leak caused an early cutoff and a 16 ft/s underspeed. About 5 s after liftoff a half-second short on AC bus 1 disqualified two engine controllers. All three engines ran to cutoff."
     },
-    {
-      "met": 0.3028,
+    "separation": {
       "label": "CHANDRA DEPLOYED",
       "note": "Released from the tilt table at 11:47:01 UTC, 7 h 16 min into the flight; Columbia backed away 84 s later.",
-      "type": "nominal"
+      "title": "Chandra and its upper stage deployed",
+      "description": "Released at 204:11:47:01 GMT, MET 7 h 16 min, from the tilt table (raised to 29, then 58 degrees per the press kit). Columbia backed away 84 s later and fired the left main engine for 34 s at 12:02 GMT, ending in a 153 by 163 nautical mile orbit."
     },
-    {
-      "met": 0.345,
+    "phasing": {
       "label": "UPPER STAGE FIRES",
       "note": "About an hour after release the first stage fired for 2 min; after a 2 min coast the second stage fired for 2 min, reaching 327 by 72,067 km.",
-      "type": "nominal"
+      "title": "Upper stage fires twice",
+      "description": "About one hour after release the first stage fired for two minutes; after a two-minute coast the second stage fired for two. The pair reached an orbit of 327 by 72,067 km. Chandra's own engine then fired five times to reach its working orbit."
     },
-    {
-      "met": 4.9512,
+    "earth-return": {
       "label": "LANDING",
       "note": "Kennedy Space Center runway 33, 27 July 1999, 03:20:36 UTC.",
-      "type": "nominal"
+      "title": "Landing at Kennedy",
+      "description": "Main gear touched down at 209:03:20:36 GMT, 27 July 1999, on runway 33 of the Shuttle Landing Facility after a deorbit burn at 02:19 GMT; wheels stopped at 03:21:22. Flight duration 4 d 22 h 49 min 36 s."
     }
-  ],
+  },
   "vehicle_stage": "Space Shuttle"
 }

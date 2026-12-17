@@ -12,24 +12,18 @@
   "type": "ORBITE TERRESTRE HABITÉE · RÉALISÉE",
   "first": "Premier vol spatial à plusieurs équipiers — trois cosmonautes dans une capsule dérivée de Vostok",
   "description": "Premier vol spatial à trois équipiers de l'histoire. Komarov, Feoktistov et Iegorov volèrent du 1964-10-12 au 1964-10-13 dans une capsule Vostok fortement modifiée (désignée Voskhod / « Lever de soleil »). Les sièges éjectables furent retirés et le système de pression cabine requalifié pour permettre à trois hommes de voler en bras de chemise — victoire propagandiste face aux vols Gemini américains à deux équipiers prévus, mais compromis brutal qui privait l'équipage de toute possibilité d'évacuation au lancement ou à la rentrée. Atterrissage le 1964-10-13 à 07:47 UTC dans le nord du Kazakhstan, à environ 312 km au nord-est de Kostanaï, à l'aide du nouveau système rétrofusée à propergol solide pour atterrissage en douceur, l'éjection au parachute étant impossible. Khrouchtchev fut destitué juste après leur atterrissage ; l'équipage fut accueilli par une nouvelle direction soviétique.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Voskhod 11A57 depuis Baïkonour, site 1, 1964-10-12 07:30 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 depuis Baïkonour, site 1, 1964-10-12 07:30 UTC."
     },
-    {
-      "met": 1.01,
+    "land": {
       "label": "ATTERRISSAGE",
-      "note": "Atterrissage en douceur avec rétrofusée dans le nord du Kazakhstan, à environ 312 km au nord-est de Kostanaï, 1964-10-13 07:47 UTC.",
-      "type": "nominal"
+      "note": "Atterrissage à la rétrofusée au Kazakhstan, 13 octobre 1964 à 07 h 47 UTC."
     },
-    {
-      "met": 1.4,
+    "khrushchev-deposed": {
       "label": "KHRUSHCHEV DESTITUÉ",
-      "note": "Khrouchtchev fut écarté du pouvoir les 13–14 octobre, juste après l'atterrissage.",
-      "type": "info"
+      "note": "Khrouchtchev fut écarté du pouvoir les 13–14 octobre, juste après l'atterrissage."
     }
-  ]
+  }
 }

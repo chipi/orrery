@@ -6,38 +6,31 @@
   "type": "SONDA SIN TRIPULACIÓN · REALIZADA",
   "first": "Primer alunizaje suave en la Luna; primeras fotografías desde la superficie lunar",
   "description": "Tras 11 fracasos soviéticos y 5 misiones Ranger estadounidenses diseñadas únicamente para impactar, Luna 9 se convirtió en la primera nave espacial en realizar un alunizaje suave en otro mundo. Nueve imágenes —incluyendo cinco panorámicas— devueltas en siete sesiones de radio (8 h 5 min en total) a lo largo de tres días zanjaron un largo debate científico: la superficie de la Luna era sólida, no un mar de polvo lo suficientemente profundo para tragarse una sonda. La misión duró 3 días hasta el agotamiento de la batería. En cuestión de meses, todas las misiones lunares posteriores adoptaron el alunizaje suave como estándar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Molniya-M desde Baikonur el 31-01-1966.",
-      "type": "nominal"
+      "note": "Molniya-M desde Baikonur el 31-01-1966."
     },
-    {
-      "met": 3,
-      "label": "TOMA DE CONTACTO",
-      "note": "Alunizaje suave en Oceanus Procellarum el 1966-02-03 a las 18:45 UTC. Primer alunizaje suave en otro mundo.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.01,
-      "label": "PRIMERAS IMÁGENES",
-      "note": "Nueve imágenes incluyendo cinco panorámicas, devueltas en siete sesiones de transmisión (8 h 5 min en total) a lo largo de tres días.",
-      "type": "info"
-    },
-    {
-      "met": 6,
-      "label": "PÉRDIDA DE SEÑAL",
-      "note": "Batería agotada; transmisión final el 1966-02-06.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "etapa superior Block-L del Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "Corrección de trayectoria",
       "description": "Retoque de la trayectoria a mitad del crucero."
+    },
+    "arrival": {
+      "label": "TOMA DE CONTACTO",
+      "note": "Alunizaje suave en Oceanus Procellarum el 1966-02-03 a las 18:45 UTC. Primer alunizaje suave en otro mundo."
+    },
+    "edl-or-oi": {
+      "label": "PRIMERAS IMÁGENES",
+      "note": "Nueve imágenes incluyendo cinco panorámicas, devueltas en siete sesiones de transmisión (8 h 5 min en total) a lo largo de tres días."
+    },
+    "signal-loss": {
+      "label": "PÉRDIDA DE SEÑAL",
+      "note": "Batería agotada; transmisión final el 1966-02-06."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección translunar",
+      "description": "El encendido de la etapa superior Molniya-M envía a Luna 9 por una trayectoria de descenso directo de 3 días."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Block-L del Molniya-M"
 }

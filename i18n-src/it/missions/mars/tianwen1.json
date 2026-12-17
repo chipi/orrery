@@ -6,53 +6,43 @@
   "type": "ORBITER · LANDER · ROVER · ATTIVA",
   "first": "Prima missione a riuscire a trasportare orbiter, lander e rover su Marte in un unico lancio",
   "description": "La prima missione cinese su Marte è stata la prima a riuscire, in un solo lancio, in ciò che prima aveva tentato solo la sovietica Mars 3 nel 1971: inserimento in orbita, ingresso atmosferico, atterraggio morbido e dispiegamento del rover. Il rover Zhurong ha operato per 347 sol (358 giorni terrestri) a Utopia Planitia, percorrendo 1,9 km, prima di entrare in ibernazione programmata nel maggio 2022; da allora non si è più risvegliato (probabilmente a causa della polvere accumulata sui pannelli solari). L'orbiter resta attivo: mappa il pianeta ad alta risoluzione e fa da ripetitore per i mezzi a terra.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Long March 5 da Wenchang — il primo lancio interplanetario della Cina, su un razzo pesante.",
-      "type": "nominal"
+      "note": "Long March 5 da Wenchang — il primo lancio interplanetario della Cina, su un razzo pesante."
     },
-    {
-      "met": 202,
-      "label": "INSERIMENTO NELL'ORBITA DI MARTE",
-      "note": "L'accensione del motore inserisce la navicella spaziale in orbita attorno a Marte.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "ATTERRAGGIO DI ZHURONG",
-      "note": "Il lander/rover scende su Utopia Planitia il 2021-05-14; Zhurong esce dalla rampa il 2021-05-22.",
-      "type": "nominal"
-    },
-    {
-      "met": 651,
-      "label": "IBERNAZIONE DI ZHURONG",
-      "note": "Il rover entra in letargo programmato nel 2022-05; l'orbiter continua le operazioni.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore YZ-1 del Long March 5",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Prima accensione di pulizia dopo l'immissione verso Marte."
     },
-    {
-      "met": 46.46,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 100,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — ultima accensione prima dell'inserimento in orbita marziana",
       "description": "Puntamento finale di avvicinamento per l'inserimento in orbita marziana."
+    },
+    "arrival": {
+      "label": "INSERIMENTO NELL'ORBITA DI MARTE",
+      "note": "L'accensione del motore inserisce la navicella spaziale in orbita attorno a Marte."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRAGGIO DI ZHURONG",
+      "note": "Il lander/rover scende su Utopia Planitia il 2021-05-14; Zhurong esce dalla rampa il 2021-05-22."
+    },
+    "zhurong-hibernation": {
+      "label": "IBERNAZIONE DI ZHURONG",
+      "note": "Il rover entra in letargo programmato nel 2022-05; l'orbiter continua le operazioni."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione dello stadio superiore Long March 5 YZ-1 immette Tianwen-1 su una traiettoria di trasferimento verso Marte della durata di 7 mesi."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore YZ-1 del Long March 5"
 }

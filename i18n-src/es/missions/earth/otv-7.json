@@ -5,25 +5,19 @@
   "delta_v": "~9,4 km/s (LEO)",
   "type": "VEHÍCULO ESPACIAL NO TRIPULADO · REALIZADA",
   "first": "USA-349 / USSF-52 — 434 días en órbita, Base de la Fuerza Espacial Vandenberg",
-  "description": "Séptimo vuelo del X-37B — primero a una órbita altamente elíptica (HEO) y primero lanzado en un Falcon Heavy. Lanzado el 2023-12-29 a las 01:07 UTC desde KSC LC-39A; los dos propulsores laterales fueron recuperados en LZ-1 / LZ-2, y el núcleo central se consumió para aportar la energía de inserción en HEO. La trayectoria HEO llevó al OTV a aproximadamente la altitud del cinturón GEO en el apogeo. Maniobras de aerofrenado en octubre de 2024 redujeron su órbita antes de la desorbitación de marzo de 2025 (la USSF publicó una actualización sobre las maniobras, un giro deliberado hacia la transparencia respecto a los vuelos clasificados anteriores). Aterrizó en la Base Espacial Vandenberg el 2025-03-07 a las 07:22 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "description": "Séptimo vuelo del X-37B: el primero en una órbita muy elíptica (HEO) y el primero lanzado en un Falcon Heavy. Despegó el 29/12/2023 a las 01:07 UTC desde el LC-39A del KSC; los dos propulsores laterales se recuperaron en LZ-1 / LZ-2, y el núcleo central se desechó para aportar la energía necesaria para la inserción en la órbita HEO. Su apogeo, de unos 38 800 km según el seguimiento de aficionados, se encontraba a unos 3000 km por encima del cinturón geoestacionario. En octubre de 2024 comenzó a realizar frenado atmosférico (aerobraking) para reducir su órbita antes de la desorbitación de marzo de 2025; la Fuerza Espacial de los Estados Unidos anunció las maniobras, un cambio respecto a los vuelos clasificados anteriores. Aterrizó en la base de la Fuerza Espacial Vandenberg el 07/03/2025 a las 07:22 UTC.",
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Falcon Heavy desde KSC LC-39A, 2023-12-29.",
-      "type": "nominal"
+      "note": "Falcon Heavy desde KSC LC-39A, 2023-12-29."
     },
-    {
-      "met": 217,
+    "on-orbit-ops": {
       "label": "OPERACIONES EN ÓRBITA",
-      "note": "Apogeo HEO ~38 800 km × ~320 km (primer vuelo OTV en órbita altamente elíptica); operaciones de carga útil clasificadas.",
-      "type": "info"
+      "note": "Una órbita muy elíptica, de unos 38 800 km × 320 km según el seguimiento de aficionados (no publicado), la primera para un OTV; operaciones de carga útil clasificadas."
     },
-    {
-      "met": 434,
+    "landing": {
       "label": "ATERRIZAJE",
-      "note": "Aterrizaje autónomo en pista en la Base de la Fuerza Espacial Vandenberg, 2025-03-07.",
-      "type": "nominal"
+      "note": "Aterrizaje autónomo en pista en la Base de la Fuerza Espacial Vandenberg, 2025-03-07."
     }
-  ]
+  }
 }

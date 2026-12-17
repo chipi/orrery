@@ -59,16 +59,18 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Atlas V 401",
-        "description": "Cape Canaveral, 2005-08-12, 11:43 UT."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 210,
-        "type": "arrival",
-        "label": "Mars orbit insertion",
-        "description": "2006-03-10. A 1641 second burn reduced the speed and put MRO into a 400 x 35,000 km polar capture orbit; six months of aerobraking then lowered it to 255 x 320 km."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ],
     "interplanetary_profile": {

@@ -9,18 +9,30 @@
   "type": "VOL ORBITAL HABITÉ · RÉALISÉ",
   "first": "Le premier vol spatial habité de la Chine, effectué par Yang Liwei",
   "description": "Shenzhou 5 était le premier vol spatial habité de la Chine. Yang Liwei, lieutenant-colonel de 38 ans et ancien pilote de chasse, a décollé seul sur un Long March 2F depuis Jiuquan le 2003-10-15 à 09:00, heure normale de la Chine. Il a fait 14 fois le tour de la Terre , sur une orbite circulaire à 343 km à partir de la cinquième orbite, et s'est posé en Mongolie-Intérieure le 2003-10-16 (heure normale de la Chine), après 21 heures et 23 minutes de vol.",
-  "events": [
-    {
-      "met": 0,
-      "label": "DÉCOLLAGE",
-      "note": "Long March 2F depuis Jiuquan à 09:00, heure normale de la Chine, 2003-10-15.",
-      "type": "nominal"
-    },
-    {
-      "met": 0.8908,
-      "label": "ATTERRISSAGE",
-      "note": "Se pose en Mongolie-Intérieure le 2003-10-16 (heure normale de la Chine) après 14 orbites et 21 h 23 min.",
-      "type": "nominal"
-    }
-  ]
+  "events": {
+  "liftoff": {
+    "label": "DÉCOLLAGE",
+    "note": "Long March 2F depuis Jiuquan à 09:00, heure normale de la Chine, 2003-10-15."
+  },
+  "orbit-insert": {
+    "label": "INSERTION EN ORBITE",
+    "note": "À 587 secondes, le vaisseau se sépare de la fusée et entre sur une orbite elliptique inclinée à 42,4°."
+  },
+  "module-separation": {
+    "label": "SÉPARATION DU MODULE",
+    "note": "Le module de rentrée atmosphérique se sépare du module orbital."
+  },
+  "retrofire": {
+    "label": "ALLUMAGE DES RÉTROFUSÉES",
+    "note": "Les rétrofusées s'allument pour ralentir le module de rentrée atmosphérique en vue de sa descente."
+  },
+  "reentry": {
+    "label": "ENTRÉE ATMOSPHÉRIQUE",
+    "note": "Le module entre dans l'atmosphère et les communications sont coupées."
+  },
+  "landing": {
+    "label": "ATTERRISSAGE",
+    "note": "Se pose en Mongolie-Intérieure le 2003-10-16 (heure normale de la Chine) après 14 orbites et 21 h 23 min."
+  }
+}
 }

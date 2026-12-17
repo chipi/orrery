@@ -12,30 +12,22 @@
   "type": "VOLO LIBERO CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo volo spaziale orbitale interamente civile; raccolse 243 M$ per il St. Jude Children's Research Hospital",
   "description": "Jared Isaacman, Sian Proctor, Hayley Arceneaux e Chris Sembroski — il primo volo orbitale con equipaggio composto interamente da persone che non erano astronauti governativi professionisti. Lanciati il 2021-09-16 alle 00:02 UTC dal LC-39A sul Falcon 9 B1062 (terzo volo), a bordo del Crew Dragon Resilience (C207, già volato in Crew-1). Raggiunsero un'orbita circolare a 585 km e 51,6° di inclinazione — l'orbita con equipaggio più alta dalle missioni di servizio di Hubble. Nessun aggancio a stazioni; tre giorni di volo libero, inclusa la prima cupola a bordo (in sostituzione dell'adattatore di aggancio). Ammararono al largo della Florida il 2021-09-18 alle 23:06 UTC. La missione raccolse oltre 243 milioni di dollari per il St. Jude Children's Research Hospital — Arceneaux è una ex paziente di St. Jude e la prima sopravvissuta al cancro in orbita.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Falcon 9 B1062 da LC-39A, 2021-09-16 00:02 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9 B1062 da LC-39A, 2021-09-16 00:02 UTC."
     },
-    {
-      "met": 0.05,
+    "orbit": {
       "label": "ORBITA",
-      "note": "585 km circolare, inclinazione 51,6° — orbita con equipaggio più alta dalla missione di manutenzione dell'Hubble.",
-      "type": "nominal"
+      "note": "585 km circolare, inclinazione 51,6° — orbita con equipaggio più alta dalla missione di manutenzione dell'Hubble."
     },
-    {
-      "met": 1,
+    "cupola-window": {
       "label": "FINESTRA DELLA CUPOLA",
-      "note": "Prima osservazione attraverso la cupola della Crew Dragon (al posto dell'adattatore di aggancio).",
-      "type": "info"
+      "note": "Prima osservazione attraverso la cupola della Crew Dragon (al posto dell'adattatore di aggancio)."
     },
-    {
-      "met": 2.96,
+    "splashdown": {
       "label": "AMMARAGGIO",
-      "note": "Resilience è ammarato al largo della costa della Florida il 2021-09-18 alle 23:06 UTC.",
-      "type": "nominal"
+      "note": "Resilience è ammarato al largo della costa della Florida il 2021-09-18 alle 23:06 UTC."
     }
-  ]
+  }
 }

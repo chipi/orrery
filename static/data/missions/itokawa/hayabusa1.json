@@ -69,64 +69,74 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — M-V-5",
-        "description": "Uchinoura Space Center, 2003-05-09. JAXA's first-of-its-kind sample-return mission to a near-Earth asteroid. Hayabusa (Japanese for 'falcon') carried four μ10 microwave-discharge ion thrusters — the first microwave-discharge ion engines ever flown."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi-1",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-asteroid injection",
-        "description": "M-V-5 fourth stage delivers Hayabusa onto a heliocentric trajectory toward asteroid Itokawa."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "flyby",
         "met_days": 376,
-        "type": "flyby",
-        "label": "Earth gravity assist",
-        "description": "2004-05-19. Earth swingby provides the orbital energy needed to reach Itokawa's higher-eccentricity orbit."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 857,
-        "type": "arrival",
-        "label": "Itokawa station-keeping",
-        "description": "2005-09-12. Hayabusa arrived at 25143 Itokawa — a 540×270×210-m near-Earth asteroid. The body is too small to orbit gravitationally; the spacecraft station-kept at a 20-km gate position and descended for sample attempts."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 925.67,
-        "type": "edl_or_oi",
-        "label": "Itokawa surface operations — sample attempts",
-        "description": "Two touchdowns 2005-11-20 + 2005-11-25. On the first descent the sampling sequence aborted; Hayabusa came down softly, bounced and rested on the surface for about 30 minutes. The second touchdown was planned but the sample-collection projectile failed to fire on command. Both surface contacts kicked up regolith into the collection horn anyway. The team would not know whether material had been captured until the capsule's recovery 5 years later."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "warning"
       },
       {
+        "id": "descent-start",
         "met_days": 925.69,
-        "type": "descent_start",
-        "label": "Itokawa touchdown",
-        "description": "2005-11-19 21:10 UTC (06:10 JST, 20 Nov). Hayabusa free-falls the last metres after the target marker release at 54 m and touches Itokawa at ~10 cm/s, bouncing twice and resting on the surface for about 30 minutes; the sampler projectile did not fire."
+        "time_precision": "hour",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "anomaly",
         "met_days": 944,
-        "type": "anomaly",
-        "label": "Series of failures",
-        "description": "Late 2005. After the second touchdown, a hydrazine leak caused attitude loss and battery depletion. Two of its three reaction wheels had already failed; communications lost for 7 weeks. Earth-return window slipped by 3 years. Engineers eventually re-established contact and devised a recovery plan."
+        "time_precision": "day",
+        "kind": "anomaly",
+        "severity": "warning"
       },
       {
+        "id": "tli-or-tmi-2",
         "met_days": 1447,
-        "type": "tli_or_tmi",
-        "label": "Return cruise begins",
-        "description": "2007-04-25, 14:30 JST. After the late-2005 fuel leak and the seven weeks without contact that followed, JAXA switches Hayabusa to its full-scale return cruise on ion-engine thrust. With two of its three reaction wheels dead, attitude was held by the last wheel, xenon cold-gas jets and sunlight pressure on the solar panels. The missed 2007 Earth-return window put arrival in June 2010."
+        "time_precision": "day",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 1900,
-        "type": "tcm",
-        "label": "Heroic recovery cruise",
-        "description": "2008-2010. One ion engine assembled from the surviving halves of two damaged engines (neutralizer of one + ion source of another), powering Hayabusa back to Earth for sample return. Mission engineers became national heroes in Japan."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "earth-return",
         "met_days": 2592,
-        "type": "earth_return",
-        "label": "Earth sample-return capsule splashdown",
-        "description": "2010-06-13. Sample-return capsule splashed down at Woomera, Australia. The spacecraft itself burned in the atmosphere immediately afterward — the recovery imagery of the capsule descending under parachute while the spacecraft streaked overhead was widely shared. Capsule recovery returned ~1,500 grains of Itokawa dust (sub-milligram total) — the first asteroid sample ever returned to Earth. Confirmed Itokawa's S-type composition and rubble-pile structure."
+        "time_precision": "day",
+        "kind": "earth_return",
+        "severity": "info"
       }
     ],
     "interplanetary_profile": {

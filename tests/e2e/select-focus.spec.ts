@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { contextWalkDone } from './_helpers/explore-walk';
+import { cameraAtRest, contextWalkDone } from './_helpers/explore-walk';
 import { closeDrawer, openControlsDrawer, openDrawerTab } from './_helpers/hud-expand';
 import { waitForHydration } from './_helpers/hydration';
 
@@ -77,7 +77,7 @@ async function settled(page: Page) {
 async function arrivedAt(page: Page) {
   await contextWalkDone(page);
   await expect.poll(async () => (await cam(page)).flying, { timeout: 45_000 }).toBe(false);
-  await page.waitForTimeout(2_500);
+  await cameraAtRest(page);
 }
 
 async function openIndex(page: Page, scale = 'solar-system') {

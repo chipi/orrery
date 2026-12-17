@@ -42,6 +42,9 @@ export interface LaunchPad {
 
 export interface LaunchContext {
   instant: LaunchInstant | null;
+  /** The launch's UTC instant (ms) when the entry is timed to the minute, with or without a pad:
+   *  the CAPCOM wall's clock needs the time, not the place. */
+  utcMs: number | null;
   pad: LaunchPad | null;
   /** The pad model for the launch site at the launch year; null keeps the generic tower. */
   padSpec: PadSpec | null;
@@ -106,7 +109,12 @@ export async function resolveLaunchContext(
     ? { ...profileSite, ...(hint ? { id: hint } : {}) }
     : null;
   if (!q.missionId || q.missionId.startsWith('plan-'))
-    return { instant: null, pad: fallback, padSpec: resolvePadSpec(fallback?.id, null) };
+    return {
+      instant: null,
+      utcMs: null,
+      pad: fallback,
+      padSpec: resolvePadSpec(fallback?.id, null),
+    };
 
   const year = q.departureDate ? Number(q.departureDate.slice(0, 4)) : NaN;
   const files = Number.isFinite(year)
@@ -135,6 +143,7 @@ export async function resolveLaunchContext(
       : null;
   return {
     instant: pad && Number.isFinite(utcMs) ? { utcMs, latDeg: pad.lat, lonDeg: pad.lon } : null,
+    utcMs: Number.isFinite(utcMs) ? utcMs : null,
     pad,
     padSpec: resolvePadSpec(pad?.id, padYear),
   };

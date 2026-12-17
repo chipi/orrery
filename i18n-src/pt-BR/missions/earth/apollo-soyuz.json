@@ -12,36 +12,30 @@
   "first": "Primeira cooperação internacional em voo espacial humano; primeiro encontro + atracação US-URSS",
   "dispatch": "Apollo-Soyuz é onde a corrida espacial termina — não em uma linha de chegada, mas com um aperto de mão. Em julho de 1975, um Apollo americano e um Soyuz soviético, as espaçonaves rivais das superpotências rivais, encontraram-se e acoplaram em órbita, e Tom Stafford e Aleksei Leonov apertaram as mãos através da eclusa aberta entre eles. Foi necessário um adaptador de acoplagem construído em conjunto, duas tripulações aprendendo a língua uma da outra, e um degelo na Guerra Fria profundo o bastante para deixar os competidores mais ferrenhos da era cooperarem em total visibilidade mundial. Nada disso era estritamente necessário; era justamente esse o ponto. Depois de dezoito anos competindo para serem os primeiros, os dois programas escolheram, em um único voo, simplesmente encontrar-se — e estabeleceram o modelo para a cooperação internacional que um dia construiria a Estação Espacial.",
   "description": "O Apollo-Soyuz Test Project — primeiro voo espacial tripulado internacional, primeiro encontro + atracação US-URSS, e o voo final de um Apollo CSM. Apollo (Stafford + Brand + Slayton) foi lançado em 1975-07-15 de LC-39B; Soyuz 19 (Leonov + Kubasov) foi lançado no mesmo dia de Baikonur. O módulo de atracagem do Apollo (construído pela NASA + Rockwell) usava um novo anel de atracagem andrógino (APAS) que permitia que qualquer espaçonave fosse a ativa — o precursor de todo sistema de atracagem internacional desde então (Mir, EEI, Tiangong, Dragon, Starliner). Abertura da eclusa em 1975-07-17 ~16:00 UTC; as tripulações trocaram bandeiras, presentes e experimentos conjuntos em 2 acoplagens (inicial 17 de julho, teste 19 de julho) totalizando ~44 horas acopladas. Soyuz retornou em 1975-07-21; Apollo continuou por mais 5 dias em órbita antes de amerissar em 1975-07-24 — último amerissar do Apollo na história. O CSM-111 está em exibição no California Science Center, LA (ao lado do Endeavour). A cooperação da era da détente que ASTP modelou informou o programa Shuttle-Mir 20 anos depois.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-apollo": {
       "label": "LANÇAMENTO (Apollo)",
-      "note": "Saturn IB (AS-210) de LC-39B em 1975-07-15 19:50 UTC. 7,5 h depois de Soyuz 19 (Baikonur 1975-07-15 12:20 UTC).",
-      "type": "nominal"
+      "note": "Saturn IB (AS-210) de LC-39B em 1975-07-15 19:50 UTC. 7,5 h depois de Soyuz 19 (Baikonur 1975-07-15 12:20 UTC)."
     },
-    {
-      "met": 1.85,
+    "docking": {
       "label": "ACOPLAGEM",
-      "note": "Apollo + Soyuz 19 fazem o primeiro contato em 1975-07-17 16:09 UTC (acoplamento rígido ~16:12 UTC). Primeiro encontro + atracação US-URSS. Eclusa abre em 19:17 UTC; Stafford e Leonov apertam as mãos cerca de dois minutos depois (~19:19 UTC).",
-      "type": "info"
+      "note": "Apollo + Soyuz 19 fazem o primeiro contato em 1975-07-17 16:09 UTC (acoplamento rígido ~16:12 UTC). Primeiro encontro + atracação US-URSS. Eclusa abre em 19:17 UTC; Stafford e Leonov apertam as mãos cerca de dois minutos depois (~19:19 UTC)."
     },
-    {
-      "met": 2,
+    "joint-ops": {
       "label": "OPS CONJUNTAS",
-      "note": "Troca de bandeiras + presentes; experimentos conjuntos; 2 acoplagens em ~44 horas acopladas.",
-      "type": "nominal"
+      "note": "Troca de bandeiras + presentes; experimentos conjuntos; 2 acoplagens em ~44 horas acopladas."
     },
-    {
-      "met": 3.8,
+    "undock": {
       "label": "DESACOPLAGEM",
-      "note": "Desacoplagem final em 1975-07-19 16:26 UTC. Soyuz 19 pousa em 1975-07-21 no Cazaquistão.",
-      "type": "nominal"
+      "note": "Desacoplamento final em 1975-07-19 15:26 UTC."
     },
-    {
-      "met": 9.06,
+    "soyuz-19-lands": {
+      "label": "SOYUZ 19 POUSA",
+      "note": "A Soyuz 19 pousa no Cazaquistão em 21 de julho de 1975, às 10:50 UTC."
+    },
+    "splashdown-apollo": {
       "label": "AMERISSAGEM (Apollo)",
-      "note": "Apollo amerissou no Pacífico em 1975-07-24 21:18 UTC — último amerissar do Apollo na história, e o último pouso tripulado em água dos EUA até o SpaceX Crew Dragon em 2020. CSM-111 exibido no California Science Center LA.",
-      "type": "nominal"
+      "note": "Apollo amerissou no Pacífico em 1975-07-24 21:18 UTC — último amerissar do Apollo na história, e o último pouso tripulado em água dos EUA até o SpaceX Crew Dragon em 2020. CSM-111 exibido no California Science Center LA."
     }
-  ]
+  }
 }

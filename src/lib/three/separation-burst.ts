@@ -11,6 +11,7 @@
  * every other /fly separation animation.
  */
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -19,7 +20,7 @@ function flashTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = S;
   c.height = S;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
   g.addColorStop(0, 'rgba(255,255,255,1)');
   g.addColorStop(0.35, 'rgba(255,240,210,0.85)');
@@ -38,7 +39,7 @@ function ringTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = S;
   c.height = S;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
   // Transparent core, a bright thin band near the rim, transparent edge.
   g.addColorStop(0, 'rgba(255,255,255,0)');

@@ -6,55 +6,39 @@
   "type": "PROBENRÜCKGABE MIT CREW · KONZEPT",
   "first": "Von SpaceX vorgeschlagene bemannte Hin- und Rückreise zum Mars",
   "description": "Die langfristige bemannte Marsarchitektur von SpaceX, wie in Elon Musks IAC-Präsentationen 2016, 2017 und 2024 beschrieben. Ein Starship startet von der Erde, wird in einer erdnahen Umlaufbahn durch eine Flotte von Tankflügen vollständig betankt, führt eine Transmars-Injektion durch und landet eine etwa zehnköpfige Besatzung mit Fracht und ISRU-Ausrüstung auf der Marsoberfläche. Der Treibstoff für den Rückflug (Methan + flüssiger Sauerstoff) wird auf dem Mars mithilfe des Sabatier-Verfahrens aus atmosphärischem CO₂ und unterirdischem Wassereis hergestellt, wodurch dasselbe Raumschiff erneut abheben, eine Trans-Erde-Injektion durchführen und die Besatzung zurückbringen kann. Die Dauer der Hin- und Rückfahrt hängt vom Startfenster und dem Aufenthalt an der Oberfläche ab; der hier gezeigte veranschaulichende Zeitrahmen beträgt ca. 2,5 Jahre von Tür zu Tür (213 Tage Hinflug, ca. 500 Tage Aufenthalt an der Oberfläche, Rückkehr im nächsten günstigen Zeitfenster). Die Architektur ist konzeptionell – Datum und Parameter unterliegen bis zur Starship-Reife und ISRU-Validierung einer erheblichen Überarbeitung. Im Februar 2026 sagte Musk, die Arbeit am Mars beginne in etwa fünf bis sieben Jahren; das hier gezeigte Datum 2031 stammt aus der Zeit davor, ein neues gibt es nicht.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "starship-launch": {
       "label": "STARSHIP-START",
-      "note": "Das bemannte Starship hebt von Boca Chica oder Cape Canaveral ab.",
-      "type": "nominal"
+      "note": "Das bemannte Starship hebt von Boca Chica oder Cape Canaveral ab."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "ORBITALE NACHFÜLLUNG",
-      "note": "Rendezvous der Tankerflotte und Treibstofftransfer im LEO über mehrere Flüge hinweg.",
-      "type": "nominal"
+      "note": "Rendezvous der Tankerflotte und Treibstofftransfer im LEO über mehrere Flüge hinweg."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "TMI-ZÜNDUNG",
-      "note": "Trans-Mars-Injektion aus vollgetanktem LEO-Zustand.",
-      "type": "nominal"
+      "note": "Trans-Mars-Injektion aus vollgetanktem LEO-Zustand."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Korrektur in der Mitte des Kurses.",
-      "type": "nominal"
+      "note": "Erste Korrektur in der Mitte des Kurses."
     },
-    {
-      "met": 213,
+    "mars-landing": {
       "label": "MARS-LANDUNG",
-      "note": "Angetriebener Abstieg zur Marsoberfläche – keine Fallschirme, keine Airbags, kein Himmelskran.",
-      "type": "info"
+      "note": "Angetriebener Abstieg zur Marsoberfläche – keine Fallschirme, keine Airbags, kein Himmelskran."
     },
-    {
-      "met": 700,
+    "return-prop-complete": {
       "label": "RÜCKFLUG-TREIBSTOFF FERTIG",
-      "note": "Die ISRU-Anlage hat ausreichend Methan + LOX für den Rückflugtreibstoff produziert.",
-      "type": "info"
+      "note": "Die ISRU-Anlage hat ausreichend Methan + LOX für den Rückflugtreibstoff produziert."
     },
-    {
-      "met": 750,
+    "tei-burn": {
       "label": "TEI-ZÜNDUNG",
-      "note": "Trans-Earth-Injektion – Starship hebt von der Marsoberfläche ab und zündet für die Flugbahn zurück zur Erde.",
-      "type": "nominal"
+      "note": "Trans-Earth-Injektion – Starship hebt von der Marsoberfläche ab und zündet für die Flugbahn zurück zur Erde."
     },
-    {
-      "met": 950,
+    "earth-arrival": {
       "label": "ANKUNFT AUF DER ERDE",
-      "note": "Eintritt in die Atmosphäre. Mission abgeschlossen.",
-      "type": "info"
+      "note": "Eintritt in die Atmosphäre. Mission abgeschlossen."
     }
-  ],
+  },
   "vehicle_stage": "Starship-Oberstufe"
 }

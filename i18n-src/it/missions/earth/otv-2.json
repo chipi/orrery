@@ -6,24 +6,18 @@
   "type": "AEREO SPAZIALE SENZA EQUIPAGGIO · COMPLETATA",
   "first": "USA-226 — 469 giorni in orbita, Vandenberg Air Force Base",
   "description": "Secondo volo dell'X-37B, secondo dei due veicoli del programma. Lanciato il 2011-03-05 alle 22:46 UTC da CCAFS SLC-41 su un Atlas V 501 AV-026; atterrato alla Vandenberg Air Force Base il 2012-06-16 alle 12:48 UTC. 469 giorni in orbita — all'epoca il più lungo volo spaziale orbitale autonomo statunitense, superato da ogni successivo volo OTV. Carichi utili classificati.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 501 (AV-026) da CCAFS SLC-41, 2011-03-05.",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-026) da CCAFS SLC-41, 2011-03-05."
     },
-    {
-      "met": 234.5,
+    "on-orbit-ops": {
       "label": "OPERAZIONI IN ORBITA",
-      "note": "Apogeo ~340 km; operazioni di carico utile classificato.",
-      "type": "info"
+      "note": "Apogeo di circa 340 km secondo il tracciamento di tracciamento amatoriale (non pubblicato); operazioni con carico utile classificato."
     },
-    {
-      "met": 469,
+    "landing": {
       "label": "ATTERRAGGIO",
-      "note": "Atterraggio autonomo su pista presso Vandenberg Air Force Base 2012-06-16.",
-      "type": "nominal"
+      "note": "Atterraggio autonomo su pista presso Vandenberg Air Force Base 2012-06-16."
     }
-  ]
+  }
 }

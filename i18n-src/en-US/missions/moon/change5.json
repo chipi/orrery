@@ -6,14 +6,73 @@
   "type": "SAMPLE RETURN · FLOWN",
   "first": "First lunar sample return in 44 years (since Luna 24, 1976)",
   "description": "Chang'e 5 was the first sample return from the Moon since the Soviet Union's Luna 24 in 1976 — a 44-year gap. The architecture: orbiter + lander + ascent vehicle + sample-return capsule, all in one launch. The lander touched down at Mons Rümker, drilled and scooped 1.731 kg of regolith, lifted off, rendezvoused and docked with the orbiter (the first robotic lunar rendezvous), and the capsule returned to Earth. The samples are from a region only 2 billion years old — much younger than any Apollo or Luna sample, rewriting models of lunar volcanism.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Long March 5 from Wenchang.", "type": "nominal" },
-    { "met": 5, "label": "LOI", "note": "Lunar orbit insertion.", "type": "nominal" },
-    { "met": 8, "label": "TOUCHDOWN", "note": "Lander descends to Mons Rümker (Oceanus Procellarum) 2020-12-01.", "type": "nominal" },
-    { "met": 8.5, "label": "SAMPLING", "note": "1.731 kg collected via scoop and drill.", "type": "info" },
-    { "met": 10, "label": "ASCENT", "note": "Ascent vehicle lifts off lunar surface.", "type": "nominal" },
-    { "met": 13, "label": "RENDEZVOUS", "note": "First robotic lunar rendezvous; sample container transferred to orbiter.", "type": "info" },
-    { "met": 23, "label": "EARTH RETURN", "note": "Sample capsule lands in Inner Mongolia 2020-12-16.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Long March 5 from Wenchang.",
+      "title": "Launch — Long March 5",
+      "description": "Wenchang, China, 2020-11-23. Chang'e 5 — first sample return from the Moon since Soviet Luna 24 (1976), 44 years. CNSA's first multi-component robotic mission: orbiter + ascender + lander + Earth-return capsule, all stacked for one launch."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "Long March 5 upper stage burn sends Chang'e 5 directly on translunar trajectory."
+    },
+    "tcm-1": {
+      "label": "MCC-1",
+      "description": "First post-TLI cleanup."
+    },
+    "tcm-2": {
+      "label": "MCC-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "MCC-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "MCC-4",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-5": {
+      "label": "MCC-5 — final pre-LOI",
+      "description": "Final approach targeting."
+    },
+    "loi": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion.",
+      "title": "Lunar orbit insertion",
+      "description": "2020-11-28. Captured into 200-km circular lunar orbit."
+    },
+    "descent-start": {
+      "label": "TOUCHDOWN",
+      "note": "Lander descends to Mons Rümker (Oceanus Procellarum) 2020-12-01.",
+      "title": "Powered descent — Mons Rümker",
+      "description": "2020-12-01. Lander descended to Mons Rümker (43.06°N, 51.92°W) in Oceanus Procellarum — one of the youngest large lava-flow regions on the Moon. Drilled to ~1 m + scooped surface regolith, collecting 1,731 g."
+    },
+    "sampling": {
+      "label": "SAMPLING",
+      "note": "1.731 kg collected via scoop and drill."
+    },
+    "ascent": {
+      "label": "ASCENT",
+      "note": "Ascent vehicle lifts off lunar surface.",
+      "title": "Ascent + lunar rendezvous",
+      "description": "2020-12-03. Ascender lifted off the surface, rendezvoused + docked with the orbiter — China's first robotic rendezvous + docking around another body."
+    },
+    "rendezvous": {
+      "label": "RENDEZVOUS",
+      "note": "First robotic lunar rendezvous; sample container transferred to orbiter."
+    },
+    "tei": {
+      "label": "Trans-Earth injection",
+      "description": "2020-12-12. Orbiter departed lunar orbit on return trajectory."
+    },
+    "earth-return": {
+      "label": "EARTH RETURN",
+      "note": "Sample capsule lands in Inner Mongolia 2020-12-16.",
+      "title": "Sample return capsule landing — Inner Mongolia",
+      "description": "2020-12-16 (17:59 UTC). Capsule re-entered Earth's atmosphere using a skip-entry maneuver, parachuted to a soft landing in Inner Mongolia. Samples are some of the youngest lunar volcanic rocks (~1.97 Gyr) ever returned — extending the known Moon volcanism timeline."
+    }
+  },
   "vehicle_stage": "Long March 5 YZ-1 upper stage"
 }

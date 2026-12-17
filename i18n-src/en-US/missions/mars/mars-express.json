@@ -6,12 +6,50 @@
   "type": "ORBITER · ACTIVE",
   "first": "Europe's first mission to another planet; longest-running non-NASA Mars orbiter",
   "description": "ESA's first mission to a planet other than Earth. The orbiter has produced the longest continuous record of Mars's atmosphere, mapping water ice deposits, methane plumes, and the planet's three-dimensional weather. Beagle 2, the British-built lander it carried, reached the surface but never deployed solar panels fully — declared lost in 2004, found intact by NASA's Mars Reconnaissance Orbiter in 2015. The orbiter is in its third decade of operation.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Soyuz-FG / Fregat from Baikonur.", "type": "nominal" },
-    { "met": 2, "label": "TCM-1", "note": "First mid-course correction.", "type": "nominal" },
-    { "met": 200, "label": "BEAGLE 2 RELEASE", "note": "Lander separates from orbiter for independent descent.", "type": "nominal" },
-    { "met": 206, "label": "MARS ORBIT INSERTION", "note": "37-minute main engine burn captures orbiter into Mars orbit on Christmas Day 2003.", "type": "nominal" },
-    { "met": 212, "label": "BEAGLE 2 SILENT", "note": "Expected first signal not received; lander declared lost.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Soyuz-FG / Fregat from Baikonur.",
+      "title": "Launch — Soyuz-FG / Fregat",
+      "description": "Baikonur Cosmodrome, 2003-06-02. ESA's first Mars mission, launched on a Russian Soyuz under a cooperative contract. Carried the Beagle 2 lander, designed by the UK's Beagle Project. Mars Express is still operational, one of the longest-running Mars orbiters (after Mars Odyssey)."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Fregat upper stage burn at T+90 minutes sends Mars Express on a 6.5-month Hohmann-like transfer."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "note": "First mid-course correction.",
+      "description": "First post-TMI cleanup."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "BEAGLE 2 RELEASE",
+      "note": "Lander separates from orbiter for independent descent.",
+      "title": "TCM-4",
+      "description": "Final approach targeting."
+    },
+    "arrival": {
+      "label": "MARS ORBIT INSERTION",
+      "note": "37-minute main engine burn captures orbiter into Mars orbit on Christmas Day 2003.",
+      "title": "Mars approach + Beagle 2 release",
+      "description": "2003-12-19. Beagle 2 lander separated for independent EDL toward Isidis Planitia. Mars Express continued to MOI alone."
+    },
+    "edl-or-oi": {
+      "label": "Mars orbit insertion",
+      "description": "2003-12-25 — Christmas Day. 37-minute main engine burn captured Mars Express into an initial ~250 × 150,000 km orbit, later trimmed to the operational ~298 × 10,107 km near-polar science orbit. Beagle 2 had separated 6 days earlier and landed the same day (2003-12-25) but failed to fully deploy its solar panels — only discovered in 2015 from MRO HiRISE imagery. Mars Express's MARSIS radar later mapped subsurface ice and in 2018 found a bright radar reflector under the south polar cap, read as a subglacial lake — an interpretation still disputed."
+    },
+    "beagle-2-silent": {
+      "label": "BEAGLE 2 SILENT",
+      "note": "Expected first signal not received; lander declared lost."
+    }
+  },
   "vehicle_stage": "Fregat upper stage"
 }

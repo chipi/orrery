@@ -6,11 +6,49 @@
   "type": "FAR-SIDE LANDER · ROVER · ACTIVE",
   "first": "First soft-landing on the lunar far side",
   "description": "The lunar far side has no direct radio line of sight to Earth. To land a spacecraft there, China first launched the Queqiao relay satellite to a halo orbit around Earth-Moon Lagrange point L2 — a vantage point that sees both the far side and Earth simultaneously. With that infrastructure in place, Chang'e 4 became the first spacecraft to soft-land on the far side. The Yutu-2 rover has been operating since January 2019 and has driven ~1.6 km as of 2024, making it the longest-operating lunar rover in history.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Long March 3B from Xichang.", "type": "nominal" },
-    { "met": 5, "label": "LOI", "note": "Lunar orbit insertion.", "type": "nominal" },
-    { "met": 27, "label": "TOUCHDOWN", "note": "Lander touches down at Von Kármán Crater 2019-01-03 — first spacecraft on the far side. All comms via Queqiao relay at Earth-Moon L2.", "type": "nominal" },
-    { "met": 27.01, "label": "YUTU-2 DEPLOYED", "note": "Rover rolls down ramp.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Long March 3B from Xichang.",
+      "title": "Launch — Long March 3B/E",
+      "description": "Xichang, China, 2018-12-07. Chang'e 4 — the first spacecraft to soft-land on the lunar far side. Carries the Yutu-2 rover. Required prior deployment of the Queqiao relay satellite at the Earth-Moon L2 point (2018-05) since the far side has no direct line-of-sight to Earth."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "Long March 3B/E third-stage burn places Chang'e 4 on a direct translunar trajectory."
+    },
+    "tcm-1": {
+      "label": "MCC-1",
+      "description": "First mid-course correction."
+    },
+    "tcm-2": {
+      "label": "MCC-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "MCC-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "MCC-4 — final pre-LOI",
+      "description": "Final approach targeting before lunar orbit insertion."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion.",
+      "title": "Lunar orbit insertion",
+      "description": "2018-12-12. Captured into a 100 × 400 km lunar orbit. CNSA spent ~22 days adjusting the orbit + waiting for sunlight conditions at the target landing site."
+    },
+    "edl-or-oi": {
+      "label": "TOUCHDOWN",
+      "note": "Lander touches down at Von Kármán Crater 2019-01-03 — first spacecraft on the far side. All comms via Queqiao relay at Earth-Moon L2.",
+      "title": "Lunar far-side landing — Von Kármán crater",
+      "description": "2019-01-03. Powered descent + landing at Von Kármán crater (45.46°S, 177.59°E) inside the South Pole-Aitken basin — first soft landing on the Moon's far side. Yutu-2 rover deployed and is still operating, the longest-lived lunar rover in history."
+    },
+    "yutu-2-deployed": {
+      "label": "YUTU-2 DEPLOYED",
+      "note": "Rover rolls down ramp."
+    }
+  },
   "vehicle_stage": "Long March 3B third stage"
 }

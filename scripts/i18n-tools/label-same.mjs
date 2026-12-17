@@ -22,8 +22,8 @@ for (const loc of locs) {
     if (!fs.existsSync(lp)) continue;
     const e = JSON.parse(fs.readFileSync(p, 'utf8'));
     const t = JSON.parse(fs.readFileSync(lp, 'utf8'));
-    (e.events ?? []).forEach((x, i) => {
-      const tl = t.events?.[i]?.label;
+    Object.entries(e.events ?? {}).forEach(([id, x]) => {
+      const tl = t.events?.[id]?.label;
       // Uppercase common-word labels (not a name like "TLI" or "MOI" — those are designations).
       if (
         tl &&
@@ -35,7 +35,7 @@ for (const loc of locs) {
       ) {
         n++;
         labels[x.label] = (labels[x.label] || 0) + 1;
-        rows.push(`${loc}\t${path.relative(`${R}/en-US`, p)}\tevents.${i}.label\t${x.label}`);
+        rows.push(`${loc}\t${path.relative(`${R}/en-US`, p)}\tevents.${id}.label\t${x.label}`);
       }
     });
   }

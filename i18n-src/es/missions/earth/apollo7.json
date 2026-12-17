@@ -11,30 +11,22 @@
   "type": "TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primer vuelo tripulado de Apollo — prueba del CSM en órbita terrestre",
   "description": "El primer vuelo tripulado del programa Apollo, 21 meses después de que el incendio del Apollo 1 (1967-01-27) matara a Grissom, White y Chaffee en la plataforma. El Apollo 7 verificó en órbita terrestre el Módulo de Mando y Servicio Block II rediseñado — soporte vital, energía, propulsión (el SPS se encendió ocho veces), control térmico y la primera transmisión de televisión en directo desde una nave estadounidense tripulada. Schirra (resfriado e irritable durante todo el vuelo) contradijo a Houston en una cuestión sobre los cascos durante la entrada atmosférica, lo que contribuyó a que el Control de Misión decidiera que ninguno de los tres tripulantes volvería a volar. El vuelo de 10 días y 20 horas despejó el camino para la apuesta del Apollo 8 por la órbita lunar dos meses después.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn IB (AS-205) desde Cape Kennedy LC-34, 1968-10-11 15:02 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB (AS-205) desde Cape Kennedy LC-34, 1968-10-11 15:02 UTC."
     },
-    {
-      "met": 0.1,
+    "orbit-insert": {
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "El CSM se separa del S-IVB en una órbita terrestre de 228 × 285 km, con inclinación de 31,6°. La secuencia de encendidos del SPS (8 encendidos a lo largo de 11 días) valida la propulsión que realizará la LOI + TEI en la Luna.",
-      "type": "nominal"
+      "note": "Inserción 10 min 27 s después del despegue en una órbita terrestre de 228 × 282 km, con una inclinación de 31,6°. Ocho encendidos del SPS a lo largo de 11 días validan el motor que realizará la LOI y la TEI en la Luna."
     },
-    {
-      "met": 1.2,
+    "first-live-tv": {
       "label": "PRIMERA TV EN DIRECTO",
-      "note": "«Hola desde la preciosa sala de Apollo en lo alto de todo.» Primera transmisión televisiva en directo desde una nave espacial estadounidense tripulada.",
-      "type": "info"
+      "note": "«Hola desde la preciosa sala de Apollo en lo alto de todo.» Primera transmisión televisiva en directo desde una nave espacial estadounidense tripulada."
     },
-    {
-      "met": 10.8,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "El CM amerizó en el Atlántico Norte el 1968-10-22 11:11 UTC después de 163 órbitas / 7,4 millones de km / 10 d 20 h. Recuperación por el USS Essex.",
-      "type": "nominal"
+      "note": "El CM amerizó en el Atlántico Norte el 1968-10-22 11:11 UTC después de 163 órbitas / 7,4 millones de km / 10 d 20 h. Recuperación por el USS Essex."
     }
-  ]
+  }
 }

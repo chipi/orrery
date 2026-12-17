@@ -6,53 +6,43 @@
   "type": "MÓDULO DE ATERRIZAJE EN LA CARA OCULTA · RÓVER · ACTIVA",
   "first": "Primer aterrizaje suave en la cara oculta lunar",
   "description": "La cara oculta lunar no tiene línea de visión de radio directa a la Tierra. Para aterrizar una nave allí, China lanzó primero el satélite de retransmisión Queqiao a una órbita halo alrededor del punto de Lagrange Tierra-Luna L2 — un punto de observación que ve simultáneamente la cara oculta y la Tierra. Con esa infraestructura en su lugar, Chang'e 4 se convirtió en la primera nave en aterrizar suavemente en la cara oculta. El róver Yutu-2 ha estado operando desde enero de 2019 y ha recorrido ~1,6 km a partir de 2024, lo que lo convierte en el róver lunar con más tiempo de operación en la historia.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Long March 3B desde Xichang.",
-      "type": "nominal"
+      "note": "Long March 3B desde Xichang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Inserción en órbita lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 27,
-      "label": "CONTACTO",
-      "note": "El módulo de aterrizaje desciende en el Cráter Von Kármán el 3 de enero de 2019 — primera nave espacial en la cara oculta. Todas las comunicaciones a través del satélite repetidor Queqiao en el punto Tierra-Luna L2.",
-      "type": "nominal"
-    },
-    {
-      "met": 27.01,
-      "label": "YUTU-2 DESPLEGADO",
-      "note": "El róver desciende por la rampa.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "tercera etapa del Long March 3B",
-  "flight_events": [
-    {
-      "met": 1.19,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Primera corrección de trayectoria."
     },
-    {
-      "met": 2.08,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 2.97,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 4.9,
+    "tcm-4": {
       "label": "MCC-4 — última antes de la inserción en órbita lunar",
       "description": "Puntería final de aproximación antes de la inserción en órbita lunar."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserción en órbita lunar."
+    },
+    "edl-or-oi": {
+      "label": "CONTACTO",
+      "note": "El módulo de aterrizaje desciende en el Cráter Von Kármán el 3 de enero de 2019 — primera nave espacial en la cara oculta. Todas las comunicaciones a través del satélite repetidor Queqiao en el punto Tierra-Luna L2."
+    },
+    "yutu-2-deployed": {
+      "label": "YUTU-2 DESPLEGADO",
+      "note": "El róver desciende por la rampa."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección translunar",
+      "description": "El encendido de la tercera etapa del Long March 3B/E sitúa a Chang'e 4 en una trayectoria translunar directa."
     }
-  ]
+  },
+  "vehicle_stage": "tercera etapa del Long March 3B"
 }

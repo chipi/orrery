@@ -11,24 +11,22 @@
   "first": "Resolvió el problema de las EVA — los paseos espaciales de Aldrin; último Gemini",
   "dispatch": "Para el último Gemini, un problema seguía sin resolverse: los paseos espaciales no funcionaban. Los vuelos entre Ed White y Gemini 12 habían convertido la EVA en una serie de casi-fracasos agotadores — astronautas luchando por cada movimiento, sobrecalentándose, quedándose sin tiempo. Buzz Aldrin lo resolvió, y la solución fue la preparación: ensayó todo el proceso bajo el agua hasta que se volvió rutinario, y la nave se equipó con asideros, apoyos para los pies y correas para que tuviera algo contra lo que trabajar. Durante más de cinco horas en el exterior, realizó tareas ordinarias con calma y regresó sin agotarse — prueba de que la EVA podía hacerse fiable. Era el último punto de la lista de verificación de Gemini, y con ello el programa se cerró, habiendo enseñado a la NASA todo lo que la Luna requeriría.",
   "description": "James Lovell y Buzz Aldrin volaron el último Gemini, del 11 al 15 de noviembre de 1966. Las tres EVA de Aldrin, con un total de 5 h 30 m —apoyadas por el entrenamiento subacuático, los asideros y las sujeciones para los pies—, demostraron por fin que en el espacio se podía hacer trabajo útil y resolvieron las dificultades de EVA de los vuelos anteriores. 59 órbitas.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Titan II GLV (GT-12) desde Cabo Cañaveral LC-19, 1966-11-11 20:46 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-12) desde Cabo Cañaveral LC-19, 1966-11-11 20:46 UTC."
     },
-    {
-      "met": 0.5,
+    "agena-docking": {
+      "label": "ACOPLAMIENTO CON AGENA",
+      "note": "Lovell acopla con el objetivo Agena 4 h 14 min después del lanzamiento, a las 01:00 UTC del 12 de noviembre de 1966."
+    },
+    "eva-mastered": {
       "label": "EVA DOMINADA",
-      "note": "Las EVAs de Aldrin (5 h 30 m total) con asideros + entrenamiento subacuático demuestran que los paseos espaciales pueden ser rutinarios.",
-      "type": "info"
+      "note": "Las EVAs de Aldrin (5 h 30 m total) con asideros + entrenamiento subacuático demuestran que los paseos espaciales pueden ser rutinarios."
     },
-    {
-      "met": 4,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "Amerizaje en el Atlántico tras 4 días / 59 órbitas — el último Gemini.",
-      "type": "nominal"
+      "note": "Amerizaje en el Atlántico tras 3 días y 22 horas / 59 órbitas: la última Gemini."
     }
-  ]
+  }
 }

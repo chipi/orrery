@@ -5,25 +5,19 @@
   "delta_v": "~9,4 km/s (LEO)",
   "type": "SPACEPLANE NÃO TRIPULADO · REALIZADA",
   "first": "USA-349 / USSF-52 — 434 dias em órbita, Base da Força Espacial de Vandenberg",
-  "description": "Sétimo voo do X-37B — primeiro para uma órbita altamente elíptica (HEO) e primeiro lançado no Falcon Heavy. Lançado em 2023-12-29 às 01:07 UTC do KSC LC-39A; ambos os foguetes laterais recuperados em LZ-1 / LZ-2, o núcleo central consumido para a energia de inserção HEO. A trajetória HEO levou o OTV a aproximadamente a altitude do cinturão GEO no apogeu. Manobras de aerofrenagem em outubro de 2024 reduziram sua órbita antes da desórbita de março de 2025 (USSF divulgou uma atualização pública das manobras, um afastamento deliberado da transparência em relação aos voos classificados anteriores). Pousou na Base da Força Espacial de Vandenberg em 2025-03-07 às 07:22 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "description": "Sétimo voo do X-37B — o primeiro para uma órbita altamente elíptica (HEO) e o primeiro lançado em um Falcon Heavy. Lançado em 29/12/2023, às 01:07 UTC, a partir do LC-39A do KSC; os dois propulsores laterais foram recuperados em LZ-1 / LZ-2, enquanto o núcleo central foi descartado para atingir a energia de inserção na órbita HEO. Seu apogeu, de cerca de 38.800 km segundo rastreamento amador, situava-se a aproximadamente 3.000 km acima do cinturão geoestacionário. Em outubro de 2024, iniciou uma frenagem aerodinâmica para reduzir sua órbita antes da desorbitação em março de 2025; a Força Espacial dos EUA anunciou as manobras, em contraste com voos classificados anteriores. Pousou na Base da Força Espacial de Vandenberg em 07/03/2025, às 07:22 UTC.",
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Falcon Heavy do KSC LC-39A em 2023-12-29.",
-      "type": "nominal"
+      "note": "Falcon Heavy do KSC LC-39A em 2023-12-29."
     },
-    {
-      "met": 217,
+    "on-orbit-ops": {
       "label": "OPS EM ÓRBITA",
-      "note": "Apogeu HEO ~38.800 km × ~320 km (primeiro voo OTV em órbita altamente elíptica); operações de carga útil classificadas.",
-      "type": "info"
+      "note": "Uma órbita altamente elíptica, de cerca de 38.800 km × 320 km segundo rastreamento amador (não divulgado), a primeira para um OTV; operações de carga útil classificadas."
     },
-    {
-      "met": 434,
+    "landing": {
       "label": "POUSO",
-      "note": "Pouso autônomo em pista na Base da Força Espacial de Vandenberg em 2025-03-07.",
-      "type": "nominal"
+      "note": "Pouso autônomo em pista na Base da Força Espacial de Vandenberg em 2025-03-07."
     }
-  ]
+  }
 }

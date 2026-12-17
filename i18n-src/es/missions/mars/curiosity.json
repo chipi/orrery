@@ -7,61 +7,43 @@
   "first": "Primer róver marciano con energía nuclear; primer aterrizaje con grúa celeste",
   "dispatch": "Curiosity es un laboratorio con energía nuclear del tamaño de un coche pequeño, y lo difícil fue bajarlo. Demasiado pesado para bolsas de aire, fue descendido a Marte en 2012 por una grúa celeste impulsada por cohetes en una secuencia tan arriesgada que sus planificadores la llamaron siete minutos de terror — y funcionó a la primera. Desde entonces ha perforado su camino a través del cráter Gale y respondió la pregunta para la que fue enviado: el cráter albergó alguna vez un lago, con la química que algo viviente podría haber utilizado. Marte había sido habitable. Curiosity sigue funcionando, escalando una montaña de roca estratificada que se lee como el propio libro de historia del planeta.",
   "description": "La misión insignia que definió la exploración moderna de Marte. Curiosity tiene el tamaño de un coche, funciona con plutonio y ha recorrido más de 36 km por el cráter Gale desde su aterrizaje en 2012. Sus instrumentos confirmaron que Marte tuvo en el pasado condiciones habitables — agua corriente, compuestos orgánicos complejos, la química que necesitaría la vida. La secuencia de EDL de los «siete minutos de terror», que termina con una grúa celeste que baja el róver con cables, es hoy el estándar de la NASA para llevar cargas útiles grandes a la superficie de Marte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas V 541 despega desde Cabo Cañaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 541 despega desde Cabo Cañaveral SLC-41."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "QUEMADURA TMI",
-      "note": "Inyección transmarciana: envía a MSL a una trayectoria heliocéntrica rumbo a Marte.",
-      "type": "nominal"
+      "note": "Inyección transmarciana: envía a MSL a una trayectoria heliocéntrica rumbo a Marte."
     },
-    {
-      "met": 46,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria de medio camino.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria de medio camino."
     },
-    {
-      "met": 213,
-      "label": "TCM-3",
-      "note": "Tercera corrección de trayectoria; afina el objetivo en el cráter Gale.",
-      "type": "nominal"
-    },
-    {
-      "met": 254,
-      "label": "EDL — SIETE MINUTOS DE TERROR",
-      "note": "Entrada atmosférica, paracaídas supersónico, cohetes de retro-impulso de grúa celeste, róver descendido por cables.",
-      "type": "nominal"
-    },
-    {
-      "met": 254.005,
-      "label": "TOMA DE CONTACTO",
-      "note": "Curiosity llega a Aeolis Palus, cráter Gale, 2012-08-06 05:17:57 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 254.01,
-      "label": "PRIMERAS IMÁGENES",
-      "note": "Hazcam devuelve la primera imagen de baja resolución de la superficie.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 121,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Encendido de ajuste a mitad del crucero. Para entonces Curiosity ya ha salido del pozo gravitatorio de la Tierra y sigue una trayectoria heliocéntrica estable."
     },
-    {
-      "met": 246,
+    "tcm-3": {
+      "label": "TCM-3",
+      "note": "Tercera corrección de trayectoria; afina el objetivo en el cráter Gale."
+    },
+    "tcm-4": {
       "label": "TCM-4 — cuarta corrección (quedaban dos oportunidades más antes del aterrizaje)",
       "description": "Último gran retoque de la trayectoria antes de la entrada en Marte. El EDL exige una precisión de puntería inferior a 1 km en la interfaz atmosférica; la TCM-4 la proporciona."
+    },
+    "arrival": {
+      "label": "EDL — SIETE MINUTOS DE TERROR",
+      "note": "Entrada atmosférica, paracaídas supersónico, cohetes de retro-impulso de grúa celeste, róver descendido por cables."
+    },
+    "edl-or-oi": {
+      "label": "TOMA DE CONTACTO",
+      "note": "Curiosity llega a Aeolis Palus, cráter Gale, 2012-08-06 05:17:57 UTC."
+    },
+    "first-images": {
+      "label": "PRIMERAS IMÁGENES",
+      "note": "Hazcam devuelve la primera imagen de baja resolución de la superficie."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur (Atlas V 541)"
 }

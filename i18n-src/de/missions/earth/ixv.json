@@ -6,37 +6,27 @@
   "type": "WIEDEREINTRITTS-TESTFAHRZEUG · ABGESCHLOSSEN",
   "first": "Der erste Wiedereintrittsflug der ESA mit Auftriebskörper, ein 100-minütiger suborbitaler Test, der mit einer geborgenen Wasserung im Pazifik endete",
   "description": "IXV, das Intermediate eXperimental Vehicle der ESA, verließ Kourou am 11. Februar 2015 um 13:40 UTC auf einer Vega und trennte sich etwa 18 Minuten später in etwa 340 km Höhe auf einer suborbitalen Bahn. Es erreichte seinen höchsten Punkt bei etwa 412 km und trat dann in 120 km Höhe mit 7,5 km/s in die Atmosphäre ein, der Geschwindigkeit einer Rückkehr aus der niedrigen Erdumlaufbahn, bei Oberflächentemperaturen von nahezu 1700 °C. Das fünf Meter lange Fahrzeug flog selbstständig und zeichnete die Daten von mehr als 300 Sensoren auf, und etwa 100 Minuten nach dem Start ging es an Fallschirmen im Pazifik westlich der Galápagos-Inseln nieder. Das Schiff Nos Aries barg es zur Untersuchung in Europa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Vega VV04 von Kourou, 11. Februar 2015, 13:40 UTC.",
-      "type": "nominal"
+      "note": "Vega VV04 von Kourou, 11. Februar 2015, 13:40 UTC."
     },
-    {
-      "met": 0.0125,
+    "separation": {
       "label": "IXV TRENNT SICH",
-      "note": "Etwa 18 min nach dem Start, in etwa 340 km Höhe.",
-      "type": "nominal"
+      "note": "Etwa 18 min nach dem Start, in etwa 340 km Höhe."
     },
-    {
-      "met": 0.0222,
+    "phasing": {
       "label": "HÖCHSTER PUNKT",
-      "note": "Etwa 32 min nach dem Start, in etwa 412 km Höhe.",
-      "type": "nominal"
+      "note": "Etwa 32 min nach dem Start, in etwa 412 km Höhe."
     },
-    {
-      "met": 0.0444,
+    "edl-or-oi": {
       "label": "EINTRITT",
-      "note": "Etwa 64 min nach dem Start, in 120 km Höhe mit 7,5 km/s.",
-      "type": "nominal"
+      "note": "Etwa 64 min nach dem Start, in 120 km Höhe mit 7,5 km/s."
     },
-    {
-      "met": 0.0694,
+    "arrival": {
       "label": "WASSERUNG",
-      "note": "Etwa 100 min nach dem Start, im Pazifik westlich der Galápagos-Inseln; geborgen von der Nos Aries.",
-      "type": "nominal"
+      "note": "Etwa 100 min nach dem Start, im Pazifik westlich der Galápagos-Inseln; geborgen von der Nos Aries."
     }
-  ],
+  },
   "vehicle_stage": "vierte Stufe AVUM der Vega"
 }

@@ -73,34 +73,53 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Falcon 9 and Crew Dragon from LC-39A",
-        "description": "30 May 2020 at 19:22:45 UTC (3:22 p.m. EDT) from Launch Complex 39A: the first crewed orbital launch from the United States since the last Shuttle flight in 2011, and the first crewed flight on a commercially built and operated spacecraft. Douglas Hurley was spacecraft commander and Robert Behnken joint operations commander."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "phasing",
         "met_days": 0.7002,
-        "type": "phasing",
-        "label": "Approach-initiation burn",
-        "description": "About 12:11 UTC (8:11 a.m. EDT) on 31 May, after five phasing burns over roughly 19 hours, a burn of about 90 seconds put Dragon on the approach path to Waypoint 0, 400 m from the station. The time is converted from the AmericaSpace account, which is not a NASA page."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 0.787,
-        "type": "arrival",
-        "label": "Soft capture at Harmony — Dragon docks to the ISS",
-        "description": "Soft capture at 14:16 UTC (10:16 a.m. EDT) on 31 May, with the station and Dragon about 262 miles over the border of China and Mongolia. Twelve hooks closed for hard capture at 14:27 UTC. The hatch between the station and Dragon Endeavour was first opened at 17:02 UTC (1:02 p.m. EDT)."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "hard-capture",
+        "met_days": 0.7946,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "hatch-open",
+        "met_days": 0.9023,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "separation",
         "met_days": 63.1752,
-        "type": "separation",
-        "label": "Undocking from the station",
-        "description": "Dragon undocked autonomously at 23:35 UTC (7:35 p.m. EDT) on 1 August 2020, ending 62 days docked to the station."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 63.9758,
-        "type": "earth_return",
-        "label": "Splashdown in the Gulf of Mexico",
-        "description": "Splashdown at 18:48 UTC (2:48 p.m. EDT) on 2 August 2020 in the Gulf of Mexico off Pensacola, Florida, the first splashdown of American astronauts in 45 years. The crew was picked up by the SpaceX recovery ship GO Navigator."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

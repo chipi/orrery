@@ -9,18 +9,30 @@
   "type": "BEMANNTER ORBITALFLUG · GEFLOGEN",
   "first": "Chinas erster bemannter Raumflug, geflogen von Yang Liwei",
   "description": "Shenzhou 5 war Chinas erster bemannter Raumflug. Yang Liwei, ein 38-jähriger Oberstleutnant und ehemaliger Kampfpilot, startete allein auf einer Long March 2F von Jiuquan am 2003-10-15 um 09:00 Uhr chinesischer Normalzeit. Er umrundete die Erde 14-mal, ab dem fünften Umlauf auf einer Kreisbahn in 343 km Höhe, und landete am 2003-10-16 (chinesische Normalzeit) in der Inneren Mongolei, nach 21 Stunden und 23 Minuten Flugzeit.",
-  "events": [
-    {
-      "met": 0,
-      "label": "START",
-      "note": "Long March 2F von Jiuquan um 09:00 Uhr chinesischer Normalzeit, 2003-10-15.",
-      "type": "nominal"
-    },
-    {
-      "met": 0.8908,
-      "label": "LANDUNG",
-      "note": "Landet am 2003-10-16 (chinesische Normalzeit) in der Inneren Mongolei nach 14 Umläufen und 21 h 23 min.",
-      "type": "nominal"
-    }
-  ]
+  "events": {
+  "liftoff": {
+    "label": "START",
+    "note": "Long March 2F von Jiuquan um 09:00 Uhr chinesischer Normalzeit, 2003-10-15."
+  },
+  "orbit-insert": {
+    "label": "EINSCHWENKEN IN DIE UMLAUFBAHN",
+    "note": "Nach 587 Sekunden trennt sich das Raumschiff von der Rakete und gelangt in eine elliptische Umlaufbahn mit einer Neigung von 42,4°."
+  },
+  "module-separation": {
+    "label": "MODULTRENNUNG",
+    "note": "Das Wiedereintrittsmodul trennt sich vom Orbitalmodul."
+  },
+  "retrofire": {
+    "label": "BREMSZÜNDUNG",
+    "note": "Die Bremsraketen zünden, um das Wiedereintrittsmodul für seinen Abstieg abzubremsen."
+  },
+  "reentry": {
+    "label": "WIEDEREINTRITT",
+    "note": "Das Modul tritt in die Atmosphäre ein, und es kommt zum Kommunikationsabbruch."
+  },
+  "landing": {
+    "label": "LANDUNG",
+    "note": "Landet am 2003-10-16 (chinesische Normalzeit) in der Inneren Mongolei nach 14 Umläufen und 21 h 23 min."
+  }
+}
 }

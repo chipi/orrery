@@ -7,71 +7,51 @@
   "first": "Primeiro helicóptero em outro planeta (Ingenuity); primeiro armazenamento de amostras em Marte",
   "dispatch": "Perseverance foi a Marte à procura dos mortos. Pousou em 2021 no assoalho da Cratera Jezero — uma bacia que contém o delta de um rio que alimentava um lago bilhões de anos atrás, exatamente o tipo de lugar onde a vida teria deixado rastros — é o primeiro rover construído especificamente para buscar sinais de vida antiga, e para fazer algo que nenhuma missão havia feito: lacrar rochas marcianas em tubos e reservá-los para um futuro veiculo espacial trazer para casa. Também entregou o Ingenuity, o pequeno helicóptero que realizou o primeiro voo motorizado em outro planeta. Se as amostras que está armazenando forem devolvidas, serão os primeiros pedaços da superfície de outro planeta trazidos de volta à Terra.",
   "description": "Perseverance é a missão de superfície em Marte mais ambiciosa já realizada. O rover armazenou amostras em tubos destinados ao Mars Sample Return, mas a NASA e a ESA cancelaram essa missão em 2026, então não há missão planejada para recuperar os tubos. Ingenuity, o primeiro helicóptero em outro planeta, realizou 72 missões antes de se aposentar com rotores danificados em janeiro de 2024 — provando que o voo controlado é possível na atmosfera fina de Marte. MOXIE, um demonstrador de oxigênio a partir de CO2, produziu o primeiro oxigênio produzido localmente em outro planeta, um ensaio para futuras missões tripuladas em Marte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Atlas V 541 de Cabo Canaveral SLC-41 — mesma classe de veículo que Curiosity.",
-      "type": "nominal"
+      "note": "Atlas V 541 de Cabo Canaveral SLC-41 — mesma classe de veículo que Curiosity."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "QUEIMA TMI",
-      "note": "Injeção Trans-Marte.",
-      "type": "nominal"
+      "note": "Injeção Trans-Marte."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção de trajetória.",
-      "type": "nominal"
+      "note": "Primeira correção de trajetória."
     },
-    {
-      "met": 203,
-      "label": "EDL",
-      "note": "Sky-crane entrega o rover à Cratera Jezero em 2021-02-18 — sítio de um antigo delta fluvial.",
-      "type": "nominal"
-    },
-    {
-      "met": 203.01,
-      "label": "POUSO",
-      "note": "Perseverance toca o solo em Jezero às 20:55 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 271,
-      "label": "PRIMEIRO VOO DO INGENUITY",
-      "note": "Primeiro voo motorizado controlado em outro planeta — 39,1 segundos a 3 m de altitude.",
-      "type": "info"
-    },
-    {
-      "met": 1278,
-      "label": "INGENUITY APOSENTADO",
-      "note": "Pá do rotor danificada no 72º voo em 2024-01-18; helicóptero desativado, repurposado como estação meteorológica e de dados estacionária armazenando leituras para futura recuperação.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "estágio superior Centaur (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 40.6,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 60,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 140,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Ajuste da fase de aproximação."
     },
-    {
-      "met": 180,
+    "tcm-5": {
       "label": "TCM-5 — última queima antes do EDL",
       "description": "Apura a mira de aproximação para a elipse de EDL da cratera Jezero."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Sky-crane entrega o rover à Cratera Jezero em 2021-02-18 — sítio de um antigo delta fluvial."
+    },
+    "edl-or-oi": {
+      "label": "POUSO",
+      "note": "Perseverance toca o solo em Jezero às 20:55 UTC."
+    },
+    "ingenuity-first-flight": {
+      "label": "PRIMEIRO VOO DO INGENUITY",
+      "note": "Primeiro voo motorizado controlado em outro planeta — 39,1 segundos a 3 m de altitude."
+    },
+    "ingenuity-retired": {
+      "label": "INGENUITY APOSENTADO",
+      "note": "Pá do rotor danificada no 72º voo em 2024-01-18; helicóptero desativado, repurposado como estação meteorológica e de dados estacionária armazenando leituras para futura recuperação."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Centaur (Atlas V 541)"
 }

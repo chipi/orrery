@@ -7,30 +7,22 @@
   "type": "CREWED STATION CREW · FLOWN",
   "first": "Longest Skylab stay — 84 days, observed Comet Kohoutek, disputed \"Skylab strike\" rest day",
   "description": "Carr, Gibson and Pogue — the final and longest Skylab crew, 84 days 1 hour, all-rookie. Launched 1973-11-16 14:01 UTC on Saturn IB (SA-208). Comprehensive Earth-resources and solar observation, including a full Comet Kohoutek campaign over December–January. The mission is best remembered for what the media later called a 'Skylab mutiny' or 'strike' — a disputed account of a rest-day stand-down around day 42 after relentless ground-controller demands compressed every minute of waking time; NASA and the crew have stated no organised strike occurred, but the underlying timeline overload was real and led to permanent NASA reforms on crew time-line planning for long-duration missions. Splashed down 1974-02-08 15:17 UTC — the last Skylab splashdown. CSM-118 on display at the Oklahoma History Center, Oklahoma City.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
-      "note": "Saturn IB SA-208 from LC-39B 1973-11-16 14:01 UTC.",
-      "type": "nominal"
+      "note": "Saturn IB SA-208 from LC-39B 1973-11-16 14:01 UTC."
     },
-    {
-      "met": 30,
+    "kohoutek-campaign": {
       "label": "KOHOUTEK CAMPAIGN",
-      "note": "Comprehensive ATM + window observations of Comet Kohoutek.",
-      "type": "info"
+      "note": "Comprehensive ATM + window observations of Comet Kohoutek."
     },
-    {
-      "met": 42,
+    "timeline-reset": {
       "label": "TIMELINE RESET",
-      "note": "Disputed rest-day stand-down (crew + NASA later said no formal strike occurred); the genuine timeline overload led to permanent NASA reforms.",
-      "type": "warning"
+      "note": "Disputed rest-day stand-down (crew and NASA later said no formal strike occurred)."
     },
-    {
-      "met": 84.05,
+    "splashdown": {
       "label": "SPLASHDOWN",
-      "note": "CSM-118 splashed down in Pacific 1974-02-08 15:17 UTC — last Skylab splashdown.",
-      "type": "nominal"
+      "note": "CSM-118 splashed down in Pacific 1974-02-08 15:17 UTC — last Skylab splashdown."
     }
-  ]
+  }
 }

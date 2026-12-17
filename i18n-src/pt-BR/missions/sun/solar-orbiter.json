@@ -6,50 +6,39 @@
   "type": "ORBITADOR SOLAR · ATIVA",
   "first": "Primeira missão projetada para imagear as regiões polares do Sol em detalhe; complementa as medições in-corona da Parker Solar Probe com sensoriamento remoto em altas latitudes",
   "description": "Missão liderada pela ESA com lançamento pela NASA e contribuição de dois instrumentos (SoloHI e Heavy Ion Sensor). Onde a Parker Solar Probe vai mais perto do que qualquer um já foi, a Solar Orbiter vai mais alto — usando assistências gravitacionais repetidas de Vênus ao longo de uma década para subir da eclíptica em direção a ~33° de inclinação heliográfica. Desse ponto de vista, seu conjunto de instrumentos (PHI, EUI, SPICE, STIX, METIS, SoloHI + quatro pacotes in-situ) imageia os campos magnéticos polares do Sol, rastreia a aceleração do vento solar em tempo real e vincula medições remotas e in-situ simultaneamente. Primeiro periélio em 2020-06-15 a 0,51 au. Periélio P5 em 2022-10-12 a 0,29 au (dentro do periélio de Mercúrio).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Atlas V 411 de Cabo Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 de Cabo Canaveral SLC-41."
     },
-    {
-      "met": 60,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Primeira correção de meio de curso.",
-      "type": "nominal"
+      "note": "Primeira correção de meio de curso."
     },
-    {
-      "met": 126,
+    "arrival": {
       "label": "P1 — PRIMEIRO PERIÉLIO",
-      "note": "2020-06-15, 0,51 au. Início da ciência inicial.",
-      "type": "info"
+      "note": "2020-06-15, 0,51 au. Início da ciência inicial."
     },
-    {
-      "met": 937,
+    "flyby-1": {
       "label": "VGA-3",
-      "note": "2022-09-04. Inicia subida de inclinação para fora da eclíptica.",
-      "type": "info"
+      "note": "2022-09-04. Inicia subida de inclinação para fora da eclíptica."
     },
-    {
-      "met": 975,
+    "edl-or-oi-1": {
       "label": "P5 — 0,29 au",
-      "note": "2022-10-12, 0,29 au. Dentro do periélio de Mercúrio.",
-      "type": "info"
+      "note": "2022-10-12, 0,29 au. Dentro do periélio de Mercúrio."
     },
-    {
-      "met": 2200,
-      "label": "IMAGEAMENTO POLAR",
-      "note": "Latitude heliográfica excede 17° — primeiras imagens em close do campo magnético polar.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "estágio superior Centaur (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 1835,
+    "flyby-2": {
       "label": "Assistência gravitacional de Vênus nº 4",
       "description": "2025-02. A quarta assistência de Vênus continua elevando a latitude heliográfica rumo a ~17° (meta da missão estendida: ~33°)."
+    },
+    "edl-or-oi-2": {
+      "label": "IMAGEAMENTO POLAR",
+      "note": "Latitude heliográfica excede 17° — primeiras imagens em close do campo magnético polar."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-Vênus",
+      "description": "A queima do estágio superior Centaur coloca a Solar Orbiter em uma trajetória de encontro com Vênus para a fase de modelagem da inclinação."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Centaur (Atlas V 411)"
 }

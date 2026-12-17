@@ -47,5 +47,31 @@
       "id": "cape-canaveral-slc-41",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "on-orbit-ops",
+        "met_days": 454,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "landing",
+        "met_days": 908.88,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Boeing_X-37 (908 d 21 h; landing 12 Nov 2022)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

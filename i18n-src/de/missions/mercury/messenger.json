@@ -6,51 +6,38 @@
   "type": "ORBITER · GEFLOGEN",
   "first": "Erste Raumsonde, die den Merkur umkreiste; erste vollständige Oberflächenkarte des innersten Planeten",
   "description": "MESSENGER (MErcury Surface, Space ENvironment, GEochemistry, and Ranging) nutzte sechs Swing-bys über sieben Jahre — Erde, Venus zweimal, Merkur dreimal — um am 2011-03-18 in die Merkurumlaufbahn zu verlangsamen. Mit Sonnenschutz ausgestattet, der Sonnenschutz bei 370 °C, die Sonde dahinter bei etwa Raumtemperatur (~20 °C). Entdeckungen umfassten Wassereis in permanent beschatteten Polkratern, zuvor unbekannte geologische Strukturen namens „Hollows\", und die Bestätigung, dass der Eisenkern des Merkur etwa 85 % des Planetenradius ausmacht (das größte Kern-zu-Radius-Verhältnis aller Planeten im Sonnensystem). Die Mission endete mit einem kontrollierten Einschlag auf die Merkuroberfläche am 2015-04-30, nachdem der Treibstoff aufgebraucht war.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Delta II 7925H bringt MESSENGER auf eine Bahn mit sechs Vorbeiflugen.",
-      "type": "nominal"
+      "note": "Delta II 7925H bringt MESSENGER auf eine Bahn mit sechs Vorbeiflugen."
     },
-    {
-      "met": 364,
+    "flyby-1": {
       "label": "SWING-BY ERDE",
-      "note": "Erste von sechs Hilfen, um die Bahn ausreichend zu verlangsamen, um in die Merkurumlaufbahn zu gelangen.",
-      "type": "nominal"
+      "note": "Erste von sechs Hilfen, um die Bahn ausreichend zu verlangsamen, um in die Merkurumlaufbahn zu gelangen."
     },
-    {
-      "met": 2418.03,
-      "label": "EINSCHWENKEN IN DIE MERKURUMLAUFBAHN",
-      "note": "Haupttriebwerk-Brennphase platziert MESSENGER nach sieben Jahren Flugstrecke in die Merkurumlaufbahn.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 812,
+    "flyby-2": {
       "label": "Venus Nr. 1 — Swing-by",
       "description": "Größte Annäherung 3.000 km am 2006-10-24. Vorbeiflug zur Prüfung der Instrumente zur Flugmitte."
     },
-    {
-      "met": 1036,
+    "flyby-3": {
       "label": "Venus Nr. 2 — Swing-by",
       "description": "Größte Annäherung 338 km am 2007-06-05 — ein viel tieferer Durchgang als Nr. 1, der erheblich heliozentrische Geschwindigkeit abbaut."
     },
-    {
-      "met": 1259,
+    "flyby-4": {
       "label": "Merkur Nr. 1 — Swing-by",
       "description": "Größte Annäherung 200 km am 2008-01-14. Die erste Sonde am Merkur seit dem dritten Vorbeiflug von Mariner 10 im Jahr 1975. Sie lieferte neue Bilder der Hemisphäre, die Mariner 10 nie gesehen hatte."
     },
-    {
-      "met": 1525,
+    "flyby-5": {
       "label": "Merkur Nr. 2 — Swing-by",
       "description": "Größte Annäherung 200 km am 2008-10-06. Die Kartierung der bis dahin unbeobachteten Hemisphäre wurde abgeschlossen — beim dritten Vorbeiflug waren erstmals in der Geschichte über 95 % der Merkuroberfläche abgebildet."
     },
-    {
-      "met": 1883,
+    "flyby-6": {
       "label": "Merkur Nr. 3 — Swing-by",
       "description": "Größte Annäherung 228 km am 2009-09-29. Letzter Vorbeiflug vor dem Orbit — die Bahn war nun auf den Einfang in die Merkurumlaufbahn 17 Monate später abgestimmt."
+    },
+    "edl-or-oi": {
+      "label": "EINSCHWENKEN IN DIE MERKURUMLAUFBAHN",
+      "note": "Haupttriebwerk-Brennphase platziert MESSENGER nach sieben Jahren Flugstrecke in die Merkurumlaufbahn."
     }
-  ]
+  }
 }

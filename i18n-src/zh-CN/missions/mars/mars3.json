@@ -6,49 +6,39 @@
   "type": "轨道器·着陆器· 已飞行",
   "first": "首个在火星成功软着陆的航天器",
   "description": "苏联在1971年对火星进行的大胆双重任务——Mars 2和Mars 3相隔9天发射。Mars 2的着陆器坠毁；Mars 3的着陆器实现了火星上的首次软着陆，但在接触后约110秒内沉寂——实际传输仅持续约14.5秒——可能是由于当时肆虐的全球尘暴所致。轨道器运行了8个月，返回了数十张图像和大气测量数据。尽管表面任务时间很短，Mars 3证明了火星上的下降和着陆问题是可以解决的。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Proton-K搭载Blok-D上面级从拜科努尔发射。",
-      "type": "nominal"
+      "note": "Proton-K搭载Blok-D上面级从拜科努尔发射。"
     },
-    {
-      "met": 188,
-      "label": "轨道器火星变轨制动",
-      "note": "轨道器在全球尘暴期间捕获进入火星轨道。",
-      "type": "nominal"
-    },
-    {
-      "met": 188.005,
-      "label": "着陆器分离",
-      "note": "着陆器分离并开始大气进入。",
-      "type": "nominal"
-    },
-    {
-      "met": 188.01,
-      "label": "表面接触",
-      "note": "火星首次软着陆；传输开始。",
-      "type": "nominal"
-    },
-    {
-      "met": 188.013,
-      "label": "信号丢失",
-      "note": "着陆后约 110 秒信号丢失（传输持续约 14.5 秒）。原因未确认；尘暴为首要怀疑因素。",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Blok-D 上面级",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "首次轨道修正。"
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "接近阶段精修。"
+    },
+    "arrival": {
+      "label": "轨道器火星变轨制动",
+      "note": "轨道器在全球尘暴期间捕获进入火星轨道。"
+    },
+    "lander-separation": {
+      "label": "着陆器分离",
+      "note": "着陆器分离并开始大气进入。"
+    },
+    "edl-or-oi": {
+      "label": "表面接触",
+      "note": "火星首次软着陆；传输开始。"
+    },
+    "anomaly": {
+      "label": "信号丢失",
+      "note": "着陆后约 110 秒信号丢失（传输持续约 14.5 秒）。原因未确认；尘暴为首要怀疑因素。"
+    },
+    "tli-or-tmi": {
+      "label": "火星转移入轨",
+      "description": "Blok D上面级点火，将火星3号送上约6个月的转移轨道。"
     }
-  ]
+  },
+  "vehicle_stage": "Blok-D 上面级"
 }

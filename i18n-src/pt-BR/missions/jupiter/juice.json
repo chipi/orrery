@@ -6,47 +6,34 @@
   "type": "ORBITADOR · ATIVA",
   "first": "Maior sonda interplanetária construída na Europa; primeira sonda a orbitar uma lua de outro planeta (Ganimedes, 2034)",
   "description": "JUpiter ICy moons Explorer — nave-insígnia classe L da ESA, lançada em 14-04-2023. A jornada de 8 anos utiliza uma das sequências de assistência gravitacional mais complexas já realizadas: uma assistência gravitacional Lunar-Terrestre inédita em 19-08-2024, Vênus em 31-08-2025, seguida de dois sobrevoos terrestres adicionais em 2026 e 2029. A inserção em órbita de Júpiter está prevista para 21-07-2031. Após 35 aproximações próximas a Europa, Ganimedes e Calisto ao longo de 3,5 anos, JUICE executará uma manobra para entrar em órbita dedicada de Ganimedes em 31-12-2034 — o primeiro veículo espacial a orbitar uma lua de outro planeta. A missão termina em 2035 com impacto em Ganimedes. Ciência primária: existência e propriedades dos oceanos subsuperficiais em toda as luas galileanas geladas, composição da camada de gelo e aquecimento de maré, além da estrutura da magnetosfera joviana.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Ariane 5 ECA leva a JUICE de Kourou.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA leva a JUICE de Kourou."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "SOBREVOO LUNAR-TERRA",
-      "note": "Manobra inédita de Assistência Gravitacional Lunar-Terra — Lua e Terra em um único voo.",
-      "type": "nominal"
+      "note": "Manobra inédita de Assistência Gravitacional Lunar-Terra — Lua e Terra em um único voo."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "SOBREVOO DE VÊNUS",
-      "note": "Assistência gravitacional de Vênus no trajeto de retorno para dois sobrevoos adicionais da Terra.",
-      "type": "nominal"
+      "note": "Assistência gravitacional de Vênus no trajeto de retorno para dois sobrevoos adicionais da Terra."
     },
-    {
-      "met": 3020,
-      "label": "INSERÇÃO EM ÓRBITA DE JÚPITER",
-      "note": "Queima do motor principal coloca a JUICE em órbita de Júpiter para o tour das luas de gelo.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 934.4903,
+    "milestone": {
       "label": "3I/ATLAS — um cometa interestelar",
       "description": "Novembro de 2025. A Juice observou o cometa interestelar 3I/ATLAS de 2 a 25 de novembro; sua maior aproximação do cometa foi em 4 de novembro, a cerca de 0,4 UA (aproximadamente 60 milhões de km)."
     },
-    {
-      "met": 1263,
+    "flyby-3": {
       "label": "Terra nº 2 — assistência gravitacional",
-      "description": "Setembro de 2026. Acrescenta energia para o terceiro trecho do cruzeiro até Júpiter."
+      "description": "Aproximação máxima de 8.641 km em 28/09/2026. Adiciona energia para o terceiro trecho do cruzeiro até Júpiter."
     },
-    {
-      "met": 2106,
+    "flyby-4": {
       "label": "Terra nº 3 — assistência gravitacional",
       "description": "Janeiro de 2029. Última assistência gravitacional antes da trajetória direta a Júpiter — acrescenta os últimos ~5 km/s necessários para o longo cruzeiro até a chegada em 2031."
+    },
+    "edl-or-oi": {
+      "label": "INSERÇÃO EM ÓRBITA DE JÚPITER",
+      "note": "Queima do motor principal coloca a JUICE em órbita de Júpiter para o tour das luas de gelo."
     }
-  ]
+  }
 }

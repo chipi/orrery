@@ -9,25 +9,19 @@
   "type": "VOO TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primeiro encontro em voo duplo — voou a ~6,5 km de Vostok 4",
   "dispatch": "Vostok 3 abriu o primeiro ato de uma peça de teatro orbital. Um dia após Andrian Nikolayev atingir a órbita, Vostok 4 o seguiu, e por um tempo os dois vaivéns voaram a poucos quilômetros um do outro — a primeira vez que duas naves tripuladas estiveram no espaço juntas. Para o mundo parecia um encontro, e os soviéticos ficaram felizes em deixar assim. Na verdade, nenhuma nave conseguia manobrar; a proximidade veio de lançar uma quase no caminho da outra, e a distância aumentou constantemente depois. Um primeiro genuíno e um truque de mágica ao mesmo tempo — e uma amostra da verdadeira perícia, um encontro real, que ainda ninguém tinha conseguido.",
-  "description": "Voo de 64 órbitas de Andrian Nikolayev, lançado 1962-08-11 08:24 UTC. Vinte e quatro horas após o lançamento, Vostok 4 (Popovitch) o acompanhou em órbita — a aproximação mais próxima foi aproximadamente 6,5 km, embora nenhuma capacidade real de encontro existisse (as duas cápsulas não possuíam propulsores de manobra). O voo simultâneo foi uma resposta propagandística às missões suborbitais americanas. Nikolayev pousou 1962-08-15 06:52 UTC perto de Karaganda, República Socialista Soviética do Cazaquistão, após quase 4 dias no espaço.",
-  "events": [
-    {
-      "met": 0,
+  "description": "Voo de 64 órbitas de Andriyan Nikolayev, lançado em 11/08/1962 às 08:30 UTC. Vinte e quatro horas após o lançamento, a Vostok 4 (Popovich) juntou-se a ele em órbita — a aproximação mais próxima foi de aproximadamente 6,5 km, embora não existisse qualquer capacidade real de encontro orbital (as duas cápsulas não tinham propulsores de manobra). O voo simultâneo foi uma resposta propagandística às missões suborbitais dos EUA. Nikolayev pousou em 15/08/1962 às 06:52 UTC nas proximidades de Karaganda, RSS do Cazaquistão, após quase 4 dias no espaço.",
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Vostok-K do Sítio 1 de Baikonur 1962-08-11 08:24 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K a partir do Sítio 1 de Baikonur, em 11/08/1962 às 08:30 UTC."
     },
-    {
-      "met": 0.98,
+    "vostok-4-rdv": {
       "label": "ENCONTRO VOSTOK 4",
-      "note": "Vostok 4 lançada 24h depois; aproximação mais próxima ~6,5 km no dia 2.",
-      "type": "info"
+      "note": "Vostok 4 lançada 24h depois; aproximação mais próxima ~6,5 km no dia 2."
     },
-    {
-      "met": 3.98,
+    "eject-land": {
       "label": "EJEÇÃO + POUSO",
-      "note": "Nikolayev pousou perto de Karaganda 1962-08-15 06:52 UTC após 64 órbitas.",
-      "type": "nominal"
+      "note": "Nikolayev pousou perto de Karaganda 1962-08-15 06:52 UTC após 64 órbitas."
     }
-  ]
+  }
 }

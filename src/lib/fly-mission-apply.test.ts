@@ -7,6 +7,7 @@ import {
   FLYBY_OFFSET_FRACTION,
   flyDestinationOf,
   flyHudTargetAt,
+  flybyBodyIds,
   flyPathDays,
   landingDay,
   orbitInsertionDay,
@@ -25,6 +26,7 @@ import { fdPhaseId } from '$lib/fly/fly-frame-selectors';
 import { resolveLauncher } from '$lib/physics/ascent/launch-profile-registry';
 import type { Mission } from '$types/mission';
 import type { LocalizedScenario } from '$types/scenario';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 const DEFAULTS: MissionApplyDefaults = {
   depFallback: 9000,
@@ -76,6 +78,8 @@ describe('computeMissionApply', () => {
       expect(r.timeline.flyby_day - r.timeline.dep_day).toBe(100);
       expect(r.timeline.arr_day - r.timeline.dep_day).toBe(200);
       expect(r.isReturnTrip).toBe(true);
+      // The HUD's ETA is the arrival (its ARRIVAL row), not the film's end at the return.
+      expect(r.missionMeta.arrival_days).toBe(100);
     });
 
     it('round trips are read from the record, not the translated type', () => {
@@ -381,6 +385,7 @@ describe('computePlanApply', () => {
       const r = computePlanApply('mars', 'LANDING', 9000, 250, PLAN_DEFAULTS);
       expect(r.missionMeta.dep_label).toBe('Day 9000');
       expect(r.missionMeta.arr_label).toBe(`Day ${9000 + 250}`);
+      expect(r.missionMeta.arrival_days).toBe(250);
     });
   });
 
@@ -668,9 +673,7 @@ describe('computeMissionApply — a record with no flight', () => {
   });
 
   it('the shipped STS-51-L and STS-107 records are flightless; STS-1 (reconstructed) is not', async () => {
-    const { readFileSync } = await import('node:fs');
-    const rec = (id: string) =>
-      JSON.parse(readFileSync(`static/data/missions/earth/${id}.json`, 'utf8')) as Mission;
+    const rec = (id: string) => readMissionFile(`earth/${id}`);
     expect(computeMissionApply(rec('sts-51-l'), DEFAULTS).missionMeta.noFlight).toBe(true);
     expect(computeMissionApply(rec('sts-107'), DEFAULTS).missionMeta.noFlight).toBe(true);
     expect(computeMissionApply(rec('sts-1'), DEFAULTS).missionMeta.noFlight).toBe(false);
@@ -742,7 +745,7 @@ describe('landingDay', () => {
         events: [
           { met_days: 0, type: 'launch' },
           { met_days: 794, type: 'flyby' },
-          { met_days: 1796, type: 'edl_or_oi' },
+          { id: 'edl-or-oi', met_days: 1796, type: 'edl_or_oi' },
         ],
       },
     };
@@ -758,10 +761,7 @@ describe('landingDay', () => {
 // Decision 8 (operator 2026-12-01): "add stay at location". MMX read RETURN from its Mars orbit
 // insertion, OSIRIS-REx for its 889 days at Bennu: the return leg began at the arrival.
 describe('a sample return stays at its target until it leaves', () => {
-  const load = async (path: string) => {
-    const { readFileSync } = await import('node:fs');
-    return JSON.parse(readFileSync(`static/data/missions/${path}.json`, 'utf8')) as Mission;
-  };
+  const load = async (path: string) => readMissionFile(path);
   const at = (r: ReturnType<typeof computeMissionApply>, met: number) =>
     spacecraftPos(r.timeline.dep_day + met, r.timeline, r.outPts, r.retPts);
 
@@ -903,6 +903,30 @@ describe('a sample return stays at its target until it leaves', () => {
     expect(flyHudTargetAt(await load('saturn/cassini'), 3000)).toBe('saturn');
   });
 
+  it('FROM TARGET reads the English label in a translated locale', async () => {
+    const vega = await load('venus/vega-1');
+    const translated = {
+      ...vega,
+      flight: {
+        ...vega.flight!,
+        events: vega.flight!.events!.map((e) => ({ ...e, label_en: e.label, label: 'Vorbeiflug' })),
+      },
+    };
+    expect(flyHudTargetAt(translated, 300)).toBe('halley');
+  });
+
+  it('flybyBodyIds: the bodies a path passes, in MET order, once each (B1)', async () => {
+    expect(flybyBodyIds(await load('neptune/voyager-2'))).toEqual([
+      'jupiter',
+      'saturn',
+      'uranus',
+      'neptune',
+    ]);
+    expect(flybyBodyIds({})).toEqual([]);
+    // Cassini's Earth flyby is not a body besides Earth, the origin
+    expect(flybyBodyIds(await load('saturn/cassini'))).toEqual(['venus', 'jupiter']);
+  });
+
   it('a round trip whose record names no departure keeps its return from the arrival', () => {
     const r = computeMissionApply(makeMission({ round_trip: true, transit_days: 100 }), DEFAULTS);
     expect(r.timeline.ret_day).toBeUndefined();
@@ -929,6 +953,14 @@ describe('flyPathDays', () => {
     } as never);
     // The milestone holds 40 days, a third before its moment.
     expect(days).toBeCloseTo(4119.4243 + 80 / 3, 6);
+  });
+  it('a Sun mission runs to its last event, a perihelion, not its first one', () => {
+    const days = flyPathDays({
+      id: 'parker-solar-probe',
+      transit_days: 85,
+      flight: { events: [ev(52, 'flyby'), ev(1835, 'flyby'), ev(2326, 'edl_or_oi')] },
+    } as never);
+    expect(days).toBe(2326);
   });
   it("every run-on path's data reaches the day its film ends, so no path is stretched in time", async () => {
     // The ship runs the path's samples over flyPathDays: data that ends earlier is stretched over

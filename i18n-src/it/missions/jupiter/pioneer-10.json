@@ -7,31 +7,23 @@
   "first": "Prima sonda ad attraversare la fascia degli asteroidi e prima a sorvolare Giove (1973-12-04)",
   "dispatch": "Pioneer 10 aprì la strada, affrontando due pericoli che nessuno aveva misurato. Nessuna sonda aveva attraversato la fascia degli asteroidi — ritenuta un poligono di tiro pieno di detriti — né era sopravvissuta alle radiazioni di Giove, ritenute letali per l'elettronica. Pioneer 10 riuscì in entrambe le imprese: attraversò la fascia illesa (la fascia, si scoprì, è per lo più vuota), raggiunse Giove nel dicembre 1973 come prima sonda di sempre a farlo, e restituì le prime immagini ravvicinate del pianeta gigante. Poi divenne il primo oggetto costruito dall'uomo diretto per sempre fuori dal sistema solare. Il suo valore fu la prova: trasformò i pericoli sconosciuti sulla strada verso i pianeti esterni in pericoli noti, così che le Voyager potessero essere costruite per affrontarli.",
   "description": "Pioneer 10 è stato il precursore — primo ad attraversare la fascia di asteroidi (che in seguito scoprimmo essere molto meno pericolosa di quanto previsto), primo a fotografare Giove da breve distanza, primo a raggiungere una distanza eliocentrica maggiore del perielio di Plutone (1983). Trasporta la placca Pioneer progettata da Carl Sagan, Frank Drake e Linda Salzman Sagan — il primo messaggio interstellare intenzionale dell'umanità. Ultimo contatto di successo 2003-01-23 da ~80 au; l'astronave ora deriva verso la costellazione del Toro, con un incontro ravvicinato nei pressi di Aldebaran tra circa due milioni di anni.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas-Centaur solleva Pioneer 10 in ascesa diretta verso Giove.",
-      "type": "nominal"
+      "note": "Atlas-Centaur solleva Pioneer 10 in ascesa diretta verso Giove."
     },
-    {
-      "met": 641,
-      "label": "MASSIMO AVVICINAMENTO A GIOVE",
-      "note": "Sorvolo a ~132.000 km — prime immagini ravvicinate del pianeta.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "terzo stadio TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 134.4243,
+    "milestone-1": {
       "label": "Fascia degli asteroidi — la prima traversata",
       "description": "1972-07-15. Pioneer 10 entrò nella fascia principale degli asteroidi, il primo veicolo a farlo. Nessuno sapeva se un veicolo potesse attraversarla senza essere colpito; Pioneer 10 ne uscì indenne il 1973-02-15."
     },
-    {
-      "met": 4119.4243,
+    "flyby": {
+      "label": "MASSIMO AVVICINAMENTO A GIOVE",
+      "note": "Sorvolo a ~132.000 km — prime immagini ravvicinate del pianeta."
+    },
+    "milestone-2": {
       "label": "Oltre i pianeti — oltre l'orbita di Nettuno",
       "description": "1983-06-13. Pioneer 10 attraversò l'orbita di Nettuno, il primo oggetto costruito dall'uomo a spingersi oltre Nettuno. Plutone si trovava allora all'interno dell'orbita di Nettuno, quindi nessun pianeta si trovava più lontano."
     }
-  ]
+  },
+  "vehicle_stage": "terzo stadio TE-364-4 (Star-37E)"
 }

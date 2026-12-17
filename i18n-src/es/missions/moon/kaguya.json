@@ -6,66 +6,47 @@
   "type": "ORBITADOR · SUBSATÉLITES · REALIZADA",
   "first": "Vídeo en alta definición de la salida de la Tierra sobre el horizonte lunar",
   "description": "Kaguya, oficialmente SELENE (Selenological and Engineering Explorer), fue el segundo orbitador lunar japonés tras Hiten. Lanzado con un H-IIA desde Tanegashima el 2007-09-14, llevaba un orbitador principal de 2914 kg y dos subsatélites de 53 kg, Okina y Ouna. Los tres nombres proceden de «El cuento del cortador de bambú», cuya heroína, Kaguya, es una princesa venida de la Luna. Okina retransmitía el enlace de radio del orbitador desde detrás de la Luna, lo que permitió seguir con mediciones Doppler la gravedad de la cara oculta, y Ouna servía de fuente de radio para el seguimiento VLBI. Tras la inserción en órbita lunar el 2007-10-03, el orbitador se estabilizó el 2007-10-18 (hora de Japón) en una órbita polar circular a 100 km. Allí su cámara de terreno, su generador de imágenes multibanda, su perfilador espectral, sus espectrómetros de rayos X y gamma, su altímetro láser y su sonda de radar cartografiaron la forma, la composición, la gravedad y el magnetismo de la Luna, mientras su cámara de alta definición filmaba la Tierra saliendo sobre el horizonte. El 2009-02-01 el orbitador fue descendido a unos 50 km y, el 2009-06-10, se le ordenó un impacto controlado cerca del cráter Gill.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "H-IIA 2022 (F13) desde Tanegashima, 2007-09-14.",
-      "type": "nominal"
+      "note": "H-IIA 2022 (F13) desde Tanegashima, 2007-09-14."
     },
-    {
-      "met": 19,
-      "label": "LOI",
-      "note": "Inserción en órbita lunar 2007-10-03, en una órbita polar con periselenio de 100 km.",
-      "type": "nominal"
-    },
-    {
-      "met": 25,
-      "label": "OKINA LIBERADO",
-      "note": "El satélite de retransmisión se libera el 2007-10-09 en una órbita de 100 x 2400 km.",
-      "type": "info"
-    },
-    {
-      "met": 28.1,
-      "label": "OUNA LIBERADO",
-      "note": "El satélite fuente de radio VLBI se libera el 2007-10-12 en una órbita de 100 x 800 km.",
-      "type": "info"
-    },
-    {
-      "met": 35,
-      "label": "ÓRBITA DE 100 KM",
-      "note": "Órbita polar circular a 100 km alcanzada el 2007-10-18 (hora de Japón); comienza la fase científica principal.",
-      "type": "nominal"
-    },
-    {
-      "met": 517.4,
-      "label": "IMPACTO DE OKINA",
-      "note": "Okina cae en la cara oculta cerca del cráter Mineur D el 2009-02-12.",
-      "type": "info"
-    },
-    {
-      "met": 635.7,
-      "label": "IMPACTO CONTROLADO",
-      "note": "El orbitador principal es dirigido hacia la superficie cerca del cráter Gill el 2009-06-10 a las 18:25 UTC, y la misión termina.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "segunda etapa del H-IIA",
-  "flight_events": [
-    {
-      "met": 0.78,
+    "tcm-1": {
       "label": "Corrección de órbita ΔVc1",
       "description": "15/09/2007 (JST). Corrige el error de inyección del lanzamiento con el motor de 500 N; después la órbita es de 232.782 x 956 km."
     },
-    {
-      "met": 5.5,
+    "tcm-2": {
       "label": "Ajuste de periodo ΔVp1",
       "description": "Antes del 19/09/2007 (JST). Alarga la órbita a 377.809 x 1.039 km, un periodo de casi diez días, sincronizado con la Luna."
     },
-    {
-      "met": 15.6,
+    "tcm-3": {
       "label": "Ajuste de periodo ΔVp2",
       "description": "Antes del 30/09/2007 (JST). Un retoque a 378.132 x 2.243 km antes de la inserción en órbita lunar."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Inserción en órbita lunar 2007-10-03, en una órbita polar con periselenio de 100 km."
+    },
+    "okina-released": {
+      "label": "OKINA LIBERADO",
+      "note": "El satélite de retransmisión se libera el 2007-10-09 en una órbita de 100 x 2400 km."
+    },
+    "ouna-released": {
+      "label": "OUNA LIBERADO",
+      "note": "El satélite fuente de radio VLBI se libera el 2007-10-12 en una órbita de 100 x 800 km."
+    },
+    "100-km-orbit": {
+      "label": "ÓRBITA DE 100 KM",
+      "note": "Órbita polar circular a 100 km alcanzada el 2007-10-18 (hora de Japón); comienza la fase científica principal."
+    },
+    "okina-impact": {
+      "label": "IMPACTO DE OKINA",
+      "note": "Okina cae en la cara oculta cerca del cráter Mineur D el 2009-02-12."
+    },
+    "controlled-impact": {
+      "label": "IMPACTO CONTROLADO",
+      "note": "El orbitador principal es dirigido hacia la superficie cerca del cráter Gill el 2009-06-10 a las 18:25 UTC, y la misión termina."
     }
-  ]
+  },
+  "vehicle_stage": "segunda etapa del H-IIA"
 }

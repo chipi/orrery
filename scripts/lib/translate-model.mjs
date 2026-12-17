@@ -12,8 +12,11 @@ import { problems, stringsIn, systemAddendum } from './translate-quality.mjs';
 
 export { NAME_POLICY } from './translate-quality.mjs';
 
-export const DEFAULT_TRANSLATION_MODEL = 'claude-haiku-5-5'; // latest Haiku (5.5 since 2026-10)
-export const PROBLEM_LOCALE_MODEL = 'claude-sonnet-5-5'; // latest Sonnet
+// Gateway aliases, not Anthropic ids: every call goes through the homelab LiteLLM gateway on the
+// orrery-automation key (budgeted, traced in Langfuse), which allows only these two and maps them
+// to the latest Haiku and Sonnet (5.5 since 2026-10). Run with ~/.config/orrery/litellm.env sourced.
+export const DEFAULT_TRANSLATION_MODEL = 'claude-auto-haiku';
+export const PROBLEM_LOCALE_MODEL = 'claude-auto-sonnet';
 
 export const SONNET_LOCALES = new Map([
   // 2026-10-17: Haiku's sr-Cyrl output for skip-entry had "ушће" (river mouth)
@@ -43,7 +46,7 @@ export function isEditorial(file, src = '') {
 
 // Models that reject a forced tool_choice (400 "type tool and any are not
 // supported for this model", probed 2026-10-17 on claude-sonnet-5-5).
-const NO_FORCED_TOOL = /^claude-sonnet-5/;
+const NO_FORCED_TOOL = /^claude-(auto-sonnet|sonnet-5)/;
 const QUALITY_RETRIES = 2;
 
 /**

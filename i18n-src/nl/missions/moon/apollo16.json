@@ -12,89 +12,66 @@
   "type": "BEMANDE LANDER · GEVLOGEN",
   "first": "Eerste maanlanding in de maanhooglanden — Descartes; John Youngs \"Grand Prix op de Maan\"",
   "description": "De vijfde bemande maanlanding en de eerste op een hooglandlocatie zonder mare. Geologen hadden verwacht dat Descartes vulkanisch zou zijn; Apollo 16 weerlegde dit — bijna elk gesteente dat werd teruggebracht was breccia (door inslagen verbrijzeld puin) en geen enkel was vulkanisch, wat het begrip van de maanhooglanden vormgaf als producten van catastrofale inslagen in plaats van oud vulkanisme. Young en Duke voerden drie LRV-ondersteunde EVA's uit met een totale duur van 20 u 14 m, legden 26,7 km af en brachten 95,7 kg monsters terug (de zwaarste Apollo-vracht tot dat moment). Youngs \"Grand Prix op de Maan\" — een op televisie uitgezonden snelheidstest van de LRV — bereikte ~17 km/h. Aan het einde van de derde EVA viel Duke bij een hoogspringpoging achterover op zijn PLSS-rugzak. De familiefoto van Charlie Duke + de \"Far-UV Camera/Spectrograph\" — het eerste astronomische observatorium dat van het oppervlak van een andere wereld werd bediend — kwamen beide op de landingslocatie terecht. Mattingly, oorspronkelijk ingeroosterd voor Apollo 13 (voor de lancering vervangen vanwege zorgen over Duitse mazelen), vloog eindelijk naar de maan.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn V (AS-511) vanaf Kennedy Space Center LC-39A, 1972-04-16 17:54 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-511) vanaf Kennedy Space Center LC-39A, 1972-04-16 17:54 UTC."
     },
-    {
-      "met": 0.107,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunaire injectie.",
-      "type": "nominal"
+      "note": "Translunaire injectie."
     },
-    {
-      "met": 3.103,
-      "label": "LOI",
-      "note": "Lunar orbit insertion. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.174,
-      "label": "SPS-AFWIJKING",
-      "note": "Voor de afdaling: een oscillatie van de backup SPS-gimbal dwong een 6-uur durende engineering review over landen versus abort in real time. Landing uiteindelijk goedgekeurd.",
-      "type": "warning"
-    },
-    {
-      "met": 4.354,
-      "label": "NEERKOMST",
-      "note": "Orion lands at Descartes-hoogland 1972-04-21 02:23 UTC — eerste highland (non-mare) landing.",
-      "type": "nominal"
-    },
-    {
-      "met": 5.5,
-      "label": "EERSTE EVA IN HET HOOGLAND",
-      "note": "EVA-1: ALSEP deployment + LRV deployment + eerste wetenschappelijke traverse van de maanhoogten.",
-      "type": "info"
-    },
-    {
-      "met": 6.1,
-      "label": "GRAND PRIX OP DE MAAN",
-      "note": "EVA-2: Young's televised LRV speed test (\"lunar Grand Prix\") — pieksnelheid ~17 km/h. Geology traverse up Stone Mountain.",
-      "type": "info"
-    },
-    {
-      "met": 6.7,
-      "label": "VER-UV-CAMERA",
-      "note": "EVA-3: Eerste astronomisch observatorium op het oppervlak van een ander hemellichaam geplaatst (NRL UV camera-spectrograaf).",
-      "type": "info"
-    },
-    {
-      "met": 7.314,
-      "label": "OPSTIJGING",
-      "note": "Orion stijgt op na 71 u 02 m op het oppervlak. 95,7 kg monsters teruggevoerd — zwaarste Apollo-lading tot die datum.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.348,
-      "label": "TEI",
-      "note": "Trans-Earth injection. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 11.077,
-      "label": "WATERLANDING",
-      "note": "CM landde op 1972-04-27 19:45 UTC in de centrale Stille Oceaan. Bergingoperatie door USS Ticonderoga.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.277,
+    "tcm-1": {
       "label": "Koerscorrectie",
-      "description": "Brandstap van de SPS bij GET 30:39:01 (1972-04-18 00:33 UTC), 2,0 s en 12,5 ft/s (3,8 m/s), de enige correctie op weg naar de maan."
+      "description": "Ontsteking van de SPS bij GET 30:39:01 (1972-04-18 00:33 UTC), 2,0 s en 12,5 ft/s (3,8 m/s), de enige correctie op weg naar de maan."
     },
-    {
-      "met": 8.941,
+    "loi": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion. SPS ∆v ~0,91 km/s."
+    },
+    "sps-anomaly": {
+      "label": "SPS-AFWIJKING",
+      "note": "Voor de afdaling: een oscillatie van de backup SPS-gimbal dwong een 6-uur durende engineering review over landen versus abort in real time. Landing uiteindelijk goedgekeurd."
+    },
+    "touchdown": {
+      "label": "NEERKOMST",
+      "note": "Orion lands at Descartes-hoogland 1972-04-21 02:23 UTC — eerste highland (non-mare) landing."
+    },
+    "first-highlands-eva": {
+      "label": "EERSTE EVA IN HET HOOGLAND",
+      "note": "EVA-1: ALSEP deployment + LRV deployment + eerste wetenschappelijke traverse van de maanhoogten."
+    },
+    "lunar-grand-prix": {
+      "label": "GRAND PRIX OP DE MAAN",
+      "note": "EVA-2: Young's televised LRV speed test (\"lunar Grand Prix\") — pieksnelheid ~17 km/h. Geology traverse up Stone Mountain."
+    },
+    "far-uv-camera": {
+      "label": "VER-UV-CAMERA",
+      "note": "EVA-3: Eerste astronomisch observatorium op het oppervlak van een ander hemellichaam geplaatst (NRL UV camera-spectrograaf)."
+    },
+    "ascent": {
+      "label": "OPSTIJGING",
+      "note": "Orion stijgt op na 71 u 02 m op het oppervlak. 95,7 kg monsters teruggevoerd — zwaarste Apollo-lading tot die datum."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth injection. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Koerscorrectie op de terugweg",
       "description": "RCS-correctie van 8,0 seconden bij GET 214:35:03 (1972-04-25 16:29 UTC), 3,4 ft/s; een tweede bijstelling van 3,2 seconden volgt bij GET 262:37:21."
     },
-    {
-      "met": 10.943,
+    "tcm-3": {
       "label": "Koerscorrectie op de terugweg",
       "description": "Laatste bijstelling van de terugkeercorridor bij GET 262:37:21 (1972-04-27 16:31 UTC), 1,4 ft/s."
+    },
+    "earth-return": {
+      "label": "WATERLANDING",
+      "note": "CM landde op 1972-04-27 19:45 UTC in de centrale Stille Oceaan. Bergingoperatie door USS Ticonderoga."
+    },
+    "descent-start": {
+      "label": "LM Orion aangedreven afdaling",
+      "description": "1972-04-21 02:11 UTC, GET 104:17:25. Een ontsteking van 734 seconden voor de afdaling eindigt om GET 104:29:35 in het Descartes-hoogland."
     }
-  ]
+  }
 }

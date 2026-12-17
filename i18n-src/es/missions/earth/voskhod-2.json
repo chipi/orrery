@@ -10,37 +10,27 @@
   "type": "NAVE TRIPULADA EN ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primera actividad extravehicular (Leónov, 12 min, 1965-03-18)",
   "dispatch": "Voskhod 2 logró el primer paseo espacial y casi lo convierte en la primera muerte en el espacio. Alekséi Leónov salió flotando de una esclusa de aire inflable al vacío, el primer ser humano completamente fuera de una nave — y entonces su traje se hinchó hasta quedar tan rígido que no podía doblarse para volver a entrar. Tuvo que abrir una válvula y dejar escapar su propio aire, arriesgándose a la enfermedad descompresiva, solo para encogerse lo bastante como para caber por la escotilla. No terminó ahí: la entrada atmosférica automática falló, la tripulación descendió pilotando a mano y aterrizó a cientos de kilómetros del objetivo, en el bosque helado de los montes Urales, donde esperó dos noches entre lobos antes de que los rescatistas llegaran esquiando. El público vio doce minutos triunfales; lo cerca que estuvo de la catástrofe permaneció en secreto durante años.",
-  "description": "Vuelo de 1 día de Pável Beliáyev + Alekséi Leónov — primera EVA de la historia. Leónov pasó 12 min fuera del Voskhod 2 (1965-03-18 08:34 UTC), presurizado mediante una esclusa Volga inflable que los ingenieros soviéticos añadieron porque el casco del Voskhod carecía de espacio para una despresurización completa. El traje de Leónov se hinchó en el vacío y lo dejó atascado fuera de la esclusa; tuvo que liberar presión del traje para volver a entrar, lo que aumentó el riesgo de enfermedad por descompresión. La entrada atmosférica fue igual de dramática: el sistema automático de aterrizaje falló y Beliáyev pilotó manualmente el módulo de descenso hasta un aterrizaje brusco en la nieve profunda de los Urales, a ~390 km del objetivo; la tripulación sobrevivió dos noches en el bosque, entre lobos, hasta que un grupo de rescate los alcanzó el 1965-03-20; el 1965-03-21 esquiaron unos 9 km hasta un lugar de helicópteros y fueron evacuados en vuelo. Después de que Leónov volviera a entrar, la escotilla no selló bien y el sistema de soporte vital llenó la cabina de oxígeno en exceso, con riesgo de incendio si saltaba una chispa.",
-  "events": [
-    {
-      "met": 0,
+  "description": "El vuelo de 1 día de Pavel Beliáyev y Alexéi Leónov: la primera actividad extravehicular de la historia. Leónov pasó 12 minutos fuera de Voskhod 2 (1965-03-18 08:34 UTC), presurizado mediante una esclusa hinchable Volga que los ingenieros soviéticos añadieron porque el casco del Voskhod no tenía espacio suficiente para una despresurización completa. El traje de Leónov se infló en el vacío y lo dejó atascado fuera de la esclusa; tuvo que purgar la presión del traje para poder volver a entrar, lo que aumentaba el riesgo de enfermedad por descompresión. La entrada atmosférica fue igual de dramática: el sistema automático de aterrizaje falló, y Beliáyev pilotó manualmente el módulo de descenso hasta un aterrizaje brusco en la profunda nieve de los Urales, a unos 386 km del objetivo previsto. La tripulación pasó dos noches en el bosque cubierto de nieve hasta que un equipo de rescate llegó hasta ellos el 1965-03-20; el 1965-03-21 recorrieron unos 9 km esquiando hasta un punto de helicóptero y fueron evacuados por aire. Después de que Leónov volvió a entrar en la cabina, la escotilla no selló correctamente y el sistema de soporte vital llenó la cabina de oxígeno en exceso, lo que suponía un riesgo de incendio si se hubiera producido una chispa.",
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Voskhod 11A57 desde Baikonur, sitio 1 (Plataforma Gagarin) 1965-03-18 07:00 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 desde Baikonur, sitio 1 (Plataforma Gagarin) 1965-03-18 07:00 UTC."
     },
-    {
-      "met": 0.001,
+    "orbit-insert": {
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "Inserción en órbita terrestre de 167 × 475 km, inclinación 64,8°.",
-      "type": "nominal"
+      "note": "Inserción en órbita terrestre de 167 × 475 km, inclinación 64,8°."
     },
-    {
-      "met": 0.065,
+    "eva": {
       "label": "EVA",
-      "note": "Leónov sale de la esclusa Volga 1965-03-18 08:34 UTC; primera EVA humana. 12 min fuera; el traje se infló en el vacío y él liberó presión para poder volver a entrar.",
-      "type": "info"
+      "note": "Leónov sale de la esclusa Volga 1965-03-18 08:34 UTC; primera EVA humana. 12 min fuera; el traje se infló en el vacío y él liberó presión para poder volver a entrar."
     },
-    {
-      "met": 1.05,
-      "label": "DESORBITACIÓN",
-      "note": "El sistema automático de aterrizaje falla; Beliáyev pilota el descenso manualmente. Aterrizaje brusco a 390 km del punto previsto, sobre la nieve del óblast de Perm.",
-      "type": "warning"
+    "landing": {
+      "label": "ATERRIZAJE",
+      "note": "El sistema de aterrizaje automático falla; Beliáyev pilota manualmente el descenso. Aterrizaje forzoso en la nieve del óblast de Perm, a unos 386 km del objetivo, 1965-03-19 09:02 UTC."
     },
-    {
-      "met": 2.5,
+    "rescue": {
       "label": "RESCATE",
-      "note": "La tripulación sobrevivió 2 noches en un bosque habitado por lobos, a -30 °C, hasta que un grupo de rescate los alcanzó el 1965-03-20; el 1965-03-21 esquiaron unos 9 km hasta un lugar de helicópteros y fueron evacuados en vuelo.",
-      "type": "info"
+      "note": "La tripulación pasó 2 noches en el bosque nevado hasta que un equipo de rescate los alcanzó el 1965-03-20; el 1965-03-21 recorrieron esquiando unos 9 km hasta un punto de helicóptero y fueron trasladados en aeronave."
     }
-  ]
+  }
 }

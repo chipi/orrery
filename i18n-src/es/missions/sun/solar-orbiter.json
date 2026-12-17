@@ -6,50 +6,39 @@
   "type": "SONDA SOLAR · ACTIVA",
   "first": "Primera misión diseñada para obtener imágenes detalladas de las regiones polares del Sol; complementa las mediciones de Parker Solar Probe dentro de la corona con teledetección de alta latitud",
   "description": "Misión dirigida por la ESA, con lanzamiento de la NASA y la aportación de dos instrumentos (SoloHI y el Heavy Ion Sensor). Mientras que Parker Solar Probe se acerca al Sol más que nadie, Solar Orbiter va más alto — mediante repetidas asistencias gravitatorias de Venus a lo largo de una década, asciende fuera de la eclíptica hasta una inclinación heliográfica de ~33°. Desde ese punto de observación, su conjunto de instrumentos (PHI, EUI, SPICE, STIX, METIS, SoloHI + cuatro paquetes in situ) obtiene imágenes de los campos magnéticos polares del Sol, sigue la aceleración del viento solar en tiempo real y vincula mediciones remotas e in situ de forma simultánea. Primer perihelio el 2020-06-15 a 0,51 au. Perihelio P5 el 2022-10-12 a 0,29 au (dentro del perihelio de Mercurio).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas V 411 desde Cabo Cañaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 desde Cabo Cañaveral SLC-41."
     },
-    {
-      "met": 60,
+    "tcm": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria intermedia.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria intermedia."
     },
-    {
-      "met": 126,
+    "arrival": {
       "label": "P1 — PRIMER PERIHELIO",
-      "note": "15-06-2020, 0,51 au. Comienza la ciencia inicial.",
-      "type": "info"
+      "note": "15-06-2020, 0,51 au. Comienza la ciencia inicial."
     },
-    {
-      "met": 937,
+    "flyby-1": {
       "label": "VGA-3",
-      "note": "2022-09-04. Comienza a aumentar su inclinación respecto de la eclíptica.",
-      "type": "info"
+      "note": "2022-09-04. Comienza a aumentar su inclinación respecto de la eclíptica."
     },
-    {
-      "met": 975,
+    "edl-or-oi-1": {
       "label": "P5 — 0,29 au",
-      "note": "2022-10-12, 0,29 au. Dentro del perihelio de Mercurio.",
-      "type": "info"
+      "note": "2022-10-12, 0,29 au. Dentro del perihelio de Mercurio."
     },
-    {
-      "met": 2200,
-      "label": "IMÁGENES POLARES",
-      "note": "La latitud heliográfica supera los 17° — primeras imágenes de campo magnético polar en primer plano.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 1835,
+    "flyby-2": {
       "label": "Asistencia gravitatoria de Venus n.º 4",
       "description": "2025-02. La cuarta asistencia de Venus sigue elevando la latitud heliográfica hacia ~17° (objetivo de la misión extendida: ~33°)."
+    },
+    "edl-or-oi-2": {
+      "label": "IMÁGENES POLARES",
+      "note": "La latitud heliográfica supera los 17° — primeras imágenes de campo magnético polar en primer plano."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-Venus",
+      "description": "El encendido de la etapa superior Centaur sitúa a Solar Orbiter en una trayectoria de encuentro con Venus para la fase de conformación de la inclinación."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur (Atlas V 411)"
 }

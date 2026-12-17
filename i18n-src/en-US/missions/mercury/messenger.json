@@ -6,24 +6,44 @@
   "type": "ORBITER \u00b7 FLOWN",
   "first": "First spacecraft to orbit Mercury; first complete surface map of the innermost planet",
   "description": "MESSENGER (MErcury Surface, Space ENvironment, GEochemistry, and Ranging) used six gravity assists across seven years \u2014 Earth, Venus twice, Mercury three times \u2014 to slow into Mercury orbit on 2011-03-18. Sunshade-protected with the sunshade at 370 \u00b0C and the spacecraft behind it at about room temperature (~20 \u00b0C). Discoveries included water ice in permanently shadowed polar craters, previously unknown \u201chollows\u201d geological features, and confirmation that Mercury's iron core occupies ~85 % of the planet's radius (the largest core-to-radius ratio of any planet in the solar system). Mission ended with a controlled impact onto Mercury\u2019s surface 2015-04-30 after fuel ran out.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Delta II 7925H lifts MESSENGER on a six-flyby trajectory.",
-      "type": "nominal"
+      "title": "Launch — Delta II 7925H",
+      "description": "Cape Canaveral, 2004-08-03. The first Mercury orbiter — predecessor Mariner 10 (1974) only managed three flybys. MESSENGER (Mercury Surface, Space Environment, Geochemistry, and Ranging) took 6.5 years and six gravity assists to lose the orbital energy needed to capture into Mercury orbit."
     },
-    {
-      "met": 364,
+    "flyby-1": {
       "label": "EARTH GRAVITY ASSIST",
       "note": "First of six assists to slow the trajectory enough to enter Mercury orbit.",
-      "type": "nominal"
+      "title": "Earth — gravity assist",
+      "description": "Closest approach 2,348 km on 2005-08-02. First of six gravity assists in the EVVMMM (Earth-Venus-Venus-Mercury-Mercury-Mercury) cruise plan. Each one removes orbital energy, the OPPOSITE of an outer-planet mission's energy gain."
     },
-    {
-      "met": 2418.03,
+    "flyby-2": {
+      "label": "Venus #1 — gravity assist",
+      "description": "Closest approach 3,000 km on 2006-10-24. Mid-cruise instrument checkout flyby."
+    },
+    "flyby-3": {
+      "label": "Venus #2 — gravity assist",
+      "description": "Closest approach 338 km on 2007-06-05 — a much deeper pass than #1, removing significant heliocentric velocity."
+    },
+    "flyby-4": {
+      "label": "Mercury #1 — gravity assist",
+      "description": "Closest approach 200 km on 2008-01-14. First spacecraft to visit Mercury since Mariner 10's third flyby in 1975. Returned new imagery of the hemisphere Mariner 10 never saw."
+    },
+    "flyby-5": {
+      "label": "Mercury #2 — gravity assist",
+      "description": "Closest approach 200 km on 2008-10-06. Completed mapping of the previously-unobserved hemisphere — by the third flyby >95% of Mercury's surface had imagery for the first time in human history."
+    },
+    "flyby-6": {
+      "label": "Mercury #3 — gravity assist",
+      "description": "Closest approach 228 km on 2009-09-29. Final pre-orbit flyby — the trajectory was now tuned for Mercury orbital capture 17 months later."
+    },
+    "edl-or-oi": {
       "label": "MERCURY ORBIT INSERTION",
       "note": "Main-engine burn places MESSENGER into Mercury orbit after seven years of cruise.",
-      "type": "nominal"
+      "title": "Mercury orbit insertion",
+      "description": "2011-03-18. 15-minute main engine burn captured MESSENGER into a highly-elliptical 12-hour Mercury orbit — the first spacecraft to orbit Mercury. Mapped surface composition + topography for 4 years before exhausting fuel and impacting the surface on 2015-04-30 in a planned end-of-mission disposal."
     }
-  ]
+  }
 }

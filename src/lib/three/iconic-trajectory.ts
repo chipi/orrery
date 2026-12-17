@@ -47,6 +47,7 @@ import {
   type BoxLayout,
   type Measure,
 } from './iconic-box';
+import { TEXTURE_2D } from './texture-canvas';
 
 export interface IconicTrajectoryWaypoint {
   date: string;
@@ -215,7 +216,7 @@ function buildMarkerSprite(
   const canvas = document.createElement('canvas');
   canvas.width = MARKER_TEXTURE_PX;
   canvas.height = MARKER_TEXTURE_PX;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     const c = MARKER_TEXTURE_PX / 2;
     ctx.fillStyle = 'rgba(6, 9, 20, 0.85)';
@@ -252,7 +253,7 @@ function buildTodaySprite(color: string): THREE.Sprite {
   const canvas = document.createElement('canvas');
   canvas.width = TODAY_TEXTURE_PX;
   canvas.height = TODAY_TEXTURE_PX;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     const c = TODAY_TEXTURE_PX / 2;
     const glow = ctx.createRadialGradient(c, c, 0, c, c, c);
@@ -299,7 +300,7 @@ function buildNameSprite(
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(w * dpr);
   canvas.height = Math.ceil(h * dpr);
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     ctx.scale(dpr, dpr);
     ctx.font = BOX_FONT_BODY;
@@ -364,7 +365,9 @@ const BOX_FONT_BODY = `bold ${BOX_BODY_PX}px "Space Mono", monospace`;
 /** `measureText` of a font; without a canvas (a unit test's jsdom) a monospace estimate. */
 function boxMeasure(font: string, px: number): Measure {
   const ctx =
-    typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+    typeof document === 'undefined'
+      ? null
+      : document.createElement('canvas').getContext('2d', TEXTURE_2D);
   if (!ctx) return (text) => text.length * px * 0.6;
   ctx.font = font;
   return (text) => ctx.measureText(text).width;
@@ -375,7 +378,7 @@ function drawBox(layout: BoxLayout, color: string, rtl: boolean): THREE.CanvasTe
   const canvas = document.createElement('canvas');
   canvas.width = Math.ceil(layout.w * dpr);
   canvas.height = Math.ceil(layout.h * dpr);
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     ctx.scale(dpr, dpr);
     ctx.fillStyle = 'rgba(15, 18, 35, 0.86)';
@@ -455,7 +458,7 @@ const DIR_LABEL_SCALE_Y = 15;
 const DIR_ARROW_LEN = 62;
 
 function drawDirectionLabel(canvas: HTMLCanvasElement, text: string, color: string): void {
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (!ctx) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = 'rgba(15, 18, 35, 0.7)';

@@ -6,18 +6,27 @@
   "type": "ONBEMANDE LANDER + ROVER · GEVLOGEN",
   "first": "Eerste Chinese zachte landing op de maan; plaatste Yutu, Chinas eerste maanrover",
   "description": "Chang'e 3 was de eerste lander (de derde missie) in het Chang'e-programma van CNSA en de eerste geslaagde zachte landing op de maan sinds de Sovjet-Luna 24 in 1976 — een hiaat van 37 jaar. De Long March 3B lanceerde in december 2013 op een directe maantrajectorie, met slechts één koerscorrectie voorafgaand aan de maanbaaninsertie. De lander kwam neer in Mare Imbrium op 14 december en plaatste de Yutu (Jade Rabbit) rover, die 31 maanden operationeel bleef ondanks een mobiliteitsdefect dat zijn voortbeweging op de tweede lunaire dag beëindigde. De lander van Chang'e 3 bleef jarenlang daarna beelden maken.",
-  "flight_events": [
-    {
-      "met": 14,
+  "events": {
+    "launch": {
+      "label": "LANCERING",
+      "note": "Long March 3B vanaf Xichang, 2013-12-01."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Directe trans-maaninjection op het bovenste trapje van de LM-3B."
+    },
+    "loi": {
+      "label": "MAANBAANINSERTIE",
+      "note": "Opvang in baan om de maan op 100 km hoogte, circulaire baan op 2013-12-06."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Geland in Mare Imbrium om 13:11 UTC op 2013-12-14, na een gemotoriseerde afdaling van 12 minuten vanaf 15 km en een korte zweefvlucht op 100 m om een vrije plek te kiezen. De eerste zachte landing op de Maan sinds Luna 24 in 1976; China werd het derde land dat er landde."
+    },
+    "arrival": {
       "label": "Oppervlakteactiviteiten van rover Yutu",
       "description": "Yutu (\"Jade Konijn\") reed om 20:35 UTC op 2013-12-14, 7 u 24 min na de landing, de oprijplaat van de lander af; op 15 december fotografeerden lander en rover elkaar. Yutu reed 114,8 m tot een mechanisch defect hem 42 dagen na de landing stilzette; de lander bleef nog jaren werken."
     }
-  ],
-  "events": [
-    { "met": 0, "label": "LANCERING", "note": "Long March 3B vanaf Xichang, 2013-12-01.", "type": "nominal" },
-    { "met": 0.01, "label": "TLI", "note": "Directe trans-maaninjection op het bovenste trapje van de LM-3B.", "type": "nominal" },
-    { "met": 5, "label": "MAANBAANINSERTIE", "note": "Opvang in baan om de maan op 100 km hoogte, circulaire baan op 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "LANDING", "note": "Geland in Mare Imbrium om 13:11 UTC op 2013-12-14, na een gemotoriseerde afdaling van 12 minuten vanaf 15 km en een korte zweefvlucht op 100 m om een vrije plek te kiezen. De eerste zachte landing op de Maan sinds Luna 24 in 1976; China werd het derde land dat er landde.", "type": "nominal" }
-  ],
+  },
   "vehicle_stage": "Long March 3B/E met bovenste trap YZ-1"
 }

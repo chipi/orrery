@@ -6,49 +6,43 @@
   "type": "ORBITEUR · ACTIVE",
   "first": "Première mission de l'Europe vers une autre planète ; orbiteur martien hors NASA en activité le plus longtemps",
   "description": "Première mission de l'ESA vers une planète autre que la Terre. L'orbiteur a produit le plus long enregistrement continu de l'atmosphère de Mars, cartographiant les dépôts de glace d'eau, les panaches de méthane et la météorologie tridimensionnelle de la planète. Beagle 2, l'atterrisseur de construction britannique qu'il transportait, a atteint la surface mais n'a jamais déployé complètement ses panneaux solaires — déclaré perdu en 2004, il a été retrouvé intact par le Mars Reconnaissance Orbiter de la NASA en 2015. L'orbiteur en est à sa troisième décennie d'exploitation.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Soyuz-FG / Fregat depuis Baïkonour.",
-      "type": "nominal"
+      "note": "Soyuz-FG / Fregat depuis Baïkonour."
     },
-    {
-      "met": 2,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction à mi-parcours.",
-      "type": "nominal"
+      "note": "Première correction à mi-parcours."
     },
-    {
-      "met": 200,
-      "label": "SORTIE DE BEAGLE 2",
-      "note": "L'atterrisseur se sépare de l'orbiteur pour une descente indépendante.",
-      "type": "nominal"
-    },
-    {
-      "met": 206,
-      "label": "INSERTION EN ORBITE DE MARS",
-      "note": "L'allumage du moteur principal de 37 minutes capture l'orbiteur sur l'orbite de Mars le jour de Noël 2003.",
-      "type": "nominal"
-    },
-    {
-      "met": 212,
-      "label": "BEAGLE 2 SILENCIEUX",
-      "note": "Premier signal attendu non reçu ; l'atterrisseur déclaré perdu.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Fregat",
-  "flight_events": [
-    {
-      "met": 47.38,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 110,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
+    },
+    "tcm-4": {
+      "label": "SORTIE DE BEAGLE 2",
+      "note": "L'atterrisseur se sépare de l'orbiteur pour une descente indépendante."
+    },
+    "arrival": {
+      "label": "INSERTION EN ORBITE DE MARS",
+      "note": "L'allumage du moteur principal de 37 minutes capture l'orbiteur sur l'orbite de Mars le jour de Noël 2003."
+    },
+    "beagle-2-silent": {
+      "label": "BEAGLE 2 SILENCIEUX",
+      "note": "Premier signal attendu non reçu ; l'atterrisseur déclaré perdu."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-martienne",
+      "description": "L'allumage de l'étage supérieur Fregat à T+90 minutes envoie Mars Express sur un transfert de type Hohmann d'une durée de 6,5 mois."
+    },
+    "edl-or-oi": {
+      "label": "Insertion en orbite autour de Mars",
+      "description": "25 décembre 2003 — jour de Noël. L'allumage de 37 minutes du moteur principal a placé Mars Express sur une orbite initiale d'environ 250 × 150 000 km, ensuite ajustée vers l'orbite scientifique opérationnelle quasi polaire d'environ 298 × 10 107 km. Beagle 2 s'était séparé six jours plus tôt et s'est posé le même jour (2003-12-25), mais il n'a pas entièrement déployé ses panneaux solaires — ce qui n'a été découvert qu'en 2015, grâce aux images HiRISE de MRO. Le radar MARSIS de Mars Express a par la suite cartographié la glace souterraine et, en 2018, a détecté un puissant réflecteur radar sous la calotte polaire sud, interprété comme un lac sous-glaciaire — une interprétation encore contestée."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Fregat"
 }

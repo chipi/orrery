@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * W8 G4: the dust a landing engine streams off the ground. On an airless body the blown regolith
@@ -162,7 +163,7 @@ export function createDustStream(
   const base = new THREE.Color(color);
   const c = document.createElement('canvas');
   c.width = c.height = 32;
-  const g2 = c.getContext('2d');
+  const g2 = c.getContext('2d', TEXTURE_2D);
   if (g2) {
     const grad = g2.createRadialGradient(16, 16, 0, 16, 16, 16);
     grad.addColorStop(0, 'rgba(255,255,255,1)');

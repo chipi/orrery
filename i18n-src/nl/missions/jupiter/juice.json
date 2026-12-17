@@ -7,47 +7,34 @@
   "first": "Grootste interplanetaire ruimtevaartuig gebouwd in Europa; eerste ruimtevaartuig ooit dat in een baan om een maan van een andere planeet komt (Ganymedes, 2034)",
   "description": "JUpiter ICy moons Explorer — ESA's L-class vlaggenschip, gelanceerd 2023-04-14. De reis van 8 jaar maakt gebruik van een van de meest complexe zwaartekrachtassistentiereeksen ooit gevlogen: een eerste-van-zijn-soort Maan-Aarde-zwaartekrachtassistentie op 2024-08-19, Venus 2025-08-31, gevolgd door twee verdere Aarde-passages in 2026 en 2029. Jupiters baaninsertie staat gepland voor 2031-07-21. Na 35 zeer dichte flybys van Europa, Ganymedes en Callisto over 3,5 jaar zal JUICE zich op 2034-12-31 in een speciale Ganymedes-baan manoeuvreren — het eerste ruimtevaartuig dat ooit een maan van een andere planeet omcirkelt. De missie eindigt in 2035 met inslag op Ganymedes. Primaire wetenschap: bestaan en eigenschappen van ondergrondse oceanen op alle ijzige Galileïsche manen, samenstelling van ijsschillen en getijdenverhitting, en structuur van de magnetosfeer van Jupiter.",
   "dispatch": "JUpiter ICy moons Explorer — ESA's L-klasse vlaggenschip markeert een nieuw tijdperk van Europese interplanetaire verkenning. Gelanceerd in april 2023, zal JUICE na een ingewikkelde zwaartekrachtassistentiereis eindelijk de Joviaanse manen bereiken en als allereerste mens-ontworpen vaartuig een baan om Ganymedes innemen — een mijlpaal die het toewijdingsgeest van Europese ruimtevaart demonstreert.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Ariane 5 ECA tilt JUICE op vanuit Kourou.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA tilt JUICE op vanuit Kourou."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "MAAN-AARDE VOORBIJVLUCHT",
-      "note": "Allereerste manoeuvre met een zwaartekrachtassist van Maan en Aarde — Maan + Aarde in één zwaai.",
-      "type": "nominal"
+      "note": "Allereerste manoeuvre met een zwaartekrachtassist van Maan en Aarde — Maan + Aarde in één zwaai."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "VENUS VOORBIJVLUCHT",
-      "note": "Zwaartekrachtassist bij Venus op de terugweg naar nog twee passages langs de Aarde.",
-      "type": "nominal"
+      "note": "Zwaartekrachtassist bij Venus op de terugweg naar nog twee passages langs de Aarde."
     },
-    {
-      "met": 3020,
-      "label": "JUPITERS BAANINSERTIE",
-      "note": "Motorontsteking plaatst JUICE in een baan om Jupiter voor de ijzige-manentour.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 934.4903,
+    "milestone": {
       "label": "3I/ATLAS — een interstellaire komeet",
       "description": "November 2025. Juice observeerde de interstellaire komeet 3I/ATLAS van 2 tot 25 november; zijn dichtste nadering van de komeet was op 4 november, op ongeveer 0,4 AE (circa 60 miljoen km)."
     },
-    {
-      "met": 1263,
+    "flyby-3": {
       "label": "Aarde nr. 2 — zwaartekrachtassist",
-      "description": "September 2026. Levert energie voor de derde etappe van de reis naar Jupiter."
+      "description": "Dichtste nadering op 8.641 km op 2026-09-28. Levert energie voor het derde deel van de cruisefase naar Jupiter."
     },
-    {
-      "met": 2106,
+    "flyby-4": {
       "label": "Aarde nr. 3 — zwaartekrachtassist",
       "description": "Januari 2029. Laatste zwaartekrachtassist voor het directe traject naar Jupiter — levert de laatste ~5 km/s voor de lange reis tot aankomst in 2031."
+    },
+    "edl-or-oi": {
+      "label": "JUPITERS BAANINSERTIE",
+      "note": "Motorontsteking plaatst JUICE in een baan om Jupiter voor de ijzige-manentour."
     }
-  ]
+  }
 }

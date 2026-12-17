@@ -65,46 +65,53 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Kourou",
-        "description": "3 December 2015 at 04:04 UTC, Vega flight VV06 from French Guiana."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0733,
-        "type": "separation",
-        "label": "Separation from Vega",
-        "description": "1 hour 45 minutes 33 seconds after liftoff, into an orbit of 200 km by 1,540 km at about 6.5 degrees."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-1",
         "met_days": 4,
-        "type": "phasing",
-        "label": "Orbit raising begins",
-        "description": "From 7 to 12 December 2015 the propulsion module made six burns that raised the apogee; the sixth sent the spacecraft on its way to L1."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "arrival-1",
         "met_days": 50,
-        "type": "arrival",
-        "label": "Arrival at L1",
-        "description": "On 22 January 2016, 50 days after launch, the spacecraft reached its orbit around the Sun-Earth L1 point, 1.5 million km from Earth, and jettisoned the propulsion module."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-2",
         "met_days": 74,
-        "type": "phasing",
-        "label": "Test masses released",
-        "description": "The first test mass was freed from its holding device on 15 February 2016 and the second on 16 February; both floated free inside the spacecraft."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "phasing-3",
         "met_days": 89,
-        "type": "phasing",
-        "label": "Science operations begin",
-        "description": "The science phase started on 1 March 2016. It was planned for six months and ran for 16."
+        "time_precision": "day",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "arrival-2",
         "met_days": 575,
-        "type": "arrival",
-        "label": "Mission concluded",
-        "description": "Operations ended on 30 June 2017; the final command followed on 18 July."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       }
     ]
   }

@@ -6,55 +6,47 @@
   "type": "ORBITEUR · RÉALISÉE",
   "first": "Carte radar la plus complète de Vénus — 98 % de la surface à ~120 m de résolution ; premier engin spatial planétaire lancé depuis la Space Shuttle",
   "description": "Magellan a fait de Vénus, autrefois un disque sans relief voilé de nuages, une planète cartographiée. Lancé depuis la soute de charge utile de la navette Atlantis le 1989-05-04 — premier engin spatial planétaire à voyager à bord d'une navette — il est arrivé à Vénus le 1990-08-10 par une longue trajectoire de type IV (1,5 révolution solaire). Au cours de trois cycles de cartographie, le radar à synthèse d'ouverture a imagé 98 % de la surface de Vénus avec une résolution d'environ 120 m, révélant des hautes terres tessérées, des coronae, des dômes en crêpe et une surface jeune, resurfacée par le volcanisme. La mission s'est achevée le 1994-10-13 avec l'expérience de fin de mission — entrée atmosphérique contrôlée et planifiée d'un engin spatial planétaire.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "STS-30 / Atlantis depuis Kennedy LC-39B ; IUS déployé depuis la soute de la navette.",
-      "type": "nominal"
+      "note": "STS-30 / Atlantis depuis Kennedy LC-39B ; IUS déployé depuis la soute de la navette."
     },
-    {
-      "met": 60,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction de trajectoire.",
-      "type": "nominal"
+      "note": "Première correction de trajectoire."
     },
-    {
-      "met": 455,
-      "label": "TCM-4",
-      "note": "Ajustement final avant insertion orbitale.",
-      "type": "nominal"
-    },
-    {
-      "met": 463,
-      "label": "VOI",
-      "note": "Allumage du moteur solide pour une orbite quasi-polaire de 294 × 8543 km, inclinaison 85,5°.",
-      "type": "info"
-    },
-    {
-      "met": 950,
-      "label": "CYCLE DE CARTOGRAPHIE 1 TERMINÉ",
-      "note": "Premier passage complet — 84 % de couverture de surface à ~120 m de résolution.",
-      "type": "info"
-    },
-    {
-      "met": 1988,
-      "label": "EXPÉRIENCE DE FIN DE MISSION",
-      "note": "1994-10-13. Périapside abaissé dans l'atmosphère — entrée atmosphérique planifiée d'un engin spatial planétaire.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, étage supérieur)",
-  "flight_events": [
-    {
-      "met": 175,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 325,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Retouche de la phase d'approche."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Ajustement final avant insertion orbitale."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "Allumage du moteur solide pour une orbite quasi-polaire de 294 × 8543 km, inclinaison 85,5°."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "CYCLE DE CARTOGRAPHIE 1 TERMINÉ",
+      "note": "Premier passage complet — 84 % de couverture de surface à ~120 m de résolution."
+    },
+    "anomaly": {
+      "label": "EXPÉRIENCE DE FIN DE MISSION",
+      "note": "1994-10-13. Périapside abaissé dans l'atmosphère — entrée atmosphérique planifiée d'un engin spatial planétaire."
+    },
+    "tli-or-tmi": {
+      "label": "Injection vers Vénus",
+      "description": "L'allumage du moteur à propulsion solide de l'IUS place Magellan sur une trajectoire de type IV — 1,5 révolution solaire avant l'arrivée à Vénus, un profil inhabituel de longue durée imposé par la modeste énergie de l'IUS et par les contraintes de fenêtre de lancement du manifeste de la navette spatiale, qui suivit la catastrophe de Challenger."
+    },
+    "edl-or-oi": {
+      "label": "Insertion en orbite autour de Vénus",
+      "description": "L'allumage du moteur à propulsion solide pour l'insertion en orbite autour de Vénus (VOI) a placé Magellan sur une orbite polaire très elliptique de 294 × 8543 km, d'une inclinaison de 85,5°. Au cours de trois cycles de cartographie, complétés par une phase d'aérofreinage qui a abaissé l'orbite, le radar à synthèse d'ouverture de Magellan a cartographié 98 % de la surface de Vénus avec une résolution d'environ 120 m — le relevé radar planétaire le plus complet jamais réalisé. Il a cartographié les hautes terres de tesserae, les couronnes, les dômes en crêpe, et a confirmé l'absence relative de cratères d'impact (une surface jeune, rénovée par un volcanisme global)."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, étage supérieur)"
 }

@@ -6,81 +6,63 @@
   "type": "RETORNO DE AMOSTRA · REALIZADA",
   "first": "Primeira amostra lunar retornada em 44 anos (desde Luna 24, 1976)",
   "description": "Chang'e 5 foi o primeiro retorno de amostras da Lua desde a Luna 24 da União Soviética, em 1976 — um intervalo de 44 anos. A arquitetura: orbitador + módulo de pouso + veículo de subida + cápsula de retorno de amostras, tudo em um único lançamento. O módulo de pouso pousou em Mons Rümker, perfurou e coletou 1,731 kg de regolito, decolou, fez o encontro e o acoplamento com o orbitador (o primeiro encontro robótico lunar), e a cápsula retornou à Terra. As amostras vêm de uma região com apenas 2 bilhões de anos — muito mais jovem do que qualquer amostra da Apollo ou da Luna, reescrevendo os modelos de vulcanismo lunar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "Long March 5 de Wenchang.",
-      "type": "nominal"
+      "note": "Long March 5 de Wenchang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Inserção em órbita lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 8,
-      "label": "ATERRAGEM",
-      "note": "O Lander desce em Mons Rümker (Oceanus Procellarum) em 2020-12-01.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.5,
-      "label": "AMOSTRAGEM",
-      "note": "1.731 kg coletados via pá e furadeira.",
-      "type": "info"
-    },
-    {
-      "met": 10,
-      "label": "SUBIDA",
-      "note": "Veículo de subida decola da superfície lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 13,
-      "label": "ENCONTRO",
-      "note": "Primeiro encontro lunar robótico; recipiente de amostra transferido para o orbitador.",
-      "type": "info"
-    },
-    {
-      "met": 23,
-      "label": "RETORNO DA TERRA",
-      "note": "Cápsula de amostra pousa na Mongólia Interior em 2020-12-16.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "estágio superior YZ-1 do Long March 5",
-  "flight_events": [
-    {
-      "met": 1.04,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Primeira limpeza após a injeção translunar."
     },
-    {
-      "met": 1.78,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 2.52,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 3,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — última antes da inserção em órbita lunar",
       "description": "Mira final de aproximação."
     },
-    {
-      "met": 19,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserção em órbita lunar."
+    },
+    "descent-start": {
+      "label": "ATERRAGEM",
+      "note": "O Lander desce em Mons Rümker (Oceanus Procellarum) em 2020-12-01."
+    },
+    "sampling": {
+      "label": "AMOSTRAGEM",
+      "note": "1.731 kg coletados via pá e furadeira."
+    },
+    "ascent": {
+      "label": "SUBIDA",
+      "note": "Veículo de subida decola da superfície lunar."
+    },
+    "rendezvous": {
+      "label": "ENCONTRO",
+      "note": "Primeiro encontro lunar robótico; recipiente de amostra transferido para o orbitador."
+    },
+    "tei": {
       "label": "Injeção transterrestre",
       "description": "2020-12-12. O orbitador deixou a órbita lunar numa trajetória de retorno."
+    },
+    "earth-return": {
+      "label": "RETORNO DA TERRA",
+      "note": "Cápsula de amostra pousa na Mongólia Interior em 2020-12-16."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-lunar",
+      "description": "A queima do estágio superior do Long March 5 envia a Chang'e 5 diretamente para a trajetória translunar."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior YZ-1 do Long March 5"
 }

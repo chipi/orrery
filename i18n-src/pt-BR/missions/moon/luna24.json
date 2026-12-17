@@ -6,60 +6,47 @@
   "type": "RETORNO DE AMOSTRAS · REALIZADA",
   "first": "Última missão lunar soviética; último pouso lunar não-tripulado por 37 anos",
   "description": "A missão lunar final da União Soviética e o último pouso lunar não-tripulado até a missão Chang'e 3 chinesa em 2013 — um intervalo de 37 anos. O núcleo perfurado extraiu regolito de 2 m de profundidade e retornou 170 g à Terra. Uma análise soviética de 1978 relatou ~0,1% de água em massa no núcleo — um resultado não-confirmado, ainda debatido — presságio das detecções posteriores confirmadas de água lunar. Luna 24 também marcou o encerramento do programa lunar soviético; recursos foram deslocados para Marte e Vênus.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Proton-K de Baikonur 1976-08-09.",
-      "type": "nominal"
+      "note": "Proton-K de Baikonur 1976-08-09."
     },
-    {
-      "met": 5,
-      "label": "INSERÇÃO ORBITAL LUNAR",
-      "note": "Inserção em órbita lunar.",
-      "type": "nominal"
-    },
-    {
-      "met": 9,
-      "label": "POUSO",
-      "note": "Pouso suave no Mare Crisium 1976-08-18.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.5,
-      "label": "PERFURAÇÃO",
-      "note": "Amostra de núcleo extraída de 2 m de profundidade.",
-      "type": "info"
-    },
-    {
-      "met": 10,
-      "label": "ASCENSÃO",
-      "note": "Estágio de ascensão decola; injeção trans-Terra.",
-      "type": "nominal"
-    },
-    {
-      "met": 13,
-      "label": "RETORNO À TERRA",
-      "note": "Cápsula pousa em Surgut, URSS 1976-08-22 com 170 g de regolito.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "estágio superior Blok-D",
-  "flight_events": [
-    {
-      "met": 0.1,
+    "tli-or-tmi": {
       "label": "Injeção translunar",
       "description": "A queima do estágio superior Blok D coloca a Luna 24 numa trajetória translunar."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "Correção de trajetória nº 1",
       "description": "Primeiro refinamento da trajetória."
     },
-    {
-      "met": 4,
+    "tcm-2": {
       "label": "Correção de trajetória nº 2",
       "description": "Refinamento da fase de aproximação."
+    },
+    "loi": {
+      "label": "INSERÇÃO ORBITAL LUNAR",
+      "note": "Inserção em órbita lunar."
+    },
+    "descent-start": {
+      "label": "POUSO",
+      "note": "Pouso suave no Mare Crisium 1976-08-18."
+    },
+    "drilling": {
+      "label": "PERFURAÇÃO",
+      "note": "Amostra de núcleo extraída de 2 m de profundidade."
+    },
+    "ascent": {
+      "label": "ASCENSÃO",
+      "note": "Estágio de ascensão decola; injeção trans-Terra."
+    },
+    "earth-return": {
+      "label": "RETORNO À TERRA",
+      "note": "Cápsula pousa em Surgut, URSS 1976-08-22 com 170 g de regolito."
+    },
+    "tei": {
+      "label": "Injeção trans-Terra",
+      "description": "Trajetória de retorno direta — nenhum encontro orbital de retorno necessário."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Blok-D"
 }

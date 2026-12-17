@@ -1,0 +1,46 @@
+[
+  {
+    "rel": "missions/saturn/cassini.json",
+    "at": "events.flyby-4.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "natural omission, same as other locales"
+  },
+  {
+    "rel": "missions/moon/change1.json",
+    "at": "events.edl-or-oi-3.description",
+    "term": "inclination",
+    "decision": "keep",
+    "why": "stem gap: 高傾斜 (high-inclination, standard compound)"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.flyby.description",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "variant: イオン推進 (ion propulsion), as agreed with other locales"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "change",
+    "find": "イオンらせん",
+    "replace": "イオン推力らせん",
+    "why": "say the thrust in the label"
+  },
+  {
+    "rel": "missions/psyche/psyche-mission.json",
+    "at": "events.tcm.description",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "variant: イオン推進 (ion propulsion)"
+  },
+  {
+    "rel": "missions/didymos/hera.json",
+    "at": "events.launch.description",
+    "term": "binary star",
+    "decision": "keep",
+    "why": "binary asteroid system (二重小惑星系), not a binary star"
+  }
+]

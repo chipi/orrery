@@ -11,48 +11,34 @@
   "type": "BEMANNTE ERDORBITMISSION · GEFLOGEN",
   "first": "Erster bemannter Flug des Lunar Module — Erdorbit-Trennung und Rendezvous-Tests",
   "description": "Der erste bemannte Flug des Lunar Module. Im Erdorbit trennten sich McDivitt und Schweickart mit dem Lunar Module Spider vom CSM Gumdrop ab, flogen über sechs Stunden bis zu 183 km weit weg und führten dann Rendezvous und Rückdocking durch — jeder Schritt des Mond-Rendezvous-Verfahrens wurde getestet, ohne dass es die Möglichkeit gab, die Besatzung mit dem CSM nach Hause zu bringen, falls etwas schiefging. Schweickart führte eine EVA von etwa 38 Minuten auf der Lunar Module-Veranda durch und demonstrierte das Apollo-EVA-Raumanzug- und PLSS-Rucksack-Design, das die Mondwanderer verwenden würden. Scott führte eine Steh-EVA von der CSM-Luke durch. Mit verifizierter Lunar Module-Hardware und Rendezvous-Verfahren gab NASA Apollo 10 zwei Monate später grünes Licht für den Flug zum Mond.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-504) vom Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — dritter Saturn V-Flug, erstes bemannter Start mit Lunar Module.",
-      "type": "nominal"
+      "note": "Saturn V (AS-504) vom Kennedy Space Center, Startrampe LC-39A, 03.03.1969, 16:00 UTC: der vierte Saturn-V-Flug und der erste bemannte Start mit einer Mondlandefähre an Bord."
     },
-    {
-      "met": 0.13,
+    "csm-lm-extraction": {
       "label": "CSM-LM EXTRAKTION",
-      "note": "CSM Gumdrop dreht sich um + dockt mit dem Lunar Module Spider im SLA-Adapter an — erstes bemanntes Docking nach Umkehr. Alle Apollo-Mondmissionen wiederholen dieses Manöver.",
-      "type": "nominal"
+      "note": "CSM Gumdrop dreht sich um + dockt mit dem Lunar Module Spider im SLA-Adapter an — erstes bemanntes Docking nach Umkehr. Alle Apollo-Mondmissionen wiederholen dieses Manöver."
     },
-    {
-      "met": 4.2,
-      "label": "LM-TRENNUNG",
-      "note": "McDivitt + Schweickart trennen Spider ab, fliegen über sechs Stunden bis zu 183 km von Gumdrop entfernt. Erster bemannter Flug, bei dem Raumschiff und Besatzung nicht beide an einem Wiedereintrittsfahrzeug befestigt sind.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+    "eva": {
       "label": "EVA",
-      "note": "Schweickart führt EVA von etwa 38 min auf der LM-Veranda durch. Scott Steh-EVA von der CSM-Luke. Erste Validierung des Apollo PLSS-Rucksacks.",
-      "type": "info"
+      "note": "Schweickart führt EVA von etwa 38 min auf der LM-Veranda durch. Scott Steh-EVA von der CSM-Luke. Erste Validierung des Apollo PLSS-Rucksacks."
     },
-    {
-      "met": 4.5,
+    "lm-separation": {
+      "label": "LM-TRENNUNG",
+      "note": "McDivitt und Schweickart koppeln Spider ab und fliegen innerhalb von sechs Stunden bis zu 183 km von Gumdrop weg: der erste bemannte Flug einer Mondlandefähre."
+    },
+    "rendezvous-redock": {
       "label": "RENDEZVOUS + RÜCKDOCKING",
-      "note": "Spider führt Rendezvous durch + dockt mit Gumdrop an, was die Mond-Verfahrens-Generalprobe im Erdorbit abschließt.",
-      "type": "nominal"
+      "note": "Spider führt Rendezvous durch + dockt mit Gumdrop an, was die Mond-Verfahrens-Generalprobe im Erdorbit abschließt."
     },
-    {
-      "met": 5,
+    "lm-jettison": {
       "label": "LM-AUSSCHLEUSUNG",
-      "note": "Spider-Abstiegsstufe wurde abgeorbitet (Wiedereintritt März 1969, Indischer Ozean); die Aufstiegsstufe wurde bis zur Erschöpfung gezündet und auf eine hohe Umlaufbahn angehoben — sie verfiel 1981.",
-      "type": "nominal"
+      "note": "Spider-Abstiegsstufe wurde abgeorbitet (Wiedereintritt März 1969, Indischer Ozean); die Aufstiegsstufe wurde bis zur Erschöpfung gezündet und auf eine hohe Umlaufbahn angehoben — sie verfiel 1981."
     },
-    {
-      "met": 10.04,
+    "splashdown": {
       "label": "WASSERUNG",
-      "note": "CM wasserte 1969-03-13 17:00 UTC im Nordatlantik nach 151 Umläufen. Bergung durch USS Guadalcanal.",
-      "type": "nominal"
+      "note": "CM wasserte 1969-03-13 17:00 UTC im Nordatlantik nach 151 Umläufen. Bergung durch USS Guadalcanal."
     }
-  ]
+  }
 }

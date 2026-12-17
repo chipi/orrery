@@ -6,50 +6,47 @@
   "type": "MONSTERTERUGKEER · GEVLOGEN",
   "first": "Grootste asteroïdemonster ooit teruggebracht (121,6 g van Bennu, op 2023-09-24 op Aarde afgeleverd)",
   "description": "OSIRIS-REx voerde een van de meest veeleisende operaties in de nabijheid van een asteroïde uit die ooit zijn geprobeerd. De sonde werd gelanceerd op 2016-09-08 vanaf Cape Canaveral met een Atlas V 411, gebruikte in 2017 een zwaartekrachtassist van de Aarde om zijn baanvlak te draaien naar Bennu's baanhelling van 6°, en ontmoette de 492 m grote koolstofrijke aardscheerder op 2018-12-03. Na stationhouden op ~19 km kwam hij later in een recordbaan op 680 m boven het oppervlak (930 m vanaf het centrum van Bennu, 2019-06) — de kleinste baan die een ruimtevaartuig ooit rond een hemellichaam heeft gehad. Twee jaar lang bracht hij Bennu's met rotsblokken bezaaide oppervlak in kaart en ontdekte hij actieve deeltjesuitstoot. Op 2020-10-20 daalde de monsterarm van Touch-and-Go af naar de locatie Nightingale, blies N₂-gas in het oppervlak en greep een pluim — en zakte daarbij 50 cm weg in een oppervlak dat zich gedroeg als een 'vloeistof van losse brokstukken'. De Sample Return Capsule leverde op 2023-09-24 121,6 g Bennu-materiaal af in Utah. Het ruimtevaartuig zelf werd direct omgedoopt tot OSIRIS-APEX, op weg naar een ontmoeting met Apophis in 2029.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 411 vanaf Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 vanaf Cape Canaveral SLC-41."
     },
-    {
-      "met": 379,
+    "flyby": {
       "label": "AARDSE ZWAARTEKRACHTASSIST",
-      "note": "2017-09-22, 17.237 km boven Antarctica — roteert het baanvlak naar Bennu's 6°-inclinatie.",
-      "type": "info"
+      "note": "2017-09-22, 17.237 km boven Antarctica — roteert het baanvlak naar Bennu's 6°-inclinatie."
     },
-    {
-      "met": 816,
-      "label": "BENNU-RENDEZVOUS",
-      "note": "Arriveert bij Bennu; houdt positie op ~19 km en verkleint de baan geleidelijk tot een recordbaan op 680 m boven het oppervlak (930 m vanaf het centrum van Bennu, 2019-06) — de kleinste baan die een ruimtevaartuig ooit rond een hemellichaam heeft gevlogen.",
-      "type": "info"
-    },
-    {
-      "met": 1503,
-      "label": "TAG-MONSTERNAME",
-      "note": "2020-10-20. De Touch-and-Go-arm zakt 50 cm weg in het oppervlak van de puinhoop; grijpt 121,6 g.",
-      "type": "info"
-    },
-    {
-      "met": 1705,
-      "label": "BENNU-VERTREK",
-      "note": "2021-05-10. Terugreis naar de Aarde van 2,5 jaar.",
-      "type": "nominal"
-    },
-    {
-      "met": 2572,
-      "label": "MONSTERTERUGKEER",
-      "note": "2023-09-24. De SRC daalt met parachute neer op de Utah Test and Training Range; het ruimtevaartuig wordt OSIRIS-APEX.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 700,
+    "tcm": {
       "label": "Naderingsmanoeuvre",
-      "description": "Eerste brandstap van de naderingsfase. Remt OSIRIS-REx af tot de heliocentrische snelheid van Bennu, voor het rendez-vous."
+      "description": "Eerste ontsteking van de naderingsfase. Remt OSIRIS-REx af tot de heliocentrische snelheid van Bennu, voor het rendez-vous."
+    },
+    "arrival": {
+      "label": "BENNU-RENDEZVOUS",
+      "note": "Arriveert bij Bennu; houdt positie op ~19 km en verkleint de baan geleidelijk tot een recordbaan op 680 m boven het oppervlak (930 m vanaf het centrum van Bennu, 2019-06) — de kleinste baan die een ruimtevaartuig ooit rond een hemellichaam heeft gevlogen."
+    },
+    "edl-or-oi-2": {
+      "label": "TAG-MONSTERNAME",
+      "note": "2020-10-20. De Touch-and-Go-arm zakt 50 cm weg in het oppervlak van de puinhoop; grijpt 121,6 g."
+    },
+    "tli-or-tmi-2": {
+      "label": "BENNU-VERTREK",
+      "note": "2021-05-10. Terugreis naar de Aarde van 2,5 jaar."
+    },
+    "earth-return": {
+      "label": "MONSTERTERUGKEER",
+      "note": "2023-09-24. De SRC daalt met parachute neer op de Utah Test and Training Range; het ruimtevaartuig wordt OSIRIS-APEX."
+    },
+    "tli-or-tmi-1": {
+      "label": "Trans-asteroïde-injectie",
+      "description": "Een ontsteking van de Centaur-bovenste trap brengt OSIRIS-REx op een heliocentrisch traject dat vooraf is afgestemd op een zwaartekrachtassist van de Aarde een jaar later, om de energie te leveren die nodig is om de inclinatie van Bennu te evenaren."
+    },
+    "edl-or-oi-1": {
+      "label": "Bennu-baaninsertie",
+      "description": "Een reeks naderingsontstekingen brengt OSIRIS-REx in een circumnavigatiebaan van 1,4 km — de dichtstbijzijnde baan ooit van een ruimtevaartuig rond een hemellichaam. Bennu werd ongeveer tweeënhalf jaar in kaart gebracht, waarbij het met keien bezaaide oppervlak in ongekend detail werd gekarteerd. Er werden actieve deeltjesuitstotingen van de asteroïde ontdekt — een tot dusver onbekende soort gedrag."
+    },
+    "descent-start": {
+      "label": "Bennu-TAG-landing",
+      "description": "2020-10-20 22:08 UTC (18:08 EDT). Nadat de ~770 m-baan om 17:50 UTC is verlaten en de Checkpoint- en Matchpoint-ontstekingen zijn uitgevoerd, raakt de bemonsteringskop Nightingale ongeveer 6 seconden aan en vuurt zijn stikstofstoot af, waarna hij zich terugtrekt."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap (Atlas V 411)"
 }

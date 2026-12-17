@@ -14,6 +14,7 @@ import { createAaComposer } from '$lib/three/aa-composer';
 import { radialTexture } from '$lib/universe/scene-pin-sprites';
 import { createSceneRenderer, WebGLUnavailableError } from '$lib/three/scene-renderer';
 import { createLayeredStarField, createStarField } from '$lib/three/star-field';
+import { TEXTURE_2D } from './texture-canvas';
 
 export interface ExploreRenderStack {
   scene: THREE.Scene;
@@ -340,7 +341,7 @@ function createSunGlow(radius: number): THREE.Sprite {
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (ctx) {
     const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
     g.addColorStop(0, 'rgba(255, 228, 150, 0.55)');

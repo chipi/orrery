@@ -7,55 +7,39 @@
   "first": "Objeto más lejano creado por la humanidad — actualmente a ~170 au del Sol en el espacio interestelar",
   "dispatch": "Voyager 1 es lo más lejano que la humanidad ha construido jamás. Un paso cercano por Titán, la luna gigante de Saturno —elegido por motivos científicos—, la llevó bajo el polo sur de Saturno, cuya gravedad curvó su trayectoria hacia arriba, fuera del plano de los planetas, y la dirigió hacia el borde del sistema solar, y desde entonces no ha dejado de ascender. En el camino descubrió volcanes activos en Ío, los primeros vistos jamás fuera de la Tierra, y en 1990 se volvió para fotografiar el «Pálido punto azul». En 2012 se convirtió en la primera máquina en cruzar al espacio interestelar. Sigue transmitiendo, con una energía nuclear cada vez más débil, desde más de cien veces la distancia de la Tierra al Sol.",
   "description": "Lanzada 16 días después de Voyager 2, Voyager 1 voló más rápido y llegó a Júpiter primero (1979) y a Saturno primero (1980). Apuntar a Titán la llevó bajo el polo sur de Saturno, y la gravedad de Saturno torció la trayectoria hacia arriba fuera del plano de la eclíptica, terminando el recorrido planetario pero enviándola hacia la heliopausa — que cruzó el 2012-08-25, el primer objeto creado por la humanidad en entrar en el espacio interestelar. Desde una distancia heliocéntrica de ~6 mil millones de km tomó el retrato del sistema solar de 60 fotogramas que contiene el Pale Blue Dot (1990-02-14); sobre ese único fotograma de la Tierra escribió Carl Sagan. Ambas Voyagers llevan el Golden Record como tarjeta de visita de la humanidad.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "El cohete Titan IIIE / Centaur lanza Voyager 1 desde Cabo Cañaveral.",
-      "type": "nominal"
+      "note": "El cohete Titan IIIE / Centaur lanza Voyager 1 desde Cabo Cañaveral."
     },
-    {
-      "met": 546.5035,
+    "flyby-1": {
       "label": "MÁXIMA APROXIMACIÓN A JÚPITER",
-      "note": "Sobrevuelo a ~349 000 km; descubrimiento del vulcanismo en Ío, imágenes de Europa.",
-      "type": "nominal"
+      "note": "Sobrevuelo a ~349 000 km; descubrimiento del vulcanismo en Ío, imágenes de Europa."
     },
-    {
-      "met": 549,
+    "io-erupting": {
       "label": "ÍO EN ERUPCIÓN",
-      "note": "Una imagen de navegación tomada tres días después de Júpiter muestra un penacho de unos 300 km de altura sobre el limbo de Ío; Linda Morabito lo descubrió al día siguiente. El primer volcán activo visto fuera de la Tierra.",
-      "type": "nominal"
+      "note": "Una imagen de navegación tomada tres días después de Júpiter muestra un penacho de unos 300 km de altura sobre el limbo de Ío; Linda Morabito lo descubrió al día siguiente. El primer volcán activo visto fuera de la Tierra."
     },
-    {
-      "met": 1164.237,
+    "flyby-2": {
       "label": "MÁXIMA APROXIMACIÓN A TITÁN",
-      "note": "A 6490 km del centro de Titán, 18 horas antes de Saturno; una densa neblina oculta su superficie.",
-      "type": "nominal"
+      "note": "A 6490 km del centro de Titán, 18 horas antes de Saturno; una densa neblina oculta su superficie."
     },
-    {
-      "met": 1164.99,
+    "flyby-3": {
       "label": "MÁXIMA APROXIMACIÓN A SATURNO",
-      "note": "El rumbo hacia Titán llevó la sonda bajo el polo sur de Saturno; la gravedad de Saturno curvó su trayectoria hacia el norte, fuera del plano de la eclíptica, sin ningún planeta por delante.",
-      "type": "nominal"
+      "note": "El rumbo hacia Titán llevó la sonda bajo el polo sur de Saturno; la gravedad de Saturno curvó su trayectoria hacia el norte, fuera del plano de la eclíptica, sin ningún planeta por delante."
     },
-    {
-      "met": 4545,
+    "milestone-1": {
       "label": "PÁLIDO PUNTO AZUL",
-      "note": "Mirando atrás desde unos 6000 millones de km: la Tierra, menor que un píxel, en una franja de luz solar dispersa. Las últimas fotos que tomó la Voyager 1.",
-      "type": "nominal"
+      "note": "Mirando atrás desde unos 6000 millones de km: la Tierra, menor que un píxel, en una franja de luz solar dispersa. Las últimas fotos que tomó la Voyager 1."
     },
-    {
-      "met": 12773,
+    "milestone-2": {
       "label": "HELIOPAUSA",
-      "note": "Sale de la burbuja del viento solar a unas 121 au: el primer objeto humano en el espacio interestelar.",
-      "type": "nominal"
+      "note": "Sale de la burbuja del viento solar a unas 121 au: el primer objeto humano en el espacio interestelar."
     },
-    {
-      "met": 17971.428,
+    "milestone-3": {
       "label": "A UN DÍA LUZ DE LA TIERRA",
-      "note": "A 25 900 millones de km: una señal tarda 24 horas en llegar, y una respuesta, dos días.",
-      "type": "nominal"
+      "note": "A 25 900 millones de km: una señal tarda 24 horas en llegar, y una respuesta, dos días."
     }
-  ],
+  },
   "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

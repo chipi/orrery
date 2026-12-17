@@ -61,13 +61,13 @@ describe('translationModel', () => {
       'zh-CN',
     ])
       expect(translationModel(loc)).toBe(DEFAULT_TRANSLATION_MODEL);
-    expect(DEFAULT_TRANSLATION_MODEL).toBe('claude-haiku-5-5');
+    expect(DEFAULT_TRANSLATION_MODEL).toBe('claude-auto-haiku');
   });
 
   it('is the latest Sonnet for sr-Cyrl, and never Opus', () => {
     expect(SONNET_LOCALES.has('sr-Cyrl')).toBe(true);
     expect(translationModel('sr-Cyrl')).toBe(PROBLEM_LOCALE_MODEL);
-    expect(PROBLEM_LOCALE_MODEL).toBe('claude-sonnet-5-5');
+    expect(PROBLEM_LOCALE_MODEL).toBe('claude-auto-sonnet');
   });
 });
 
@@ -97,6 +97,9 @@ describe('translationClient', () => {
     const s = fakeClient(['Капсула улази у атмосферу.']);
     await translationClient(s).messages.create(call('claude-sonnet-5-5', 'sr-Cyrl'));
     expect(s.calls[0].tool_choice).toEqual({ type: 'auto' });
+    const g = fakeClient(['Капсула улази у атмосферу.']);
+    await translationClient(g).messages.create(call(PROBLEM_LOCALE_MODEL, 'sr-Cyrl'));
+    expect(g.calls[0].tool_choice).toEqual({ type: 'auto' });
     expect(sysText(s.calls[0])).toContain('Answer ONLY by calling the submit_translation tool.');
   });
 

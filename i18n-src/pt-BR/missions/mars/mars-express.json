@@ -6,49 +6,43 @@
   "type": "ÓRBITA · ATIVA",
   "first": "A primeira missão da Europa a outro planeta; Orbitador de Marte não-NASA de maior duração",
   "description": "A primeira missão de ESA a um planeta diferente da Terra. A espaçonave produziu o registro contínuo mais longo da atmosfera de Marte, mapeando depósitos de gelo de água, plumas de metano e o clima tridimensional do planeta. O Beagle 2, o módulo de pouso construído na Grã-Bretanha que transportava, chegou à superfície, mas nunca implantou totalmente os painéis solares – declarado perdido em 2004, encontrado intacto pelo Mars Reconnaissance Orbiter do NASA em 2015. O orbitador está em sua terceira década de operação.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "Soyuz-FG/Fregat de Baikonur.",
-      "type": "nominal"
+      "note": "Soyuz-FG/Fregat de Baikonur."
     },
-    {
-      "met": 2,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção no meio do curso.",
-      "type": "nominal"
+      "note": "Primeira correção no meio do curso."
     },
-    {
-      "met": 200,
-      "label": "LANÇAMENTO DO BEAGLE 2",
-      "note": "Lander se separa do orbitador para descida independente.",
-      "type": "nominal"
-    },
-    {
-      "met": 206,
-      "label": "INSERÇÃO EM ÓRBITA DE MARTE",
-      "note": "A queima do motor principal de 37 minutos captura o orbitador na órbita de Marte no dia de Natal de 2003.",
-      "type": "nominal"
-    },
-    {
-      "met": 212,
-      "label": "BEAGLE 2 SILENCIOSO",
-      "note": "Primeiro sinal esperado não recebido; módulo de pouso declarado perdido.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "estágio superior Fregat",
-  "flight_events": [
-    {
-      "met": 47.38,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 110,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Refinamento no meio do cruzeiro."
+    },
+    "tcm-4": {
+      "label": "LANÇAMENTO DO BEAGLE 2",
+      "note": "Lander se separa do orbitador para descida independente."
+    },
+    "arrival": {
+      "label": "INSERÇÃO EM ÓRBITA DE MARTE",
+      "note": "A queima do motor principal de 37 minutos captura o orbitador na órbita de Marte no dia de Natal de 2003."
+    },
+    "beagle-2-silent": {
+      "label": "BEAGLE 2 SILENCIOSO",
+      "note": "Primeiro sinal esperado não recebido; módulo de pouso declarado perdido."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-marciana",
+      "description": "A queima do estágio superior Fregat aos T+90 minutos envia a Mars Express em uma transferência semelhante a uma de Hohmann, com duração de 6,5 meses."
+    },
+    "edl-or-oi": {
+      "label": "Inserção em órbita de Marte",
+      "description": "2003-12-25 — Dia de Natal. A queima de 37 minutos do motor principal inseriu a Mars Express em uma órbita inicial de cerca de 250 × 150.000 km, depois ajustada para a órbita científica operacional quase polar de cerca de 298 × 10.107 km. A Beagle 2 havia se separado 6 dias antes e pousou no mesmo dia (2003-12-25), mas não conseguiu desdobrar completamente seus painéis solares — o que só foi descoberto em 2015, a partir de imagens do HiRISE a bordo da MRO. O radar MARSIS da Mars Express mapeou posteriormente gelo subsuperficial e, em 2018, encontrou um forte refletor de radar sob a calota polar sul, interpretado como um lago subglacial — interpretação que ainda é contestada."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Fregat"
 }

@@ -6,49 +6,35 @@
   "type": "ROBOTISCHE ORBITER · GEVLOGEN",
   "first": "Chinas eerste maanmissie en eerste Chinees ruimtevaartuig dat de maan bereikt",
   "description": "De eerste fase van Chinas Lunar Exploration Program (CLEP) en CNSAs eerste missie voorbij de aarde. Gelanceerd op 2007-10-24 vanaf het lanceercentrum Xichang op een Long March 3A, Chang'e 1 (genoemd naar de maangodin uit de Chinese volksoverlevering) bereikte op 2007-11-07 een circulaire polaire baan van 200 km rond de maan. Was uitgerust met 8 instrumenten — een CCD-stereocamera, een laseraltimeter, een beeldvormende spectrometer, gammastralings- en röntgenspectrometers, een microgolfradiometer, een zonnewinddetector en een detector voor deeltjes met hoge energie. Produceerde Chinas eerste volledige globale topografische maankaart met een resolutie van 120-200 m en kaarten van de elementaire abundantie van Th, K, U, O, Si, Mg, Al, Ca, Ti, Fe. De missie werd opzettelijk beëindigd op 2009-03-01 met een gecontroleerde inslag op 1,50° Z, 52,36° O in Mare Fecunditatis — Chinas eerste object op het maanoppervlak, wat de weg effende voor Chang'e 3 (landing in 2013) en Chang'e 5 (monsterterugkeer in 2020). Operationeel gedurende 16 maanden — 4 maanden langer dan nominaal.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Long March 3A vanaf Xichang LC-3 op 2007-10-24 10:05 UTC.",
-      "type": "nominal"
+      "note": "Long March 3A vanaf Xichang LC-3 op 2007-10-24 10:05 UTC."
     },
-    {
-      "met": 6.965,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-maaninjektie via parkeerstand + faseringsbanen rond de aarde.",
-      "type": "nominal"
+      "note": "Trans-maaninjektie via parkeerstand + faseringsbanen rond de aarde."
     },
-    {
-      "met": 11.715,
+    "edl-or-oi-1": {
       "label": "LOI",
-      "note": "Inbrenging in maanbaan op 2007-11-05 — eerste Chinees ruimtevaartuig bij de maan.",
-      "type": "nominal"
+      "note": "Inbrenging in maanbaan op 2007-11-05 — eerste Chinees ruimtevaartuig bij de maan."
     },
-    {
-      "met": 200,
-      "label": "WERELDWIJDE TOPOKAART",
-      "note": "Stereo-CCD + laserhoogtemeter leveren de eerste volledige topografische kaart van de Maan van China op, met een resolutie van 120-200 m.",
-      "type": "info"
-    },
-    {
-      "met": 494,
-      "label": "INSLAG MARE FECUNDITATIS",
-      "note": "Gecontroleerde inslag op 1,50° Z, 52,36° O op 2009-03-01 — China's eerste object op het maanoppervlak.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "derde trap van de Long March 3A (H-18)",
-  "flight_events": [
-    {
-      "met": 12.719,
+    "edl-or-oi-2": {
       "label": "LOI-2 — maanbaan verlaagd",
-      "description": "2007-11-06 03:21 UT. Een tweede remmende brandstap van 14 minuten (tot 03:35 UT) verlaagt de baan tot 3,5 uur, 213 x 1.700 km."
+      "description": "2007-11-06 03:21 UT. Een tweede remmende ontsteking van 14 minuten (tot 03:35 UT) verlaagt de baan tot 3,5 uur, 213 x 1.700 km."
     },
-    {
-      "met": 13.596,
+    "edl-or-oi-3": {
       "label": "LOI-3 — wetenschappelijke maanbaan van 200 km bereikt",
-      "description": "2007-11-07 00:24 UT. Een laatste brandstap van 10 minuten (tot 00:34 UT) remt de sonde af tot 1,59 km/s en brengt hem in de cirkelvormige wetenschappelijke baan van 200 km, 127 minuten, met grote inclinatie."
+      "description": "2007-11-07 00:24 UT. Een laatste ontsteking van 10 minuten (tot 00:34 UT) remt de sonde af tot 1,59 km/s en brengt hem in de cirkelvormige wetenschappelijke baan van 200 km, 127 minuten, met grote inclinatie."
+    },
+    "global-topo-map": {
+      "label": "WERELDWIJDE TOPOKAART",
+      "note": "Stereo-CCD + laserhoogtemeter leveren de eerste volledige topografische kaart van de Maan van China op, met een resolutie van 120-200 m."
+    },
+    "mare-fecunditatis-impact": {
+      "label": "INSLAG MARE FECUNDITATIS",
+      "note": "Gecontroleerde inslag op 1,50° Z, 52,36° O op 2009-03-01 — China's eerste object op het maanoppervlak."
     }
-  ]
+  },
+  "vehicle_stage": "derde trap van de Long March 3A (H-18)"
 }

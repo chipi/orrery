@@ -423,15 +423,38 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
+              "id",
               "met_days",
-              "type"
+              "time_precision",
+              "kind",
+              "severity"
             ],
             "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "maxLength": 48,
+                "description": "Unique in the mission and stable: translations and /fly beats key on it, never on MET."
+              },
               "met_days": {
                 "type": "number",
-                "minimum": 0
+                "description": "Days from the launch instant; negative for a pre-launch event (ADR-107)."
               },
-              "type": {
+              "time_precision": {
+                "enum": [
+                  "second",
+                  "minute",
+                  "hour",
+                  "day"
+                ],
+                "description": "How well the time is known; a reader prints a UTC time only to this unit."
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Citation for the time and the claim."
+              },
+              "kind": {
                 "enum": [
                   "launch",
                   "tli_or_tmi",
@@ -448,29 +471,27 @@
                   "ascent",
                   "separation",
                   "phasing",
-                  "milestone"
+                  "milestone",
+                  "note"
+                ],
+                "description": "The structural kind (/fly's scene stages it), or `note`: an editorial moment the scene does not stage."
+              },
+              "severity": {
+                "enum": [
+                  "nominal",
+                  "info",
+                  "warning"
                 ]
               },
               "dv_km_s": {
                 "type": "number",
                 "minimum": 0,
                 "maximum": 20,
-                "description": "Optional \u2206v for this event in km/s. Used by HUD to annotate burns (e.g., 'TLI \u2014 3.07 km/s'). Per ADR-058."
-              },
-              "label": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80,
-                "description": "Editorial chip label shown over the /fly milestone overlay (e.g., 'Venus #1 \u2014 gravity assist'). Falls back to a humanised event-type when omitted."
-              },
-              "description": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 600,
-                "description": "Editorial 1\u20132 sentence flavour text shown when the milestone is active. Optional; the /fly chip collapses to label-only when absent."
+                "description": "Optional ∆v for this event in km/s. Used by HUD to annotate burns (e.g., 'TLI — 3.07 km/s'). Per ADR-058."
               }
             }
-          }
+          },
+          "description": "ADR-107: the mission's one event list, MET-ordered. Text (label, title, note, description) lives in each locale overlay's `events`, keyed by `id`."
         },
         "cislunar_profile": {
           "type": "object",

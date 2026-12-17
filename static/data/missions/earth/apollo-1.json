@@ -47,5 +47,31 @@
       "id": "lc-34",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "pad-fire",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "crew-lost",
+        "met_days": 0.00017,
+        "time_precision": "minute",
+        "source": "Apollo 204 Review Board https://www.nasa.gov/wp-content/uploads/static/history/Apollo204/chro.html (first fire report 23:31:04.7 GMT; cabin ruptured ~15 s later, data ended 23:31:22.4)",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "program-pause",
+        "met_days": 25,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

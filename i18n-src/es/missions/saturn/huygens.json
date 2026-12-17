@@ -7,53 +7,39 @@
   "first": "Primer y único aterrizaje suave en el sistema solar exterior — bajó en paracaídas por la atmósfera de Titán el 2005-01-14",
   "dispatch": "Huygens no fue enviada a orbitar, sino a caer. Sujeta a Cassini durante siete años, se separó el día de Navidad de 2004 y avanzó sola hacia Titán durante veinte días. Cuando entró en la atmósfera de Titán a seis kilómetros por segundo, un escudo térmico le dio el tiempo que necesitaba; luego tres etapas de paracaídas la frenaron durante dos horas y media a través de una bruma anaranjada que ningún instrumento había atravesado jamás. Fotografió valles fluviales, midió la velocidad del viento, olió la atmósfera — y se posó sobre una llanura aluvial de guijarros redondeados de hielo de agua. Fue el primer aterrizaje de la historia en el sistema solar exterior, y desde entonces ninguna nave ha aterrizado allí.",
   "description": "La sonda Huygens de la ESA viajó a bordo de la nave Cassini de la NASA durante un crucero interplanetario de 7 años hasta el sistema de Saturno, al que llegó en julio de 2004. Liberada el 2004-12-25, avanzó sin propulsión durante 20 días antes de entrar en la atmósfera de nitrógeno y metano de Titán el 2005-01-14 a 6 km/s. Un escudo aerodinámico frenó la sonda hasta velocidad subsónica; después, tres etapas sucesivas de paracaídas la guiaron durante 2 horas y 27 minutos de descenso, mientras recogía las primeras mediciones directas de la atmósfera de Titán — temperatura, presión, viento y composición química a todas las altitudes. La sonda transmitió 350 imágenes durante el descenso y siguió transmitiendo desde la superficie durante 72 minutos, con lo que reveló una llanura aluvial de guijarros redondeados de hielo de agua bajo una fina capa de metano líquido, a 10,3° S, 192,3° O.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO (CON CASSINI)",
-      "note": "Titan IVB / Centaur lanza el conjunto Cassini–Huygens. Huygens viaja como sonda acoplada durante el crucero VVEJGA de 7 años.",
-      "type": "nominal"
+      "note": "Titan IVB / Centaur lanza el conjunto Cassini–Huygens. Huygens viaja como sonda acoplada durante el crucero VVEJGA de 7 años."
     },
-    {
-      "met": 2451,
-      "label": "INSERCIÓN EN ÓRBITA DE SATURNO",
-      "note": "Cassini (con Huygens acoplado) capturado en órbita de Saturno el 2004-07-01.",
-      "type": "nominal"
-    },
-    {
-      "met": 2628,
-      "label": "DESPRENDIMIENTO DE HUYGENS",
-      "note": "Sonda liberada de Cassini el 2004-12-25; travesía balística de 20 días hasta Titán.",
-      "type": "nominal"
-    },
-    {
-      "met": 2648,
-      "label": "ENTRADA A TITÁN + ATERRIZAJE",
-      "note": "2005-01-14: escudo térmico, tres etapas de paracaídas, descenso de 2,5 horas, aterrizaje en superficie — primer aterrizaje suave en el sistema solar exterior.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur",
-  "flight_events": [
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "Venus n.º 1 — asistencia gravitatoria",
       "description": "Primer sobrevuelo de Venus (1998-04-26, 284 km de altitud). La asistencia gravitatoria eleva el afelio de la nave dentro de la secuencia VVEJGA, que acumula energía."
     },
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Venus n.º 2 — asistencia gravitatoria",
       "description": "Segundo sobrevuelo de Venus (1999-06-24, 623 km). Junto con la primera asistencia, prepara el sobrevuelo de la Tierra 55 días después."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Tierra — asistencia gravitatoria",
       "description": "1171 km sobre el Pacífico Sur (1999-08-18). La órbita ya tiene energía suficiente para cruzar la de Júpiter."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Júpiter — asistencia gravitatoria",
       "description": "9,85 millones de km de Júpiter (2000-12-30). La asistencia final aporta la velocidad que falta para llegar a Saturno."
+    },
+    "edl-or-oi-1": {
+      "label": "INSERCIÓN EN ÓRBITA DE SATURNO",
+      "note": "Cassini (con Huygens acoplado) capturado en órbita de Saturno el 2004-07-01."
+    },
+    "separation": {
+      "label": "DESPRENDIMIENTO DE HUYGENS",
+      "note": "Sonda liberada de Cassini el 2004-12-25; travesía balística de 20 días hasta Titán."
+    },
+    "edl-or-oi-2": {
+      "label": "ENTRADA A TITÁN + ATERRIZAJE",
+      "note": "2005-01-14: escudo térmico, tres etapas de paracaídas, descenso de 2,5 horas, aterrizaje en superficie — primer aterrizaje suave en el sistema solar exterior."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur"
 }

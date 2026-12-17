@@ -6,12 +6,47 @@
   "type": "ORBITER · LANDER · FLOWN",
   "first": "First spacecraft to soft-land on Mars",
   "description": "The Soviet Union's audacious double-mission to Mars in 1971 — Mars 2 and Mars 3 launched 9 days apart. Mars 2's lander crashed; Mars 3's lander achieved the first soft-landing on Mars but went silent ~110 seconds after touchdown — the actual transmission lasted only ~14.5 seconds — possibly due to the global dust storm raging at the time. The orbiter operated for 8 months, returning dozens of images and atmospheric measurements. Despite the brief surface mission, Mars 3 demonstrated that the descent and landing problem on Mars was solvable.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Proton-K with Blok-D upper stage from Baikonur.", "type": "nominal" },
-    { "met": 188, "label": "ORBITER MOI", "note": "Orbiter captures into Mars orbit during global dust storm.", "type": "nominal" },
-    { "met": 188.005, "label": "LANDER SEPARATION", "note": "Lander separates and begins atmospheric entry.", "type": "nominal" },
-    { "met": 188.01, "label": "SURFACE CONTACT", "note": "First soft-landing on Mars; transmission begins.", "type": "nominal" },
-    { "met": 188.013, "label": "SIGNAL LOSS", "note": "Signal lost ~110 s after touchdown (transmission lasted ~14.5 s). Cause unconfirmed; dust storm leading suspect.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Proton-K with Blok-D upper stage from Baikonur.",
+      "title": "Launch — Proton-K / Blok D",
+      "description": "Baikonur Cosmodrome, 1971-05-28. Soviet Mars 3 — an orbiter + lander combined. Twin of Mars 2 (launched 9 days earlier and crashed). Part of the Soviet Mars campaign during the 1971 launch window."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Blok D upper stage burn sends Mars 3 on a ~6-month transfer."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "First mid-course correction."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Approach-phase refinement."
+    },
+    "arrival": {
+      "label": "ORBITER MOI",
+      "note": "Orbiter captures into Mars orbit during global dust storm.",
+      "title": "Mars orbit insertion + lander release",
+      "description": "1971-12-02. Orbiter captured into a 1500 × 211,000 km Mars orbit. The lander separated for an independent descent toward the Ptolemaeus crater region in Mars's southern hemisphere."
+    },
+    "lander-separation": {
+      "label": "LANDER SEPARATION",
+      "note": "Lander separates and begins atmospheric entry."
+    },
+    "edl-or-oi": {
+      "label": "SURFACE CONTACT",
+      "note": "First soft-landing on Mars; transmission begins.",
+      "title": "Mars 3 lander — first soft Mars landing",
+      "description": "Landed during a planet-encircling dust storm, 1971-12-02. The first human-made object to soft-land on Mars and survive its initial seconds — beating Viking 1 by 5 years."
+    },
+    "anomaly": {
+      "label": "SIGNAL LOSS",
+      "note": "Signal lost ~110 s after touchdown (transmission lasted ~14.5 s). Cause unconfirmed; dust storm leading suspect.",
+      "title": "Lander fails after 14.5 seconds",
+      "description": "Returned a partial low-resolution scan + the first signal from the Martian surface, then went silent — the cause is unknown (a dust-storm-induced electrical discharge is one hypothesis). The orbiter continued operating for another 8 months."
+    }
+  },
   "vehicle_stage": "Blok-D upper stage"
 }

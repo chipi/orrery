@@ -15,18 +15,30 @@
   "type": "VOL HABITÉ DE LA NAVETTE · PERDU À L’ASCENSION",
   "first": "Challenger et ses sept membres d’équipage ont été perdus 73 secondes après le décollage",
   "description": "STS-51-L était la 25e mission du Space Shuttle et le 10e vol de Challenger. Ses charges utiles étaient le satellite Tracking and Data Relay Satellite TDRS-B et le satellite Spartan-Halley, et le vol devait durer six jours à environ 153 milles marins d’altitude. L’équipage de sept personnes comprenait Francis R. Scobee, commandant ; Michael J. Smith, pilote ; Judith A. Resnik, Ellison S. Onizuka et Ronald E. McNair, spécialistes de mission ; S. Christa McAuliffe, enseignante dans l’espace (Teacher in Space) ; et Gregory B. Jarvis, spécialiste de charge utile. Après trois reports et une annulation par rapport à la date prévue du 1986-01-22, Challenger a décollé du pas de tir B à 11:38:00 EST (16:38:00 UTC) le 1986-01-28, par une température de l’air de 36 °F (environ 2 °C), soit 15 °F de moins que lors de tout lancement précédent. Une fuite de gaz par le joint de champ arrière du propulseur à poudre droit a fragilisé le réservoir externe, et 73 secondes après le décollage, à Mach 1.92 et à 46 000 pieds (environ 14 km), le véhicule s’est disloqué. L’équipage a été perdu. La commission Rogers a conclu que la perte avait été causée par la défaillance du joint entre les deux segments inférieurs du propulseur à poudre droit, qui avait détruit les joints d’étanchéité censés retenir les gaz chauds, et que, si les décideurs avaient connu tous les faits, il était très improbable qu’ils aient décidé de lancer.",
-  "events": [
-    {
-      "met": 0,
-      "label": "DÉCOLLAGE",
-      "note": "Challenger décolle du pas de tir B à 11:38:00 EST (16:38:00 UTC) le 1986-01-28.",
-      "type": "nominal"
-    },
-    {
-      "met": 0.000845,
-      "label": "VÉHICULE PERDU",
-      "note": "73 secondes après le décollage, le véhicule se disloque à Mach 1.92 et à 46 000 pieds. Les sept membres d’équipage sont perdus.",
-      "type": "warning"
-    }
-  ]
+  "events": {
+  "liftoff": {
+    "label": "DÉCOLLAGE",
+    "note": "Challenger décolle de la rampe 39B à 11 h 38 min 00 HNE (16 h 38 min 00 UTC) le 28 janvier 1986."
+  },
+  "smoke-puff": {
+    "label": "FUMÉE AU JOINT DES SRB",
+    "note": "0,678 s après le décollage, une bouffée de fumée grise jaillit du joint arrière du propulseur d'appoint droit ; huit autres suivent jusqu'à 2,5 s."
+  },
+  "first-flame": {
+    "label": "FLAMME AU JOINT",
+    "note": "À 58,8 s, une petite flamme apparaît au joint arrière du propulseur d'appoint droit ; à 59,3 s, elle est devenue un panache continu."
+  },
+  "tank-breach": {
+    "label": "BRÈCHE DU RÉSERVOIR VISIBLE",
+    "note": "À 64,7 s, le panache change brusquement de forme et de couleur : premier signe que la flamme a percé le réservoir externe et se mêle à l'hydrogène qui fuit."
+  },
+  "go-throttle-up": {
+    "label": "FEU VERT POUR LA MISE À PLEINE POUSSÉE",
+    "note": "Le commandant Scobee accuse réception auprès de Houston : « Bien reçu, feu vert pour la mise à pleine poussée. »"
+  },
+  "vehicle-lost": {
+    "label": "VÉHICULE PERDU",
+    "note": "73 secondes après le décollage, le véhicule se disloque à Mach 1.92 et à 46 000 pieds. Les sept membres d’équipage sont perdus."
+  }
+}
 }

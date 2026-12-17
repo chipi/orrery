@@ -6,59 +6,51 @@
   "type": "RETORNO DA AMOSTRA DE FOBOS · ATIVA",
   "first": "Primeira amostra retornada de uma lua marciana",
   "description": "Martian Moons eXploration é o plano de JAXA para pousar em Fobos, coletar cerca de 10 g de regolito e trazê-lo para casa. As amostras podem resolver uma questão há muito debatida: Fobos e Deimos são asteroides capturados ou fragmentos de um impacto antigo no próprio Marte? A missão também inclui um rover germano-francês para mobilidade de superfície em Fobos – um modelo de operações totalmente diferente de tudo o que as missões Hayabusa fizeram em Itokawa ou Ryugu. Os atrasos do foguete H3 da JAXA empurraram o lançamento de 2024 para 2026; a MMX decolou em 19 de outubro de 2026 e deve entrar em órbita de Marte em agosto de 2027.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Voo 10 do H3 a partir de Tanegashima, 19 de outubro de 2026 — o primeiro H3 a enviar uma sonda a outro planeta.",
-      "type": "nominal"
+      "note": "Voo 10 do H3 a partir de Tanegashima, 19 de outubro de 2026 — o primeiro H3 a enviar uma sonda a outro planeta."
     },
-    {
-      "met": 286,
-      "label": "INSERÇÃO EM ÓRBITA DE MARTE",
-      "note": "Capturar na órbita de Marte; transferência para a quase órbita de Fobos nos meses seguintes.",
-      "type": "nominal"
-    },
-    {
-      "met": 986,
-      "label": "LIBERAÇÃO DO ROVER",
-      "note": "Rover DLR/CNES (~25 kg) liberado na superfície de Fobos para estudos in situ.",
-      "type": "info"
-    },
-    {
-      "met": 1351,
-      "label": "AMOSTRA DE FOBOS",
-      "note": "MMX pousa em Fobos; ~10 g de regolito coletados.",
-      "type": "info"
-    },
-    {
-      "met": 1716,
-      "label": "RETORNO À TERRA",
-      "note": "Cápsula de reentrada de amostra chega à Terra em ~2031.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "segundo estágio do H3-24L",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Primeira queima de limpeza após a injeção rumo a Marte."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 250,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 275,
+    "tcm-4": {
       "label": "TCM-4 — última antes da inserção em órbita de Marte",
       "description": "Mira final de aproximação."
+    },
+    "arrival": {
+      "label": "INSERÇÃO EM ÓRBITA DE MARTE",
+      "note": "Capturar na órbita de Marte; transferência para a quase órbita de Fobos nos meses seguintes."
+    },
+    "rover-deploy": {
+      "label": "LIBERAÇÃO DO ROVER",
+      "note": "Rover DLR/CNES (~25 kg) liberado na superfície de Fobos para estudos in situ."
+    },
+    "phobos-sample": {
+      "label": "AMOSTRA DE FOBOS",
+      "note": "MMX pousa em Fobos; ~10 g de regolito coletados."
+    },
+    "earth-return": {
+      "label": "RETORNO À TERRA",
+      "note": "Cápsula de reentrada de amostra chega à Terra em ~2031."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-marciana",
+      "description": "O estágio superior H3 colocou a MMX em sua trajetória de transferência para Marte; a JAXA confirmou a separação 71 minutos e 13 segundos após a decolagem."
+    },
+    "edl-or-oi": {
+      "label": "Coleta de amostras de Fobos",
+      "description": "Previsto para 2030, após o pouso do rover Idefix em 2029. A MMX vai descer à superfície de Fobos, coletar ≥10 g de regolito com seus amostradores de testemunho e pneumático, e decolar novamente. As amostras retornam à Terra em 2031 — o primeiro material de uma lua de Marte, cuja análise deve ajudar a esclarecer se Fobos é um asteroide capturado ou detritos de um impacto gigante em Marte."
     }
-  ]
+  },
+  "vehicle_stage": "segundo estágio do H3-24L"
 }

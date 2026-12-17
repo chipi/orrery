@@ -4,6 +4,7 @@
 // set take precedence over the file, and a missing/malformed .env is a no-op
 // (scripts then fall back to whatever is already in the environment).
 import { existsSync } from 'node:fs';
+import './gateway-env.mjs'; // ANTHROPIC_* from the homelab gateway key; overrides .env
 
 if (existsSync('.env')) {
   try {

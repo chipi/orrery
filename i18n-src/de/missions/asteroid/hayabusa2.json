@@ -5,71 +5,55 @@
   "delta_v": "~2 km/s (Ionentriebwerk, kumuliert)",
   "type": "PROBENRÜCKGABE + LANDER · AKTIV (erweitert)",
   "first": "Zweite Rückholung von Asteroidenproben (Ryugu, 2020); erster künstlicher Einschlagkrater auf einem Asteroiden; erstes Material aus dem Untergrund eines Asteroiden auf die Erde zurückgebracht",
-  "description": "JAXAs Nachfolgemission der ursprünglichen Hayabusa. Am 3. Dezember 2014 gestartet, erreichte Hayabusa2 den kohlenstoffhaltigen erdnahen Asteroiden (162173) Ryugu am 27. Juni 2018 nach einem 3,5-jährigen Flug mit schubarmem Ionenantrieb und einem Erd-Swing-by. Oberflächenoperationen 2018–2019: zwei Touchdown-and-go-Probennahmemanöver mit einem dazwischenliegenden Small Carry-on Impactor-Experiment (5. April 2019), das einen 14-m-Krater für die zweite Probe ausbaggerte. Drei MINERVA-II-Rover lieferten die ersten Oberflächenaufnahmen von einem Asteroiden; der DLR/CNES MASCOT-Lander operierte 17 Stunden lang. Der Wiedereintritt der Probenrückkehrkapsel erfolgte am 5. Dezember 2020 (UTC; geborgen am 6. Dezember 2020 Ortszeit/JST) über Woomera und brachte 5,4 g unverfälschtes Ryugu-Material – die erste Asteroidenprobe mit Stratigraphie aus dem Untergrund. Erweiterte Mission: Vorbeiflug am Asteroiden 98943 Torifune (2001 CC21) im Juli 2026; Rendezvous mit dem schnell rotierenden Asteroiden (1998 KY26) geplant für Juli 2031.",
-  "events": [
-    {
-      "met": 0,
+  "description": "JAXAs Nachfolgemission der ursprünglichen Hayabusa. Am 3. Dezember 2014 gestartet, erreichte Hayabusa2 den kohlenstoffhaltigen erdnahen Asteroiden (162173) Ryugu am 27. Juni 2018 nach einem 3,5-jährigen Flug mit schubarmem Ionenantrieb und einem Erd-Swing-by. Oberflächenoperationen 2018–2019: zwei Touchdown-and-go-Probennahmemanöver mit einem dazwischenliegenden Small Carry-on Impactor-Experiment (5. April 2019), das einen 14-m-Krater für die zweite Probe ausbaggerte. Zwei MINERVA-II1-Rover lieferten die ersten Oberflächenaufnahmen von einem Asteroiden; der DLR/CNES MASCOT-Lander operierte 17 Stunden lang. Der Wiedereintritt der Probenrückkehrkapsel erfolgte am 5. Dezember 2020 (UTC; geborgen am 6. Dezember 2020 Ortszeit/JST) über Woomera und brachte 5,4 g unverfälschtes Ryugu-Material – die erste Asteroidenprobe mit Stratigraphie aus dem Untergrund. Erweiterte Mission: Vorbeiflug am Asteroiden 98943 Torifune (2001 CC21) im Juli 2026; Rendezvous mit dem schnell rotierenden Asteroiden (1998 KY26) geplant für Juli 2031.",
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "H-IIA 202 von Tanegashima beginnt die 3,5-jährige Reise zum Asteroiden Ryugu.",
-      "type": "nominal"
+      "note": "H-IIA 202 von Tanegashima beginnt die 3,5-jährige Reise zum Asteroiden Ryugu."
     },
-    {
-      "met": 365,
+    "flyby": {
       "label": "ERDVORBEIFLUG",
-      "note": "Erdgravitationsunterstützung richtet die Rendezvous-Bahn aus.",
-      "type": "nominal"
+      "note": "Erdgravitationsunterstützung richtet die Rendezvous-Bahn aus."
     },
-    {
-      "met": 1302,
+    "arrival": {
       "label": "RYUGU-ANKUNFT",
-      "note": "Schwebflug in 20 km Höhe – Beginn der 1,5-jährigen Operationen in Bahnhöhe einschließlich Probennahme.",
-      "type": "nominal"
+      "note": "Schwebflug in 20 km Höhe – Beginn der 1,5-jährigen Operationen in Bahnhöhe einschließlich Probennahme."
     },
-    {
-      "met": 1806,
-      "label": "ABSCHIED VON RYUGU",
-      "note": "2019-11-13. Chemische Triebwerke lösen Hayabusa2 nach 504 Tagen bei Ryugu; die Heimreise mit Ionenantrieb beginnt im Dezember.",
-      "type": "nominal"
-    },
-    {
-      "met": 2194,
-      "label": "RÜCKKEHR ZUR ERDE",
-      "note": "Probenkapsel landet in Woomera, Australien mit 5,4 g Ryugu-Material.",
-      "type": "nominal"
-    },
-    {
-      "met": 4564,
-      "label": "TORIFUNE-VORBEIFLUG",
-      "note": "Vorbeiflug der erweiterten Mission an 98943 Torifune (2001 CC21).",
-      "type": "info"
-    },
-    {
-      "met": 6406,
-      "label": "RENDEZVOUS MIT 1998 KY26",
-      "note": "Geplantes Rendezvous mit dem schnell rotierenden Asteroiden (1998 KY26).",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1387.9888,
+    "milestone-1": {
       "label": "MINERVA-II1: Rover auf einem Asteroiden",
       "description": "2018-09-21. Hayabusa2 setzte zwei kleine Hüpf-Rover auf Ryugu aus: die ersten Rover, die auf der Oberfläche eines Asteroiden landeten."
     },
-    {
-      "met": 1399.8995,
+    "milestone-2": {
       "label": "MASCOT landet",
       "description": "2018-10-03. In 51 m Höhe über Ryugu ausgesetzt, setzte der deutsch-französische Lander MASCOT auf der Oberfläche auf und arbeitete dort etwa 17 Stunden lang."
     },
-    {
-      "met": 1583.8986,
+    "milestone-3": {
       "label": "Ein künstlicher Krater",
       "description": "2019-04-05. Hayabusa2 setzte ihren Small Carry-on Impactor aus; 40 Minuten später feuerte seine Ladung ein Kupfergeschoss in Ryugu und grub einen Krater, der Material unterhalb der Oberfläche freilegte."
     },
-    {
-      "met": 1680.8638,
+    "milestone-4": {
       "label": "Zweite Landung",
       "description": "2019-07-11. Hayabusa2 setzte neben ihrem künstlichen Krater auf, 60 cm vom Zielpunkt entfernt, um Material zu sammeln, das aus dem Untergrund herausgeschleudert worden war."
+    },
+    "tli-or-tmi": {
+      "label": "ABSCHIED VON RYUGU",
+      "note": "2019-11-13. Chemische Triebwerke lösen Hayabusa2 nach 504 Tagen bei Ryugu; die Heimreise mit Ionenantrieb beginnt im Dezember."
+    },
+    "earth-return": {
+      "label": "RÜCKKEHR ZUR ERDE",
+      "note": "Probenkapsel landet in Woomera, Australien mit 5,4 g Ryugu-Material."
+    },
+    "torifune-flyby": {
+      "label": "TORIFUNE-VORBEIFLUG",
+      "note": "Vorbeiflug der erweiterten Mission an 98943 Torifune (2001 CC21)."
+    },
+    "1998-ky26-rendezvous": {
+      "label": "RENDEZVOUS MIT 1998 KY26",
+      "note": "Geplantes Rendezvous mit dem schnell rotierenden Asteroiden (1998 KY26)."
+    },
+    "descent-start": {
+      "label": "Erste Landung auf Ryugu",
+      "description": "2019-02-21 22:29 UTC. Nach dem Abstieg aus 20 km dauerte die finale Sequenz ab dem 45-m-Kontrollpunkt 22 Minuten; das Tantal-Projektil wurde abgefeuert, und der Probennehmer berührte Ryugu etwa 1 m vom Mittelpunkt des 6 m großen Zielgebiets."
     }
-  ]
+  }
 }

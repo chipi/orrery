@@ -6,53 +6,38 @@
   "type": "ROBOTOÏSCHE ORBITER · GEVLOGEN",
   "first": "Eerste Europese ruimtevaartuig dat de Maan bereikt; eerste missie die de Maan onder ionenaandrijving bereikt",
   "description": "ESA's eerste maanmissie en het eerste Europese ruimtevaartuig dat de Maan bereikte. SMART staat voor Small Missions for Advanced Research in Technology — en de sleuteltechnologie was een zonne-elektrische Hall-effect-ionenstuwer (PPS-1350-G), destijds de grootste ionenstuwer van dit type die ooit gevlogen had. Het 367 kg zware ruimtevaartuig werd op 2003-09-27 vanaf Kourou gelanceerd als gedeelde lading op een Ariane 5 en gebruikte zijn xenon-ionenaandrijving van 1,2 kW gedurende 13 maanden om zijn baan om de Aarde langzaam te verhogen, tot het op 2004-11-15 door de maanzwaartekracht werd ingevangen — een spiraal van 13 maanden met lage stuwkracht, in plaats van de gebruikelijke chemische overgang van enkele dagen. Het was ongeveer 22 maanden actief in een polaire maanbaan en leverde AMIE-camerabeelden, röntgenfluorescentiekaarten van de elementen op de Maan (D-CIXS) en infrarode mineraalspectroscopie (SIR). Het stortte op 2006-09-03 om 05:42 UTC opzettelijk neer op Lacus Excellentiae (34,4° Z, 46,2° W) — de inslagflits werd live waargenomen vanaf de Canada-France-Hawaii Telescope.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Ariane 5G vanaf Kourou 2003-09-27 23:14 UTC — gedeelde lading met Insat-3E + e-Bird.",
-      "type": "nominal"
+      "note": "Ariane 5G vanaf Kourou 2003-09-27 23:14 UTC — gedeelde lading met Insat-3E + e-Bird."
     },
-    {
-      "met": 0,
+    "ion-drive-start": {
       "label": "IONENSTUWER GESTART",
-      "note": "PPS-1350-G Hall-effect-ionenstuwer begint een spiraal van 13 maanden met lage stuwkracht.",
-      "type": "nominal"
+      "note": "PPS-1350-G Hall-effect-ionenstuwer begint een spiraal van 13 maanden met lage stuwkracht."
     },
-    {
-      "met": 412.531,
-      "label": "MAANCAPTURE",
-      "note": "Door maanzwaartekracht ingevangen 2004-11-15 — eerste Europees ruimtevaartuig bij de Maan.",
-      "type": "nominal"
-    },
-    {
-      "met": 720,
-      "label": "D-CIXS CARTOGRAFIE",
-      "note": "D-CIXS röntgenfluorescentie levert elementenkaarten van de Maan.",
-      "type": "info"
-    },
-    {
-      "met": 1072,
-      "label": "LACUS EXCELLENTIAE INSLAG",
-      "note": "Opzettelijke inslag op 34,4° Z, 46,2° W op 2006-09-03 05:42 UTC. Inslagflits waargenomen vanaf CFHT.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 378.531,
+    "tli-or-tmi": {
       "label": "Laatste boog met voortdurende stuwkracht",
       "description": "Na maanresonantiemanoeuvres in augustus, september en oktober 2004 tilt een laatste boog van 100 uur voortdurende ionenstuwing (10-14 oktober 2004) het apogeum op tot de afstand van de maan."
     },
-    {
-      "met": 414.256,
+    "arrival": {
+      "label": "MAANCAPTURE",
+      "note": "Door maanzwaartekracht ingevangen 2004-11-15 — eerste Europees ruimtevaartuig bij de Maan."
+    },
+    "tcm": {
       "label": "Ionenmotor start om de maanbaan te verlagen",
       "description": "2004-11-15 05:24 UT. De ionenmotor begint een stuwperiode van 4,5 dagen om de baan te verlagen van de aanvankelijke invangbaan van 4.962 x 51.477 km, 81 graden, naar een poolbaan van 300 x 3.000 km."
     },
-    {
-      "met": 414.773,
+    "edl-or-oi": {
       "label": "Eerste perilunium — in een baan om de maan",
       "description": "2004-11-15 17:48 UT. SMART-1 passeert zijn eerste perilunium op ongeveer 5.000 km boven het oppervlak; ESA beschouwt 15 november 2004 als de aankomst in de maanbaan, 415 dagen na de lancering."
+    },
+    "d-cixs-mapping": {
+      "label": "D-CIXS CARTOGRAFIE",
+      "note": "D-CIXS röntgenfluorescentie levert elementenkaarten van de Maan."
+    },
+    "lacus-excellentiae-impact": {
+      "label": "LACUS EXCELLENTIAE INSLAG",
+      "note": "Opzettelijke inslag op 34,4° Z, 46,2° W op 2006-09-03 05:42 UTC. Inslagflits waargenomen vanaf CFHT."
     }
-  ]
+  }
 }

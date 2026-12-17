@@ -6,44 +6,31 @@
   "type": "ROBOTISCHE SONDE · GEFLOGEN",
   "first": "Erstes Raumfahrzeug, das den Mond umkreist (und einen anderen Himmelskörper als die Erde)",
   "description": "Luna 10 startete am 1966-03-31 von Baikonur und wurde das erste Raumfahrzeug, das den Mond umkreiste — und der erste künstliche Satellit eines anderen Himmelskörpers als der Erde —, als es am 1966-04-03 in eine Mondumlaufbahn von 350 × 1017 km bei 71,9° Inklination eintrat. Zweieinhalb Jahre, bevor Apollo 8 den Mond mit Menschen an Bord erreichte. An Bord waren ein Magnetometer, ein Gammastrahlenspektrometer, ein Infrarot-Radiometer, Mikrometeoriten-Detektoren, Plasmasensoren und ein Funkexperiment zur Vermessung des Mondgravitationsfeldes. Die Gammastrahlen-Daten waren die erste zusammensetzungsabhängige Fernerkundung des Mondes und deuteten auf eine basaltähnliche Zusammensetzung der Maria hin. Berühmt wurde die Übertragung der Internationale während des 23. Kongresses der Sowjetischen Kommunistischen Partei am 1966-04-04 — eher ein propagandistischer Effekt als Wissenschaft. Betrieb 56 Tage / 460 Umlaufbahnen, bevor die NiCd-Batterien am 1966-05-30 aufgebraucht waren; verbleibt in der Mondumlaufbahn.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Molniya-M von Baikonur 1966-03-31 10:46 UTC.",
-      "type": "nominal"
+      "note": "Molniya-M von Baikonur 1966-03-31 10:46 UTC."
     },
-    {
-      "met": 0.01,
+    "tli": {
       "label": "TLI",
-      "note": "Block-L-Oberstufe bringt Luna 10 zum Mond.",
-      "type": "nominal"
+      "note": "Block-L-Oberstufe bringt Luna 10 zum Mond."
     },
-    {
-      "met": 3.331,
-      "label": "LOI",
-      "note": "Mondumlaufbahn-Einschwenkung 1966-04-03 — erster künstlicher Satellit eines anderen Himmelskörpers als der Erde.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.5,
-      "label": "INTERNATIONALE-ÜBERTRAGUNG",
-      "note": "Übertragung der Internationale während des 23. Kongresses der Sowjetischen Kommunistischen Partei (1966-04-04).",
-      "type": "info"
-    },
-    {
-      "met": 60,
-      "label": "MISSIONSENDE",
-      "note": "NiCd-Batterien aufgebraucht; Mission beendet 1966-05-30. Verbleibt in der Mondumlaufbahn.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Oberstufe Block-L der Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.05,
+    "tcm": {
       "label": "Kurskorrektur",
       "description": "Eine einzelne Kurskorrektur am 1. April 1966 verfeinert den Anflug auf den Mond, etwa einen Tag nach dem Start."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Mondumlaufbahn-Einschwenkung 1966-04-03 — erster künstlicher Satellit eines anderen Himmelskörpers als der Erde."
+    },
+    "internationale-broadcast": {
+      "label": "INTERNATIONALE-ÜBERTRAGUNG",
+      "note": "Übertragung der Internationale während des 23. Kongresses der Sowjetischen Kommunistischen Partei (1966-04-04)."
+    },
+    "eol": {
+      "label": "MISSIONSENDE",
+      "note": "NiCd-Batterien aufgebraucht; Mission beendet 1966-05-30. Verbleibt in der Mondumlaufbahn."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufe Block-L der Molniya-M"
 }

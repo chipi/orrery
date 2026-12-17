@@ -6,58 +6,51 @@
   "type": "轨道器 · 已飞行",
   "first": "首个致力于研究火星如何失去大气的任务",
   "description": "MAVEN（火星大气与挥发物演化探测器）回答了一个问题：“火星的空气去了哪里？”它的椭圆轨道会下探到高层大气，在太阳风将离子和中性粒子剥离的过程中对它们采样。研究发现：火星每秒向太空流失约100 g大气——历经数十亿年，足以解释消失的气候。该航天器还曾是地表探测器的关键中继，其中包括Curiosity和Perseverance，直至2025年12月失去联系；NASA于2026年6月宣布任务结束。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Atlas V 401 从卡纳维拉尔角 SLC-41发射。",
-      "type": "nominal"
+      "note": "Atlas V 401 从卡纳维拉尔角 SLC-41发射。"
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "首次轨道修正。",
-      "type": "nominal"
+      "note": "首次轨道修正。"
     },
-    {
-      "met": 308,
-      "label": "进入火星轨道",
-      "note": "33 分钟的主发动机点火将 MAVEN 捕获进一个 35 小时的椭圆科学轨道。",
-      "type": "nominal"
-    },
-    {
-      "met": 350,
-      "label": "首批科学数据",
-      "note": "开始进行大气采样的\"深层俯冲\"活动，近火点高度约 125 km。",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur 上面级（Atlas V 401）",
-  "flight_events": [
-    {
-      "met": 55,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 94.6,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "巡航中途调整。"
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 134.2,
+    "tcm-5": {
       "label": "TCM-5",
       "description": "接近阶段调整。"
     },
-    {
-      "met": 200,
+    "tcm-6": {
       "label": "TCM-6——进入火星轨道前最后一次点火",
       "description": "收紧进入火星轨道的接近瞄准。"
+    },
+    "arrival": {
+      "label": "进入火星轨道",
+      "note": "33 分钟的主发动机点火将 MAVEN 捕获进一个 35 小时的椭圆科学轨道。"
+    },
+    "first-science": {
+      "label": "首批科学数据",
+      "note": "开始进行大气采样的\"深层俯冲\"活动，近火点高度约 125 km。"
+    },
+    "tli-or-tmi": {
+      "label": "奔火点火",
+      "description": "半人马座上面级点火，使MAVEN进入为期10个月的火星转移轨道。"
+    },
+    "edl-or-oi": {
+      "label": "火星制动捕获",
+      "description": "33分钟的主发动机点火使MAVEN进入周期为35小时的椭圆轨道。此后，该轨道被调整为近点约150公里、远点约6,200公里、周期为4.5小时的科学轨道。MAVEN于2025-12-06失去联络，NASA于2026-06-03宣布任务结束；在此之前，它还曾为Perseverance与Curiosity漫游车充当中继。"
     }
-  ]
+  },
+  "vehicle_stage": "Centaur 上面级（Atlas V 401）"
 }

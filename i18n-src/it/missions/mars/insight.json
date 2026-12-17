@@ -6,60 +6,47 @@
   "type": "LANDER · COMPLETATA",
   "first": "Prima a rilevare terremoti su Marte; primo lancio interplanetario dalla costa occidentale degli Stati Uniti",
   "description": "InSight ha regalato a Marte il suo primo stetoscopio. Il suo sismometro, posato da un braccio robotico sulla regolite, ha registrato oltre 1.300 martemoti, incluso uno di magnitudo 5 nel 2022, il più forte mai rilevato su un altro pianeta. I dati hanno rivelato la struttura interna di Marte: un nucleo fuso con un raggio di 1.800 km, una crosta spessa e una sorprendente stratificazione del mantello. L'esperimento della talpa per il flusso di calore è fallito perché la regolite si è rivelata troppo coesa per il suo meccanismo ad auto-martellamento. La missione è terminata quando l'accumulo di polvere sui pannelli solari ha ridotto la potenza sotto la soglia operativa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 401 da Vandenberg Air Force Base — prima missione interplanetaria mai lanciata dalla costa occidentale degli USA.",
-      "type": "nominal"
+      "note": "Atlas V 401 da Vandenberg Air Force Base — prima missione interplanetaria mai lanciata dalla costa occidentale degli USA."
     },
-    {
-      "met": 22,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione di metà percorso.",
-      "type": "nominal"
+      "note": "Prima correzione di metà percorso."
     },
-    {
-      "met": 205,
-      "label": "EDL",
-      "note": "Ingresso atmosferico, paracadute, atterraggio con retrorazzi nella discesa finale su Elysium Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 205.01,
-      "label": "TOCCO",
-      "note": "Il lander arriva il 26-11-2018 alle 19:54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 228,
-      "label": "SISMOMETRO IMPIEGATO",
-      "note": "Il braccio robotico posiziona lo strumento SEIS sulla superficie; lo schermo antivento è stato aggiunto nel febbraio 2019.",
-      "type": "info"
-    },
-    {
-      "met": 1683,
-      "label": "FINE DELLA MISSIONE",
-      "note": "Trasmissione finale a bassa potenza 2022-12-15. Pannelli solari troppo coperti di polvere per essere ricaricati.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 47.15,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 80,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — ultima accensione prima dell'EDL",
       "description": "Affina il puntamento di avvicinamento verso la zona di EDL di Elysium Planitia."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Ingresso atmosferico, paracadute, atterraggio con retrorazzi nella discesa finale su Elysium Planitia."
+    },
+    "edl-or-oi": {
+      "label": "TOCCO",
+      "note": "Il lander arriva il 26-11-2018 alle 19:54 UTC."
+    },
+    "seismometer-deployed": {
+      "label": "SISMOMETRO IMPIEGATO",
+      "note": "Il braccio robotico posiziona lo strumento SEIS sulla superficie; lo schermo antivento è stato aggiunto nel febbraio 2019."
+    },
+    "mission-end": {
+      "label": "FINE DELLA MISSIONE",
+      "note": "Trasmissione finale a bassa potenza 2022-12-15. Pannelli solari troppo coperti di polvere per essere ricaricati."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione dello stadio superiore Centaur mette InSight e MarCO su un trasferimento verso Marte della durata di 6,5 mesi."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)"
 }

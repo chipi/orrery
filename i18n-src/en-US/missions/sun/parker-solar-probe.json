@@ -6,43 +6,51 @@
   "type": "SOLAR-ORBITER · ACTIVE",
   "first": "Closest spacecraft to the Sun ever flown (6.1 M km, 9.86 R☉); first spacecraft to enter the solar corona (2021-04-28); fastest human-made object (~191 km/s)",
   "description": "Parker Solar Probe ran one of the highest-energy launches ever flown — C3 of 154 km²/s² (only New Horizons' was higher), requiring a custom Star 48BV solid third stage atop a Delta IV Heavy just to escape Earth into a Sun-falling trajectory. Seven Venus gravity assists over six years progressively lowered perihelion from 0.16 AU (P1, 2018-11-05) to 0.046 AU (P22, 2024-12-24 — 9.86 solar radii, 6.1 million km from the surface). At P8 in 2021-04-28 Parker dipped below the Alfvén critical surface — the first spacecraft ever to enter the Sun's corona. At P22 it reached ~191 km/s, becoming the fastest human-made object ever. The 11.43-cm carbon-carbon heat shield sustained 1,377 °C while the spacecraft bus 1 metre behind it remained at room temperature.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Delta IV Heavy + Star 48BV — one of the highest C3 ever flown (154 km²/s²; only New Horizons' was higher).",
-      "type": "nominal"
+      "title": "Launch — Delta IV Heavy + Star 48BV",
+      "description": "Cape Canaveral SLC-37B, 2018-08-12. Parker Solar Probe required one of the highest launch energies ever flown (C3 ≈ 154 km²/s²; only New Horizons' was higher) to break out of Earth's orbital motion enough to fall into a Sun-grazing trajectory. The third-stage Star 48BV solid motor was a custom addition to the Delta IV Heavy stack."
     },
-    {
-      "met": 52,
+    "tli-or-tmi": {
+      "label": "Trans-solar injection",
+      "description": "Delta IV Heavy + Star 48BV stack delivers Parker onto a Venus-encounter trajectory."
+    },
+    "flyby-1": {
       "label": "VGA-1",
       "note": "First Venus gravity assist 2018-10-03.",
-      "type": "info"
+      "title": "Venus gravity assist 1",
+      "description": "2018-10-03. First of seven Venus encounters that progressively lower perihelion. Each VGA bleeds orbital energy; perihelion shrinks ~3 R☉ per encounter."
     },
-    {
-      "met": 85,
+    "arrival": {
       "label": "P1 — FIRST PERIHELION",
       "note": "2018-11-05, 0.16 AU. Closest-to-Sun ever, beating Helios 2.",
-      "type": "info"
+      "title": "First perihelion (P1)",
+      "description": "2018-11-05. First close approach to the Sun: 0.16 AU (35 R☉). Parker became the closest spacecraft to the Sun ever flown, beating Helios 2's 1976 record."
     },
-    {
-      "met": 990,
+    "flyby-2": {
+      "label": "Venus gravity assist 4",
+      "description": "2021-02-20. Fourth VGA tightens perihelion further toward the 9.86 R☉ target."
+    },
+    "edl-or-oi-1": {
       "label": "P8 — CORONA ENTRY",
       "note": "2021-04-28. First spacecraft to dip below the Alfvén critical surface.",
-      "type": "info"
+      "title": "First corona entry (P8)",
+      "description": "2021-04-28. Perihelion 8 dipped below the Alfvén critical surface — the formal boundary of the Sun's corona. Parker became the first spacecraft to enter the Sun's atmosphere."
     },
-    {
-      "met": 1835,
+    "flyby-3": {
       "label": "VGA-6",
       "note": "Sixth Venus assist 2023-08-21.",
-      "type": "info"
+      "title": "Venus gravity assist 6",
+      "description": "2023-08-21. Sixth VGA prepares the final two record-setting perihelia."
     },
-    {
-      "met": 2326,
+    "edl-or-oi-2": {
       "label": "P22 — DESIGN MILESTONE",
       "note": "2024-12-24. 9.86 R☉ (6.1 M km from the Sun). ~191 km/s. Heat shield 1,377 °C.",
-      "type": "info"
+      "title": "Closest perihelion (P22) — final design milestone",
+      "description": "2024-12-24. Christmas Eve eve. Parker reached 6.1 M km from the Sun's surface (~9.86 R☉, 0.046 AU) — the closest any spacecraft has ever been to the Sun. Speed at perihelion: ~191 km/s, the fastest human-made object ever. The heat shield's solar-facing surface reached ~1,377 °C; the spacecraft bus behind it remained at room temperature. Its beacon confirmed a safe pass on 26 December 2024."
     }
-  ],
+  },
   "vehicle_stage": "Star 48BV solid third stage (Delta IV Heavy core + 2 strap-ons)"
 }

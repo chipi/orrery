@@ -12,24 +12,18 @@
   "type": "BEMANNTER ERDORBIT · GEFLOGEN",
   "first": "Erster Raumflug mit Mehrpersonenbesatzung – drei Kosmonauten in einer von Vostok abgeleiteten Kapsel",
   "description": "Der erste Raumflug mit dreiköpfiger Besatzung in der Geschichte. Komarow, Feoktistow und Jegorow flogen vom 1964-10-12 bis 1964-10-13 in einer stark modifizierten Vostok-Kapsel (bezeichnet als Voskhod / „Sonnenaufgang\"). Schleudersitze wurden entfernt und das Kabinendrucksystem neu bewertet, um drei Männern zu ermöglichen, in Hemdsärmeln zu sitzen – ein Propagandaerfolg gegen die geplanten zweisitzigen US-Gemini-Flüge, aber ein brutaler Kompromiss, der der Besatzung während des Starts oder Wiedereintritts keine Fluchtmöglichkeit ließ. Landung am 1964-10-13 07:47 UTC im Norden Kasachstans, etwa 312 km nordöstlich von Kostanai, mit dem neuen Feststoff-Bremsraketensystem für weiche Landungen, da keine Fallschirmauslösung möglich war. Kurz nach ihrer Landung wurde Chruschtschow gestürzt; die Besatzung wurde von einer neuen sowjetischen Führung empfangen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Voskhod 11A57 von Baikonur Startplatz 1, 1964-10-12 07:30 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 von Baikonur Startplatz 1, 1964-10-12 07:30 UTC."
     },
-    {
-      "met": 1.01,
+    "land": {
       "label": "LANDUNG",
-      "note": "Sanfte Landung mit Bremsraketen im Norden Kasachstans, etwa 312 km nordöstlich von Kostanai, am 13. Oktober 1964 um 07:47 UTC.",
-      "type": "nominal"
+      "note": "Weiche Landung mit Bremsraketen in Kasachstan, 13.10.1964, 07:47 UTC."
     },
-    {
-      "met": 1.4,
+    "khrushchev-deposed": {
       "label": "KHRUSHCHEV GESTÜRZT",
-      "note": "Chruschtschow wurde am 13.–14. Oktober, kurz nach der Landung, entmachtet.",
-      "type": "info"
+      "note": "Chruschtschow wurde am 13.–14. Oktober, kurz nach der Landung, entmachtet."
     }
-  ]
+  }
 }

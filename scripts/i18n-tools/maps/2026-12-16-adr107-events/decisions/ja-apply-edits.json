@@ -1,0 +1,8 @@
+[
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "ベスタ出発——ケレスへのイオンらせん",
+    "new": "ベスタ出発——ケレスへのイオン推力らせん"
+  }
+]

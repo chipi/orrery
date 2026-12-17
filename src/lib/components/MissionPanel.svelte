@@ -1,5 +1,6 @@
 <script lang="ts">
   import PanelLinkTiers from './PanelLinkTiers.svelte';
+  import { flightHasParams } from '$lib/data/flight-record';
   import PanelGalleryGrid from './PanelGalleryGrid.svelte';
   import PanelTabRow from './PanelTabRow.svelte';
   import PanelHeroImage from './PanelHeroImage.svelte';
@@ -214,7 +215,8 @@
   // not yet populated (slice 1.7a-5 in progress) silently fall back to
   // the OVERVIEW / GALLERY / LEARN-only tab set.
   let hasFlightData = $derived(
-    mission != null && (mission.flight != null || mission.flight_data_quality != null),
+    // A flight record that holds only the event list (ADR-107) is not flight data.
+    mission != null && (flightHasParams(mission.flight) || mission.flight_data_quality != null),
   );
 
   // The Fly chip needs flight data backing the /fly sim, a mission that flew (not PLANNED or

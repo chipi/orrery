@@ -6,53 +6,38 @@
   "type": "ORBITADOR ROBÓTICO · REALIZADA",
   "first": "Primer satélite europeo en alcanzar la Luna; primera misión en alcanzar la Luna mediante propulsión iónica",
   "description": "Primera misión lunar de la ESA y el primer satélite europeo en alcanzar la Luna. SMART = Small Missions for Advanced Research in Technology (Pequeñas Misiones de Investigación Avanzada en Tecnología) — y la tecnología clave era un motor de iones de efecto Hall con energía solar (PPS-1350-G), en su momento el propulsor de este tipo más grande jamás lanzado. Lanzada el 2003-09-27 como carga útil compartida en un Ariane 5 desde Kourou, la sonda de 367 kg utilizó su motor de iones de xenón de 1,2 kW durante 13 meses para elevar gradualmente su órbita terrestre, siendo finalmente capturada por la gravedad lunar el 2004-11-15 — una espiral de bajo empuje de 13 meses en lugar de la habitual transferencia química de cuestión de días. Operó durante unos 22 meses en una órbita lunar polar devolviendo imágenes de la cámara AMIE, mapas elementales de fluorescencia de rayos X de la Luna (D-CIXS), y espectroscopia mineral infrarroja (SIR). Impactó deliberadamente en Lacus Excellentiae (34,4° S, 46,2° O) el 2006-09-03 05:42 UTC — el destello del impacto fue observado en directo desde el Telescopio Canadá-Francia-Hawái.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Ariane 5G desde Kourou el 2003-09-27 23:14 UTC — carga útil compartida con Insat-3E + e-Bird.",
-      "type": "nominal"
+      "note": "Ariane 5G desde Kourou el 2003-09-27 23:14 UTC — carga útil compartida con Insat-3E + e-Bird."
     },
-    {
-      "met": 0,
+    "ion-drive-start": {
       "label": "INICIO DEL MOTOR IÓNICO",
-      "note": "El motor de iones de efecto Hall PPS-1350-G inicia una espiral de bajo empuje de 13 meses.",
-      "type": "nominal"
+      "note": "El motor de iones de efecto Hall PPS-1350-G inicia una espiral de bajo empuje de 13 meses."
     },
-    {
-      "met": 412.531,
-      "label": "CAPTURA LUNAR",
-      "note": "Capturada por la gravedad lunar el 2004-11-15 — primer satélite europeo en la Luna.",
-      "type": "nominal"
-    },
-    {
-      "met": 720,
-      "label": "MAPEO D-CIXS",
-      "note": "D-CIXS de fluorescencia de rayos X entrega mapas elementales de la Luna.",
-      "type": "info"
-    },
-    {
-      "met": 1072,
-      "label": "IMPACTO EN LACUS EXCELLENTIAE",
-      "note": "Impacto deliberado a 34,4° S, 46,2° O el 2006-09-03 05:42 UTC. Destello del impacto observado desde el CFHT.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 378.531,
+    "tli-or-tmi": {
       "label": "Último arco de empuje continuo",
       "description": "Tras las maniobras de resonancia lunar de agosto, septiembre y octubre de 2004, un último arco de 100 horas de empuje iónico continuo (10-14 de octubre de 2004) eleva el apogeo hasta la distancia de la Luna."
     },
-    {
-      "met": 414.256,
+    "arrival": {
+      "label": "CAPTURA LUNAR",
+      "note": "Capturada por la gravedad lunar el 2004-11-15 — primer satélite europeo en la Luna."
+    },
+    "tcm": {
       "label": "El motor iónico se enciende para reducir la órbita lunar",
       "description": "2004-11-15 05:24 UT. El motor iónico inicia un periodo de empuje de 4,5 días para reducir la órbita desde la órbita de captura inicial de 4962 x 51 477 km y 81 grados hacia una órbita polar de 300 x 3000 km."
     },
-    {
-      "met": 414.773,
+    "edl-or-oi": {
       "label": "Primer perilunio — en órbita lunar",
       "description": "2004-11-15 17:48 UT. SMART-1 pasa por su primer perilunio a unos 5000 km sobre la superficie; la ESA fija el 15 de noviembre de 2004 como la llegada a la órbita lunar, 415 días después del lanzamiento."
+    },
+    "d-cixs-mapping": {
+      "label": "MAPEO D-CIXS",
+      "note": "D-CIXS de fluorescencia de rayos X entrega mapas elementales de la Luna."
+    },
+    "lacus-excellentiae-impact": {
+      "label": "IMPACTO EN LACUS EXCELLENTIAE",
+      "note": "Impacto deliberado a 34,4° S, 46,2° O el 2006-09-03 05:42 UTC. Destello del impacto observado desde el CFHT."
     }
-  ]
+  }
 }

@@ -6,12 +6,53 @@
   "type": "ORBITER · FLOWN",
   "first": "First Asian Mars mission; first Mars success on first attempt",
   "description": "ISRO's Mars Orbiter Mission cost $74 million — less than the budget of the film Gravity ($100M), and a fraction of NASA's MAVEN ($671M) which arrived two days earlier. Built in 18 months as a technology demonstrator, Mangalyaan succeeded at every objective: trans-Mars injection, deep-space navigation, Mars orbit insertion, and 8 years of science return. India became the fourth space agency at Mars and the first to succeed on its first try.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "PSLV-XL (C25) from Sriharikota — a relatively small launcher requiring orbit-raising loop.", "type": "nominal" },
-    { "met": 1, "label": "PERIGEE BURN 1", "note": "First of six Earth orbit raising burns before trans-Mars injection.", "type": "nominal" },
-    { "met": 25.43, "label": "TRANS-MARS INJECTION", "note": "Final perigee burn places spacecraft on Mars trajectory.", "type": "nominal" },
-    { "met": 324, "label": "MARS ORBIT INSERTION", "note": "Liquid Apogee Motor fires after ~10 months dormant — fired for 24 minutes to capture into orbit.", "type": "nominal" },
-    { "met": 3300, "label": "MISSION END", "note": "Lost contact 2022-04 after the propellant ran out and the battery drained below its safe limit during long eclipses (ISRO).", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "PSLV-XL (C25) from Sriharikota — a relatively small launcher requiring orbit-raising loop.",
+      "title": "Launch — PSLV-XL",
+      "description": "Sriharikota, India, 2013-11-05. Mangalyaan (Mars Orbiter Mission, MOM) — ISRO's first interplanetary mission, launched on a Polar Satellite Launch Vehicle that lacked the energy for a direct Mars transfer. Solution: launch into Earth orbit and use 6 successive perigee burns to raise apogee until a final TMI burn could be done from a highly-elliptical Earth orbit."
+    },
+    "perigee-burn-1": {
+      "label": "PERIGEE BURN 1",
+      "note": "First of six Earth orbit raising burns before trans-Mars injection."
+    },
+    "tli-or-tmi": {
+      "label": "TRANS-MARS INJECTION",
+      "note": "Final perigee burn places spacecraft on Mars trajectory.",
+      "title": "Trans-Mars injection",
+      "description": "2013-11-30. After six Earth-orbit-raising burns, a separate 23-minute trans-Mars injection burn sent Mangalyaan onto a heliocentric Mars-transfer trajectory. Total mission cost was just $74M, the least expensive Mars mission to succeed."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "First post-TMI cruise correction."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4 — final pre-MOI burn",
+      "description": "Final approach targeting before Mars orbit insertion."
+    },
+    "arrival": {
+      "label": "MARS ORBIT INSERTION",
+      "note": "Liquid Apogee Motor fires after ~10 months dormant — fired for 24 minutes to capture into orbit.",
+      "title": "Mars approach",
+      "description": "Pre-MOI checkout phase. 2014-09-24 arrival — 2 days after NASA's MAVEN reached Mars orbit; India became the 4th space agency to reach Mars and the first to succeed on its first attempt."
+    },
+    "edl-or-oi": {
+      "label": "Mars orbit insertion",
+      "description": "24-minute main engine burn captured Mangalyaan into a highly-elliptical 421.7 × 76,994 km orbit. The mission was designed for 6 months but operated for ~8 years at Mars before contact was lost in 2022."
+    },
+    "mission-end": {
+      "label": "MISSION END",
+      "note": "Lost contact 2022-04 after the propellant ran out and the battery drained below its safe limit during long eclipses (ISRO)."
+    }
+  },
   "vehicle_stage": "PSLV PS4 fourth stage"
 }

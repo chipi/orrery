@@ -9,19 +9,27 @@
   "delta_v": "~9.4 km/s (LEO)",
   "type": "BEMANNTER ORBITALTEST · GEFLOGEN",
   "first": "Der erste Orbitaltestflug des Space Shuttle, geflogen von zwei Astronauten",
-  "description": "STS-1 war der erste Orbitaltestflug des Space Shuttle. Kommandant John W. Young und Pilot Robert L. Crippen starteten am 1981-04-12 um 7:00:03 EST (12:00:03 UTC) mit der Columbia vom Launch Complex 39A des Kennedy Space Center in eine Umlaufbahn in 166 Seemeilen (etwa 307 km) Höhe mit 40.3 Grad Bahnneigung. Der NASA-Katalog NSSDCA beschreibt ihn als den ersten bemannten Orbitaltestflug des Space Transportation System, der die Leistung des gesamten Shuttle-Systems überprüfen sollte. In 54 Stunden, 20 Minuten und 53 Sekunden absolvierte die Besatzung 37 Umläufe und landete dann am 1981-04-14 um 10:20:57 PST (18:20:57 UTC) auf Piste 23 der Edwards Air Force Base in Kalifornien. Die Nutzlasten waren Messgeräte: Die Developmental Flight Instrumentation und die ACIP-Palette zeichneten Temperaturen, Drücke und Beschleunigungen auf. Durch den Start und die Überdruckwelle der Feststoffbooster verlor der Orbiter 16 Kacheln, weitere 148 wurden beschädigt.",
-  "events": [
-    {
-      "met": 0,
-      "label": "START",
-      "note": "Die Columbia hebt am 1981-04-12 um 7:00:03 EST (12:00:03 UTC) von Rampe 39A ab.",
-      "type": "nominal"
-    },
-    {
-      "met": 2.2645,
-      "label": "LANDUNG",
-      "note": "Piste 23 der Edwards Air Force Base am 1981-04-14, 10:20:57 PST, nach 37 Umläufen.",
-      "type": "nominal"
-    }
-  ]
+  "description": "STS-1 war der erste Orbitaltestflug des Space Shuttle. Kommandant John W. Young und Pilot Robert L. Crippen starteten am 1981-04-12 um 7:00:03 EST (12:00:03 UTC) mit der Columbia vom Launch Complex 39A des Kennedy Space Center in eine Umlaufbahn in 166 Seemeilen (etwa 307 km) Höhe mit 40.3 Grad Bahnneigung. Der NASA-Katalog NSSDCA beschreibt ihn als den ersten bemannten Orbitaltestflug des Space Transportation System, der die Leistung des gesamten Shuttle-Systems überprüfen sollte. In 54 Stunden, 20 Minuten und 53 Sekunden absolvierte die Besatzung 36 Umläufe und landete dann am 1981-04-14 um 10:20:57 PST (18:20:57 UTC) auf Piste 23 der Edwards Air Force Base in Kalifornien. Die Nutzlasten waren Messgeräte: Die Developmental Flight Instrumentation und die ACIP-Palette zeichneten Temperaturen, Drücke und Beschleunigungen auf. Durch den Start und die Überdruckwelle der Feststoffbooster verlor der Orbiter 16 Kacheln, weitere 148 wurden beschädigt.",
+  "events": {
+  "liftoff": {
+    "label": "START",
+    "note": "Die Columbia hebt am 1981-04-12 um 7:00:03 EST (12:00:03 UTC) von Rampe 39A ab."
+  },
+  "oms-2": {
+    "label": "OMS-2-ZÜNDUNG",
+    "note": "Beide OMS-Triebwerke zünden für die zweite Bahnmanöver-Zündung. Der Nick-Stellantrieb des rechten Triebwerks blieb auf halbem Weg hängen; die Zündung lief trotzdem weiter."
+  },
+  "payload-bay-doors-open": {
+    "label": "NUTZLASTBUCHTTÜREN GEÖFFNET",
+    "note": "Die Besatzung öffnet die Nutzlastbuchttüren: Fehlende und beschädigte Kacheln an der Vorderseite der OMS-Gondeln sind deutlich zu erkennen."
+  },
+  "deorbit-burn": {
+    "label": "DEORBIT-ZÜNDUNG",
+    "note": "Die OMS zündet, um Columbia für den Eintritt in die Atmosphäre abzubremsen, gesteuert über ihren Ersatz-Stellmotor."
+  },
+  "landing": {
+    "label": "LANDUNG",
+    "note": "Landebahn 23 auf der Edwards Air Force Base am 14.04.1981, 10:20:57 PST, nach 36 Umläufen."
+  }
+}
 }

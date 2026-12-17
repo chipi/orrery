@@ -6,51 +6,38 @@
   "type": "ORBITALE · COMPLETATA",
   "first": "Primo veicolo spaziale a orbitare Mercurio; prima mappa completa della superficie del pianeta più interno",
   "description": "MESSENGER (MErcury Surface, Space ENvironment, GEochemistry, and Ranging) usò sei fionde gravitazionali nell'arco di sette anni — Terra, Venere due volte, Mercurio tre volte — per rallentare e inserirsi in orbita attorno a Mercurio il 2011-03-18. Protetta da un parasole, con lo schermo a 370 °C e la sonda dietro a circa temperatura ambiente (~20 °C). Tra le scoperte: ghiaccio d'acqua nei crateri polari in ombra permanente, le «cavità» (hollows), formazioni geologiche fino ad allora sconosciute, e la conferma che il nucleo di ferro di Mercurio occupa circa l'85 % del raggio del pianeta (il più alto rapporto nucleo-raggio tra i pianeti del sistema solare). La missione terminò con un impatto controllato sulla superficie di Mercurio il 2015-04-30, dopo l'esaurimento del carburante.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Il vettore Delta II 7925H lancia MESSENGER in una traiettoria con sei sorvoli.",
-      "type": "nominal"
+      "note": "Il vettore Delta II 7925H lancia MESSENGER in una traiettoria con sei sorvoli."
     },
-    {
-      "met": 364,
+    "flyby-1": {
       "label": "FIONDA GRAVITAZIONALE TERRESTRE",
-      "note": "Prima delle sei fionde gravitazionali per rallentare la traiettoria quanto basta a entrare in orbita attorno a Mercurio.",
-      "type": "nominal"
+      "note": "Prima delle sei fionde gravitazionali per rallentare la traiettoria quanto basta a entrare in orbita attorno a Mercurio."
     },
-    {
-      "met": 2418.03,
-      "label": "INSERIMENTO NELL'ORBITA DI MERCURIO",
-      "note": "L'accensione del motore principale posiziona MESSENGER nell'orbita di Mercurio dopo sette anni di crociera.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 812,
+    "flyby-2": {
       "label": "Venere n. 1 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 3.000 km il 2006-10-24. Sorvolo di verifica degli strumenti a metà crociera."
     },
-    {
-      "met": 1036,
+    "flyby-3": {
       "label": "Venere n. 2 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 338 km il 2007-06-05: un passaggio molto più profondo del n. 1, che sottrae una notevole velocità eliocentrica."
     },
-    {
-      "met": 1259,
+    "flyby-4": {
       "label": "Mercurio n. 1 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 200 km il 2008-01-14. La prima sonda a visitare Mercurio dal terzo sorvolo di Mariner 10 nel 1975. Inviò nuove immagini dell'emisfero che Mariner 10 non aveva mai visto."
     },
-    {
-      "met": 1525,
+    "flyby-5": {
       "label": "Mercurio n. 2 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 200 km il 2008-10-06. Completata la mappatura dell'emisfero mai osservato prima: al terzo sorvolo oltre il 95% della superficie di Mercurio era stato ripreso per la prima volta nella storia."
     },
-    {
-      "met": 1883,
+    "flyby-6": {
       "label": "Mercurio n. 3 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 228 km il 2009-09-29. Ultimo sorvolo prima dell'orbita: la traiettoria era ormai regolata per la cattura in orbita attorno a Mercurio 17 mesi dopo."
+    },
+    "edl-or-oi": {
+      "label": "INSERIMENTO NELL'ORBITA DI MERCURIO",
+      "note": "L'accensione del motore principale posiziona MESSENGER nell'orbita di Mercurio dopo sette anni di crociera."
     }
-  ]
+  }
 }

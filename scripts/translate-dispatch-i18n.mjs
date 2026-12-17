@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import './lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 import { translationClient, translationModel } from './lib/translate-model.mjs';
 import { TRANSLATED_LOCALES } from './lib/locales.mjs';
 import { LANGUAGE_NAMES } from './lib/translate-quality.mjs';
@@ -78,6 +79,8 @@ async function translateArraySafe(client, locale, strings) {
   return out;
 }
 
+const EVENT_FIELDS = ['label', 'title', 'note', 'description'];
+
 // Ordered translatable-string extraction per surface. Returns {strings, slots}.
 function extract(surface, o) {
   const strings = [],
@@ -94,10 +97,8 @@ function extract(surface, o) {
     push(o.first, { k: 'first' });
     push(o.dispatch, { k: 'dispatch' });
     push(o.description, { k: 'description' });
-    (o.events || []).forEach((e, i) => {
-      push(e.label, { k: 'ev-label', i });
-      push(e.note, { k: 'ev-note', i });
-    });
+    for (const [id, e] of Object.entries(o.events ?? {}))
+      for (const field of EVENT_FIELDS) push(e[field], { k: 'event', id, field });
   } else {
     // fleet
     push(o.name, { k: 'name' });
@@ -112,8 +113,7 @@ function extract(surface, o) {
 function apply(target, slots, translated) {
   slots.forEach((s, idx) => {
     const t = translated[idx];
-    if (s.k === 'ev-label') target.events[s.i].label = t;
-    else if (s.k === 'ev-note') target.events[s.i].note = t;
+    if (s.k === 'event') target.events[s.id][s.field] = t;
     else target[s.k] = t;
   });
 }

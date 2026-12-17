@@ -6,13 +6,54 @@
   "type": "LANDER · FLOWN",
   "first": "First to detect marsquakes; first interplanetary launch from US West Coast",
   "description": "InSight gave Mars its first stethoscope. Its seismometer, deployed by a robotic arm onto the regolith, recorded over 1,300 marsquakes — including a magnitude-5 in 2022, the largest ever detected on another planet. The data revealed Mars's interior structure: a 1,800-km-radius molten core, a thick crust, and surprising mantle layering. The mole heat-flow experiment failed when the regolith proved too cohesive for its self-hammering design. The mission ended when dust accumulation on solar panels reduced power below operational threshold.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Atlas V 401 from Vandenberg AFB — first interplanetary mission ever launched from the US West Coast.", "type": "nominal" },
-    { "met": 22, "label": "TCM-1", "note": "First mid-course correction.", "type": "nominal" },
-    { "met": 205, "label": "EDL", "note": "Atmospheric entry, parachute, terminal-descent rocket landing at Elysium Planitia.", "type": "nominal" },
-    { "met": 205.01, "label": "TOUCHDOWN", "note": "Lander arrives 2018-11-26 19:54 UTC.", "type": "nominal" },
-    { "met": 228, "label": "SEISMOMETER DEPLOYED", "note": "Robotic arm places SEIS instrument on the surface; its wind shield was added in February 2019.", "type": "info" },
-    { "met": 1683, "label": "MISSION END", "note": "Final low-power transmission 2022-12-15. Solar panels too dust-covered to recharge.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Atlas V 401 from Vandenberg AFB — first interplanetary mission ever launched from the US West Coast.",
+      "title": "Launch — Atlas V 401",
+      "description": "Vandenberg, 2018-05-05 — first interplanetary mission launched from the US West Coast. InSight (Interior Exploration using Seismic Investigations) carried twin CubeSats MarCO-A + MarCO-B for real-time EDL telemetry relay — the first cubesats to leave Earth orbit."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Centaur upper stage burn places InSight + MarCO on a 6.5-month Mars transfer."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "note": "First mid-course correction.",
+      "description": "First post-TMI dispersion cleanup."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4 — final pre-EDL burn",
+      "description": "Tightens approach targeting for Elysium Planitia EDL site."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Atmospheric entry, parachute, terminal-descent rocket landing at Elysium Planitia.",
+      "title": "Mars approach + cruise-stage separation",
+      "description": "2018-11-26. The MarCO cubesats arrived independently and relayed live EDL telemetry back to Earth — proof-of-concept for cubesat deep-space mission support."
+    },
+    "edl-or-oi": {
+      "label": "TOUCHDOWN",
+      "note": "Lander arrives 2018-11-26 19:54 UTC.",
+      "title": "Mars lander touchdown — Elysium Planitia",
+      "description": "Heritage Phoenix EDL architecture (parachute + retrorockets, no sky crane) — InSight is a stationary lander, not a rover, so it could use the simpler legacy approach. Landed 2018-11-26 at 4.5°N, 135.6°E. Deployed SEIS seismometer (made the first Marsquake observations) and HP³ heat-flow probe (which jammed and never reached target depth). Final transmission 2022-12-15; NASA declared the mission over 2022-12-21 after two missed comm attempts confirmed the solar arrays could no longer sustain power."
+    },
+    "seismometer-deployed": {
+      "label": "SEISMOMETER DEPLOYED",
+      "note": "Robotic arm places SEIS instrument on the surface; its wind shield was added in February 2019."
+    },
+    "mission-end": {
+      "label": "MISSION END",
+      "note": "Final low-power transmission 2022-12-15. Solar panels too dust-covered to recharge."
+    }
+  },
   "vehicle_stage": "Centaur upper stage (Atlas V 401)"
 }

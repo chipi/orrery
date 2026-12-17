@@ -51,6 +51,11 @@ const LOCALES = [
   { code: 'sr-Cyrl', rtl: false, script: /[Ѐ-ӿ]/g },
 ];
 
+// Asserts lang/dir, nav/main presence, script characters and page errors, no layout: one project is enough.
+test.beforeEach(({ page: _page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'no layout asserted: one project');
+});
+
 for (const { code, rtl, script } of LOCALES) {
   test.describe(`i18n route sweep — ${code}`, () => {
     for (const route of ROUTES) {

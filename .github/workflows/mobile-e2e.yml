@@ -70,6 +70,10 @@ jobs:
       # bucket leaked back). This step alone is the size-regression gate.
       - name: Build mobile bundle (prune + downscale + size budget)
         run: npm run build:mobile
+        # CI's validate-data step gates this commit on these events (plan C1); schedule and
+        # workflow_dispatch have no paired CI run and keep the build's own pass.
+        env:
+          ORRERY_VALIDATE_DATA_GATED_BY_CI: ${{ contains(fromJSON('["pull_request","push","workflow_run"]'), github.event_name) && '1' || '' }}
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium

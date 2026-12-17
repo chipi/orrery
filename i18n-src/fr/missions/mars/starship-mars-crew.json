@@ -6,55 +6,39 @@
   "type": "RETOUR D'ÉCHANTILLONS EN ÉQUIPAGE · CONCEPT",
   "first": "Mission habitée aller-retour vers Mars proposée par SpaceX",
   "description": "L'architecture martienne à long terme de SpaceX, telle que décrite dans les présentations IAC d'Elon Musk en 2016, 2017 et 2024. Un vaisseau spatial décolle de la Terre entièrement ravitaillé en orbite terrestre basse via une flotte de vols de ravitaillement, effectue une injection trans-Mars et fait atterrir un équipage d'environ 10 personnes avec une cargaison et des équipements ISRU sur la surface martienne. Le propergol de retour (méthane + oxygène liquide) est fabriqué sur Mars à partir de CO₂ atmosphérique et de glace d'eau souterraine via le procédé Sabatier, permettant au même vaisseau spatial de décoller à nouveau, d'effectuer une injection trans-Terre et de ramener l'équipage. La durée de l'aller-retour dépend de la fenêtre de lancement et du séjour en surface ; le calendrier indicatif présenté ici est d'environ 2,5 ans en porte-à-porte (213 jours à l'aller, ~ 500 jours en surface, retour à la prochaine fenêtre favorable). L'architecture est conceptuelle - la date et les paramètres sont sujets à des révisions substantielles en attendant la maturation du Starship et la validation de l'ISRU. En février 2026, Musk a annoncé que le travail sur Mars commencerait dans cinq à sept ans environ ; la date de 2031 indiquée ici est antérieure à cette annonce, et aucune nouvelle date n’a été fixée.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "starship-launch": {
       "label": "LANCEMENT DE STARSHIP",
-      "note": "Un Starship avec équipage décolle de Boca Chica ou de Cap Canaveral.",
-      "type": "nominal"
+      "note": "Un Starship avec équipage décolle de Boca Chica ou de Cap Canaveral."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "REMPLISSAGE ORBITAL",
-      "note": "Rendez-vous de la flotte de ravitailleurs et transfert de propergol en LEO sur plusieurs vols.",
-      "type": "nominal"
+      "note": "Rendez-vous de la flotte de ravitailleurs et transfert de propergol en LEO sur plusieurs vols."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "ALLUMAGE TMI",
-      "note": "Injection trans-Mars à partir de l'état LEO, réservoirs entièrement remplis.",
-      "type": "nominal"
+      "note": "Injection trans-Mars à partir de l'état LEO, réservoirs entièrement remplis."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction à mi-parcours.",
-      "type": "nominal"
+      "note": "Première correction à mi-parcours."
     },
-    {
-      "met": 213,
+    "mars-landing": {
       "label": "ATTERRISSAGE SUR MARS",
-      "note": "Descente propulsée vers la surface de Mars — pas de parachutes, pas d'airbags, pas de grue céleste.",
-      "type": "info"
+      "note": "Descente propulsée vers la surface de Mars — pas de parachutes, pas d'airbags, pas de grue céleste."
     },
-    {
-      "met": 700,
+    "return-prop-complete": {
       "label": "ACCESSOIRE DE RETOUR COMPLÈTE",
-      "note": "L'usine ISRU a produit suffisamment de méthane + LOX pour le propergol aller-retour.",
-      "type": "info"
+      "note": "L'usine ISRU a produit suffisamment de méthane + LOX pour le propergol aller-retour."
     },
-    {
-      "met": 750,
+    "tei-burn": {
       "label": "ALLUMAGE TEI",
-      "note": "Injection trans-Terre – Le Starship décolle de la surface de Mars et allume ses moteurs pour la trajectoire de retour vers la Terre.",
-      "type": "nominal"
+      "note": "Injection trans-Terre – Le Starship décolle de la surface de Mars et allume ses moteurs pour la trajectoire de retour vers la Terre."
     },
-    {
-      "met": 950,
+    "earth-arrival": {
       "label": "ARRIVÉE SUR TERRE",
-      "note": "Entrée atmosphérique. Mission terminée.",
-      "type": "info"
+      "note": "Entrée atmosphérique. Mission terminée."
     }
-  ],
+  },
   "vehicle_stage": "étage supérieur Starship"
 }

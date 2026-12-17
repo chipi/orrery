@@ -10,30 +10,22 @@
   "type": "ORBITA TERRESTRE CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo essere umano nello spazio; primo volo orbitale con equipaggio",
   "description": "Il volo di 108 minuti, con una sola orbita, di Jurij Gagarin — il primo volo spaziale con equipaggio della storia e il primo essere umano a orbitare attorno alla Terra. Lanciato il 1961-04-12 alle 06:07 UTC da Bajkonur su un vettore Vostok-K (8K72K); orbita 169 × 327 km, inclinazione 65°. Il modulo di discesa sferico espulse Gagarin a circa 7 km di quota (un fatto che l'URSS nascose per anni per rivendicare un atterraggio con equipaggio completo secondo le regole della FAI). Gagarin si paracadutò a Smelovka, Saratov Oblast; la capsula atterrò separatamente ed è esposta al museo RKK Energia a Korolëv, in Russia. Il volo concluse il decennio di lavoro sui missili e satelliti di Korolëv e innescò il programma statunitense di voli spaziali con equipaggio + l'impegno di Kennedy per la Luna sei settimane dopo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Vostok-K da Bajkonur, sito 1 (rampa Gagarin), 1961-04-12 06:07 UTC. Gagarin: «Pojechali!» (Andiamo!)",
-      "type": "nominal"
+      "note": "Vostok-K da Bajkonur, sito 1 (rampa Gagarin), 1961-04-12 06:07 UTC. Gagarin: «Pojechali!» (Andiamo!)"
     },
-    {
-      "met": 0.0001,
+    "orbit-insert": {
       "label": "INSERIMENTO IN ORBITA",
-      "note": "Singola orbita a 169 × 327 km, inclinazione di 65°.",
-      "type": "nominal"
+      "note": "Singola orbita a 181 × 327 km, con inclinazione di 65°."
     },
-    {
-      "met": 0.063,
+    "retrofire": {
       "label": "ACCENSIONE DEI RETRORAZZI",
-      "note": "Il retrorazzo TDU-1 si accende per l'uscita dall'orbita. Il sistema di separazione del modulo di servizio si guasta in parte — le cinghie si sganciano in ritardo e la capsula rotola su sé stessa per ~10 min.",
-      "type": "warning"
+      "note": "Il retrorazzo TDU-1 si accende per l'uscita dall'orbita. Il sistema di separazione del modulo di servizio si guasta in parte — le cinghie si sganciano in ritardo e la capsula rotola su sé stessa per ~10 min."
     },
-    {
-      "met": 0.071,
+    "crew-eject": {
       "label": "EIEZIONE DEL COSMONAUTA",
-      "note": "Gagarin si è eiettato dal modulo di discesa a ~7 km di quota; è sceso con il paracadute a Smelovka, nell'oblast di Saratov. La capsula è atterrata separatamente.",
-      "type": "info"
+      "note": "Gagarin si è eiettato dal modulo di discesa a ~7 km di quota; è sceso con il paracadute a Smelovka, nell'oblast di Saratov. La capsula è atterrata separatamente."
     }
-  ]
+  }
 }

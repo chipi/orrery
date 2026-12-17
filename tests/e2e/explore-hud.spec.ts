@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { waitForHydration } from './_helpers/hydration';
 import { openScalePanel } from './_helpers/scale-panel';
+import { cameraAtRest } from './_helpers/explore-walk';
 
 /**
  * UXD-021, slice C3 (HUD fixes). One scale-bar rule: a bar of constant pixel width (120 px, 64 px
@@ -607,7 +608,7 @@ test.describe('/explore Reset slot: always drawn, at all eight scales', () => {
           'true',
           { timeout: 75_000 },
         );
-        await page.waitForTimeout(2_500); // the cross-out dolly
+        await cameraAtRest(page); // the cross-out dolly
       };
       // One RESET VIEW per scale: the HUD row's at the solar system (A5), the navigator's at the
       // other seven.

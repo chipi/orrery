@@ -6,25 +6,19 @@
   "type": "AARDOBSERVATIE MET C-BAND-RADAR · ACTIEF",
   "first": "Europa's Copernicus-radarsatelliet die het Sentinel-1-paar herstelde, bij de terugkeer van de Vega C in de vlucht",
   "description": "Sentinel-1C, de derde Copernicus-radarsatelliet Sentinel-1, verliet Kourou op een Vega C (vlucht VV25) op 5 december 2024 om 21:20 UTC. Het was de terugkeer van de raket in de vlucht: de vorige Vega C-vlucht, in december 2022, mislukte door een probleem met de straalpijp van de Zefiro-40-motor, en vuurproeven in mei en oktober 2024 bevestigden de oplossing. Ongeveer 104 minuten na de lancering scheidde de satelliet in een zonsynchrone baan op 693 km, en ESA kreeg acht minuten later contact. De C-bandradar kijkt dwars door wolken en duisternis. Hij maakte zijn eerste beelden 57 uur na de lancering, van Spitsbergen, en ging over naar de inbedrijfstelling. Bij de lancering voegde hij zich bij Sentinel-1A en nam hij de plaats in van Sentinel-1B, waarvan de missie in augustus 2022 eindigde.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Vega C VV25 vanaf Kourou, 5 december 2024, 21:20 UTC; terugkeer van de Vega C in de vlucht.",
-      "type": "nominal"
+      "note": "Vega C VV25 vanaf Kourou, 5 december 2024, 21:20 UTC; terugkeer van de Vega C in de vlucht."
     },
-    {
-      "met": 0.0722,
+    "separation": {
       "label": "SENTINEL-1C SCHEIDT",
-      "note": "Ongeveer 104 min na de lancering, in een zonsynchrone baan op 693 km; eerste contact 8 min later.",
-      "type": "nominal"
+      "note": "Ongeveer 104 min na de lancering, in een zonsynchrone baan op 693 km; eerste contact 8 min later."
     },
-    {
-      "met": 2.375,
+    "arrival": {
       "label": "EERSTE RADARBEELD",
-      "note": "57 u na de lancering, van Spitsbergen; de inbedrijfstelling volgde.",
-      "type": "nominal"
+      "note": "57 u na de lancering, van Spitsbergen; de inbedrijfstelling volgde."
     }
-  ],
+  },
   "vehicle_stage": "bovenste trap AVUM+ van de Vega C"
 }

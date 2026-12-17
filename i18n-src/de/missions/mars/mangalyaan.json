@@ -6,59 +6,47 @@
   "type": "ORBITER · GEFLOGEN",
   "first": "Erste asiatische Marsmission; erster Marserfolg beim ersten Versuch",
   "description": "ISROs Mars Orbiter Mission kostete 74 Millionen Dollar — weniger als das Budget des Films Gravity (100 Millionen Dollar) und ein Bruchteil von NASAs MAVEN (671 Millionen Dollar), das zwei Tage früher ankam. In 18 Monaten als Technologie-Demonstrator entwickelt, erreichte Mangalyaan jedes Ziel: Trans-Mars-Injektion, Tiefraum-Navigation, Einschwenken in die Marsumlaufbahn und 8 Jahre wissenschaftliche Ausbeute. Indien wurde die vierte Weltraumagentur am Mars und die erste, die beim ersten Versuch Erfolg hatte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "PSLV-XL (C25) von Sriharikota — ein relativ kleiner Träger mit erforderlicher Umlaufbahn-Erhöhungsschleife.",
-      "type": "nominal"
+      "note": "PSLV-XL (C25) von Sriharikota — ein relativ kleiner Träger mit erforderlicher Umlaufbahn-Erhöhungsschleife."
     },
-    {
-      "met": 1,
+    "perigee-burn-1": {
       "label": "PERIGÄUM-ZÜNDUNG 1",
-      "note": "Erste von sechs Erdorbitzündungen zur Erhöhung vor der Trans-Mars-Injektion.",
-      "type": "nominal"
+      "note": "Erste von sechs Erdorbitzündungen zur Erhöhung vor der Trans-Mars-Injektion."
     },
-    {
-      "met": 25.43,
+    "tli-or-tmi": {
       "label": "TRANS-MARS-INJEKTION",
-      "note": "Letzte Perigäumzündung setzt Raumfahrzeug auf Marskurs.",
-      "type": "nominal"
+      "note": "Letzte Perigäumzündung setzt Raumfahrzeug auf Marskurs."
     },
-    {
-      "met": 324,
-      "label": "EINSCHWENKEN IN DIE MARSUMLAUFBAHN",
-      "note": "Liquid Apogee Motor zündet nach ~10 Monaten Ruhezustand — 24 Minuten Brenndauer für Orbiteinfang.",
-      "type": "nominal"
-    },
-    {
-      "met": 3300,
-      "label": "MISSIONENDE",
-      "note": "Kontaktverlust 2022-04, nachdem der Treibstoff erschöpft und die Batterie in langen Finsternissen unter die sichere Grenze entladen war (ISRO).",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "vierte Stufe PS4 der PSLV",
-  "flight_events": [
-    {
-      "met": 50,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Erste Flugkorrektur nach dem Einschuss Richtung Mars."
     },
-    {
-      "met": 97.62,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 150,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 250,
+    "tcm-4": {
       "label": "TCM-4 — letzte Zündung vor dem Einschwenken in die Marsumlaufbahn",
       "description": "Letzte Anflugausrichtung vor dem Einschwenken in die Marsumlaufbahn."
+    },
+    "arrival": {
+      "label": "EINSCHWENKEN IN DIE MARSUMLAUFBAHN",
+      "note": "Liquid Apogee Motor zündet nach ~10 Monaten Ruhezustand — 24 Minuten Brenndauer für Orbiteinfang."
+    },
+    "mission-end": {
+      "label": "MISSIONENDE",
+      "note": "Kontaktverlust 2022-04, nachdem der Treibstoff erschöpft und die Batterie in langen Finsternissen unter die sichere Grenze entladen war (ISRO)."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken in die Umlaufbahn um Mars",
+      "description": "Eine 24-minütige Zündung des Haupttriebwerks brachte Mangalyaan in eine stark elliptische Umlaufbahn von 421,7 × 76.994 km. Die Mission war für 6 Monate ausgelegt, war aber etwa 8 Jahre am Mars im Einsatz, bevor der Kontakt 2022 abbrach."
     }
-  ]
+  },
+  "vehicle_stage": "vierte Stufe PS4 der PSLV"
 }

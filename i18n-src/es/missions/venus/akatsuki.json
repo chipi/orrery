@@ -6,55 +6,51 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Se recuperó tras permanecer 5 años en espera en órbita solar y alcanzó la órbita de Venus en un intento de reserva; el único orbitador de Venus activo en sus últimos años de operación",
   "description": "Akatsuki —«amanecer»— fue la primera misión de Japón a Venus. Lanzada el 2010-05-20 desde Tanegashima en un H-IIA 202, junto con el demostrador de vela solar IKAROS. La inserción orbital en Venus prevista para el 2010-12-07 falló cuando depósitos de sal bloquearon una válvula de retención entre el depósito de helio presurizante y el de combustible; el motor, falto de combustible, funcionó con exceso de oxidante y se sobrecalentó, y la sonda entró en modo seguro unos 152 segundos después de iniciado el encendido. JAXA mantuvo viva la nave en órbita solar durante cinco años, con doce maniobras de corrección, hasta la siguiente ventana de encuentro con Venus. El 2015-12-07, un encendido de 1228 segundos con cuatro propulsores de control de actitud —nunca diseñados para la inserción orbital— colocó a Akatsuki en una órbita muy elíptica de 400 × 440 000 km con una inclinación de 3°. Uno de los salvamentos de misión más dramáticos de la historia de los vuelos espaciales. Se perdió el contacto en 2024; JAXA dio por concluidas las operaciones el 2025-09-18.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "H-IIA 202 desde Tanegashima, junto con la vela solar IKAROS.",
-      "type": "nominal"
+      "note": "H-IIA 202 desde Tanegashima, junto con la vela solar IKAROS."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria."
     },
-    {
-      "met": 201,
-      "label": "FALLO VOI-1",
-      "note": "2010-12-07. Anomalía de aceleración del OME a los 152 s del encendido; la sonda sigue de largo hacia la órbita solar.",
-      "type": "warning"
-    },
-    {
-      "met": 1000,
-      "label": "RETENCIÓN EN ÓRBITA SOLAR",
-      "note": "12 maniobras durante 5 años para mantener una trayectoria de reencuentro con Venus.",
-      "type": "info"
-    },
-    {
-      "met": 2027,
-      "label": "VOI-R2 EXITOSA",
-      "note": "2015-12-07. Encendido de 1228 s de los propulsores RCS hacia una órbita de 400 × 440 000 km, 3°.",
-      "type": "info"
-    },
-    {
-      "met": 2200,
-      "label": "OPERACIONES CIENTÍFICAS",
-      "note": "Seguimiento de características nubosas en UV/IR; estudios de la super-rotación; ondas de gravedad en forma de arco por encima de Aphrodite Terra. Pérdida de contacto en 2024; operaciones declaradas completas el 2025-09-18.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "segunda etapa del H-IIA 202",
-  "flight_events": [
-    {
-      "met": 120,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 195,
+    "tcm-3": {
       "label": "TCM-3 — última antes de la inserción en órbita de Venus",
       "description": "Último retoque antes de la llegada."
+    },
+    "arrival-1": {
+      "label": "FALLO VOI-1",
+      "note": "2010-12-07. Anomalía de aceleración del OME a los 152 s del encendido; la sonda sigue de largo hacia la órbita solar."
+    },
+    "phasing": {
+      "label": "RETENCIÓN EN ÓRBITA SOLAR",
+      "note": "12 maniobras durante 5 años para mantener una trayectoria de reencuentro con Venus."
+    },
+    "arrival-2": {
+      "label": "VOI-R2 EXITOSA",
+      "note": "2015-12-07. Encendido de 1228 s de los propulsores RCS hacia una órbita de 400 × 440 000 km, 3°."
+    },
+    "science-operations": {
+      "label": "OPERACIONES CIENTÍFICAS",
+      "note": "Seguimiento de características nubosas en UV/IR; estudios de la super-rotación; ondas de gravedad en forma de arco por encima de Aphrodite Terra. Pérdida de contacto en 2024; operaciones declaradas completas el 2025-09-18."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-Venus",
+      "description": "La segunda etapa del H-IIA sitúa a Akatsuki en una transferencia directa de 6 meses hacia Venus. El motor de maniobra orbital (OME) se reservó para la inserción orbital en Venus (VOI) prevista."
+    },
+    "anomaly": {
+      "label": "Fallo de la VOI-1: válvula de retención de helio bloqueada por sal",
+      "description": "Unos 152 segundos después del inicio del encendido de VOI previsto de 720 segundos, la sonda entró en modo seguro: depósitos de sal habían bloqueado una válvula de retención situada entre el tanque de helio presurizante y el tanque de combustible, y el motor de maniobra orbital, privado de combustible, funcionó con exceso de oxidante y se sobrecalentó. Akatsuki pasó de largo junto a Venus y quedó en órbita solar. Plan de recuperación: mantener la nave operativa en órbita solar hasta la siguiente ventana de encuentro con Venus (2015 o 2016) e intentar después una nueva VOI utilizando los propulsores de control de actitud."
+    },
+    "edl-or-oi": {
+      "label": "Inserción orbital en Venus: recuperación con el RCS",
+      "description": "El encendido de 1228 segundos, realizado con cuatro propulsores de control de actitud (dimensionados originalmente para unos 50 m/s de delta-v; generaron 244 m/s), situó a Akatsuki en una órbita muy elíptica de 400 × 440 000 km, prógrada y con una inclinación de 3°. La JAXA confirmó el éxito de la VOI-R2 al día siguiente. La recuperación es una de las salvaciones de misiones más espectaculares de la historia de la exploración espacial. Akatsuki cartografió los rasgos nubosos de Venus en ultravioleta e infrarrojo, confirmó ondas de gravedad con forma de arco sobre Aphrodite Terra y realizó un seguimiento continuo de la superrotación atmosférica hasta que se perdió el contacto en 2024. La JAXA declaró finalizadas las operaciones el 18 de septiembre de 2025."
     }
-  ]
+  },
+  "vehicle_stage": "segunda etapa del H-IIA 202"
 }

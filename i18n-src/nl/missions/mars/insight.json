@@ -6,60 +6,47 @@
   "type": "LANDER · GEVLOGEN",
   "first": "Eerste die marsbevingen detecteerde; eerste interplanetaire lancering vanaf de westkust van de VS",
   "description": "InSight gaf Mars zijn eerste stethoscoop. Zijn seismometer, ingezet door een robotarm op het regoliet, registreerde meer dan 1.300 marsbevingen — waaronder een magnitude 5 in 2022, de grootste ooit gedetecteerd op een andere planeet. De gegevens onthulden de inwendige structuur van Mars: een gesmolten kern met een straal van 1.800 km, een dikke korst en verrassende mantellagen. Het 'mol'-warmtestroomexperiment faalde toen het regoliet te samenhangend bleek voor zijn zelf-hamerend ontwerp. De missie eindigde toen stofophoping op zonnepanelen het vermogen onder de operationele drempel reduceerde.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 401 vanuit Vandenberg Air Force Base — eerste interplanetaire missie ooit gelanceerd vanaf de westkust van de VS.",
-      "type": "nominal"
+      "note": "Atlas V 401 vanuit Vandenberg Air Force Base — eerste interplanetaire missie ooit gelanceerd vanaf de westkust van de VS."
     },
-    {
-      "met": 22,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste tussenkoerscorrectie.",
-      "type": "nominal"
+      "note": "Eerste tussenkoerscorrectie."
     },
-    {
-      "met": 205,
-      "label": "EDL",
-      "note": "Atmosferische intrede, parachute en landing met raketten tijdens de eindafdaling op Elysium Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 205.01,
-      "label": "NEERKOMST",
-      "note": "Lander arriveert 2018-11-26 19:54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 228,
-      "label": "SEISMOMETER INGEZET",
-      "note": "Robotarm plaatst SEIS-instrument op het oppervlak; de windkap werd in februari 2019 toegevoegd.",
-      "type": "info"
-    },
-    {
-      "met": 1683,
-      "label": "MISSIE-EINDE",
-      "note": "Laatste transmissie met laag vermogen op 2022-12-15. Zonnepanelen te zeer met stof bedekt om op te laden.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 47.15,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 80,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 200,
-      "label": "TCM-4 — laatste brandstap voor de EDL",
+    "tcm-4": {
+      "label": "TCM-4 — laatste ontsteking voor de EDL",
       "description": "Scherpt de naderingsrichting aan op het EDL-doelgebied Elysium Planitia."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Atmosferische intrede, parachute en landing met raketten tijdens de eindafdaling op Elysium Planitia."
+    },
+    "edl-or-oi": {
+      "label": "NEERKOMST",
+      "note": "Lander arriveert 2018-11-26 19:54 UTC."
+    },
+    "seismometer-deployed": {
+      "label": "SEISMOMETER INGEZET",
+      "note": "Robotarm plaatst SEIS-instrument op het oppervlak; de windkap werd in februari 2019 toegevoegd."
+    },
+    "mission-end": {
+      "label": "MISSIE-EINDE",
+      "note": "Laatste transmissie met laag vermogen op 2022-12-15. Zonnepanelen te zeer met stof bedekt om op te laden."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "Ontsteking van de Centaur-bovenste trap brengt InSight + MarCO op een overgangsbaan van 6,5 maand naar Mars."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap (Atlas V 401)"
 }

@@ -6,60 +6,47 @@
   "type": "ORBITEUR · ATTERRISSEUR · RÉALISÉE",
   "first": "Premier atterrissage martien entièrement réussi ; première science de surface longue durée",
   "description": "La mission qui nous a offert notre premier regard prolongé sur la surface martienne. L'atterrisseur de Viking 1 a fonctionné pendant 6 ans et 4 mois à Chryse Planitia — menant des expériences de biologie conçues pour détecter la vie (résultats ambigus ; l'une d'elles a produit un signal positif encore débattu des décennies plus tard), mesurant la météo, transmettant des images panoramiques et analysant la composition du sol. Ensemble, les orbiteurs Viking ont cartographié 97 % de Mars avec une résolution d'environ 300 m et ont aidé à repérer des sites d'atterrissage pour des missions encore distantes de plusieurs décennies.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Titan IIIE-Centaur depuis Cap Canaveral LC-41.",
-      "type": "nominal"
+      "note": "Titan IIIE-Centaur depuis Cap Canaveral LC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Première correction de trajectoire.",
-      "type": "nominal"
+      "note": "Première correction de trajectoire."
     },
-    {
-      "met": 304,
-      "label": "INSERTION EN ORBITE MARTIENNE",
-      "note": "L'orbiteur s'insère en orbite martienne ; l'atterrisseur reste attaché pour un relevé du site.",
-      "type": "nominal"
-    },
-    {
-      "met": 334.87,
-      "label": "SÉPARATION DE L'ATTERRISSEUR",
-      "note": "L'atterrisseur se détache pour la descente vers Chryse Planitia.",
-      "type": "nominal"
-    },
-    {
-      "met": 335,
-      "label": "CONTACT",
-      "note": "L'atterrisseur se pose le 1976-07-20, exactement 7 ans après Apollo 11.",
-      "type": "nominal"
-    },
-    {
-      "met": 335.1,
-      "label": "PREMIER PANORAMA",
-      "note": "Premières images de la surface en haute résolution transmises.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur D-1T",
-  "flight_events": [
-    {
-      "met": 69.92,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 124.64,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — dernière avant l'insertion en orbite martienne",
       "description": "Affinage de la visée en phase d'approche."
+    },
+    "arrival": {
+      "label": "INSERTION EN ORBITE MARTIENNE",
+      "note": "L'orbiteur s'insère en orbite martienne ; l'atterrisseur reste attaché pour un relevé du site."
+    },
+    "lander-separation": {
+      "label": "SÉPARATION DE L'ATTERRISSEUR",
+      "note": "L'atterrisseur se détache pour la descente vers Chryse Planitia."
+    },
+    "edl-or-oi": {
+      "label": "CONTACT",
+      "note": "L'atterrisseur se pose le 1976-07-20, exactement 7 ans après Apollo 11."
+    },
+    "first-panorama": {
+      "label": "PREMIER PANORAMA",
+      "note": "Premières images de la surface en haute résolution transmises."
+    },
+    "tli-or-tmi": {
+      "label": "Injection trans-martienne",
+      "description": "L'allumage de l'étage supérieur Centaur envoie Viking 1 sur un transfert de 10 mois vers Mars."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur D-1T"
 }

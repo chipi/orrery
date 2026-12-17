@@ -10,30 +10,22 @@
   "type": "BEMANDE AARDBAAN · GEVLOGEN",
   "first": "Eerste mens in de ruimte; eerste bemande orbitale vlucht",
   "description": "Joeri Gagarins 108-minuten durende vlucht met één omloop — de eerste bemande ruimtevlucht in de geschiedenis en de eerste mens in een baan om de aarde. Gelanceerd op 12-04-1961 om 06:07 UTC vanaf Bajkonoer met een Vostok-K (8K72K); baan 169 × 327 km, inclinatie 65°. De bolvormige afdalingsmodule wierp Gagarin op ongeveer 7 km hoogte uit (een feit dat de USSR jarenlang verzweeg om volgens de FAI-regels aanspraak te kunnen maken op een volledige bemande landing). Gagarin parachuteerde naar Smelovka, Saratov Oblast; de capsule landde apart en is te zien in het RKK Energia Museum in Korolyov, Rusland. De vlucht bekroonde Koroljovs tienjarige werk aan raketten en satellieten en leidde tot het Amerikaanse bemande ruimtevaartprogramma + Kennedy's maanlandingsbelofte zes weken later.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Vostok-K vanaf Bajkonoer, platform 1 (Gagarin's Start), 1961-04-12 06:07 UTC. Gagarin: \"Pojechali!\" (Daar gaan we!)",
-      "type": "nominal"
+      "note": "Vostok-K vanaf Bajkonoer, platform 1 (Gagarin's Start), 1961-04-12 06:07 UTC. Gagarin: \"Pojechali!\" (Daar gaan we!)"
     },
-    {
-      "met": 0.0001,
+    "orbit-insert": {
       "label": "BAANINBRENGING",
-      "note": "Eén omloop in een baan van 169 × 327 km, inclinatie 65°.",
-      "type": "nominal"
+      "note": "Enkele baan op 181 × 327 km, inclinatie 65°."
     },
-    {
-      "met": 0.063,
+    "retrofire": {
       "label": "REMRAKETTEN",
-      "note": "TDU-1 retrorocket schiet af voor deorbitatie. Onttkoppelingssysteem van servicemodule faalt gedeeltelijk — spanners lossen laat los, capsule tuimelt ~10 min.",
-      "type": "warning"
+      "note": "TDU-1 retrorocket schiet af voor deorbitatie. Onttkoppelingssysteem van servicemodule faalt gedeeltelijk — spanners lossen laat los, capsule tuimelt ~10 min."
     },
-    {
-      "met": 0.071,
+    "crew-eject": {
       "label": "SCHIETSTOEL",
-      "note": "Gagarin werd uit de afdaalmodule geworpen op ~7 km hoogte; parachuteerde naar Smelovka, Saratov Oblast. Capsule landde apart.",
-      "type": "info"
+      "note": "Gagarin werd uit de afdaalmodule geworpen op ~7 km hoogte; parachuteerde naar Smelovka, Saratov Oblast. Capsule landde apart."
     }
-  ]
+  }
 }

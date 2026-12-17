@@ -6,53 +6,43 @@
   "type": "ORBITER · LANDER · ROVER · AKTIV",
   "first": "Erste Mission, der es gelang, Orbiter, Lander und Rover in einem einzigen Start zum Mars zu bringen",
   "description": "Chinas erste Mars-Mission war die erste, der in einem einzigen Start gelang, was zuvor nur die sowjetische Mars 3 1971 versucht hatte: Einschwenken in die Umlaufbahn, Eintritt in die Atmosphäre, sanfte Landung und Rover-Einsatz. Der Zhurong-Rover absolvierte 347 Sols (358 Erdtage) bei Utopia Planitia und legte dabei 1,9 km zurück, bevor er im Mai 2022 in den geplanten Winterschlaf überging; seitdem ist er nicht mehr aufgewacht (wahrscheinlich aufgrund der Staubansammlung auf den Solarpaneelen). Der Orbiter bleibt aktiv, kartiert den Planeten mit hoher Auflösung und dient als Relais für Fahrzeuge am Boden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Long March 5 von Wenchang – Chinas erster interplanetarer Start, auf einer Schwerlastrakete.",
-      "type": "nominal"
+      "note": "Long March 5 von Wenchang – Chinas erster interplanetarer Start, auf einer Schwerlastrakete."
     },
-    {
-      "met": 202,
-      "label": "EINSCHWENKEN IN DIE MARSUMLAUFBAHN",
-      "note": "Triebwerkszündung bringt die Raumsonde in die Marsumlaufbahn.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "ZHURONG-LANDUNG",
-      "note": "Lander/Rover landet auf Utopia Planitia 14.05.2021; Zhurong rollt von der Rampe 22.05.2021.",
-      "type": "nominal"
-    },
-    {
-      "met": 651,
-      "label": "Zhurong Winterschlaf",
-      "note": "Rover geht in den geplanten Ruhezustand 2022–05; Der Orbiter setzt seinen Betrieb fort.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Oberstufe YZ-1 der Long March 5",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Erste Nachkorrekturzündung nach dem Einschuss Richtung Mars."
     },
-    {
-      "met": 46.46,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 100,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — letzte Zündung vor dem Einschwenken in die Marsumlaufbahn",
       "description": "Letzte Anflugausrichtung für das Einschwenken in die Marsumlaufbahn."
+    },
+    "arrival": {
+      "label": "EINSCHWENKEN IN DIE MARSUMLAUFBAHN",
+      "note": "Triebwerkszündung bringt die Raumsonde in die Marsumlaufbahn."
+    },
+    "edl-or-oi": {
+      "label": "ZHURONG-LANDUNG",
+      "note": "Lander/Rover landet auf Utopia Planitia 14.05.2021; Zhurong rollt von der Rampe 22.05.2021."
+    },
+    "zhurong-hibernation": {
+      "label": "Zhurong Winterschlaf",
+      "note": "Rover geht in den geplanten Ruhezustand 2022–05; Der Orbiter setzt seinen Betrieb fort."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die Zündung der Oberstufe YZ-1 der Long March 5 versetzt Tianwen-1 auf eine siebenmonatige Transferflugbahn zum Mars."
     }
-  ]
+  },
+  "vehicle_stage": "Oberstufe YZ-1 der Long March 5"
 }

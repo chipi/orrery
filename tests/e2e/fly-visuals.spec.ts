@@ -57,6 +57,7 @@ async function canvasData(page: Page) {
     return {
       body: c.dataset.body2d ?? null,
       moon: c.dataset.moon2d ?? null,
+      flybys: c.dataset.flyby2d ?? null,
       scale: Number(c.dataset.scale2d),
       extent: Number(c.dataset.extent2d),
       w: c.width,
@@ -114,6 +115,54 @@ test.describe('/fly — 2D view draws and fits the destination', () => {
     await page.waitForTimeout(1500);
     const s = await canvasData(page);
     expect(s.extent * s.scale).toBeLessThanOrEqual(0.86 * (Math.min(s.w, s.h) / 2));
+  });
+});
+
+test.describe('/fly — 2D view draws the bodies a path flies past (B1)', () => {
+  test.describe.configure({ timeout: 90_000 });
+  test('Voyager 2 draws Jupiter, Saturn and Uranus besides Neptune', async ({ page, isMobile }) => {
+    await open2d(page, '/fly?mission=voyager-2', isMobile);
+    await expect
+      .poll(async () => (await canvasData(page)).flybys, { timeout: 15_000 })
+      .toBe('jupiter,saturn,uranus');
+    expect((await canvasData(page)).body).toBe('neptune');
+  });
+});
+
+test.describe('/fly — the CAPCOM wall numbers the events on its map and plan', () => {
+  test.describe.configure({ timeout: 90_000 });
+  // Voyager 2: a flight with no descent act, so a slow phone run cannot play into a full-frame film.
+  test('Voyager 2: every plan row numbered, the map marks them, UTC from the launch', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/fly?mission=voyager-2');
+    await expandFlyHud(page);
+    const skip = page.getByTestId('fly-opening-skip').first();
+    await skip.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
+    if (await skip.isVisible().catch(() => false)) await skip.click().catch(() => {});
+    if (isMobile)
+      await page
+        .locator('.fly-mtab')
+        .filter({ hasText: /^\s*CAP\s*$/ })
+        .first()
+        .click();
+    const wall = page.getByTestId('capcom-wall');
+    const rows = wall.locator('[data-testid="capcom-plan"] li');
+    await expect(rows.first()).toBeAttached({ timeout: 20_000 });
+    const ns = await rows.evaluateAll((els) => els.map((e) => Number(e.getAttribute('data-n'))));
+    expect(ns).toEqual(ns.map((_, i) => i + 1));
+    // The map's marks cover the numbers the film reaches, merged where they meet ("5–6"). A
+    // landscape phone shows the LED and the plan without the map (UXD-059 §6).
+    if (await wall.getByTestId('capcom-map').isVisible())
+      await expect
+        .poll(async () => (await wall.getByTestId('capcom-map').getAttribute('data-marks')) ?? '', {
+          timeout: 15_000,
+        })
+        .toMatch(/^1/);
+    // Voyager 2 launched 1977-08-20 14:29 UTC (the launch dataset's minute-precision entry).
+    await expect(wall.getByTestId('capcom-utc')).toHaveText(/^19\d\d-\d{2}-\d{2} \d{2}:\d{2}$/);
+    await expect(rows.first()).toContainText('08-20 14:29');
   });
 });
 

@@ -7,37 +7,27 @@
   "first": "Erstes Raumschiff im Orbit um einen Asteroiden (433 Eros, 2000) und erste sanfte Landung auf einem kleinen Himmelskörper (12.02.2001)",
   "dispatch": "NEAR Shoemaker flog zu Eros, weil niemand wirklich wusste, wie ein Asteroid aus der Nähe aussieht. Dort fand es eine Welt voller Krater vor, mit einer sattelförmigen Senke, bedeckt mit feinem Regolith, das in der Mikrogravitation nirgendwo hingehen konnte. Ein Jahr lang kartierte es jeden Rücken und Felsblock aus der Umlaufbahn, dann im Februar 2001 gingen die Flugleiter ein hohes Risiko ein: Sie senkten die Umlaufbahn des Raumschiffs fünfmal in zwei Wochen ab, verlangsamten es auf Schrittgeschwindigkeit und setzten es auf der Oberfläche ab. Es überlebte. Sechzehn weitere Tage lang sendete es von Eros — der erste Bote der Erde, der sich auf einem kleinen Himmelskörper zur Ruhe setzte.",
   "description": "NASA-Discovery-Programm-Mission, angeführt von der Johns Hopkins University APL. Gestartet am 17.02.1996, flog NEAR Shoemaker am Asteroiden 253 Mathilde (27.06.1997) vorbei, bevor ein Erd-Swing-by (23.01.1998) die Bahn der Sonde an die von Eros anpasste. Das Einschwenken in die Umlaufbahn um 433 Eros am 14.02.2000 eröffnete eine 12-Monats-Vermessung, die 160.000 Bilder und vollständige Spektral-, Zusammensetzungs- und Schwerefeldkarten des 34 × 11 × 11 km großen S-Typ-Körpers zurückbrachte. Am 12.02.2001 brachten vier Bremsmanöver das Raumschiff von etwa 26 km Höhe herunter; es setzte mit 1,9 m/s sanft kurz südlich des sattelförmigen Himeros auf (nahe 35,7°S), wobei Bilder bis auf etwa 120 m Höhe über der Oberfläche übertragen wurden. Das Raumschiff überlebte und sendete von der Oberfläche etwa 16 Tage lang.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START — DELTA II",
-      "note": "Cape Canaveral, 17.02.1996. Erste Discovery-Programm-Planetenmission.",
-      "type": "nominal"
+      "note": "Cape Canaveral, 17.02.1996. Erste Discovery-Programm-Planetenmission."
     },
-    {
-      "met": 496,
+    "flyby-1": {
       "label": "253 MATHILDE-VORBEIFLUG",
-      "note": "27.06.1997: 1.212 km Vorbeiflug des kohlenstoffreichen Asteroiden Mathilde; 500 Bilder.",
-      "type": "nominal"
+      "note": "27.06.1997: 1.212 km Vorbeiflug des kohlenstoffreichen Asteroiden Mathilde; 500 Bilder."
     },
-    {
-      "met": 706,
+    "flyby-2": {
       "label": "ERD-SCHWERKRAFTUNTERSTÜTZUNG",
-      "note": "23.01.1998: Vorbeiflug in 540 km Abstand stimmt die Bahn auf die von Eros ab.",
-      "type": "nominal"
+      "note": "23.01.1998: Vorbeiflug in 540 km Abstand stimmt die Bahn auf die von Eros ab."
     },
-    {
-      "met": 1458,
+    "edl-or-oi-1": {
       "label": "EINSCHWENKEN IN DIE EROS-UMLAUFBAHN",
-      "note": "14.02.2000: erstes Raumschiff im Orbit um einen Asteroiden; 12 Monate Orbitalwissenschaft.",
-      "type": "nominal"
+      "note": "14.02.2000: erstes Raumschiff im Orbit um einen Asteroiden; 12 Monate Orbitalwissenschaft."
     },
-    {
-      "met": 1822,
+    "edl-or-oi-2": {
       "label": "EROS-LANDUNG — EDL",
-      "note": "2001-02-12: Aufsetzen mit 1,9 m/s — erste sanfte Landung auf einem Kleinkörper überhaupt.",
-      "type": "nominal"
+      "note": "2001-02-12: Aufsetzen mit 1,9 m/s — erste sanfte Landung auf einem Kleinkörper überhaupt."
     }
-  ],
+  },
   "vehicle_stage": "dritte Stufe der Delta II 7925-8"
 }

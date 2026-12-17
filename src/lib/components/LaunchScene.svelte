@@ -12,6 +12,7 @@
 -->
 <script lang="ts">
   import { onMount, onDestroy, untrack } from 'svelte';
+  import { MediaQuery } from 'svelte/reactivity';
   import { base } from '$app/paths';
   import { streamedUrl } from '$lib/asset-url';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
@@ -83,7 +84,7 @@
     type InjectionBurnParams,
   } from '$lib/physics/transfer/injection-burn';
   import { formatAscentClock } from '$lib/orbital/ascent-clock';
-  import { buildPlanBeats } from '$lib/orbital/flight-plan-beats';
+  import { buildPlanBeats, withoutOwnBeats } from '$lib/orbital/flight-plan-beats';
   import { SHED_EVENTS } from '$lib/orbital/launch-shed-events';
   import { advanceMissionT, launchCoastWarp, toSceneT } from '$lib/orbital/launch-coast-warp';
   import * as m from '$lib/paraglide/messages';
@@ -125,6 +126,8 @@
     /** The post-SECO injection burn (RFC-034 §3.1); null when the mission has no
      *  kick/upper injection stage — the beat is then absent. */
     injectionBurn?: InjectionBurnParams | null;
+    /** The flight's events: a sourced one replaces the profile's beat of the same name. */
+    events?: readonly { id?: string; source?: string }[];
   }
 
   interface Props {
@@ -301,13 +304,16 @@
   // spacecraft separation when the mission leaves orbit.
   // (One source with the markers on /fly's play bar: $lib/orbital/flight-plan-beats.)
   const planBeats = $derived(
-    buildPlanBeats(
-      summary,
-      injection,
-      separationDelayS,
-      landings,
-      SHED_EVENTS[profile.id],
-      directBurnEndT,
+    withoutOwnBeats(
+      buildPlanBeats(
+        summary,
+        injection,
+        separationDelayS,
+        landings,
+        SHED_EVENTS[profile.id],
+        directBurnEndT,
+      ),
+      mission.events ?? [],
     ),
   );
   /** The inset shows the first landing (Falcon Heavy's two side boosters are one entry). */
@@ -541,6 +547,11 @@
   const speedKmh = $derived(Math.round(hud.velKms * 3600));
   const dossierOpen = $derived(!warping); // keep the mission panel up through the whole launch
   /** The separation beat playing: a clean frame (flight-beats.ts). */
+  // A phone under /fly's shared clock has no HUD toggle here (.external hides it), and the full
+  // HUD is laid out for a desktop: entered with the page's panels open (scrubbed back from the
+  // cruise), it stacked the dossier, telemetry and flight plan on each other. It keeps the
+  // compact set, as the descent does.
+  const phone = new MediaQuery('(hover: none), (pointer: coarse), (max-width: 640px)', false);
   const sepBeatLive = $derived(
     !!separationCaption &&
       t >= separationCaption.atS &&
@@ -881,7 +892,7 @@
 
 <div
   class="launch"
-  class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive}
+  class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive || (externalClock && phone.current)}
   class:return-clean={returnOn}
   class:external={externalClock}
   data-testid="launch-scene"

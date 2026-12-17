@@ -8,31 +8,22 @@ For the architectural decisions behind v2 (manifest model, vision provider abstr
 
 ---
 
-## Prerequisite: `ANTHROPIC_API_KEY` (one-time setup)
+## Prerequisite: the gateway key (one-time setup)
 
-v2 calls the Anthropic Vision API directly (Claude Sonnet 4.6). **Anthropic recently announced that API calls are NOT covered by Claude Code subscriptions** — v2 needs its own paid API key.
+v2 calls the Anthropic Messages API with images, through the homelab LiteLLM gateway
+(operator, 2026-12-15): all of orrery's Claude use runs on the budgeted `orrery-automation`
+key ($50 / 30 days, every call traced in Langfuse), never a direct Anthropic key.
 
-**Local setup** (one-time, on Marko's machine):
+1. The key lives in `~/.config/orrery/litellm.env` (mode 600, minted by the homelab session;
+   homelab `docs/recipes/agent-access.md`). It sets `ANTHROPIC_API_KEY` (the virtual key) and
+   `ANTHROPIC_BASE_URL` (the gateway).
+2. `scripts/lib/gateway-env.mjs` loads that file over the shell and any `.env`; the scorer
+   (through `scripts/lib/load-env.ts`), the link judge and the translators import it.
+3. The key allows only the aliases `claude-auto-sonnet` (the scorer) and `claude-auto-haiku`
+   (the link judge); an Anthropic model id answers 403.
 
-1. Get an API key at <https://console.anthropic.com/settings/keys>.
-2. **Preferred — `.env` in the repo root** (gitignored, auto-loaded by every script that needs secrets via Node ≥ 20.6's `process.loadEnvFile`):
-   ```
-   ANTHROPIC_API_KEY=sk-ant-...
-   ```
-   `.env.example` at the repo root documents every supported key. Copy it to `.env` and fill in.
-3. Or, equivalently, export in `~/.zshrc`:
-   ```bash
-   export ANTHROPIC_API_KEY="sk-ant-..."
-   ```
-4. Verify: `node -e 'console.log(process.env.ANTHROPIC_API_KEY?.slice(0,10))'` should print the key prefix.
-
-The ambient shell environment wins where both are set — `.env` only fills holes. This avoids the surprise where `~/.zshrc` exports it but a fresh non-login shell (e.g. agent subshells, container shells) doesn't see it. With `.env` present, every TS script that calls `process.loadEnvFile('.env')` at boot picks the key up consistently.
-
-**GitHub Actions setup** (one-time, for CI builds that need to re-score):
-
-1. Go to <https://github.com/chipi/orrery/settings/secrets/actions>.
-2. Add a new repository secret: `ANTHROPIC_API_KEY` = `sk-ant-...`.
-3. The audio-pipeline workflow (PRD-016 / RFC-019) already uses an `ANTHROPIC_API_KEY` secret for translations — same key works for both pipelines (Anthropic billing is per-account, not per-product).
+**CI:** none. The gateway is reachable only on the tailnet, and a gateway key must not go into
+this public repo's Actions; scoring runs locally.
 
 **Without the key:** v2 scoring fails with HTTP 401. The build does NOT fail closed (per RFC-022 §10) — the pipeline logs the auth error, marks affected images as `failed: true` in the cache, and continues. Frontend reads what the manifest already has from previous successful runs.
 

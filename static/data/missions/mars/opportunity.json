@@ -77,52 +77,74 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Delta II 7925H",
-        "description": "Cape Canaveral LC-17B, 2003-07-07. Second of the twin Mars Exploration Rovers. Flew on the heavier Delta II 7925H (Heavy) variant to compensate for the slightly later launch and a higher-energy injection requirement. Designed for 90 sols. Would operate for 5,111 sols."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-Mars injection",
-        "description": "PAM-D solid upper-stage burn sends Opportunity on a 6.6-month Type-I transfer, three weeks behind its twin Spirit."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 12,
-        "type": "tcm",
-        "label": "TCM-1",
-        "description": "First mid-course correction."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 70,
-        "type": "tcm",
-        "label": "TCM-2",
-        "description": "Mid-cruise refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 160,
-        "type": "tcm",
-        "label": "TCM-3",
-        "description": "Approach trim toward Meridiani Planum target ellipse."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-4",
         "met_days": 195,
-        "type": "tcm",
-        "label": "TCM-4 — final pre-EDL",
-        "description": "Final trim before the atmospheric entry interface."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 202,
-        "type": "arrival",
-        "label": "Mars approach + cruise-stage separation",
-        "description": "2004-01-25. Cruise stage jettisoned; backshell + heat shield + lander entered the atmosphere at 5.5 km/s."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 202.005,
-        "type": "edl_or_oi",
-        "label": "Mars EDL — airbag landing in Meridiani Planum",
-        "description": "Bounced 26 times across the hematite-rich plains of Meridiani Planum and rolled into a 22-m diameter crater — Eagle Crater — by sheer luck. The first close-up images showed bedrock exposing in the crater walls, geology a rover could read without driving anywhere. Found jarosite and \"blueberry\" hematite concretions, the strongest mineral evidence to that point of standing liquid water on early Mars. Traversed 45.16 km over 14+ years — a record until Perseverance passed it in October 2026. Final transmission 2018-06-10 during a planet-wide dust storm; NASA declared end-of-mission 2019-02-13."
+        "time_precision": "minute",
+        "kind": "edl_or_oi",
+        "severity": "info"
+      },
+      {
+        "id": "final-transmission",
+        "met_days": 5452,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "mission-end",
+        "met_days": 5700,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
       }
     ],
     "interplanetary_profile": {

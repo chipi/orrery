@@ -7,61 +7,47 @@
   "first": "Detenne il record di percorrenza su Marte (45,16 km) finché Perseverance non lo superò a ottobre 2026; 14 anni di attività sulla superficie contro una missione progettata per 90 sol",
   "dispatch": "Opportunity ha percorso una maratona su un altro pianeta. Gemello di Spirit, atterrato nel 2004 per una missione di novanta giorni, ha funzionato per quattordici anni e ha percorso più di quarantacinque chilometri — la distanza maggiore mai coperta da un veicolo su qualsiasi mondo, finché Perseverance non la superò nell'ottobre 2026. È arrivato, per fortuna, in un piccolo cratere le cui pareti mostravano esattamente la roccia depositata dall'acqua che era stato inviato a cercare, e poi ha semplicemente continuato, da cratere a cratere, leggendo l'antica storia dell'acqua su Marte chilometro dopo chilometro. Una tempesta di polvere su scala planetaria lo ha infine ridotto al silenzio nel 2018.",
   "description": "Opportunity (MER-B) ha centrato il jackpot planetario — il suo lander avvolto in un bozzolo di airbag è rimbalzato 26 volte su Meridiani Planum ed è rotolato in un cratere di 22 m (Eagle) per pura fortuna, circondato da roccia affiorante che un rover poteva leggere senza spostarsi. Le prime immagini mostravano jarosite e concrezioni di ematite a «mirtillo», la più forte evidenza minerale fino a quel momento di acqua liquida stagnante sul Marte primordiale. In 14 anni e 138 giorni (5.111 sol) Opportunity ha percorso 45,16 km — il record di maratona dei rover marziani, rimasto tale finché Perseverance non lo superò nell'ottobre 2026 — visitando i crateri Endurance, Victoria ed Endeavour. Una tempesta di polvere globale nel giugno 2018 ha bloccato la luce solare ai suoi pannelli solari; l'ultima trasmissione risale al 2018-06-10, e la NASA ha dichiarato la fine della missione il 2019-02-13.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Delta II 7925H Heavy da Cape Canaveral LC-17B.",
-      "type": "nominal"
+      "note": "Delta II 7925H Heavy da Cape Canaveral LC-17B."
     },
-    {
-      "met": 12,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primo cambio di rotta intermedio.",
-      "type": "nominal"
+      "note": "Primo cambio di rotta intermedio."
     },
-    {
-      "met": 195,
-      "label": "TCM-4",
-      "note": "Assetto finale pre-EDL.",
-      "type": "nominal"
-    },
-    {
-      "met": 202,
-      "label": "EDL",
-      "note": "Scudo termico, paracadute, retrorazzi, airbag.",
-      "type": "info"
-    },
-    {
-      "met": 202.01,
-      "label": "ATTERRAGGIO — NEL CRATERE EAGLE",
-      "note": "Ha rimbalzato 26 volte. È rotolato per caso in un cratere di 22 m, circondato da roccia affiorante.",
-      "type": "info"
-    },
-    {
-      "met": 5452,
-      "label": "ULTIMA TRASMISSIONE",
-      "note": "2018-06-10. Tempesta di polvere globale riduce l'energia solare.",
-      "type": "warning"
-    },
-    {
-      "met": 5700,
-      "label": "FINE DELLA MISSIONE",
-      "note": "La NASA dichiara la fine della missione il 2019-02-13. 45,16 km percorsi.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "stadio superiore a propellente solido Star 48B PAM-D",
-  "flight_events": [
-    {
-      "met": 70,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 160,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Ritocco di avvicinamento verso l'ellisse bersaglio di Meridiani Planum."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Assetto finale pre-EDL."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Scudo termico, paracadute, retrorazzi, airbag."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRAGGIO — NEL CRATERE EAGLE",
+      "note": "Ha rimbalzato 26 volte. È rotolato per caso in un cratere di 22 m, circondato da roccia affiorante."
+    },
+    "final-transmission": {
+      "label": "ULTIMA TRASMISSIONE",
+      "note": "2018-06-10. Tempesta di polvere globale riduce l'energia solare."
+    },
+    "mission-end": {
+      "label": "FINE DELLA MISSIONE",
+      "note": "La NASA dichiara la fine della missione il 2019-02-13. 45,16 km percorsi."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione dello stadio superiore a propulsione solida PAM-D invia Opportunity su un trasferimento di Tipo I della durata di 6,6 mesi, con tre settimane di ritardo rispetto al suo gemello Spirit."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore a propellente solido Star 48B PAM-D"
 }

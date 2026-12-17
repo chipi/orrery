@@ -6,30 +6,22 @@
   "type": "NAVETTA CON EQUIPAGGIO · SENZA EQUIPAGGIO · COMPLETATA",
   "first": "Il primo test orbitale Shenzhou della Cina — ha aperto il sentiero verso il volo spaziale con equipaggio della RPC",
   "description": "Primo volo del programma di veicoli spaziali con equipaggio Shenzhou. Lanciato il 1999-11-19 alle 22:30 UTC da Jiuquan nel volo inaugurale del Long March 2F (CZ-2F) abilitato al trasporto umano. La capsula ha completato 14 orbite a 195 × 315 km, con inclinazione di 42,6°, ed è rientrata atterrando nella steppa della Mongolia Interna il 1999-11-20 alle 19:41 UTC. Trasportava un carico utile fittizio e circa 100 kg di semi esposti all'ambiente spaziale. Ha segnato l'impegno della Cina a seguire URSS e USA verso il volo spaziale umano indipendente; dopo altre tre prove senza equipaggio ha portato allo Shenzhou 5 (2003) con Yang Liwei.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Primo volo del Long March 2F da Jiuquan LA-4 il 1999-11-19 alle 22:30 UTC.",
-      "type": "nominal"
+      "note": "Primo volo del Long March 2F da Jiuquan LA-4 il 1999-11-19 alle 22:30 UTC."
     },
-    {
-      "met": 0.001,
+    "orbit": {
       "label": "ORBITA",
-      "note": "Volo di 14 orbite a 195 × 315 km, inclinazione di 42,6°.",
-      "type": "nominal"
+      "note": "Volo di 14 orbite a 195 × 315 km, inclinazione di 42,6°."
     },
-    {
-      "met": 0.875,
+    "de-orbit": {
       "label": "DE-ORBITA",
-      "note": "Sparo retrorazzi del modulo di servizio sull'Africa.",
-      "type": "nominal"
+      "note": "Accensione retrorazzi del modulo di servizio, comandata dalla nave di tracciamento Yuan Wang 3 al largo della Namibia."
     },
-    {
-      "met": 0.882,
+    "recovery": {
       "label": "RECUPERO",
-      "note": "La capsula è atterrata nel Dorbod Banner, in Mongolia Interna, il 1999-11-20 alle 19:41 UTC.",
-      "type": "nominal"
+      "note": "La capsula è atterrata nel Dorbod Banner, in Mongolia Interna, il 1999-11-20 alle 19:41 UTC."
     }
-  ]
+  }
 }

@@ -11,24 +11,18 @@
   "first": "Prima passeggiata spaziale americana (Ed White)",
   "dispatch": "Gemini 4 è ricordata per una sola fotografia: Ed White, collegato alla navicella da un cordone ombelicale dorato, che fluttua sopra una Terra blu con una pistola di manovra in mano — il primo americano a camminare nello spazio. Il momento fu così esaltante che, quando dopo venti minuti il Controllo Missione gli ordinò di rientrare, White lo definì il momento più triste della sua vita. La passeggiata spaziale sembrò senza sforzo e in gran parte lo fu, perché White andava alla deriva libero invece di lavorare — la dura verità che l'EVA è un lavoro estenuante sarebbe emersa solo nei voli successivi. Ma per un paese che era rimasto indietro rispetto ai sovietici, che avevano compiuto la prima passeggiata spaziale undici settimane prima, era la prova che anche l'America poteva farcela, e l'immagine divenne una delle fotografie simbolo dell'epoca.",
   "description": "James McDivitt ed Edward White hanno compiuto una missione di quattro giorni e 62 orbite a partire dal 3 giugno 1965. Durante la terza orbita White ha effettuato la prima passeggiata spaziale americana — circa 23 minuti all'esterno, assicurato da un cavo, con un'unità di manovra manuale. Il volo ha anche condotto il primo programma statunitense esteso di medicina e scienza.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Titan II GLV (GT-4) da Cape Canaveral LC-19, 1965-06-03 15:16 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-4) da Cape Canaveral LC-19, 1965-06-03 15:16 UTC."
     },
-    {
-      "met": 0.13,
+    "eva": {
       "label": "EVA",
-      "note": "Ed White — prima passeggiata spaziale americana, ~23 min, vincolato da un cavo, con un'unità di manovra portatile.",
-      "type": "info"
+      "note": "Ed White — prima passeggiata spaziale americana, ~23 min, vincolato da un cavo, con un'unità di manovra portatile."
     },
-    {
-      "met": 4,
+    "splashdown": {
       "label": "AMMARAGGIO",
-      "note": "Ammaraggio nell'Atlantico dopo 4 giorni / 62 orbite.",
-      "type": "nominal"
+      "note": "Ammaraggio nell'Atlantico dopo 4 giorni / 62 orbite."
     }
-  ]
+  }
 }

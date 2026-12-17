@@ -241,6 +241,16 @@ if (groupArg && selected.length === 0) {
 }
 const label = groupArg ? `validate-data (group: ${groupArg})` : 'validate-data';
 
+// The e2e legs build the commit CI's own validate-data step gates (plan C1): there the build's
+// pass repeats it on every shard. Only those legs set this, and only on events where CI runs on
+// the same commit (pull_request, push) or already passed on it (workflow_run).
+if (process.env.ORRERY_VALIDATE_DATA_GATED_BY_CI === '1' && !groupArg) {
+  process.stdout.write(
+    `──── ${label}: skipped, CI's validate-data step gates this commit (ORRERY_VALIDATE_DATA_GATED_BY_CI) ────\n`,
+  );
+  process.exit(0);
+}
+
 const overallStartedAt = Date.now();
 const results = await Promise.all(selected.map(runTask));
 const overallDurationMs = Date.now() - overallStartedAt;

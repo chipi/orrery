@@ -6,53 +6,38 @@
   "type": "ROBOTISCHER ORBITER · GEFLOGEN",
   "first": "Erstes europäisches Raumschiff, das den Mond erreichte; erste Mission, die den Mond unter Ionenantrieb erreichte",
   "description": "ESAs erste Mondmission und das erste europäische Raumfahrzeug, das den Mond erreichte. SMART = Small Missions for Advanced Research in Technology — und die Schlüsseltechnologie war ein solarelektrisches Hall-Effekt-Ionentriebwerk (PPS-1350-G), damals das größte je geflogene Triebwerk dieser Art. Gestartet am 2003-09-27 als Mitnutzlast auf einer Ariane 5 von Kourou, nutzte das 367 kg schwere Raumfahrzeug seinen 1,2-kW-Xenon-Ionenantrieb über 13 Monate, um seine Erdumlaufbahn langsam anzuheben, bis es am 2004-11-15 von der Mondgravitation eingefangen wurde — eine 13-monatige Spirale mit geringem Schub statt des üblichen tagelangen chemischen Transfers. Es arbeitete rund 22 Monate in einer polaren Mondumlaufbahn und lieferte Bilder der AMIE-Kamera, Röntgenfluoreszenz-Karten der Elementverteilung auf dem Mond (D-CIXS) und infrarote Mineralspektroskopie (SIR). Schlug absichtlich bei Lacus Excellentiae (34,4° S, 46,2° W) am 2006-09-03 um 05:42 UTC auf — der Einschlagsblitz wurde live am Canada-France-Hawaii Telescope beobachtet.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Ariane 5G von Kourou 2003-09-27 23:14 UTC — gemeinsame Nutzlast mit Insat-3E + e-Bird.",
-      "type": "nominal"
+      "note": "Ariane 5G von Kourou 2003-09-27 23:14 UTC — gemeinsame Nutzlast mit Insat-3E + e-Bird."
     },
-    {
-      "met": 0,
+    "ion-drive-start": {
       "label": "IONENANTRIEB AKTIVIERT",
-      "note": "Hall-Effekt-Ionentriebwerk PPS-1350-G beginnt 13-Monate-Spirale mit niedrigem Schub.",
-      "type": "nominal"
+      "note": "Hall-Effekt-Ionentriebwerk PPS-1350-G beginnt 13-Monate-Spirale mit niedrigem Schub."
     },
-    {
-      "met": 412.531,
-      "label": "MONDEINFANG",
-      "note": "Von Mondgravitation eingefangen 2004-11-15 — erstes europäisches Raumschiff am Mond.",
-      "type": "nominal"
-    },
-    {
-      "met": 720,
-      "label": "D-CIXS KARTIERUNG",
-      "note": "D-CIXS-Röntgenfluoreszenz liefert Elementkarten des Mondes.",
-      "type": "info"
-    },
-    {
-      "met": 1072,
-      "label": "LACUS-EXCELLENTIAE-AUFPRALL",
-      "note": "Absichtlicher Aufprall bei 34,4° S, 46,2° W am 2006-09-03 05:42 UTC. Aufprallblitz vom CFHT beobachtet.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 378.531,
+    "tli-or-tmi": {
       "label": "Letzter Dauerschub-Bogen",
       "description": "Nach Mondresonanz-Manövern im August, September und Oktober 2004 hebt ein letzter, 100 Stunden langer Dauerschub-Bogen des Ionentriebwerks (10.–14. Oktober 2004) das Apogäum auf die Entfernung des Mondes."
     },
-    {
-      "met": 414.256,
+    "arrival": {
+      "label": "MONDEINFANG",
+      "note": "Von Mondgravitation eingefangen 2004-11-15 — erstes europäisches Raumschiff am Mond."
+    },
+    "tcm": {
       "label": "Ionentriebwerk zündet zur Absenkung der Mondumlaufbahn",
       "description": "2004-11-15 05:24 UT. Das Ionentriebwerk beginnt eine 4,5 Tage lange Schubphase, die die Umlaufbahn von der anfänglichen Einfangbahn (4.962 x 51.477 km, 81 Grad) auf eine polare Bahn von 300 x 3.000 km absenken soll."
     },
-    {
-      "met": 414.773,
+    "edl-or-oi": {
       "label": "Erstes Perilunium — in der Mondumlaufbahn",
       "description": "2004-11-15 17:48 UT. SMART-1 passiert sein erstes Perilunium in etwa 5.000 km Höhe über der Oberfläche; die ESA wertet den 15. November 2004 als Ankunft in der Mondumlaufbahn, 415 Tage nach dem Start."
+    },
+    "d-cixs-mapping": {
+      "label": "D-CIXS KARTIERUNG",
+      "note": "D-CIXS-Röntgenfluoreszenz liefert Elementkarten des Mondes."
+    },
+    "lacus-excellentiae-impact": {
+      "label": "LACUS-EXCELLENTIAE-AUFPRALL",
+      "note": "Absichtlicher Aufprall bei 34,4° S, 46,2° W am 2006-09-03 05:42 UTC. Aufprallblitz vom CFHT beobachtet."
     }
-  ]
+  }
 }

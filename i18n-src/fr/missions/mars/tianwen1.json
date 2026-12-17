@@ -6,53 +6,43 @@
   "type": "ORBITEUR · LANDER · ROVER · ACTIVE",
   "first": "Première mission à avoir réussi à livrer un orbiteur, un atterrisseur et un rover sur Mars en un seul lancement",
   "description": "La première mission chinoise sur Mars est la première à avoir réussi, en un seul lancement, ce que seule la soviétique Mars 3 avait tenté en 1971 : insertion orbitale, entrée atmosphérique, atterrissage en douceur et déploiement du rover. Le rover Zhurong a opéré 347 sols (358 jours terrestres) à Utopia Planitia, parcourant 1,9 km, avant d'entrer en hibernation prévue en mai 2022 ; il ne s'est pas réveillé depuis (probablement à cause de l'accumulation de poussière sur les panneaux solaires). L'orbiteur reste actif, cartographiant la planète à haute résolution et servant de relais aux moyens au sol.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Long March 5 depuis Wenchang — premier lancement interplanétaire chinois, sur un lanceur lourd.",
-      "type": "nominal"
+      "note": "Long March 5 depuis Wenchang — premier lancement interplanétaire chinois, sur un lanceur lourd."
     },
-    {
-      "met": 202,
-      "label": "INSERTION EN ORBITE DE MARS",
-      "note": "L'allumage du moteur place le vaisseau en orbite autour de Mars.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "ATTERRISSAGE DE ZHURONG",
-      "note": "L'atterrisseur/rover descend vers Utopia Planitia 2021-05-14 ; Zhurong sort de la rampe 2021-05-22.",
-      "type": "nominal"
-    },
-    {
-      "met": 651,
-      "label": "HIBERNATION DE ZHURONG",
-      "note": "Le rover entre en dormance prévue en 2022-05 ; l'orbiteur poursuit ses opérations.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "étage supérieur YZ-1 de Long March 5",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Premier allumage de nettoyage après l'injection vers Mars."
     },
-    {
-      "met": 46.46,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 100,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinage à mi-croisière."
     },
-    {
-      "met": 200,
+    "tcm-4": {
       "label": "TCM-4 — dernier allumage avant l'insertion en orbite martienne",
       "description": "Visée d'approche finale pour l'insertion en orbite martienne."
+    },
+    "arrival": {
+      "label": "INSERTION EN ORBITE DE MARS",
+      "note": "L'allumage du moteur place le vaisseau en orbite autour de Mars."
+    },
+    "edl-or-oi": {
+      "label": "ATTERRISSAGE DE ZHURONG",
+      "note": "L'atterrisseur/rover descend vers Utopia Planitia 2021-05-14 ; Zhurong sort de la rampe 2021-05-22."
+    },
+    "zhurong-hibernation": {
+      "label": "HIBERNATION DE ZHURONG",
+      "note": "Le rover entre en dormance prévue en 2022-05 ; l'orbiteur poursuit ses opérations."
+    },
+    "tli-or-tmi": {
+      "label": "Injection vers Mars",
+      "description": "L'allumage de l'étage supérieur Long March 5 YZ-1 place Tianwen-1 sur une trajectoire de transfert vers Mars de 7 mois."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur YZ-1 de Long March 5"
 }

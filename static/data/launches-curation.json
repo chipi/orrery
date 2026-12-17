@@ -303,6 +303,216 @@
       "reason": "James Webb Space Telescope (the source names it JWST)",
       "added_by": "operator decision 2026-12-04 (board 13: JWST launch light from its real time)",
       "added_at": "2026-12-04T00:00:00Z"
+    },
+    {
+      "launch_id": "2018-08-22-vega-adm-aeolus",
+      "orrery_mission_ref": "aeolus",
+      "reason": "ADM-Aeolus, the source's name for Aeolus",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1962-05-24-atlas-d-mercury-sc18",
+      "orrery_mission_ref": "aurora-7",
+      "reason": "Aurora 7 (MA-7), Mercury spacecraft 18",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2025-04-29-vega-c-biomass",
+      "orrery_mission_ref": "biomass",
+      "reason": "Biomass on Vega C VV26",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1963-05-15-atlas-d-mercury-sc20",
+      "orrery_mission_ref": "faith-7",
+      "reason": "Faith 7 (MA-9), Mercury spacecraft 20",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1962-02-20-atlas-d-mercury-sc13",
+      "orrery_mission_ref": "friendship-7",
+      "reason": "Friendship 7 (MA-6), Mercury spacecraft 13",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2013-12-19-soyuz-st-b-gaia",
+      "orrery_mission_ref": "gaia",
+      "reason": "Gaia on Soyuz-ST-B",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2016-02-17-h-iia-202-astro-h",
+      "orrery_mission_ref": "hitomi",
+      "reason": "Hitomi, launched as ASTRO-H",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2025-02-27-falcon-9-im-2-odin-ltb-cgeo-1",
+      "orrery_mission_ref": "im-2",
+      "reason": "IM-2 (Athena), rideshare with Lunar Trailblazer",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2015-02-11-vega-ixv",
+      "orrery_mission_ref": "ixv",
+      "reason": "IXV on Vega VV04",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2015-12-03-vega-lpf",
+      "orrery_mission_ref": "lisa-pathfinder",
+      "reason": "LISA Pathfinder, the source's 'LPF'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2024-12-05-vega-c-sentinel-1c",
+      "orrery_mission_ref": "sentinel-1c",
+      "reason": "Sentinel-1C on Vega C VV25",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2021-06-17-chang-zheng-shenzhou-12",
+      "orrery_mission_ref": "shenzhou-12",
+      "reason": "Shenzhou 12 on Long March 2F",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1962-10-03-atlas-d-mercury-sc16",
+      "orrery_mission_ref": "sigma-7",
+      "reason": "Sigma 7 (MA-8), Mercury spacecraft 16",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1986-03-13-soyuz-u2-soyuz-7k-st-no-21l",
+      "orrery_mission_ref": "soyuz-t-15",
+      "reason": "Soyuz T-15, the source's 'Soyuz 7K-ST No. 21L'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2000-10-31-soyuz-u-pvb-soyuz-7k-stm-no-205",
+      "orrery_mission_ref": "soyuz-tm-31",
+      "reason": "Soyuz TM-31, the source's 'Soyuz 7K-STM No. 205'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2025-03-30-spectrum-unknown-mission",
+      "orrery_mission_ref": "spectrum-flight-1",
+      "reason": "Spectrum flight 1 (Isar Aerospace), unnamed in the source",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2019-07-13-proton-m-dm-3-spektr-rg",
+      "orrery_mission_ref": "spektr-rg",
+      "reason": "Spektr-RG on Proton-M/DM-03",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1957-10-04-sputnik-8k71ps-ps-1",
+      "orrery_mission_ref": "sputnik1",
+      "reason": "Sputnik 1, the source's 'PS-1'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1964-10-12-voskhod-11a57-voskhod-3kv-no-3",
+      "orrery_mission_ref": "voskhod-1",
+      "reason": "Voskhod 1, the source's 'Voskhod 3KV No. 3' (the name heuristic also caught three Zenit-4 launches and a test)",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1965-03-18-voskhod-11a57-voskhod-3kd-no-4",
+      "orrery_mission_ref": "voskhod-2",
+      "reason": "Voskhod 2, the source's 'Voskhod 3KD No. 4'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1967-04-23-soyuz-11a511-soyuz-no-4",
+      "orrery_mission_ref": "soyuz-1",
+      "reason": "Soyuz 1, the source's 'Soyuz No. 4' (the name heuristic also caught Kosmos launches)",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1971-06-06-soyuz-11a511-soyuz-7kt-ok-no-32",
+      "orrery_mission_ref": "soyuz-11",
+      "reason": "Soyuz 11, the source's 'Soyuz 7KT-OK No. 32' (the name heuristic also caught other 11A511 launches)",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "2018-12-07-chang-zheng-chang-e-4",
+      "orrery_mission_ref": "change4",
+      "reason": "Chang'e 4 (the name heuristic also caught the Queqiao relay, 2018-05-20)",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1961-04-12-vostok-8k72-vostok-3a-no-3",
+      "orrery_mission_ref": "vostok-1",
+      "reason": "Vostok 1, the source's 'Vostok-3A No. 3'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1961-08-06-vostok-8k72-vostok-3a-no-4",
+      "orrery_mission_ref": "vostok-2",
+      "reason": "Vostok 2, the source's 'Vostok-3A No. 4'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1962-08-11-vostok-8k72-vostok-3a-no-5",
+      "orrery_mission_ref": "vostok-3",
+      "reason": "Vostok 3, the source's 'Vostok-3A No. 5'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1962-08-12-vostok-8k72-vostok-3a-no-6",
+      "orrery_mission_ref": "vostok-4",
+      "reason": "Vostok 4, the source's 'Vostok-3A No. 6' (the name heuristic tagged it vostok-3)",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1963-06-14-vostok-8k72-vostok-3a-no-7",
+      "orrery_mission_ref": "vostok-5",
+      "reason": "Vostok 5, the source's 'Vostok-3A No. 7'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1963-06-16-vostok-8k72-vostok-3a-no-8",
+      "orrery_mission_ref": "vostok-6",
+      "reason": "Vostok 6, the source's 'Vostok-3A No. 8'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
+    },
+    {
+      "launch_id": "1999-12-10-ariane-5g-xmm",
+      "orrery_mission_ref": "xmm-newton",
+      "reason": "XMM-Newton, the source's 'XMM'",
+      "added_by": "operator decision 2026-12-15 (launch-time coverage: every flown mission resolves to its own launch)",
+      "added_at": "2026-12-15T00:00:00Z"
     }
   ],
   "first_flight_configs": [

@@ -59,5 +59,55 @@
       "id": "lc-39b",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+  {
+    "id": "liftoff",
+    "met_days": 0,
+    "time_precision": "minute",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "smoke-puff",
+    "met_days": 0.000008,
+    "time_precision": "second",
+    "source": "https://www.nasa.gov/history/rogersrep/v1ch3.htm (Rogers Commission, ch. III): \"at .678 seconds into the flight, photographic data show a strong puff of gray smoke was spurting from the vicinity of the aft field joint on the right Solid Rocket Booster\"; \"Eight puffs of smoke (from 0.836 thru 2.500 sec MET)\"",
+    "kind": "note",
+    "severity": "warning"
+  },
+  {
+    "id": "first-flame",
+    "met_days": 0.00068,
+    "time_precision": "second",
+    "source": "https://www.nasa.gov/history/rogersrep/v1ch3.htm (Rogers Commission, ch. III): \"This first very small flame was detected on image enhanced film at 58.788 seconds into the flight\"; \"It grew into a continuous, well-defined plume at 59.262 seconds\"",
+    "kind": "note",
+    "severity": "warning"
+  },
+  {
+    "id": "tank-breach",
+    "met_days": 0.000748,
+    "time_precision": "second",
+    "source": "https://www.nasa.gov/history/rogersrep/v1ch3.htm (Rogers Commission, ch. III): \"breached the External Tank was at 64.660 seconds when there was an abrupt change in the shape and color of the plume\"",
+    "kind": "note",
+    "severity": "warning"
+  },
+  {
+    "id": "go-throttle-up",
+    "met_days": 0.00081,
+    "time_precision": "second",
+    "source": "https://www.nasa.gov/missions/space-shuttle/sts-51l/challenger-crew-transcript (\"T+1:10 CDR Roger, go at throttle up.\"; whole seconds)",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "vehicle-lost",
+    "met_days": 0.000845,
+    "time_precision": "minute",
+    "kind": "note",
+    "severity": "warning"
+  }
+]
+  }
 }

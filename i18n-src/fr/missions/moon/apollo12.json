@@ -12,77 +12,58 @@
   "first": "Deuxième alunissage habité — atterrissage de précision à 163 m de Surveyor 3",
   "dispatch": "Si Apollo 11 a prouvé qu'on pouvait atteindre la Lune, Apollo 12 a prouvé qu'on pouvait atteindre un endroit précis dessus. Trente-six secondes après le décollage, la foudre a frappé la fusée et mis hors ligne les instruments du vaisseau spatial ; un jeune contrôleur nommé John Aaron a sorti de sa mémoire une solution obscure — « SCE to AUX » — et le vol a continué. Puis Conrad et Bean ont posé leur Lunar Module sur l'océan des Tempêtes à quelques centaines de pieds d'une sonde qui était restée là depuis deux ans, se sont approchés, et en ont rapporté des morceaux. Cette précision était le vrai résultat : la Lune avait cessé d'être une destination et était devenue une adresse.",
   "description": "Le deuxième alunissage habité. Saturn V a été frappée par la foudre deux fois lors de la montée (T+36 s et T+52 s) — Bean a rétabli le vaisseau spatial via le fameux appel « SCE to AUX » de l'EECOM John Aaron, puis l'équipage a réalligné l'unité de mesure inertielle en orbite lunaire. Conrad et Bean ont exécuté un alunissage de précision sur l'océan des Tempêtes à 163 m de Surveyor 3 (qui s'était posé en douceur en avril 1967), puis se sont rendus à Surveyor 3 et en ont retiré la caméra ainsi qu'un échantillon de sa surface — des pièces qui sont revenues sur la Terre pour analyse de l'exposition à long terme à la surface lunaire. Ils ont déployé l'ALSEP (le package complet Apollo Lunar Surface Experiments Package — le premier ALSEP, par rapport au plus simple EASEP d'Apollo 11) qui a transmis des données pendant 8 ans. La mission a rapporté 34 kg d'échantillons incluant des basaltes de mare foncés.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "DÉCOLLAGE",
-      "note": "Saturn V (AS-507) depuis le Centre spatial Kennedy LC-39A 1969-11-14 16:22 UTC. Deux coups de foudre sur la tour de lancement (T+36 s, T+52 s) ont mis hors ligne les piles à combustible ; rétablies via l'appel « SCE to AUX ».",
-      "type": "warning"
+      "note": "Saturn V (AS-507) depuis le Centre spatial Kennedy LC-39A 1969-11-14 16:22 UTC. Deux coups de foudre sur la tour de lancement (T+36 s, T+52 s) ont mis hors ligne les piles à combustible ; rétablies via l'appel « SCE to AUX »."
     },
-    {
-      "met": 0.116,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection trans-lunaire — rétablissement après les coups de foudre vérifié ; la mission est GO pour la Lune.",
-      "type": "nominal"
+      "note": "Injection trans-lunaire — rétablissement après les coups de foudre vérifié ; la mission est GO pour la Lune."
     },
-    {
-      "met": 3.476,
-      "label": "LOI",
-      "note": "Insertion en orbite lunaire. ∆v du SPS ≈ 0,89 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.607,
-      "label": "ATTERRISSAGE",
-      "note": "Intrepid se pose à Océan des Tempêtes (Statio Cognitum) 1969-11-19 06:54 UTC — à 163 m de Surveyor 3 (l'alunissage le plus précis à ce jour).",
-      "type": "nominal"
-    },
-    {
-      "met": 5.58,
-      "label": "VISITE DE SURVEYOR 3",
-      "note": "Conrad + Bean se rendent à Surveyor 3 (~163 m), en retirent sa caméra de télévision + des échantillons à ramener sur Terre — première fois qu'un équipage rend visite à un vaisseau robotique précédemment posé.",
-      "type": "info"
-    },
-    {
-      "met": 5.919,
-      "label": "DÉCOLLAGE",
-      "note": "Intrepid décolle après 31 h 31 m en surface. 34 kg d'échantillons ramenés.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.25,
-      "label": "IMPACT DU MODULE LUNAIRE",
-      "note": "L'étage d'ascension d'Intrepid est écrasé délibérément sur la Lune pour étalonner les sismomètres de l'ALSEP — premier étage de vaisseau d'une mission habitée à être volontairement précipité sur la Lune et enregistré par un sismomètre en surface.",
-      "type": "info"
-    },
-    {
-      "met": 7.186,
-      "label": "TEI",
-      "note": "Injection trans-terrienne. ∆v du SPS ≈ 1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 10.192,
-      "label": "AMERRISSAGE",
-      "note": "Le module de commande a amerri dans le Pacifique Sud 1969-11-24 20:58 UTC. Récupération par l'USS Hornet.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.287,
+    "tcm-1": {
       "label": "MCC-2 — correction de trajectoire",
       "description": "Allumage du SPS à GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s), faisant passer Apollo 12 de la trajectoire de retour libre à la trajectoire hybride, sans retour libre, nécessaire à l'alunissage de précision."
     },
-    {
-      "met": 7.852,
+    "loi": {
+      "label": "LOI",
+      "note": "Insertion en orbite lunaire. ∆v du SPS ≈ 0,89 km/s."
+    },
+    "touchdown": {
+      "label": "ATTERRISSAGE",
+      "note": "Intrepid se pose à Océan des Tempêtes (Statio Cognitum) 1969-11-19 06:54 UTC — à 163 m de Surveyor 3 (l'alunissage le plus précis à ce jour)."
+    },
+    "surveyor-3-visit": {
+      "label": "VISITE DE SURVEYOR 3",
+      "note": "Conrad + Bean se rendent à Surveyor 3 (~163 m), en retirent sa caméra de télévision + des échantillons à ramener sur Terre — première fois qu'un équipage rend visite à un vaisseau robotique précédemment posé."
+    },
+    "ascent": {
+      "label": "DÉCOLLAGE",
+      "note": "Intrepid décolle après 31 h 31 m en surface. 34 kg d'échantillons ramenés."
+    },
+    "lm-impact": {
+      "label": "IMPACT DU MODULE LUNAIRE",
+      "note": "L'étage d'ascension d'Intrepid est écrasé délibérément sur la Lune pour étalonner les sismomètres de l'ALSEP — premier étage de vaisseau d'une mission habitée à être volontairement précipité sur la Lune et enregistré par un sismomètre en surface."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injection trans-terrienne. ∆v du SPS ≈ 1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Correction de trajectoire sur le trajet de retour 1",
       "description": "Petite correction à GET 188:27:16 (1969-11-22 12:49 UTC) ; une seconde suit à GET 241:22:00."
     },
-    {
-      "met": 10.057,
+    "tcm-3": {
       "label": "Correction de trajectoire sur le trajet de retour 2",
       "description": "Dernière retouche du corridor de rentrée à GET 241:22:00 (1969-11-24 17:44 UTC), environ 3 h avant la séparation du module de commande."
+    },
+    "earth-return": {
+      "label": "AMERRISSAGE",
+      "note": "Le module de commande a amerri dans le Pacifique Sud 1969-11-24 20:58 UTC. Récupération par l'USS Hornet."
+    },
+    "descent-start": {
+      "label": "Descente motorisée du LM Intrepid",
+      "description": "1969-11-19 06:42 UTC, GET 110:20:38. Conrad et Bean entament la descente motorisée et se posent à GET 110:32:36, à moins de 535 ft (163 m) de Surveyor 3, dans l'Océan des Tempêtes."
     }
-  ]
+  }
 }

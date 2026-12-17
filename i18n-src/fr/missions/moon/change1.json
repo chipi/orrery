@@ -6,49 +6,35 @@
   "type": "ORBITEUR ROBOTIQUE · RÉALISÉE",
   "first": "La première mission lunaire de la Chine et le premier engin spatial chinois à atteindre la Lune",
   "description": "La première phase du Programme d'exploration lunaire chinois (CLEP) et la première mission de la CNSA au-delà de la Terre. Lancée le 2007-10-24 depuis le Centre de lancement de satellites de Xichang sur une Long March 3A, Chang'e 1 (nommée d'après la déesse lunaire du folklore chinois) a atteint une orbite polaire lunaire circulaire de 200 km le 2007-11-07. Équipée de 8 instruments — une caméra stéréo CCD, un altimètre laser, un spectromètre d'imagerie, des spectromètres à rayons gamma et X, un radiomètre micro-onde, un détecteur de vent solaire et un détecteur de particules énergétiques. A produit la première carte topographique lunaire globale de la Chine à une résolution de 120-200 m et des cartes d'abondance élémentaire de Th, K, U, O, Si, Mg, Al, Ca, Ti, Fe. Mission volontairement terminée le 2009-03-01 par un impact contrôlé à 1,50° S, 52,36° E dans Mare Fecunditatis — premier objet chinois à la surface lunaire, ouvrant la voie à Chang'e 3 (alunissage en 2013) et Chang'e 5 (retour d'échantillons en 2020). Opérée pendant 16 mois — 4 mois au-delà du nominal.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Long March 3A depuis Xichang LC-3 le 2007-10-24 à 10:05 UTC.",
-      "type": "nominal"
+      "note": "Long March 3A depuis Xichang LC-3 le 2007-10-24 à 10:05 UTC."
     },
-    {
-      "met": 6.965,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injection trans-lunaire via orbite de stationnement terrestre et orbites de phase.",
-      "type": "nominal"
+      "note": "Injection trans-lunaire via orbite de stationnement terrestre et orbites de phase."
     },
-    {
-      "met": 11.715,
+    "edl-or-oi-1": {
       "label": "LOI",
-      "note": "Insertion en orbite lunaire le 2007-11-05 — premier engin spatial chinois à la Lune.",
-      "type": "nominal"
+      "note": "Insertion en orbite lunaire le 2007-11-05 — premier engin spatial chinois à la Lune."
     },
-    {
-      "met": 200,
-      "label": "CARTE TOPOGRAPHIQUE GLOBALE",
-      "note": "CCD stéréo et altimètre laser produisent la première carte topographique lunaire globale chinoise à une résolution de 120-200 m.",
-      "type": "info"
-    },
-    {
-      "met": 494,
-      "label": "IMPACT À MARE FECUNDITATIS",
-      "note": "Impact contrôlé à 1,50° S, 52,36° E le 2009-03-01 — premier objet chinois à la surface lunaire.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "troisième étage de Long March 3A (H-18)",
-  "flight_events": [
-    {
-      "met": 12.719,
+    "edl-or-oi-2": {
       "label": "LOI-2 — orbite lunaire abaissée",
       "description": "2007-11-06 03:21 UT. Un second allumage de freinage de 14 minutes (jusqu'à 03:35 UT) abaisse l'orbite à 3,5 heures, 213 x 1 700 km."
     },
-    {
-      "met": 13.596,
+    "edl-or-oi-3": {
       "label": "LOI-3 — orbite scientifique lunaire de 200 km atteinte",
       "description": "2007-11-07 00:24 UT. Un dernier allumage de 10 minutes (jusqu'à 00:34 UT) ralentit la sonde à 1,59 km/s et la place sur l'orbite scientifique circulaire de 200 km, de 127 minutes, à forte inclinaison."
+    },
+    "global-topo-map": {
+      "label": "CARTE TOPOGRAPHIQUE GLOBALE",
+      "note": "CCD stéréo et altimètre laser produisent la première carte topographique lunaire globale chinoise à une résolution de 120-200 m."
+    },
+    "mare-fecunditatis-impact": {
+      "label": "IMPACT À MARE FECUNDITATIS",
+      "note": "Impact contrôlé à 1,50° S, 52,36° E le 2009-03-01 — premier objet chinois à la surface lunaire."
     }
-  ]
+  },
+  "vehicle_stage": "troisième étage de Long March 3A (H-18)"
 }

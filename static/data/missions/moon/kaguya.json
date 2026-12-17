@@ -81,34 +81,74 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — H-IIA F13",
-        "description": "Tanegashima Space Center, Japan, 2007-09-14. SELENE (Kaguya) rides an H-IIA 2022 with a 2914 kg main orbiter and two 53 kg subsatellites, Okina and Ouna."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 0.78,
-        "type": "tcm",
-        "label": "Orbit correction ΔVc1",
-        "description": "2007-09-15 (JST). Corrects the launch injection error with the 500 N engine; the orbit afterwards runs 232,782 x 956 km."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-2",
         "met_days": 5.5,
-        "type": "tcm",
-        "label": "Period adjustment ΔVp1",
-        "description": "By 2007-09-19 (JST). Stretches the orbit to 377,809 x 1,039 km, a period of almost ten days, timed for the Moon."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 15.6,
-        "type": "tcm",
-        "label": "Period adjustment ΔVp2",
-        "description": "By 2007-09-30 (JST). A trim to 378,132 x 2,243 km before lunar orbit insertion."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 19,
-        "type": "edl_or_oi",
-        "label": "Lunar orbit insertion",
-        "description": "2007-10-03. After a phasing orbit of about 2.5 revolutions around the Earth, Kaguya is captured into a polar lunar orbit with a 100 km perilune. It settles into a circular orbit at 100 km on 2007-10-18 (Japan time)."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "okina-released",
+        "met_days": 25,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "ouna-released",
+        "met_days": 28.1,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "100-km-orbit",
+        "met_days": 35,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "okina-impact",
+        "met_days": 517.4,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "controlled-impact",
+        "met_days": 635.7,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
       }
     ],
     "cislunar_profile": {

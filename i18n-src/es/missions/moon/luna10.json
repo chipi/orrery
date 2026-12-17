@@ -6,44 +6,31 @@
   "type": "ORBITADOR ROBÓTICO · REALIZADA",
   "first": "Primer vehículo espacial en orbitar la Luna (y cualquier cuerpo que no sea la Tierra)",
   "description": "Lanzada el 1966-03-31 desde Baikonur, la Luna 10 fue la primera nave espacial en orbitar la Luna — y el primer satélite artificial de cualquier cuerpo que no fuera la Tierra — al insertarse en una órbita lunar de 350 × 1017 km con una inclinación de 71,9° el 1966-04-03. Dos años y medio antes de que el Apollo 8 llegara a la Luna con personas a bordo. Llevaba un magnetómetro, un espectrómetro de rayos gamma, un radiómetro infrarrojo, detectores de micrometeoroides, sensores de plasma y una sonda de radio para el campo gravitatorio lunar. Los datos de rayos gamma fueron la primera teledetección de la composición de la Luna y sugerían una composición de mares similar al basalto. Es célebre que retransmitió la Internacional durante el XXIII Congreso del Partido Comunista de la Unión Soviética el 1966-04-04 — un alarde de propaganda más que de ciencia. Funcionó 56 días / 460 órbitas hasta que se agotaron sus baterías de NiCd el 1966-05-30; sigue en órbita lunar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Molniya-M desde Baikonur 1966-03-31 10:46 UTC.",
-      "type": "nominal"
+      "note": "Molniya-M desde Baikonur 1966-03-31 10:46 UTC."
     },
-    {
-      "met": 0.01,
+    "tli": {
       "label": "TLI",
-      "note": "La etapa superior Block-L impulsa Luna 10 hacia la Luna.",
-      "type": "nominal"
+      "note": "La etapa superior Block-L impulsa Luna 10 hacia la Luna."
     },
-    {
-      "met": 3.331,
-      "label": "LOI",
-      "note": "Inserción en órbita lunar 1966-04-03 — primer satélite artificial de cualquier cuerpo que no sea la Tierra.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.5,
-      "label": "TRANSMISIÓN DE LA INTERNATIONALE",
-      "note": "Transmisión de la Internationale durante el XXIII Congreso del Partido Comunista Soviético (1966-04-04).",
-      "type": "info"
-    },
-    {
-      "met": 60,
-      "label": "FIN DE MISIÓN",
-      "note": "Baterías de NiCd agotadas; misión finalizada el 1966-05-30. Permanece en órbita lunar.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "etapa superior Block-L del Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.05,
+    "tcm": {
       "label": "Corrección de trayectoria",
       "description": "Una única corrección de trayectoria el 1 de abril de 1966 afina la aproximación a la Luna, aproximadamente un día después del lanzamiento."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Inserción en órbita lunar 1966-04-03 — primer satélite artificial de cualquier cuerpo que no sea la Tierra."
+    },
+    "internationale-broadcast": {
+      "label": "TRANSMISIÓN DE LA INTERNATIONALE",
+      "note": "Transmisión de la Internationale durante el XXIII Congreso del Partido Comunista Soviético (1966-04-04)."
+    },
+    "eol": {
+      "label": "FIN DE MISIÓN",
+      "note": "Baterías de NiCd agotadas; misión finalizada el 1966-05-30. Permanece en órbita lunar."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Block-L del Molniya-M"
 }

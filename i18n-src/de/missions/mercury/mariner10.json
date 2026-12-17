@@ -6,60 +6,43 @@
   "type": "PLANETEN-VORBEIFLUG · GEFLOGEN",
   "first": "Erster Merkur-Vorbeiflug; erster Doppelplaneten-Vorbeiflug; erste Mission mit Swing-by",
   "description": "Erste Raumsonde, die den Merkur besuchte, erste, die an zwei Planeten vorbeiflog, und erste, die einen Swing-by zur Zielerreichung nutzte. Gestartet am 1973-11-03 um 05:45 UTC von Cape Canaveral LC-36B auf einer Atlas SLV-3D Centaur AC-34. Mariner 10 zog am 1974-02-05 (5768 km kürzeste Annäherung, erste UV-Aufnahmen der Wolkenbänder der Venus) an der Venus vorbei und nutzte die Begegnung, um ihr Perihel in den Bahnbereich des Merkur zu senken — die erste Nutzung der Schwerkraft eines Planeten, um einen anderen zu erreichen. Führte drei Merkur-Vorbeiflüge durch: 1974-03-29 (703 km), 1974-09-21 (48069 km) und 1975-03-16 (327 km). Bildete etwa 45 % der Merkuroberfläche ab — die einzigen aufgelösten Bilder, die bis MESSENGER (2008-2015) verfügbar waren. Entdeckte das intrinsische Magnetfeld des Merkur und seine dünne Helium-Exosphäre. Das Temperaturmanagement der Solarpaneele war ein offenes missionsingenieurtechnisches Problem: Projektwissenschaftler kippten die Paneele und rollten die Raumsonde, um sie unter 115 °C zu halten. Mission endete am 1975-03-24, als der Stickstoff-Lageregelungstreibstoff aufgebraucht war; die Sonde befindet sich vermutlich in einer heliozentrischen Umlaufbahn und passiert den Merkur regelmäßig.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas SLV-3D Centaur AC-34 von CCAFS LC-36B, 1973-11-03 05:45 UTC.",
-      "type": "nominal"
+      "note": "Atlas SLV-3D Centaur AC-34 von CCAFS LC-36B, 1973-11-03 05:45 UTC."
     },
-    {
-      "met": 94.469,
-      "label": "VENUS-VORBEIFLUG",
-      "note": "Geringste Annäherung 5768 km 1974-02-05; erste Nutzung der Schwerkraft eines Planeten, um einen anderen zu erreichen.",
-      "type": "nominal"
-    },
-    {
-      "met": 146.626,
-      "label": "MERKUR 1",
-      "note": "Geringste Annäherung 703 km 1974-03-29; erste Bilder des Merkur.",
-      "type": "nominal"
-    },
-    {
-      "met": 322,
-      "label": "MERKUR 2",
-      "note": "Geringste Annäherung 48069 km 1974-09-21; Aufnahmen der südlichen Hemisphäre.",
-      "type": "nominal"
-    },
-    {
-      "met": 498,
-      "label": "MERKUR 3",
-      "note": "Geringste Annäherung 327 km 1975-03-16; erneute Bestätigung des Magnetfelds.",
-      "type": "nominal"
-    },
-    {
-      "met": 506,
-      "label": "TREIBSTOFF ERSCHÖPFT",
-      "note": "N₂ Lageregelungsgas aufgebraucht 1975-03-24; Sender auf Befehl abgeschaltet.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur-D-1A-Oberstufe",
-  "flight_events": [
-    {
-      "met": 10.808,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "13. November 1973 (PST), Sequenz abgeschlossen 5:08 p.m. PST = 01:08 UTC am 14. November. Eine 19,9 Sekunden lange Zündung von etwa 7,8 m/s (geplant) richtet die Sonde auf den Venus-Swing-by-Punkt aus."
     },
-    {
-      "met": 79.562,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1974-01-21 19:14 UTC. Das Rollmanöver begann um 11:50 a.m. PDT; 24 min später zündet das Triebwerk 3,8 s lang, etwa 1,3 m/s, und verfeinert den Venus-Vorbeiflug und die spätere Ankunft am Merkur."
     },
-    {
-      "met": 133.256,
+    "flyby-1": {
+      "label": "VENUS-VORBEIFLUG",
+      "note": "Geringste Annäherung 5768 km 1974-02-05; erste Nutzung der Schwerkraft eines Planeten, um einen anderen zu erreichen."
+    },
+    "tcm-3": {
       "label": "TCM-3 — Sonnenlinien-Manöver",
       "description": "1974-03-16 11:54 UTC. Eine 51 Sekunden lange Zündung von 17,8 m/s direkt von der Sonne weg verlegt den ersten Merkur-Vorbeiflug auf die Nachtseite des Planeten und bereitet eine Rückkehr nach sechs Monaten vor."
+    },
+    "flyby-2": {
+      "label": "MERKUR 1",
+      "note": "Geringste Annäherung 703 km 1974-03-29; erste Bilder des Merkur."
+    },
+    "mercury-2": {
+      "label": "MERKUR 2",
+      "note": "Geringste Annäherung 48069 km 1974-09-21; Aufnahmen der südlichen Hemisphäre."
+    },
+    "mercury-3": {
+      "label": "MERKUR 3",
+      "note": "Geringste Annäherung 327 km 1975-03-16; erneute Bestätigung des Magnetfelds."
+    },
+    "propellant-end": {
+      "label": "TREIBSTOFF ERSCHÖPFT",
+      "note": "N₂ Lageregelungsgas aufgebraucht 1975-03-24; Sender auf Befehl abgeschaltet."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-D-1A-Oberstufe"
 }

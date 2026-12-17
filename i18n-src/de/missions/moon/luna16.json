@@ -6,12 +6,27 @@
   "type": "ROBOTISCHE PROBENRÜCKFÜHRUNG · GEFLOGEN",
   "first": "Erste robotische Rückführung von Mondproben; erste außeramerikanische Mondproben",
   "description": "Luna 16 war die erste erfolgreiche robotische Probenrückführungsmission der Sowjetunion und die erste unbemannte Rückkehr vom Mond überhaupt. Nachdem Apollo 11 1969 22 kg bemannte Proben zur Erde brachte, kehrte Luna 16 ein Jahr später 101 Gramm Regolith aus Mare Fecunditatis zurück – nur ein Bruchteil von Apollos Nutzlast, aber ein grundlegender Beweis des Konzepts für die alternative Architektur. Die Mission verwendete eine Proton-K-Trägerrakete und ein direktes Rückführungsprofil: Abstieg zur Oberfläche, Kernbohrung, Aufstieg der Aufstiegsstufe, ballistische Rückkehrkapsel nach Kasachstan. Die Technik wurde für Luna 20 und Luna 24 wiederverwendet.",
-  "events": [
-    { "met": 0, "label": "START", "note": "Proton-K von Baikonur, 1970-09-12.", "type": "nominal" },
-    { "met": 0.005, "label": "TLI", "note": "Trans-Lunar-Injektion durch die Oberstufe Blok-D.", "type": "nominal" },
-    { "met": 5, "label": "TCM", "note": "Kurskorrektur während der 4,5-Tage-Reise.", "type": "info" },
-    { "met": 8, "label": "LANDUNG", "note": "Sanfte Landung in Mare Fecunditatis am 20.09.1970. Oberflächenarbeiten + Bohrkern (101 g).", "type": "nominal" },
-    { "met": 9, "label": "PROBENRÜCKKEHR", "note": "Kapsel in Kasachstan am 24.09.1970 geborgen. Erste unbemannte Rückführung von Mondproben.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "START",
+      "note": "Proton-K von Baikonur, 1970-09-12."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-Lunar-Injektion durch die Oberstufe Blok-D."
+    },
+    "tcm": {
+      "label": "TCM",
+      "note": "Kurskorrektur während der 4,5-Tage-Reise."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Sanfte Landung in Mare Fecunditatis am 20.09.1970. Oberflächenarbeiten + Bohrkern (101 g)."
+    },
+    "arrival": {
+      "label": "PROBENRÜCKKEHR",
+      "note": "Kapsel in Kasachstan am 24.09.1970 geborgen. Erste unbemannte Rückführung von Mondproben."
+    }
+  },
   "vehicle_stage": "Oberstufe Blok-D"
 }

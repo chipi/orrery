@@ -6,25 +6,25 @@
   "type": "C-BAND RADAR EARTH OBSERVATION · ACTIVE",
   "first": "Europe's Copernicus radar satellite that restored the Sentinel-1 pair, on Vega C's return to flight",
   "description": "Sentinel-1C, the third Copernicus Sentinel-1 radar satellite, left Kourou on a Vega C (flight VV25) on 5 December 2024 at 21:20 UTC. It was the rocket's return to flight: the previous Vega C flight, in December 2022, failed because of a nozzle problem in its Zefiro-40 motor, and firing tests in May and October 2024 validated the fix. About 104 minutes after liftoff the satellite separated into a Sun-synchronous orbit at 693 km, and ESA made contact eight minutes later. Its C-band radar sees through cloud and darkness. It took its first images 57 hours after liftoff, of Svalbard, and went into commissioning. At launch it joined Sentinel-1A and replaced Sentinel-1B, whose mission ended in August 2022.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Vega C VV25 from Kourou, 5 December 2024, 21:20 UTC; Vega C's return to flight.",
-      "type": "nominal"
+      "title": "Launch from Kourou",
+      "description": "5 December 2024 at 21:20 UTC (18:20 local), Vega C flight VV25, the rocket's return to flight after its December 2022 failure."
     },
-    {
-      "met": 0.0722,
+    "separation": {
       "label": "SENTINEL-1C SEPARATES",
       "note": "About 104 min after liftoff, in a Sun-synchronous orbit at 693 km; first contact 8 min later.",
-      "type": "nominal"
+      "title": "Sentinel-1C separates",
+      "description": "About 104 minutes after liftoff the satellite left the upper stage in a Sun-synchronous orbit at 693 km; ESA had first contact eight minutes later."
     },
-    {
-      "met": 2.375,
+    "arrival": {
       "label": "FIRST RADAR IMAGE",
       "note": "57 h after liftoff, of Svalbard; commissioning followed.",
-      "type": "nominal"
+      "title": "First radar image",
+      "description": "57 hours after liftoff, Sentinel-1C imaged Svalbard; commissioning followed before routine operations."
     }
-  ],
+  },
   "vehicle_stage": "Vega C AVUM+ upper stage"
 }

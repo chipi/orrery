@@ -87,7 +87,8 @@
         "historic": "historisch is an observatory status; Vergangene is the tab of past launches",
         "program": "grammatical case: programs_index_intro_program is a word inside the /programs intro sentence (inflected there); program_link_kind_program is the standalone tag on a see-also link",
         "orbit": "card_stat_orbit names the kind of orbit (the path); surface_index_orbit_short is the index tab for spacecraft in orbit around the body",
-        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
+        "flown": "the CAPCOM map legend names the part of the path already travelled; the status word (a mission or vehicle that has flown) is another sense"
       }
     },
     "pt-BR": {
@@ -160,7 +161,8 @@
         "now": "nu is the present moment (AR pass); heden ends a date range on program cards (\"1998–heden\")",
         "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
-        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
+        "flown": "the CAPCOM map legend names the part of the path already travelled; the status word (a mission or vehicle that has flown) is another sense"
       }
     },
     "sr-Cyrl": {
@@ -214,7 +216,8 @@
         "scale": "different senses: surface_flat_scale_label labels the map scale bar of the flat patch; explore_scale_short is the button that compares planet sizes with Earth",
         "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
         "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
-        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)"
+        "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
+        "flown": "the CAPCOM map legend names the part of the path already travelled; the status word (a mission or vehicle that has flown) is another sense"
       },
       "notes": {
         "plan_destination_psyche": "the asteroid destination takes the native name (灵神星); problems() reads Psyche as the spacecraft name"
@@ -243,7 +246,8 @@
         "height": "different senses: lab_axis_height is the altitude axis of a trajectory chart; fleet_spec_height is how tall a vehicle is",
         "scale": "different senses: surface_flat_scale_label labels the map scale bar of the flat patch; explore_scale_short is the button that compares planet sizes with Earth",
         "outcome": "different senses: launches_filter_outcome filters launches by result (success / failure); program_section_outcome heads what a program achieved",
-        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)"
+        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)",
+        "planned": "the CAPCOM map legend names the part of the path still to come; the status word (a mission or program in planning) is another sense"
       },
       "notes": {
         "plan_destination_psyche": "the asteroid destination takes the native name (プシケ); problems() reads Psyche as the spacecraft name"
@@ -269,7 +273,8 @@
         "height": "different senses: lab_axis_height is the altitude axis of a trajectory chart; fleet_spec_height is how tall a vehicle is",
         "zoom": "panel_lightbox_zoom_group names the group of zoom controls (a noun); surface_zoom_detail is the action of zooming in on a site (shortened from Zoom in, 2026-11-23)",
         "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
-        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)"
+        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)",
+        "planned": "the CAPCOM map legend names the part of the path still to come; the status word (a mission or program in planning) is another sense"
       },
       "notes": {
         "plan_destination_psyche": "the asteroid destination takes the native name (프시케); problems() reads Psyche as the spacecraft name"
@@ -288,7 +293,8 @@
         "body": "different senses: lab_f_*_body and hud_body name a physical body (the object an experiment or descent acts on); program_link_kind_body tags a link to a planet or moon page — a celestial body",
         "reset": "lib_timeline_reset puts the timeline back to its start; ui_reset_view returns the camera to its default framing (shortened from RESET VIEW, 2026-11-23)",
         "skip": "fly_return_skip is the 'skip ahead' button; fly_computer_short_change_coast is a skip entry, the capsule bouncing off the air (2026-12-10)",
-        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)"
+        "ballistic": "edl_ballistic names the kind of entry (a ballistic entry); fly_computer_short_orion_ballistic names Orion's ballistic phase inside a guided entry, as its fly_computer_name_* does (2026-12-10)",
+        "flown": "the CAPCOM map legend names the part of the path already travelled; the status word (a mission or vehicle that has flown) is another sense"
       },
       "notes": {
         "explore_ctx_solar_system": "open 2026-10-30: the site splits between two forms of \"Solar System\" in prose (i18n-src मंडल 120 / मण्डल 94; messages 9 / 24); the label keeps the UI's form until a prose-wide one-name decision; glossary has सौर मण्डल (hi Wikipedia)"

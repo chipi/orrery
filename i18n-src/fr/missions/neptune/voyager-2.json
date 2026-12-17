@@ -7,46 +7,35 @@
   "first": "Seul vaisseau spatial à visiter Uranus et Neptune ; Grand Tour des quatre planètes géantes",
   "dispatch": "Voyager 2 a accompli le grand tour qui ne sera peut-être plus jamais réalisé. Lancée seize jours avant sa jumelle sur une trajectoire plus lente et plus longue, elle est le seul vaisseau spatial à avoir jamais visité Uranus et Neptune — deux mondes qui demeurent, des décennies plus tard, connus de nous presque entièrement grâce aux quelques heures qu'elle a passées à filer devant chacun d'eux. Elle a découvert une planète basculée sur le côté, les vents les plus rapides du système solaire et une lune gelée crachant des geysers dans l'espace, puis elle aussi a franchi la frontière de l'espace interstellaire, en 2018. Chaque projet sérieux de retour vers les géantes de glace repose encore sur ce que ce vaisseau spatial unique a observé en sortant du système.",
   "description": "Le jumeau qui a continué lorsque les budgets se sont resserrés, Voyager 2 a effectué le Grand Tour de Jupiter et Saturne jusqu'à Uranus et Neptune – toujours les seules images rapprochées que nous ayons des géantes de glace. Sa rencontre avec Neptune en 1989 a révélé la Grande Tache Noire et les geysers de Triton. Aujourd'hui, les deux Voyagers naviguent dans l'espace interstellaire avec un disque d'or comme carte de visite de l'humanité. Orrery répertorie Neptune comme destination du catalogue ; le véritable chemin reposait sur plusieurs assistances gravitationnelles.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Titan IIIE soulève Voyager 2 depuis Cap Canaveral sur une trajectoire Grand-Tour.",
-      "type": "nominal"
+      "note": "Titan IIIE soulève Voyager 2 depuis Cap Canaveral sur une trajectoire Grand-Tour."
     },
-    {
-      "met": 4388,
-      "label": "APPROCHE LA PLUS PROCHE DE NEPTUNE",
-      "note": "Survol de Neptune et de la grande lune Triton ; dernière rencontre planétaire du Grand Tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 688,
+    "flyby-1": {
       "label": "Jupiter — assistance gravitationnelle",
       "description": "Approche minimale de 721 670 km le 1979-07-09. Découvre la surface lisse de glace d'eau d'Europe et prend les premières images détaillées des terrains clairs et sombres de Ganymède ; confirme les observations volcaniques de Voyager 1 sur Io. La gravité de Jupiter infléchit la trajectoire vers Saturne, atteinte 26 mois plus tard — la première des trois assistances planétaires de la mission."
     },
-    {
-      "met": 1467,
+    "flyby-2": {
       "label": "Saturne — assistance gravitationnelle",
       "description": "Approche minimale de 101 000 km le 1981-08-26. Renvoie les images les plus détaillées des anneaux de Saturne jamais obtenues (rayons, anneau F tressé) et révèle la structure d'ensemble de la rotation chaotique d'Hypérion. La géométrie de la rencontre devait passer par l'étroit couloir entre Uranus et le grand sud de l'écliptique — la seule voie qui gardait les deux géantes de glace accessibles."
     },
-    {
-      "met": 3079,
+    "flyby-3": {
       "label": "Uranus — assistance gravitationnelle",
       "description": "Approche minimale de 81 500 km le 1986-01-24 — la seule visite d'Uranus par une sonde à ce jour. Révèle l'inclinaison axiale extrême de 98° de la planète, 10 nouvelles lunes et un champ magnétique incliné. La géométrie de Voyager 2 la fait traverser le plan des anneaux à 14,5 km/s ; l'effet de fronde doit ensuite infléchir la trajectoire d'environ 50° pour atteindre Neptune trois ans plus tard."
     },
-    {
-      "met": 4387.7682,
+    "flyby-4": {
+      "label": "APPROCHE LA PLUS PROCHE DE NEPTUNE",
+      "note": "Survol de Neptune et de la grande lune Triton ; dernière rencontre planétaire du Grand Tour."
+    },
+    "flyby-5": {
       "label": "Triton — survol",
       "description": "1989-08-25, environ cinq heures après Neptune, à environ 40 000 km de la plus grande lune de Neptune. Triton avait la température de surface la plus basse de tous les corps naturels observés par Voyager, -235 °C, une surface jeune et des geysers actifs projetant de la matière vers le ciel."
     },
-    {
-      "met": 15051.896,
+    "milestone": {
       "label": "Héliopause — vers l'espace interstellaire",
       "description": "2018-11-05. Voyager 2 a franchi la limite extérieure de l'héliosphère, deuxième objet fabriqué par l'humain à atteindre l'espace entre les étoiles."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

@@ -6,13 +6,57 @@
   "type": "PRECISION LANDER · FLOWN",
   "first": "First precision landing within 100 m of target on another world",
   "description": "Until SLIM, lunar landings had a kilometre-scale targeting accuracy. JAXA's Smart Lander demonstrated 100 m accuracy — the precision required for crewed missions to dock with pre-positioned cargo, for sample-return ascent vehicles to find their orbital partners, and for any future architecture that depends on landing at specific scientifically valuable sites. SLIM also used a low-energy ballistic transfer to the Moon (Hiten pioneered it in 1991), taking 135 days to arrive but using less propellant than direct trajectories. A demonstration of the patience interplanetary missions can afford when timeline isn't the binding constraint.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "H-IIA 202 from Tanegashima 2023-09-06.", "type": "nominal" },
-    { "met": 90, "label": "BALLISTIC TRANSFER", "note": "Low-energy ballistic capture trajectory in progress.", "type": "info" },
-    { "met": 110, "label": "LOI", "note": "Lunar orbit insertion.", "type": "nominal" },
-    { "met": 135, "label": "TOUCHDOWN", "note": "Soft-landing at Shioli Crater 2024-01-19 15:20 UTC. Within target accuracy: about 10 m from the target.", "type": "nominal" },
-    { "met": 135.01, "label": "TILTED LANDING", "note": "Lander resting nose-down due to engine anomaly during final descent. Solar panels initially in shadow.", "type": "warning" },
-    { "met": 144, "label": "POWER RESUMED", "note": "Sun angle changes; solar panels generate power; the lander survived three lunar nights, with contact until April 2024.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "H-IIA 202 from Tanegashima 2023-09-06.",
+      "title": "Launch — H-IIA",
+      "description": "Tanegashima, Japan, 2023-09-06. SLIM (Smart Lander for Investigating Moon) — JAXA's first lunar landing attempt. Designed to demonstrate \"pinpoint\" landing — better than 100-m accuracy versus the kilometres of dispersion in earlier Moon landings."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "H-IIA upper stage burn places SLIM on a long-duration energy-efficient transfer."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "First post-TMI cleanup."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4 — final pre-LOI",
+      "description": "Final approach targeting before lunar orbit insertion."
+    },
+    "ballistic-transfer": {
+      "label": "BALLISTIC TRANSFER",
+      "note": "Low-energy ballistic capture trajectory in progress."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion.",
+      "title": "Lunar orbit insertion",
+      "description": "2023-12-25. Captured into a 600 × 4,000 km polar orbit. JAXA spent ~30 days lowering perilune to ~15 km for the descent."
+    },
+    "edl-or-oi": {
+      "label": "TOUCHDOWN",
+      "note": "Soft-landing at Shioli Crater 2024-01-19 15:20 UTC. Within target accuracy: about 10 m from the target.",
+      "title": "Lunar pinpoint landing — Shioli crater",
+      "description": "2024-01-19. SLIM landed about 10 m from its target point inside Shioli crater (13.3°S, 25.2°E) — the most precise lunar landing of any mission ever. Japan becomes the 5th nation to soft-land on the Moon. The landing posture was off-nominal (a thrust-vector anomaly tipped the lander on its side), but the solar panels later caught sunlight 9 days into the lunar day and the mission returned surface science."
+    },
+    "tilted-landing": {
+      "label": "TILTED LANDING",
+      "note": "Lander resting nose-down due to engine anomaly during final descent. Solar panels initially in shadow."
+    },
+    "power-resumed": {
+      "label": "POWER RESUMED",
+      "note": "Sun angle changes; solar panels generate power; the lander survived three lunar nights, with contact until April 2024."
+    }
+  },
   "vehicle_stage": "H-IIA 2nd stage"
 }

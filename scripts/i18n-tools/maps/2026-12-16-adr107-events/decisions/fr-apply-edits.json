@@ -1,0 +1,8 @@
+[
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "Départ de Vesta — spirale ionique vers Cérès",
+    "new": "Départ de Vesta — spirale à poussée ionique vers Cérès"
+  }
+]

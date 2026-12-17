@@ -6,38 +6,31 @@
   "type": "LANDER SENZA EQUIPAGGIO · COMPLETATA",
   "first": "Primo allunaggio morbido sulla Luna; prime fotografie dalla superficie lunare",
   "description": "Dopo 11 fallimenti sovietici e 5 missioni americane Ranger progettate solo per impattare, Luna 9 divenne il primo veicolo spaziale ad allunare dolcemente su un altro mondo. Nove immagini — tra cui cinque panorami — trasmesse in sette sessioni radio (8 h 5 min in totale) nel corso di tre giorni risolsero un dibattito scientifico di lunga data: la superficie della Luna era solida, non un mare di polvere abbastanza profondo da inghiottire un lander. La missione durò 3 giorni prima dell'esaurimento della batteria. Nel giro di pochi mesi, ogni missione diretta verso la Luna adottò l'allunaggio dolce come standard.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Molniya-M da Bajkonur 31-01-1966.",
-      "type": "nominal"
+      "note": "Molniya-M da Bajkonur 31-01-1966."
     },
-    {
-      "met": 3,
-      "label": "ALLUNAGGIO",
-      "note": "Allunaggio morbido a Oceanus Procellarum 1966-02-03 18:45 UTC. Primo allunaggio morbido su un altro mondo.",
-      "type": "nominal"
-    },
-    {
-      "met": 3.01,
-      "label": "PRIME IMMAGINI",
-      "note": "Nove immagini tra cui cinque panorami, trasmesse in sette sessioni (8 h 5 min in totale) nel corso di tre giorni.",
-      "type": "info"
-    },
-    {
-      "met": 6,
-      "label": "PERDITA DEL SEGNALE",
-      "note": "Batteria esaurita; ultima trasmissione il 1966-02-06.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Block-L del Molniya-M",
-  "flight_events": [
-    {
-      "met": 1.5,
+    "tcm": {
       "label": "Correzione di traiettoria",
       "description": "Ritocco della traiettoria a metà crociera."
+    },
+    "arrival": {
+      "label": "ALLUNAGGIO",
+      "note": "Allunaggio morbido a Oceanus Procellarum 1966-02-03 18:45 UTC. Primo allunaggio morbido su un altro mondo."
+    },
+    "edl-or-oi": {
+      "label": "PRIME IMMAGINI",
+      "note": "Nove immagini tra cui cinque panorami, trasmesse in sette sessioni (8 h 5 min in totale) nel corso di tre giorni."
+    },
+    "signal-loss": {
+      "label": "PERDITA DEL SEGNALE",
+      "note": "Batteria esaurita; ultima trasmissione il 1966-02-06."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione translunare",
+      "description": "L'accensione dello stadio superiore Molniya-M invia Luna 9 su una traiettoria di discesa diretta della durata di 3 giorni."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Block-L del Molniya-M"
 }

@@ -6,58 +6,51 @@
   "type": "ORBITER · COMPLETATA",
   "first": "Prima missione dedicata allo studio di come Marte abbia perso la sua atmosfera",
   "description": "MAVEN (Mars Atmosphere and Volatile Evolution) risponde alla domanda \"dov'è finita l'aria di Marte?\" La sua orbita ellittica si immerge nell'atmosfera superiore, campionando ioni e particelle neutre mentre il vento solare le porta via. Risultati: Marte perde circa 100 g di atmosfera al secondo nello spazio; in miliardi di anni è abbastanza per spiegare il clima scomparso. La sonda ha fatto anche da relè fondamentale per i mezzi in superficie, tra cui Curiosity e Perseverance, finché non ha perso il contatto nel dicembre 2025; la NASA ha dichiarato conclusa la missione nel giugno 2026.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 401 da Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 401 da Cape Canaveral SLC-41."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione della traiettoria.",
-      "type": "nominal"
+      "note": "Prima correzione della traiettoria."
     },
-    {
-      "met": 308,
-      "label": "INSERIMENTO IN ORBITA DI MARTE",
-      "note": "L'accensione del motore principale di 33 minuti cattura MAVEN in un'orbita scientifica ellittica di 35 ore.",
-      "type": "nominal"
-    },
-    {
-      "met": 350,
-      "label": "PRIMA SCIENZA",
-      "note": "Iniziano le campagne di «immersione profonda» per il campionamento dell'atmosfera, con altitudine di periapsi di circa 125 km.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 55,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 94.6,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Correzione a metà crociera."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 134.2,
+    "tcm-5": {
       "label": "TCM-5",
       "description": "Correzione della fase di avvicinamento."
     },
-    {
-      "met": 200,
+    "tcm-6": {
       "label": "TCM-6 — ultima accensione prima dell'inserimento in orbita marziana",
       "description": "Affina il puntamento di avvicinamento per l'inserimento in orbita marziana."
+    },
+    "arrival": {
+      "label": "INSERIMENTO IN ORBITA DI MARTE",
+      "note": "L'accensione del motore principale di 33 minuti cattura MAVEN in un'orbita scientifica ellittica di 35 ore."
+    },
+    "first-science": {
+      "label": "PRIMA SCIENZA",
+      "note": "Iniziano le campagne di «immersione profonda» per il campionamento dell'atmosfera, con altitudine di periapsi di circa 125 km."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione dello stadio superiore Centaur mette MAVEN su un trasferimento di 10 mesi verso Marte."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita marziana",
+      "description": "L'accensione di 33 minuti del motore principale ha immesso MAVEN in un'orbita ellittica di 35 ore. Successivamente l'orbita è stata ridotta a un'orbita scientifica di 4,5 ore, compresa tra 150 e 6.200 km. MAVEN ha perso il contatto il 6 dicembre 2025 e la NASA ha dichiarato conclusa la missione il 3 giugno 2026; fino ad allora ha inoltre svolto la funzione di ponte di trasmissione per i rover Perseverance e Curiosity."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)"
 }

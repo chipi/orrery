@@ -6,12 +6,37 @@
   "type": "CARGO LANDER · PLANNED",
   "first": "First flight of Blue Origin's Blue Moon lunar lander architecture",
   "description": "Blue Origin's first cargo Blue Moon lander, contracted under NASA's Commercial Lunar Payload Services (CLPS) program. A single-stage descent vehicle powered by the BE-7 cryogenic engine, designed to deliver up to ~3 tonnes of payload to the lunar surface. Launches on Blue Origin's New Glenn from Cape Canaveral, is left in low Earth orbit, then performs trans-lunar injection, lunar orbit insertion and powered descent on its own BE-7. The Mark 1 cargo flight precedes the human-rated Mark 2, which NASA contracted for crewed Artemis landings — now one of the two candidate landers for Artemis IV and later missions.",
-  "events": [
-    { "met": 0, "label": "NEW GLENN LAUNCH", "note": "Lifts off from Cape Canaveral LC-36; first stage returns for downrange recovery.", "type": "nominal" },
-    { "met": 0.2, "label": "TLI", "note": "The lander's own BE-7 performs the trans-lunar injection burn; New Glenn left it in low Earth orbit.", "type": "nominal" },
-    { "met": 1.5, "label": "TCM-1", "note": "First mid-course correction.", "type": "nominal" },
-    { "met": 4, "label": "LOI", "note": "Lunar orbit insertion via BE-7 main engine.", "type": "nominal" },
-    { "met": 4.1, "label": "POWERED DESCENT", "note": "BE-7 throttled descent to lunar surface — first Blue Origin lunar touchdown.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "NEW GLENN LAUNCH",
+      "note": "Lifts off from Cape Canaveral LC-36; first stage returns for downrange recovery.",
+      "title": "Launch — New Glenn (planned)",
+      "description": "Cape Canaveral LC-36, NET early 2027 (slipped from 2025 after a New Glenn hotfire anomaly in May 2026). Blue Origin's Blue Moon Mk1 cargo lander (named Endurance) — first uncrewed surface mission of Blue Origin's two-class lunar landing architecture. Mk1 carries ~3 metric tons of payload; the larger Mk2 is the human-rated lander NASA contracted for crewed Artemis landings."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "The lander's own BE-7 performs the trans-lunar injection burn; New Glenn left it in low Earth orbit.",
+      "title": "Trans-lunar injection",
+      "description": "New Glenn leaves Mk1 in low Earth orbit; after three to four orbits the lander's own BE-7 raises it to an elliptical orbit, then burns for the Moon — a 4-day translunar coast."
+    },
+    "tcm": {
+      "label": "TCM-1",
+      "note": "First mid-course correction.",
+      "title": "MCC-1 — first midcourse correction",
+      "description": "Refines the trajectory after TLI dispersion."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion via BE-7 main engine.",
+      "title": "Lunar orbit insertion",
+      "description": "Lander captures into a 100-km circular lunar orbit before descent."
+    },
+    "edl-or-oi": {
+      "label": "POWERED DESCENT",
+      "note": "BE-7 throttled descent to lunar surface — first Blue Origin lunar touchdown.",
+      "title": "Lunar powered descent — south polar region",
+      "description": "Blue Moon's single BE-7 hydrogen/oxygen engine (the first hydrogen-fuelled lunar lander engine) executes the powered descent. Targets a south polar landing site near future Artemis crewed sites."
+    }
+  },
   "vehicle_stage": "New Glenn 2nd stage (to low Earth orbit)"
 }

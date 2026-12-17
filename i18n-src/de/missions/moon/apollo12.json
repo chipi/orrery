@@ -12,77 +12,58 @@
   "first": "Zweite bemannte Mondlandung — punktgenaue Landung 163 m von Surveyor 3 entfernt",
   "description": "Die zweite bemannte Mondlandung. Die Saturn V wurde während des Aufstiegs zweimal vom Blitz getroffen (T+36 s und T+52 s) — Bean stellte das Raumfahrzeug durch den berühmten „SCE to AUX\"-Befehl des EECOM John Aaron wieder her, dann richtete die Besatzung die Inertialplattform in der Mondumlaufbahn neu aus. Conrad und Bean führten eine präzise Landung auf dem Ozean der Stürme durch, nur 163 m vom Surveyor 3 entfernt (der im April 1967 sanft gelandet war), liefen dann zu Surveyor 3 und entfernten dessen Kamera sowie eine Probe seiner Oberfläche — Teile, die zur Analyse der Langzeitbelastung durch die Mondoberfläche zur Erde zurückkehrten. Sie setzten das ALSEP ein (das vollständige Apollo Lunar Surface Experiments Package — das erste ALSEP, im Gegensatz zu Apollo 11s einfacherem EASEP), das 8 Jahre lang Daten übertrug. Die Mission brachte 34 kg Proben zurück, darunter dunkle Maria-Basalte.",
   "dispatch": "Wenn Apollo 11 bewies, dass man den Mond erreichen konnte, bewies Apollo 12, dass man einen bestimmten Punkt darauf erreichen konnte. Sechsunddreißig Sekunden nach dem Start traf ein Blitz die Rakete und schaltete die Instrumente des Raumschiffs aus; ein junger Flugleiter namens John Aaron zog eine obskure Lösung — „SCE to AUX\" — aus dem Gedächtnis, und der Flug ging weiter. Dann setzten Conrad und Bean ihre Mondfähre auf dem Ozean der Stürme ein paar hundert Fuß von einer Sonde entfernt auf, die seit zwei Jahren dort stand, gingen hinüber und brachten Teile davon nach Hause. Diese Präzision war das eigentliche Ergebnis: Der Mond hatte aufgehört, ein Ziel zu sein, und war zu einer Adresse geworden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-507) vom Kennedy Space Center LC-39A 14.11.1969 16:22 UTC. Zwei Blitzschläge auf dem Stack (T+36 s, T+52 s) schalteten Brennstoffzellen aus; Wiederherstellung über „SCE to AUX\"-Befehl.",
-      "type": "warning"
+      "note": "Saturn V (AS-507) vom Kennedy Space Center LC-39A 14.11.1969 16:22 UTC. Zwei Blitzschläge auf dem Stack (T+36 s, T+52 s) schalteten Brennstoffzellen aus; Wiederherstellung über „SCE to AUX\"-Befehl."
     },
-    {
-      "met": 0.116,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-Lunar-Injection — Wiederherstellung nach Blitzschlägen bestätigt; Mission GO für den Mond.",
-      "type": "nominal"
+      "note": "Trans-Lunar-Injection — Wiederherstellung nach Blitzschlägen bestätigt; Mission GO für den Mond."
     },
-    {
-      "met": 3.476,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn. SPS ∆v ~0,89 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.607,
-      "label": "LANDUNG",
-      "note": "Intrepid landet in Oceanus Procellarum (Statio Cognitum) 1969-11-19 06:54 UTC — innerhalb von 163 m von Surveyor 3 (die präziseste Mondlandung bisher).",
-      "type": "nominal"
-    },
-    {
-      "met": 5.58,
-      "label": "SURVEYOR 3 BESUCH",
-      "note": "Conrad + Bean gehen zum Surveyor 3 (~163 m entfernt), entfernen dessen Fernsehkamera + Proben zur Rückkehr zur Erde — das erste Mal, dass eine Besatzung ein zuvor gelandetes robotisches Raumfahrzeug besuchte.",
-      "type": "info"
-    },
-    {
-      "met": 5.919,
-      "label": "AUFSTIEG",
-      "note": "Intrepid hebt ab nach 31 h 31 min auf der Oberfläche. 34 kg Proben zurückgebracht.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.25,
-      "label": "LM-AUFSCHLAG",
-      "note": "Intrepid-Aufstiegsstufe absichtlich auf dem Mond abgestürzt, um ALSEP-Seismometer zu kalibrieren — die erste Aufstiegsstufe eines bemannten Raumfahrzeugs, die absichtlich auf dem Mond aufschlug und von einem Oberflächenseismometer aufgezeichnet wurde.",
-      "type": "info"
-    },
-    {
-      "met": 7.186,
-      "label": "TEI",
-      "note": "Trans-Earth-Injection. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 10.192,
-      "label": "WASSERUNG",
-      "note": "CM wasserte am 24. November 1969 um 20:58 UTC im Südpazifik. Bergung durch die USS Hornet.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.287,
+    "tcm-1": {
       "label": "MCC-2 — Kurskorrektur",
       "description": "SPS-Zündung bei GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s); sie führte Apollo 12 von der Free-Return-Bahn auf die hybride Nicht-Free-Return-Bahn, die für die Präzisionslandung nötig war."
     },
-    {
-      "met": 7.852,
+    "loi": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn. SPS ∆v ~0,89 km/s."
+    },
+    "touchdown": {
+      "label": "LANDUNG",
+      "note": "Intrepid landet in Oceanus Procellarum (Statio Cognitum) 1969-11-19 06:54 UTC — innerhalb von 163 m von Surveyor 3 (die präziseste Mondlandung bisher)."
+    },
+    "surveyor-3-visit": {
+      "label": "SURVEYOR 3 BESUCH",
+      "note": "Conrad + Bean gehen zum Surveyor 3 (~163 m entfernt), entfernen dessen Fernsehkamera + Proben zur Rückkehr zur Erde — das erste Mal, dass eine Besatzung ein zuvor gelandetes robotisches Raumfahrzeug besuchte."
+    },
+    "ascent": {
+      "label": "AUFSTIEG",
+      "note": "Intrepid hebt ab nach 31 h 31 min auf der Oberfläche. 34 kg Proben zurückgebracht."
+    },
+    "lm-impact": {
+      "label": "LM-AUFSCHLAG",
+      "note": "Intrepid-Aufstiegsstufe absichtlich auf dem Mond abgestürzt, um ALSEP-Seismometer zu kalibrieren — die erste Aufstiegsstufe eines bemannten Raumfahrzeugs, die absichtlich auf dem Mond aufschlug und von einem Oberflächenseismometer aufgezeichnet wurde."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth-Injection. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Kurskorrektur auf dem Rückflug 1",
       "description": "Kleine Korrektur bei GET 188:27:16 (1969-11-22 12:49 UTC); eine zweite folgt bei GET 241:22:00."
     },
-    {
-      "met": 10.057,
+    "tcm-3": {
       "label": "Kurskorrektur auf dem Rückflug 2",
       "description": "Letzte Feinkorrektur des Eintrittskorridors bei GET 241:22:00 (1969-11-24 17:44 UTC), etwa 3 h vor der Trennung des Kommandomoduls."
+    },
+    "earth-return": {
+      "label": "WASSERUNG",
+      "note": "CM wasserte am 24. November 1969 um 20:58 UTC im Südpazifik. Bergung durch die USS Hornet."
+    },
+    "descent-start": {
+      "label": "LM Intrepid Abstieg unter Antrieb",
+      "description": "1969-11-19 06:42 UTC, GET 110:20:38. Conrad und Bean beginnen den Abstieg unter Antrieb und landen bei GET 110:32:36, innerhalb von 535 ft (163 m) von Surveyor 3 im Ozean der Stürme."
     }
-  ]
+  }
 }

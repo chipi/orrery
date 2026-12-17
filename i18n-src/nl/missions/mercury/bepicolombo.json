@@ -6,69 +6,50 @@
   "type": "ORBITER · ACTIEF",
   "first": "Eerste gezamenlijke Europese en Japanse missie naar een planeet; tweede ruimtevaartuig ooit dat Mercurius omcirkelt (na Messenger)",
   "description": "Gezamenlijke ESA/JAXA-missie naar Mercurius, gelanceerd 2018-10-20 — genoemd naar de Italiaanse wiskundige Giuseppe (Bepi) Colombo, die de baan van Mariner 10 met meerdere scheervluchten ontwierp. De reis van acht jaar maakt gebruik van 9 zwaartekrachtassists (Aarde 2020, Venus 2020, Venus 2021, gevolgd door zes scheervluchten langs Mercurius 2021–2025) plus continue ion-elektrische stuwing van de Mercury Transfer Module om de enorme zonnegradiënt tussen de banen van de Aarde en Mercurius af te voeren. De MTM werd op 2026-09-03 afgestoten en de stack kwam op 2026-11-21 in een baan om Mercurius; de twee orbiters — ESA's MPO (planetair oppervlak + samenstelling) en JAXA's Mio (magnetosfeer) — zullen zich naar plan op 9–10 december 2026 scheiden, met wetenschappelijke operaties vanaf april 2027. Tests van de algemene relativiteitstheorie via radiowetenschappelijke afstandsbepaling in de sterke zwaartekrachtomgeving van de Zon bij Mercurius zijn ook gepland.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Ariane 5 ECA brengt BepiColombo vanuit Kourou omhoog voor zijn acht jaar durende ionencruise naar Mercurius.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA brengt BepiColombo vanuit Kourou omhoog voor zijn acht jaar durende ionencruise naar Mercurius."
     },
-    {
-      "met": 538,
+    "flyby-1": {
       "label": "AARDE-FLYBY",
-      "note": "Enkele zwaartekrachtassist langs de Aarde start de keten van zwaartekrachtassists in het binnenste zonnestelsel.",
-      "type": "nominal"
+      "note": "Enkele zwaartekrachtassist langs de Aarde start de keten van zwaartekrachtassists in het binnenste zonnestelsel."
     },
-    {
-      "met": 726,
+    "flyby-2": {
       "label": "VENUS-FLYBY #1",
-      "note": "Eerste zwaartekrachtassist rond Venus.",
-      "type": "nominal"
+      "note": "Eerste zwaartekrachtassist rond Venus."
     },
-    {
-      "met": 1025,
+    "flyby-3": {
       "label": "VENUS-FLYBY #2",
-      "note": "Tweede zwaartekrachtassist rond Venus start de Mercurius-benaderingsfase.",
-      "type": "nominal"
+      "note": "Tweede zwaartekrachtassist rond Venus start de Mercurius-benaderingsfase."
     },
-    {
-      "met": 1077,
+    "flyby-4": {
       "label": "MERCURIUS-FLYBY #1",
-      "note": "Eerste van zes zwaartekrachtassists rond Mercurius.",
-      "type": "nominal"
+      "note": "Eerste van zes zwaartekrachtassists rond Mercurius."
     },
-    {
-      "met": 2954,
-      "label": "INSERTIE IN BAAN OM MERCURIUS",
-      "note": "Op 21 nov. 2026 in een baan; MPO en Mio scheiden 9–10 dec. (gepland); wetenschap vanaf april 2027.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1342,
+    "flyby-5": {
       "label": "Mercurius nr. 2 — zwaartekrachtassist",
       "description": "Dichtste nadering 200 km op 2022-06-23."
     },
-    {
-      "met": 1703,
+    "flyby-6": {
       "label": "Mercurius nr. 3 — zwaartekrachtassist",
       "description": "Dichtste nadering 236 km op 2023-06-19. Controlepunt halverwege de reis — het in bedrijf stellen van de instrumenten gaat door op de trajecten op grote hoogte."
     },
-    {
-      "met": 2146,
+    "flyby-7": {
       "label": "Mercurius nr. 4 — zwaartekrachtassist",
       "description": "Dichtste nadering 165 km op 2024-09-04. De dichtste flyby tot dan toe in de reeks van BepiColombo; de nabijheid levert een flinke remmende ∆v."
     },
-    {
-      "met": 2234,
+    "flyby-8": {
       "label": "Mercurius nr. 5 — zwaartekrachtassist",
       "description": "Dichtste nadering 37 626 km op 2024-12-01. Voorlaatste flyby van Mercurius — de laatste twee assists verkleinen de baan tot de geometrie die voor de invangst nodig is."
     },
-    {
-      "met": 2272,
+    "flyby-9": {
       "label": "Mercurius nr. 6 — zwaartekrachtassist",
       "description": "Laatste flyby op 2025-01-08. Een fout in de stroomvoorziening van de stuwmotoren, ontdekt op 26 april 2024, vertraagde de aankomst met ongeveer 11 maanden en schoof de baaninsertie van december 2025 naar november 2026."
+    },
+    "edl-or-oi": {
+      "label": "INSERTIE IN BAAN OM MERCURIUS",
+      "note": "Op 21 nov. 2026 in een baan; MPO en Mio scheiden 9–10 dec. (gepland); wetenschap vanaf april 2027."
     }
-  ]
+  }
 }

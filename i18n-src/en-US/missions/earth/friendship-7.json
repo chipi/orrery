@@ -7,30 +7,22 @@
   "first": "First American to orbit the Earth",
   "dispatch": "Friendship 7 is the flight where the United States finally caught its breath. John Glenn was the first American to orbit — three times around the planet, ten months after Gagarin — and for a country that had spent four years watching the Soviets go first, that was enough to make him the most famous man in the nation overnight. The drama came near the end: a faulty sensor suggested his heat shield might be loose, and controllers had him keep his spent retro-pack strapped on through reentry as a long shot to hold it in place. It held. Glenn came home, and the anxiety that had hung over the whole program lifted with him.",
   "description": "John Glenn's 3-orbit flight — first American to orbit Earth, 10 months after Gagarin and 6 months after Titov. Orbit: 159 × 265 km, inclination 32.5°. A heat-shield warning indicator in mission control suggested the shield might be loose — the retropack was kept attached through re-entry as a backup. On the first orbit, at sunrise, Glenn made his famous \"fireflies\" observation — ice crystals shed from the outside of the spacecraft. Splashdown 1287 km southeast of Cape Canaveral, 4 h 55 min after launch. Glenn returned to space 36 years later on STS-95 (1998) at age 77. Friendship 7 on display at the National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
-      "note": "Atlas LV-3B from Cape Canaveral LC-14 1962-02-20 14:47 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B from Cape Canaveral LC-14 1962-02-20 14:47 UTC."
     },
-    {
-      "met": 0.0001,
+    "orbit-insert": {
       "label": "ORBIT INSERT",
-      "note": "Insertion into 159 × 265 km Earth orbit, inclination 32.5°.",
-      "type": "nominal"
+      "note": "Insertion into 159 × 265 km Earth orbit, inclination 32.5°."
     },
-    {
-      "met": 0.005,
+    "fireflies": {
       "label": "\"FIREFLIES\"",
-      "note": "Glenn reports luminous \"fireflies\" outside the window — ice crystals shed from the outside of the spacecraft, seen at orbital sunrise.",
-      "type": "info"
+      "note": "At his first orbital sunrise Glenn reports luminous \"fireflies\" outside the window, later traced to frost particles shed by the spacecraft."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "SPLASHDOWN",
-      "note": "Capsule splashed down 1287 km SE of Cape Canaveral after 3 orbits / 4h 55min. Recovery by USS Noa.",
-      "type": "nominal"
+      "note": "Capsule splashed down 1287 km SE of Cape Canaveral after 3 orbits / 4h 55min. Recovery by USS Noa."
     }
-  ]
+  }
 }

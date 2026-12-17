@@ -44,8 +44,8 @@ const BEATS: BeatCase[] = [
   // Cassini's orbit insertion (2451) now merges into Phoebe's tick (2431): Pioneer 11 at Saturn.
   { planet: 'saturn', mission: 'pioneer-11', metDays: 2339 },
   { planet: 'uranus', mission: 'voyager-2', metDays: 3079 },
-  // Neptune (4388) merges into the Triton tick five hours before it (4387.7682), which carries it.
-  { planet: 'neptune', mission: 'voyager-2', metDays: 4387.7682 },
+  // Triton (4387.7682) merges into the Neptune tick five hours before it (4387.5599), which carries it.
+  { planet: 'neptune', mission: 'voyager-2', metDays: 4387.5599 },
 ];
 
 async function loadMissionAndJumpToFlyby(

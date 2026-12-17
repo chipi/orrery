@@ -45,5 +45,38 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "vostok-6-join",
+        "met_days": 1.8964,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Vostok_5 + https://spacefacts.de/mission/english/vostok-6.htm (Vostok 6 launch 09:29:52 UTC 16 Jun)",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "closest-approach",
+        "met_days": 1.9035,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "eject-land",
+        "met_days": 4.965,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

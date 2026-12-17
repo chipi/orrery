@@ -1,0 +1,8 @@
+[
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "Partenza da Vesta — spirale ionica verso Cerere",
+    "new": "Partenza da Vesta — spirale a spinta ionica verso Cerere"
+  }
+]

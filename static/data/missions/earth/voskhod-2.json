@@ -46,5 +46,46 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "orbit-insert",
+        "met_days": 0.0061,
+        "time_precision": "minute",
+        "source": "https://www.russianspaceweb.com/voskhod2-launch.html (stage III separation L+527 s)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "eva",
+        "met_days": 0.065,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "landing",
+        "met_days": 1.085,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Voskhod_2 + https://spacefacts.de/mission/english/voskhod-2.htm (landing 09:02:17 UTC 19 Mar)",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "rescue",
+        "met_days": 2.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

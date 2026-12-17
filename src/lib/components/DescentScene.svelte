@@ -12,6 +12,7 @@
 -->
 <script lang="ts">
   import { onMount, onDestroy, untrack, type Snippet } from 'svelte';
+  import { MediaQuery } from 'svelte/reactivity';
   import * as m from '$lib/paraglide/messages';
   import Chip from '$lib/components/Chip.svelte';
   import { hudLabel } from '$lib/orbital/hud-labels';
@@ -25,6 +26,7 @@
   } from '$lib/three/descent-scene';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { preloadDescentModels } from '$lib/three/descent-landers';
+  import { hasGroundDetail, prepareGroundTexture } from '$lib/three/descent-ground';
   import { page } from '$app/state';
   import { resolveQualitySync } from '$lib/quality/quality-tier';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
@@ -262,7 +264,13 @@
     const laterT = summary.events.find((e) => e.realT != null)?.t;
     return tdT != null && clockT >= tdT && laterT != null && clockT < laterT ? landedCaption : null;
   });
-  const cleanFrame = $derived(hudHidden || shownCaption != null);
+  // A phone under /fly's shared clock has no HUD toggle here (.external hides it), and the full
+  // HUD is laid out for a desktop: entered with the page's panels open (the MISSION tab), it
+  // stacked the title on the clock and the dossier on the RETRO chip. It keeps the compact set.
+  const phone = new MediaQuery('(hover: none), (pointer: coarse), (max-width: 640px)', false);
+  const cleanFrame = $derived(
+    hudHidden || shownCaption != null || (externalClock && phone.current),
+  );
   // A landed beat drawn seconds after touchdown but done hours later (Yutu down the ramp 7 h on)
   // jumps the E+ readout to its real time once it is passed.
   const metT = $derived.by(() => {
@@ -291,14 +299,20 @@
   };
 
   // The descent's craft models load on demand (descent-landers.ts); the scene is built once they
-  // are in, or with the Tier 0 silhouettes if the load fails.
+  // are in, or with the Tier 0 silhouettes if the load fails. The ground texture too: the page
+  // starts it in a worker at mission load, and building the scene before it lands computed the
+  // rest on the main thread, the cruise frozen underneath (566 ms, Apollo 11, phone profile).
   let unmounted = false;
   /** The warm-up's outcome (data-warm), for the debug tab and the e2e guard. */
   let warmNote = $state('pending');
   onMount(() => {
     let stop: (() => void) | undefined;
     onWarming?.(true);
-    void preloadDescentModels()
+    const body = mission.body;
+    void Promise.all([
+      preloadDescentModels().catch(() => undefined),
+      hasGroundDetail(body) ? prepareGroundTexture(body) : undefined,
+    ])
       .catch(() => undefined)
       .then(() => {
         if (!unmounted) stop = start();
@@ -1200,6 +1214,11 @@
     display: none;
   }
   @media (hover: none), (pointer: coarse) {
+    /* Above the readout strip (84 px up, two rows with the flight computer's): at 96 px the
+       touchdown caption covered it. */
+    .beat-caption {
+      bottom: 148px;
+    }
     .descent-mstrip {
       position: fixed;
       bottom: 84px;

@@ -6,65 +6,51 @@
   "type": "PRECISIELANDER · GEVLOGEN",
   "first": "Eerste precisielanding binnen 100 m van het doel op een andere wereld",
   "description": "Tot SLIM hadden maanlandingen een nauwkeurigheid van kilometers bij het richten. JAXA's Smart Lander demonstreerde een nauwkeurigheid van 100 m — de precisie die nodig is voor bemande missies om te koppelen met voorgepositioneerde vracht, voor opstijgvoertuigen voor monsterterugkeer om hun partners in een baan te vinden en voor elke toekomstige architectuur die afhankelijk is van landing op specifieke wetenschappelijk waardevolle locaties. SLIM gebruikte ook een lage-energie ballistische transfer naar de Maan (Hiten was daarin in 1991 de pionier), en arriveerde in 135 dagen, maar gebruikte minder drijfstof dan directe trajecten. Een demonstratie van het geduld dat interplanetaire missies zich kunnen veroorloven wanneer de tijdlijn niet de bindende beperking is.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "H-IIA 202 vanuit Tanegashima 2023-09-06.",
-      "type": "nominal"
+      "note": "H-IIA 202 vanuit Tanegashima 2023-09-06."
     },
-    {
-      "met": 90,
-      "label": "BALLISTISCHE TRANSFER",
-      "note": "Ballistisch vangsttraject met lage energie in uitvoering.",
-      "type": "info"
-    },
-    {
-      "met": 110,
-      "label": "LOI",
-      "note": "Maanbaan-insertie.",
-      "type": "nominal"
-    },
-    {
-      "met": 135,
-      "label": "NEERKOMST",
-      "note": "Zachte landing bij Shioli-krater 2024-01-19 15:20 UTC. Binnen target-nauwkeurigheid: ongeveer 10 m van het doel.",
-      "type": "nominal"
-    },
-    {
-      "met": 135.01,
-      "label": "GEKANTELDE LANDING",
-      "note": "De lander ligt met de neus omlaag door een motoranomalie tijdens de laatste afdaling. Zonnepanelen aanvankelijk in de schaduw.",
-      "type": "warning"
-    },
-    {
-      "met": 144,
-      "label": "STROOM HERVAT",
-      "note": "Zonnehoek verandert; zonnepanelen leveren stroom; de lander overleefde drie maannachten, met contact tot april 2024.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "tweede trap van de H-IIA",
-  "flight_events": [
-    {
-      "met": 25.34,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Eerste opruimcorrectie na de injectie."
     },
-    {
-      "met": 30,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 45.13,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 64.92,
+    "tcm-4": {
       "label": "TCM-4 — laatste voor de intrede in een baan om de maan",
       "description": "Laatste naderingsrichting voor de intrede in een baan om de maan."
+    },
+    "ballistic-transfer": {
+      "label": "BALLISTISCHE TRANSFER",
+      "note": "Ballistisch vangsttraject met lage energie in uitvoering."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Maanbaan-insertie."
+    },
+    "edl-or-oi": {
+      "label": "NEERKOMST",
+      "note": "Zachte landing bij Shioli-krater 2024-01-19 15:20 UTC. Binnen target-nauwkeurigheid: ongeveer 10 m van het doel."
+    },
+    "tilted-landing": {
+      "label": "GEKANTELDE LANDING",
+      "note": "De lander ligt met de neus omlaag door een motoranomalie tijdens de laatste afdaling. Zonnepanelen aanvankelijk in de schaduw."
+    },
+    "power-resumed": {
+      "label": "STROOM HERVAT",
+      "note": "Zonnehoek verandert; zonnepanelen leveren stroom; de lander overleefde drie maannachten, met contact tot april 2024."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunaire injectie",
+      "description": "Een ontsteking van de bovenste trap van de H-IIA plaatst SLIM op een langdurige, energiezuinige overdrachtsbaan."
     }
-  ]
+  },
+  "vehicle_stage": "tweede trap van de H-IIA"
 }

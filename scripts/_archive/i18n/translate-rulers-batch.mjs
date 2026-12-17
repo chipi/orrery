@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import '../../lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const I18N = path.join(ROOT, 'static/data/i18n');
@@ -118,7 +119,7 @@ const tool = {
 
 async function translate(client, bundle, locale, overlay) {
   const r = await client.messages.create({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-auto-sonnet',
     max_tokens: 4096,
     system: SYSTEM,
     tools: [tool],
@@ -204,7 +205,7 @@ async function translateChipAriaKey(client) {
     process.stdout.write(`  ${loc} ${KEY}... `);
     try {
       const r = await client.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-auto-sonnet',
         max_tokens: 200,
         system: SYSTEM2,
         messages: [

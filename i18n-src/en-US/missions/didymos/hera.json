@@ -6,5 +6,31 @@
   "type": "ASTEROID SURVEY · ACTIVE",
   "first": "ESA's follow-up to DART — surveying the deflected Didymos asteroid",
   "description": "Hera is the European Space Agency's contribution to humanity's first planetary-defence experiment. In 2022 NASA's DART spacecraft deliberately crashed into Dimorphos — the small moon of the asteroid Didymos — and measurably shortened its orbit. Hera, launched in October 2024 on a Falcon 9, is flying to the same binary asteroid (with a 2025 Mars gravity assist en route) to conduct the detailed post-impact survey DART couldn't: the size of the crater, Dimorphos's mass and internal structure, and precisely how much momentum the impact transferred. Together, DART and Hera turn a one-off demonstration into a repeatable, well-characterised deflection technique. Hera carries two CubeSats, Juventas and Milani, for close-up radar sounding and mineralogy.",
-  "vehicle_stage": "Falcon 9 second stage"
+  "vehicle_stage": "Falcon 9 second stage",
+  "events": {
+    "launch": {
+      "label": "Launch — Falcon 9 Block 5",
+      "description": "Cape Canaveral SLC-40, 2024-10-07. Hera departs on an Earth-escape trajectory toward the Didymos binary system."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-asteroid injection",
+      "description": "The Falcon 9 upper stage places Hera on an interplanetary transfer toward Didymos, routed via a 2025 Mars gravity assist."
+    },
+    "tcm-1": {
+      "label": "DSM-1",
+      "description": "First deep-space maneuver refines the interplanetary transfer toward the 2025 Mars gravity assist."
+    },
+    "flyby": {
+      "label": "Mars gravity assist",
+      "description": "A Mars flyby in March 2025 bends Hera's path toward Didymos and yields a bonus flyby of the Martian moon Deimos."
+    },
+    "tcm-2": {
+      "label": "DSM-2",
+      "description": "Second deep-space manoeuvre, in February 2026 after the Mars flyby, lining Hera up for its November 2026 rendezvous with Didymos."
+    },
+    "arrival": {
+      "label": "Didymos rendezvous",
+      "description": "Hera arrives at the Didymos binary and begins its detailed survey of Dimorphos and the DART impact crater."
+    }
+  }
 }

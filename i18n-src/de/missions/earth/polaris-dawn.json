@@ -12,30 +12,22 @@
   "type": "BEMANNTER FREIFLIEGER · GEFLOGEN",
   "first": "Erster kommerzieller Weltraumausstieg; höchster Erdorbit von Menschen seit Apollo 17 (1408 km)",
   "description": "Jared Isaacman (Kommandant), Scott „Kidd“ Poteet (Pilot), Sarah Gillis und Anna Menon (SpaceX-Ingenieurinnen / Missionsspezialistinnen). Gestartet am 2024-09-10 um 09:23 UTC vom LC-39A auf Falcon 9 B1083 mit Crew Dragon Resilience (C207, dritter Flug). Am Tag 1 wurde das Apogäum auf 1408 km angehoben — der höchste je von Menschen geflogene Orbit außerhalb der Apollo-Mondmissionen; danach wurde das Apogäum für die EVA auf einen kreisförmigen 730-km-Orbit abgesenkt. Tag 3 brachte den ersten kommerziellen Außenbordeinsatz: Isaacman und Gillis stiegen in neuen SpaceX-EVA-Anzügen durch die offene Luke aus (keine Schleuse — alle vier Besatzungsmitglieder waren dem vollen Kabinenvakuum ausgesetzt) und verbrachten jeweils ca. 8 Minuten im Vakuum mit Mobilitätstests. Getestet wurden auch Starlink-Laserverbindungen zwischen Satelliten aus dem Orbit. Wasserung vor Florida am 2024-09-15 um 07:36 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Falcon 9 B1083 von LC-39A, 2024-09-10 09:23 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9 B1083 von LC-39A, 2024-09-10 09:23 UTC."
     },
-    {
-      "met": 0.5,
+    "apogee-boost": {
       "label": "APOGÄUMSANHEBUNG",
-      "note": "Umlaufbahn auf 1408 km Apogäum erhöht – höchste bemannte Umlaufbahn seit Apollo 17.",
-      "type": "info"
+      "note": "Anhebung der Umlaufbahn auf ein Apogäum von 1.408 km: die höchste Erdumlaufbahn, die je von einer Besatzung geflogen wurde, über Gemini 11 im Jahr 1966."
     },
-    {
-      "met": 3,
+    "commercial-eva": {
       "label": "KOMMERZIELLER AUSSTIEG",
-      "note": "Isaacman + Gillis verließen die Kabine durch die Luke ins Vakuum – erster kommerzieller Weltraumausstieg.",
-      "type": "nominal"
+      "note": "Isaacman + Gillis verließen die Kabine durch die Luke ins Vakuum – erster kommerzieller Weltraumausstieg."
     },
-    {
-      "met": 4.93,
+    "splashdown": {
       "label": "WASSERUNG",
-      "note": "Resilience landete am 15.09.2024 um 07:36 UTC vor der Küste Floridas.",
-      "type": "nominal"
+      "note": "Resilience landete am 15.09.2024 um 07:36 UTC vor der Küste Floridas."
     }
-  ]
+  }
 }

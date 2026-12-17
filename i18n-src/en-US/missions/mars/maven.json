@@ -6,11 +6,56 @@
   "type": "ORBITER · FLOWN",
   "first": "First mission dedicated to studying how Mars lost its atmosphere",
   "description": "MAVEN — Mars Atmosphere and Volatile Evolution — answers the question 'where did Mars's air go?' Its elliptical orbit dips into the upper atmosphere, sampling ions and neutrals as the solar wind strips them away. Findings: Mars loses about 100 g of atmosphere per second to space — over billions of years that's enough to explain the missing climate. The spacecraft also served as a critical relay for surface assets, including Curiosity and Perseverance, until it lost contact in December 2025; NASA declared the mission over in June 2026.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Atlas V 401 from Cape Canaveral SLC-41.", "type": "nominal" },
-    { "met": 30, "label": "TCM-1", "note": "First trajectory correction.", "type": "nominal" },
-    { "met": 308, "label": "MARS ORBIT INSERTION", "note": "33-minute main engine burn captures MAVEN into a 35-hour elliptical science orbit.", "type": "nominal" },
-    { "met": 350, "label": "FIRST SCIENCE", "note": "Begins atmosphere-sampling 'deep dip' campaigns to periapsis altitudes ~125 km.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Atlas V 401 from Cape Canaveral SLC-41.",
+      "title": "Launch — Atlas V 401",
+      "description": "Cape Canaveral, 2013-11-18. MAVEN (Mars Atmosphere and Volatile EvolutioN) was designed to characterise how Mars lost its atmosphere — measuring the present-day atmospheric-escape rates that scaled backward in time explain how the planet went from a wet, dense atmosphere ~3.8 Gyr ago to today's thin CO₂ shell."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Centaur upper stage burn sets MAVEN on a 10-month transfer to Mars."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "note": "First trajectory correction.",
+      "description": "First post-TMI dispersion cleanup. ~30 days after launch is the standard for the first refinement burn."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise adjustment."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-5": {
+      "label": "TCM-5",
+      "description": "Approach-phase adjustment."
+    },
+    "tcm-6": {
+      "label": "TCM-6 — final pre-MOI burn",
+      "description": "Tightens approach targeting for Mars orbit insertion."
+    },
+    "arrival": {
+      "label": "MARS ORBIT INSERTION",
+      "note": "33-minute main engine burn captures MAVEN into a 35-hour elliptical science orbit.",
+      "title": "Mars approach",
+      "description": "Pre-MOI checkout phase. 2014-09-22 arrival — India's Mangalyaan arrived 2 days later on 2014-09-24."
+    },
+    "edl-or-oi": {
+      "label": "Mars orbit insertion",
+      "description": "33-minute main-engine burn captured MAVEN into a 35-hour elliptical orbit. The orbit was later trimmed to a 4.5-hour science orbit between 150 and 6,200 km. MAVEN lost contact on 2025-12-06 and NASA declared the mission over on 2026-06-03; until then it also served as a relay for the Perseverance + Curiosity rovers."
+    },
+    "first-science": {
+      "label": "FIRST SCIENCE",
+      "note": "Begins atmosphere-sampling 'deep dip' campaigns to periapsis altitudes ~125 km."
+    }
+  },
   "vehicle_stage": "Centaur upper stage (Atlas V 401)"
 }

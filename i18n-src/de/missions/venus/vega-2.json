@@ -6,24 +6,18 @@
   "type": "VORBEIFLUG + LANDER + BALLON · GEFLOGEN",
   "first": "Erste chemische Analyse von Venusgestein der Hochland-Art (Aphrodite Terra, 1985); gepaarte Halley-Begegnung mit Vega 1 lieferte Giottos Zielbestimmung",
   "description": "Zwilling von Vega 1, 6 Tage später (1984-12-21) für Redundanz + gepaarte Halley-Armada-Lösung gestartet. Das Abstiegsmodul von Vega 2 landete 1985-06-15 in der Rusalka Planitia an der nördlichen Flanke der Aphrodite Terra und nutzte XRF-Spektrometrie, um Anorthosit-Norit-Troctolith-Material zu finden — die erste chemische Analyse der Hochland-Kruste der Venus (die Zusammensetzung ähnelt Mondhochlanden, obwohl der Landeplatz selbst eine Ebene ist). Sein Ballon funktionierte identisch wie der von Vega 1 und trieb in der entgegengesetzten Hemisphäre bei ~240 km/h. Der Bus flog am Kometen 1P/Halley in 8030 km Entfernung am 1986-03-09 vorbei. Zusammen lieferten die beiden Vega-Busse die ersten Nahaufnahmen des Kometenkerns und präzisierten die Positionsbestimmung, die es Giotto ermöglichte, fünf Tage später einen Vorbeiflug in 596 km Entfernung zu versuchen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Proton-K / D-1 hebt Vega 2 von Baikonur 6 Tage hinter Vega 1 ab.",
-      "type": "nominal"
+      "note": "Proton-K / D-1 hebt Vega 2 von Baikonur 6 Tage hinter Vega 1 ab."
     },
-    {
-      "met": 176,
+    "flyby-1": {
       "label": "VENUS-BEGEGNUNG",
-      "note": "Abstiegsmodul landet in der Aphrodite Terra (Rusalka Planitia) + liefert erste chemische Analyse der Hochland-Kruste der Venus.",
-      "type": "nominal"
+      "note": "Abstiegsmodul landet in der Aphrodite Terra (Rusalka Planitia) + liefert erste chemische Analyse der Hochland-Kruste der Venus."
     },
-    {
-      "met": 443,
+    "flyby-2": {
       "label": "HALLEY-VORBEIFLUG",
-      "note": "Nächste Annäherung an den Kometen 1P/Halley in 8030 km — abgestimmte Positionsbestimmung für Giotto.",
-      "type": "nominal"
+      "note": "Nächste Annäherung an den Kometen 1P/Halley in 8030 km — abgestimmte Positionsbestimmung für Giotto."
     }
-  ]
+  }
 }

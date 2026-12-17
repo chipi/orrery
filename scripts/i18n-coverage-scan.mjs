@@ -231,7 +231,17 @@ function compare(loc, rel, en, tr, at = '') {
     return;
   }
   if (ke === 'object') {
-    for (const k of Object.keys(en)) compare(loc, rel, en[k], tr[k], at ? `${at}.${k}` : k);
+    for (const k of Object.keys(en)) {
+      // A mission event's longer label and structural description fall back to the locale's own
+      // label and note (getMission, ADR-107), so a locale that has those shows no English.
+      if (
+        tr[k] === undefined &&
+        /^events\.[^.]+$/.test(at) &&
+        ((k === 'title' && hasText(tr.label)) || (k === 'description' && hasText(tr.note)))
+      )
+        continue;
+      compare(loc, rel, en[k], tr[k], at ? `${at}.${k}` : k);
+    }
     for (const k of Object.keys(tr)) {
       if (k in en) continue;
       const where = `${rel} :: ${at ? `${at}.${k}` : k}`;

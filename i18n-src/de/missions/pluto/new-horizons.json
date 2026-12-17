@@ -7,36 +7,27 @@
   "first": "Erster Vorbeiflug an Pluto und seinen Monden; schärfste Bilder einer Welt im Kuipergürtel",
   "dispatch": "New Horizons hatte genau eine Chance und nutzte sie. Es gab keinen Orbit und keine Möglichkeit abzubremsen — neuneinhalb Jahre Reise, der schnellste je verzeichnete Start von der Erde, alles konzentriert auf wenige Stunden bei Pluto, ausgeführt von einer Maschine so weit entfernt, dass jeder Befehl Stunden brauchte, um anzukommen. Sie meisterte den Vorbeiflug am 14. Juli 2015 perfekt und kehrte die Erwartung einer toten Welt um: Pluto erwies sich als Welt mit Bergen aus Wassereis, einem riesigen herzförmigen Gletscher aus gefrorenem Stickstoff, der sich noch immer langsam wälzt, und einer jungen, aktiven Oberfläche, von der niemand dachte, dass ein so kleiner und kalter Körper sie bewahren könnte. Dann flog sie weiter zu Arrokoth, das 1,6 Milliarden Kilometer jenseits von Pluto liegt — die fernste Welt, die je aus der Nähe gesehen wurde — und sie fliegt noch immer.",
   "description": "Ein neuneinhalbjähriger Sprint nach dem bisher schnellsten Start: New Horizons komprimierte New Horizons jahrzehntelange Vorfreude auf einen Tag im Juli 2015 – eine Welt, die sich von einer pixeligen Unschärfe in Berge aus Wassereis und Stickstoffgletschern auf Plutos herzförmigem Tombaugh Regio verwandelte. Das Raumschiff flog später an Arrokoth vorbei und verband die Mission mit dem ursprünglichen Sonnensystem.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 551 verlässt die Erde auf einem Jupiter-Swing-by-Weg zu Pluto.",
-      "type": "nominal"
+      "note": "Atlas V 551 verlässt die Erde auf einem Jupiter-Swing-by-Weg zu Pluto."
     },
-    {
-      "met": 3463,
-      "label": "PLUTO-Vorbeiflug",
-      "note": "Größte Annäherung an Pluto; Hochgeschwindigkeitsbildgebung und Plasmadaten überfluten die Erde.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "STAR 48B (dritte Stufe)",
-  "flight_events": [
-    {
-      "met": 405,
+    "flyby-1": {
       "label": "Jupiter — Swing-by",
       "description": "Größte Annäherung 2,3 Millionen km an Jupiter am 2007-02-28. Die Begegnung diente dem Test der Instrumente und brachte rund 4 km/s heliozentrische Geschwindigkeit, was den Flug zu Pluto um etwa drei Jahre verkürzte. Wissenschaftliche Zugabe: detaillierte Atmosphärenkartierung, Ios Vulkanismus und die ersten Bilder des bis dahin unbeobachteten Kleinen Roten Flecks."
     },
-    {
-      "met": 3140.2944,
+    "milestone": {
       "label": "Über die Neptunbahn",
       "description": "2014-08-26, 02:04 UTC (10:04 pm EDT am 25. August). New Horizons kreuzte die Bahn des Neptun etwa 25 Jahre nach Voyager 2s größter Annäherung an den Planeten am 1989-08-25, am selben Kalendertag in US-Ostküstenzeit."
     },
-    {
-      "met": 4730,
+    "flyby-2": {
+      "label": "PLUTO-Vorbeiflug",
+      "note": "Größte Annäherung an Pluto; Hochgeschwindigkeitsbildgebung und Plasmadaten überfluten die Erde."
+    },
+    "flyby-3": {
       "label": "Arrokoth (2014 MU69) — Vorbeiflug im Kuipergürtel",
       "description": "Größte Annäherung 3.538 km an Arrokoth am 2019-01-01 — der damals fernste je versuchte Vorbeiflug (43 AE von der Sonne). Die Struktur als Kontaktdoppel, zwei annähernd kugelförmige Teile, durch einen schmalen Hals verbunden, stützte Modelle sanfter Akkretion bei der Entstehung von Planetesimalen im frühen Sonnensystem. Das Ziel hatte das Weltraumteleskop Hubble 2014 eigens gefunden, damit New Horizons nach Pluto ein zweites Ziel hatte."
     }
-  ]
+  },
+  "vehicle_stage": "STAR 48B (dritte Stufe)"
 }

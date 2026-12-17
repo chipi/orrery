@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { overwriteGetLocale } from '$lib/paraglide/runtime';
 import { getFlightMap, renderFlightMap, type ShownFlightMap } from './flight-maps';
 import { loadLabMessages, t } from './t';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 /** A map as an English reader sees it. */
 const shown = (goal: string): ShownFlightMap => renderFlightMap(getFlightMap(goal)!, t, 'en-US');
@@ -125,12 +126,9 @@ describe("the Apollo map's numbers come from the reference ledger", () => {
 
 describe("/fly's Apollo 11 events read the Lab map's times", () => {
   it('each event in static/data/missions/moon/apollo11.json is within 3 min of the map', async () => {
-    const { readFileSync } = await import('node:fs');
-    const mission = JSON.parse(readFileSync('static/data/missions/moon/apollo11.json', 'utf8')) as {
-      flight: { events: { type: string; met_days: number }[] };
-    };
+    const mission = readMissionFile('moon/apollo11');
     const onFly = (type: string): number =>
-      mission.flight.events.find((e) => e.type === type)!.met_days * 24 * 60;
+      mission.flight!.events!.find((e) => e.type === type)!.met_days * 24 * 60;
     const onMap = (name: string): number => {
       const [h, m] = met('apollo-round-trip', name).slice(2).split(':').map(Number);
       return h * 60 + m;

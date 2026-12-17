@@ -7,37 +7,27 @@
   "first": "Primera nave en orbitar un asteroide (433 Eros, 2000) y primer aterrizaje suave en cualquier cuerpo pequeño (2001-02-12)",
   "dispatch": "NEAR Shoemaker fue a Eros porque nadie sabía cómo era realmente un asteroide de cerca. Al llegar encontró un mundo acribillado de cráteres, con una depresión en forma de silla de montar, cubierto de un regolito fino que no tenía adónde ir con una gravedad casi nula. Durante un año cartografió cada cresta y cada roca desde la órbita; luego, en febrero de 2001, los controladores tentaron la suerte: redujeron cinco veces la órbita de la nave en dos semanas, la frenaron hasta una velocidad de paseo y la posaron en la superficie. Sobrevivió. Durante dieciséis días más transmitió desde Eros — el primer emisario de la Tierra en posarse sobre un cuerpo pequeño.",
   "description": "Misión del programa Discovery de la NASA, dirigida por el APL de la Universidad Johns Hopkins. Lanzada el 1996-02-17, NEAR Shoemaker sobrevoló el asteroide 253 Mathilde (1997-06-27) antes de que una asistencia gravitatoria de la Tierra (1998-01-23) ajustara su órbita para coincidir con la de Eros. La inserción orbital alrededor de 433 Eros el 2000-02-14 inició un estudio de 12 meses que devolvió 160 000 imágenes y mapas espectrales, de composición y de gravedad completos del cuerpo de tipo S de 34 × 11 × 11 km. El 2001-02-12, cuatro encendidos de frenado bajaron la nave desde unos 26 km; tocó la superficie a 1,9 m/s en un aterrizaje suave justo al sur de la depresión Himeros, en forma de silla de montar, cerca de 35,7°S, con imágenes devueltas hasta unos 120 m de la superficie. La nave sobrevivió y transmitió desde la superficie durante ~16 días.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO — DELTA II",
-      "note": "Cabo Cañaveral, 1996-02-17. Primera misión planetaria del programa Discovery.",
-      "type": "nominal"
+      "note": "Cabo Cañaveral, 1996-02-17. Primera misión planetaria del programa Discovery."
     },
-    {
-      "met": 496,
+    "flyby-1": {
       "label": "SOBREVUELO DE 253 MATHILDE",
-      "note": "27-06-1997: sobrevuelo a 1212 km del asteroide carbonáceo Mathilde; 500 imágenes.",
-      "type": "nominal"
+      "note": "27-06-1997: sobrevuelo a 1212 km del asteroide carbonáceo Mathilde; 500 imágenes."
     },
-    {
-      "met": 706,
+    "flyby-2": {
       "label": "ASISTENCIA GRAVITATORIA TERRESTRE",
-      "note": "1998-01-23: sobrevuelo a 540 km que ajusta la fase de la órbita para igualar la de Eros.",
-      "type": "nominal"
+      "note": "1998-01-23: sobrevuelo a 540 km que ajusta la fase de la órbita para igualar la de Eros."
     },
-    {
-      "met": 1458,
+    "edl-or-oi-1": {
       "label": "INSERCIÓN EN ÓRBITA DE EROS",
-      "note": "2000-02-14: primera nave en orbitar un asteroide; 12 meses de ciencia orbital.",
-      "type": "nominal"
+      "note": "2000-02-14: primera nave en orbitar un asteroide; 12 meses de ciencia orbital."
     },
-    {
-      "met": 1822,
+    "edl-or-oi-2": {
       "label": "ATERRIZAJE EN EROS — EDL",
-      "note": "2001-02-12: contacto con la superficie a 1,9 m/s — primer aterrizaje suave en cualquier cuerpo pequeño.",
-      "type": "nominal"
+      "note": "2001-02-12: contacto con la superficie a 1,9 m/s — primer aterrizaje suave en cualquier cuerpo pequeño."
     }
-  ],
+  },
   "vehicle_stage": "tercera etapa del Delta II 7925-8"
 }

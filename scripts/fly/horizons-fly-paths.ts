@@ -7,7 +7,7 @@
  * body's JPL position when Horizons does not cover the date yet (launch, a few hours before the
  * first tracked state). Between them: a sample every 1-10 days (about 1,500 a path), daily within
  * 15 days of each event, so a flyby turn is drawn as flown. Sun missions end at their first
- * perihelion, measured.
+ * perihelion, measured, unless RUN_ON_TO carries them on.
  *
  *   npx tsx scripts/fly/horizons-fly-paths.ts [id…]
  *
@@ -57,8 +57,12 @@ export const FLY_HORIZONS_IDS: Record<string, string> = {
  *  (1996-05-01). Galileo, Cassini and Juno run on in orbit to their last beat: Galileo's plunge
  *  (2003-09-21), Cassini's (2017-09-15), Juno's Io pass (2024-02-03); Rosetta at 67P to its
  *  descent onto the comet (2016-09-30), Dawn through Ceres' capture (2015-03-06), New Horizons past
- *  Arrokoth (2019-01-01). */
+ *  Arrokoth (2019-01-01). Parker and Solar Orbiter, Sun missions that once ended at their first
+ *  perihelion, run on to their last event: Parker's 22nd perihelion (2024-12-24), Solar Orbiter's
+ *  first polar imaging (2026-02-18). */
 const RUN_ON_TO: Record<string, string> = {
+  'parker-solar-probe': '2024-12-26',
+  'solar-orbiter': '2026-02-20',
   cassini: '2017-09-17',
   dawn: '2015-03-12',
   galileo: '2003-09-23',
@@ -87,6 +91,7 @@ interface PathFile {
   id: string;
   waypoints: Waypoint[];
   ends_at_perihelion_au?: number;
+  runs_on_to?: string;
   [k: string]: unknown;
 }
 
@@ -251,8 +256,9 @@ async function build(id: string, cmd: string): Promise<void> {
     _doc: `JPL Horizons (target ${cmd}): the craft's heliocentric ecliptic J2000 position (reconstructed from tracking up to the fetch date, the planned trajectory after it), x = X, z = Y, y = Z (AU), every ${step} day${step > 1 ? 's' : ''} and daily within ${EVENT_WINDOW_DAYS} days of each event. Labelled waypoints keep the mission's flight-event dates; launch (and any event before Horizons covers the craft) is the body's JPL position. Built by scripts/fly/horizons-fly-paths.ts.`,
     waypoints,
   };
-  if (src.ends_at_perihelion_au) {
-    // Sun missions: end at the first measured perihelion.
+  if (RUN_ON_TO[id]) out.runs_on_to = RUN_ON_TO[id];
+  else if (src.ends_at_perihelion_au) {
+    // Sun missions without a run-on date: end at the first measured perihelion.
     let k = 0;
     const r = (w: Waypoint) => Math.hypot(w.x, w.z, w.y);
     while (k < waypoints.length - 1 && r(waypoints[k + 1]!) >= r(waypoints[k]!)) k++;

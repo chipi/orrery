@@ -4,6 +4,15 @@
  * `src/lib/data/interstellar.ts` re-exports everything here.
  */
 
+/**
+ * Missions that flew on another mission's spacecraft: Huygens rode Cassini to Saturn. They share
+ * the carrier's trajectory (`flyTrajectoryPath`) and launch (`findLaunchEntry`).
+ */
+export const RODE_WITH: Readonly<Record<string, string>> = { huygens: 'cassini' };
+
+/** The mission whose flight this one flew: the carrier, or the mission itself. */
+export const flightOf = (id: string): string => RODE_WITH[id] ?? id;
+
 /** Missions that ship `static/data/trajectories/<id>.json` (the orbiter `-tour`
  *  files are extra layers of these and not listed). Callers check it before
  *  fetching: /fly used to request the file for every mission and got a 404 for
@@ -68,15 +77,13 @@ export const FLY_TRAJECTORY_IDS = [
   'pioneer-10',
 ] as const;
 const FLY_TRAJECTORY_ID_SET: ReadonlySet<string> = new Set(FLY_TRAJECTORY_IDS);
-/** Missions that fly another's path (Huygens rode Cassini). */
-const FLY_TRAJECTORY_ALIAS: Record<string, string> = { huygens: 'cassini' };
 /** Direct transfers with an /explore file: /fly flies its transfer ellipse instead of the
  *  stylised cruise points. */
 const FLY_DIRECT_IDS: ReadonlySet<string> = new Set(['venera-13']);
 
 /** The data path of the trajectory /fly flies for a mission, or null (the ellipse fallback). */
 export function flyTrajectoryPath(id: string): string | null {
-  const own = FLY_TRAJECTORY_ALIAS[id] ?? id;
+  const own = flightOf(id);
   if (FLY_TRAJECTORY_ID_SET.has(own)) return `fly-trajectories/${own}.json`;
   if (FLY_DIRECT_IDS.has(own)) return null;
   if (TRAJECTORY_ID_SET.has(own)) return `trajectories/${own}.json`;

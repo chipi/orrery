@@ -23,12 +23,18 @@ Every step below is a mistake made on 2026-10-17. Do them in order.
 3. **One writer**: every run goes through `long-job` with `--lock orrery-i18n`. Two runs
    writing the same files lost edits on 2026-10-17. `scripts/lib/json-surgical.mjs`
    now refuses to overwrite a changed field, but the lock is the rule.
+4. **Key**: the homelab LiteLLM gateway key, `~/.config/orrery/litellm.env` (2026-12-15:
+   `orrery-automation`, $50 / 30 days, traced in Langfuse; homelab
+   `docs/recipes/agent-access.md`). It sets `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`,
+   and allows only the aliases `claude-auto-haiku` / `claude-auto-sonnet` that
+   `translate-model.mjs` names. Never the direct key in a `.env`: it bypasses the budget
+   and the traces. No Message Batches (the gateway has no batch route).
 
 ## 1. Pilot (2–3 files, ~50 fields)
 
 ```bash
 node scripts/i18n-manifest.mjs --loc=<loc> --files=<a>,<b>,<c> > /tmp/pilot.json
-set -a; . ./.env; set +a
+set -a; . ~/.config/orrery/litellm.env; set +a
 node scripts/retranslate-fields.mjs --manifest=/tmp/pilot.json        # RETRANSLATE_DEBUG=1 for per-attempt reasons
 ```
 
@@ -40,7 +46,7 @@ dropped) and `git diff` (layout kept: insertions ≈ deletions). Revert with
 
 ```bash
 J=~/.claude/skills/long-job/scripts/long-job.sh
-$J start i18n-<what> --lock orrery-i18n -- bash -c 'set -a; . ./.env; set +a; node scripts/retranslate-fields.mjs --manifest=/tmp/fix.json --concurrency=20'
+$J start i18n-<what> --lock orrery-i18n -- bash -c 'set -a; . ~/.config/orrery/litellm.env; set +a; node scripts/retranslate-fields.mjs --manifest=/tmp/fix.json --concurrency=20'
 ```
 
 Arm the Monitor it prints. Names pass: `node scripts/i18n-names-pass.mjs --locales=… [--trees=…] [--messages] --concurrency=20 --kept-out=/tmp/kept.json`,

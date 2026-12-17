@@ -9,18 +9,30 @@
   "type": "VOO ORBITAL TRIPULADO · REALIZADO",
   "first": "O primeiro voo espacial tripulado da China, pilotado por Yang Liwei",
   "description": "A Shenzhou 5 foi o primeiro voo espacial tripulado da China. Yang Liwei, tenente-coronel de 38 anos e ex-piloto de caça, foi lançado sozinho em um Long March 2F de Jiuquan em 2003-10-15 às 09:00 no Horário Padrão da China. Ele deu 14 voltas ao redor da Terra, em uma órbita circular a 343 km a partir da quinta volta, e pousou na Mongólia Interior em 2003-10-16 (Horário Padrão da China), após 21 horas e 23 minutos de voo.",
-  "events": [
-    {
-      "met": 0,
-      "label": "DECOLAGEM",
-      "note": "Long March 2F de Jiuquan às 09:00 no Horário Padrão da China, 2003-10-15.",
-      "type": "nominal"
-    },
-    {
-      "met": 0.8908,
-      "label": "POUSO",
-      "note": "Pousa na Mongólia Interior em 2003-10-16 (Horário Padrão da China) após 14 órbitas e 21 h 23 min.",
-      "type": "nominal"
-    }
-  ]
+  "events": {
+  "liftoff": {
+    "label": "DECOLAGEM",
+    "note": "Long March 2F de Jiuquan às 09:00 no Horário Padrão da China, 2003-10-15."
+  },
+  "orbit-insert": {
+    "label": "INSERÇÃO ORBITAL",
+    "note": "Aos 587 segundos, a espaçonave se separa do foguete e entra em uma órbita elíptica inclinada em 42,4°."
+  },
+  "module-separation": {
+    "label": "SEPARAÇÃO DO MÓDULO",
+    "note": "O módulo de entrada atmosférica se separa do módulo orbital."
+  },
+  "retrofire": {
+    "label": "ACIONAMENTO DOS RETROFOGUETES",
+    "note": "Os retrofoguetes são acionados para reduzir a velocidade do módulo de entrada atmosférica para a sua descida."
+  },
+  "reentry": {
+    "label": "ENTRADA ATMOSFÉRICA",
+    "note": "O módulo entra na atmosfera e a comunicação entra em blecaute."
+  },
+  "landing": {
+    "label": "POUSO",
+    "note": "Pousa na Mongólia Interior em 2003-10-16 (Horário Padrão da China) após 14 órbitas e 21 h 23 min."
+  }
+}
 }

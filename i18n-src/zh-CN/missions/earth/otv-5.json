@@ -6,24 +6,18 @@
   "type": "无人航天飞机 · 已飞行",
   "first": "USA-277 — 在轨780天，KSC航天飞机着陆设施",
   "description": "X-37B第五次飞行，首次由 Falcon 9 而非 Atlas V 发射——也是唯一一次使用 Block 4 型 Falcon 9 的 X-37B 飞行。2017-09-07 14:00 UTC 从 KSC LC-39A 发射（助推器在下游的 LZ-1 回收）；2019-10-27 07:51 UTC 在 KSC SLF 着陆。在轨780天。这是 X-37B 首次进入更高倾角轨道（54.5°）——扩大了可公开追踪的飞越范围。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Falcon 9 Block 4 从 KSC LC-39A 发射，2017-09-07。",
-      "type": "nominal"
+      "note": "Falcon 9 Block 4 从 KSC LC-39A 发射，2017-09-07。"
     },
-    {
-      "met": 390,
+    "on-orbit-ops": {
       "label": "在轨运行",
-      "note": "远地点约360 km，倾角54.5°；机密载荷运营。",
-      "type": "info"
+      "note": "远地点约360千米，轨道倾角54.5°，由业余爱好者跟踪测定（未公开发布）；有效载荷运行属于保密事项。"
     },
-    {
-      "met": 780,
+    "landing": {
       "label": "着陆",
-      "note": "2019-10-27在KSC航天飞机着陆设施进行自主跑道着陆。",
-      "type": "nominal"
+      "note": "2019-10-27在KSC航天飞机着陆设施进行自主跑道着陆。"
     }
-  ]
+  }
 }

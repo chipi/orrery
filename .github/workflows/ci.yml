@@ -126,6 +126,8 @@ jobs:
       - run: npm run build
         env:
           SENTRY_SOURCEMAPS: '1'
+          # The validate-data step above gated this commit in this job (plan C1).
+          ORRERY_VALIDATE_DATA_GATED_BY_CI: '1'
       # The docs site (VitePress) is otherwise built only by the deploy workflows after a merge:
       # a bare <page> in a guide passed every PR check and broke Deploy docs
       # on main (2026-10-31). Building it here makes the required `ci` check catch it.

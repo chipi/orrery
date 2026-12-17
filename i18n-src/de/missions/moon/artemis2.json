@@ -12,43 +12,35 @@
   "type": "Vorbeiflug mit Besatzung · GEFLOGEN",
   "first": "Erster bemannter Flug außerhalb der erdnahen Umlaufbahn seit Apollo 17 (1972) – und die Mission, die dieses Projekt inspirierte",
   "description": "Der erste bemannte Flug des Artemis-Programms und der Funke, der zu Orrery führte. Am 1. April 2026 startete NASAs SLS Block 1 ein Orion-Raumschiff mit vier Astronauten – Reid Wiseman (CDR), Victor Glover (PLT), Christina Koch (MS) und Jeremy Hansen (MS) von CSA – auf eine Flugbahn mit freier Rückkehr, die sie in etwa 6.500 km Höhe über der Oberfläche um die andere Seite des Mondes schwenkte und sie ohne Zündung zum Einschwenken in die Mondumlaufbahn nach Hause brachte. Mit 406.771 km Entfernung von der Erde reisten sie weiter als je Menschen vor ihnen und übertrafen damit den Rekord von Apollo 13 aus dem Jahr 1970. Nach einem 9-tägigen Flug wasserte Orion am 10. April im Pazifik vor San Diego. Der Flug qualifizierte die Lebenserhaltungs-, Navigations- und Hitzeschildsysteme von Orion für bemannte Missionen vor der ersten Landung, die jetzt für Artemis IV geplant ist.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "SLS-EINFÜHRUNG",
-      "note": "Orion hebt mit vier Besatzungsmitgliedern an Bord vom KSC LC-39B ab.",
-      "type": "nominal"
+      "note": "Orion hebt mit vier Besatzungsmitgliedern an Bord vom KSC LC-39B ab."
     },
-    {
-      "met": 1.05,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunare Injektion durch die Zündung des Servicemodul-Triebwerks von Orion am zweiten Flugtag – Orion verlässt die Erdumlaufbahn auf einer zislunaren Flugbahn.",
-      "type": "nominal"
+      "note": "Translunare Injektion durch die Zündung des Servicemodul-Triebwerks von Orion am zweiten Flugtag – Orion verlässt die Erdumlaufbahn auf einer zislunaren Flugbahn."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Korrektur in der Mitte des Kurses.",
-      "type": "nominal"
+      "note": "Erste Korrektur in der Mitte des Kurses."
     },
-    {
-      "met": 5.02,
+    "flyby": {
       "label": "Mondvorbeiflug",
-      "note": "Nächste Annäherung über die andere Seite, ca. 6.500 km Höhe, und die weiteste Entfernung, die Menschen je zurückgelegt haben: 406.771 km von der Erde. Kein Einschwenken in die Umlaufbahn – die freie Rückkehrgeometrie schleudert Orion zurück zur Erde.",
-      "type": "info"
+      "note": "Nächste Annäherung über die andere Seite, ca. 6.500 km Höhe, und die weiteste Entfernung, die Menschen je zurückgelegt haben: 406.771 km von der Erde. Kein Einschwenken in die Umlaufbahn – die freie Rückkehrgeometrie schleudert Orion zurück zur Erde."
     },
-    {
-      "met": 6,
+    "tcm-2": {
       "label": "TCM-2",
-      "note": "Korrektur der Rückflugbahn.",
-      "type": "nominal"
+      "note": "Korrektur der Rückflugbahn."
     },
-    {
-      "met": 9.06,
+    "earth-return": {
       "label": "WASSERUNG",
-      "note": "Orion-Wiedereintritt und Wasserung im Pazifik.",
-      "type": "info"
+      "note": "Orion-Wiedereintritt und Wasserung im Pazifik."
+    },
+    "parking-orbit-exit": {
+      "label": "Überprüfung im Erdorbit abgeschlossen",
+      "description": "Orion + ICPS haben die Überprüfung nach dem Start in einer hohen Erdumlaufbahn abgeschlossen. Die Besatzung flog Orion um die ausgediente ICPS herum, um die für diese Mission einzigartige manuelle Demonstration von Annäherungsmanövern durchzuführen."
     }
-  ],
+  },
   "vehicle_stage": "SLS ICPS (Interim Cryogenic Propulsion Stage, kryogene Übergangsstufe)"
 }

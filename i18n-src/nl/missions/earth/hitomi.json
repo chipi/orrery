@@ -6,43 +6,31 @@
   "type": "RÖNTGENOBSERVATORIUM · VERLOREN",
   "first": "In de woorden van NASA bracht het voor het eerst de hete winden van een sterrenstelselcluster, Perseus, in kaart",
   "description": "Hitomi (ASTRO-H), het Japanse röntgenobservatorium gebouwd met NASA en instellingen in Canada en Europa, verliet Tanegashima op een H-IIA op 17 februari 2016 om 08:45 UTC en scheidde ongeveer 14 minuten later af in een cirkelvormige baan op ongeveer 575 km hoogte, met ongeveer 96 minuten per omloop. Rond 22 februari bereikte zijn röntgenspectrometer 50 duizendste graad boven het absolute nulpunt, en op 29 februari was hij getest en de steun met de harde-röntgenbeeldvormers uitgeschoven. In zijn eerste weken keek hij naar de Perseus-cluster en bracht hij, in de woorden van NASA, voor het eerst de hete winden van een sterrenstelselcluster in kaart: de beweging van het gas in het hart ervan. Laat op 25 maart UTC, na een geplande draai naar een actieve galactische kern, oordeelde zijn standregeling ten onrechte dat hij roteerde; de reactiewielen die de rotatie moesten stoppen, begonnen een echte, en stuwraketten die met de verkeerde regelinstellingen werden ontstoken, lieten hem sneller draaien. Om ongeveer 01:37 UTC op 26 maart brak hij uiteen, beide zonnepanelen hoogstwaarschijnlijk aan hun basis afgerukt. Op 28 april stopte JAXA met pogingen om hem te herstellen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "H-IIA vlucht 30 vanaf Tanegashima, 17 februari 2016, 08:45 UTC.",
-      "type": "nominal"
+      "note": "H-IIA vlucht 30 vanaf Tanegashima, 17 februari 2016, 08:45 UTC."
     },
-    {
-      "met": 0.0099,
+    "separation": {
       "label": "HITOMI SCHEIDT",
-      "note": "Ongeveer 14 min 15 s na de lancering.",
-      "type": "nominal"
+      "note": "Ongeveer 14 min 15 s na de lancering."
     },
-    {
-      "met": 5,
+    "phasing-1": {
       "label": "SPECTROMETER KOUD",
-      "note": "Rond 22 februari: 50 millikelvin.",
-      "type": "nominal"
+      "note": "Rond 22 februari: 50 millikelvin."
     },
-    {
-      "met": 12,
+    "phasing-2": {
       "label": "KRITIEKE FASE VOLTOOID",
-      "note": "29 februari: koeler aan, SXS getest, steun uitgeschoven.",
-      "type": "nominal"
+      "note": "29 februari: koeler aan, SXS getest, steun uitgeschoven."
     },
-    {
-      "met": 37.434,
+    "anomaly-1": {
       "label": "STANDAFWIJKING",
-      "note": "Om ongeveer 19:10 UTC op 25 maart; hij oordeelde ten onrechte dat hij roteerde.",
-      "type": "warning"
+      "note": "Om ongeveer 19:10 UTC op 25 maart; hij oordeelde ten onrechte dat hij roteerde."
     },
-    {
-      "met": 37.7028,
+    "anomaly-2": {
       "label": "UITEENVALLEN",
-      "note": "Om ongeveer 01:37 UTC op 26 maart; beide zonnepanelen braken hoogstwaarschijnlijk af.",
-      "type": "warning"
+      "note": "Om ongeveer 01:37 UTC op 26 maart; beide zonnepanelen braken hoogstwaarschijnlijk af."
     }
-  ],
+  },
   "vehicle_stage": "tweede trap van de H-IIA"
 }

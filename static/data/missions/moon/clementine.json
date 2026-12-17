@@ -58,46 +58,74 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Titan II",
-        "description": "Vandenberg AFB, 1994-01-25. Clementine — joint US Department of Defense / NASA mission. Originally designed to test SDI (Strategic Defense Initiative) sensors against an asteroid, with the Moon as a calibration target. First US lunar mission after Apollo 17 (21 years)."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 9,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "1994-02-03, after an eight-day checkout in low Earth orbit. The STAR 37FM solid motor sent Clementine into a phasing loop that passed Earth twice before reaching the Moon."
+        "time_precision": "day",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 10,
-        "type": "tcm",
-        "label": "TCM-1",
-        "description": "First post-TLI cleanup."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-2",
         "met_days": 10.24,
-        "type": "tcm",
-        "label": "TCM-2",
-        "description": "Mid-cruise refinement."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 12.75,
-        "type": "tcm",
-        "label": "TCM-3 — final pre-LOI",
-        "description": "Final approach targeting before lunar orbit insertion."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 25,
-        "type": "arrival",
-        "label": "Lunar approach",
-        "description": "Pre-LOI checkout phase."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 25.05,
-        "type": "edl_or_oi",
-        "label": "Lunar orbit insertion",
-        "description": "1994-02-19. Captured into a 415 × 2,940 km polar orbit. Mapped the lunar surface at multiple wavelengths over 71 days — first global high-resolution multispectral lunar map. Bi-static radar experiment data was later interpreted (controversially) as evidence of water ice at the lunar south pole — a disputed hint that spurred later ice searches."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "mapping-begin",
+        "met_days": 30,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "departure",
+        "met_days": 95,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "thruster-fail",
+        "met_days": 100,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
       }
     ],
     "cislunar_profile": {

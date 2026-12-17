@@ -6,55 +6,39 @@
   "type": "CREWED SAMPLE RETURN · CONCEPT",
   "first": "SpaceX's proposed crewed round trip to Mars",
   "description": "SpaceX's long-term crewed Mars architecture as outlined in Elon Musk's 2016, 2017, and 2024 IAC presentations. A Starship lifts off from Earth fully fuelled in low-Earth orbit via a fleet of refilling tanker flights, performs trans-Mars injection, and lands a crew of roughly 10 with cargo and ISRU equipment on the Martian surface. Return-leg propellant (methane + liquid oxygen) is manufactured on Mars from atmospheric CO₂ and subsurface water ice via the Sabatier process, enabling the same Starship to lift off again, perform trans-Earth injection, and return the crew. Round-trip duration depends on the launch window and surface stay; the illustrative timeline shown here is ~2.5 years door-to-door (213 days outbound, ~500-day surface stay, return on the next favourable window). The architecture is conceptual — date and parameters subject to substantial revision pending Starship maturation and ISRU validation. In February 2026 Musk said work on Mars would start in about five to seven years; the 2031 date shown here predates that, and no new date has been set.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "starship-launch": {
       "label": "STARSHIP LAUNCH",
-      "note": "Crewed Starship lifts off from Boca Chica or Cape Canaveral.",
-      "type": "nominal"
+      "note": "Crewed Starship lifts off from Boca Chica or Cape Canaveral."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "ORBITAL REFILLING",
-      "note": "Tanker fleet rendezvous and propellant transfer in LEO across multiple flights.",
-      "type": "nominal"
+      "note": "Tanker fleet rendezvous and propellant transfer in LEO across multiple flights."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "TMI BURN",
-      "note": "Trans-Mars injection from fully-fuelled LEO state.",
-      "type": "nominal"
+      "note": "Trans-Mars injection from fully-fuelled LEO state."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "First mid-course correction.",
-      "type": "nominal"
+      "note": "First mid-course correction."
     },
-    {
-      "met": 213,
+    "mars-landing": {
       "label": "MARS LANDING",
-      "note": "Powered descent to Mars surface — no parachutes, no airbags, no sky-crane.",
-      "type": "info"
+      "note": "Powered descent to Mars surface — no parachutes, no airbags, no sky-crane."
     },
-    {
-      "met": 700,
+    "return-prop-complete": {
       "label": "RETURN PROP COMPLETE",
-      "note": "ISRU plant has produced sufficient methane + LOX for return-trip propellant.",
-      "type": "info"
+      "note": "ISRU plant has produced sufficient methane + LOX for return-trip propellant."
     },
-    {
-      "met": 750,
+    "tei-burn": {
       "label": "TEI BURN",
-      "note": "Trans-Earth injection — Starship lifts off Mars surface and burns for Earth-return trajectory.",
-      "type": "nominal"
+      "note": "Trans-Earth injection — Starship lifts off Mars surface and burns for Earth-return trajectory."
     },
-    {
-      "met": 950,
+    "earth-arrival": {
       "label": "EARTH ARRIVAL",
-      "note": "Atmospheric entry. Mission complete.",
-      "type": "info"
+      "note": "Atmospheric entry. Mission complete."
     }
-  ],
+  },
   "vehicle_stage": "Starship upper stage"
 }

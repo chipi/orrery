@@ -12,89 +12,66 @@
   "type": "BEMANNTER LANDER · GEFLOGEN",
   "first": "Erste Mondlandung im Mondhochland — Descartes; John Youngs \"Lunar Grand Prix\"",
   "description": "Die fünfte bemannte Mondlandung und die erste an einem Nicht-Mare-Hochland. Geologen hatten erwartet, dass Descartes vulkanischen Ursprungs sei; Apollo 16 widerlegte dies — nahezu jedes zurückgebrachte Gestein war Brekzie (durch Einschlag zertrümmerter Schutt), und keines war vulkanisch, was unser Verständnis der Mondhochland-Regionen umgestaltete: Produkte katastrophaler Einschläge statt antiker Vulkanismus. Young und Duke führten drei von LRV unterstützte EVAs durch, mit einer Gesamtdauer von 20 h 14 m, legten 26,7 km zurück und brachten 95,7 kg Proben zurück (die schwerste Apollo-Ausbeute bis zu jenem Zeitpunkt). Youngs „Lunar Grand Prix\" — ein im Fernsehen übertragener LRV-Geschwindigkeitstest — erreichte maximal ~17 km/h. Am Ende der dritten EVA fiel Duke bei einem Hochsprungversuch rückwärts auf seinen PLSS-Rucksack. Charlie Dukes Familienfoto und die „Far-UV Camera/Spectrograph\" — das erste astronomische Observatorium, das von der Oberfläche einer anderen Welt aus betrieben wurde — endeten beide an der Landestelle. Mattingly, ursprünglich auf Apollo 13 (vor dem Start wegen Rötelnsorgen ausgetauscht), kam endlich zum Flug zum Mond.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-511) von Kennedy Space Center LC-39A, 1972-04-16 17:54 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-511) von Kennedy Space Center LC-39A, 1972-04-16 17:54 UTC."
     },
-    {
-      "met": 0.107,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunare Injektion.",
-      "type": "nominal"
+      "note": "Translunare Injektion."
     },
-    {
-      "met": 3.103,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.174,
-      "label": "SPS-ANOMALIE",
-      "note": "Vor dem Abstieg: eine Sicherheitsmaßnahme bei SPS-Kardanaufhängungsschwingungen erzwang eine 6-Stunden-Bewertung in Echtzeit zwischen Landung und Abbruch. Die Landung wurde letztlich genehmigt.",
-      "type": "warning"
-    },
-    {
-      "met": 4.354,
-      "label": "AUFSETZEN",
-      "note": "Orion landet am 21.04.1972 02:23 UTC im Descartes-Hochland — erste Landung im Hochland (kein Maria).",
-      "type": "nominal"
-    },
-    {
-      "met": 5.5,
-      "label": "ERSTER AUSSTIEG IM HOCHLAND",
-      "note": "EVA-1: ALSEP-Einsatz + LRV-Einsatz + erste wissenschaftliche Traverse im Mondhochtland.",
-      "type": "info"
-    },
-    {
-      "met": 6.1,
-      "label": "MOND-GRAND-PRIX",
-      "note": "EVA-2: Youngs im Fernsehen übertragener LRV-Geschwindigkeitstest („Lunar Grand Prix\") – Spitzengeschwindigkeit ~17 km/h. Geologische Traverse den Stone Mountain hinauf.",
-      "type": "info"
-    },
-    {
-      "met": 6.7,
-      "label": "FERN-UV-KAMERA",
-      "note": "EVA-3: Erstes astronomisches Observatorium auf der Oberfläche eines anderen Himmelskörpers installiert (NRL-UV-Kamera-Spektrograph).",
-      "type": "info"
-    },
-    {
-      "met": 7.314,
-      "label": "AUFSTIEG",
-      "note": "Orion hebt nach 71 h 02 m auf der Oberfläche ab. 95,7 kg Proben zurückgebracht – schwerste Apollo-Fracht bis zu diesem Zeitpunkt.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.348,
-      "label": "TEI",
-      "note": "Einschuss auf die Rückkehrbahn zur Erde. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 11.077,
-      "label": "WASSERUNG",
-      "note": "Kapsellandung im Zentralpazifik am 27.04.1972 19:45 UTC. Bergung durch USS Ticonderoga.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.277,
+    "tcm-1": {
       "label": "Kurskorrektur",
       "description": "SPS-Zündung bei GET 30:39:01 (1972-04-18 00:33 UTC), 2,0 s und 12,5 ft/s (3,8 m/s), die einzige translunare Korrektur."
     },
-    {
-      "met": 8.941,
+    "loi": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn. SPS ∆v ~0,91 km/s."
+    },
+    "sps-anomaly": {
+      "label": "SPS-ANOMALIE",
+      "note": "Vor dem Abstieg: eine Sicherheitsmaßnahme bei SPS-Kardanaufhängungsschwingungen erzwang eine 6-Stunden-Bewertung in Echtzeit zwischen Landung und Abbruch. Die Landung wurde letztlich genehmigt."
+    },
+    "touchdown": {
+      "label": "AUFSETZEN",
+      "note": "Orion landet am 21.04.1972 02:23 UTC im Descartes-Hochland — erste Landung im Hochland (kein Maria)."
+    },
+    "first-highlands-eva": {
+      "label": "ERSTER AUSSTIEG IM HOCHLAND",
+      "note": "EVA-1: ALSEP-Einsatz + LRV-Einsatz + erste wissenschaftliche Traverse im Mondhochtland."
+    },
+    "lunar-grand-prix": {
+      "label": "MOND-GRAND-PRIX",
+      "note": "EVA-2: Youngs im Fernsehen übertragener LRV-Geschwindigkeitstest („Lunar Grand Prix\") – Spitzengeschwindigkeit ~17 km/h. Geologische Traverse den Stone Mountain hinauf."
+    },
+    "far-uv-camera": {
+      "label": "FERN-UV-KAMERA",
+      "note": "EVA-3: Erstes astronomisches Observatorium auf der Oberfläche eines anderen Himmelskörpers installiert (NRL-UV-Kamera-Spektrograph)."
+    },
+    "ascent": {
+      "label": "AUFSTIEG",
+      "note": "Orion hebt nach 71 h 02 m auf der Oberfläche ab. 95,7 kg Proben zurückgebracht – schwerste Apollo-Fracht bis zu diesem Zeitpunkt."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Einschuss auf die Rückkehrbahn zur Erde. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Kurskorrektur auf dem Rückflug zur Erde",
       "description": "8,0 Sekunden lange RCS-Korrektur bei GET 214:35:03 (1972-04-25 16:29 UTC), 3,4 ft/s; eine zweite, 3,2 Sekunden lange Feinkorrektur folgt bei GET 262:37:21."
     },
-    {
-      "met": 10.943,
+    "tcm-3": {
       "label": "Kurskorrektur auf dem Rückflug zur Erde",
       "description": "Letzte Feinkorrektur des Eintrittskorridors bei GET 262:37:21 (1972-04-27 16:31 UTC), 1,4 ft/s."
+    },
+    "earth-return": {
+      "label": "WASSERUNG",
+      "note": "Kapsellandung im Zentralpazifik am 27.04.1972 19:45 UTC. Bergung durch USS Ticonderoga."
+    },
+    "descent-start": {
+      "label": "LM Orion: Antrieb im Abstieg",
+      "description": "1972-04-21 02:11 UTC, GET 104:17:25. Eine 734 Sekunden lange Abstiegszündung endet um GET 104:29:35 im Hochland von Descartes."
     }
-  ]
+  }
 }

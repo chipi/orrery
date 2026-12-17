@@ -12,55 +12,39 @@
   "first": "A missão que transformou um quase-desastre no resgate mais célebre da NASA",
   "dispatch": "Apollo 13 nunca pousou, e é a missão que todos lembram. Dois dias após o lançamento, um tanque de oxigênio se desintegrou e transformou um voo de rotina para as terras altas de Fra Mauro em um problema de quatro dias: manter três homens vivos em uma nave agonizante a um quarto de milhão de milhas de casa. O que os salvou não foi heroísmo; foi preparação e uma sala cheia de pessoas trabalhando o problema em tempo real, improvisando uma forma de respirar e um caminho de volta usando apenas o que já estava preso ao veículo. A NASA chamou de um fracasso bem-sucedido. Seria mais preciso dizer que foi o voo que provou que a agência era tão competente quanto afirmava ser.",
   "description": "Apollo 13 seria o terceiro pouso lunar tripulado, com destino às terras altas de Fra Mauro. Com 55 horas 54 minutos de voo, um tanque de oxigênio no Módulo de Serviço se rompeu, incapacitando os sistemas elétricos e de suporte à vida do Módulo de Comando-Serviço. Com o pouso cancelado, a tripulação — James Lovell, Jack Swigert e Fred Haise — desligou o CSM, mudou-se para o Lunar Module Aquarius como bote salva-vidas e usou o motor de descida do LM para uma queima de Pericynthion+2 horas que os colocou em uma trajetória de retorno livre rápido. Passaram pela Lua a 254 km de altitude em 1970-04-15 e pousaram com segurança no Oceano Pacífico Sul em 1970-04-17. A missão é estudada atualmente como um modelo de improvisação de engenharia em tempo real disciplinada.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO DO SATURN V",
-      "note": "Decolagem da LC-39A do KSC. O motor central do segundo estágio S-II desligou dois minutos mais cedo — os motores externos compensaram.",
-      "type": "nominal"
+      "note": "Decolagem da LC-39A do KSC. O motor central do segundo estágio S-II desligou dois minutos mais cedo — os motores externos compensaram."
     },
-    {
-      "met": 0.117,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Queima de injeção translunar pelo S-IVB; CSM + LM se comprometem com a trajetória cislunar.",
-      "type": "nominal"
+      "note": "Queima de injeção translunar pelo S-IVB; CSM + LM se comprometem com a trajetória cislunar."
     },
-    {
-      "met": 1.2,
+    "tcm-1": {
       "label": "MCC-2",
-      "note": "Correção de curso médio muda a espaçonave da trajetória de retorno livre para uma aproximação de Fra Mauro.",
-      "type": "nominal"
+      "note": "Correção de curso médio muda a espaçonave da trajetória de retorno livre para uma aproximação de Fra Mauro."
     },
-    {
-      "met": 2.33,
+    "anomaly": {
       "label": "RUPTURA DO TANQUE DE OXIGÊNIO #2",
-      "note": "O comando de agitação de criogênico do SM inicia um incêndio de curto-circuito e ruptura do tanque. \"Houston, temos um problema.\" Energia e água diminuem; LM Aquarius se torna o bote salva-vidas.",
-      "type": "warning"
+      "note": "O comando de agitação de criogênico do SM inicia um incêndio de curto-circuito e ruptura do tanque. \"Houston, temos um problema.\" Energia e água diminuem; LM Aquarius se torna o bote salva-vidas."
     },
-    {
-      "met": 2.56,
+    "tcm-2": {
       "label": "QUEIMA DE RETORNO LIVRE",
-      "note": "Queima do motor de descida do LM com duração de 34 segundos retorna a espaçonave a uma trajetória de retorno livre.",
-      "type": "info"
+      "note": "Queima do motor de descida do LM com duração de 34 segundos retorna a espaçonave a uma trajetória de retorno livre."
     },
-    {
-      "met": 3.21,
+    "flyby": {
       "label": "SOBREVOO LUNAR",
-      "note": "Aproximação mínima de 254 km de altitude sobre o lado oposto da Lua — a 400.171 km, a distância mais longe que humanos haviam viajado da Terra (recorde mantido de 1970 a 2026, superado pela Artemis II em abril de 2026).",
-      "type": "info"
+      "note": "Aproximação mínima de 254 km de altitude sobre o lado oposto da Lua — a 400.171 km, a distância mais longe que humanos haviam viajado da Terra (recorde mantido de 1970 a 2026, superado pela Artemis II em abril de 2026)."
     },
-    {
-      "met": 3.31,
+    "tcm-3": {
       "label": "QUEIMA PC+2",
-      "note": "Queima de pericíntio mais 2 horas reduz o tempo de retorno à Terra em dez horas.",
-      "type": "nominal"
+      "note": "Queima de pericíntio mais 2 horas reduz o tempo de retorno à Terra em dez horas."
     },
-    {
-      "met": 5.95,
+    "earth-return": {
       "label": "AMARAGEM",
-      "note": "Reentrada do CSM e amaragem no Oceano Pacífico Sul, recuperada pelo USS Iwo Jima.",
-      "type": "info"
+      "note": "Reentrada do CSM e amaragem no Oceano Pacífico Sul, recuperada pelo USS Iwo Jima."
     }
-  ],
+  },
   "vehicle_stage": "Saturn V S-IVB (terceiro estágio)"
 }

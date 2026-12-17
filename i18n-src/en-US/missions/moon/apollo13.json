@@ -7,15 +7,55 @@
   "first": "The mission that turned a near-disaster into NASA's most celebrated rescue",
   "dispatch": "Apollo 13 never landed, and it is the mission everyone remembers. Two days out, an oxygen tank tore itself apart and turned a routine flight to the Fra Mauro highlands into a four-day problem of keeping three men alive in a dying spacecraft a quarter-million miles from home. What saved them was not heroics; it was preparation and a roomful of people working the problem in real time, improvising a way to breathe and a way home out of whatever was already bolted to the vehicle. NASA called it a successful failure. It is closer to the truth to say it is the flight that proved the agency was as good as it claimed to be.",
   "description": "Apollo 13 was meant to be the third crewed lunar landing, targeted at the Fra Mauro highlands. At 55 hours 54 minutes into the flight an oxygen tank in the Service Module ruptured, crippling the Command-Service Module's electrical and life-support systems. With landing scrubbed, the crew — James Lovell, Jack Swigert, and Fred Haise — powered down the CSM, moved into the Lunar Module Aquarius as a lifeboat, and used the LM's descent engine for a Pericynthion+2-hour burn that placed them on a fast free-return trajectory. They swung past the Moon at 254 km altitude on 1970-04-15 and splashed down safely in the South Pacific on 1970-04-17. The mission is studied today as a model of disciplined real-time engineering improvisation.",
-  "events": [
-    { "met": 0, "label": "SATURN V LAUNCH", "note": "Liftoff from KSC LC-39A. Center engine of S-II second stage shut down two minutes early — outer engines compensated.", "type": "nominal" },
-    { "met": 0.117, "label": "TLI", "note": "Trans-lunar injection burn by S-IVB; CSM + LM commit to cislunar trajectory.", "type": "nominal" },
-    { "met": 1.2, "label": "MCC-2", "note": "Mid-course correction shifts the spacecraft off the free-return trajectory onto a Fra Mauro approach.", "type": "nominal" },
-    { "met": 2.33, "label": "OXYGEN TANK #2 RUPTURE", "note": "SM cryo-stir command initiates a short-circuit fire and tank rupture. \"Houston, we've had a problem.\" Power and water dwindle; LM Aquarius becomes the lifeboat.", "type": "warning" },
-    { "met": 2.56, "label": "FREE-RETURN BURN", "note": "34-second LM descent-engine burn returns the spacecraft to a free-return trajectory.", "type": "info" },
-    { "met": 3.21, "label": "LUNAR FLYBY", "note": "Closest approach 254 km altitude above the far side of the Moon — at 400,171 km, the farthest humans had travelled from Earth (record held 1970–2026, surpassed by Artemis II in April 2026).", "type": "info" },
-    { "met": 3.31, "label": "PC+2 BURN", "note": "Pericynthion-plus-2-hour burn shortens the return-to-Earth time by ten hours.", "type": "nominal" },
-    { "met": 5.95, "label": "SPLASHDOWN", "note": "CSM re-entry and South Pacific splashdown, recovered by USS Iwo Jima.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "SATURN V LAUNCH",
+      "note": "Liftoff from KSC LC-39A. Center engine of S-II second stage shut down two minutes early — outer engines compensated.",
+      "title": "Launch — Saturn V",
+      "description": "Kennedy Space Center LC-39A, 1970-04-11 19:13 UTC. Apollo 13 — Lovell + Swigert + Haise — bound for the Fra Mauro highlands. The launch had slipped from March to 11 April 1970 to allow more planning time; Swigert replaced Ken Mattingly (suspected German measles exposure) two days before launch."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-lunar injection burn by S-IVB; CSM + LM commit to cislunar trajectory.",
+      "title": "Trans-lunar injection",
+      "description": "S-IVB third-stage burn at 2h 35m, sending Odyssey + Aquarius on a 3-day translunar coast."
+    },
+    "tcm-1": {
+      "label": "MCC-2",
+      "note": "Mid-course correction shifts the spacecraft off the free-return trajectory onto a Fra Mauro approach.",
+      "title": "MCC-2 — first midcourse correction",
+      "description": "Mid-cruise trajectory tweak. Planned + executed before the anomaly."
+    },
+    "anomaly": {
+      "label": "OXYGEN TANK #2 RUPTURE",
+      "note": "SM cryo-stir command initiates a short-circuit fire and tank rupture. \"Houston, we've had a problem.\" Power and water dwindle; LM Aquarius becomes the lifeboat.",
+      "title": "Oxygen tank 2 explosion — \"Houston, we've had a problem\"",
+      "description": "1970-04-14 03:08 UTC. Oxygen tank 2 in the Service Module ruptured during a routine cryo stir, venting both O₂ tanks and crippling the CSM's fuel-cell electrical power. Cause was later traced to overheated heater thermostat switches (rated 28 V, fed 65 V during pre-launch ground detanking) that damaged the Teflon insulation of the tank's fan wiring; in flight a short in those wires ignited it. Mission objective immediately switched from \"land on the Moon\" to \"get the crew home alive\"."
+    },
+    "tcm-2": {
+      "label": "FREE-RETURN BURN",
+      "note": "34-second LM descent-engine burn returns the spacecraft to a free-return trajectory.",
+      "title": "Free-return burn",
+      "description": "1970-04-14. With the SPS engine ruled out (could compound the SM damage), the LM descent engine fired for 34 seconds to put Aquarius + Odyssey on a faster free-return trajectory back to Earth — using the Moon's gravity instead of a burn."
+    },
+    "flyby": {
+      "label": "LUNAR FLYBY",
+      "note": "Closest approach 254 km altitude above the far side of the Moon — at 400,171 km, the farthest humans had travelled from Earth (record held 1970–2026, surpassed by Artemis II in April 2026).",
+      "title": "Moon — free-return flyby",
+      "description": "1970-04-15 00:21 UTC, closest approach 254 km above the far side. Apollo 13 reached 400,171 km from Earth there — the farthest humans had travelled from Earth until Artemis II (April 2026). No lunar landing — Aquarius (the LM, designed for 45 hours) had to keep three astronauts alive for 87 hours instead."
+    },
+    "tcm-3": {
+      "label": "PC+2 BURN",
+      "note": "Pericynthion-plus-2-hour burn shortens the return-to-Earth time by ten hours.",
+      "title": "PC+2 — second LM descent-engine burn",
+      "description": "Another LM descent-engine burn refines the Earth-return trajectory + targets the splashdown ellipse."
+    },
+    "earth-return": {
+      "label": "SPLASHDOWN",
+      "note": "CSM re-entry and South Pacific splashdown, recovered by USS Iwo Jima.",
+      "title": "Splashdown — Pacific Ocean",
+      "description": "1970-04-17 18:07 UTC. Apollo 13 splashed down 6.5 km from USS Iwo Jima, near Samoa. The mission was reclassified a \"successful failure\" — no Moon landing, but the crew survived and the systems-engineering lessons fed directly into Apollo 14–17 + later programs. Mattingly later flew Apollo 16."
+    }
+  },
   "vehicle_stage": "Saturn V S-IVB (third stage)"
 }

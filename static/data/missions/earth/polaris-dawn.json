@@ -48,5 +48,39 @@
       "id": "lc-39a",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "apogee-boost",
+        "met_days": 0.5,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "commercial-eva",
+        "met_days": 2.0598,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Polaris_Dawn (hatch open 10:50 UTC 12 Sep)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 4.9257,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Polaris_Dawn (splashdown 07:36:54 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

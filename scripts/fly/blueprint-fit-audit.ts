@@ -13,6 +13,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { heliocentric, julianDay, type PlanetId } from '../../src/lib/physics/ephemeris';
 import { destinationPos, earthPos } from '../../src/lib/physics/transfer/mission-arc';
 import { labelToPlanetId } from '../../src/lib/fly-mission-apply';
+import { readMissionEvents } from '../lib/mission-events-file';
 import { dateToSimDay } from '../../src/lib/sim-day';
 import type { DestinationId } from '../../src/lib/physics/transfer/lambert-grid.constants';
 import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
@@ -97,14 +98,13 @@ for (const id of ids) {
   const m = JSON.parse(readFileSync(mf, 'utf8')) as {
     departure_date?: string;
     transit_days?: number;
-    flight?: { events?: { met_days?: number; label?: string }[] };
   };
   const dep = m.departure_date!;
   const depMs = Date.parse(dep + 'T00:00:00Z');
-  const events = (m.flight?.events ?? []).map((e) => ({
-    label: e.label ?? '',
-    date: new Date(depMs + (e.met_days ?? 0) * 86400000).toISOString().slice(0, 10),
-    body: labelToPlanetId(e.label ?? ''),
+  const events = readMissionEvents(mf).flight.map((e) => ({
+    label: e.label_en ?? e.label ?? '',
+    date: new Date(depMs + e.met_days * 86400000).toISOString().slice(0, 10),
+    body: labelToPlanetId(e.label_en ?? e.label ?? ''),
   }));
   console.log(`\n${id}  (departure ${dep}, transit ${m.transit_days} d)`);
   for (const wp of t.waypoints) {

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 import { SCALE_3D } from '$lib/fly-scene-constants';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * `/fly` heliocentric mission-overlay builders (RFC-036 WS-B/B2 · #441).
@@ -160,7 +161,7 @@ export function buildSpacecraftSprite(): SpacecraftSprite {
   scTexCanvas.width = SC_GLYPH_PX;
   scTexCanvas.height = SC_GLYPH_PX;
   {
-    const tctx = scTexCanvas.getContext('2d')!;
+    const tctx = scTexCanvas.getContext('2d', TEXTURE_2D)!;
     tctx.clearRect(0, 0, SC_GLYPH_PX, SC_GLYPH_PX);
     const cx = SC_GLYPH_PX / 2;
     const cy = SC_GLYPH_PX / 2;
@@ -349,7 +350,7 @@ export function drawLabelTexture(
   line2: string,
   colorHex: string,
 ): void {
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', TEXTURE_2D);
   if (!ctx) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.textAlign = 'center';

@@ -77,64 +77,88 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Delta II 7925",
-        "description": "Cape Canaveral LC-17A, 2007-08-04. Phoenix was salvaged from the cancelled Mars Surveyor 2001 lander program — flight hardware put in storage for six years, reassembled, retargeted to the Martian north polar plains. The name was chosen literally."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.005,
-        "type": "tli_or_tmi",
-        "label": "Trans-Mars injection",
-        "description": "PAM-D solid upper-stage burn places Phoenix on a 295-day Type-II transfer to Mars."
+        "time_precision": "minute",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 7,
-        "type": "tcm",
-        "label": "TCM-1",
-        "description": "First post-TMI cleanup burn."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 65,
-        "type": "tcm",
-        "label": "TCM-2",
-        "description": "Mid-cruise refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 145,
-        "type": "tcm",
-        "label": "TCM-3",
-        "description": "Mid-cruise refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-4",
         "met_days": 220,
-        "type": "tcm",
-        "label": "TCM-4",
-        "description": "Mid-cruise refinement."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-5",
         "met_days": 287,
-        "type": "tcm",
-        "label": "TCM-5",
-        "description": "Approach trim toward the Vastitas Borealis target ellipse."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-6",
         "met_days": 294,
-        "type": "tcm",
-        "label": "TCM-6 — final pre-EDL",
-        "description": "Last trim 21 hours before atmospheric entry."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 295,
-        "type": "arrival",
-        "label": "Mars approach + cruise-stage separation",
-        "description": "2008-05-25. Cruise stage jettisoned 7 minutes before entry; backshell + heat shield + lander entered the atmosphere at 5.59 km/s — the first soft propulsive landing on Mars since Viking 2 in 1976."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "info"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 295.005,
-        "type": "edl_or_oi",
-        "label": "Mars EDL — propulsive landing on Vastitas Borealis",
-        "description": "Viking-style EDL: aeroshell, supersonic parachute, then twelve hydrazine retrorockets that throttled the lander down to 2.4 m/s touchdown velocity at 68.22°N, 234.25°E — further north than any prior Mars surface mission. Within three weeks the robotic arm scraped through topsoil and exposed bright white ice that visibly sublimated on camera over four sols — the first direct confirmation of water ice in the Martian arctic regolith. Mission ended 2008-11-02 as solar power fell below operational threshold at the onset of Mars winter; it was never expected to survive the polar night."
+        "time_precision": "minute",
+        "kind": "edl_or_oi",
+        "severity": "info"
+      },
+      {
+        "id": "ice-exposed",
+        "met_days": 315,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "mission-end",
+        "met_days": 458,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
       }
     ],
     "interplanetary_profile": {

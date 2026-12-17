@@ -7,49 +7,56 @@
   "first": "Held the Mars driving record (45.16 km) until Perseverance passed it in October 2026; 14-year surface lifetime against a 90-sol design",
   "dispatch": "Opportunity drove a marathon across another planet. Spirit’s twin, landed in 2004 for a ninety-day mission, it worked for fourteen years and crossed more than forty-five kilometres — the longest distance any vehicle had travelled on any world until Perseverance passed it in October 2026. It came down, by luck, in a small crater whose walls exposed exactly the water-laid rock it was sent to find, and then it just kept going, crater to crater, reading the ancient water story of Mars mile after mile. A planet-wide dust storm finally silenced it in 2018.",
   "description": "Opportunity (MER-B) hit a planetary jackpot — its airbag-cocooned lander bounced 26 times across Meridiani Planum and rolled into a 22-m crater (Eagle) by sheer luck, surrounded by exposed bedrock a rover could read without driving. First images showed jarosite + \"blueberry\" hematite concretions, the strongest mineral evidence to that point of standing liquid water on early Mars. Over 14 years 138 days (5,111 sols) Opportunity traversed 45.16 km — the Mars rover marathon record, held until Perseverance passed it in October 2026 — visiting Endurance, Victoria, and Endeavour craters. A planet-wide dust storm in June 2018 blocked sunlight from its solar panels; final transmission was 2018-06-10, and NASA declared end-of-mission 2019-02-13.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Delta II 7925H Heavy from Cape Canaveral LC-17B.",
-      "type": "nominal"
+      "title": "Launch — Delta II 7925H",
+      "description": "Cape Canaveral LC-17B, 2003-07-07. Second of the twin Mars Exploration Rovers. Flew on the heavier Delta II 7925H (Heavy) variant to compensate for the slightly later launch and a higher-energy injection requirement. Designed for 90 sols. Would operate for 5,111 sols."
     },
-    {
-      "met": 12,
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "PAM-D solid upper-stage burn sends Opportunity on a 6.6-month Type-I transfer, three weeks behind its twin Spirit."
+    },
+    "tcm-1": {
       "label": "TCM-1",
       "note": "First mid-course correction.",
-      "type": "nominal"
+      "description": "First mid-course correction."
     },
-    {
-      "met": 195,
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Approach trim toward Meridiani Planum target ellipse."
+    },
+    "tcm-4": {
       "label": "TCM-4",
       "note": "Final pre-EDL trim.",
-      "type": "nominal"
+      "title": "TCM-4 — final pre-EDL",
+      "description": "Final trim before the atmospheric entry interface."
     },
-    {
-      "met": 202,
+    "arrival": {
       "label": "EDL",
       "note": "Heat shield, parachute, retro-rockets, airbags.",
-      "type": "info"
+      "title": "Mars approach + cruise-stage separation",
+      "description": "2004-01-25. Cruise stage jettisoned; backshell + heat shield + lander entered the atmosphere at 5.5 km/s."
     },
-    {
-      "met": 202.01,
+    "edl-or-oi": {
       "label": "TOUCHDOWN — INTO EAGLE CRATER",
       "note": "Bounced 26 times. Rolled into a 22-m crater by chance, surrounded by exposed bedrock.",
-      "type": "info"
+      "title": "Mars EDL — airbag landing in Meridiani Planum",
+      "description": "Bounced 26 times across the hematite-rich plains of Meridiani Planum and rolled into a 22-m diameter crater — Eagle Crater — by sheer luck. The first close-up images showed bedrock exposing in the crater walls, geology a rover could read without driving anywhere. Found jarosite and \"blueberry\" hematite concretions, the strongest mineral evidence to that point of standing liquid water on early Mars. Traversed 45.16 km over 14+ years — a record until Perseverance passed it in October 2026. Final transmission 2018-06-10 during a planet-wide dust storm; NASA declared end-of-mission 2019-02-13."
     },
-    {
-      "met": 5452,
+    "final-transmission": {
       "label": "FINAL TRANSMISSION",
-      "note": "2018-06-10. Planet-wide dust storm cuts solar power.",
-      "type": "warning"
+      "note": "2018-06-10. Planet-wide dust storm cuts solar power."
     },
-    {
-      "met": 5700,
+    "mission-end": {
       "label": "MISSION END",
-      "note": "NASA declares end-of-mission 2019-02-13. 45.16 km traversed.",
-      "type": "warning"
+      "note": "NASA declares end-of-mission 2019-02-13. 45.16 km traversed."
     }
-  ],
+  },
   "vehicle_stage": "Star 48B PAM-D solid upper stage"
 }

@@ -5,25 +5,19 @@
   "delta_v": "~9,4 km/s (LEO)",
   "type": "UNBEMANNTES RAUMFLUGZEUG · GEFLOGEN",
   "first": "USA-349 / USSF-52 — 434 Tage im Orbit, Vandenberg Space Force Base",
-  "description": "Siebter X-37B-Flug — erster zu einer hochelliptischen (HEO) Umlaufbahn und erster Start mit Falcon Heavy. Gestartet 2023-12-29 01:07 UTC von KSC LC-39A; beide Seitenbooster wurden in LZ-1 / LZ-2 geborgen, der Mittelkern wurde für die Energie der HEO-Einschussbahn verbraucht. Die HEO-Flugbahn führte das OTV im Apogäum auf etwa die Höhe des GEO-Gürtels. Aerobraking-Manöver im Oktober 2024 senkten die Umlaufbahn vor dem Deorbit im März 2025 (die USSF veröffentlichte ein öffentliches Update zu den Manövern — ein bewusster Bruch mit der Transparenzpolitik früherer geheimer Flüge). Landung auf der Vandenberg Space Force Base 2025-03-07 07:22 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "description": "Siebter Flug des X-37B – der erste in eine stark elliptische Umlaufbahn (HEO) und der erste, der mit einer Falcon Heavy gestartet wurde. Start am 29.12.2023 um 01:07 UTC vom KSC, Startkomplex LC-39A; beide Seiten-Booster wurden auf LZ-1 bzw. LZ-2 geborgen, die zentrale Kernstufe wurde für die Einschussenergie der HEO-Bahn verbraucht. Sein Apogäum lag laut Beobachtungen von Amateuren bei etwa 38.800 km und damit rund 3.000 km über dem Gürtel der geostationären Umlaufbahn. Im Oktober 2024 begann das Raumfahrzeug mit Aerobraking, um seine Umlaufbahn vor dem Deorbit im März 2025 abzusenken; die US Space Force kündigte die Manöver an, was einen Bruch mit früheren, geheim gehaltenen Flügen darstellt. Landung auf der Vandenberg SFB am 07.03.2025 um 07:22 UTC.",
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Falcon Heavy von KSC LC-39A 2023-12-29.",
-      "type": "nominal"
+      "note": "Falcon Heavy von KSC LC-39A 2023-12-29."
     },
-    {
-      "met": 217,
+    "on-orbit-ops": {
       "label": "ORBITALE OPERATIONEN",
-      "note": "Apogäum HEO ~38.800 km × ~320 km (erster hochelliptischer OTV-Flug); klassifizierte Nutzlastoperationen.",
-      "type": "info"
+      "note": "Eine stark elliptische Umlaufbahn, laut Beobachtungen von Amateuren (nicht veröffentlicht) etwa 38.800 km × 320 km; die erste dieser Art für ein OTV. Geheime Nutzlastoperationen."
     },
-    {
-      "met": 434,
+    "landing": {
       "label": "LANDUNG",
-      "note": "Autonome Landebahn-Landung auf Vandenberg Space Force Base 2025-03-07.",
-      "type": "nominal"
+      "note": "Autonome Landebahn-Landung auf Vandenberg Space Force Base 2025-03-07."
     }
-  ]
+  }
 }

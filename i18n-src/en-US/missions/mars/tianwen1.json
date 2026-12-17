@@ -6,11 +6,49 @@
   "type": "ORBITER · LANDER · ROVER · ACTIVE",
   "first": "First mission to successfully deliver orbiter, lander, and rover to Mars in a single launch",
   "description": "China's first Mars mission was the first to succeed, in one launch, at what only the Soviet Mars 3 had attempted in 1971: orbital insertion, atmospheric entry, soft landing, and rover deployment. The Zhurong rover operated 347 sols (358 Earth days) at Utopia Planitia, traversing 1.9 km, before entering planned hibernation in May 2022; it has not woken since (likely due to dust accumulation on solar panels). The orbiter remains active, mapping the planet at high resolution and serving as relay for ground assets.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Long March 5 from Wenchang — China's first interplanetary launch, on a heavy-lift rocket.", "type": "nominal" },
-    { "met": 202, "label": "MARS ORBIT INSERTION", "note": "Engine burn captures spacecraft into Mars orbit.", "type": "nominal" },
-    { "met": 295, "label": "ZHURONG LANDING", "note": "Lander/rover descends to Utopia Planitia 2021-05-14; Zhurong rolls off ramp 2021-05-22.", "type": "nominal" },
-    { "met": 651, "label": "ZHURONG HIBERNATION", "note": "Rover enters planned dormancy 2022-05; orbiter continues operations.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Long March 5 from Wenchang — China's first interplanetary launch, on a heavy-lift rocket.",
+      "title": "Launch — Long March 5",
+      "description": "Wenchang, China, 2020-07-23. CNSA's first interplanetary mission, named after the poem Tianwen ('Questions to Heaven') by Qu Yuan (c. 340–278 BCE). Tianwen-1 was the first Mars mission to carry an orbiter + lander + rover (Zhurong) in a single launch and succeed — orbit, land, AND drive on the first attempt (the Soviet Mars 3 attempted the same in 1971)."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "Long March 5 YZ-1 upper stage burn places Tianwen-1 on a 7-month Mars-transfer trajectory."
+    },
+    "tcm-1": {
+      "label": "TCM-1",
+      "description": "First post-TMI cleanup burn."
+    },
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4 — final pre-MOI burn",
+      "description": "Final approach targeting for Mars orbit insertion."
+    },
+    "arrival": {
+      "label": "MARS ORBIT INSERTION",
+      "note": "Engine burn captures spacecraft into Mars orbit.",
+      "title": "Mars orbit insertion",
+      "description": "2021-02-10. 15-minute main engine burn captured Tianwen-1 into a highly-elliptical Mars orbit. The orbiter spent 3 months scouting the planned EDL site at Utopia Planitia before releasing the lander."
+    },
+    "edl-or-oi": {
+      "label": "ZHURONG LANDING",
+      "note": "Lander/rover descends to Utopia Planitia 2021-05-14; Zhurong rolls off ramp 2021-05-22.",
+      "title": "Zhurong Mars rover EDL — Utopia Planitia",
+      "description": "2021-05-14. Lander + rover deployed via parachute + retrorockets to the surface. Zhurong became the first Chinese rover on Mars — China the second nation to successfully drive on Mars after the United States. Zhurong operated until May 2022 when winter dust prevented solar charging; the orbiter continues."
+    },
+    "zhurong-hibernation": {
+      "label": "ZHURONG HIBERNATION",
+      "note": "Rover enters planned dormancy 2022-05; orbiter continues operations."
+    }
+  },
   "vehicle_stage": "Long March 5 YZ-1 upper stage"
 }

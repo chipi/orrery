@@ -6,63 +6,31 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "India's eerste maanmissie; bevestigde wijdverspreid water op de Maan",
   "description": "ISRO’s eerste interplanetaire ruimtevaartuig. De orbiter bracht de Moon Impact Probe naar het maanoppervlak — het eerste Indiase object op een andere wereld — en had 11 instrumenten uit 6 landen aan boord. Het instrument Moon Mineralogy Mapper (M3) van NASA, dat aan boord van Chandrayaan-1 meevloog, deed de ontdekking die de leerboeken herschreef: watermoleculen zijn wijdverspreid over het maanoppervlak, niet alleen opgesloten in kraters die permanent in de schaduw liggen bij de polen. De missie eindigde abrupt in augustus 2009 toen ISRO de communicatie met het ruimtevaartuig verloor.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "PSLV-XL (C11) vanuit Sriharikota.",
-      "type": "nominal"
+      "note": "PSLV-XL (C11) vanuit Sriharikota."
     },
-    {
-      "met": 17,
+    "arrival": {
       "label": "LOI",
-      "note": "Maanbaan-insertie 2008-11-08.",
-      "type": "nominal"
+      "note": "Maanbaan-insertie 2008-11-08."
     },
-    {
-      "met": 24,
+    "mip-impact": {
       "label": "MIP-INSLAG",
-      "note": "Moon Impact Probe gericht op een harde landing nabij de zuidpool.",
-      "type": "info"
+      "note": "Moon Impact Probe gericht op een harde landing nabij de zuidpool."
     },
-    {
-      "met": 320,
+    "contact-lost": {
       "label": "CONTACT VERLOREN",
-      "note": "Communicatie verloren 2009-08-29; 312 dagen operaties.",
-      "type": "warning"
+      "note": "Communicatie verloren 2009-08-29; 312 dagen operaties."
+    },
+    "tli-or-tmi": {
+      "label": "Injectie naar de Maan",
+      "description": "Een reeks fasering-ontstekingen bij het perigeum bracht Chandrayaan-1 van een baan om de Aarde naar een maantransferbaan — dezelfde energiezuinige strategie voor het verhogen van de baan om de Aarde die ISRO later bij Mangalyaan zou hergebruiken."
+    },
+    "edl-or-oi": {
+      "label": "Maanbaaninsertie + MIP-afscheiding",
+      "description": "2008-11-08. Ingevangen in een polaire baan van 504 × 7.502 km, verlaagd naar 100 km op 2008-11-12. Op 2008-11-14 werd de Moon Impact Probe afgescheiden, die hard landde in de Shackletonkrater nabij de zuidpool — waarmee India het 5de nationale ruimtevaartagentschap werd dat het maanoppervlak bereikte. De missie eindigde op 2009-08-29 (10 maanden) toen de stroomvoorzieningseenheden uitvielen. NASA's M³-gegevens werden later geanalyseerd om watergehalten van >40 ppm op het maanoppervlak te ontdekken."
     }
-  ],
-  "vehicle_stage": "vierde trap PS4 van de PSLV",
-  "flight_events": [
-    {
-      "met": 8,
-      "label": "Injectie richting de maan",
-      "description": "Een reeks fasebrandstappen in het perigeum bracht Chandrayaan-1 van een baan om de aarde naar de overdracht naar de maan — dezelfde zuinige strategie van baanverhoging rond de aarde die ISRO later bij Mangalyaan opnieuw zou gebruiken."
-    },
-    {
-      "met": 9.8,
-      "label": "TCM-1",
-      "description": "Opruimbrandstap na de injectie richting de maan."
-    },
-    {
-      "met": 11.15,
-      "label": "TCM-2",
-      "description": "Verfijning halverwege de reis."
-    },
-    {
-      "met": 12,
-      "label": "TCM-3",
-      "description": "Verfijning halverwege de reis."
-    },
-    {
-      "met": 12.5,
-      "label": "TCM-4",
-      "description": "Verfijning in de naderingsfase."
-    },
-    {
-      "met": 13.85,
-      "label": "TCM-5 — laatste voor de intrede in een baan om de maan",
-      "description": "Laatste naderingsrichting."
-    }
-  ]
+  },
+  "vehicle_stage": "vierde trap PS4 van de PSLV"
 }

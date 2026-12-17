@@ -638,6 +638,17 @@ export function problems(locale, src, out, { ui = false, length = false } = {}) 
   src = src || '';
   if (/__[A-ZА-Я]{2,}\d+__/.test(out)) p.push('placeholder token');
   if (/\uFFFD/.test(out)) p.push('corrupted characters (U+FFFD)');
+  // A UI message's {variables} are code: the 0.9.14 CAPCOM run wrote {trajectoire} and {مسار},
+  // which compile to a message the page cannot call.
+  if (ui) {
+    const vars = (x) =>
+      [...x.matchAll(/\{([^{}]+)\}/g)]
+        .map((m) => m[1])
+        .sort()
+        .join(',');
+    if (vars(out) !== vars(src))
+      p.push('placeholders changed (keep every {name} exactly as in English)');
+  }
   const names = designations(src);
   const apos = (x) => x.replace(/[’‘]/g, "'"); // Chang’e == Chang'e
   // A name is kept when its English form survives, or — in the name's origin

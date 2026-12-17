@@ -10,30 +10,22 @@
   "type": "ORBITE TERRESTRE HABITÉE · RÉALISÉE",
   "first": "Premier humain dans l'espace ; premier vol orbital habité",
   "description": "Le vol de 108 minutes en une seule orbite de Youri Gagarine — premier vol spatial habité de l'histoire et premier humain en orbite autour de la Terre. Lancé le 1961-04-12 à 06h07 UTC depuis Baïkonour sur un lanceur Vostok-K (8K72K) ; orbite de 169 × 327 km, inclinaison de 65°. Le module de descente sphérique a éjecté Gagarine à environ 7 km d'altitude (un fait que l'URSS a dissimulé pendant des années pour revendiquer un atterrissage habité complet selon les règles de la FAI). Gagarine a atterri en parachute à Smelovka, oblast de Saratov ; la capsule s'est posée séparément et est exposée au musée de RKK Energia à Korolev, en Russie. Le vol a mis fin à la décennie de travaux de Korolev sur les missiles et les satellites et a déclenché le programme américain de vols spatiaux habités + l'engagement de Kennedy d'aller sur la Lune six semaines plus tard.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Vostok-K depuis Baïkonour, site 1 (aire de lancement Gagarine), 1961-04-12 06:07 UTC. Gagarine : « Poïekhali ! » (C'est parti !)",
-      "type": "nominal"
+      "note": "Vostok-K depuis Baïkonour, site 1 (aire de lancement Gagarine), 1961-04-12 06:07 UTC. Gagarine : « Poïekhali ! » (C'est parti !)"
     },
-    {
-      "met": 0.0001,
+    "orbit-insert": {
       "label": "INSERTION ORBITALE",
-      "note": "Orbite unique à 169 × 327 km, inclinaison de 65°.",
-      "type": "nominal"
+      "note": "Orbite unique à 181 × 327 km, inclinaison de 65°."
     },
-    {
-      "met": 0.063,
+    "retrofire": {
       "label": "RÉTROFUSÉES",
-      "note": "Le rétrofusée TDU-1 s'allume pour la désorbitation. Le système de séparation du module de service fonctionne partiellement — les sangles se libèrent tardivement, la capsule effectue une chute chaotique pendant ~10 min.",
-      "type": "warning"
+      "note": "Le rétrofusée TDU-1 s'allume pour la désorbitation. Le système de séparation du module de service fonctionne partiellement — les sangles se libèrent tardivement, la capsule effectue une chute chaotique pendant ~10 min."
     },
-    {
-      "met": 0.071,
+    "crew-eject": {
       "label": "ÉJECTION DU COSMONAUTE",
-      "note": "Gagarine a été éjecté du module de descente à ~7 km d'altitude ; a parachuté jusqu'à Smelovka, oblast de Saratov. La capsule s'est posée séparément.",
-      "type": "info"
+      "note": "Gagarine a été éjecté du module de descente à ~7 km d'altitude ; a parachuté jusqu'à Smelovka, oblast de Saratov. La capsule s'est posée séparément."
     }
-  ]
+  }
 }

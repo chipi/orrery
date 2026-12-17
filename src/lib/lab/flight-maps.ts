@@ -70,7 +70,14 @@ export type IconKind =
   | 'aeroshell';
 
 /** A faint heliocentric orbit ring (drawn around a shared centre, e.g. the Sun). */
-export type OrbitRing = { cx: number; cy: number; r: number; label?: Txt };
+/** `labelAt` moves the ring's label off its top, where a body on the ring would cover it. */
+export type OrbitRing = {
+  cx: number;
+  cy: number;
+  r: number;
+  label?: Txt;
+  labelAt?: [number, number];
+};
 
 /** A planetary limb — a large disc below the frame acts as the surface, with an atmosphere band
  *  (for ascent/entry profiles drawn against the horizon rather than a space trajectory). */
@@ -240,7 +247,8 @@ const apolloRoundTrip: FlightMap = {
     {
       n: 11,
       dot: [188, 338],
-      at: [70, 400],
+      // Right of LIFTOFF's block: at [70, 400] the leader crossed its lines.
+      at: [280, 430],
       name: tx('lab.map.splashdown'),
       met: raw('T+195:18'),
       physics: tx('lab.map.p-splashdown'),
@@ -287,7 +295,8 @@ const getToMars: FlightMap = {
   ],
   orbits: [
     { cx: 250, cy: 250, r: 100, label: tx('lab.map.earth-orbit') },
-    { cx: 250, cy: 250, r: 165, label: tx('lab.map.mars-orbit') },
+    // Mars sits on the ring's top, so its label goes to the left side.
+    { cx: 250, cy: 250, r: 165, label: tx('lab.map.mars-orbit'), labelAt: [99, 303] },
   ],
   beziers: [
     [250, 350, 470, 345, 520, 250, 495, 150],
@@ -307,7 +316,8 @@ const getToMars: FlightMap = {
     {
       n: 2,
       dot: [330, 348],
-      at: [330, 330],
+      // Above and left of the path, which crossed the block at [330, 330].
+      at: [270, 296],
       name: tx('lab.map.trans-mars-injection'),
       met: raw('L+0'),
       step: 1,
@@ -343,7 +353,8 @@ const getToMars: FlightMap = {
     {
       n: 6,
       dot: [258, 78],
-      at: [70, 96],
+      // Below MARS's own label, which the detail line ran into at [70, 96].
+      at: [40, 128],
       name: tx('lab.map.orbit-insertion'),
       met: tx('lab.map.met-days', { d: num(M.tofDays, 0) }),
       physics: tx('lab.map.capture-areo-orbit'),
@@ -405,7 +416,8 @@ const leaveSolarSystem: FlightMap = {
     {
       n: 1,
       dot: [152, 326],
-      at: [40, 360],
+      // Under Earth, clear of the Sun's label: at [40, 360] it read "LAUNCH SUN".
+      at: [200, 380],
       name: tx('lab.map.launch'),
       met: raw('L+0'),
       step: 1,
@@ -485,7 +497,8 @@ const planAMission: FlightMap = {
     {
       n: 1,
       dot: [152, 326],
-      at: [40, 360],
+      // Under Earth, clear of the Sun's label (the text was drawn over it) and of dot 2's leader.
+      at: [200, 380],
       name: tx('lab.map.launch-window'),
       met: tx('lab.map.step', { n: '1' }),
       physics: tx('lab.map.p-align'),
@@ -493,7 +506,8 @@ const planAMission: FlightMap = {
     {
       n: 2,
       dot: [226, 288],
-      at: [150, 322],
+      // Above the path: under it, the second line ran across dot 1.
+      at: [20, 240],
       name: tx('lab.map.oberth-departure'),
       met: tx('lab.map.step', { n: '3' }),
       physics: tx('lab.map.p-oberth'),

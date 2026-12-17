@@ -79,52 +79,67 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Long March 3B/E",
-        "description": "Xichang, China, 2018-12-07. Chang'e 4 — the first spacecraft to soft-land on the lunar far side. Carries the Yutu-2 rover. Required prior deployment of the Queqiao relay satellite at the Earth-Moon L2 point (2018-05) since the far side has no direct line-of-sight to Earth."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "tli-or-tmi",
         "met_days": 0.05,
-        "type": "tli_or_tmi",
-        "label": "Trans-lunar injection",
-        "description": "Long March 3B/E third-stage burn places Chang'e 4 on a direct translunar trajectory."
+        "time_precision": "hour",
+        "kind": "tli_or_tmi",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 1.19,
-        "type": "tcm",
-        "label": "MCC-1",
-        "description": "First mid-course correction."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-2",
         "met_days": 2.08,
-        "type": "tcm",
-        "label": "MCC-2",
-        "description": "Mid-cruise refinement."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-3",
         "met_days": 2.97,
-        "type": "tcm",
-        "label": "MCC-3",
-        "description": "Mid-cruise refinement."
+        "time_precision": "hour",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "tcm-4",
         "met_days": 4.9,
-        "type": "tcm",
-        "label": "MCC-4 — final pre-LOI",
-        "description": "Final approach targeting before lunar orbit insertion."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "info"
       },
       {
+        "id": "arrival",
         "met_days": 5,
-        "type": "arrival",
-        "label": "Lunar orbit insertion",
-        "description": "2018-12-12. Captured into a 100 × 400 km lunar orbit. CNSA spent ~22 days adjusting the orbit + waiting for sunlight conditions at the target landing site."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 27,
-        "type": "edl_or_oi",
-        "label": "Lunar far-side landing — Von Kármán crater",
-        "description": "2019-01-03. Powered descent + landing at Von Kármán crater (45.46°S, 177.59°E) inside the South Pole-Aitken basin — first soft landing on the Moon's far side. Yutu-2 rover deployed and is still operating, the longest-lived lunar rover in history."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
+      },
+      {
+        "id": "yutu-2-deployed",
+        "met_days": 27.01,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
       }
     ],
     "cislunar_profile": {

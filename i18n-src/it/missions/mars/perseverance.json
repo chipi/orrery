@@ -7,71 +7,51 @@
   "first": "Primo elicottero su un altro pianeta (Ingenuity); primo deposito di campioni su Marte",
   "dispatch": "Perseverance è andato su Marte alla ricerca dei morti. Atterrato nel 2021 sul fondo del Cratere Jezero — un bacino che ospita il delta di un fiume che alimentava un lago miliardi di anni fa, esattamente il tipo di luogo dove la vita avrebbe lasciato tracce — è il primo rover costruito specificamente per cercare segni di vita antica, e per fare qualcosa che nessuna missione aveva mai fatto: sigillare rocce marziane in tubi e metterle da parte per una futura astronave che le porti a casa. Ha anche portato Ingenuity, il piccolo elicottero che ha realizzato il primo volo con motore su un altro pianeta. Se i campioni che sta conservando verranno mai restituiti, saranno i primi pezzi della superficie di un altro pianeta riportati sulla Terra.",
   "description": "Perseverance è la missione di superficie su Marte più ambiziosa mai realizzata. Il rover ha depositato campioni in tubi destinati a Mars Sample Return, ma NASA ed ESA hanno cancellato quella missione nel 2026, quindi per i tubi non è prevista alcuna missione di recupero. Ingenuity, il primo elicottero su un altro pianeta, ha compiuto 72 voli prima di essere ritirato con i rotori danneggiati nel gennaio 2024 — dimostrando che il volo controllato è possibile nella sottile atmosfera di Marte. MOXIE, un dimostratore per produrre ossigeno dalla CO2, ha prodotto il primo ossigeno ottenuto in loco su un altro pianeta, una prova generale per le missioni umane su Marte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 541 da Cape Canaveral SLC-41 — stesso tipo di veicolo usato per Curiosity.",
-      "type": "nominal"
+      "note": "Atlas V 541 da Cape Canaveral SLC-41 — stesso tipo di veicolo usato per Curiosity."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "ACCENSIONE TMI",
-      "note": "Iniezione trans-marziana.",
-      "type": "nominal"
+      "note": "Iniezione trans-marziana."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primo aggiustamento di traiettoria.",
-      "type": "nominal"
+      "note": "Primo aggiustamento di traiettoria."
     },
-    {
-      "met": 203,
-      "label": "EDL",
-      "note": "Sky-crane consegna il rover al Cratere Jezero 2021-02-18 — sito di un antico delta fluviale.",
-      "type": "nominal"
-    },
-    {
-      "met": 203.01,
-      "label": "CONTATTO AL SUOLO",
-      "note": "Perseverance atterra a Jezero alle 20:55 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 271,
-      "label": "PRIMO VOLO INGENUITY",
-      "note": "Primo volo controllato con motore su un altro pianeta — 39,1 secondi a un'altitudine di 3 m.",
-      "type": "info"
-    },
-    {
-      "met": 1278,
-      "label": "INGENUITY RITIRATO",
-      "note": "Pala del rotore danneggiata nel 72º volo 2024-01-18; elicottero messo a terra, riconvertito in stazione meteorologica e di raccolta dati stazionaria conservando le letture per il recupero futuro.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Centaur (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 40.6,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 60,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 140,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Correzione della fase di avvicinamento."
     },
-    {
-      "met": 180,
+    "tcm-5": {
       "label": "TCM-5 — ultima accensione prima dell'EDL",
       "description": "Affina il puntamento di avvicinamento verso l'ellisse di EDL del cratere Jezero."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Sky-crane consegna il rover al Cratere Jezero 2021-02-18 — sito di un antico delta fluviale."
+    },
+    "edl-or-oi": {
+      "label": "CONTATTO AL SUOLO",
+      "note": "Perseverance atterra a Jezero alle 20:55 UTC."
+    },
+    "ingenuity-first-flight": {
+      "label": "PRIMO VOLO INGENUITY",
+      "note": "Primo volo controllato con motore su un altro pianeta — 39,1 secondi a un'altitudine di 3 m."
+    },
+    "ingenuity-retired": {
+      "label": "INGENUITY RITIRATO",
+      "note": "Pala del rotore danneggiata nel 72º volo 2024-01-18; elicottero messo a terra, riconvertito in stazione meteorologica e di raccolta dati stazionaria conservando le letture per il recupero futuro."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Centaur (Atlas V 541)"
 }

@@ -85,46 +85,53 @@
     },
     "events": [
       {
+        "id": "launch-1",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from Baikonur",
-        "description": "13 July 2019 at 12:30:57 UTC, Proton-M with a Blok DM-03 upper stage from Site 81."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "launch-2",
         "met_days": 0.01093,
-        "type": "launch",
-        "label": "Upper stage, first burn",
-        "description": "The Blok DM-03 fired for 3 min 11 s from 15 min 44 s after liftoff."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "launch-3",
         "met_days": 0.06736,
-        "type": "launch",
-        "label": "Upper stage, second burn",
-        "description": "A burn of 9 min 27 s from 1 h 37 min after liftoff, toward L2."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0827,
-        "type": "separation",
-        "label": "Spektr-RG separates",
-        "description": "Released at 17:30 Moscow time (14:30 UTC), about two hours after liftoff."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-1",
         "met_days": 9,
-        "type": "tcm",
-        "label": "Course correction 1",
-        "description": "22 July: 13.59 m/s (time of day not published)."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "tcm-2",
         "met_days": 24,
-        "type": "tcm",
-        "label": "Course correction 2",
-        "description": "6 August: 3.49 m/s (time of day not published)."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 100,
-        "type": "edl_or_oi",
-        "label": "In orbit round L2",
-        "description": "On 21 October, day 100, ground control reported Spektr-RG in its halo orbit round L2; the third correction, planned for about day 40, had not been needed."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ]
   }

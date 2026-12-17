@@ -6,38 +6,35 @@
   "type": "ORBITADOR · ACTIVA",
   "first": "Primera misión a un asteroide de clase M rico en metal; primera nave interplanetaria que usa propulsores de efecto Hall",
   "description": "Psyche apunta hacia el núcleo de níquel-hierro expuesto de un protoplaneta diferenciado — un cuerpo metálico de 226 km que podría ser el análogo más cercano al núcleo de la Tierra accesible en el espacio. Lanzado 2023-10-13 en un Falcon Heavy desde Kennedy LC-39A. Cuatro propulsores iónicos de efecto Hall SPT-140 espiralizan la trayectoria hacia afuera; una asistencia gravitatoria de Marte en mayo de 2026 (4609 km de máxima aproximación) aportó la energía que el empuje iónico solo no podría entregar a tiempo. Llegada prevista 2029-08, seguida de un descenso de 26 meses en cuatro fases de órbita (A → B → C → D) cartografiando la gravedad, magnetismo, topografía y composición del asteroide. Si la hipótesis del núcleo metálico es correcta, Psyche se verá diferente a cualquier otro lugar que hayamos visitado — superficie de metal desnudo, depósitos de sulfuro de hierro, nada del caos de escombros típico de los asteroides.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Falcon Heavy desde Kennedy LC-39A.",
-      "type": "nominal"
+      "note": "Falcon Heavy desde Kennedy LC-39A."
     },
-    {
-      "met": 30,
+    "tli-or-tmi-2": {
       "label": "COMIENZO DE CRUCERO IÓNICO",
-      "note": "Cuatro propulsores iónicos de efecto Hall toman el relevo. Aceleración continua de bajo empuje durante 4+ años.",
-      "type": "info"
+      "note": "Cuatro propulsores iónicos de efecto Hall toman el relevo. Aceleración continua de bajo empuje durante 4+ años."
     },
-    {
-      "met": 945,
+    "flyby": {
       "label": "ASISTENCIA GRAVITATORIA DE MARTE",
-      "note": "2026-05-15. Máxima aproximación 4609 km — sobrevuelo de Marte completado.",
-      "type": "info"
+      "note": "2026-05-15. Máxima aproximación 4609 km — sobrevuelo de Marte completado."
     },
-    {
-      "met": 2118,
-      "label": "LLEGADA A PSYCHE",
-      "note": "Captura gravitatoria por empuje iónico en órbita de 700 km. Misión de 26 meses, cuatro fases orbitales.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "segunda etapa del Falcon Heavy",
-  "flight_events": [
-    {
-      "met": 1500,
+    "tcm": {
       "label": "Ajuste de crucero",
       "description": "Ajuste de la trayectoria a mitad del crucero. El empuje iónico continúa."
+    },
+    "arrival": {
+      "label": "LLEGADA A PSYCHE",
+      "note": "Captura gravitatoria por empuje iónico en órbita de 700 km. Misión de 26 meses, cuatro fases orbitales."
+    },
+    "tli-or-tmi-1": {
+      "label": "Salida de la Tierra",
+      "description": "La segunda etapa del Falcon Heavy lleva a Psyche a la velocidad de escape. Los propulsores iónicos entran en funcionamiento pocas horas después de la separación; una aceleración continua de bajo empuje da forma a toda la trayectoria de transferencia."
+    },
+    "edl-or-oi": {
+      "label": "Inserción orbital de Psyche",
+      "description": "Captura gravitatoria por empuje iónico y entrada en una órbita alta (altitud de 700 km). A lo largo de la misión de 26 meses que sigue, Psyche descenderá a través de cuatro fases orbitales (A → B → C → D), cartografiando la gravedad, el magnetismo, la topografía y la composición del asteroide. Si la hipótesis del núcleo metálico es correcta, Psyche será fundamentalmente distinto de cualquier otro cuerpo pequeño que hayamos observado: una superficie metálica expuesta con depósitos de sulfuro de hierro, y nada del caos de montón de escombros que caracteriza a los asteroides típicos."
     }
-  ]
+  },
+  "vehicle_stage": "segunda etapa del Falcon Heavy"
 }

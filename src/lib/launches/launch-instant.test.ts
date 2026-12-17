@@ -104,6 +104,24 @@ describe('resolveLaunchContext (the pad the dossier names and the sun uses)', ()
     );
     expect(c.pad?.name).toBe('Vandenberg SLC-4E');
     expect(c.instant).toBeNull();
+    expect(c.utcMs).toBeNull();
+  });
+
+  it('gives the UTC instant without a pad (the CAPCOM clock)', async () => {
+    const timed = {
+      orrery_mission_ref: 'nopad',
+      orrery_launcher_ref: 'falcon-9',
+      net: '2021-01-01T12:34:00.000Z',
+      net_precision: 'minute',
+    };
+    const c = await resolveLaunchContext(
+      { missionId: 'nopad', departureDate: '2021-01-01', launcherId: 'falcon-9' },
+      undefined,
+      fakeFetch({ 'launches-historic/2020-2026.json': { entries: { t: timed } } }),
+    );
+    expect(c.pad).toBeNull();
+    expect(c.instant).toBeNull();
+    expect(c.utcMs).toBe(Date.parse('2021-01-01T12:34:00.000Z'));
   });
 
   it('a Plan flight, an unknown mission and a missing pad file use the profile site', async () => {

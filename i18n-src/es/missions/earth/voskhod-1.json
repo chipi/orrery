@@ -12,24 +12,18 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",
   "first": "Primer vuelo espacial con varios tripulantes — tres cosmonautas en una cápsula derivada de Vostok",
   "description": "Primer vuelo espacial con tres tripulantes de la historia. Komarov, Feoktístov y Yegorov volaron del 1964-10-12 al 1964-10-13 en una cápsula Vostok fuertemente modificada (designada Voskhod / 'Amanecer'). Se retiraron los asientos eyectables y se recalificó el sistema de presión de la cabina para permitir que tres hombres viajaran en mangas de camisa — una victoria propagandística frente a los previstos vuelos Gemini estadounidenses con dos tripulantes, pero una concesión brutal que dejó a la tripulación sin capacidad de escape durante el lanzamiento o la reentrada. Aterrizaron el 1964-10-13 a las 07:47 UTC en el norte de Kazajistán, a unos 312 km al noreste de Kostanái, usando el nuevo sistema retro de aterrizaje suave con cohete de combustible sólido, ya que no era posible la eyección con paracaídas. Jrushchov fue destituido justo después de su aterrizaje; a la tripulación la recibió una nueva dirección soviética.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Voskhod 11A57 desde Baikonur, sitio 1, 1964-10-12 07:30 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 desde Baikonur, sitio 1, 1964-10-12 07:30 UTC."
     },
-    {
-      "met": 1.01,
+    "land": {
       "label": "ATERRIZAJE",
-      "note": "Aterrizaje suave con retrocohete en el norte de Kazajistán, a unos 312 km al noreste de Kostanái, 1964-10-13 07:47 UTC.",
-      "type": "nominal"
+      "note": "Aterrizaje blando con retrocohetes en Kazajistán, 13 de octubre de 1964, 07:47 UTC."
     },
-    {
-      "met": 1.4,
+    "khrushchev-deposed": {
       "label": "KHRUSHCHEV DESTITUIDO",
-      "note": "Jrushchov fue apartado del poder el 13–14 de octubre, justo después del aterrizaje.",
-      "type": "info"
+      "note": "Jrushchov fue apartado del poder el 13–14 de octubre, justo después del aterrizaje."
     }
-  ]
+  }
 }

@@ -6,37 +6,35 @@
   "type": "ROBOTIC ORBITER · FLOWN",
   "first": "First spacecraft to orbit the Moon (and any body other than Earth)",
   "description": "Launched 1966-03-31 from Baikonur, Luna 10 became the first spacecraft to orbit the Moon — and the first artificial satellite of any body other than Earth — when it inserted into a 350 × 1017 km lunar orbit at 71.9° inclination on 1966-04-03. Two and a half years before Apollo 8 reached the Moon with humans aboard. Carried a magnetometer, gamma-ray spectrometer, infrared radiometer, micrometeoroid detectors, plasma sensors, and a radio probe of the lunar gravity field. The gamma-ray data was the first compositional remote sensing of the Moon, suggesting basalt-like mare composition. Famously broadcast the Internationale anthem during the 23rd Congress of the Soviet Communist Party on 1966-04-04 — a propaganda flourish more than science. Operated 56 days / 460 orbits before its NiCd batteries depleted on 1966-05-30; remains in lunar orbit.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Molniya-M from Baikonur 1966-03-31 10:46 UTC.",
-      "type": "nominal"
+      "title": "Launch — Molniya-M",
+      "description": "Baikonur (Tyuratam), 1966-03-31 10:47 UT. The Ye-6S probe is placed in a 200 x 250 km, 52-degree Earth orbit before being sent toward the Moon from its Earth-orbiting platform; an identical attempt on 1 March (Cosmos 111) had failed to leave Earth orbit."
     },
-    {
-      "met": 0.01,
+    "tli": {
       "label": "TLI",
-      "note": "Block-L upper stage propels Luna 10 toward Moon.",
-      "type": "nominal"
+      "note": "Block-L upper stage propels Luna 10 toward Moon."
     },
-    {
-      "met": 3.331,
+    "tcm": {
+      "label": "Midcourse correction",
+      "description": "A single midcourse correction on 1 April 1966 refines the approach to the Moon about a day after launch."
+    },
+    "edl-or-oi": {
       "label": "LOI",
       "note": "Lunar orbit insertion 1966-04-03 — first artificial satellite of any body other than Earth.",
-      "type": "nominal"
+      "title": "Lunar orbit insertion — first artificial lunar satellite",
+      "description": "1966-04-03 18:44 UT. About 8,000 km from the Moon the probe turns around and fires its rockets, slowing by 0.64 km/s into a 349 x 1015 km, 71.9-degree, 2 h 58 min orbit; the instrument module separates 20 s later."
     },
-    {
-      "met": 3.5,
+    "internationale-broadcast": {
       "label": "INTERNATIONALE BROADCAST",
-      "note": "Broadcast the Internationale during the 23rd Congress of the Soviet Communist Party (1966-04-04).",
-      "type": "info"
+      "note": "Broadcast the Internationale during the 23rd Congress of the Soviet Communist Party (1966-04-04)."
     },
-    {
-      "met": 60,
+    "eol": {
       "label": "EOL",
-      "note": "NiCd batteries depleted; mission ended 1966-05-30. Remains in lunar orbit.",
-      "type": "nominal"
+      "note": "NiCd batteries depleted; mission ended 1966-05-30. Remains in lunar orbit."
     }
-  ],
+  },
   "vehicle_stage": "Molniya-M Block-L upper stage"
 }

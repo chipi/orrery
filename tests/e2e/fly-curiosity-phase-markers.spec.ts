@@ -39,9 +39,10 @@ async function loadCuriosity(page: Page): Promise<void> {
   });
 }
 
-// Skip on mobile-chromium — same reason as the Apollo 11 sibling spec.
+// Skip on both mobile projects — the check is view-independent (the Apollo 11 sibling spec keeps
+// a landscape guard on purpose; this one does not need it).
 test.beforeEach(({ page: _page }, testInfo) => {
-  test.skip(testInfo.project.name === 'mobile-chromium', 'desktop-only phase-marker reference');
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'desktop-only phase-marker reference');
 });
 
 test.describe('/fly Curiosity — phase markers (#107 finding 6 — Mars depth reference)', () => {

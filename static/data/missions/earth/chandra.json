@@ -69,34 +69,40 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Columbia, Collins commanding",
-        "description": "23 July 1999 at 04:31 UTC (204:04:30:59.984 GMT, 12:31 a.m. EDT) from pad 39B, after scrubs on 20 July (hydrogen reading in the aft compartment) and 22 July (weather). Eileen Collins was the first woman to command a Shuttle mission."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
-        "met_days": 0.0001,
-        "type": "anomaly",
-        "label": "Engine leak and electrical short at liftoff",
-        "description": "About 5 s after engine start a loose pin in main engine 3 broke three hydrogen cooling tubes; the leak caused an early cutoff and a 16 ft/s underspeed. About 5 s after liftoff a half-second short on AC bus 1 disqualified two engine controllers. All three engines ran to cutoff."
+        "id": "anomaly",
+        "met_days": 0.000058,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/STS-93 (electrical short about 5 s after liftoff)",
+        "kind": "anomaly",
+        "severity": "warning"
       },
       {
+        "id": "separation",
         "met_days": 0.3028,
-        "type": "separation",
-        "label": "Chandra and its upper stage deployed",
-        "description": "Released at 204:11:47:01 GMT, MET 7 h 16 min, from the tilt table (raised to 29, then 58 degrees per the press kit). Columbia backed away 84 s later and fired the left main engine for 34 s at 12:02 GMT, ending in a 153 by 163 nautical mile orbit."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing",
         "met_days": 0.345,
-        "type": "phasing",
-        "label": "Upper stage fires twice",
-        "description": "About one hour after release the first stage fired for two minutes; after a two-minute coast the second stage fired for two. The pair reached an orbit of 327 by 72,067 km. Chandra's own engine then fired five times to reach its working orbit."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 4.9512,
-        "type": "earth_return",
-        "label": "Landing at Kennedy",
-        "description": "Main gear touched down at 209:03:20:36 GMT, 27 July 1999, on runway 33 of the Shuttle Landing Facility after a deorbit burn at 02:19 GMT; wheels stopped at 03:21:22. Flight duration 4 d 22 h 49 min 36 s."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

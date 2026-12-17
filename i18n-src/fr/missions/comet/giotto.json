@@ -6,31 +6,23 @@
   "type": "SURVOL · RÉALISÉE",
   "first": "Première mission ESA en espace lointain ; survol de comète le plus rapproché jamais tenté (Halley, 596 km, 1986) ; premières images rapprochées d'un noyau cométaire",
   "description": "Giotto était le pilier européen de l'armada de Halley — une sonde de 960 kg stabilisée par rotation, enveloppée d'un bouclier anti-poussière Whipple-Kevlar multicouche. Lancée le 1985-07-02, elle a traversé la coma de Halley à une vitesse relative de 68 km/s le 1986-03-14, avec un passage au plus près à 596 km, renvoyant les premières images rapprochées jamais prises d'un noyau cométaire (un corps allongé irrégulier de 15 × 7,2 × 7,2 km aux jets de poussière concentrés). Un impact de poussière environ 7,6 secondes avant le passage au plus près a déstabilisé l'axe de rotation et mis la caméra hors service, mais les autres instruments ont continué à transmettre à travers la coma. Après une hibernation en orbite héliocentrique, Giotto a été réactivée en 1990 et a utilisé une assistance gravitationnelle de la Terre pour se rediriger vers la comète 26P/Grigg-Skjellerup, qu'elle a survolée à 200 km le 1992-07-10 — le survol cométaire le plus rapproché jamais réalisé.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Ariane 1 décolle de Kourou avec Giotto — première mission de l'ESA dans l'espace lointain.",
-      "type": "nominal"
+      "note": "Ariane 1 décolle de Kourou avec Giotto — première mission de l'ESA dans l'espace lointain."
     },
-    {
-      "met": 255,
+    "flyby-1": {
       "label": "SURVOL DE HALLEY",
-      "note": "Passage au plus proche de 596 km de la comète 1P/Halley ; premières images rapprochées d'un noyau cométaire.",
-      "type": "nominal"
+      "note": "Passage au plus proche de 596 km de la comète 1P/Halley ; premières images rapprochées d'un noyau cométaire."
     },
-    {
-      "met": 1826,
+    "flyby-2": {
       "label": "SURVOL DE LA TERRE",
-      "note": "Une assistance gravitationnelle de la Terre redirige Giotto vers la comète 26P/Grigg-Skjellerup.",
-      "type": "nominal"
+      "note": "Une assistance gravitationnelle de la Terre redirige Giotto vers la comète 26P/Grigg-Skjellerup."
     },
-    {
-      "met": 2565,
+    "flyby-3": {
       "label": "SURVOL DE GRIGG-SKJELLERUP",
-      "note": "Passage au plus proche de 200 km — le survol cométaire le plus rapproché enregistré.",
-      "type": "nominal"
+      "note": "Passage au plus proche de 200 km — le survol cométaire le plus rapproché enregistré."
     }
-  ],
+  },
   "vehicle_stage": "troisième étage d'Ariane 1"
 }

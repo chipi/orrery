@@ -11,24 +11,18 @@
   "first": "Eerste bemande Gemini; eerste baanmanoeuvre door een bemanning",
   "dispatch": "Gemini 3 was de proefvlucht — de eerste vlucht van het nieuwe tweezitsruimtevaartuig, en de eerste keer dat een Amerikaanse bemanning haar eigen baan veranderde in plaats van alleen mee te rijden op de baan die de raket haar gaf. Gus Grissom voerde het commando, vier jaar nadat zijn Mercury-capsule bij de landing in zee was gezonken, en noemde dit ruimtevaartuig „Molly Brown” naar de onzinkbare heldin — een stukje galgenhumor waar de voorlichtingsdienst van NASA niet blij mee was. De vlucht zelf was kort en bewust bescheiden: drie banen om te bewijzen dat de machine vloog zoals ontworpen. Maar dat kleine bijsturen van de baan met boordmotoren was de eerste stap van alles waarvoor Gemini bestond.",
   "description": "Eerste bemande Gemini-vlucht. Gus Grissom en John Young vlogen drie omwentelingen op 23 maart 1965, testten het nieuwe tweepersoons ruimtevaartuig en voerden de eerste baanmanoeuvre uit door een bemand voertuig — het afvuren van stuurraketten om de baan te veranderen. Grissom gaf de capsule de bijnaam \"Molly Brown.\" Duur 4 u 52 m; landing in de Atlantische Oceaan.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Titan II GLV (GT-3) vanaf Cape Canaveral LC-19, 1965-03-23 14:24 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-3) vanaf Cape Canaveral LC-19, 1965-03-23 14:24 UTC."
     },
-    {
-      "met": 0.06,
+    "orbit-maneuver": {
       "label": "BAANMANOEUVRE",
-      "note": "Eerste baanmanoeuvre door een bemanning — stuurraketten veranderen de baanvorm.",
-      "type": "info"
+      "note": "Eerste baanmanoeuvre door een bemanning — stuurraketten veranderen de baanvorm."
     },
-    {
-      "met": 0.2,
+    "splashdown": {
       "label": "LANDING IN ZEE",
-      "note": "Waterlanding in de Atlantische Oceaan na 3 banen / 4 u 52 m.",
-      "type": "nominal"
+      "note": "Waterlanding in de Atlantische Oceaan na 3 banen / 4 u 52 m."
     }
-  ]
+  }
 }

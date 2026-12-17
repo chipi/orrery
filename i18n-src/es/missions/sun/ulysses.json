@@ -6,44 +6,31 @@
   "type": "ORBITADOR POLAR SOLAR · REALIZADA",
   "first": "Única nave que jamás haya entrado en una órbita heliocéntrica de alta inclinación; únicas mediciones directas del viento solar en todas las latitudes heliográficas",
   "description": "Misión conjunta ESA / NASA. Lanzada el 1990-10-06 desde el STS-41 Discovery con las etapas superiores IUS + PAM-S, Ulysses utilizó una asistencia gravitatoria de Júpiter el 1992-02-08 para desviarse unos 80° fuera de la eclíptica — la única forma de alcanzar una órbita casi polar alrededor del Sol desde el plano orbital casi ecuatorial de la Tierra. Tres órbitas polares completas alrededor del Sol a lo largo de 18,5 años permitieron cartografiar el viento solar, el campo magnético heliosférico y las partículas energéticas en todas las latitudes heliográficas — mediciones directas que revelaron cómo varía la estructura del viento solar entre las regiones ecuatoriales de viento lento y las corrientes de viento rápido de las altas latitudes, procedentes de agujeros coronales. La misión terminó el 2009-06-30, cuando la hidracina de los propulsores se congeló en las tuberías. El equipo permanece en órbita polar heliocéntrica.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "STS-41 Discovery despliega Ulysses + etapas superiores IUS / PAM-S.",
-      "type": "nominal"
+      "note": "STS-41 Discovery despliega Ulysses + etapas superiores IUS / PAM-S."
     },
-    {
-      "met": 490,
+    "flyby": {
       "label": "SOBREVUELO JÚPITER",
-      "note": "La asistencia gravitatoria desvía Ulysses ~80° fuera de la eclíptica a una órbita polar relativa al Sol.",
-      "type": "nominal"
+      "note": "La asistencia gravitatoria desvía Ulysses ~80° fuera de la eclíptica a una órbita polar relativa al Sol."
     },
-    {
-      "met": 1359,
+    "phasing-1": {
       "label": "PRIMER PASO POLAR SUR",
-      "note": "Primeras mediciones directas del viento solar sobre un polo solar.",
-      "type": "nominal"
+      "note": "Primeras mediciones directas del viento solar sobre un polo solar."
     },
-    {
-      "met": 1758,
+    "phasing-2": {
       "label": "PRIMER PASO POLAR NORTE",
-      "note": "Finalización de la primera órbita solar polar completa.",
-      "type": "nominal"
+      "note": "Finalización de la primera órbita solar polar completa."
     },
-    {
-      "met": 6842,
-      "label": "FIN DE MISIÓN",
-      "note": "Los conductos de los propulsores se congelan; comando final emitido el 2009-06-30.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapas superiores IUS + PAM-S",
-  "flight_events": [
-    {
-      "met": 2034.0088,
+    "milestone": {
       "label": "A través de la cola del cometa Hyakutake",
       "description": "1996-05-01. La Ulysses atravesó la cola del cometa Hyakutake por casualidad: la cola de cometa más larga jamás registrada."
+    },
+    "anomaly": {
+      "label": "FIN DE MISIÓN",
+      "note": "Los conductos de los propulsores se congelan; comando final emitido el 2009-06-30."
     }
-  ]
+  },
+  "vehicle_stage": "etapas superiores IUS + PAM-S"
 }

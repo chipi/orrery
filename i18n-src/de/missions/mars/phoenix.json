@@ -6,71 +6,55 @@
   "type": "LANDER · GEFLOGEN",
   "first": "Erste Bestätigung von Wassereis im arktischen Regolith des Mars; erste weiche Triebwerkslandung auf dem Mars seit Viking 2",
   "description": "Phoenix wurde aus dem abgesagten Mars Surveyor 2001-Programm gerettet — Flughardware, die sechs Jahre lang gelagert worden war, wurde wieder zusammengebaut und auf die nördlichen Polarebenen des Mars ausgerichtet. Der Name wurde wörtlich gewählt. Landung am 2008-05-25 bei 68,22°N, 234,25°E auf Vastitas Borealis, weiter nördlich als jede vorherige Oberflächenmission. Innerhalb von drei Wochen kratzte der Roboterarm durch den Mutterboden und legte strahlend weißes Eis frei, das über vier Sols sichtbar auf der Kamera sublimierte — direkter Nachweis von unterirdischem Wassereis in der Mars-Arktis. Entdeckte Perchlorate im Regolith und beobachtete Schneefall aus Wolken. Mission endete am 2008-11-02, als die Solarenergie unter die Betriebsschwelle fiel mit Beginn des Marswinters; es wurde nie erwartet, dass der Lander die Polarnacht überleben würde.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Delta II 7925-9.5 von Cape Canaveral LC-17A.",
-      "type": "nominal"
+      "note": "Delta II 7925-9.5 von Cape Canaveral LC-17A."
     },
-    {
-      "met": 7,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Bahnkorrektur.",
-      "type": "nominal"
+      "note": "Erste Bahnkorrektur."
     },
-    {
-      "met": 294,
-      "label": "TCM-6",
-      "note": "Letzte Feinkorrektur vor EDL, 21 Stunden vor Eintritt.",
-      "type": "nominal"
-    },
-    {
-      "met": 295,
-      "label": "EDL",
-      "note": "Hitzeschild, Überschall-Fallschirm, zwölf Hydrazin-Bremstriebwerke — Triebwerksabstieg nach Viking-Art.",
-      "type": "info"
-    },
-    {
-      "met": 295.01,
-      "label": "AUFSETZEN",
-      "note": "Weiche Landung bei 68,22°N, 234,25°E — nördlichste Mars-Oberflächenmission.",
-      "type": "info"
-    },
-    {
-      "met": 315,
-      "label": "EIS FREIGELEGT",
-      "note": "Arm kratzt durch Mutterboden. Strahlend weißes Eis sublimiert über 4 Sols auf der Kamera.",
-      "type": "info"
-    },
-    {
-      "met": 458,
-      "label": "MISSIONSENDE",
-      "note": "2008-11-02. Mars-Winter; Solarenergie unter Betriebsschwelle.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Feststoff-Oberstufe Star 48B PAM-D",
-  "flight_events": [
-    {
-      "met": 65,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 145,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 220,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 287,
+    "tcm-5": {
       "label": "TCM-5",
       "description": "Anflugkorrektur auf die Zielellipse Vastitas Borealis."
+    },
+    "tcm-6": {
+      "label": "TCM-6",
+      "note": "Letzte Feinkorrektur vor EDL, 21 Stunden vor Eintritt."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Hitzeschild, Überschall-Fallschirm, zwölf Hydrazin-Bremstriebwerke — Triebwerksabstieg nach Viking-Art."
+    },
+    "edl-or-oi": {
+      "label": "AUFSETZEN",
+      "note": "Weiche Landung bei 68,22°N, 234,25°E — nördlichste Mars-Oberflächenmission."
+    },
+    "ice-exposed": {
+      "label": "EIS FREIGELEGT",
+      "note": "Arm kratzt durch Mutterboden. Strahlend weißes Eis sublimiert über 4 Sols auf der Kamera."
+    },
+    "mission-end": {
+      "label": "MISSIONSENDE",
+      "note": "2008-11-02. Mars-Winter; Solarenergie unter Betriebsschwelle."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die Zündung der Feststoff-Oberstufe PAM-D bringt Phoenix auf eine 295 Tage dauernde Transferbahn vom Typ II zum Mars."
     }
-  ]
+  },
+  "vehicle_stage": "Feststoff-Oberstufe Star 48B PAM-D"
 }

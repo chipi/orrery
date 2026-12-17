@@ -7,61 +7,47 @@
   "first": "Das erste der Mars Exploration Rover Zwillinge; längstlebender Rover bis zur Überholung durch Opportunity",
   "dispatch": "Spirit war für neunzig Tage konzipiert und arbeitete sechs Jahre lang. Als einer von zwei golfwagengroßen Geologen, die 2004 landeten, sollte er die Felsen nach Hinweisen auf eine feuchtere Marsvergangenheit lesen — und er fand sie: Er entdeckte Mineralien, die nur in Wasser entstehen, und an einer Stelle Kieselsäureablagerungen wie die von Heißquellen auf der Erde. Er erklomm Hügel, die niemand für ihn vorgesehen hatte, und überstand Winter, für die er nie ausgelegt war, bis ein Rad ausfiel und er im weichen Sand stecken blieb. Er sendete von seinem Platz weiter, bis ihn die Marskälte schließlich erreichte.",
   "description": "Spirit (MER-A) prallte am 2004-01-04 28-mal über den Boden des Gusev-Kraters ab und kam 250 m von seinem ersten Aufprall entfernt zum Stillstand. Für eine primäre Mission von 90 Solen ausgelegt, überlebte es 2.208 Sole. Fuhr 7,7 km über Gusevs Ebenen, erklomm die Columbia Hills und enthüllte hämatithaltiges Gestein, das auf persistentes altes Wasser hindeutete. Im April 2009 durchbrach ein Rad eine Sulfatkruste bei „Troy\" und Spirit blieb im weichen Boden stecken; das Team wandelte es in eine stationäre Plattform um. Letzte Übertragung am 2010-03-22; Mission am 2011-05-25 für beendet erklärt. Ein Schwesternprojekt von Opportunity, das drei Wochen später auf der gegenüberliegenden Seite des Mars landete.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Delta II 7925 von Cape Canaveral LC-17A.",
-      "type": "nominal"
+      "note": "Delta II 7925 von Cape Canaveral LC-17A."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Kurskorrektion.",
-      "type": "nominal"
+      "note": "Erste Kurskorrektion."
     },
-    {
-      "met": 200,
-      "label": "TCM-4",
-      "note": "Letzte Trimmung vor EDL.",
-      "type": "nominal"
-    },
-    {
-      "met": 208,
-      "label": "EDL",
-      "note": "Hitzeschild, Fallschirm, Retroraketen, Airbags — 6 Minuten Hölle im Gusev-Krater.",
-      "type": "info"
-    },
-    {
-      "met": 208.01,
-      "label": "LANDUNG",
-      "note": "Sprang 28-mal. Rollte zum Stillstand bei 14,57°S, 175,47°E.",
-      "type": "info"
-    },
-    {
-      "met": 2150,
-      "label": "BEI TROY STECKENGEBLIEBEN",
-      "note": "Rad durchbricht Sulfatkruste; Rover bleibt im weichen Boden stecken. 2009-04.",
-      "type": "warning"
-    },
-    {
-      "met": 2477,
-      "label": "LETZTE ÜBERTRAGUNG",
-      "note": "2010-03-22. Mission für beendet erklärt 2011-05-25.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Feststoff-Oberstufe Star 48B PAM-D",
-  "flight_events": [
-    {
-      "met": 80,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 165,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Korrektur in der Anflugphase auf die Zielellipse im Krater Gusev."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Letzte Trimmung vor EDL."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Hitzeschild, Fallschirm, Retroraketen, Airbags — 6 Minuten Hölle im Gusev-Krater."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Sprang 28-mal. Rollte zum Stillstand bei 14,57°S, 175,47°E."
+    },
+    "stuck-at-troy": {
+      "label": "BEI TROY STECKENGEBLIEBEN",
+      "note": "Rad durchbricht Sulfatkruste; Rover bleibt im weichen Boden stecken. 2009-04."
+    },
+    "final-transmission": {
+      "label": "LETZTE ÜBERTRAGUNG",
+      "note": "2010-03-22. Mission für beendet erklärt 2011-05-25."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die Zündung der Feststoff-Oberstufe PAM-D schickt Spirit auf einen 7-monatigen Transferflug vom Typ I zum Mars."
     }
-  ]
+  },
+  "vehicle_stage": "Feststoff-Oberstufe Star 48B PAM-D"
 }

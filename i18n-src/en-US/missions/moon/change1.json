@@ -6,37 +6,41 @@
   "type": "ROBOTIC ORBITER · FLOWN",
   "first": "China's first lunar mission and first Chinese spacecraft to reach the Moon",
   "description": "The first phase of China's Lunar Exploration Program (CLEP) and CNSA's first mission beyond Earth. Launched 2007-10-24 from Xichang Satellite Launch Center on a Long March 3A, Chang'e 1 (named after the Moon goddess of Chinese folklore) entered a 200-km circular polar lunar orbit on 2007-11-07. Carried 8 instruments — a CCD stereo camera, a laser altimeter, an imaging spectrometer, gamma-ray and X-ray spectrometers, a microwave radiometer, a solar wind detector, and a high-energy particle detector. Produced China's first full lunar global topographic map at 120-200 m resolution and elemental abundance maps of Th, K, U, O, Si, Mg, Al, Ca, Ti, Fe. Mission deliberately ended 2009-03-01 with a controlled impact at 1.50° S, 52.36° E in Mare Fecunditatis — China's first object on the lunar surface, paving the way for Chang'e 3 (2013 surface landing) and Chang'e 5 (2020 sample return). Operated 16 months — 4 months past nominal.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Long March 3A from Xichang LC-3 2007-10-24 10:05 UTC.",
-      "type": "nominal"
+      "title": "Launch — Long March 3A",
+      "description": "Xichang, 2007-10-24 10:05 UT (18:05 Beijing time). The orbiter is released at 10:29 UT into a 205 x 51,000 km Earth orbit."
     },
-    {
-      "met": 6.965,
+    "tli-or-tmi": {
       "label": "TLI",
       "note": "Trans-lunar injection via Earth parking-orbit + phasing orbits.",
-      "type": "nominal"
+      "title": "Trans-lunar injection",
+      "description": "2007-10-31 09:15 UT. After three perigee burns raised the orbit, a 13-minute burn raises the speed to 10.9 km/s and starts the transfer to the Moon."
     },
-    {
-      "met": 11.715,
+    "edl-or-oi-1": {
       "label": "LOI",
       "note": "Lunar orbit insertion 2007-11-05 — first Chinese spacecraft at the Moon.",
-      "type": "nominal"
+      "title": "LOI-1 — lunar capture",
+      "description": "2007-11-05 03:15 UT. A 22-minute braking burn captures Chang'e 1 into a 12-hour, 200 x 8,600 km near-polar lunar orbit."
     },
-    {
-      "met": 200,
+    "edl-or-oi-2": {
+      "label": "LOI-2 — lunar orbit lowered",
+      "description": "2007-11-06 03:21 UT. A 14-minute second braking burn (to 03:35 UT) lowers the orbit to 3.5 hours, 213 x 1,700 km."
+    },
+    "edl-or-oi-3": {
+      "label": "LOI-3 — 200 km lunar science orbit reached",
+      "description": "2007-11-07 00:24 UT. A final 10-minute burn (to 00:34 UT) slows the probe to 1.59 km/s and into the circular 200 km, 127-minute, high-inclination science orbit."
+    },
+    "global-topo-map": {
       "label": "GLOBAL TOPO MAP",
-      "note": "Stereo CCD + laser altimeter produce China's first full lunar global topographic map at 120-200 m resolution.",
-      "type": "info"
+      "note": "Stereo CCD + laser altimeter produce China's first full lunar global topographic map at 120-200 m resolution."
     },
-    {
-      "met": 494,
+    "mare-fecunditatis-impact": {
       "label": "MARE FECUNDITATIS IMPACT",
-      "note": "Controlled impact at 1.50° S, 52.36° E on 2009-03-01 — China's first object on the lunar surface.",
-      "type": "nominal"
+      "note": "Controlled impact at 1.50° S, 52.36° E on 2009-03-01 — China's first object on the lunar surface."
     }
-  ],
+  },
   "vehicle_stage": "Long March 3A third stage (H-18)"
 }

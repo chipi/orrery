@@ -12,66 +12,47 @@
   "type": "LANDER CON EQUIPAGGIO · ROVER · COMPLETATA",
   "first": "Ultima missione con equipaggio sulla Luna (e l'unica Apollo con un geologo addestrato)",
   "description": "L'ultima volta che gli umani visitarono un altro mondo — più di mezzo secolo fa. Cernan e Schmitt trascorsero 75 ore sulla superficie, percorsero 35,7 km con l'LRV e riportarono 110,5 kg di campioni. Schmitt fu l'unico scienziato addestrato (geologo) mai a camminare sulla Luna, e le sue scoperte — in particolare il vetro vulcanico arancione presso il cratere Shorty — rivoluzionarono la geologia lunare. Le ultime parole di Cernan prima di salire sulla scala per l'ultima volta: «Partiamo come siamo venuti e, a Dio piacendo, torneremo». Ora tocca ad Artemis IV mantenere quella promessa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Saturn V (AS-512) da KSC LC-39A, 1972-12-07 — unico lancio notturno dell'Apollo.",
-      "type": "nominal"
+      "note": "Saturn V (AS-512) da KSC LC-39A, 1972-12-07 — unico lancio notturno dell'Apollo."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Iniezione translunare.",
-      "type": "nominal"
+      "note": "Iniezione translunare."
     },
-    {
-      "met": 3.7,
-      "label": "LOI",
-      "note": "Inserimento nell'orbita lunare.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.6,
-      "label": "TOCCO",
-      "note": "Il modulo lunare Challenger atterra nella valle Taurus-Littrow 1972-12-11 19:54 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.76,
-      "label": "PRIMA EVA",
-      "note": "Cernan e Schmitt iniziano la prima delle tre EVA lunari (totale 22 ore e 4 minuti).",
-      "type": "info"
-    },
-    {
-      "met": 7.8,
-      "label": "SALITA",
-      "note": "Cernan: \"Partiamo come siamo venuti e, a Dio piacendo, torneremo\".",
-      "type": "nominal"
-    },
-    {
-      "met": 12.6,
-      "label": "AMMARAGGIO",
-      "note": "Il CM America riporta l'equipaggio nell'Oceano Pacifico il 1972-12-19.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (terzo stadio)",
-  "flight_events": [
-    {
-      "met": 1.27,
+    "tcm-1": {
       "label": "MCC-2",
       "description": "Prima correzione di traiettoria."
     },
-    {
-      "met": 1.5,
+    "tcm-2": {
       "label": "MCC-3",
       "description": "Affinamento della fase di avvicinamento prima dell'inserimento in orbita lunare."
     },
-    {
-      "met": 9.75,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserimento nell'orbita lunare."
+    },
+    "descent-start": {
+      "label": "TOCCO",
+      "note": "Il modulo lunare Challenger atterra nella valle Taurus-Littrow 1972-12-11 19:54 UTC."
+    },
+    "first-eva": {
+      "label": "PRIMA EVA",
+      "note": "Cernan e Schmitt iniziano la prima delle tre EVA lunari (totale 22 ore e 4 minuti)."
+    },
+    "ascent": {
+      "label": "SALITA",
+      "note": "Cernan: \"Partiamo come siamo venuti e, a Dio piacendo, torneremo\"."
+    },
+    "tei": {
       "label": "Immissione transterrestre",
       "description": "1972-12-16. L'accensione dell'SPS riporta a casa l'Apollo 17 dopo 75 ore in orbita lunare e tre giorni sulla superficie."
+    },
+    "earth-return": {
+      "label": "AMMARAGGIO",
+      "note": "Il CM America riporta l'equipaggio nell'Oceano Pacifico il 1972-12-19."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (terzo stadio)"
 }

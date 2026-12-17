@@ -7,49 +7,60 @@
   "first": "First helicopter on another planet (Ingenuity); first sample caching on Mars",
   "dispatch": "Perseverance went to Mars to look for the dead. Landed in 2021 on the floor of Jezero Crater — a basin holding the delta of a river that fed a lake billions of years ago, exactly the kind of place life would have left traces — it is the first rover built specifically to search for signs of ancient life, and to do something no mission had done: seal Martian rock into tubes and set them aside for a future spacecraft to carry home. It also delivered Ingenuity, the small helicopter that made the first powered flight on another planet. If the samples it is caching are ever returned, they will be the first pieces of another planet’s surface brought back to Earth.",
   "description": "Perseverance is the most ambitious Mars surface mission ever flown. The rover cached samples in tubes meant for Mars Sample Return, but NASA and ESA cancelled that mission in 2026, so the tubes have no planned retrieval mission. Ingenuity, the first helicopter on another planet, flew 72 missions before retiring with damaged rotors in January 2024 — proving controlled flight is possible in Mars's thin atmosphere. MOXIE, an oxygen-from-CO2 demonstrator, produced the first locally-made oxygen on another planet, a rehearsal for crewed Mars missions.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Atlas V 541 from Cape Canaveral SLC-41 — same vehicle class as Curiosity.",
-      "type": "nominal"
+      "title": "Launch — Atlas V 541",
+      "description": "Cape Canaveral, 2020-07-30. Mars 2020 carries Perseverance — a near-identical chassis to Curiosity but with a sample-caching coring system and the Ingenuity helicopter strapped under the belly. Designed to land in Jezero Crater, a 3.5-Gyr-old river delta sediment trap chosen specifically for organic-preservation potential."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "TMI BURN",
       "note": "Trans-Mars injection.",
-      "type": "nominal"
+      "title": "Trans-Mars injection",
+      "description": "Centaur upper stage burn at T+57 minutes sends Perseverance + Ingenuity on a 7-month transfer."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
       "note": "First mid-course correction.",
-      "type": "nominal"
+      "description": "First post-TMI cleanup burn."
     },
-    {
-      "met": 203,
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "description": "Approach-phase adjustment."
+    },
+    "tcm-5": {
+      "label": "TCM-5 — final pre-EDL burn",
+      "description": "Tightens approach targeting for the Jezero EDL ellipse."
+    },
+    "arrival": {
       "label": "EDL",
       "note": "Sky-crane delivers rover to Jezero Crater 2021-02-18 — site of an ancient river delta.",
-      "type": "nominal"
+      "title": "Mars approach + cruise-stage separation",
+      "description": "2021-02-18. 10 minutes before atmospheric entry, the cruise stage jettisons; the backshell + descent stage + rover enters Mars's atmosphere at 5.4 km/s."
     },
-    {
-      "met": 203.01,
+    "edl-or-oi": {
       "label": "TOUCHDOWN",
       "note": "Perseverance touches down at Jezero 20:55 UTC.",
-      "type": "nominal"
+      "title": "Mars EDL — sky-crane landing in Jezero Crater",
+      "description": "\"Seven minutes of terror\", same architecture as Curiosity but adding Terrain-Relative Navigation — the rover steered itself away from boulders during the parachute descent using a vision-based hazard map. Landed 2021-02-18 at 18.4447°N, 77.4508°E on the Jezero crater floor (Octavia E. Butler Landing); reached the delta front in April 2022. First successful sample tube cached 2021-09-06. Ingenuity helicopter's first flight 2021-04-19 — first powered flight on another planet."
     },
-    {
-      "met": 271,
+    "ingenuity-first-flight": {
       "label": "INGENUITY FIRST FLIGHT",
-      "note": "First powered controlled flight on another planet — 39.1 seconds at 3 m altitude.",
-      "type": "info"
+      "note": "First powered controlled flight on another planet — 39.1 seconds at 3 m altitude."
     },
-    {
-      "met": 1278,
+    "ingenuity-retired": {
       "label": "INGENUITY RETIRED",
-      "note": "Rotor blade damaged on 72nd flight 2024-01-18; helicopter grounded, repurposed as a stationary weather and data station storing readings for future retrieval.",
-      "type": "info"
+      "note": "Rotor blade damaged on 72nd flight 2024-01-18; helicopter grounded, repurposed as a stationary weather and data station storing readings for future retrieval."
     }
-  ],
+  },
   "vehicle_stage": "Centaur upper stage (Atlas V 541)"
 }

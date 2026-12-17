@@ -51,5 +51,39 @@
       "id": "lc-39b",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "csm-thruster-leak",
+        "met_days": 6,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "twin-pole-shield-eva",
+        "met_days": 9.2633,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Skylab_3 (EVA 6 Aug 17:30 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "splashdown",
+        "met_days": 59.4646,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Skylab_3 (splashdown 22:19:51 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

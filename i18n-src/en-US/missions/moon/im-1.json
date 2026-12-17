@@ -6,25 +6,25 @@
   "type": "COMMERCIAL LANDER · TIPPED OVER, OPERATED",
   "first": "A commercial lander on the Moon: it landed tipped over and still operated",
   "description": "IM-1 was Intuitive Machines' first Moon mission, flown for NASA's Commercial Lunar Payload Services programme with six NASA payloads. Its Nova-C lander, named Odysseus, launched on a Falcon 9 on 2024-02-15, entered lunar orbit on 2024-02-21 and landed on 2024-02-22 at 23:23:53 UTC near the crater Malapert A. It landed and operated, but came to rest tipped over, at about 30 degrees. It worked for about seven days, until the lunar night; Intuitive Machines announced the end of the mission on 2024-02-29.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Falcon 9 from LC-39A, 2024-02-15.",
-      "type": "nominal"
+      "title": "Launch — Falcon 9",
+      "description": "Kennedy Space Center LC-39A, 2024-02-15, 06:05 UTC."
     },
-    {
-      "met": 6,
+    "arrival": {
       "label": "LUNAR ORBIT INSERTION",
       "note": "Odysseus enters lunar orbit on 2024-02-21.",
-      "type": "nominal"
+      "title": "Lunar orbit insertion",
+      "description": "2024-02-21."
     },
-    {
-      "met": 7,
+    "edl-or-oi": {
       "label": "LANDING",
       "note": "Lands near Malapert A on 2024-02-22 and comes to rest tipped over.",
-      "type": "nominal"
+      "title": "Lunar landing near Malapert A",
+      "description": "2024-02-22, 23:23:53 UTC, near the crater Malapert A (80°08′ S, 1°26′ E). Odysseus came to rest tipped over, at about 30 degrees, and worked for about seven days, until the lunar night; Intuitive Machines announced the end of the mission on 2024-02-29."
     }
-  ],
+  },
   "vehicle_stage": "Falcon 9 second stage"
 }

@@ -64,6 +64,7 @@ import {
 } from '../../src/lib/orbital/cislunar/cislunar-geometry.ts';
 import { phaseTimeFractions } from '../../src/lib/orbital/sample-cislunar-spacecraft.ts';
 import { lambertArc } from './kepler-arc.ts';
+import { readMissionEvents } from '../lib/mission-events-file';
 
 const TARGET_WAYPOINTS = 100;
 
@@ -71,7 +72,6 @@ interface MissionJson {
   id: string;
   transit_days?: number; // top-level per mission schema
   flight?: {
-    events?: Array<{ type: string; met_days?: number }>;
     cislunar_profile?: CislunarProfile;
     arrival?: { type?: string };
   };
@@ -85,6 +85,7 @@ if (!file) {
 
 const json = JSON.parse(readFileSync(file, 'utf8')) as MissionJson;
 const flight = json.flight;
+const flightEvents = readMissionEvents(file).flight;
 if (!flight?.cislunar_profile) {
   console.error(`${file}: no flight.cislunar_profile — cannot generate Tier 2`);
   process.exit(1);
@@ -107,7 +108,7 @@ if (flight.cislunar_profile.orbit_raising || flight.cislunar_profile.lunar_orbit
 // home: a splashdown event makes it a round trip.
 const isReturnTrip =
   (flight.cislunar_profile.return?.type !== 'none' && !!flight.cislunar_profile.return?.type) ||
-  (flight.events ?? []).some((e) => e.type === 'earth_return');
+  flightEvents.some((e) => e.type === 'earth_return');
 const transitWindow = transitDays * (isReturnTrip ? 2 : 1);
 // Some published timelines extend beyond transit_days × multiplier
 // (e.g. Apollo 17 surface stay; Apollo 13 free-return swingby with
@@ -115,13 +116,13 @@ const transitWindow = transitDays * (isReturnTrip ? 2 : 1);
 // window so every event_met_days lands inside the waypoint range —
 // add 5% headroom past the last event's MET, since the renderer
 // interpolates linearly and we want events to anchor cleanly.
-const latestEventMet = (flight.events ?? [])
+const latestEventMet = flightEvents
   .map((e) => e.met_days)
   .filter((v): v is number => typeof v === 'number')
   .reduce((max, v) => (v > max ? v : max), 0);
 // A flight that splashes down ends there: sampling past it clamped the last samples back to
 // the Moon (a 'teleport' tail on Apollo 11/13, Artemis II/IV/V, Chang'e 5).
-const splashdown = (flight.events ?? []).find((e) => e.type === 'earth_return')?.met_days;
+const splashdown = flightEvents.find((e) => e.type === 'earth_return')?.met_days;
 const missionEndMet = splashdown ?? Math.max(transitWindow, latestEventMet * 1.05);
 
 // Build the Tier 1 trajectory via the same code path the renderer uses.
@@ -133,7 +134,7 @@ const trajectory = buildCislunarTrajectory(
     dep_day_sim: 0,
     transit_days: transitDays,
     is_return_trip: isReturnTrip,
-    events: cislunarEventTimes(flight.events),
+    events: cislunarEventTimes(flightEvents),
   },
 );
 
@@ -235,9 +236,7 @@ for (let i = 0; i < TARGET_WAYPOINTS; i++) {
 // Always pin slot 0 to MET 0 (launch) and last slot to missionEndMet.
 targetMets[0] = 0;
 targetMets[TARGET_WAYPOINTS - 1] = missionEndMet;
-const events = (flight.events ?? []).filter(
-  (e): e is { type: string; met_days: number } => typeof e.met_days === 'number',
-);
+const events = flightEvents.filter((e) => typeof e.met_days === 'number');
 for (const e of events) {
   if (e.met_days > missionEndMet * 1.05) continue;
   if (e.met_days < 0) continue;
@@ -373,14 +372,14 @@ function authoredFromOrbitTables(): void {
   const profile = flight!.cislunar_profile!;
   const raising = profile.orbit_raising ?? [];
   const lunar = profile.lunar_orbits ?? [];
-  const evs = cislunarEventTimes(flight!.events);
+  const evs = cislunarEventTimes(flightEvents);
   const arrival = evs.arrival;
   if (arrival == null || !lunar.length) {
     console.error(`${file}: orbit tables need an arrival event and lunar_orbits`);
     process.exit(1);
   }
   const landing = profile.lunar_arrival?.type === 'orbit_and_land';
-  const edl = (flight!.events ?? []).find((e) => e.type === 'edl_or_oi')?.met_days;
+  const edl = flightEvents.find((e) => e.type === 'edl_or_oi')?.met_days;
   const end = landing && edl != null ? edl : Math.floor(transitDays! * 1.05 * 10) / 10;
   const lastBurn = raising.length ? raising[raising.length - 1][0] : 0;
   const tli = raising.length ? Math.max(evs.tli ?? 0, lastBurn) : 0;

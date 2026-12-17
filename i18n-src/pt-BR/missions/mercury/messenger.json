@@ -6,51 +6,38 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Primeira sonda a orbitar Mercúrio; primeiro mapa completo da superfície do planeta mais interno",
   "description": "MESSENGER (MErcury Surface, Space ENvironment, GEochemistry, and Ranging) utilizou seis assistências gravitacionais ao longo de sete anos — Terra, Vênus duas vezes, Mercúrio três vezes — para reduzir a velocidade e entrar em órbita de Mercúrio em 2011-03-18. Protegida por um escudo solar com o escudo a 370 °C e a espaçonave atrás dele a cerca de temperatura ambiente (~20 °C). As descobertas incluíram gelo de água em crateras polares permanentemente sombreadas, características geológicas \"depressões\" anteriormente desconhecidas, e confirmação de que o núcleo de ferro de Mercúrio ocupa ~85 % do raio do planeta (a maior razão núcleo-raio de qualquer planeta do sistema solar). A missão terminou com um impacto controlado na superfície de Mercúrio em 2015-04-30 após o combustível se esgotar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Delta II 7925H lança MESSENGER em uma trajetória de seis sobrevoos.",
-      "type": "nominal"
+      "note": "Delta II 7925H lança MESSENGER em uma trajetória de seis sobrevoos."
     },
-    {
-      "met": 364,
+    "flyby-1": {
       "label": "ASSISTÊNCIA GRAVITACIONAL TERRESTRE",
-      "note": "Primeira de seis assistências para reduzir a trajetória o suficiente para entrar em órbita de Mercúrio.",
-      "type": "nominal"
+      "note": "Primeira de seis assistências para reduzir a trajetória o suficiente para entrar em órbita de Mercúrio."
     },
-    {
-      "met": 2418.03,
-      "label": "INSERÇÃO EM ÓRBITA DE MERCÚRIO",
-      "note": "Queima do motor principal coloca MESSENGER em órbita de Mercúrio após sete anos de cruzeiro.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 812,
+    "flyby-2": {
       "label": "Vênus nº 1 — assistência gravitacional",
       "description": "Máxima aproximação de 3.000 km em 2006-10-24. Sobrevoo de verificação dos instrumentos no meio do cruzeiro."
     },
-    {
-      "met": 1036,
+    "flyby-3": {
       "label": "Vênus nº 2 — assistência gravitacional",
       "description": "Máxima aproximação de 338 km em 2007-06-05 — uma passagem muito mais profunda que a nº 1, que retira bastante velocidade heliocêntrica."
     },
-    {
-      "met": 1259,
+    "flyby-4": {
       "label": "Mercúrio nº 1 — assistência gravitacional",
       "description": "Máxima aproximação de 200 km em 2008-01-14. A primeira nave a visitar Mercúrio desde o terceiro sobrevoo da Mariner 10, em 1975. Enviou novas imagens do hemisfério que a Mariner 10 nunca viu."
     },
-    {
-      "met": 1525,
+    "flyby-5": {
       "label": "Mercúrio nº 2 — assistência gravitacional",
       "description": "Máxima aproximação de 200 km em 2008-10-06. Completou o mapeamento do hemisfério até então não observado — no terceiro sobrevoo, mais de 95% da superfície de Mercúrio tinha imagens pela primeira vez na história."
     },
-    {
-      "met": 1883,
+    "flyby-6": {
       "label": "Mercúrio nº 3 — assistência gravitacional",
       "description": "Máxima aproximação de 228 km em 2009-09-29. Último sobrevoo antes da órbita — a trajetória já estava ajustada para a captura em órbita de Mercúrio 17 meses depois."
+    },
+    "edl-or-oi": {
+      "label": "INSERÇÃO EM ÓRBITA DE MERCÚRIO",
+      "note": "Queima do motor principal coloca MESSENGER em órbita de Mercúrio após sete anos de cruzeiro."
     }
-  ]
+  }
 }

@@ -6,49 +6,35 @@
   "type": "ROBOTISCHER ORBITER · GEFLOGEN",
   "first": "Neutronenspektrometer-Wasserstoff-Nachweis an beiden Mondpolen",
   "description": "Die dritte NASA-Discovery-Klasse-Mission und der erste von der NASA verwaltete dedizierte Mondorbiter der Ära nach Apollo. Gestartet am 1998-01-07 auf einer Athena II von Cape Canaveral, wurde Lunar Prospector am 1998-01-11 in eine Mondumlaufbahn von 11,6 Stunden eingefangen und am 16. Januar auf die polare Kartierungsbahn in 100 km Höhe abgesenkt. Das 296-kg-Raumfahrzeug mit rotierendem Aufbau trug fünf Instrumente: ein Gammastrahlen-Spektrometer zur globalen Krustenkomposition, ein Neutronenspektrometer zum Nachweis von Wasserstoff/Wassereis an den Polen, ein Alphateilchen-Spektrometer für Radongas (indirekter Vulkanismus-Nachweis), ein Magnetometer + Elektronenreflektor zum Nachweis der Krustenmagnetisierung und ein Doppler-Gravitationsexperiment. Die Analyse der Neutronendaten durch das Feldman-Team (Feldman et al., Science 281 + 284) ergab scharfe Neutronenflussmängel über beiden Mondpolen — konsistent mit 10–300 Millionen Tonnen Wassereis (Schätzung von 1998) in permanent beschatteten Polarkratern. Die Mission endete am 1999-07-31 mit absichtlichem Einschlag im Shoemaker-Krater in der Hoffnung, eine nachweisbare Wasserdampf-Fahne freizusetzen; keine wurde beobachtet. Der Wasserstoff-Nachweis blieb bestehen, bis LCROSS und Chandrayaan-1 / M3 (2009) unabhängige Bestätigung lieferten.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Athena II von Cape Canaveral SLC-46 am 1998-01-07 02:28 UTC.",
-      "type": "nominal"
+      "note": "Athena II von Cape Canaveral SLC-46 am 1998-01-07 02:28 UTC."
     },
-    {
-      "met": 0.039,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Mond-Transferbahn-Injektion.",
-      "type": "nominal"
+      "note": "Mond-Transferbahn-Injektion."
     },
-    {
-      "met": 4.386,
-      "label": "LOI",
-      "note": "Mond-Bahneinschuss am 1998-01-11 — Einfang in eine 11,6-Stunden-Bahn; am 16. Januar auf die polare Kartierungsbahn in 100 km Höhe abgesenkt.",
-      "type": "nominal"
-    },
-    {
-      "met": 60,
-      "label": "POLARER WASSERSTOFF",
-      "note": "Neutronenspektrometer detektiert scharfe Neutronenflussmängel über beiden Mondpolen — starkes Wasserstoff-Signal, konsistent mit Polar-Wassereis.",
-      "type": "info"
-    },
-    {
-      "met": 569,
-      "label": "SHOEMAKER-EINSCHLAG",
-      "note": "Absichtlicher Einschlag im Shoemaker-Krater am 1999-07-31 09:52 UTC. Keine Wasserdampf-Fahne von der Erde aus nachgewiesen.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "translunares Injektionsmodul (Star-37) der Sonde",
-  "flight_events": [
-    {
-      "met": 0.394,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "1998-01-07 11:55 GMT, etwa 8,5 Stunden nach der TLI. Eine Korrektur von 50,2 m/s, aufgeteilt in axiale und tangentiale Triebwerkszündungen, um 12:27 GMT abgeschlossen."
     },
-    {
-      "met": 1.248,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1998-01-08 08:25 GMT. Eine Feinkorrektur von 7,4 m/s verfeinert die Ankunft am Mond; die geplante dritte Korrektur war nicht nötig."
+    },
+    "edl-or-oi": {
+      "label": "LOI",
+      "note": "Mond-Bahneinschuss am 1998-01-11 — Einfang in eine 11,6-Stunden-Bahn; am 16. Januar auf die polare Kartierungsbahn in 100 km Höhe abgesenkt."
+    },
+    "polar-hydrogen": {
+      "label": "POLARER WASSERSTOFF",
+      "note": "Neutronenspektrometer detektiert scharfe Neutronenflussmängel über beiden Mondpolen — starkes Wasserstoff-Signal, konsistent mit Polar-Wassereis."
+    },
+    "shoemaker-impact": {
+      "label": "SHOEMAKER-EINSCHLAG",
+      "note": "Absichtlicher Einschlag im Shoemaker-Krater am 1999-07-31 09:52 UTC. Keine Wasserdampf-Fahne von der Erde aus nachgewiesen."
     }
-  ]
+  },
+  "vehicle_stage": "translunares Injektionsmodul (Star-37) der Sonde"
 }

@@ -12,77 +12,58 @@
   "first": "Segundo alunizaje tripulado — toma de contacto de precisión, a 163 m del Surveyor 3",
   "dispatch": "Si Apollo 11 probó que podías llegar a la Luna, Apollo 12 probó que podías llegar a un lugar particular en ella. Treinta y seis segundos después del lanzamiento, un rayo golpeó el cohete e interrumpió los instrumentos de la nave; un joven controlador llamado John Aaron extrajo de la memoria una solución poco conocida —«SCE to AUX»—, y el vuelo continuó. Luego Conrad y Bean posaron su Módulo Lunar en el océano de las Tormentas a unos cientos de pies de una sonda que había estado allí durante dos años, caminaron hasta ella y trajeron partes de la misma a casa. Esa precisión fue el verdadero resultado: la Luna había dejado de ser un destino y se había convertido en una dirección.",
   "description": "El segundo alunizaje tripulado. El Saturn V fue alcanzado por rayos dos veces durante el ascenso (T+36 s y T+52 s) — Bean restableció la nave con la célebre indicación «SCE to AUX» del EECOM John Aaron, y después la tripulación realineó la unidad de medición inercial en órbita lunar. Conrad y Bean ejecutaron un alunizaje de precisión en el Océano de las Tormentas, a 163 m del Surveyor 3 (que se había posado suavemente en abril de 1967), caminaron hasta el Surveyor 3 y retiraron su cámara + una muestra de su superficie — piezas que volvieron a la Tierra para analizar la exposición prolongada en la superficie lunar. Desplegaron el ALSEP (el paquete completo de Experimentos de la Superficie Lunar Apollo — el primer ALSEP, frente al EASEP más sencillo del Apollo 11), que transmitió datos durante 8 años. La misión trajo 34 kg de muestras, entre ellas basaltos oscuros de los mares lunares.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-507) desde el Centro Espacial Kennedy LC-39A 1969-11-14 16:22 UTC. Dos rayos alcanzaron el conjunto (T+36 s, T+52 s) y desconectaron las celdas de combustible; se recuperó mediante la orden «SCE to AUX».",
-      "type": "warning"
+      "note": "Saturn V (AS-507) desde el Centro Espacial Kennedy LC-39A 1969-11-14 16:22 UTC. Dos rayos alcanzaron el conjunto (T+36 s, T+52 s) y desconectaron las celdas de combustible; se recuperó mediante la orden «SCE to AUX»."
     },
-    {
-      "met": 0.116,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Inyección translunar — verificada la recuperación tras los impactos de rayos; misión GO para la Luna.",
-      "type": "nominal"
+      "note": "Inyección translunar — verificada la recuperación tras los impactos de rayos; misión GO para la Luna."
     },
-    {
-      "met": 3.476,
-      "label": "LOI",
-      "note": "Inserción en órbita lunar. SPS ∆v ≈0,89 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.607,
-      "label": "ALUNIZAJE",
-      "note": "El Intrepid aluniza en Oceanus Procellarum (Statio Cognitum) 1969-11-19 06:54 UTC — a 163 m del Surveyor 3 (el alunizaje lunar más preciso hasta la fecha).",
-      "type": "nominal"
-    },
-    {
-      "met": 5.58,
-      "label": "VISITA AL SURVEYOR 3",
-      "note": "Conrad + Bean caminan hacia el Surveyor 3 (~163 m de distancia), retiran su cámara de televisión + muestras para retornar a la Tierra — la primera vez que una tripulación visitó una nave robótica previamente alunizada.",
-      "type": "info"
-    },
-    {
-      "met": 5.919,
-      "label": "ASCENSO",
-      "note": "El Intrepid despega después de 31 h 31 m en la superficie. 34 kg de muestras recuperadas.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.25,
-      "label": "IMPACTO DEL MÓDULO LUNAR",
-      "note": "La etapa de ascenso del Intrepid impactó deliberadamente la Luna para calibrar los sismómetros del ALSEP — la primera etapa de nave de una misión tripulada impactada deliberadamente en la Luna y registrada por un sismómetro de la superficie.",
-      "type": "info"
-    },
-    {
-      "met": 7.186,
-      "label": "TEI",
-      "note": "Inyección transterrestre. ∆v del SPS ≈1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 10.192,
-      "label": "AMERIZAJE",
-      "note": "El módulo de comando amerizó en el Pacífico Sur 1969-11-24 20:58 UTC. Recuperación por el USS Hornet.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.287,
+    "tcm-1": {
       "label": "MCC-2 — corrección de trayectoria",
       "description": "Encendido del SPS a GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s), que sacó al Apollo 12 de la trayectoria de retorno libre y lo puso en la trayectoria híbrida sin retorno libre necesaria para el alunizaje de precisión."
     },
-    {
-      "met": 7.852,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserción en órbita lunar. SPS ∆v ≈0,89 km/s."
+    },
+    "touchdown": {
+      "label": "ALUNIZAJE",
+      "note": "El Intrepid aluniza en Oceanus Procellarum (Statio Cognitum) 1969-11-19 06:54 UTC — a 163 m del Surveyor 3 (el alunizaje lunar más preciso hasta la fecha)."
+    },
+    "surveyor-3-visit": {
+      "label": "VISITA AL SURVEYOR 3",
+      "note": "Conrad + Bean caminan hacia el Surveyor 3 (~163 m de distancia), retiran su cámara de televisión + muestras para retornar a la Tierra — la primera vez que una tripulación visitó una nave robótica previamente alunizada."
+    },
+    "ascent": {
+      "label": "ASCENSO",
+      "note": "El Intrepid despega después de 31 h 31 m en la superficie. 34 kg de muestras recuperadas."
+    },
+    "lm-impact": {
+      "label": "IMPACTO DEL MÓDULO LUNAR",
+      "note": "La etapa de ascenso del Intrepid impactó deliberadamente la Luna para calibrar los sismómetros del ALSEP — la primera etapa de nave de una misión tripulada impactada deliberadamente en la Luna y registrada por un sismómetro de la superficie."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Inyección transterrestre. ∆v del SPS ≈1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Corrección de trayectoria en el trayecto de regreso 1",
       "description": "Pequeña corrección a GET 188:27:16 (1969-11-22 12:49 UTC); una segunda sigue a GET 241:22:00."
     },
-    {
-      "met": 10.057,
+    "tcm-3": {
       "label": "Corrección de trayectoria en el trayecto de regreso 2",
       "description": "Último ajuste del corredor de reentrada a GET 241:22:00 (1969-11-24 17:44 UTC), unas 3 h antes de la separación del módulo de mando."
+    },
+    "earth-return": {
+      "label": "AMERIZAJE",
+      "note": "El módulo de comando amerizó en el Pacífico Sur 1969-11-24 20:58 UTC. Recuperación por el USS Hornet."
+    },
+    "descent-start": {
+      "label": "Descenso motorizado del LM Intrepid",
+      "description": "1969-11-19 06:42 UTC, GET 110:20:38. Conrad y Bean inician el descenso motorizado y alunizan a GET 110:32:36, a menos de 535 ft (163 m) del Surveyor 3 en el Oceanus Procellarum."
     }
-  ]
+  }
 }

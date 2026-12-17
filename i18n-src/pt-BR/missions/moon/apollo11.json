@@ -12,61 +12,47 @@
   "type": "LANDER TRIPULADO · REALIZADA",
   "first": "Primeiros humanos em outro corpo celeste",
   "description": "A missão que cumpriu o compromisso de Kennedy em 1961 de colocar um homem na Lua até o final da década. Armstrong e Aldrin passaram 21 horas e 36 minutos na superfície lunar – 2,5 horas de EVA, 21,55 kg de amostras e uma única placa comemorativa. O retrorrefletor laser que instalaram no Mare Tranquillitatis ainda recebe pulsos hoje, medindo a distância Terra-Lua com precisão milimétrica. A missão foi assistida ao vivo por cerca de 600 milhões de pessoas, um quinto da humanidade na época.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "Saturn V (AS-506) do Centro Espacial Kennedy LC-39A em 16-07-1969 às 13:32 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-506) do Centro Espacial Kennedy LC-39A em 16-07-1969 às 13:32 UTC."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Queimadura por injeção translunar – estágio S-IVB impulsiona CSM/LM em direção à Lua.",
-      "type": "nominal"
+      "note": "Queimadura por injeção translunar – estágio S-IVB impulsiona CSM/LM em direção à Lua."
     },
-    {
-      "met": 3.13,
+    "loi": {
       "label": "LOI",
-      "note": "Inserção em órbita lunar.",
-      "type": "nominal"
+      "note": "Inserção em órbita lunar."
     },
-    {
-      "met": 4.25,
+    "touchdown": {
       "label": "ATERRAGEM",
-      "note": "Lunar Module Eagle pousa no Mar da Tranquilidade 1969-07-20 20:17:40 UTC. Armstrong: \"Houston, aqui é a Base da Tranquilidade. O Eagle pousou.\"",
-      "type": "nominal"
+      "note": "Lunar Module Eagle pousa no Mar da Tranquilidade 1969-07-20 20:17:40 UTC. Armstrong: \"Houston, aqui é a Base da Tranquilidade. O Eagle pousou.\""
     },
-    {
-      "met": 4.56,
+    "first-step": {
       "label": "PRIMEIRO PASSO",
-      "note": "Armstrong pisa na superfície lunar; 'um pequeno passo para [um] homem'.",
-      "type": "info"
+      "note": "Armstrong pisa na superfície lunar; 'um pequeno passo para [um] homem'."
     },
-    {
-      "met": 5.18,
+    "ascent": {
       "label": "SUBIDA",
-      "note": "Eagle decola após 21h 36m na superfície.",
-      "type": "nominal"
+      "note": "Eagle decola após 21h 36m na superfície."
     },
-    {
-      "met": 8.13,
-      "label": "AMERISSAGEM",
-      "note": "CM Columbia retorna tripulação para o Oceano Pacífico em 1969-07-24.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (terceiro estágio)",
-  "flight_events": [
-    {
-      "met": 1.4,
-      "label": "MCC-2 — correção de trajetória",
-      "description": "Ajuste de trajetória no meio do cruzeiro. O plano da missão previa 4 correções; só a MCC-2 foi necessária, porque a injeção translunar foi tão precisa que as outras três foram dispensadas."
-    },
-    {
-      "met": 5.64,
+    "tei": {
       "label": "Injeção transterrestre",
       "description": "1969-07-22. Queima do motor SPS para deixar a órbita lunar. Colocou a Apollo 11 na trajetória de volta para a Terra."
+    },
+    "earth-return": {
+      "label": "AMERISSAGEM",
+      "note": "CM Columbia retorna tripulação para o Oceano Pacífico em 1969-07-24."
+    },
+    "tcm": {
+      "label": "MCC-2 — correção de trajetória de meio de percurso",
+      "description": "Ajuste de trajetória no meio do trajeto. O planejamento da missão previa 4 MCCs; apenas o MCC-2 foi necessário, porque a TLI foi precisa o suficiente para que os outros três fossem dispensados."
+    },
+    "descent-start": {
+      "label": "Descida motorizada do LM Eagle",
+      "description": "1969-07-20 20:05 UTC. Após desacoplar-se do Columbia, o Eagle iniciou a descida motorizada a partir de 15 km de altitude até a superfície. Os famosos alarmes de programa 1201 + 1202 — estouros do computador de orientação — foram considerados \"GO\" pelo jovem de 24 anos Steve Bales na Mission Control. Armstrong redirecionou manualmente a trajetória para além de um campo de rochas, pousando com menos de 30 segundos de reserva de combustível."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (terceiro estágio)"
 }

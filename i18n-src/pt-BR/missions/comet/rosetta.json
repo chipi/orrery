@@ -6,79 +6,58 @@
   "type": "SONDA ORBITAL + MÓDULO DE POUSO · REALIZADA",
   "first": "Primeira espaçonave a orbitar um cometa — e a pousar em um (Philae, 2014-11-12)",
   "description": "Missão de rendezvous com cometa da ESA. Após uma jornada de 10 anos que incluiu três assistências gravitacionais da Terra, uma assistência de Marte, dois sobrevoos de asteroides e 957 dias de hibernação em espaço profundo, Rosetta alcançou o cometa 67P/Churyumov-Gerasimenko em agosto de 2014 e o orbitou por mais de dois anos, passando pelo periélio e saindo pelo outro lado. O módulo de pouso Philae chegou à superfície de 67P em 2014-11-12 — o primeiro pouso suave em um cometa — e retornou aproximadamente 64 horas de ciência após falha de um arpéu deixá-lo na sombra de um penhasco. O próprio Rosetta encerrou a missão com uma descida controlada à superfície de 67P em 2016-09-30. Resultados principais: moléculas orgânicas e glicina na coma; a razão D/H inicialmente medida de 67P (≈3× terrestre) argumentava contra cometas da família de Júpiter como fonte da água terrestre — um resultado que uma reanálise de 2024 colocou em questão após encontrar um erro de medição; os primeiros mapas detalhados da geometria de desgaseificação do cometa.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Ariane 5G+ lança Rosetta de Kourou para a jornada de 10 anos até o cometa 67P.",
-      "type": "nominal"
+      "note": "Ariane 5G+ lança Rosetta de Kourou para a jornada de 10 anos até o cometa 67P."
     },
-    {
-      "met": 367,
+    "flyby-1": {
       "label": "SOBREVOO DA TERRA #1",
-      "note": "Primeira das três assistências gravitacionais da Terra para ganhar velocidade no rendezvous com o cometa.",
-      "type": "nominal"
+      "note": "Primeira das três assistências gravitacionais da Terra para ganhar velocidade no rendezvous com o cometa."
     },
-    {
-      "met": 1090,
+    "flyby-2": {
       "label": "SOBREVOO DE MARTE",
-      "note": "Única assistência gravitacional de Marte + primeiras imagens aproximadas de Fobos e Marte a 250 km.",
-      "type": "nominal"
+      "note": "Única assistência gravitacional de Marte + primeiras imagens aproximadas de Fobos e Marte a 250 km."
     },
-    {
-      "met": 1648,
-      "label": "ASTEROIDE 2867 ŠTEINS",
-      "note": "Primeira imagem aproximada de um asteroide do tipo E.",
-      "type": "nominal"
-    },
-    {
-      "met": 2321,
-      "label": "ASTEROIDE 21 LUTÉCIA",
-      "note": "Sobrevoo a ~120 km de um dos maiores asteroides do cinturão principal já observado de perto.",
-      "type": "nominal"
-    },
-    {
-      "met": 3809,
-      "label": "RENDEZVOUS COM COMETA 67P",
-      "note": "Inserção em órbita ao redor do cometa 67P/Churyumov-Gerasimenko. Philae pousa em 2014-11-12.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1351,
+    "flyby-3": {
       "label": "Terra nº 2 — assistência gravitacional",
       "description": "Máxima aproximação de 5.301 km em 2007-11-13. Por um tempo foi confundida com um asteroide próximo da Terra (designado 2007 VN84), até que os observadores perceberam que era a Rosetta se afastando."
     },
-    {
-      "met": 2082,
+    "flyby-4": {
+      "label": "ASTEROIDE 2867 ŠTEINS",
+      "note": "Primeira imagem aproximada de um asteroide do tipo E."
+    },
+    "flyby-5": {
       "label": "Terra nº 3 — assistência gravitacional",
       "description": "Último sobrevoo da Terra em 2009-11-13, máxima aproximação de 2.481 km. O ganho de energia leva a Rosetta até o afélio necessário para igualar a órbita de 67P; depois disso a sonda entrou em hibernação no espaço profundo."
     },
-    {
-      "met": 2654.2889,
+    "flyby-6": {
+      "label": "ASTEROIDE 21 LUTÉCIA",
+      "note": "Sobrevoo a ~120 km de um dos maiores asteroides do cinturão principal já observado de perto."
+    },
+    "milestone-1": {
       "label": "Rumo à hibernação",
       "description": "2011-06-08. Longe demais do Sol para que seus painéis solares alimentassem a operação normal, a Rosetta foi colocada em hibernação no espaço profundo; o contato por rádio foi perdido, como esperado."
     },
-    {
-      "met": 3611.459,
+    "milestone-2": {
       "label": "Despertar",
       "description": "2014-01-20. Após 957 dias de hibernação, a Rosetta acordou sozinha; seu primeiro sinal chegou à Terra às 18:18 GMT."
     },
-    {
-      "met": 3907.3451,
+    "edl-or-oi": {
+      "label": "RENDEZVOUS COM COMETA 67P",
+      "note": "Inserção em órbita ao redor do cometa 67P/Churyumov-Gerasimenko. Philae pousa em 2014-11-12."
+    },
+    "milestone-3": {
       "label": "Philae pousa em um cometa",
       "description": "2014-11-12. A Philae tocou o cometa 67P às 15:34 GMT (hora do cometa), o primeiro pouso suave em um cometa. Seus arpões não dispararam, e ela quicou duas vezes antes de parar às 17:32."
     },
-    {
-      "met": 4180.7819,
+    "milestone-4": {
       "label": "67P no periélio",
       "description": "2015-08-13, 02:03 GMT. O cometa 67P passou mais perto do Sol, a 186 milhões de km, com a Rosetta escoltando-o em suas semanas mais ativas."
     },
-    {
-      "met": 4595.1407,
+    "milestone-5": {
       "label": "Fim da missão: sobre o cometa",
       "description": "2016-09-30. A Rosetta desceu sobre o cometa 67P, fazendo medições até o fim; seu sinal cessou às 11:19 GMT na Terra."
     }
-  ]
+  }
 }

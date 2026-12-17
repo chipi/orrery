@@ -7,54 +7,62 @@
   "first": "Full lunar-landing dress rehearsal — LM descended to ~14.4 km altitude",
   "dispatch": "Apollo 10 flew the entire landing — right up to the last fifteen kilometres — and then, by design, turned around. Stafford and Cernan took the Lunar Module down to within a stone's throw of the surface at Tranquility, ran every step of the descent, and climbed back to orbit without touching down. NASA even left the ascent tanks half-empty, so that however tempting it got, going for it was never an option. It is the least-celebrated flight of the program and one of the most disciplined: a full-speed rehearsal by two men who flew a quarter-million miles knowing the landing belonged to someone else.",
   "description": "The full dress rehearsal for the first lunar landing. Stafford and Cernan flew LM Snoopy down to ~14.4 km altitude above the planned Apollo 11 landing site at Mare Tranquillitatis — every step of a landing approach except the actual landing itself. They confirmed the descent profile, the landing radar, the ascent trajectory, and the rendezvous procedure that Apollo 11 would use two months later. The LM's ascent-stage propellant tanks were deliberately underfueled (~50 % of nominal) to prevent any temptation to attempt a landing. Snoopy's ascent stage was the only one to leave lunar orbit with positive ∆v — jettisoned into a heliocentric orbit where it remains today, intermittently re-detected by amateur astronomers (a possible rediscovery was announced in 2019, candidate 2018 AV2, but it is not confirmed).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Saturn V (AS-505) from Kennedy Space Center LC-39B 1969-05-18 16:49 UTC — first crewed launch from LC-39B.",
-      "type": "nominal"
+      "title": "Launch — Saturn V",
+      "description": "Kennedy Space Center pad 39B, 1969-05-18 16:49:00 UTC (11:49 a.m. EST). Saturn V puts Stafford, Young and Cernan into a 102.6 x 99.6 nmi Earth orbit for the dress rehearsal of the first landing."
     },
-    {
-      "met": 0.107,
+    "tli-or-tmi": {
       "label": "TLI",
       "note": "Trans-lunar injection. S-IVB ∆v ~3.05 km/s.",
-      "type": "nominal"
+      "title": "Trans-lunar injection",
+      "description": "S-IVB reignition at GET 2:33:28 (1969-05-18 19:22 UTC), 342.9-second burn. Injection was so precise that the planned ~12-hour correction was not needed."
     },
-    {
-      "met": 3.164,
+    "tcm-1": {
+      "label": "Midcourse correction",
+      "description": "The only translunar correction, SPS burn at GET 26:32:57 (1969-05-19 19:21 UTC): 7.1 s, 49.2 ft/s (15.0 m/s), aligning the path with the July landing trajectory."
+    },
+    "loi": {
       "label": "LOI",
       "note": "Lunar orbit insertion. SPS ∆v ~0.91 km/s.",
-      "type": "nominal"
+      "title": "Lunar orbit insertion",
+      "description": "1969-05-21 20:44 UTC, GET 75:55:54. A 356-second SPS burn captures the spacecraft into a 60 x 171 nmi lunar orbit; circularization at GET 80:25:08 follows."
     },
-    {
-      "met": 4.157,
+    "descent-start": {
       "label": "LM SEPARATION",
       "note": "Snoopy undocks from Charlie Brown. Crew of two (Stafford + Cernan) descend toward Mare Tranquillitatis.",
-      "type": "nominal"
+      "title": "LM Snoopy descent orbit insertion",
+      "description": "1969-05-22 20:35 UTC, GET 99:46:02. After undocking at 98:11:57, a 27.4-second descent-engine burn drops Stafford and Cernan's LM toward the Apollo 11 landing site; no landing was attempted."
     },
-    {
-      "met": 4.196,
+    "flyby": {
       "label": "CLOSEST APPROACH",
       "note": "Snoopy reaches ~14.4 km above Apollo 11 target site — no landing; everything verified except touchdown itself.",
-      "type": "info"
+      "title": "LM low pass over the lunar surface — 14.4 km",
+      "description": "1969-05-22 21:30 UTC, GET 100:41:40. The LM's landing radar measures its lowest altitude, 47,400 ft (14.4 km), over the Sea of Tranquility; a 39.95-second DPS phasing burn follows at GET 100:58:26."
     },
-    {
-      "met": 4.288,
+    "ascent": {
       "label": "ASCENT + RENDEZVOUS",
       "note": "Snoopy ascent stage rendezvous with Charlie Brown — first complete LM-to-CSM redocking in lunar orbit.",
-      "type": "nominal"
+      "title": "LM ascent-stage insertion burn",
+      "description": "1969-05-22 23:44 UTC, GET 102:55:02. After descent-stage jettison at 102:45:17, a 15.55-second ascent-engine burn simulates a lunar-surface liftoff; rendezvous and docking follow at GET 106:22:02."
     },
-    {
-      "met": 5.734,
+    "tei": {
       "label": "TEI",
       "note": "Trans-Earth injection. SPS ∆v ~1.0 km/s.",
-      "type": "nominal"
+      "title": "Trans-earth injection",
+      "description": "1969-05-24 10:25 UTC, GET 137:36:29. A 164.8-second SPS burn sends Apollo 10 home after 61.7 h in lunar orbit."
     },
-    {
-      "met": 8.002,
+    "tcm-2": {
+      "label": "Trans-earth midcourse correction",
+      "description": "Correction at GET 188:49:58 (1969-05-26 13:38 UTC) to set the entry corridor, three hours before command module separation."
+    },
+    "earth-return": {
       "label": "SPLASHDOWN",
       "note": "CM splashed down in South Pacific 1969-05-26 16:52 UTC. Recovery by USS Princeton.",
-      "type": "nominal"
+      "title": "Splashdown — Pacific Ocean",
+      "description": "1969-05-26 16:52 UTC, GET 192:03:23. Apollo 10 lands about 3 nmi from its aim point after an 8-day mission."
     }
-  ]
+  }
 }

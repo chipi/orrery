@@ -12,30 +12,22 @@
   "type": "VOLO LIBERO CON EQUIPAGGIO · COMPLETATA",
   "first": "Prima passeggiata spaziale commerciale; orbita terrestre più alta raggiunta da esseri umani dall'Apollo 17 (1408 km)",
   "description": "Jared Isaacman (comandante), Scott «Kidd» Poteet (pilota), Sarah Gillis e Anna Menon (ingegneri SpaceX / specialiste di missione). Lanciati il 2024-09-10 alle 09:23 UTC dal LC-39A su un Falcon 9 B1083, in cima alla Crew Dragon Resilience (C207, terzo volo). Il primo giorno l'apogeo fu portato a 1408 km — l'orbita più alta mai raggiunta da esseri umani, escluse le missioni lunari Apollo; l'apogeo fu poi abbassato a un'orbita circolare di 730 km per l'EVA. Il terzo giorno ebbe luogo la prima EVA commerciale: Isaacman e Gillis uscirono dal portello aperto con le nuove tute EVA di SpaceX (senza camera di equilibrio — l'intera cabina fu esposta al vuoto per tutti e 4 i membri dell'equipaggio), trascorrendo ciascuno circa 8 minuti nel vuoto per testare la mobilità. Dall'orbita furono testati anche i collegamenti laser tra satelliti di Starlink. Ammararono al largo della Florida il 2024-09-15 alle 07:36 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Falcon 9 B1083 da LC-39A, 2024-09-10 09:23 UTC.",
-      "type": "nominal"
+      "note": "Falcon 9 B1083 da LC-39A, 2024-09-10 09:23 UTC."
     },
-    {
-      "met": 0.5,
+    "apogee-boost": {
       "label": "INNALZAMENTO DELL'APOGEO",
-      "note": "Orbita innalzata a 1408 km di apogeo — l'orbita con equipaggio più alta dal lancio dell'Apollo 17.",
-      "type": "info"
+      "note": "Orbita innalzata fino a un apogeo di 1.408 km: l'orbita terrestre più alta mai raggiunta da un equipaggio, al di sopra di Gemini 11 nel 1966."
     },
-    {
-      "met": 3,
+    "commercial-eva": {
       "label": "EVA COMMERCIALE",
-      "note": "Isaacman + Gillis sono usciti dal portello della cabina nel vuoto — prima passeggiata spaziale commerciale.",
-      "type": "nominal"
+      "note": "Isaacman + Gillis sono usciti dal portello della cabina nel vuoto — prima passeggiata spaziale commerciale."
     },
-    {
-      "met": 4.93,
+    "splashdown": {
       "label": "AMMARAGGIO",
-      "note": "La Resilience è ammarata al largo della Florida il 2024-09-15 alle 07:36 UTC.",
-      "type": "nominal"
+      "note": "La Resilience è ammarata al largo della Florida il 2024-09-15 alle 07:36 UTC."
     }
-  ]
+  }
 }

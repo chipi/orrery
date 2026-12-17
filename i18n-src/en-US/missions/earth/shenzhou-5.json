@@ -6,18 +6,30 @@
   "type": "CREWED ORBITAL FLIGHT · FLOWN",
   "first": "China's first crewed spaceflight, flown by Yang Liwei",
   "description": "Shenzhou 5 was China's first crewed spaceflight. Yang Liwei, a 38-year-old lieutenant colonel and former fighter pilot, launched alone on a Long March 2F from Jiuquan on 2003-10-15 at 09:00 China Standard Time. He circled the Earth 14 times, in a 343 km circular orbit from the fifth orbit on, and landed in Inner Mongolia on 2003-10-16 (China Standard Time), after 21 hours and 23 minutes of flight.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "liftoff": {
       "label": "LIFTOFF",
-      "note": "Long March 2F from Jiuquan at 09:00 China Standard Time, 2003-10-15.",
-      "type": "nominal"
+      "note": "Long March 2F from Jiuquan at 09:00 China Standard Time, 2003-10-15."
     },
-    {
-      "met": 0.8908,
+    "orbit-insert": {
+      "label": "ORBIT INSERTION",
+      "note": "At 587 seconds the spacecraft separates from the rocket and enters an elliptical orbit inclined 42.4°."
+    },
+    "module-separation": {
+      "label": "MODULE SEPARATION",
+      "note": "The re-entry module separates from the orbital module."
+    },
+    "retrofire": {
+      "label": "RETROFIRE",
+      "note": "The retro-rockets fire to slow the re-entry module for its descent."
+    },
+    "reentry": {
+      "label": "REENTRY",
+      "note": "The module enters the atmosphere and the communications black-out."
+    },
+    "landing": {
       "label": "LANDING",
-      "note": "Lands in Inner Mongolia on 2003-10-16 (China Standard Time) after 14 orbits and 21 h 23 min.",
-      "type": "nominal"
+      "note": "Lands in Inner Mongolia on 2003-10-16 (China Standard Time) after 14 orbits and 21 h 23 min."
     }
-  ]
+  }
 }

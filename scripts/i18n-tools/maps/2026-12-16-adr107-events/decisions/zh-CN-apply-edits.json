@@ -1,0 +1,8 @@
+[
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "old": "离开灶神星——离子螺旋飞向谷神星",
+    "new": "离开灶神星——离子推力螺旋飞向谷神星"
+  }
+]

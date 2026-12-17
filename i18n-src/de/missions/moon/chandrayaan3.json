@@ -6,80 +6,59 @@
   "type": "LANDER · ROVER · GEFLOGEN",
   "first": "Erste Weichlandung in der Nähe des lunaren Südpols",
   "description": "Nach dem Verlust von Chandrayaan-2s Vikram-Lander im Jahr 2019 war ISROs dritte Mondmission bewusst konservativ angelegt – konzentriert auf den Lander statt einen Orbiter mitzuführen. Vikram setzte in 69,4° S Breite auf, näher an einem Mondpol als jedes andere Raumfahrzeug zuvor (IM-2 landete 2025 noch näher). Der Pragyan-Rover führte die erste In-situ-Messung von Schwefel nahe dem Mondsüdpol durch und nahm In-situ-Wärmemessungen vor. Indien wurde die vierte Nation, die auf dem Mond eine Weichlandung durchführte, und landete näher an einem Mondpol als jedes Raumfahrzeug davor – eine Region, in der in Zukunft der Abbau von Wassereis möglich werden könnte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "LVM3 M4 (ehemals GSLV Mk III) von Sriharikota.",
-      "type": "nominal"
+      "note": "LVM3 M4 (ehemals GSLV Mk III) von Sriharikota."
     },
-    {
-      "met": 22.2,
-      "label": "LOI",
-      "note": "Mondorbiteinschwung (mehrere Manöver zur Bahnanhebung um die Erde und den Mond verwendet).",
-      "type": "nominal"
-    },
-    {
-      "met": 34,
-      "label": "LANDER-TRENNUNG",
-      "note": "Vikram-Lander trennt sich vom Antriebsmodul.",
-      "type": "nominal"
-    },
-    {
-      "met": 40,
-      "label": "AUFSETZEN",
-      "note": "Vikram landet bei Statio Shiv Shakti in der Nähe des Südpols 2023-08-23 12:33 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 40.5,
-      "label": "PRAGYAN AUSGESETZT",
-      "note": "Rover rollt die Rampe hinunter; beginnt mit Oberflächenforschung.",
-      "type": "info"
-    },
-    {
-      "met": 53,
-      "label": "MONDNACHT",
-      "note": "Lander/Rover gehen in Winterschlaf über, wenn die Mondnacht beginnt.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "kryogene Oberstufe C25 der LVM3",
-  "flight_events": [
-    {
-      "met": 17.8,
+    "tli-or-tmi": {
       "label": "Einschuss Richtung Mond",
       "description": "Letzte Zündung im Perigäum nach 18 Tagen schrittweisen Anhebens der Erdumlaufbahn — derselbe kostengünstige Transfer zum Mond, den die ISRO seit Chandrayaan-1 nutzt."
     },
-    {
-      "met": 23.35,
+    "arrival": {
+      "label": "LOI",
+      "note": "Mondorbiteinschwung (mehrere Manöver zur Bahnanhebung um die Erde und den Mond verwendet)."
+    },
+    "phasing-1": {
       "label": "Absenkung der Mondumlaufbahn Nr. 1",
       "description": "2023-08-06. Erste Zündung nach dem Einfang am Mond: Die Bahn sinkt auf 170 × 4.313 km."
     },
-    {
-      "met": 26.2,
+    "phasing-2": {
       "label": "Absenkung der Mondumlaufbahn Nr. 2",
       "description": "2023-08-09. Zweite Zündung, die die Bahn einer fast kreisförmigen annähert."
     },
-    {
-      "met": 31.2,
+    "phasing-3": {
       "label": "Absenkung der Mondumlaufbahn Nr. 3",
       "description": "2023-08-14. Dritte Absenkungszündung."
     },
-    {
-      "met": 33.1,
+    "phasing-4": {
       "label": "Absenkung der Mondumlaufbahn Nr. 4",
       "description": "2023-08-16. Letzte Absenkungszündung: eine fast kreisförmige Bahn von 153 × 163 km."
     },
-    {
-      "met": 35,
+    "separation": {
+      "label": "LANDER-TRENNUNG",
+      "note": "Vikram-Lander trennt sich vom Antriebsmodul."
+    },
+    "phasing-5": {
       "label": "Abbremsung des Landers Nr. 1",
       "description": "2023-08-18. Vikrams erste Abbremsung senkt seine Bahn auf 113 × 157 km."
     },
-    {
-      "met": 36.5,
+    "phasing-6": {
       "label": "Abbremsung des Landers Nr. 2",
       "description": "Die zweite Abbremsung bringt Vikram auf die niedrige Abstiegsbahn, bereit für den Landeversuch."
+    },
+    "edl-or-oi": {
+      "label": "AUFSETZEN",
+      "note": "Vikram landet bei Statio Shiv Shakti in der Nähe des Südpols 2023-08-23 12:33 UTC."
+    },
+    "pragyan-deployed": {
+      "label": "PRAGYAN AUSGESETZT",
+      "note": "Rover rollt die Rampe hinunter; beginnt mit Oberflächenforschung."
+    },
+    "lunar-night": {
+      "label": "MONDNACHT",
+      "note": "Lander/Rover gehen in Winterschlaf über, wenn die Mondnacht beginnt."
     }
-  ]
+  },
+  "vehicle_stage": "kryogene Oberstufe C25 der LVM3"
 }

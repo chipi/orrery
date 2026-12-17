@@ -1,0 +1,181 @@
+[
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "이 궤도에 약",
+    "replace": "이 궤적에 약",
+    "why": "flight path -> 궤적"
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.flyby-2.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도를 휘게",
+    "replace": "궤적을 휘게",
+    "why": "flight path -> 궤적"
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.arrival.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "탄도 궤도",
+    "replace": "탄도 궤적",
+    "why": "ballistic trajectory"
+  },
+  {
+    "rel": "missions/jupiter/juice.json",
+    "at": "events.flyby-4.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도에 들기",
+    "replace": "궤적에 오르기",
+    "why": "direct trajectory, not an orbit"
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-2.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "태양 중심 궤도",
+    "replace": "태양 중심 궤적",
+    "why": "heliocentric trajectory"
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-4.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도 미세",
+    "replace": "궤적 미세",
+    "why": "trajectory tweak"
+  },
+  {
+    "rel": "missions/mercury/messenger.json",
+    "at": "events.flyby-6.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도는 이제",
+    "replace": "궤적은 이제",
+    "why": "the trajectory was tuned"
+  },
+  {
+    "rel": "missions/moon/change5.json",
+    "at": "events.tei.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "귀환 궤도를",
+    "replace": "귀환 궤적을",
+    "why": "return trajectory"
+  },
+  {
+    "rel": "missions/moon/change6.json",
+    "at": "events.tei.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "귀환 궤도를",
+    "replace": "귀환 궤적을",
+    "why": "return trajectory"
+  },
+  {
+    "rel": "missions/moon/luna17.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "variant: 달 전이 궤도 (standard translunar transfer-orbit compound)"
+  },
+  {
+    "rel": "missions/moon/luna17.json",
+    "at": "events.tcm-1.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "첫 궤도",
+    "replace": "첫 궤적",
+    "why": "trajectory refinement"
+  },
+  {
+    "rel": "missions/moon/luna24.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "variant: 달 전이 궤도 (standard translunar transfer-orbit compound)"
+  },
+  {
+    "rel": "missions/moon/luna24.json",
+    "at": "events.tcm-1.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "첫 궤도",
+    "replace": "첫 궤적",
+    "why": "trajectory refinement"
+  },
+  {
+    "rel": "missions/moon/luna9.json",
+    "at": "events.tcm.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도 미세",
+    "replace": "궤적 미세",
+    "why": "trajectory tweak"
+  },
+  {
+    "rel": "missions/neptune/voyager-2.json",
+    "at": "events.flyby-1.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도를 바깥",
+    "replace": "궤적을 바깥",
+    "why": "bends the trajectory"
+  },
+  {
+    "rel": "missions/neptune/voyager-2.json",
+    "at": "events.flyby-3.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도를 약",
+    "replace": "궤적을 약",
+    "why": "bend the trajectory"
+  },
+  {
+    "rel": "missions/psyche/psyche-mission.json",
+    "at": "events.tcm.description",
+    "term": "trajectory",
+    "decision": "change",
+    "find": "궤도 정밀",
+    "replace": "궤적 정밀",
+    "why": "trajectory refinement"
+  },
+  {
+    "rel": "missions/psyche/psyche-mission.json",
+    "at": "events.tcm.description",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "variant: 이온 추진 (ion propulsion), as agreed for Dawn flyby"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.flyby.description",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "variant: 이온 추진 (ion propulsion), as agreed with other locales"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "change",
+    "find": "이온 나선",
+    "replace": "이온 추력 나선",
+    "why": "say the thrust in the label"
+  },
+  {
+    "rel": "missions/didymos/hera.json",
+    "at": "events.launch.description",
+    "term": "binary star",
+    "decision": "keep",
+    "why": "binary asteroid system, not a binary star; 쌍소행성계 correct (stem gap: 쌍소행성계 only if widened)"
+  }
+]

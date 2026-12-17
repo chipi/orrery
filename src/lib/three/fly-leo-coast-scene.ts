@@ -35,6 +35,7 @@ import {
   markerWorldSize,
   LOOP_CAP,
 } from '$lib/orbital/coast-craft';
+import { TEXTURE_2D } from './texture-canvas';
 
 const R_EARTH_KM = 6371;
 /** A long suborbital arc ends at about the entry interface (km). */
@@ -300,7 +301,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
   const markerTex = (() => {
     const cv = document.createElement('canvas');
     cv.width = cv.height = 128;
-    const ctx = cv.getContext('2d')!;
+    const ctx = cv.getContext('2d', TEXTURE_2D)!;
     ctx.strokeStyle = '#c4d0ff';
     ctx.lineWidth = 7;
     ctx.beginPath();
@@ -509,7 +510,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
       map: (() => {
         const cv = document.createElement('canvas');
         cv.width = cv.height = 256;
-        const ctx = cv.getContext('2d')!;
+        const ctx = cv.getContext('2d', TEXTURE_2D)!;
         const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
         g.addColorStop(0, 'rgba(255,255,250,1)');
         g.addColorStop(0.06, 'rgba(255,248,225,1)');
@@ -624,7 +625,7 @@ export function createLeoCoastScene(opts: LeoCoastSceneOptions): LeoCoastScene {
     const tex = (() => {
       const c = document.createElement('canvas');
       c.width = c.height = 64;
-      const g = c.getContext('2d');
+      const g = c.getContext('2d', TEXTURE_2D);
       if (g) {
         const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
         r.addColorStop(0, 'rgba(255,255,235,1)');

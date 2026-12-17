@@ -63,40 +63,46 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — New Glenn NG-2",
-        "description": "Launch Complex 36, Cape Canaveral Space Force Station, 13 November 2025 at 3:55 pm EST (20:55 UTC). The booster, GS1 \"Never Tell Me the Odds\", landed on the landing platform vessel Jacklyn about nine minutes after liftoff."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.0233,
-        "type": "separation",
-        "label": "Spacecraft separation",
-        "description": "Blue and Gold separate from the New Glenn upper stage about 33.5 minutes after liftoff."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-1",
         "met_days": 359,
-        "type": "flyby",
-        "label": "Earth flyby — Blue",
-        "description": "Blue's powered Earth flyby on 7 November 2026, after about a year of loitering around Sun-Earth L2."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-2",
         "met_days": 361,
-        "type": "flyby",
-        "label": "Earth flyby — Gold",
-        "description": "Gold's powered Earth flyby on 9 November 2026."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 663,
-        "type": "arrival",
-        "label": "Mars approach",
-        "description": "Blue arrives on 7 September 2027; Gold follows on 9 September."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 663.01,
-        "type": "edl_or_oi",
-        "label": "Mars orbit insertion",
-        "description": "Orbit-insertion burns of about 11 minutes at 450 km on 7 September (Blue) and 9 September 2027 put the twins into a 60-hour capture orbit; science begins in June 2028."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ],
     "interplanetary_profile": {

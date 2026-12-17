@@ -80,46 +80,53 @@
     },
     "events": [
       {
+        "id": "launch-1",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch from the ELS pad",
-        "description": "19 December 2013 at 09:12 UTC, Soyuz-STB/Fregat-MT (flight VS06) from Kourou."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "launch-2",
         "met_days": 0.001366,
-        "type": "launch",
-        "label": "Boosters separate",
-        "description": "The four strap-on boosters dropped away 1 min 58 s after liftoff."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "separation",
         "met_days": 0.029155,
-        "type": "separation",
-        "label": "Gaia separates",
-        "description": "Released 41 min 59 s after liftoff, after two Fregat burns."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "phasing",
         "met_days": 0.0611,
-        "type": "phasing",
-        "label": "Sunshield deployed",
-        "description": "The 10.5 m sunshield unfolded in a ten-minute automatic sequence, done about 88 minutes after launch."
+        "time_precision": "minute",
+        "kind": "phasing",
+        "severity": "nominal"
       },
       {
+        "id": "tcm",
         "met_days": 1,
-        "type": "tcm",
-        "label": "Course correction",
-        "description": "On 20 December, 23.5 m/s to trim the launch (time not published)."
+        "time_precision": "day",
+        "kind": "tcm",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi-1",
         "met_days": 19.5,
-        "type": "edl_or_oi",
-        "label": "L2 insertion burn",
-        "description": "On the night of 7 January 2014, an almost two-hour firing toward the Lissajous orbit."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi-2",
         "met_days": 26.26,
-        "type": "edl_or_oi",
-        "label": "L2 insertion complete",
-        "description": "On 14 January at about 15:30 UTC a small burn finished the insertion: 166.3 m/s in all."
+        "time_precision": "hour",
+        "kind": "edl_or_oi",
+        "severity": "nominal"
       }
     ]
   }

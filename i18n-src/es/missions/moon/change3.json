@@ -6,18 +6,27 @@
   "type": "ALUNIZADOR NO TRIPULADO + RÓVER · REALIZADA",
   "first": "Primer alunizaje suave chino en la Luna; desplegó Yutu, el primer róver lunar de China",
   "description": "Chang'e 3 fue el primer módulo de descenso (la tercera misión) del programa Chang'e de la CNSA y el primer alunizaje suave en la Luna desde el Luna 24 soviético en 1976, un hiato de 37 años. El Long March 3B se lanzó en diciembre de 2013 en trayectoria lunar directa, con una única corrección a mitad de trayecto antes de la inserción orbital lunar. El módulo de descenso tocó suelo en Mare Imbrium el 14 de diciembre y desplegó el róver Yutu (Jade Rabbit), que funcionó durante 31 meses pese a un fallo de movilidad que puso fin a sus desplazamientos en el día lunar 2. El módulo de descenso de Chang'e 3 siguió captando imágenes durante años.",
-  "flight_events": [
-    {
-      "met": 14,
+  "events": {
+    "launch": {
+      "label": "LANZAMIENTO",
+      "note": "Long March 3B desde Xichang, 2013-12-01."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Inyección translunar directa en la etapa superior del LM-3B."
+    },
+    "loi": {
+      "label": "INSERCIÓN EN ÓRBITA LUNAR",
+      "note": "Captura en órbita lunar circular de 100 km el 2013-12-06."
+    },
+    "edl-or-oi": {
+      "label": "ATERRIZAJE",
+      "note": "Se posó en Mare Imbrium a las 13:11 UTC del 2013-12-14, tras un descenso propulsado de 12 minutos desde 15 km y un breve vuelo estacionario a 100 m para elegir un lugar despejado. El primer alunizaje suave desde Luna 24 en 1976; China fue el tercer país en posarse en la Luna."
+    },
+    "arrival": {
       "label": "Operaciones en superficie del rover Yutu",
       "description": "Yutu («Conejo de Jade») bajó por la rampa del módulo de aterrizaje a las 20:35 UTC del 2013-12-14, 7 h 24 min después del alunizaje; el 15 de diciembre el módulo y el róver se fotografiaron mutuamente. Yutu recorrió 114,8 m hasta que un fallo mecánico lo detuvo, 42 días después del alunizaje; el módulo siguió funcionando durante años."
     }
-  ],
-  "events": [
-    { "met": 0, "label": "LANZAMIENTO", "note": "Long March 3B desde Xichang, 2013-12-01.", "type": "nominal" },
-    { "met": 0.01, "label": "TLI", "note": "Inyección translunar directa en la etapa superior del LM-3B.", "type": "nominal" },
-    { "met": 5, "label": "INSERCIÓN EN ÓRBITA LUNAR", "note": "Captura en órbita lunar circular de 100 km el 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "ATERRIZAJE", "note": "Se posó en Mare Imbrium a las 13:11 UTC del 2013-12-14, tras un descenso propulsado de 12 minutos desde 15 km y un breve vuelo estacionario a 100 m para elegir un lugar despejado. El primer alunizaje suave desde Luna 24 en 1976; China fue el tercer país en posarse en la Luna.", "type": "nominal" }
-  ],
+  },
   "vehicle_stage": "Long March 3B/E con etapa superior YZ-1"
 }

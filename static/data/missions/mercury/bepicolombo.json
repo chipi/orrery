@@ -61,70 +61,81 @@
   "flight": {
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Ariane 5 ECA",
-        "description": "Kourou, French Guiana, 2018-10-20. Joint ESA / JAXA mission carrying two science orbiters — ESA's Mercury Planetary Orbiter (MPO) + JAXA's Mio (formerly Mercury Magnetospheric Orbiter) — stacked on a Mercury Transfer Module that uses electric propulsion + nine planetary flybys to lose enough energy to capture into Mercury orbit."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-1",
         "met_days": 538,
-        "type": "flyby",
-        "label": "Earth — gravity assist",
-        "description": "Closest approach 12,700 km on 2020-04-10. The first of nine flybys needed to lose orbital energy and spiral inward toward Mercury. Reaching Mercury directly from Earth is among the hardest interplanetary transfers — falling toward the Sun the spacecraft speeds up (Mercury orbits at about 47 km/s, Earth at about 30), so it has to shed a great deal of orbital energy to be slow enough relative to Mercury to be captured — the opposite of an outer-system mission's accelerate-and-go problem."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-2",
         "met_days": 726,
-        "type": "flyby",
-        "label": "Venus #1 — gravity assist",
-        "description": "Closest approach 10,720 km on 2020-10-15. First of two Venus assists. Venus's gravity is used here to BRAKE the spacecraft — taking energy out of the heliocentric orbit so the perihelion drops toward Mercury's distance from the Sun."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-3",
         "met_days": 1025,
-        "type": "flyby",
-        "label": "Venus #2 — gravity assist",
-        "description": "Closest approach 552 km on 2021-08-10 — much closer than Venus #1. The deeper flyby drops aphelion further, setting up the first of six Mercury flybys seven weeks later."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-4",
         "met_days": 1077,
-        "type": "flyby",
-        "label": "Mercury #1 — gravity assist",
-        "description": "Closest approach 199 km from Mercury's surface on 2021-10-01 — the first BepiColombo Mercury observation, five years before orbit insertion. Each successive Mercury flyby brakes the spacecraft further, shrinking its orbit closer to Mercury's."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-5",
         "met_days": 1342,
-        "type": "flyby",
-        "label": "Mercury #2 — gravity assist",
-        "description": "Closest approach 200 km on 2022-06-23."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-6",
         "met_days": 1703,
-        "type": "flyby",
-        "label": "Mercury #3 — gravity assist",
-        "description": "Closest approach 236 km on 2023-06-19. Mid-cruise checkpoint — instruments continue commissioning over the high-altitude legs."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-7",
         "met_days": 2146,
-        "type": "flyby",
-        "label": "Mercury #4 — gravity assist",
-        "description": "Closest approach 165 km on 2024-09-04. Closest flyby to date in the BepiColombo sequence; the proximity adds substantial braking ∆v."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-8",
         "met_days": 2234,
-        "type": "flyby",
-        "label": "Mercury #5 — gravity assist",
-        "description": "Closest approach 37,626 km on 2024-12-01. Penultimate Mercury flyby — the final two assists shrink the orbit to the geometry required for capture."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-9",
         "met_days": 2272,
-        "type": "flyby",
-        "label": "Mercury #6 — gravity assist",
-        "description": "Final flyby on 2025-01-08. A thruster power fault found on 26 April 2024 delayed arrival by about 11 months, moving orbit insertion from December 2025 to November 2026."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "edl-or-oi",
         "met_days": 2954,
-        "type": "edl_or_oi",
-        "label": "Mercury orbit insertion",
-        "description": "21 November 2026. With the MTM jettisoned on 3 September, the stacked MPO and Mio fired MPO's thrusters from 18:24 UTC and entered orbit around Mercury. A software glitch ended the burn early, so the first orbit takes 75 hours instead of the planned 58. MPO and Mio are planned to separate on 9–10 December, making BepiColombo the first mission with two spacecraft in Mercury orbit."
+        "time_precision": "day",
+        "kind": "edl_or_oi",
+        "severity": "info"
       }
     ]
   }

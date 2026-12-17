@@ -6,18 +6,27 @@
   "type": "ATERRISSADOR NÃO TRIPULADO + ROVER · REALIZADA",
   "first": "Primeiro pouso suave chinês na Lua; implantou Yutu, o primeiro rover lunar da China",
   "description": "Chang'e 3 foi o primeiro módulo de pouso (a terceira missão) do programa Chang'e da CNSA e o primeiro pouso suave bem-sucedido na Lua desde a Luna 24 soviética em 1976 — um intervalo de 37 anos. O Long March 3B foi lançado em uma trajetória direta à Lua em dezembro de 2013, com uma única correção de trajetória no meio do percurso antes da inserção em órbita lunar. O módulo de pouso tocou o solo em Mare Imbrium em 14 de dezembro e implantou o rover Yutu (Jade Rabbit), que operou por 31 meses apesar de uma falha de mobilidade que encerrou seu deslocamento no dia lunar 2. O módulo de pouso da Chang'e 3 continuou realizando imageamento por anos após isso.",
-  "flight_events": [
-    {
-      "met": 14,
+  "events": {
+    "launch": {
+      "label": "LANÇAMENTO",
+      "note": "Long March 3B a partir de Xichang, 2013-12-01."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Injeção translunar direta no estágio superior do LM-3B."
+    },
+    "loi": {
+      "label": "INSERÇÃO EM ÓRBITA LUNAR",
+      "note": "Captura em órbita lunar circular de 100 km em 2013-12-06."
+    },
+    "edl-or-oi": {
+      "label": "POUSO",
+      "note": "Pousou no Mar das Chuvas às 13:11 UTC de 2013-12-14, após 12 minutos de descida propulsada a partir de 15 km e um breve voo pairado a 100 m para escolher um local livre. O primeiro pouso suave na Lua desde Luna 24 em 1976; a China tornou-se o terceiro país a pousar lá."
+    },
+    "arrival": {
       "label": "Operações de superfície do rover Yutu",
       "description": "Yutu (\"Coelho de Jade\") desceu a rampa do módulo às 20:35 UTC de 2013-12-14, 7 h 24 min após o pouso; em 15 de dezembro, módulo e rover fotografaram um ao outro. Yutu percorreu 114,8 m até uma falha mecânica pará-lo, 42 dias após o pouso; o módulo continuou funcionando por anos."
     }
-  ],
-  "events": [
-    { "met": 0, "label": "LANÇAMENTO", "note": "Long March 3B a partir de Xichang, 2013-12-01.", "type": "nominal" },
-    { "met": 0.01, "label": "TLI", "note": "Injeção translunar direta no estágio superior do LM-3B.", "type": "nominal" },
-    { "met": 5, "label": "INSERÇÃO EM ÓRBITA LUNAR", "note": "Captura em órbita lunar circular de 100 km em 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "POUSO", "note": "Pousou no Mar das Chuvas às 13:11 UTC de 2013-12-14, após 12 minutos de descida propulsada a partir de 15 km e um breve voo pairado a 100 m para escolher um local livre. O primeiro pouso suave na Lua desde Luna 24 em 1976; a China tornou-se o terceiro país a pousar lá.", "type": "nominal" }
-  ],
+  },
   "vehicle_stage": "Long March 3B/E com estágio superior YZ-1"
 }

@@ -6,55 +6,51 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Herstelde na vijf jaar in een baan om de Zon en bereikte Venus bij een reservepoging; de enige actieve Venus-orbiter in de laatste jaren van zijn operaties",
   "description": "Akatsuki — “dageraad” — was Japans eerste Venusmissie. Gelanceerd op 2010-05-20 vanaf Tanegashima met een H-IIA 202, samen met de zonnezeildemonstrator IKAROS. De geplande baaninsertie rond Venus op 2010-12-07 mislukte toen zoutafzetting een terugslagklep tussen de heliumdruktank en de brandstoftank blokkeerde; de motor, verstoken van brandstof, draaide oxidatorrijk en raakte oververhit, en de sonde ging ongeveer 152 seconden na het begin van de motorbrand in veilige modus. JAXA hield de sonde vijf jaar in leven in een baan om de Zon, met twaalf correctiemanoeuvres, tot het volgende Venus-ontmoetingsvenster. Op 2015-12-07 plaatste een motorbrand van 1228 seconden met vier standregelingsstuwers — nooit ontworpen voor baaninsertie — Akatsuki in een sterk elliptische baan van 400 × 440.000 km met 3° inclinatie. Een van de spectaculairste missieredingen in de geschiedenis van de ruimtevaart. Het contact ging in 2024 verloren; JAXA verklaarde de operaties op 2025-09-18 voltooid.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "H-IIA 202 van Tanegashima, gecombineerd met IKAROS zonnezeil.",
-      "type": "nominal"
+      "note": "H-IIA 202 van Tanegashima, gecombineerd met IKAROS zonnezeil."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste midcursuscorrectie.",
-      "type": "nominal"
+      "note": "Eerste midcursuscorrectie."
     },
-    {
-      "met": 201,
-      "label": "VOI-1 MISLUKING",
-      "note": "2010-12-07. OME throttle-anomalie 152s in de ontsteking; ruimtesonde zeilt voorbij in heliocentrische baan.",
-      "type": "warning"
-    },
-    {
-      "met": 1000,
-      "label": "HELIOCENTRISCHE-BAANPAUZE",
-      "note": "12 manoeuvres gedurende 5 jaar om een traject voor een nieuwe ontmoeting met Venus te behouden.",
-      "type": "info"
-    },
-    {
-      "met": 2027,
-      "label": "VOI-R2 SUCCES",
-      "note": "2015-12-07. RCS-ontsteking van 1228s in baan 400 × 440.000 km, 3° inclinatie.",
-      "type": "info"
-    },
-    {
-      "met": 2200,
-      "label": "WETENSCHAPPELIJKE OPERATIES",
-      "note": "UV/IR-volgen van wolkenstructuren; onderzoek naar superrotatie; boogvormige zwaartekrachtgolven boven Aphrodite Terra. Contact verloren in 2024; operaties op 2025-09-18 voltooid verklaard.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "tweede trap van de H-IIA 202",
-  "flight_events": [
-    {
-      "met": 120,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 195,
+    "tcm-3": {
       "label": "TCM-3 — laatste voor de intrede in een baan om Venus",
       "description": "Laatste bijstelling voor aankomst."
+    },
+    "arrival-1": {
+      "label": "VOI-1 MISLUKING",
+      "note": "2010-12-07. OME throttle-anomalie 152s in de ontsteking; ruimtesonde zeilt voorbij in heliocentrische baan."
+    },
+    "phasing": {
+      "label": "HELIOCENTRISCHE-BAANPAUZE",
+      "note": "12 manoeuvres gedurende 5 jaar om een traject voor een nieuwe ontmoeting met Venus te behouden."
+    },
+    "arrival-2": {
+      "label": "VOI-R2 SUCCES",
+      "note": "2015-12-07. RCS-ontsteking van 1228s in baan 400 × 440.000 km, 3° inclinatie."
+    },
+    "science-operations": {
+      "label": "WETENSCHAPPELIJKE OPERATIES",
+      "note": "UV/IR-volgen van wolkenstructuren; onderzoek naar superrotatie; boogvormige zwaartekrachtgolven boven Aphrodite Terra. Contact verloren in 2024; operaties op 2025-09-18 voltooid verklaard."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Venus-injectie",
+      "description": "De tweede trap van de H-IIA brengt Akatsuki in een directe overgang van 6 maanden naar Venus. De baanmanoeuvreermotor (Orbit Maneuvering Engine, OME) was gereserveerd voor de geplande VOI."
+    },
+    "anomaly": {
+      "label": "Storing bij VOI-1 — heliumterugslagklep geblokkeerd door zout",
+      "description": "Ongeveer 152 seconden na het begin van de geplande VOI-ontsteking van 720 seconden schakelde de sonde over naar de veilige modus: zoutafzettingen hadden een terugslagklep geblokkeerd tussen de heliumtank voor de druktoevoer en de brandstoftank, waardoor de baanmanoeuvreermotor (Orbit Maneuvering Engine, OME) zonder brandstof kwam te zitten, met een oxidatorrijk mengsel werkte en oververhit raakte. Akatsuki vloog langs Venus de baan rond de zon in. Herstelplan: het ruimtevaartuig in leven houden in een baan rond de zon tot het volgende Venus-passagevenster (2015 of 2016), waarna opnieuw wordt geprobeerd de VOI uit te voeren met behulp van de attitude-regelstuwraketten."
+    },
+    "edl-or-oi": {
+      "label": "Venus-baaninsertie — herstel via RCS",
+      "description": "Een ontsteking van 1228 seconden met vier thrusters voor de houdingsregeling (oorspronkelijk bedoeld voor ongeveer 50 m/s delta-v; leverde 244 m/s) bracht Akatsuki in een sterk elliptische, prograde baan van 400 × 440.000 km met een inclinatie van 3°. JAXA bevestigde de geslaagde VOI-R2 de dag daarop. Het herstel behoort tot de meest dramatische reddingsoperaties in de geschiedenis van de ruimtevaart. Akatsuki heeft de UV- en IR-wolkenstructuren van Venus in kaart gebracht, bevestigde boogvormige zwaartekrachtgolven boven Aphrodite Terra en leverde tot het contact in 2024 verloren ging voortdurend metingen van de superrotatie van de atmosfeer. JAXA heeft de operaties op 18-09-2025 officieel als afgerond verklaard."
     }
-  ]
+  },
+  "vehicle_stage": "tweede trap van de H-IIA 202"
 }

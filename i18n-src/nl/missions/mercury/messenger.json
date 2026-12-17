@@ -6,51 +6,38 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Eerste ruimtevaartuig dat Mercurius in een baan omcirkelde; eerste volledige oppervlaktekaart van de binnenste planeet",
   "description": "MESSENGER (MErcury Surface, Space ENvironment, GEochemistry, and Ranging) gebruikte zes zwaartekrachtassists gedurende zeven jaar — Aarde, Venus twee keer, Mercurius drie keer — om af te remmen en op 2011-03-18 in een baan om Mercurius te komen. Door een zonnescherm beschermd, waarbij het scherm op 370 °C zat en de sonde erachter op ongeveer kamertemperatuur (~20 °C). Tot de ontdekkingen behoorden waterijs in permanent in schaduw liggende poolkraters, voorheen onbekende geologische structuren die “hollows” worden genoemd, en de bevestiging dat de ijzeren kern van Mercurius ongeveer 85 % van de straal van de planeet beslaat (de grootste verhouding tussen kern en straal van alle planeten in het zonnestelsel). De missie eindigde op 2015-04-30 met een gecontroleerde inslag op het oppervlak van Mercurius, nadat de brandstof op was.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Delta II 7925H zet MESSENGER op een baan met zes flybys.",
-      "type": "nominal"
+      "note": "Delta II 7925H zet MESSENGER op een baan met zes flybys."
     },
-    {
-      "met": 364,
+    "flyby-1": {
       "label": "ZWAARTEKRACHTASSIST AARDE",
-      "note": "Eerste van zes zwaartekrachtassists om het traject genoeg af te remmen om in een baan om Mercurius te komen.",
-      "type": "nominal"
+      "note": "Eerste van zes zwaartekrachtassists om het traject genoeg af te remmen om in een baan om Mercurius te komen."
     },
-    {
-      "met": 2418.03,
-      "label": "INBRENGEN IN BAAN ROND MERCURIUS",
-      "note": "Hoofdmotorontsteking brengt MESSENGER in een baan rond Mercurius na zeven jaar koers.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 812,
+    "flyby-2": {
       "label": "Venus nr. 1 — zwaartekrachtassist",
       "description": "Dichtste nadering 3.000 km op 2006-10-24. Flyby halverwege de reis om de instrumenten te controleren."
     },
-    {
-      "met": 1036,
+    "flyby-3": {
       "label": "Venus nr. 2 — zwaartekrachtassist",
       "description": "Dichtste nadering 338 km op 2007-06-05 — een veel diepere passage dan nr. 1, die flink wat heliocentrische snelheid wegneemt."
     },
-    {
-      "met": 1259,
+    "flyby-4": {
       "label": "Mercurius nr. 1 — zwaartekrachtassist",
       "description": "Dichtste nadering 200 km op 2008-01-14. De eerste ruimtesonde bij Mercurius sinds de derde flyby van Mariner 10 in 1975. Stuurde nieuwe beelden van het halfrond dat Mariner 10 nooit had gezien."
     },
-    {
-      "met": 1525,
+    "flyby-5": {
       "label": "Mercurius nr. 2 — zwaartekrachtassist",
       "description": "Dichtste nadering 200 km op 2008-10-06. De kartering van het eerder niet waargenomen halfrond werd voltooid — bij de derde flyby was voor het eerst in de geschiedenis meer dan 95% van het oppervlak van Mercurius in beeld gebracht."
     },
-    {
-      "met": 1883,
+    "flyby-6": {
       "label": "Mercurius nr. 3 — zwaartekrachtassist",
       "description": "Dichtste nadering 228 km op 2009-09-29. Laatste flyby voor de baan — het traject was nu afgestemd op de invangst in een baan om Mercurius 17 maanden later."
+    },
+    "edl-or-oi": {
+      "label": "INBRENGEN IN BAAN ROND MERCURIUS",
+      "note": "Hoofdmotorontsteking brengt MESSENGER in een baan rond Mercurius na zeven jaar koers."
     }
-  ]
+  }
 }

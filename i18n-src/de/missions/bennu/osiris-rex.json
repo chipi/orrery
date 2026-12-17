@@ -6,50 +6,47 @@
   "type": "PROBENRÜCKKEHR · GEFLOGEN",
   "first": "Größte je zurückgebrachte Asteroidenprobe (121,6 g von Bennu, zur Erde 2023-09-24 geliefert)",
   "description": "OSIRIS-REx führte eine der anspruchsvollsten Nahbereichsoperationen an einem Asteroiden durch, die je versucht wurden. Gestartet 2016-09-08 von Cape Canaveral an Bord einer Atlas V 411, nutzte einen Erd-Swing-by 2017, um die Orbitalebene zur 6°-Inklination von Bennu zu rotieren, und erreichte den 492 m großen kohlenstoffreichen erdnahen Asteroiden 2018-12-03. Nach dem Positionshalten in ~19 km Entfernung trat es später in eine Rekordumlaufbahn in 680 m Höhe über der Oberfläche (930 m vom Zentrum von Bennu, 2019-06) ein — der engste Raumfahrzeug-Orbit je um einen Himmelskörper. Verbrachte zwei Jahre mit der Kartierung von Bennus felsenreichem Oberflächenprofil und der Entdeckung aktiver Partikelemissionen. 2020-10-20 senkte der Touch-and-Go-Probenarm zur Stelle Nightingale ab, schoss N₂-Gas in die Oberfläche und erfasste eine Fontäne — sank 50 cm in eine Oberfläche ein, die sich wie eine Flüssigkeit aus Geröll verhielt. Die Probenrückkehrkapsel lieferte 121,6 g Bennu-Material nach Utah am 2023-09-24. Das Raumfahrzeug selbst wurde sofort als OSIRIS-APEX umbezeichnet und ist auf dem Weg zu einem Apophis-Rendezvous 2029.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 411 von Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 von Cape Canaveral SLC-41."
     },
-    {
-      "met": 379,
+    "flyby": {
       "label": "ERDE-SWING-BY",
-      "note": "2017-09-22, 17.237 km über der Antarktis — rotiert die Orbitalebene zur 6°-Inklination von Bennu.",
-      "type": "info"
+      "note": "2017-09-22, 17.237 km über der Antarktis — rotiert die Orbitalebene zur 6°-Inklination von Bennu."
     },
-    {
-      "met": 816,
-      "label": "RENDEZVOUS MIT BENNU",
-      "note": "Ankunft bei Bennu; hält Position bei ~19 km und verengt dann schrittweise auf eine Rekord-Umlaufbahn in 680 m Höhe über der Oberfläche (930 m vom Zentrum von Bennu, 2019-06) — die engste Umlaufbahn eines Raumfahrzeugs um irgendeinen Himmelskörper.",
-      "type": "info"
-    },
-    {
-      "met": 1503,
-      "label": "TAG PROBENENTNAHME",
-      "note": "2020-10-20. Touch-and-Go-Arm sinkt 50 cm in die Schutthalden-Oberfläche ein; erfasst 121,6 g.",
-      "type": "info"
-    },
-    {
-      "met": 1705,
-      "label": "BENNU ABFLUG",
-      "note": "2021-05-10. 2,5-jähriger Rückflug zur Erde.",
-      "type": "nominal"
-    },
-    {
-      "met": 2572,
-      "label": "PROBENRÜCKKEHR",
-      "note": "2023-09-24. SRC mit Fallschirm im Utah Test and Training Range gelandet; Raumfahrzeug wird zu OSIRIS-APEX.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-Oberstufe (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 700,
+    "tcm": {
       "label": "Anflugmanöver",
       "description": "Erste Zündung der Anflugphase. Sie bremst OSIRIS-REx auf Bennus heliozentrische Geschwindigkeit ab, für das Rendezvous."
+    },
+    "arrival": {
+      "label": "RENDEZVOUS MIT BENNU",
+      "note": "Ankunft bei Bennu; hält Position bei ~19 km und verengt dann schrittweise auf eine Rekord-Umlaufbahn in 680 m Höhe über der Oberfläche (930 m vom Zentrum von Bennu, 2019-06) — die engste Umlaufbahn eines Raumfahrzeugs um irgendeinen Himmelskörper."
+    },
+    "edl-or-oi-2": {
+      "label": "TAG PROBENENTNAHME",
+      "note": "2020-10-20. Touch-and-Go-Arm sinkt 50 cm in die Schutthalden-Oberfläche ein; erfasst 121,6 g."
+    },
+    "tli-or-tmi-2": {
+      "label": "BENNU ABFLUG",
+      "note": "2021-05-10. 2,5-jähriger Rückflug zur Erde."
+    },
+    "earth-return": {
+      "label": "PROBENRÜCKKEHR",
+      "note": "2023-09-24. SRC mit Fallschirm im Utah Test and Training Range gelandet; Raumfahrzeug wird zu OSIRIS-APEX."
+    },
+    "tli-or-tmi-1": {
+      "label": "Transasteroiden-Injektion",
+      "description": "Die Zündung der Centaur-Oberstufe versetzt OSIRIS-REx auf eine heliozentrische Flugbahn, die bereits so vorabgestimmt ist, dass ein Swing-by an der Erde ein Jahr später die Energie liefert, die nötig ist, um an Bennus Inklination anzupassen."
+    },
+    "edl-or-oi-1": {
+      "label": "Einschwenken in die Bennu-Umlaufbahn",
+      "description": "Eine Abfolge von Annäherungszündungen versetzt OSIRIS-REx in einen 1,4 km weiten Umflug – die bislang engste Umlaufbahn eines Raumfahrzeugs um einen Himmelskörper. Bennu wurde etwa zweieinhalb Jahre lang vermessen, wobei die von Felsbrocken übersäte Oberfläche in beispielloser Detailtreue kartiert wurde. Dabei entdeckte man aktive Partikelausstöße vom Asteroiden – eine bis dahin unbekannte Klasse von Verhalten."
+    },
+    "descent-start": {
+      "label": "Bennu-TAG-Aufsetzen",
+      "description": "2020-10-20 22:08 UTC (18:08 EDT). Nachdem um 17:50 UTC die etwa 770 m weite Umlaufbahn verlassen wurde und die Checkpoint- und Matchpoint-Zündungen erfolgt sind, berührt der Probennahmekopf etwa 6 Sekunden lang Nightingale, stößt seinen Stickstoffstoß aus und entfernt sich dann wieder."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-Oberstufe (Atlas V 411)"
 }

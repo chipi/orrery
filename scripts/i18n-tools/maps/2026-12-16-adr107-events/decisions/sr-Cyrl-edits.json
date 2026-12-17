@@ -1,0 +1,23 @@
+[
+  {
+    "rel": "missions/saturn/cassini.json",
+    "at": "events.flyby-4.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "trajectory omitted naturally (гравитација додаје брзину)"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.flyby.description",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "variant: јонски погон (ion propulsion); Serbian judgment call, keep"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "keep",
+    "why": "ion thrust dropped in label; Serbian judgment call, keep (candidate: спирала на јонском потиску)"
+  }
+]

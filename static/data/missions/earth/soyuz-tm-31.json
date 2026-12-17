@@ -69,28 +69,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Soyuz-U and Soyuz TM-31 from Baikonur",
-        "description": "31 October 2000 at 07:52:47 UTC from Baikonur Site 1/5: the first resident crew to the International Space Station, Expedition 1, with commander William Shepherd, Soyuz commander Yuri Gidzenko and flight engineer Sergei Krikalev."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 2.0617,
-        "type": "arrival",
-        "label": "Docking at the aft port of Zvezda",
-        "description": "2 November 2000 at 09:21:40 UTC (the Russian mission-control report and RussianSpaceWeb; Wikipedia gives 09:21:03), at the aft port of the Zvezda module, in a fully automatic docking with the Kurs system. The report puts Soyuz hovering 150 m from the port at 09:12:12 UTC, then 130 m at 09:13:40, 100 m at 09:14:16 and 80 m at 09:14:50 UTC. The hatch was opened at 10:23 GMT (ESA). No source used gives a separate soft-capture time."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "hatch-open",
+        "met_days": 2.1043,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "separation",
         "met_days": 186.7697,
-        "type": "separation",
-        "label": "Undocking from Zvezda",
-        "description": "6 May 2001 at 02:21:09 UTC (Wikipedia). The Expedition 1 crew had already gone home on Space Shuttle STS-102, which landed on 21 March 2001; this Soyuz, which stayed docked at the station, brought home the visiting crew of Soyuz TM-32 (Talgat Musabayev, Yuri Baturin and Dennis Tito) back."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 186.9088,
-        "type": "earth_return",
-        "label": "Landing in Kazakhstan",
-        "description": "6 May 2001 at 05:41:28 UTC (Wikipedia), in Kazakhstan near Arkalyk (50°38′42″ N, 66°43′54″ E, Spacefacts), after 186 days 21 hours 48 minutes."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

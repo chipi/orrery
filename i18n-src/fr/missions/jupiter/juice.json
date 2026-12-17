@@ -6,47 +6,34 @@
   "type": "ORBITEUR · ACTIVE",
   "first": "Plus grand engin spatial interplanétaire construit en Europe ; premier engin spatial à se placer en orbite autour d'une lune d'une autre planète (Ganymède, 2034)",
   "description": "JUpiter ICy moons Explorer — vaisseau amiral de classe L de l'ESA, lancé le 2023-04-14. La croisière de 8 ans utilise l'une des séquences d'assistance gravitationnelle les plus complexes jamais réalisées : une première mondiale d'assistance gravitationnelle Lune-Terre le 2024-08-19, Vénus le 2025-08-31, puis deux autres passages terrestres en 2026 et 2029. L'insertion en orbite de Jupiter est prévue pour le 2031-07-21. Après 35 survols rapprochés d'Europe, Ganymède et Callisto sur 3,5 ans, JUICE manœuvrera en orbite dédiée de Ganymède le 2034-12-31 — le premier vaisseau spatial jamais à orbiter autour d'une lune d'une autre planète. La mission se termine en 2035 par impact sur Ganymède. Sciences primaires : existence et propriétés des océans souterrains à travers les lunes galiléennes glacées, composition de la coque de glace et chauffage des marées, et structure de la magnétosphère jovienne.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Ariane 5 ECA décolle avec JUICE de Kourou.",
-      "type": "nominal"
+      "note": "Ariane 5 ECA décolle avec JUICE de Kourou."
     },
-    {
-      "met": 493,
+    "flyby-1": {
       "label": "SURVOL LUNAIRE-TERRESTRE",
-      "note": "Toute première manœuvre d'assistance gravitationnelle Lune-Terre — la Lune et la Terre en un seul passage.",
-      "type": "nominal"
+      "note": "Toute première manœuvre d'assistance gravitationnelle Lune-Terre — la Lune et la Terre en un seul passage."
     },
-    {
-      "met": 870,
+    "flyby-2": {
       "label": "SURVOL DE VÉNUS",
-      "note": "Assistance gravitationnelle de Vénus pour le retour vers deux autres passages terrestres.",
-      "type": "nominal"
+      "note": "Assistance gravitationnelle de Vénus pour le retour vers deux autres passages terrestres."
     },
-    {
-      "met": 3020,
-      "label": "INSERTION EN ORBITE DE JUPITER",
-      "note": "Allumage du moteur principal plaçant JUICE en orbite de Jupiter pour la tournée des lunes glacées.",
-      "type": "info"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 934.4903,
+    "milestone": {
       "label": "3I/ATLAS — une comète interstellaire",
       "description": "Novembre 2025. Juice a observé la comète interstellaire 3I/ATLAS du 2 au 25 novembre ; son approche maximale de la comète a eu lieu le 4 novembre, à environ 0,4 UA (environ 60 millions de km)."
     },
-    {
-      "met": 1263,
+    "flyby-3": {
       "label": "Terre n° 2 — assistance gravitationnelle",
-      "description": "Septembre 2026. Apporte l'énergie de la troisième étape de la croisière vers Jupiter."
+      "description": "Approche la plus proche à 8 641 km le 2026-09-28. Apporte de l'énergie pour le troisième tronçon de la croisière vers Jupiter."
     },
-    {
-      "met": 2106,
+    "flyby-4": {
       "label": "Terre n° 3 — assistance gravitationnelle",
       "description": "Janvier 2029. Dernière assistance gravitationnelle avant la trajectoire directe vers Jupiter — elle apporte les derniers ~5 km/s nécessaires à la longue croisière jusqu'à l'arrivée en 2031."
+    },
+    "edl-or-oi": {
+      "label": "INSERTION EN ORBITE DE JUPITER",
+      "note": "Allumage du moteur principal plaçant JUICE en orbite de Jupiter pour la tournée des lunes glacées."
     }
-  ]
+  }
 }

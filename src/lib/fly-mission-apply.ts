@@ -31,6 +31,7 @@ import { beatSpan, flightBeats } from '$lib/fly/flight-beats';
 import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import { dateToSimDay } from '$lib/sim-day';
 import { mergeFlightEvents } from '$lib/mission-event-merge';
+import { flightHasParams } from '$lib/data/flight-record';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
 import type {
   Destination,
@@ -82,6 +83,10 @@ export interface LoadedMission {
   dv_used: number | null;
   dep_label: string;
   arr_label: string;
+  /** Days from departure to `arr_label`, the HUD's ETA. The film can run past it (Cassini to its
+   *  Grand Finale, a Moon flight to splashdown), so it is not the timeline's length. Absent for an
+   *  authored scenario: the ETA falls back to the film's end. */
+  arrival_days?: number;
   timeline: MissionTimeline;
   isFromData: boolean;
   /** Real flight params from the mission JSON (ADR-027). Optional;
@@ -216,10 +221,10 @@ export function orbitInsertionDay(
 ): number {
   if (!FLY_PATH_TO_LAST_FLYBY.has(m.id ?? '')) return timeline.arr_day;
   const events = m.flight?.events ?? [];
-  const i = events.findIndex((e) => e.type === 'edl_or_oi');
-  if (i < 0) return timeline.arr_day;
-  const beat = flightBeats(m.id ?? '').find((b) => b.view === 'flyby' && b.event === i);
-  return timeline.dep_day + (beat ? beat.metS / 86_400 : events[i]!.met_days);
+  const oi = events.find((e) => e.type === 'edl_or_oi');
+  if (!oi) return timeline.arr_day;
+  const beat = flightBeats(m.id ?? '').find((b) => b.view === 'flyby' && b.event === oi.id);
+  return timeline.dep_day + (beat ? beat.metS / 86_400 : oi.met_days);
 }
 
 /** True when the mission's probe lands inside a film that runs on past it. */
@@ -301,11 +306,12 @@ function buildMissionMeta(
     dv_used: null,
     dep_label: m.departure_date ?? defaults.depLabelFallback,
     arr_label: m.arrival_date ?? defaults.arrLabelFallback,
+    ...(m.transit_days != null ? { arrival_days: m.transit_days } : {}),
     timeline,
     isFromData: true,
     flight: m.flight,
     flight_data_quality: m.flight_data_quality,
-    noFlight: m.flight == null && m.flight_data_quality == null,
+    noFlight: !flightHasParams(m.flight) && m.flight_data_quality == null,
     description: m.description,
     agency: m.agency,
     agency_full: m.agency_full,
@@ -396,12 +402,19 @@ const FLY_PATH_TO_LAST_FLYBY = new Set([
   'voyager-2',
 ]);
 
-/** The MET /fly's outbound path ends at: transit_days, or the last flyby or milestone for the
- *  missions above. A beat (flight-beats.ts) holds the end past it, so the closing fade does not
+/** Sun missions whose film runs to their last event, a perihelion (operator plan, 2026-12-16):
+ *  Parker to its 22nd (2024-12-24), Solar Orbiter to its first polar imaging (2026-02-18). Their
+ *  JPL Horizons paths run on to those dates (scripts/fly/horizons-fly-paths.ts RUN_ON_TO). */
+const FLY_PATH_TO_LAST_EVENT = new Set(['parker-solar-probe', 'solar-orbiter']);
+
+/** The MET /fly's outbound path ends at: transit_days, the last event for the Sun missions above,
+ *  or the last flyby or milestone for the missions above them. A beat (flight-beats.ts) holds the end past it, so the closing fade does not
  *  cut its shot: a flyby's slow passage (Pioneer 11 at Saturn), a milestone's span (Voyager 2 at
  *  the heliopause). */
 export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>): number {
   const transit = m.transit_days ?? 0;
+  if (FLY_PATH_TO_LAST_EVENT.has(m.id))
+    return Math.max(transit, ...(m.flight?.events ?? []).map((e) => e.met_days ?? 0));
   if (!FLY_PATH_TO_LAST_FLYBY.has(m.id)) return transit;
   const flybys = (m.flight?.events ?? [])
     .filter((e) => (e.type === 'flyby' || e.type === 'milestone') && e.met_days != null)
@@ -415,7 +428,7 @@ export function flyPathDays(m: Pick<Mission, 'id' | 'transit_days' | 'flight'>):
 }
 
 /** The heliocentric body /fly flies a mission to, or null when /fly has no body for it
- *  (Parker and Solar Orbiter end at a perihelion): the scene then keeps Mars as
+ *  (Parker and Solar Orbiter fly to perihelia, not to a body): the scene then keeps Mars as
  *  a stand-in, and the HUD must not report a distance to it. */
 export function flyDestinationOf(m: Pick<Mission, 'id' | 'dest'>): DestinationId | null {
   return missionDestToHeliocentricDestinationId(m.dest) ?? FLY_TARGET[m.id] ?? null;
@@ -433,7 +446,23 @@ export function flyHudTargetAt(
   const last = (m.flight?.events ?? [])
     .filter((e) => e.type === 'flyby' && e.met_days != null)
     .sort((a, b) => b.met_days! - a.met_days!)[0];
-  return (last?.label ? labelToPlanetId(last.label) : null) ?? dest;
+  const label = last?.label_en ?? last?.label;
+  return (label ? labelToPlanetId(label) : null) ?? dest;
+}
+
+/** The bodies a mission flies past (its `flyby` events), in MET order and once each, for the 2D
+ *  view: Voyager 2 draws Jupiter, Saturn, Uranus and Neptune, not Neptune alone (B1). */
+export function flybyBodyIds(m: Pick<Mission, 'flight'>): DestinationId[] {
+  const ids: DestinationId[] = [];
+  const flybys = (m.flight?.events ?? [])
+    .filter((e) => e.type === 'flyby' && e.met_days != null)
+    .sort((a, b) => a.met_days! - b.met_days!);
+  for (const e of flybys) {
+    const id = labelToPlanetId(e.label_en ?? e.label ?? '');
+    // Earth is the 2D origin, always drawn: an Earth flyby (Cassini, Galileo) is not another body.
+    if (id && (id as string) !== 'earth' && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
 }
 
 /**
@@ -922,6 +951,7 @@ export function computePlanApply(
       dv_used: null,
       dep_label: `Day ${depDay}`,
       arr_label: `Day ${depDay + arrOffset}`,
+      arrival_days: arrOffset,
       timeline,
       isFromData: true,
     },
@@ -1000,6 +1030,7 @@ export function computePlanApplyMoon(
       dv_used: null,
       dep_label: `Day ${depDay}`,
       arr_label: `Day ${depDay + tofDays}`,
+      arrival_days: tofDays,
       timeline,
       isFromData: true,
     },

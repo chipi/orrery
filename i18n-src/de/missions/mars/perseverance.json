@@ -7,71 +7,51 @@
   "first": "Erster Hubschrauber auf einem anderen Planeten (Ingenuity); erste Probensammlung auf dem Mars",
   "dispatch": "Perseverance flog zum Mars, um die Toten zu suchen. 2021 landete er auf dem Boden des Jezero-Kraters – einer Senke, in der das Delta eines Flusses mündet, der vor Milliarden von Jahren einen See speiste, genau die Art von Ort, an dem das Leben Spuren hinterlassen hätte – er ist der erste Rover, der speziell für die Suche nach Zeichen antiken Lebens gebaut wurde, und er tat etwas, das noch keine Mission getan hatte: Marsgestein in Röhrchen zu versiegeln und für ein zukünftiges Raumfahrzeug beiseitezulegen, das es nach Hause bringt. Er lieferte auch Ingenuity, den kleinen Hubschrauber, der den ersten Motorflug auf einem anderen Planeten absolvierte. Falls die Proben, die er lagert, jemals zurückgebracht werden, werden sie die ersten Teile der Oberfläche eines anderen Planeten sein, die zur Erde gebracht werden.",
   "description": "Perseverance ist die ehrgeizigste Mars-Oberflächenmission, die jemals geflogen wurde. Der Rover hat Proben in Röhrchen gelagert, die für Mars Sample Return bestimmt waren; NASA und ESA haben diese Mission jedoch 2026 abgesagt, sodass für die Röhrchen keine Bergungsmission geplant ist. Ingenuity, der erste Hubschrauber auf einem anderen Planeten, absolvierte 72 Flüge, bevor er im Januar 2024 mit beschädigten Rotoren in den Ruhestand ging – ein Beweis dafür, dass kontrollierter Flug in der dünnen Atmosphäre des Mars möglich ist. MOXIE, ein Sauerstoff-aus-CO2-Demonstrator, produzierte den ersten lokal hergestellten Sauerstoff auf einem anderen Planeten, ein Trainingslauf für bemannte Marsmissionen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 541 von Cape Canaveral SLC-41 – dasselbe Fahrzeugklasse wie Curiosity.",
-      "type": "nominal"
+      "note": "Atlas V 541 von Cape Canaveral SLC-41 – dasselbe Fahrzeugklasse wie Curiosity."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "TMI-ZÜNDUNG",
-      "note": "Trans-Mars-Injektion.",
-      "type": "nominal"
+      "note": "Trans-Mars-Injektion."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Mid-Course-Korrektur.",
-      "type": "nominal"
+      "note": "Erste Mid-Course-Korrektur."
     },
-    {
-      "met": 203,
-      "label": "EDL",
-      "note": "Sky-Crane setzt Rover am 2021-02-18 im Jezero-Krater ab – an der Stätte eines antiken Flussdelta.",
-      "type": "nominal"
-    },
-    {
-      "met": 203.01,
-      "label": "LANDUNG",
-      "note": "Perseverance berührt Jezero um 20:55 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 271,
-      "label": "INGENUITY ERSTER FLUG",
-      "note": "Erster motorisierter, kontrollierter Flug auf einem anderen Planeten – 39,1 Sekunden in 3 m Höhe.",
-      "type": "info"
-    },
-    {
-      "met": 1278,
-      "label": "INGENUITY AUSGEMUSTERT",
-      "note": "Rotorblatt beim 72. Flug am 2024-01-18 beschädigt; Hubschrauber außer Dienst gestellt, umfunktioniert als stationäre Wetter- und Datenstation, die Messwerte zur zukünftigen Abrufung speichert.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-Oberstufe (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 40.6,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 60,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 140,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Anpassung in der Anflugphase."
     },
-    {
-      "met": 180,
+    "tcm-5": {
       "label": "TCM-5 — letzte Zündung vor dem EDL",
       "description": "Schärft die Anflugausrichtung auf die EDL-Ellipse im Krater Jezero."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Sky-Crane setzt Rover am 2021-02-18 im Jezero-Krater ab – an der Stätte eines antiken Flussdelta."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Perseverance berührt Jezero um 20:55 UTC."
+    },
+    "ingenuity-first-flight": {
+      "label": "INGENUITY ERSTER FLUG",
+      "note": "Erster motorisierter, kontrollierter Flug auf einem anderen Planeten – 39,1 Sekunden in 3 m Höhe."
+    },
+    "ingenuity-retired": {
+      "label": "INGENUITY AUSGEMUSTERT",
+      "note": "Rotorblatt beim 72. Flug am 2024-01-18 beschädigt; Hubschrauber außer Dienst gestellt, umfunktioniert als stationäre Wetter- und Datenstation, die Messwerte zur zukünftigen Abrufung speichert."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-Oberstufe (Atlas V 541)"
 }

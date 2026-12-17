@@ -27,7 +27,7 @@ describe('flight beats', () => {
     for (const [id, beats] of Object.entries(FLIGHT_BEATS)) {
       for (const b of beats) {
         expect(b.source.length, id).toBeGreaterThan(20);
-        expect(b.event, id).toBeGreaterThanOrEqual(-1);
+        if (b.event !== null) expect(b.event, id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
         if (b.view === 'whole_earth' || b.view === 'landed' || b.view === 'liftoff') continue;
         if (b.view === 'flyby' || b.view === 'milestone' || b.view === 'separation') continue;
         const coast = getEarthOrbitCoast(id);
@@ -43,16 +43,17 @@ describe('flight beats', () => {
 
   it('BepiColombo captions three flybys, each on its own mission event, over the slow passage', () => {
     const events = JSON.parse(readFileSync('static/data/missions/mercury/bepicolombo.json', 'utf8'))
-      .flight.events as { met_days: number; type: string }[];
+      .flight.events as { id: string; met_days: number; kind: string }[];
     const beats = flightBeats('bepicolombo');
+    const at = (b: { event: string | null }) => events.find((e) => e.id === b.event)!;
     expect(beats.map((b) => b.metS / 86_400)).toEqual([538, 1025, 1077]);
     for (const b of beats) {
       expect(b.view).toBe('flyby');
-      expect(events[b.event].met_days).toBe(b.metS / 86_400);
+      expect(at(b).met_days).toBe(b.metS / 86_400);
     }
-    expect(flybyBeatAt('bepicolombo', 1025)?.event).toBe(3);
-    expect(flybyBeatAt('bepicolombo', 1025 - 5)?.event).toBe(3);
-    expect(flybyBeatAt('bepicolombo', 1025 + 17)?.event).toBe(3);
+    expect(flybyBeatAt('bepicolombo', 1025)?.event).toBe('flyby-3');
+    expect(flybyBeatAt('bepicolombo', 1025 - 5)?.event).toBe('flyby-3');
+    expect(flybyBeatAt('bepicolombo', 1025 + 17)?.event).toBe('flyby-3');
     expect(flybyBeatAt('bepicolombo', 1025 - 7)).toBeNull();
     // Venus 1 and the five later Mercury flybys run without a caption.
     expect(flybyBeatAt('bepicolombo', 726)).toBeNull();
@@ -62,20 +63,21 @@ describe('flight beats', () => {
 
   it('Voyager 1 plays five moments, each on its own event; Titan and Saturn caption their own pass', () => {
     const events = JSON.parse(readFileSync('static/data/missions/saturn/voyager-1.json', 'utf8'))
-      .flight.events as { met_days: number; type: string }[];
+      .flight.events as { id: string; met_days: number; kind: string }[];
     const beats = flightBeats('voyager-1');
-    for (const b of beats) expect(events[b.event].met_days).toBeCloseTo(b.metS / 86_400, 9);
-    expect(beats.filter((b) => b.view === 'milestone').map((b) => events[b.event].type)).toEqual([
+    const at = (b: { event: string | null }) => events.find((e) => e.id === b.event)!;
+    for (const b of beats) expect(at(b).met_days).toBeCloseTo(b.metS / 86_400, 9);
+    expect(beats.filter((b) => b.view === 'milestone').map((b) => at(b).kind)).toEqual([
       'milestone',
       'milestone',
       'milestone',
     ]);
-    expect(frameBeatAt('voyager-1', 1164.3)?.event).toBe(2);
-    expect(frameBeatAt('voyager-1', 1164.95)?.event).toBe(3);
-    expect(frameBeatAt('voyager-1', 4545)?.event).toBe(4);
+    expect(frameBeatAt('voyager-1', 1164.3)?.event).toBe('flyby-2');
+    expect(frameBeatAt('voyager-1', 1164.95)?.event).toBe('flyby-3');
+    expect(frameBeatAt('voyager-1', 4545)?.event).toBe('milestone-1');
     expect(frameBeatAt('voyager-1', 4545 - 14)).toBeNull();
     expect(frameBeatAt('voyager-1', 8000)).toBeNull();
-    expect(frameBeatAt('voyager-1', 17971.428)?.event).toBe(6);
+    expect(frameBeatAt('voyager-1', 17971.428)?.event).toBe('milestone-3');
   });
 
   it('the iconic outer-planet missions caption each beat with its own event, within a day', () => {
@@ -95,11 +97,11 @@ describe('flight beats', () => {
     };
     for (const [id, file] of Object.entries(files)) {
       const events = JSON.parse(readFileSync(`static/data/missions/${file}.json`, 'utf8')).flight
-        .events as { met_days: number; type: string; label: string }[];
-      const asListed = events.map((e) => ({ met: e.met_days, label: e.label }));
+        .events as { id: string; met_days: number }[];
+      const asListed = events.map((e) => ({ id: e.id, met: e.met_days }));
       for (const b of flightBeats(id)) {
         const e = beatEventFor(b, asListed);
-        expect(e, `${id} ${b.metS / 86_400}`).toBe(asListed[b.event]);
+        expect(e, `${id} ${b.metS / 86_400}`).toBe(asListed.find((x) => x.id === b.event));
         // A polar pass is captioned from the pass's start; every other beat is on its event's day.
         if (b.eventMetDays == null || Math.abs(b.eventMetDays - b.metS / 86_400) < 1)
           expect(Math.abs(e!.met - b.metS / 86_400), id).toBeLessThan(1);
@@ -140,16 +142,16 @@ describe('flight beats', () => {
 
   it('Voyager 2 captions Neptune and Triton, five hours apart, each with its own event', () => {
     const events = [
-      { met: 4388, label: 'Neptune — flyby + Triton probe' },
+      { met: 4387.5599, label: 'Neptune — flyby + Triton probe' },
       { met: 4387.7682, label: 'Triton — flyby' },
     ];
     const neptune = frameBeatAt('voyager-2', 4387.56)!;
     const triton = frameBeatAt('voyager-2', 4387.77)!;
-    expect(neptune.event).toBe(4);
-    expect(triton.event).toBe(5);
+    expect(neptune.event).toBe('flyby-4');
+    expect(triton.event).toBe('flyby-5');
     // Each names its day, so the caption is its own event.
     expect(beatEventFor(triton, events)?.label).toBe('Triton — flyby');
-    // Neptune does too: its event keeps the catalogue's day (4388), after Triton's precise time.
+    // Neptune does too: its event is NASA's 03:56 UT closest approach, before Triton.
     expect(beatEventFor(neptune, events)?.label).toMatch(/^Neptune/);
   });
 
@@ -186,7 +188,7 @@ describe('flight beats', () => {
     const [b] = flightBeats('apollo11');
     expect(b.view).toBe('landed');
     expect(b.metS).toBe(369958);
-    expect(b.event).toBe(3);
+    expect(b.event).toBe('touchdown');
   });
 
   it("Chang'e 3 captions the touchdown at 13:11:18 UTC, then Yutu down the ramp 7 h 24 min on", () => {

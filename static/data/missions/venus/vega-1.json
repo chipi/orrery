@@ -61,22 +61,25 @@
   "flight": {
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Proton-K",
-        "description": "Baikonur Cosmodrome, 1984-12-15. Soviet dual-target mission — \"Vega\" combines VEnera + GAlley (Halley) in Russian transliteration. Two identical spacecraft (Vega 1 + 2) used Venus gravity to redirect toward comet Halley after deploying landers + balloons in Venus's atmosphere."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-1",
         "met_days": 178,
-        "type": "flyby",
-        "label": "Venus — flyby + lander + balloon",
-        "description": "1985-06-11. Vega 1 released a lander (touched down at Mermaid Plains) and a helium balloon (drifted at 54 km altitude for 47 hours, the first atmospheric balloon at another planet). Vega 1 itself flew on past Venus, using the gravity assist to redirect toward Halley."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       },
       {
+        "id": "flyby-2",
         "met_days": 446,
-        "type": "flyby",
-        "label": "Halley — flyby (Halley Armada)",
-        "description": "Closest approach 8,890 km from Halley's nucleus on 1986-03-06 — the first images of a comet's nucleus, 8 days before Giotto's much closer pass. Vega's camera images of the nucleus, with VLBI tracking of Vega's position, refined Giotto's aim point (the 'Pathfinder' scheme): \"the Halley Armada\" cooperative tracking enabled Giotto to safely fly to 596 km without an unknown nucleus position."
+        "time_precision": "day",
+        "kind": "flyby",
+        "severity": "nominal"
       }
     ],
     "arrival": {

@@ -7,49 +7,56 @@
   "first": "First of the Mars Exploration Rover twins; longest-lived rover until passed by Opportunity",
   "dispatch": "Spirit was built for ninety days and worked for six years. One of a pair of golf-cart-sized geologists landed in 2004, it was sent to read the rocks for evidence of a wetter Martian past — and it found it, uncovering minerals that only form in water and, in one place, silica deposits like those left by hot springs on Earth. It climbed hills no one had planned for it to reach and survived winters it was never designed to see, until a wheel failed and it bogged down in soft sand. It kept transmitting from where it was stuck until the Martian cold finally took it.",
   "description": "Spirit (MER-A) bounced 28 times across the floor of Gusev Crater on 2004-01-04 and rolled to a stop 250 m from its first impact. Designed for a 90-sol primary mission, it would survive 2,208 sols. Drove 7.7 km across Gusev's plains, climbed the Columbia Hills, and uncovered hematite-bearing rocks that signalled persistent ancient water. In 2009-04 a wheel broke through a sulphate crust at \"Troy\" and Spirit ground to a halt in soft soil; the team converted it to a stationary platform. Final transmission 2010-03-22; mission declared ended 2011-05-25. Twinned with Opportunity, which landed three weeks later on the opposite side of Mars.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Delta II 7925 from Cape Canaveral LC-17A.",
-      "type": "nominal"
+      "title": "Launch — Delta II 7925",
+      "description": "Cape Canaveral LC-17A, 2003-06-10. First of the twin Mars Exploration Rovers — Spirit (MER-A) leaves three weeks before its twin Opportunity (MER-B). Designed for a 90-Mars-sol primary mission; would survive 2,208 sols on the surface."
     },
-    {
-      "met": 15,
+    "tli-or-tmi": {
+      "label": "Trans-Mars injection",
+      "description": "PAM-D solid upper-stage burn sends Spirit on a 7-month Type-I transfer to Mars."
+    },
+    "tcm-1": {
       "label": "TCM-1",
       "note": "First mid-course correction.",
-      "type": "nominal"
+      "description": "First mid-course correction. Removes launch dispersion."
     },
-    {
-      "met": 200,
+    "tcm-2": {
+      "label": "TCM-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "TCM-3",
+      "description": "Approach-phase trim toward Gusev Crater target ellipse."
+    },
+    "tcm-4": {
       "label": "TCM-4",
       "note": "Final pre-EDL trim.",
-      "type": "nominal"
+      "title": "TCM-4 — final pre-EDL",
+      "description": "Final trim before the atmospheric entry interface."
     },
-    {
-      "met": 208,
+    "arrival": {
       "label": "EDL",
       "note": "Heat shield, parachute, retro-rockets, airbags — 6 minutes of hell into Gusev Crater.",
-      "type": "info"
+      "title": "Mars approach + cruise-stage separation",
+      "description": "2004-01-04 UTC (the evening of 3 January in California). Cruise stage jettisoned 15 minutes before entry; backshell + heat shield + lander bounce-cushion entered Mars's atmosphere at 5.4 km/s."
     },
-    {
-      "met": 208.01,
+    "edl-or-oi": {
       "label": "TOUCHDOWN",
       "note": "Bounced 28 times. Rolled to rest at 14.57°S, 175.47°E.",
-      "type": "info"
+      "title": "Mars EDL — airbag landing in Gusev Crater",
+      "description": "\"Six minutes from hell.\" Heat shield braked from 5.4 km/s to Mach 1.8; parachute deployed at 8.5 km altitude; retrorockets fired 12 m up; airbag-cocooned lander dropped, bounced 28 times across the crater floor, and rolled to a stop 250 m from its first impact at 14.57°S, 175.47°E in Gusev Crater. Spirit rolled off the lander petals twelve sols later. Found hematite-bearing rocks in the Columbia Hills suggesting persistent water. Stuck in soft sulphate-rich soil at \"Troy\" 2009-04; mission declared ended 2011-05-25."
     },
-    {
-      "met": 2150,
+    "stuck-at-troy": {
       "label": "STUCK AT TROY",
-      "note": "Wheel breaks through sulphate crust; rover bogs down in soft soil. 2009-04.",
-      "type": "warning"
+      "note": "Wheel breaks through sulphate crust; rover bogs down in soft soil. 2009-04."
     },
-    {
-      "met": 2477,
+    "final-transmission": {
       "label": "FINAL TRANSMISSION",
-      "note": "2010-03-22. Mission declared ended 2011-05-25.",
-      "type": "warning"
+      "note": "2010-03-22. Mission declared ended 2011-05-25."
     }
-  ],
+  },
   "vehicle_stage": "Star 48B PAM-D solid upper stage"
 }

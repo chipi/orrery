@@ -7,76 +7,59 @@
   "first": "Eerste ruimtevaartuig dat Jupiter omcirkelde; atmosferische sonde in Jupiters wolken",
   "dispatch": "Galileo had al voor aankomst bij Jupiter verlamd kunnen zijn. De hoofdantenne raakte halfopen onderweg naar Jupiter, wat de gegevenssnelheid tot een druppel beperkte — maar de missie slaagde toch, omdat ingenieurs de software vanaf aarde herschreven om de wetenschap door een kleine back-upantenne uit te persen. Het werd het eerste ruimtevaartuig dat Jupiter omcirkelde, liet een sonde in de wolken van de reuzenplaneet vallen, en bracht acht jaar door met het verkennen van de manen. Zijn grootste ontdekking kwam langzaam uit die volharding voort: de manier waarop Jupiters magnetische veld om Europa heen wikkelde kon alleen worden verklaard door een zoute oceaan onder het ijs — het sterkste bewijs tot dan toe dat een maan van Jupiter vloeibaar water zou kunnen bevatten, en mogelijk leven. Aan het einde werd het opzettelijk in Jupiter gevlogen, zodat het nooit op Europa zou kunnen neerstorten en het zou kunnen besmetten.",
   "description": "Gelanceerd vanuit Space Shuttle Atlantis na de lange pauze na Challenger, trotseerde Galileo de binnenste asteroïdengordel en voerde het eerste langetermijnonderzoek van Jupiter en zijn manen vanuit een baan uit. Het ontdekte Europas geïnduceerde magnetische veld — sterk bewijs van een oceaan onder het oppervlak — en zag hoe Shoemaker-Levy 9 op Jupiter insloeg. De missie eindigde in 2003 met een gecontroleerde duik in Jupiter, om besmetting te voorkomen van ijzige manen die mogelijk gunstige omstandigheden voor leven bieden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "STS-34 zet Galileo en een inertiale boventrap uit vanuit Atlantis.",
-      "type": "nominal"
+      "note": "STS-34 zet Galileo en een inertiale boventrap uit vanuit Atlantis."
     },
-    {
-      "met": 2242,
-      "label": "JUPITER-BAANINSERTIE",
-      "note": "Hoofdmotorontsteking brengt Galileo in een baan; een 8 jaar durende wetenschappelijke maantour begint.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, bovenste trap)",
-  "flight_events": [
-    {
-      "met": 115,
+    "flyby-1": {
       "label": "Venus — zwaartekrachtassist",
       "description": "Dichtste nadering 16.000 km van Venus op 1990-02-10. Hier begint het VEEGA-profiel (zwaartekrachtassists Venus-Aarde-Aarde): Galileo onttrekt baanenergie aan Venus om zijn aphelium naar buiten te schuiven. De warmtebelasting bij Venus overschreed de oorspronkelijke specificatie; ingenieurs brachten isolatie aan op de antennemast, die de antenne met hoge versterking later dicht hield."
     },
-    {
-      "met": 416,
+    "flyby-2": {
       "label": "Aarde nr. 1 — zwaartekrachtassist",
       "description": "Dichtste nadering 960 km op 1990-12-08. De eerste van twee flyby's van de aarde; samen buigen ze de baan genoeg af om Jupiter te bereiken. Galileo stuurde ook spectrale waarnemingen van de aarde terug als test voor methoden om leven op te sporen — de eigen planeet bekijken alsof je hem van ver ziet."
     },
-    {
-      "met": 741,
+    "flyby-3": {
       "label": "Gaspra — eerste ontmoeting met een planetoïde",
       "description": "Dichtste nadering 1.600 km van de planetoïde (951) Gaspra op 1991-10-29. De eerste close-ups van een planetoïde die een ruimtesonde ooit maakte. De onregelmatige vorm van Gaspra, ongeveer 20 km lang, wees op een botsingsfragment van een groter moederlichaam — een bevestiging van de vroege botsingsgeschiedenis van het zonnestelsel."
     },
-    {
-      "met": 1147,
+    "flyby-4": {
       "label": "Aarde nr. 2 — zwaartekrachtassist",
       "description": "Dichtste nadering 304 km op 1992-12-08 — de laatste assist die nodig was om Jupiter te bereiken. De ontmoeting werd gebruikt om het uitklappen van de antenne met hoge versterking nog eens te testen (hij ging nooit helemaal open; de missie werkte haar hele leven via de antenne met lage versterking, met uitgebreide oplossingen voor datacompressie)."
     },
-    {
-      "met": 1410,
+    "flyby-5": {
       "label": "Ida en Dactyl — tweede ontmoeting met een planetoïde",
       "description": "Dichtste nadering 2.400 km van de planetoïde (243) Ida op 1993-08-28. Ontdekking van Ida's piepkleine maan Dactyl (1,4 km doorsnede) — het eerste bevestigde dubbelplanetoïdenstelsel. Dat planetoïden stabiele manen kunnen hebben, veranderde de modellen van hun dynamica."
     },
-    {
-      "met": 1731.2958,
+    "milestone-1": {
       "label": "Shoemaker-Levy 9 — het enige directe uitzicht",
       "description": "16–22 juli 1994. Brokstukken van komeet Shoemaker-Levy 9 sloegen in op de achterkant van Jupiter. Galileo, nog onderweg, was het enige waarnemingsplatform met direct zicht op het inslaggebied."
     },
-    {
-      "met": 2094,
+    "arrival": {
       "label": "Afkoppeling van de sonde",
       "description": "Galileo's atmosfeersonde koppelde vijf maanden voor aankomst bij Jupiter af, op 1995-07-13, op een iets andere ballistische baan gericht op de atmosfeer van de reuzenplaneet. De sonde had geen voortstuwing — haar aankomstgeometrie werd volledig bepaald door de afkoppelmanoeuvre."
     },
-    {
-      "met": 2241.0361,
+    "flyby-6": {
       "label": "Io — zwaartekrachtassist",
       "description": "1995-12-07, 897 km. Uren vóór de baaninsertie gaf de zwaartekracht van Io Galileo een assist richting zijn invangen in een baan om Jupiter."
     },
-    {
-      "met": 2443.566,
+    "edl-or-oi": {
+      "label": "JUPITER-BAANINSERTIE",
+      "note": "Hoofdmotorontsteking brengt Galileo in een baan; een 8 jaar durende wetenschappelijke maantour begint."
+    },
+    "flyby-7": {
       "label": "Ganymedes — een eigen magnetisch veld",
       "description": "1996-06-27, 835 km boven het oppervlak. Gegevens van deze eerste flyby van Ganymedes toonden dat de maan een eigen magnetosfeer heeft: de eerste bekende satelliet met een magnetisch veld."
     },
-    {
-      "met": 2682.0062,
+    "flyby-8": {
       "label": "Europa — water onder het ijs",
       "description": "1997-02-20, 587 km. Beelden van gebroken ijsvlotten van deze passage brachten het beeldvormingsteam tot de conclusie dat Europa een dunne ijskorst boven vloeibaar water of ijsmodder had, en misschien nog heeft: een deel van het bewijs voor een oceaan onder het ijs."
     },
-    {
-      "met": 5086.0854,
+    "milestone-2": {
       "label": "In Jupiter — einde van de missie",
-      "description": "2003-09-21. Met bijna geen drijfgas meer werd Galileo met 48,2 km/s in Jupiter gestuurd en verbrandde in de atmosfeer, zodat hij Europa en zijn mogelijke oceaan nooit kon besmetten."
+      "description": "2003-09-21. Met bijna geen drijfstof meer werd Galileo met 48,2 km/s in Jupiter gestuurd en verbrandde in de atmosfeer, zodat hij Europa en zijn mogelijke oceaan nooit kon besmetten."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, bovenste trap)"
 }

@@ -12,61 +12,47 @@
   "type": "ATERRIZADOR TRIPULADO · REALIZADA",
   "first": "Primeros humanos en otro cuerpo celeste",
   "description": "La misión que cumplió el compromiso de Kennedy en 1961 de poner a un hombre en la Luna antes del final de la década. Armstrong y Aldrin pasaron 21 horas y 36 minutos en la superficie lunar — 2,5 horas de EVA, 21,55 kg de muestras y una única placa conmemorativa. El retrorreflector láser que instalaron en Mare Tranquillitatis sigue recibiendo pulsos hoy, midiendo la distancia Tierra-Luna con precisión milimétrica. La misión fue vista en directo por ~600 millones de personas, una quinta parte de la humanidad de entonces.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-506) desde el Centro Espacial Kennedy LC-39A 1969-07-16 13:32 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-506) desde el Centro Espacial Kennedy LC-39A 1969-07-16 13:32 UTC."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "ITL",
-      "note": "Encendido de inyección translunar — la etapa S-IVB impulsa al CSM/LM hacia la Luna.",
-      "type": "nominal"
+      "note": "Encendido de inyección translunar — la etapa S-IVB impulsa al CSM/LM hacia la Luna."
     },
-    {
-      "met": 3.13,
+    "loi": {
       "label": "ILO",
-      "note": "Inserción en órbita lunar.",
-      "type": "nominal"
+      "note": "Inserción en órbita lunar."
     },
-    {
-      "met": 4.25,
+    "touchdown": {
       "label": "ATERRIZAJE",
-      "note": "El Módulo Lunar Eagle aterriza en Mare Tranquillitatis 1969-07-20 20:17:40 UTC. Armstrong: «Houston, aquí Base Tranquilidad. El Eagle ha aterrizado.»",
-      "type": "nominal"
+      "note": "El Módulo Lunar Eagle aterriza en Mare Tranquillitatis 1969-07-20 20:17:40 UTC. Armstrong: «Houston, aquí Base Tranquilidad. El Eagle ha aterrizado.»"
     },
-    {
-      "met": 4.56,
+    "first-step": {
       "label": "PRIMER PASO",
-      "note": "Armstrong pisa la superficie lunar; \"un pequeño paso para [un] hombre\".",
-      "type": "info"
+      "note": "Armstrong pisa la superficie lunar; \"un pequeño paso para [un] hombre\"."
     },
-    {
-      "met": 5.18,
+    "ascent": {
       "label": "ASCENSO",
-      "note": "Eagle despega tras 21h 36m en superficie.",
-      "type": "nominal"
+      "note": "Eagle despega tras 21h 36m en superficie."
     },
-    {
-      "met": 8.13,
-      "label": "AMERIZAJE",
-      "note": "CM Columbia devuelve a la tripulación al océano Pacífico el 1969-07-24.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (tercera etapa)",
-  "flight_events": [
-    {
-      "met": 1.4,
-      "label": "MCC-2 — corrección de trayectoria",
-      "description": "Retoque de la trayectoria a mitad del crucero. El plan de la misión preveía 4 correcciones; solo hizo falta la MCC-2, porque la inyección translunar fue tan precisa que se cancelaron las otras tres."
-    },
-    {
-      "met": 5.64,
+    "tei": {
       "label": "Inyección transterrestre",
       "description": "1969-07-22. Encendido del motor SPS para salir de la órbita lunar. Puso al Apollo 11 en la trayectoria de regreso a la Tierra."
+    },
+    "earth-return": {
+      "label": "AMERIZAJE",
+      "note": "CM Columbia devuelve a la tripulación al océano Pacífico el 1969-07-24."
+    },
+    "tcm": {
+      "label": "MCC-2 — corrección de trayectoria a mitad de trayecto",
+      "description": "Ajuste de trayectoria a mitad del trayecto de crucero. La planificación de la misión preveía 4 MCC; solo fue necesario el MCC-2, porque la inyección translunar (TLI) fue lo bastante precisa como para que se prescindiera de las otras tres."
+    },
+    "descent-start": {
+      "label": "Inicio del descenso motorizado del LM Eagle",
+      "description": "1969-07-20 20:05 UTC. Tras desacoplarse del Columbia, el Eagle inició el descenso motorizado desde una altitud de 15 km hasta la superficie. Las famosas alarmas de programa 1201 y 1202 —desbordamientos del ordenador de guiado— fueron calificadas de «GO» por Steve Bales, de 24 años, en el Control de Misión. Armstrong dirigió manualmente el aterrizaje para sortear un campo de rocas, y tomó tierra con menos de 30 segundos de reserva de combustible."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (tercera etapa)"
 }

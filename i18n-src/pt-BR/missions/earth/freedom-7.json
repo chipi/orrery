@@ -10,30 +10,22 @@
   "type": "TRIPULADO SUBORBITAL · REALIZADA",
   "first": "Primeiro norte-americano no espaço",
   "description": "O voo suborbital de 15 minutos de Alan Shepard — primeiro norte-americano no espaço, 23 dias após o voo orbital Vostok 1 de Iuri Gagarin. Apogeu 187 km; aceleração máxima 11,6 g na reentrada; pico de 6,3 g na subida; pressão dinâmica máxima de cerca de 28 kPa. A cápsula Freedom 7 amerissou a 487 km no Atlântico. Shepard teria comentado 'What a beautiful view' no apogeu. O voo foi suborbital porque o lançador Mercury-Redstone não atingia a velocidade orbital; as missões orbitais Mercury seguintes usaram o mais potente Atlas LV-3B. A cápsula Freedom 7 está em exposição no Smithsonian National Air and Space Museum, Washington DC.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Mercury-Redstone 3 (MR-3) a partir de Cabo Canaveral LC-5, 1961-05-05 14:34 UTC.",
-      "type": "nominal"
+      "note": "Mercury-Redstone 3 (MR-3) a partir de Cabo Canaveral LC-5, 1961-05-05 14:34 UTC."
     },
-    {
-      "met": 0.0028,
+    "periscope": {
       "label": "PERISCÓPIO",
-      "note": "Shepard no periscópio: \"Que vista linda.\" Nuvens sobre a costa leste da Flórida; ele relata o lago Okeechobee e identifica a ilha de Andros.",
-      "type": "info"
+      "note": "Shepard no periscópio: \"Que vista linda.\" Nuvens sobre a costa leste da Flórida; ele relata o lago Okeechobee e identifica a ilha de Andros."
     },
-    {
-      "met": 0.0035,
+    "apogee": {
       "label": "APOGEU",
-      "note": "Apogeu de 187 km; imponderabilidade por ~5 min.",
-      "type": "info"
+      "note": "Apogeu de 187 km; imponderabilidade por ~5 min."
     },
-    {
-      "met": 0.0107,
+    "splashdown": {
       "label": "AMERISSAGEM",
-      "note": "A cápsula pousou no Oceano Atlântico a 487 km de distância. Resgate pelo USS Lake Champlain.",
-      "type": "nominal"
+      "note": "A cápsula pousou no Oceano Atlântico a 487 km de distância. Resgate pelo USS Lake Champlain."
     }
-  ]
+  }
 }

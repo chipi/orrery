@@ -7,61 +7,47 @@
   "first": "Primero de los mellizos Mars Exploration Rover; rover más longevo hasta ser superado por Opportunity",
   "dispatch": "Spirit fue construido para noventa días y funcionó durante seis años. Uno de un par de geólogos del tamaño de un carrito de golf que aterrizaron en 2004, fue enviado a leer las rocas en busca de indicios de un pasado marciano más húmedo — y los encontró: descubrió minerales que solo se forman en el agua y, en un lugar, depósitos de sílice como los que dejan las fuentes termales en la Tierra. Escaló colinas que nadie había previsto que alcanzara y sobrevivió a inviernos que nunca fue diseñado para ver, hasta que falló una rueda y quedó atascado en arena blanda. Siguió transmitiendo desde donde estaba atrapado hasta que el frío marciano acabó por apagarlo.",
   "description": "Spirit (MER-A) rebotó 28 veces sobre el suelo del cráter Gusev el 2004-01-04 y se detuvo a 250 m del primer impacto. Diseñado para una misión primaria de 90 soles, sobreviviría 2208 soles. Recorrió 7,7 km por las llanuras de Gusev, escaló las colinas Columbia y descubrió rocas portadoras de hematita que señalaban agua antigua persistente. En 2009-04 una rueda atravesó una costra de sulfato en \"Troy\" y Spirit se detuvo en suelo blando; el equipo lo convirtió en una plataforma estacionaria. Última transmisión 2010-03-22; misión declarada finalizada 2011-05-25. Hermanado con Opportunity, que aterrizó tres semanas después en el lado opuesto de Marte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Delta II 7925 desde Cabo Cañaveral LC-17A.",
-      "type": "nominal"
+      "note": "Delta II 7925 desde Cabo Cañaveral LC-17A."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primera corrección de trayectoria media.",
-      "type": "nominal"
+      "note": "Primera corrección de trayectoria media."
     },
-    {
-      "met": 200,
-      "label": "TCM-4",
-      "note": "Último ajuste preentrada.",
-      "type": "nominal"
-    },
-    {
-      "met": 208,
-      "label": "EDL",
-      "note": "Escudo térmico, paracaídas, cohetes retropropulsores, bolsas de aire — 6 minutos de infierno en el cráter Gusev.",
-      "type": "info"
-    },
-    {
-      "met": 208.01,
-      "label": "ATERRIZAJE",
-      "note": "Rebotó 28 veces. Se detuvo en 14,57°S, 175,47°E.",
-      "type": "info"
-    },
-    {
-      "met": 2150,
-      "label": "ATRAPADO EN TROY",
-      "note": "Una rueda rompe la costra de sulfato; el róver se atasca en suelo blando. 2009-04.",
-      "type": "warning"
-    },
-    {
-      "met": 2477,
-      "label": "ÚLTIMA TRANSMISIÓN",
-      "note": "2010-03-22. Misión declarada finalizada 2011-05-25.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "etapa superior sólida Star 48B PAM-D",
-  "flight_events": [
-    {
-      "met": 80,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste a mitad del crucero."
     },
-    {
-      "met": 165,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Retoque de la fase de aproximación hacia la elipse objetivo del cráter Gusev."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Último ajuste preentrada."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Escudo térmico, paracaídas, cohetes retropropulsores, bolsas de aire — 6 minutos de infierno en el cráter Gusev."
+    },
+    "edl-or-oi": {
+      "label": "ATERRIZAJE",
+      "note": "Rebotó 28 veces. Se detuvo en 14,57°S, 175,47°E."
+    },
+    "stuck-at-troy": {
+      "label": "ATRAPADO EN TROY",
+      "note": "Una rueda rompe la costra de sulfato; el róver se atasca en suelo blando. 2009-04."
+    },
+    "final-transmission": {
+      "label": "ÚLTIMA TRANSMISIÓN",
+      "note": "2010-03-22. Misión declarada finalizada 2011-05-25."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-Marte",
+      "description": "El encendido de la etapa superior sólida PAM-D envía a Spirit en una trayectoria de tipo I de 7 meses hacia Marte."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior sólida Star 48B PAM-D"
 }

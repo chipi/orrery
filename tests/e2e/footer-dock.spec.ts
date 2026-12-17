@@ -16,6 +16,11 @@ const SIZES = [
   { name: '1100x700', width: 1100, height: 700 },
 ];
 
+// Every describe below pins its own viewport with touch off, so the mobile projects add nothing.
+test.beforeEach(({ page: _page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'own viewport, touch off: one project');
+});
+
 type Box = { x: number; y: number; width: number; height: number };
 const intersects = (a: Box, b: Box) =>
   a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;

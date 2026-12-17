@@ -6,43 +6,31 @@
   "type": "RÖNTGENOBSERVATORIUM · VERLOREN",
   "first": "Laut NASA kartierte es erstmals die heißen Winde eines Galaxienhaufens, des Perseus-Haufens",
   "description": "Hitomi (ASTRO-H), Japans Röntgenobservatorium, gebaut mit der NASA und Einrichtungen in Kanada und Europa, verließ Tanegashima am 17. Februar 2016 um 08:45 UTC auf einer H-IIA und trennte sich etwa 14 Minuten später in einer kreisförmigen Umlaufbahn in etwa 575 km Höhe ab, mit etwa 96 Minuten pro Umlauf. Um den 22. Februar erreichte sein Röntgenspektrometer 50 Tausendstel Grad über dem absoluten Nullpunkt, und bis zum 29. Februar war es getestet und die Bank mit den Hartröntgen-Bildgebern ausgefahren worden. In seinen ersten Wochen beobachtete es den Perseus-Galaxienhaufen und kartierte, in den Worten der NASA, erstmals die heißen Winde eines Galaxienhaufens: die Bewegung des Gases in seinem Herzen. Spät am 25. März UTC, nach einer geplanten Drehung auf einen aktiven Galaxienkern, hielt seine Lageregelung es irrtümlich für rotierend; die Reaktionsräder, die die Rotation stoppen sollten, setzten eine echte in Gang, und Triebwerke, die mit falschen Regelparametern zündeten, ließen es schneller kreiseln. Gegen 01:37 UTC am 26. März brach es auseinander, beide Solarmodule höchstwahrscheinlich an ihren Ansätzen abgerissen. Am 28. April gab die JAXA den Versuch auf, es wiederherzustellen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "H-IIA Flug 30 von Tanegashima, 17. Februar 2016, 08:45 UTC.",
-      "type": "nominal"
+      "note": "H-IIA Flug 30 von Tanegashima, 17. Februar 2016, 08:45 UTC."
     },
-    {
-      "met": 0.0099,
+    "separation": {
       "label": "HITOMI TRENNT SICH",
-      "note": "Etwa 14 min 15 s nach dem Start.",
-      "type": "nominal"
+      "note": "Etwa 14 min 15 s nach dem Start."
     },
-    {
-      "met": 5,
+    "phasing-1": {
       "label": "SPEKTROMETER KALT",
-      "note": "Um den 22. Februar: 50 Millikelvin.",
-      "type": "nominal"
+      "note": "Um den 22. Februar: 50 Millikelvin."
     },
-    {
-      "met": 12,
+    "phasing-2": {
       "label": "KRITISCHE PHASE ABGESCHLOSSEN",
-      "note": "29. Februar: Kühler an, SXS getestet, Bank ausgefahren.",
-      "type": "nominal"
+      "note": "29. Februar: Kühler an, SXS getestet, Bank ausgefahren."
     },
-    {
-      "met": 37.434,
+    "anomaly-1": {
       "label": "LAGEANOMALIE",
-      "note": "Gegen 19:10 UTC am 25. März; es hielt sich irrtümlich für rotierend.",
-      "type": "warning"
+      "note": "Gegen 19:10 UTC am 25. März; es hielt sich irrtümlich für rotierend."
     },
-    {
-      "met": 37.7028,
+    "anomaly-2": {
       "label": "AUSEINANDERBRECHEN",
-      "note": "Gegen 01:37 UTC am 26. März; beide Solarmodule brachen höchstwahrscheinlich ab.",
-      "type": "warning"
+      "note": "Gegen 01:37 UTC am 26. März; beide Solarmodule brachen höchstwahrscheinlich ab."
     }
-  ],
+  },
   "vehicle_stage": "zweite Stufe der H-IIA"
 }

@@ -7,76 +7,59 @@
   "first": "Premier engin spatial en orbite autour de Jupiter ; sonde atmosphérique dans les nuages de Jupiter",
   "dispatch": "Galileo aurait dû être paralysé avant même d'arriver. Son antenne principale est restée coincée à demi ouverte en route vers Jupiter, réduisant son débit de données à un filet — et la mission a réussi malgré tout, parce que les ingénieurs ont réécrit son logiciel depuis la Terre pour faire passer la science par une minuscule antenne de secours. Il est devenu le premier engin spatial à se mettre en orbite autour de Jupiter, a largué une sonde dans les nuages de la planète géante, et a passé huit ans à explorer ses lunes. Sa plus grande découverte est née lentement de cette persévérance : la façon dont le champ magnétique de Jupiter s'enroulait autour d'Europe ne pouvait s'expliquer que par un océan salé sous la glace — l'indice le plus solide à ce jour qu'une lune de Jupiter pourrait contenir de l'eau liquide, et de la vie. À la fin, il a été précipité volontairement dans Jupiter, afin qu'il ne puisse jamais tomber sur Europe et la contaminer.",
   "description": "Lancé depuis le Space Shuttle Atlantis après la longue pause suivant Challenger, Galileo a bravé la ceinture d'astéroïdes intérieure et a mené la première étude à long terme de Jupiter et de ses lunes depuis l'orbite. Il a découvert le champ magnétique induit d'Europe — preuve solide d'un océan souterrain — et a observé Shoemaker-Levy 9 s'écraser sur Jupiter. La mission s'est terminée par une plongée contrôlée dans Jupiter en 2003 pour éviter de contaminer les lunes glacées qui pourraient abriter des conditions propices à la vie.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "STS-34 déploie Galileo et un étage supérieur inertiel depuis Atlantis.",
-      "type": "nominal"
+      "note": "STS-34 déploie Galileo et un étage supérieur inertiel depuis Atlantis."
     },
-    {
-      "met": 2242,
-      "label": "INSERTION EN ORBITE AUTOUR DE JUPITER",
-      "note": "L'allumage du moteur principal place Galileo en orbite ; une tournée de 8 ans consacrée à la science des lunes commence.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, étage supérieur)",
-  "flight_events": [
-    {
-      "met": 115,
+    "flyby-1": {
       "label": "Vénus — assistance gravitationnelle",
       "description": "Approche minimale de 16 000 km de Vénus le 1990-02-10. Le profil VEEGA (assistances gravitationnelles Vénus-Terre-Terre) commence ici : Galileo prélève de l'énergie orbitale à Vénus pour repousser son aphélie. La charge thermique près de Vénus dépassait les spécifications initiales ; les ingénieurs ont ajouté une isolation sur le mât de l'antenne, ce qui a ensuite empêché l'antenne à grand gain de se déployer."
     },
-    {
-      "met": 416,
+    "flyby-2": {
       "label": "Terre n° 1 — assistance gravitationnelle",
       "description": "Approche minimale de 960 km le 1990-12-08. Premier des deux survols de la Terre ; ensemble, ils infléchissent assez la trajectoire pour atteindre Jupiter. Galileo a aussi renvoyé des observations spectrales de la Terre comme cas d'essai des méthodes de détection de la vie — analyser sa propre planète comme si on la voyait de loin."
     },
-    {
-      "met": 741,
+    "flyby-3": {
       "label": "Gaspra — première rencontre avec un astéroïde",
       "description": "Approche minimale de 1 600 km de l'astéroïde (951) Gaspra le 1991-10-29. Premières images rapprochées d'un astéroïde, toutes sondes confondues. La forme irrégulière de Gaspra, longue d'environ 20 km, suggérait un fragment de collision issu d'un corps parent plus grand — ce qui confirmait l'histoire des collisions aux débuts du Système solaire."
     },
-    {
-      "met": 1147,
+    "flyby-4": {
       "label": "Terre n° 2 — assistance gravitationnelle",
       "description": "Approche minimale de 304 km le 1992-12-08 — la dernière assistance nécessaire pour atteindre Jupiter. La rencontre a servi à tester une fois de plus le déploiement de l'antenne à grand gain (elle ne s'est jamais ouverte entièrement ; la mission a fonctionné toute sa vie sur l'antenne à faible gain, au prix de lourdes solutions de compression des données)."
     },
-    {
-      "met": 1410,
+    "flyby-5": {
       "label": "Ida et Dactyle — deuxième rencontre avec un astéroïde",
       "description": "Approche minimale de 2 400 km de l'astéroïde (243) Ida le 1993-08-28. Découverte de la minuscule lune d'Ida, Dactyle (1,4 km de diamètre) — premier système binaire d'astéroïdes confirmé. La preuve que des astéroïdes peuvent avoir des satellites stables a remodelé les modèles de leur dynamique."
     },
-    {
-      "met": 1731.2958,
+    "milestone-1": {
       "label": "Shoemaker-Levy 9 — la seule vue directe",
       "description": "16–22 juillet 1994. Des fragments de la comète Shoemaker-Levy 9 ont percuté la face cachée de Jupiter. Galileo, encore en route, était la seule plateforme d'observation avec une vue directe de la zone d'impact."
     },
-    {
-      "met": 2094,
+    "arrival": {
       "label": "Largage de la sonde",
       "description": "La sonde atmosphérique de Galileo s'est séparée cinq mois avant l'arrivée à Jupiter, le 1995-07-13, sur une trajectoire balistique légèrement différente visant l'atmosphère de la planète géante. Elle n'avait aucune propulsion : sa géométrie d'arrivée a été entièrement fixée par la manœuvre de séparation."
     },
-    {
-      "met": 2241.0361,
+    "flyby-6": {
       "label": "Io — assistance gravitationnelle",
       "description": "1995-12-07, 897 km. Quelques heures avant l'insertion en orbite, la gravité d'Io a donné à Galileo une assistance vers sa capture en orbite autour de Jupiter."
     },
-    {
-      "met": 2443.566,
+    "edl-or-oi": {
+      "label": "INSERTION EN ORBITE AUTOUR DE JUPITER",
+      "note": "L'allumage du moteur principal place Galileo en orbite ; une tournée de 8 ans consacrée à la science des lunes commence."
+    },
+    "flyby-7": {
       "label": "Ganymède — un champ magnétique propre",
       "description": "1996-06-27, à 835 km de la surface. Les données de ce premier survol de Ganymède ont montré que la lune possède sa propre magnétosphère : le premier satellite connu doté d'un champ magnétique."
     },
-    {
-      "met": 2682.0062,
+    "flyby-8": {
       "label": "Europe — de l'eau sous la glace",
       "description": "1997-02-20, 587 km. Les images de radeaux de glace brisés prises lors de ce passage ont conduit l'équipe d'imagerie à conclure qu'Europe avait, et a peut-être encore, une mince croûte de glace au-dessus d'eau liquide ou de glace fondante : une partie des preuves d'un océan sous la glace."
     },
-    {
-      "met": 5086.0854,
+    "milestone-2": {
       "label": "Dans Jupiter — fin de mission",
       "description": "2003-09-21. Presque à court d'ergols, Galileo a été dirigée vers Jupiter à 48,2 km/s et s'est consumée dans l'atmosphère, afin de ne jamais pouvoir contaminer Europe et son éventuel océan."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, étage supérieur)"
 }

@@ -10,30 +10,22 @@
   "type": "TRIPULADO ÓRBITA TERRESTRE · REALIZADA",
   "first": "Primer estadounidense en orbitar la Tierra",
   "description": "El vuelo de tres órbitas de John Glenn — primer estadounidense en orbitar la Tierra, 10 meses después de Gagarin y 6 meses después de Titov. Órbita: 159 × 265 km, inclinación 32,5°. Un indicador de alerta del escudo térmico en el control de misión sugirió que el escudo podría estar suelto — el paquete de retrocohetes se mantuvo unido durante la entrada atmosférica como respaldo. En la primera órbita, al amanecer, Glenn hizo su famosa observación de las «luciérnagas»: cristales de hielo que se desprendían del exterior de la nave. Amerizaje a 1287 km al sureste de Cabo Cañaveral, 4 h 55 min después del lanzamiento. Glenn regresó al espacio 36 años después en la STS-95 (1998), a los 77 años. Friendship 7 está expuesta en el Museo Nacional del Aire y el Espacio, Washington D. C.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas LV-3B desde Cabo Cañaveral LC-14, 1962-02-20 14:47 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B desde Cabo Cañaveral LC-14, 1962-02-20 14:47 UTC."
     },
-    {
-      "met": 0.0001,
+    "orbit-insert": {
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "Inserción en una órbita terrestre de 159 × 265 km, inclinación 32,5°.",
-      "type": "nominal"
+      "note": "Inserción en una órbita terrestre de 159 × 265 km, inclinación 32,5°."
     },
-    {
-      "met": 0.005,
+    "fireflies": {
       "label": "«LUCIÉRNAGAS»",
-      "note": "Glenn informa de «luciérnagas» luminosas fuera de la ventanilla: cristales de hielo que se desprendían del exterior de la nave, vistos al amanecer orbital.",
-      "type": "info"
+      "note": "Durante su primer amanecer orbital, Glenn informa de unas luminosas «luciérnagas» al otro lado de la ventanilla, que más tarde se atribuyeron a partículas de escarcha desprendidas por la nave."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "AMERIZAJE",
-      "note": "La cápsula amerizó a 1287 km al sureste de Cabo Cañaveral tras 3 órbitas / 4 h 55 min. Recuperación por el USS Noa.",
-      "type": "nominal"
+      "note": "La cápsula amerizó a 1287 km al sureste de Cabo Cañaveral tras 3 órbitas / 4 h 55 min. Recuperación por el USS Noa."
     }
-  ]
+  }
 }

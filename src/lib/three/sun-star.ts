@@ -4,6 +4,7 @@
  * scene origin, sized to a fixed share of the frame, drawn only while the look-back runs.
  */
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /** The glow's radius as a share of the frame height. */
 const STAR_FRAC = 0.014;
@@ -11,7 +12,7 @@ const STAR_FRAC = 0.014;
 function glowTexture(): THREE.Texture {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
-  const g = c.getContext('2d')!;
+  const g = c.getContext('2d', TEXTURE_2D)!;
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   r.addColorStop(0, 'rgba(255,255,255,1)');
   r.addColorStop(0.12, 'rgba(255,248,230,0.9)');

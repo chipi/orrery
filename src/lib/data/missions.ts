@@ -1,5 +1,12 @@
 import { get, type FetchLike } from './core';
-import type { Destination, Mission, MissionIndex } from '$types/mission';
+import type {
+  Destination,
+  EventText,
+  Mission,
+  MissionIndex,
+  StoredFlightEvent,
+} from '$types/mission';
+import { missionEventViews } from './mission-events';
 import { mergeCrew } from './crew';
 
 export async function getMissionIndex(fetchFn: FetchLike = fetch): Promise<MissionIndex[]> {
@@ -23,59 +30,23 @@ export async function getMission(
     merged.crew = mergeCrew(baseRecord.crew, (overlay as { crew?: unknown }).crew);
     if (!merged.crew) delete merged.crew;
 
-    // Inject translated label / description into `flight.events[]` for
-    // non-en-US locales (2026-06-22 — #358 micro-enhancement
-    // "make sure they are translated in all languages"). The overlay
-    // ships an editorial `events[]` array with shape `{met, label,
-    // note}`; map it onto the structural `flight.events[]` by MET so
-    // downstream consumers (milestone tooltip, PhaseMarkerLabel,
-    // FlightDirectorBanner) get translated copy without their own
-    // overlay-merge code. en-US is skipped to preserve the rich
-    // base descriptions (the overlay is intentionally terser/curated
-    // for the CAPCOM ticker; the tooltip wants the full prose).
-    //
-    // Structural events with no editorial event at their MET are translated in the overlay's
-    // own `flight_events[]` ({met, label, description}, 0.9.4); it wins over an editorial match.
-    const flightOverlay = (overlay as { flight_events?: unknown }).flight_events;
-    if (
-      locale !== 'en-US' &&
-      (Array.isArray(overlay.events) || Array.isArray(flightOverlay)) &&
-      Array.isArray(baseRecord.flight?.events)
-    ) {
-      const TOL = 0.05; // days
-      const atMet = <T extends { met?: number }>(list: T[], met: number): T | undefined =>
-        list.find((o) => o.met === met) ??
-        list.find((o) => Math.abs((o.met ?? -1) - met) <= TOL);
-      const overlayEvents = (overlay.events ?? []) as Array<{
-        met?: number;
-        label?: string;
-        note?: string;
-      }>;
-      const structural = (Array.isArray(flightOverlay) ? flightOverlay : []) as Array<{
-        met?: number;
-        label?: string;
-        description?: string;
-      }>;
-      const mergedEvents = baseRecord.flight.events.map((evt) => {
-        if (evt.met_days == null) return evt;
-        const own = atMet(structural, evt.met_days);
-        if (own)
-          return {
-            ...evt,
-            label: own.label ?? evt.label,
-            label_en: evt.label,
-            description: own.description ?? evt.description,
-          };
-        const ov = atMet(overlayEvents, evt.met_days);
-        if (!ov) return evt;
-        return {
-          ...evt,
-          label: ov.label ?? evt.label,
-          label_en: evt.label,
-          description: ov.note ?? evt.description,
-        };
-      });
-      merged.flight = { ...baseRecord.flight, events: mergedEvents };
+    // ADR-107: the base record holds the one event list, each locale's overlay its text keyed by
+    // id. A locale falls back to the English for an event it has no text for (fetched once more).
+    const stored = baseRecord.flight?.events as unknown as StoredFlightEvent[] | undefined;
+    if (Array.isArray(stored)) {
+      const text = (overlay as { events?: Record<string, EventText> }).events;
+      const enText =
+        locale === 'en-US'
+          ? text
+          : (
+              await get<{ events?: Record<string, EventText> }>(
+                `i18n/en-US/missions/${destLower}/${id}.json`,
+                fetchFn,
+              ).catch(() => ({}) as { events?: Record<string, EventText> })
+            ).events;
+      const views = missionEventViews(stored, text, enText);
+      merged.events = views.events;
+      merged.flight = { ...baseRecord.flight, events: views.flight };
     }
     // The overlay carries the upper-stage line (/fly injection beat, FLIGHT tab) at the top
     // level; the structural record keeps it under flight.launch.

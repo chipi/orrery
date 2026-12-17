@@ -1,0 +1,167 @@
+[
+  {
+    "rel": "missions/saturn/cassini.json",
+    "at": "events.flyby-4.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "natural omission"
+  },
+  {
+    "rel": "missions/didymos/hera.json",
+    "at": "events.tcm-2.description",
+    "term": "rendezvous",
+    "decision": "keep",
+    "why": "stem gap: لالتقائها"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.arrival-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "لم تلزم أي حرقة كيميائية",
+    "replace": "لم يلزم أي إشعال كيميائي",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة تحسين",
+    "replace": "إشعال تحسين",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/insight.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة",
+    "replace": "إشعال",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/mangalyaan.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة",
+    "replace": "إشعال",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/maven.json",
+    "at": "events.tcm-6.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة",
+    "replace": "إشعال",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/mmx.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة تنظيف",
+    "replace": "إشعال تنظيف",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/perseverance.json",
+    "at": "events.tcm-5.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة",
+    "replace": "إشعال",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة تنظيف",
+    "replace": "إشعال تنظيف",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "حرقة",
+    "replace": "إشعال",
+    "why": "burn rendered as حرقة"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.flyby.description",
+    "term": "propellant",
+    "decision": "change",
+    "find": "كمية الدافع",
+    "replace": "كمية الوقود الدافع",
+    "why": "bare الدافع instead of وقود دافع"
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.milestone-2.description",
+    "term": "propellant",
+    "decision": "change",
+    "find": "كاد وقودها ينفد",
+    "replace": "كاد وقودها الدافع ينفد",
+    "why": "plain fuel for propellant"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "change",
+    "find": "حلزون أيوني",
+    "replace": "حلزون بالدفع الأيوني",
+    "why": "ion-thrust dropped"
+  },
+  {
+    "rel": "missions/asteroid/hayabusa2.json",
+    "at": "events.milestone-2.description",
+    "term": "lander",
+    "decision": "change",
+    "find": "مركبة MASCOT",
+    "replace": "مركبة الهبوط MASCOT",
+    "why": "lander not rendered"
+  },
+  {
+    "rel": "missions/moon/change3.json",
+    "at": "events.arrival.description",
+    "term": "lander",
+    "decision": "change",
+    "find": "منحدر المركبة",
+    "replace": "منحدر مركبة الهبوط",
+    "why": "bare مركبة for lander"
+  },
+  {
+    "rel": "missions/moon/change3.json",
+    "at": "events.arrival.description",
+    "term": "lander",
+    "decision": "change",
+    "find": "صوّرت المركبة",
+    "replace": "صوّرت مركبة الهبوط",
+    "why": "bare مركبة for lander"
+  },
+  {
+    "rel": "missions/moon/change3.json",
+    "at": "events.arrival.description",
+    "term": "lander",
+    "decision": "change",
+    "find": "واصلت المركبة",
+    "replace": "واصلت مركبة الهبوط",
+    "why": "bare مركبة for lander"
+  },
+  {
+    "rel": "missions/jupiter/galileo.json",
+    "at": "events.flyby-7.description",
+    "term": "magnetosphere",
+    "decision": "keep",
+    "why": "stem gap: غلافًا مغناطيسيًا"
+  }
+]

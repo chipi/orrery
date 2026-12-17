@@ -6,81 +6,63 @@
   "type": "MONSTERTERUGKEER · GEVLOGEN",
   "first": "Eerste terugkeer van maanmonsters in 44 jaar (sinds Luna 24, 1976)",
   "description": "Chang'e 5 was de eerste monsterterugkeer van de Maan sinds de Sovjet-Unie's Luna 24 in 1976 — een gat van 44 jaar. De architectuur: orbiter + lander + opstijgvoertuig + monsterterugkeercapsule, allemaal in één lancering. De lander landde bij Mons Rümker, boorde en schepte 1,731 kg regoliet, steeg op, voerde een rendez-vous uit en dockte met de orbiter (het eerste robotische rendez-vous bij de Maan), en de capsule keerde terug naar de Aarde. De monsters komen uit een regio van slechts 2 miljard jaar oud — veel jonger dan enig Apollo- of Luna-monster, en herschrijven modellen van het maanvulkanisme.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Long March 5 van Wenchang.",
-      "type": "nominal"
+      "note": "Long March 5 van Wenchang."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Maanbaan-insertie.",
-      "type": "nominal"
-    },
-    {
-      "met": 8,
-      "label": "NEERKOMST",
-      "note": "Lander daalt af naar Mons Rümker (Oceanus Procellarum) 2020-12-01.",
-      "type": "nominal"
-    },
-    {
-      "met": 8.5,
-      "label": "BEMONSTERING",
-      "note": "1,731 kg verzameld via schepje en boor.",
-      "type": "info"
-    },
-    {
-      "met": 10,
-      "label": "ASCENSIE",
-      "note": "Opstijgvoertuig heft af van het maanoppervlak.",
-      "type": "nominal"
-    },
-    {
-      "met": 13,
-      "label": "RENDEZVOUS",
-      "note": "Eerste robotische rendez-vous bij de Maan; monstercontainer overgedragen aan de orbiter.",
-      "type": "info"
-    },
-    {
-      "met": 23,
-      "label": "AARDE-TERUGKEER",
-      "note": "Monstercapsule landt in Binnen-Mongolië 2020-12-16.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "bovenste trap YZ-1 van de Long March 5",
-  "flight_events": [
-    {
-      "met": 1.04,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Eerste opruimcorrectie na de injectie richting de maan."
     },
-    {
-      "met": 1.78,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 2.52,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 3,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — laatste voor de intrede in een baan om de maan",
       "description": "Laatste naderingsrichting."
     },
-    {
-      "met": 19,
+    "loi": {
+      "label": "LOI",
+      "note": "Maanbaan-insertie."
+    },
+    "descent-start": {
+      "label": "NEERKOMST",
+      "note": "Lander daalt af naar Mons Rümker (Oceanus Procellarum) 2020-12-01."
+    },
+    "sampling": {
+      "label": "BEMONSTERING",
+      "note": "1,731 kg verzameld via schepje en boor."
+    },
+    "ascent": {
+      "label": "ASCENSIE",
+      "note": "Opstijgvoertuig heft af van het maanoppervlak."
+    },
+    "rendezvous": {
+      "label": "RENDEZVOUS",
+      "note": "Eerste robotische rendez-vous bij de Maan; monstercontainer overgedragen aan de orbiter."
+    },
+    "tei": {
       "label": "Injectie richting de aarde",
       "description": "2020-12-12. De orbiter verliet de baan om de maan op een terugkeertraject."
+    },
+    "earth-return": {
+      "label": "AARDE-TERUGKEER",
+      "note": "Monstercapsule landt in Binnen-Mongolië 2020-12-16."
+    },
+    "tli-or-tmi": {
+      "label": "Injectie naar de Maan",
+      "description": "Ontsteking van de bovenste trap van de Long March 5 brengt Chang'e 5 rechtstreeks op een traject naar de Maan."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trap YZ-1 van de Long March 5"
 }

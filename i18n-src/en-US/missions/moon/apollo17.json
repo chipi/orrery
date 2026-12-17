@@ -7,14 +7,59 @@
   "first": "Last crewed mission to the Moon (and the only Apollo with a trained geologist)",
   "dispatch": "Apollo 17 was the end, though almost no one watching in December 1972 believed it would be. It was also, belatedly, the flight that put a real scientist on the Moon — the geologist Harrison Schmitt, whose eye caught the orange volcanic glass at Shorty Crater that rewrote what the Moon is made of. Cernan and Schmitt stayed three days, drove twenty-two miles, and then Cernan climbed the ladder for the last time anyone has, saying they left \"as we came, and God willing, we shall return.\" More than half a century later no one has — and every serious argument for going back still begins with the fact that we once could.",
   "description": "The last time humans visited another world — over half a century ago. Cernan and Schmitt spent 75 hours on the surface, drove the LRV 35.7 km, and brought back 110.5 kg of samples. Schmitt was the only trained scientist (geologist) ever to walk on the Moon, and his findings — particularly the orange volcanic glass at Shorty Crater — reshaped lunar geology. Cernan's last words before climbing the ladder for the final time: 'We leave as we came, and God willing, we shall return.' Artemis IV is now meant to make good on that promise.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Saturn V (AS-512) from KSC LC-39A 1972-12-07 — only Apollo night launch.", "type": "nominal" },
-    { "met": 0.13, "label": "TLI", "note": "Trans-lunar injection.", "type": "nominal" },
-    { "met": 3.7, "label": "LOI", "note": "Lunar orbit insertion.", "type": "nominal" },
-    { "met": 4.6, "label": "TOUCHDOWN", "note": "Lunar Module Challenger lands at Taurus-Littrow Valley 1972-12-11 19:54 UTC.", "type": "nominal" },
-    { "met": 4.76, "label": "FIRST EVA", "note": "Cernan and Schmitt begin first of three lunar EVAs (total 22h 4m).", "type": "info" },
-    { "met": 7.8, "label": "ASCENT", "note": "Cernan: 'We leave as we came, and God willing, we shall return.'", "type": "nominal" },
-    { "met": 12.6, "label": "SPLASHDOWN", "note": "CM America returns crew to Pacific Ocean 1972-12-19.", "type": "nominal" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Saturn V (AS-512) from KSC LC-39A 1972-12-07 — only Apollo night launch.",
+      "title": "Launch — Saturn V (only night Apollo launch)",
+      "description": "Kennedy Space Center LC-39A, 1972-12-07 05:33 UTC. The first and only night-time Saturn V launch + the last crewed Moon mission. Crew: Cernan + Evans + Schmitt (the first scientist-astronaut, geologist). Bound for Taurus-Littrow valley to investigate explosive volcanic activity in a mountain-fringed lowland."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Trans-lunar injection.",
+      "title": "Trans-lunar injection",
+      "description": "S-IVB third-stage burn at 3h 13m sends the Apollo 17 stack on its translunar coast."
+    },
+    "tcm-1": {
+      "label": "MCC-2",
+      "description": "First mid-course correction."
+    },
+    "tcm-2": {
+      "label": "MCC-3",
+      "description": "Approach-phase refinement before lunar orbit insertion."
+    },
+    "loi": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion.",
+      "title": "Lunar orbit insertion",
+      "description": "1972-12-10. 387-second SPS burn captures America (CSM) + Challenger (LM) into a 110 × 314 km lunar orbit."
+    },
+    "descent-start": {
+      "label": "TOUCHDOWN",
+      "note": "Lunar Module Challenger lands at Taurus-Littrow Valley 1972-12-11 19:54 UTC.",
+      "title": "LM Challenger powered descent",
+      "description": "1972-12-11. Cernan + Schmitt landed at Taurus-Littrow (20.16°N, 30.77°E). Logged 22 hours of EVA over 3 moonwalks — the most of any Apollo mission. Drove the Lunar Roving Vehicle 35.7 km total."
+    },
+    "first-eva": {
+      "label": "FIRST EVA",
+      "note": "Cernan and Schmitt begin first of three lunar EVAs (total 22h 4m)."
+    },
+    "ascent": {
+      "label": "ASCENT",
+      "note": "Cernan: 'We leave as we came, and God willing, we shall return.'",
+      "title": "LM Challenger ascent — last humans on the Moon",
+      "description": "1972-12-14. Cernan was the last person to step off the Moon — his footprint at the LM ladder remains the most recent human surface activity on another world. The ascent stage rendezvoused with America in orbit."
+    },
+    "tei": {
+      "label": "Trans-Earth injection",
+      "description": "1972-12-16. SPS burn sends Apollo 17 home after 75 hours in lunar orbit + the 3-day surface stay."
+    },
+    "earth-return": {
+      "label": "SPLASHDOWN",
+      "note": "CM America returns crew to Pacific Ocean 1972-12-19.",
+      "title": "Splashdown — Pacific Ocean",
+      "description": "1972-12-19 19:25 UTC. Apollo 17 splashed down 6.4 km from USS Ticonderoga, ending the Apollo program. The 110-kg sample haul (still the largest single Moon-rock collection) became the cornerstone of subsequent decades of lunar science."
+    }
+  },
   "vehicle_stage": "Saturn V S-IVB (third stage)"
 }

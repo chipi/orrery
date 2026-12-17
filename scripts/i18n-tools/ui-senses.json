@@ -57,7 +57,6 @@
   "lab_report_card": "an image card summarising the result that the user can share",
   "iss_label_builder": "who built the module (agency or company)",
   "science_layer_hover_label": "information cards shown when the pointer rests (hovers) on an object",
-  "fly_capcom_anomaly_critical": "severity level of an anomaly: critical",
   "panel_orbit_shape_highly": "the orbit is a very elongated ellipse",
   "panel_orbit_shape_notably": "the orbit is clearly elliptical",
   "mp_flight_label_dla": "declination of the launch asymptote (DLA), an orbital-mechanics term",
@@ -68,5 +67,9 @@
   "science_tab_watch_list": "tab: films and videos to watch",
   "station_banner_long_duration_link": "link: how long humans can stay in space (endurance on long missions)",
   "sourcing_status_partial": "only some of the sources for this item were found",
-  "fly_launch_dossier_representative": "tag on a generic launch profile: this ascent is a typical example for the rocket, not this mission's own data — not a person or an agency"
+  "fly_launch_dossier_representative": "tag on a generic launch profile: this ascent is a typical example for the rocket, not this mission's own data — not a person or an agency",
+  "fly_capcom_all_flown": "status line: every event of the flight has already happened (none left to come), not \"all flight events\"",
+  "fly_capcom_legend_flown": "map legend beside a solid line: the part of the path already travelled (past participle, not \"he flew\")",
+  "fly_capcom_legend_planned": "map legend beside a dashed line: the part of the path still to come",
+  "fly_capcom_after_film": "badge on an event the animation does not reach: it happens after the end of the film (the playback)"
 }

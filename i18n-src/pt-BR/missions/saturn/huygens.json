@@ -7,53 +7,39 @@
   "first": "Primeiro e único pouso suave no sistema solar externo — desceu de paraquedas pela atmosfera de Titã em 14-01-2005",
   "dispatch": "Huygens não foi enviado para orbitar, mas para cair. Preso à Cassini por sete anos, se desprendeu no Natal de 2004 e navegou sozinho em direção a Titã por vinte dias. Quando atingiu a atmosfera de Titã a seis quilômetros por segundo, um escudo térmico comprou o tempo necessário; então três estágios de paraquedas desaceleraram-no por duas horas e meia através de uma névoa laranja que nenhum instrumento tinha atravessado. Fotografou vales fluviais, mediu velocidades de vento, cheirou a atmosfera — e pousou em uma planície de seixos de gelo aquoso arredondados. Foi o primeiro pouso jamais realizado no sistema solar externo, e nenhuma nave pousou lá desde então.",
   "description": "A sonda Huygens da ESA viajou a bordo da nave espacial Cassini da NASA em uma jornada interplanetária de 7 anos até o sistema de Saturno, chegando a Saturno em julho de 2004. Liberada em 25-12-2004, navegou por 20 dias antes de entrar na atmosfera de nitrogênio-metano de Titã em 14-01-2005 a 6 km/s. Um escudo aerodinâmico desacelerou a sonda para velocidade subsônica; três estágios de paraquedas sucessivos a guiaram então através de 2 horas 27 minutos de descida, coletando as primeiras medições diretas da atmosfera de Titã — temperatura, pressão, vento e composição química em todas as altitudes. A sonda transmitiu 350 imagens durante a descida e continuou transmitindo da superfície por 72 minutos, revelando uma planície de seixos de gelo aquoso arredondados sob um fino véu de metano líquido a 10,3°S, 192,3°O.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO (COM CASSINI)",
-      "note": "Titã IVB / Centaur lança o conjunto Cassini–Huygens. Huygens viaja como uma sonda acoplada durante a jornada VVEJGA de 7 anos.",
-      "type": "nominal"
+      "note": "Titã IVB / Centaur lança o conjunto Cassini–Huygens. Huygens viaja como uma sonda acoplada durante a jornada VVEJGA de 7 anos."
     },
-    {
-      "met": 2451,
-      "label": "INSERÇÃO EM ÓRBITA DE SATURNO",
-      "note": "Cassini (e Huygens acoplado) capturado em órbita de Saturno em 01-07-2004.",
-      "type": "nominal"
-    },
-    {
-      "met": 2628,
-      "label": "LIBERAÇÃO DE HUYGENS",
-      "note": "Sonda liberada de Cassini em 25-12-2004; voo balístico de 20 dias até Titã.",
-      "type": "nominal"
-    },
-    {
-      "met": 2648,
-      "label": "ENTRADA EM TITÃ + POUSO",
-      "note": "14-01-2005: escudo térmico, três estágios de paraquedas, descida de 2,5 horas, pouso na superfície — primeiro pouso suave no sistema solar externo.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "estágio superior Centaur",
-  "flight_events": [
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "Vênus nº 1 — assistência gravitacional",
       "description": "Primeiro sobrevoo de Vênus (1998-04-26, 284 km de altitude). A assistência gravitacional eleva o afélio da sonda dentro da sequência VVEJGA, que acumula energia."
     },
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Vênus nº 2 — assistência gravitacional",
       "description": "Segundo sobrevoo de Vênus (1999-06-24, 623 km). Junto com a primeira assistência, prepara o sobrevoo da Terra 55 dias depois."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Terra — assistência gravitacional",
       "description": "1.171 km acima do Pacífico Sul (1999-08-18). A órbita já tem energia suficiente para cruzar a de Júpiter."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Júpiter — assistência gravitacional",
       "description": "9,85 milhões de km de Júpiter (2000-12-30). A assistência final fornece a velocidade restante para a chegada a Saturno."
+    },
+    "edl-or-oi-1": {
+      "label": "INSERÇÃO EM ÓRBITA DE SATURNO",
+      "note": "Cassini (e Huygens acoplado) capturado em órbita de Saturno em 01-07-2004."
+    },
+    "separation": {
+      "label": "LIBERAÇÃO DE HUYGENS",
+      "note": "Sonda liberada de Cassini em 25-12-2004; voo balístico de 20 dias até Titã."
+    },
+    "edl-or-oi-2": {
+      "label": "ENTRADA EM TITÃ + POUSO",
+      "note": "14-01-2005: escudo térmico, três estágios de paraquedas, descida de 2,5 horas, pouso na superfície — primeiro pouso suave no sistema solar externo."
     }
-  ]
+  },
+  "vehicle_stage": "estágio superior Centaur"
 }

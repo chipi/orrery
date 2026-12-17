@@ -6,50 +6,47 @@
   "type": "RETORNO DE MUESTRAS · REALIZADA",
   "first": "Mayor muestra de asteroide jamás retornada (121,6 g de Bennu, entregada en la Tierra 2023-09-24)",
   "description": "OSIRIS-REx llevó a cabo una de las operaciones de proximidad a asteroides más exigentes jamás intentadas. Lanzada el 2016-09-08 desde Cabo Cañaveral en un Atlas V 411, aprovechó una asistencia gravitatoria de la Tierra en 2017 para girar su plano orbital hasta la inclinación de 6° de Bennu, y realizó el encuentro con el asteroide carbonáceo cercano a la Tierra, de 492 m, el 2018-12-03. Tras mantener la posición a ~19 km, entró después en una órbita récord a 680 m sobre la superficie (930 m del centro de Bennu, 2019-06) — la órbita más cercana de una nave espacial alrededor de cualquier cuerpo celeste. Pasó dos años cartografiando la superficie de Bennu, sembrada de rocas, y descubriendo eyecciones activas de partículas. El 2020-10-20 el brazo de muestreo Touch-and-Go descendió al sitio Nightingale, disparó gas N₂ contra la superficie y capturó una nube de material — hundiéndose 50 cm en una superficie de «fluido de escombros». La Cápsula de Retorno de Muestras entregó 121,6 g de material de Bennu en Utah el 2023-09-24. La nave en sí fue redesignada de inmediato OSIRIS-APEX, rumbo a un encuentro con Apophis en 2029.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas V 411 desde Cabo Cañaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 411 desde Cabo Cañaveral SLC-41."
     },
-    {
-      "met": 379,
+    "flyby": {
       "label": "ASISTENCIA GRAVITATORIA TERRESTRE",
-      "note": "2017-09-22, 17 237 km sobre la Antártida — rota el plano orbital hacia la inclinación de 6° de Bennu.",
-      "type": "info"
+      "note": "2017-09-22, 17 237 km sobre la Antártida — rota el plano orbital hacia la inclinación de 6° de Bennu."
     },
-    {
-      "met": 816,
-      "label": "ENCUENTRO CON BENNU",
-      "note": "Llega a Bennu; se mantiene en posición a ~19 km y luego se acerca progresivamente hasta una órbita récord a 680 m sobre la superficie (930 m del centro de Bennu, 2019-06) — la órbita más cercana de una nave espacial alrededor de cualquier cuerpo celeste.",
-      "type": "info"
-    },
-    {
-      "met": 1503,
-      "label": "RECOLECCIÓN DE MUESTRAS TAG",
-      "note": "2020-10-20. El brazo Touch-and-Go se hunde 50 cm en la superficie de escombros; captura 121,6 g.",
-      "type": "info"
-    },
-    {
-      "met": 1705,
-      "label": "PARTIDA DE BENNU",
-      "note": "2021-05-10. Crucero de 2,5 años de regreso a la Tierra.",
-      "type": "nominal"
-    },
-    {
-      "met": 2572,
-      "label": "RETORNO DE MUESTRAS",
-      "note": "2023-09-24. El SRC desciende en paracaídas sobre el Utah Test and Training Range; la nave se convierte en OSIRIS-APEX.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur (Atlas V 411)",
-  "flight_events": [
-    {
-      "met": 700,
+    "tcm": {
       "label": "Maniobra de aproximación",
       "description": "Primer encendido de la fase de aproximación. Frena a OSIRIS-REx hasta igualar la velocidad heliocéntrica de Bennu para el encuentro."
+    },
+    "arrival": {
+      "label": "ENCUENTRO CON BENNU",
+      "note": "Llega a Bennu; se mantiene en posición a ~19 km y luego se acerca progresivamente hasta una órbita récord a 680 m sobre la superficie (930 m del centro de Bennu, 2019-06) — la órbita más cercana de una nave espacial alrededor de cualquier cuerpo celeste."
+    },
+    "edl-or-oi-2": {
+      "label": "RECOLECCIÓN DE MUESTRAS TAG",
+      "note": "2020-10-20. El brazo Touch-and-Go se hunde 50 cm en la superficie de escombros; captura 121,6 g."
+    },
+    "tli-or-tmi-2": {
+      "label": "PARTIDA DE BENNU",
+      "note": "2021-05-10. Crucero de 2,5 años de regreso a la Tierra."
+    },
+    "earth-return": {
+      "label": "RETORNO DE MUESTRAS",
+      "note": "2023-09-24. El SRC desciende en paracaídas sobre el Utah Test and Training Range; la nave se convierte en OSIRIS-APEX."
+    },
+    "tli-or-tmi-1": {
+      "label": "Inyección trans-asteroidal",
+      "description": "El encendido de la etapa superior Centaur coloca a OSIRIS-REx en una trayectoria heliocéntrica preajustada para usar una asistencia gravitatoria terrestre un año después, con la energía necesaria para igualar la inclinación de Bennu."
+    },
+    "edl-or-oi-1": {
+      "label": "Inserción orbital en Bennu",
+      "description": "Una secuencia de encendidos de aproximación coloca a OSIRIS-REx en una circunnavegación de 1,4 km, la órbita más cercana jamás alcanzada por una nave alrededor de un cuerpo celeste. Estudió Bennu durante unos dos años y medio, cartografiando la superficie cubierta de rocas con un detalle sin precedentes. Descubrió eyecciones activas de partículas procedentes del asteroide, una clase de comportamiento hasta entonces desconocida."
+    },
+    "descent-start": {
+      "label": "Toque de la sonda en Bennu (TAG)",
+      "description": "2020-10-20 22:08 UTC (18:08 EDT). Tras abandonar la órbita de unos 770 m a las 17:50 UTC y los encendidos Checkpoint y Matchpoint, el cabezal de muestreo toca Nightingale durante unos 6 segundos, dispara su ráfaga de nitrógeno y luego se aleja."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur (Atlas V 411)"
 }

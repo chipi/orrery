@@ -6,31 +6,23 @@
   "type": "DEMONSTRAÇÃO EM MARTE NÃO TRIPULADA · CANCELADA",
   "first": "Primeiro sistema de lançamento totalmente reutilizável para tentar pousar em Marte",
   "description": "Uma demonstração não tripulada da arquitetura da Starship Mars: lançamento no Super Heavy, reabastecimento de LEO de uma variante de navio-tanque, depois injeção trans-Marte de uma Starship totalmente abastecida e descida motorizada até a superfície marciana. A SpaceX mirava a janela do fim de 2026. Em fevereiro de 2026, Elon Musk deu prioridade à Lua e disse que o trabalho em Marte começaria em cerca de cinco a sete anos, abandonando a meta do fim de 2026; não há nova data. Uma Starship marciana pousaria cerca de cem toneladas por pouso, contra alguns milhares de quilos dos módulos atuais.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "Starship de Boca Chica ou Cabo Canaveral — primeiro lançamento interplanetário superpesado.",
-      "type": "nominal"
+      "note": "Starship de Boca Chica ou Cabo Canaveral — primeiro lançamento interplanetário superpesado."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "REABASTECIMENTO ORBITAL",
-      "note": "Encontro de petroleiros e transferência de propelente em LEO em vários voos.",
-      "type": "nominal"
+      "note": "Encontro de petroleiros e transferência de propelente em LEO em vários voos."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "QUEIMADURA DE TMI",
-      "note": "Injeção Trans-Mars do estado LEO totalmente abastecido.",
-      "type": "nominal"
+      "note": "Injeção Trans-Mars do estado LEO totalmente abastecido."
     },
-    {
-      "met": 274,
+    "mars-landing": {
       "label": "ATERRAGEM EM MARTE",
-      "note": "Descida motorizada até a superfície de Marte – sem pára-quedas, sem airbags, sem guindaste celeste.",
-      "type": "info"
+      "note": "Descida motorizada até a superfície de Marte – sem pára-quedas, sem airbags, sem guindaste celeste."
     }
-  ],
+  },
   "vehicle_stage": "estágio superior Starship"
 }

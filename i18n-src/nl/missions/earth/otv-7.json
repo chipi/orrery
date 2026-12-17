@@ -5,25 +5,19 @@
   "delta_v": "~9,4 km/s (LEO)",
   "type": "ONBEMAND SPACEPLANE · GEVLOGEN",
   "first": "USA-349 / USSF-52 — 434 dagen in baan, Vandenberg Space Force Base",
-  "description": "Zevende X-37B-vlucht — eerste naar een sterk elliptische baan (HEO) en eerste gelanceerd op Falcon Heavy. Gelanceerd op 2023-12-29 01:07 UTC vanaf KSC LC-39A; beide zijboosters werden teruggewonnen op LZ-1 / LZ-2, de centrale kern werd opgeofferd voor de energie van de HEO-inbrenging. Het HEO-traject voerde de OTV in het apogeum ongeveer naar de hoogte van de GEO-gordel. Aeroremmanoeuvres in oktober 2024 verlaagden de baan vóór de de-orbit in maart 2025 (USSF gaf een openbare update over de manoeuvres, een bewuste stap naar meer openheid ten opzichte van eerdere geheime vluchten). Geland op Vandenberg Space Force Base 2025-03-07 07:22 UTC.",
-  "events": [
-    {
-      "met": 0,
+  "description": "Zevende X-37B-vlucht — de eerste naar een sterk elliptische baan (HEO) en de eerste die werd gelanceerd met een Falcon Heavy. Gelanceerd op 2023-12-29 om 01:07 UTC vanaf KSC LC-39A; beide zijboosters werden teruggewonnen op LZ-1 / LZ-2, de centrale kern werd opgeofferd voor de energie die nodig was voor de insertie in de HEO-baan. Het apogeum, volgens amateurwaarnemingen ongeveer 38.800 km, lag zo'n 3.000 km boven de geostationaire baan. In oktober 2024 begon het met aerobraking om zijn baan te verlagen vóór de deorbitatie in maart 2025; de US Space Force kondigde de manoeuvres aan, een afwijking van eerdere geheime vluchten. Geland op Vandenberg SFB op 2025-03-07 om 07:22 UTC.",
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Falcon Heavy vanaf KSC LC-39A 2023-12-29.",
-      "type": "nominal"
+      "note": "Falcon Heavy vanaf KSC LC-39A 2023-12-29."
     },
-    {
-      "met": 217,
+    "on-orbit-ops": {
       "label": "BEDRIJFSVOERING IN BAAN",
-      "note": "Apogeum in HEO ~38.800 km × ~320 km (eerste zeer elliptische OTV-vlucht); operaties met geclassificeerde lading.",
-      "type": "info"
+      "note": "Een sterk elliptische baan, ongeveer 38.800 km × 320 km volgens amateurwaarnemingen (niet gepubliceerd), de eerste voor een OTV; geheime ladingoperaties."
     },
-    {
-      "met": 434,
+    "landing": {
       "label": "LANDING",
-      "note": "Autonome landing op de landingsbaan van Vandenberg Space Force Base, 2025-03-07.",
-      "type": "nominal"
+      "note": "Autonome landing op de landingsbaan van Vandenberg Space Force Base, 2025-03-07."
     }
-  ]
+  }
 }

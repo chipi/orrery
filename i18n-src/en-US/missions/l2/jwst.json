@@ -6,85 +6,85 @@
   "type": "INFRARED SPACE OBSERVATORY · ACTIVE",
   "first": "In NASA's words, the world's largest and most complex space science observatory",
   "description": "The James Webb Space Telescope, built by NASA with ESA and the Canadian Space Agency, left Kourou in French Guiana on an Ariane 5 on 25 December 2021 at 12:20 UTC. The rocket released it about 27 minutes after liftoff, on its way to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun, and its solar array unfolded a few minutes later. The Ariane aimed slightly short on purpose, because Webb's thrusters can only push it away from the Sun, never back toward it: a 65-minute burn half a day into the flight did most of the correcting, and a second, smaller burn on 28 December refined it. Over the next two weeks Webb unfolded itself: the five-layer sunshield was fully tensioned on 4 January, the secondary mirror locked into place the next day, and on 8 January the second wing of the primary mirror latched, completing every major deployment. On 24 January 2022, 30 days after launch, a 297-second burn put Webb into its halo orbit round L2, from where it studies the first galaxies, the birth of stars and the atmospheres of planets round other stars.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-1": {
       "label": "LAUNCH",
       "note": "Ariane 5 ECA (VA256) from ELA-3, Kourou, 25 December 2021, 12:20 UTC.",
-      "type": "nominal"
+      "title": "Launch from ELA-3",
+      "description": "25 December 2021 at 12:20 UTC, Ariane 5 ECA (flight VA256) from Kourou."
     },
-    {
-      "met": 0.00155,
+    "launch-2": {
       "label": "BOOSTERS SEPARATE",
       "note": "The two solid boosters dropped away 2 min 14 s after liftoff.",
-      "type": "nominal"
+      "title": "Boosters separate",
+      "description": "The two solid boosters dropped away 2 min 14 s after liftoff."
     },
-    {
-      "met": 0.01875,
+    "separation": {
       "label": "WEBB SEPARATES",
       "note": "About 27 min after liftoff.",
-      "type": "nominal"
+      "title": "Webb separates",
+      "description": "Released about 27 minutes after liftoff."
     },
-    {
-      "met": 0.0208,
+    "phasing-1": {
       "label": "SOLAR ARRAY",
       "note": "Began unfolding about 30 min after launch.",
-      "type": "nominal"
+      "title": "Solar array",
+      "description": "The solar array began unfolding about 30 minutes after launch."
     },
-    {
-      "met": 0.5208,
+    "tcm-1": {
       "label": "COURSE CORRECTION 1A",
       "note": "About 65 min from 00:50 UTC on 26 December; about 20 m/s.",
-      "type": "nominal"
+      "title": "Course correction 1a",
+      "description": "A burn of about 65 minutes from 00:50 UTC on 26 December, about 20 m/s: most of the correcting."
     },
-    {
-      "met": 2.5,
+    "tcm-2": {
       "label": "COURSE CORRECTION 1B",
       "note": "9 min 27 s from 00:20 UTC on 28 December.",
-      "type": "nominal"
+      "title": "Course correction 1b",
+      "description": "A burn of 9 min 27 s from 00:20 UTC on 28 December."
     },
-    {
-      "met": 3.5049,
+    "phasing-2": {
       "label": "SUNSHIELD PALLETS LOWERED",
       "note": "The aft pallet came down at about 00:27 UTC on 29 December, after the forward one.",
-      "type": "nominal"
+      "title": "Sunshield pallets lowered",
+      "description": "The forward sunshield pallet came down on 28 December and the aft one at about 00:27 UTC on 29 December."
     },
-    {
-      "met": 4.3778,
+    "phasing-3": {
       "label": "TOWER EXTENDED",
       "note": "It lifted the telescope about 1.2 m clear of the spacecraft; done at about 21:24 UTC on 29 December.",
-      "type": "nominal"
+      "title": "Tower extended",
+      "description": "The deployable tower lifted the telescope about 1.2 m clear of the spacecraft, done at about 21:24 UTC on 29 December."
     },
-    {
-      "met": 6.6201,
+    "phasing-4": {
       "label": "MID-BOOMS EXTENDED",
       "note": "The second boom was out at about 03:13 UTC on 1 January, pulling the sunshield to its full width.",
-      "type": "nominal"
+      "title": "Mid-booms extended",
+      "description": "The second of the two booms was out at about 03:13 UTC on 1 January, pulling the sunshield to its full width."
     },
-    {
-      "met": 10.1938,
+    "phasing-5": {
       "label": "SUNSHIELD DEPLOYED",
       "note": "The fifth layer tensioned at about 16:59 UTC on 4 January.",
-      "type": "nominal"
+      "title": "Sunshield deployed",
+      "description": "The fifth and last layer of the sunshield was tensioned at about 16:59 UTC on 4 January."
     },
-    {
-      "met": 11.2104,
+    "phasing-6": {
       "label": "SECONDARY MIRROR",
       "note": "Latched at about 16:51 UTC on 5 January; the lock confirmed at 17:23.",
-      "type": "nominal"
+      "title": "Secondary mirror",
+      "description": "The secondary mirror latched at about 16:51 UTC on 5 January; engineers confirmed the lock at about 17:23."
     },
-    {
-      "met": 14.2479,
+    "phasing-7": {
       "label": "PRIMARY MIRROR UNFOLDED",
       "note": "The second wing latched at about 18:17 UTC on 8 January; every major deployment done.",
-      "type": "nominal"
+      "title": "Primary mirror unfolded",
+      "description": "The second wing of the primary mirror latched at about 18:17 UTC on 8 January: every major deployment done."
     },
-    {
-      "met": 30.2778,
+    "edl-or-oi": {
       "label": "L2 ORBIT INSERTION",
       "note": "MCC-2, 297 s from 19:00 UTC on 24 January 2022, into the halo orbit.",
-      "type": "nominal"
+      "title": "L2 orbit insertion",
+      "description": "MCC-2, a burn of 297 seconds from 19:00 UTC on 24 January 2022, into the halo orbit round L2."
     }
-  ],
+  },
   "vehicle_stage": "Ariane 5 upper stage"
 }

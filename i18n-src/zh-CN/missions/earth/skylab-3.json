@@ -12,30 +12,22 @@
   "type": "载人空间站乘组 · 已飞行",
   "first": "Skylab 第二批乘组——59天，部署双杆式遮阳罩以取代遮阳伞",
   "description": "宾、加里奥特和卢斯马——第二批在 Skylab 上生活的乘组，共59天11小时。1973年7月28日11:11 UTC 搭乘 Saturn IB（SA-207）发射。接近空间站时，CSM 服务舱的一组姿态控制推进器发生泄漏；约六天后第二组再次泄漏，位于卡纳维拉尔角的备用 CSM-119 做好了可能的救援任务准备，但乘组最终按计划完成了任务。加里奥特主导了约305个乘组工时的太阳观测，使用 Apollo Telescope Mount 的仪器。三次舱外活动在原有遮阳伞之上部署了双杆遮阳罩，修复了速率陀螺组件，并从 ATM 回收了胶片盒。1973年9月25日22:19 UTC 溅落；CSM-117 陈列在克利夫兰的 Glenn Visitor Center。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Saturn IB SA-207 从 LC-39B 发射，1973-07-28 11:11 UTC。",
-      "type": "nominal"
+      "note": "Saturn IB SA-207 从 LC-39B 发射，1973-07-28 11:11 UTC。"
     },
-    {
-      "met": 6,
+    "csm-thruster-leak": {
       "label": "CSM 推进器泄漏",
-      "note": "服务舱RCS四元组第二次泄漏（第一次发生在接近阶段）；救援CSM-119在卡纳维拉尔角已做好准备但未飞行。",
-      "type": "warning"
+      "note": "服务舱RCS四元组第二次泄漏（第一次发生在接近阶段）；救援CSM-119在卡纳维拉尔角已做好准备但未飞行。"
     },
-    {
-      "met": 9,
+    "twin-pole-shield-eva": {
       "label": "出舱：双杆遮阳罩",
-      "note": "乘组在原始遮阳伞上方展开双极盾。",
-      "type": "nominal"
+      "note": "乘组在原始遮阳伞上方展开双极盾。"
     },
-    {
-      "met": 59.46,
+    "splashdown": {
       "label": "溅落",
-      "note": "CSM-117于1973-09-25 22:19 UTC在太平洋溅落。",
-      "type": "nominal"
+      "note": "CSM-117于1973-09-25 22:19 UTC在太平洋溅落。"
     }
-  ]
+  }
 }

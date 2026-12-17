@@ -12,55 +12,39 @@
   "first": "La missione che trasformò un quasi-disastro nel salvataggio più celebre della NASA",
   "dispatch": "Apollo 13 non allunò mai, eppure è la missione che tutti ricordano. Due giorni dopo la partenza, un serbatoio di ossigeno si squarciò e trasformò un volo di routine verso gli altopiani di Fra Mauro in un problema di quattro giorni: tenere in vita tre uomini in un'astronave morente, a quasi quattrocentomila chilometri da casa. A salvarli non fu l'eroismo, ma la preparazione e una sala piena di persone che affrontavano il problema in tempo reale, improvvisando un modo per respirare e un modo per tornare a casa con ciò che era già imbullonato al veicolo. La NASA lo definì un fallimento riuscito. Più vicino al vero è dire che fu il volo a dimostrare che l'agenzia valeva quanto sosteneva di valere.",
   "description": "Apollo 13 era destinata a essere il terzo allunaggio con equipaggio umano, con obiettivo l'altopiano Fra Mauro. A 55 ore e 54 minuti dal lancio, un serbatoio di ossigeno nel Modulo di Servizio si ruppe, disabilitando i sistemi elettrici e di supporto vitale del Modulo di Comando-Servizio. Con l'allunaggio cancellato, l'equipaggio — James Lovell, Jack Swigert e Fred Haise — spense il CSM, si trasferì nel Modulo Lunare Aquarius usandolo come scialuppa di salvataggio, e utilizzò il motore di discesa del LM per un'accensione a Pericynthion+2 ore che li mise su una traiettoria libera di ritorno veloce. Passarono accanto alla Luna a 254 km di altitudine il 1970-04-15 e ammararono in sicurezza nell'Oceano Pacifico meridionale il 1970-04-17. La missione è studiata oggi come modello di improvvisazione ingegneristica disciplinata in tempo reale.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO SATURN V",
-      "note": "Decollo da KSC LC-39A. Il motore centrale dello stadio S-II si spense due minuti prima — i motori esterni compensarono.",
-      "type": "nominal"
+      "note": "Decollo da KSC LC-39A. Il motore centrale dello stadio S-II si spense due minuti prima — i motori esterni compensarono."
     },
-    {
-      "met": 0.117,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Accensione per l'iniezione translunare dell'S-IVB; CSM + LM vengono lanciati su una traiettoria cislunare.",
-      "type": "nominal"
+      "note": "Accensione per l'iniezione translunare dell'S-IVB; CSM + LM vengono lanciati su una traiettoria cislunare."
     },
-    {
-      "met": 1.2,
+    "tcm-1": {
       "label": "MCC-2",
-      "note": "Correzione di rotta di metà percorso che sposta l'astronave dalla traiettoria di ritorno libero verso un approccio a Fra Mauro.",
-      "type": "nominal"
+      "note": "Correzione di rotta di metà percorso che sposta l'astronave dalla traiettoria di ritorno libero verso un approccio a Fra Mauro."
     },
-    {
-      "met": 2.33,
+    "anomaly": {
       "label": "ROTTURA SERBATOIO OSSIGENO #2",
-      "note": "Il comando di mescolamento criogenico del SM innesca un incendio da cortocircuito e la rottura del serbatoio. «Houston, abbiamo avuto un problema.» Energia elettrica e acqua calano; il LM Aquarius diventa la scialuppa di salvataggio.",
-      "type": "warning"
+      "note": "Il comando di mescolamento criogenico del SM innesca un incendio da cortocircuito e la rottura del serbatoio. «Houston, abbiamo avuto un problema.» Energia elettrica e acqua calano; il LM Aquarius diventa la scialuppa di salvataggio."
     },
-    {
-      "met": 2.56,
+    "tcm-2": {
       "label": "ACCENSIONE RITORNO LIBERO",
-      "note": "Accensione di 34 secondi del motore di discesa dell'LM riporta l'astronave su una traiettoria di ritorno libero.",
-      "type": "info"
+      "note": "Accensione di 34 secondi del motore di discesa dell'LM riporta l'astronave su una traiettoria di ritorno libero."
     },
-    {
-      "met": 3.21,
+    "flyby": {
       "label": "SORVOLO LUNARE",
-      "note": "Approccio più vicino a 254 km di altitudine sopra il lato nascosto della Luna — a 400.171 km, la distanza massima raggiunta dall'uomo dalla Terra (record mantenuto 1970–2026, superato da Artemis II ad aprile 2026).",
-      "type": "info"
+      "note": "Approccio più vicino a 254 km di altitudine sopra il lato nascosto della Luna — a 400.171 km, la distanza massima raggiunta dall'uomo dalla Terra (record mantenuto 1970–2026, superato da Artemis II ad aprile 2026)."
     },
-    {
-      "met": 3.31,
+    "tcm-3": {
       "label": "ACCENSIONE PC+2",
-      "note": "L'accensione a 2 ore dopo il pericinzio riduce di dieci ore il tempo di ritorno sulla Terra.",
-      "type": "nominal"
+      "note": "L'accensione a 2 ore dopo il pericinzio riduce di dieci ore il tempo di ritorno sulla Terra."
     },
-    {
-      "met": 5.95,
+    "earth-return": {
       "label": "AMMARAGGIO",
-      "note": "Rientro del CSM e ammaraggio nell'Oceano Pacifico meridionale, recuperato da USS Iwo Jima.",
-      "type": "info"
+      "note": "Rientro del CSM e ammaraggio nell'Oceano Pacifico meridionale, recuperato da USS Iwo Jima."
     }
-  ],
+  },
   "vehicle_stage": "Saturn V S-IVB (terzo stadio)"
 }

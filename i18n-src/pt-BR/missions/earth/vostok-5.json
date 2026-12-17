@@ -10,24 +10,22 @@
   "type": "ÓRBITA TERRESTRE TRIPULADA · REALIZADA",
   "first": "Maior voo orbital terrestre solo — 4 dias 23 horas, 81 órbitas",
   "description": "Voo de 81 órbitas e 4 dias 23 horas de Valery Bykovsky — ainda hoje a maior missão orbital terrestre solo da história. Lançado em 1963-06-14 às 11:59 UTC; voou a segunda metade de sua missão junto com Vostok 6 (Tereshkova, lançada 2 dias depois). A duração planejada de 8 dias foi encurtada devido a preocupações com radiação de uma erupção solar e um lento decaimento orbital. Pousou em 1963-06-19 às 11:06 UTC perto de Karatal após a separação do paraquedas.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Vostok-K a partir de Baikonur, sítio 1, 1963-06-14 11:59 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K a partir de Baikonur, sítio 1, 1963-06-14 11:59 UTC."
     },
-    {
-      "met": 2,
+    "vostok-6-join": {
       "label": "VOSTOK 6 SE JUNTA",
-      "note": "Vostok 6 (Tereshkova) lançado em 1963-06-16 às 09:30 UTC.",
-      "type": "info"
+      "note": "Vostok 6 (Tereshkova) lançado em 1963-06-16 às 09:30 UTC."
     },
-    {
-      "met": 4.965,
+    "closest-approach": {
+      "label": "APROXIMAÇÃO MÁXIMA",
+      "note": "Por volta das 09:40 UTC de 16 de junho de 1963, a Vostok 6 passa a cerca de 5 km da Vostok 5, estimativa feita a olho."
+    },
+    "eject-land": {
       "label": "EJEÇÃO + POUSO",
-      "note": "Pouso perto de Karatal em 1963-06-19 às 11:06 UTC após 81 órbitas.",
-      "type": "nominal"
+      "note": "Pouso perto de Karatal em 1963-06-19 às 11:06 UTC após 81 órbitas."
     }
-  ]
+  }
 }

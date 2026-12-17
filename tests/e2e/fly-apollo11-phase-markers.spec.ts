@@ -98,11 +98,15 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     // are the most reliably on-screen. Asserting "at least one" guards
     // against a projection regression where all markers flag onScreen
     // false; the exact count is camera-framing-dependent and not a
-    // useful pixel-level assertion.
-    const onScreenCount = await page
-      .locator('[data-testid="phase-markers-overlay"]')
-      .getAttribute('data-on-screen-count');
-    expect(Number(onScreenCount)).toBeGreaterThan(0);
+    // useful pixel-level assertion. Polled: the opening camera move can carry every marker off a
+    // landscape phone's short view for a moment (docker-e2e 7d603e7b3e0, landscape 4-of-6: a single
+    // read after load got 0, the retry passed); a projection regression never reaches 1.
+    const overlay = page.locator('[data-testid="phase-markers-overlay"]');
+    await expect
+      .poll(async () => Number(await overlay.getAttribute('data-on-screen-count')), {
+        timeout: 15_000,
+      })
+      .toBeGreaterThan(0);
   });
 
   test('all markers start in the ghosted state at sim-day = dep_day', async ({ page }) => {
@@ -227,8 +231,10 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     // asserting the mission-name (mobile-landscape guard).
     await expandFlyHud(page);
     await expect(page.locator('[data-testid="mission-name"]')).toBeVisible({ timeout: 10_000 });
+    // The same wait as loadApollo11: after the touch PROCEED the departure shot mounts no marker
+    // for ~10 s locally and longer on the CI runner (10 s failed once on main, landscape, 0.9.13).
     await expect(page.locator('[data-testid="phase-markers-overlay"]')).toBeVisible({
-      timeout: 10_000,
+      timeout: 30_000,
     });
     const count = await page
       .locator('[data-testid="phase-markers-overlay"]')
@@ -246,12 +252,22 @@ test.describe('/fly Apollo 11 — phase markers (GH #107 reference)', () => {
     // is rendered inside the label, deeper than the marker's direct
     // dot span).
     const dots = page.locator('[data-testid="phase-marker"] > .dot');
-    const titles = await dots.evaluateAll((els) => els.map((el) => el.getAttribute('title')));
+    // Read in a frame that has markers: on touch the film plays after PROCEED, and the markers
+    // framed when loadApollo11 returned could be off screen a moment later (0 dots on the first
+    // attempt, landscape docker-e2e, 0fcae55d5d6).
+    let titles: (string | null)[] = [];
+    await expect
+      .poll(
+        async () =>
+          (titles = await dots.evaluateAll((els) => els.map((el) => el.getAttribute('title'))))
+            .length,
+        { timeout: 15_000 },
+      )
+      .toBeGreaterThan(0);
     // Every rendered marker (≤ 8 depending on framing) carries its
     // label as hover-only milestone hint for keyboard / mouse-only
     // users. Empty title would mean a marker rendered without its
     // event label resolved — a real defect.
-    expect(titles.length).toBeGreaterThan(0);
     for (const t of titles) {
       expect(t).toBeTruthy();
       expect(t!.length).toBeGreaterThan(0);

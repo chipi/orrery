@@ -6,55 +6,47 @@
   "type": "ORBITANTE · COMPLETATA",
   "first": "Mappa radar più completa di Venere — 98% della superficie con risoluzione ~120 m; primo veicolo spaziale planetario lanciato dallo Space Shuttle",
   "description": "Magellan ha trasformato Venere da un disco indistinto velato di nubi in un pianeta mappato. Lanciata dalla stiva del carico utile dello Shuttle Atlantis il 1989-05-04 — il primo veicolo spaziale planetario a viaggiare su uno Shuttle — la sonda è arrivata su Venere il 1990-08-10 lungo una lunga traiettoria di Tipo IV (1,5 rivoluzioni solari). In tre cicli di mappatura il radar ad apertura sintetica ha ripreso il 98% della superficie di Venere con una risoluzione di ~120 m, rivelando altopiani tessera, corone, cupole a frittella e una superficie giovane, rimodellata dal vulcanismo. La missione si è conclusa il 1994-10-13 con l'Esperimento di Terminazione — un ingresso atmosferico controllato e pianificato di un veicolo spaziale planetario.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "STS-30 / Atlantis da Kennedy LC-39B; IUS dispiegato dalla stiva dello Shuttle.",
-      "type": "nominal"
+      "note": "STS-30 / Atlantis da Kennedy LC-39B; IUS dispiegato dalla stiva dello Shuttle."
     },
-    {
-      "met": 60,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione di rotta.",
-      "type": "nominal"
+      "note": "Prima correzione di rotta."
     },
-    {
-      "met": 455,
-      "label": "TCM-4",
-      "note": "Regolazione finale pre-VOI.",
-      "type": "nominal"
-    },
-    {
-      "met": 463,
-      "label": "VOI",
-      "note": "Accensione del motore a propellente solido, che immette in un'orbita quasi polare di 294 × 8543 km, 85,5°.",
-      "type": "info"
-    },
-    {
-      "met": 950,
-      "label": "CICLO DI MAPPATURA 1 COMPLETATO",
-      "note": "Primo passaggio completo — copertura dell'84% della superficie con risoluzione di ~120 m.",
-      "type": "info"
-    },
-    {
-      "met": 1988,
-      "label": "ESPERIMENTO DI TERMINAZIONE",
-      "note": "1994-10-13. Pericentro abbassato nell'atmosfera — ingresso atmosferico pianificato di una sonda planetaria.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, stadio superiore)",
-  "flight_events": [
-    {
-      "met": 175,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 325,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Ritocco della fase di avvicinamento."
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "Regolazione finale pre-VOI."
+    },
+    "arrival": {
+      "label": "VOI",
+      "note": "Accensione del motore a propellente solido, che immette in un'orbita quasi polare di 294 × 8543 km, 85,5°."
+    },
+    "mapping-cycle-1-complete": {
+      "label": "CICLO DI MAPPATURA 1 COMPLETATO",
+      "note": "Primo passaggio completo — copertura dell'84% della superficie con risoluzione di ~120 m."
+    },
+    "anomaly": {
+      "label": "ESPERIMENTO DI TERMINAZIONE",
+      "note": "1994-10-13. Pericentro abbassato nell'atmosfera — ingresso atmosferico pianificato di una sonda planetaria."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-venusiana",
+      "description": "L'accensione del motore a propellente solido dell'IUS pone Magellan su una traiettoria di Tipo IV — 1,5 rivoluzioni solari prima dell'arrivo su Venere, un profilo insolito a lunga durata dettato dalla modesta energia dell'IUS e dai vincoli della finestra di lancio del manifesto dello Shuttle post-Challenger."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita attorno a Venere",
+      "description": "L'accensione del motore a propellente solido per l'inserimento in orbita attorno a Venere (VOI) ha posto Magellan su un'orbita polare quasi tale, altamente ellittica, di 294 × 8543 km e con un'inclinazione di 85,5°. Nel corso di tre cicli di mappatura e di una fase di aerofrenaggio che ha abbassato l'orbita, il radar ad apertura sintetica di Magellan ha mappato il 98% della superficie di Venere con una risoluzione di circa 120 m: la più completa indagine radar planetaria mai condotta. Ha mappato gli altopiani a tessere, le corone, le cupole a frittella e ha confermato la relativa assenza di crateri da impatto (una superficie giovane, rimodellata dal vulcanismo globale)."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, stadio superiore)"
 }

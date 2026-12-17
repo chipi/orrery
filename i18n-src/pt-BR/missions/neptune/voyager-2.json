@@ -7,46 +7,35 @@
   "first": "Única espaçonave a visitar Urano e Netuno; Grand Tour dos quatro planetas gigantes",
   "dispatch": "A Voyager 2 realizou o tour que talvez nunca mais seja realizado. Lançada dezesseis dias antes de sua gêmea em um arco mais lento e longo, é a única espaçonave a visitar Urano e Netuno — dois mundos que permanecem, décadas depois, conhecidos por nós quase inteiramente pelas poucas horas que ela passou passando velozmente por cada um deles. Ela encontrou um planeta tombado de lado, os ventos mais rápidos do sistema solar e uma lua congelada lançando gêiseres no espaço, e então ela também cruzou para o espaço interestelar, em 2018. Cada plano sério de retornar aos gigantes de gelo ainda se baseia no que esta única espaçonave viu em seu caminho de saída.",
   "description": "A gêmea que seguiu em frente quando os orçamentos apertaram, a Voyager 2 levou o Grand Tour de Júpiter e Saturno até Urano e Netuno — e ainda hoje são as únicas imagens de perto que temos dos gigantes de gelo. Seu encontro com Netuno, em 1989, revelou a Grande Mancha Escura e os gêiseres de Tritão. Hoje as duas Voyagers navegam pelo espaço interestelar com um disco de ouro como cartão de visita da humanidade. A Orrery lista Netuno como destino do catálogo; o caminho real dependeu de várias assistências gravitacionais.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAR",
-      "note": "Titan IIIE levanta Voyager 2 do Cabo Canaveral em uma trajetória Grand-Tour.",
-      "type": "nominal"
+      "note": "Titan IIIE levanta Voyager 2 do Cabo Canaveral em uma trajetória Grand-Tour."
     },
-    {
-      "met": 4388,
-      "label": "MAIOR APROXIMAÇÃO DE NETUNO",
-      "note": "Sobrevôo de Netuno e da grande lua Tritão; último encontro planetário do Grand Tour.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 688,
+    "flyby-1": {
       "label": "Júpiter — assistência gravitacional",
       "description": "Máxima aproximação de 721.670 km em 1979-07-09. Descobre a superfície lisa de gelo de água de Europa e faz as primeiras imagens detalhadas dos terrenos claros e escuros de Ganimedes; confirma as observações vulcânicas de Io feitas pela Voyager 1. A gravidade de Júpiter curva a trajetória rumo a Saturno, alcançado 26 meses depois — a primeira das três assistências planetárias da missão."
     },
-    {
-      "met": 1467,
+    "flyby-2": {
       "label": "Saturno — assistência gravitacional",
       "description": "Máxima aproximação de 101.000 km em 1981-08-26. Envia as imagens mais detalhadas dos anéis de Saturno obtidas até então (raios, anel F entrançado) e revela a estrutura geral da rotação caótica de Hipérion. A geometria do encontro teve de passar pelo estreito corredor entre Urano e o extremo sul da eclíptica — o único caminho que mantinha ao alcance os dois gigantes de gelo."
     },
-    {
-      "met": 3079,
+    "flyby-3": {
       "label": "Urano — assistência gravitacional",
       "description": "Máxima aproximação de 81.500 km em 1986-01-24 — a única visita de uma nave a Urano até hoje. Revela a inclinação axial extrema do planeta, de 98°, 10 novas luas e um campo magnético inclinado. A Voyager 2 cruza o plano dos anéis a 14,5 km/s; o efeito estilingue então precisa curvar a trajetória cerca de 50° para chegar a Netuno três anos depois."
     },
-    {
-      "met": 4387.7682,
+    "flyby-4": {
+      "label": "MAIOR APROXIMAÇÃO DE NETUNO",
+      "note": "Sobrevôo de Netuno e da grande lua Tritão; último encontro planetário do Grand Tour."
+    },
+    "flyby-5": {
       "label": "Tritão — sobrevoo",
       "description": "1989-08-25, cerca de cinco horas depois de Netuno, a cerca de 40.000 km da maior lua de Netuno. Tritão tinha a menor temperatura de superfície de qualquer corpo natural observado pela Voyager, -235 °C, uma superfície jovem e gêiseres ativos lançando material para o céu."
     },
-    {
-      "met": 15051.896,
+    "milestone": {
       "label": "Heliopausa — rumo ao espaço interestelar",
       "description": "2018-11-05. A Voyager 2 cruzou a borda externa da heliosfera, o segundo objeto feito pelo ser humano a alcançar o espaço entre as estrelas."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

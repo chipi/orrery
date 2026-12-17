@@ -6,58 +6,51 @@
   "type": "ORBITORE · ATTIVA",
   "first": "Mappe lunari ad alta risoluzione mai realizzate",
   "description": "In orbita attorno alla Luna dal 2009 a un'altitudine lunare media di 50 km, la camera a campo stretto di LRO riprende immagini a 50 cm/pixel — abbastanza nitide da mostrare gli stadi di discesa dell'Apollo, le tracce dei rover e i sentieri degli astronauti ancora conservati nella regolite. Ha ritrovato Lunokhod 1 trentanove anni dopo che il rover aveva smesso di trasmettere. Ha individuato oltre 200 siti di atterraggio candidati per Artemis. I depositi di ghiaccio d'acqua al polo sud lunare, che motivano ogni moderno programma lunare, sono stati quantificati dagli strumenti di LRO. Una missione esplorativa che è diventata il fondamento della moderna era lunare.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 401 da Cape Canaveral SLC-41 (con l'impattore LCROSS come carico secondario).",
-      "type": "nominal"
+      "note": "Atlas V 401 da Cape Canaveral SLC-41 (con l'impattore LCROSS come carico secondario)."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Inserimento nell'orbita lunare 23-06-2009.",
-      "type": "nominal"
-    },
-    {
-      "met": 90,
-      "label": "MISSIONE PRINCIPALE",
-      "note": "Inizia la fase esplorativa di un anno (programma NASA).",
-      "type": "info"
-    },
-    {
-      "met": 455,
-      "label": "SCIENZA ESTESA",
-      "note": "Missione estesa alla fase scientifica pluriennale nell'ambito di NASA SMD.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 1,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Prima correzione di traiettoria dopo l'immissione translunare."
     },
-    {
-      "met": 1.04,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 1.78,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 2.52,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Affinamento della fase di avvicinamento."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — ultima prima dell'inserimento in orbita lunare",
       "description": "Puntamento finale di avvicinamento prima dell'inserimento in orbita lunare."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Inserimento nell'orbita lunare 23-06-2009."
+    },
+    "prime-mission": {
+      "label": "MISSIONE PRINCIPALE",
+      "note": "Inizia la fase esplorativa di un anno (programma NASA)."
+    },
+    "extended-science": {
+      "label": "SCIENZA ESTESA",
+      "note": "Missione estesa alla fase scientifica pluriennale nell'ambito di NASA SMD."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione translunare",
+      "description": "L'accensione dello stadio superiore Centaur pone LRO su una traiettoria di crociera translunare di 4 giorni."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita lunare",
+      "description": "2009-06-23. Una serie di 4 accensioni nell'arco di 4 giorni ha catturato LRO in un'orbita polare di mappatura di 30 × 216 km. Le immagini della LROC NAC, con una risoluzione di 0,5 m/pixel, ancora operative 17 anni dopo, hanno fornito la prima vera mappa lunare globale ad alta risoluzione e hanno localizzato ogni sito di allunaggio Apollo con una precisione di pochi metri."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)"
 }

@@ -7,36 +7,27 @@
   "first": "Primer sobrevuelo de Plutón y sus lunas; imágenes más nítidas de un mundo del cinturón de Kuiper",
   "dispatch": "New Horizons tuvo exactamente una oportunidad y la aprovechó. No había órbita ni forma de reducir la velocidad — nueve años y medio de viaje, el lanzamiento desde la Tierra más rápido registrado, todo convergiendo en unas pocas horas en Plutón, ejecutado por una máquina tan lejos que cada comando tardaba horas en llegar. Clavó el sobrevuelo el 14 de julio de 2015 y derribó la expectativa de un mundo muerto: Plutón resultó tener montañas de hielo de agua, un vasto glaciar en forma de corazón de nitrógeno congelado aún agitándose lentamente, y una superficie joven y activa que nadie pensó que un cuerpo tan pequeño y frío pudiera mantener. Luego voló hacia Arrokoth, 1600 millones de kilómetros más allá de Plutón — el mundo más distante jamás visto de cerca — y sigue en marcha.",
   "description": "Una carrera de nueve años y medio tras el lanzamiento más rápido hasta la fecha, New Horizons comprimió décadas de anticipación en un único día de julio de 2015: un mundo transformado de un borrón pixelado en montañas de hielo de agua y glaciares de nitrógeno en Tombaugh Regio, la región con forma de corazón de Plutón. La sonda sobrevoló después Arrokoth, vinculando la misión al sistema solar primordial.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "El Atlas V 551 abandona la Tierra en una trayectoria hacia Plutón con asistencia gravitatoria de Júpiter.",
-      "type": "nominal"
+      "note": "El Atlas V 551 abandona la Tierra en una trayectoria hacia Plutón con asistencia gravitatoria de Júpiter."
     },
-    {
-      "met": 3463,
-      "label": "SOBREVUEL DE PLUTÓN",
-      "note": "Máximo acercamiento a Plutón; imágenes y datos de plasma a alta tasa de transmisión inundan la Tierra.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "STAR 48B (tercera etapa)",
-  "flight_events": [
-    {
-      "met": 405,
+    "flyby-1": {
       "label": "Júpiter — asistencia gravitatoria",
       "description": "Máximo acercamiento de 2,3 millones de km a Júpiter el 2007-02-28. El encuentro sirvió para probar los instrumentos y ganar unos 4 km/s de velocidad heliocéntrica, lo que acortó el crucero a Plutón en unos tres años. Ciencia extra: cartografía atmosférica detallada, el vulcanismo de Ío y las primeras imágenes de la Pequeña Mancha Roja, nunca observada hasta entonces."
     },
-    {
-      "met": 3140.2944,
+    "milestone": {
       "label": "Cruzando la órbita de Neptuno",
       "description": "2014-08-26, 02:04 UTC (10:04 pm EDT del 25 de agosto). New Horizons cruzó la órbita de Neptuno unos 25 años después de la máxima aproximación de la Voyager 2 al planeta el 1989-08-25, el mismo día del calendario en hora del este de EE. UU."
     },
-    {
-      "met": 4730,
+    "flyby-2": {
+      "label": "SOBREVUEL DE PLUTÓN",
+      "note": "Máximo acercamiento a Plutón; imágenes y datos de plasma a alta tasa de transmisión inundan la Tierra."
+    },
+    "flyby-3": {
       "label": "Arrokoth (2014 MU69) — sobrevuelo en el cinturón de Kuiper",
       "description": "Máximo acercamiento de 3538 km a Arrokoth el 2019-01-01: el sobrevuelo más lejano intentado hasta entonces (43 au del Sol). Su estructura de binaria de contacto, dos lóbulos casi esféricos unidos por un cuello estrecho, respaldó los modelos de acreción suave en la formación de planetesimales del Sistema Solar primitivo. El objetivo lo encontró el telescopio espacial Hubble en 2014, precisamente para dar a New Horizons un destino después de Plutón."
     }
-  ]
+  },
+  "vehicle_stage": "STAR 48B (tercera etapa)"
 }

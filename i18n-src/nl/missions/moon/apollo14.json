@@ -12,83 +12,62 @@
   "type": "BEMANDE LANDER · GEVLOGEN",
   "first": "Derde maanlanding — het verloren doel van Apollo 13 bereikt; Shepards golfslagen",
   "description": "De derde bemande maanlanding en de tweede vlucht van Alan Shepard — waarmee hij zowel de eerste Amerikaan in de ruimte (Freedom 7, 1961) als de vijfde mens op de Maan werd, en op zijn 47e de oudste maanwandelaar. Apollo 14 was de herstelmissie na de afgebroken landing van Apollo 13 en nam het beoogde doel van Apollo 13 over, het Fra Mauro-hoogland. Shepard en Mitchell zetten ALSEP uit, voerden twee EVA's uit van samen 9 u 23 min, en trokken de modulaire uitrustingskar (MET, een karretje in riksja-stijl — de LRV was nog één missie verwijderd) richting de Cone-krater, al bleven ze ongeveer 30 m van de rand steken vanwege navigatie-onzekerheid in het kraterrijke terrein. In de laatste minuten van EVA-2 improviseerde Shepard een ijzer-6-golfclubkop op een handvat voor monsterverzameling en sloeg twee golfballen ‘miles and miles and miles’ ver (één werd later aan de hand van beelden geanalyseerd op ongeveer 22 m en ongeveer 37 m). Stuart Roosa nam in Kitty Hawk boomzaden mee die de ‘Moon Trees’ werden, verspreid over de VS geplant. 42 kg monsters teruggebracht.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn V (AS-509) vanaf Kennedy Space Center LC-39A, 1971-01-31 21:03 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-509) vanaf Kennedy Space Center LC-39A, 1971-01-31 21:03 UTC."
     },
-    {
-      "met": 0.103,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunar injection. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Trans-lunar injection. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 0.25,
+    "csm-lm-docking": {
       "label": "KOPPELING CSM-LM",
-      "note": "Zes dockingpogingen (de eerste vijf mislukten) voordat Kitty Hawk Antares zachtkoppelde — anomalie in dockinggrendels; rootcause werd nooit op aarde gereproduceerd.",
-      "type": "warning"
+      "note": "Zes dockingpogingen (de eerste vijf mislukten) voordat Kitty Hawk Antares zachtkoppelde — anomalie in dockinggrendels; rootcause werd nooit op aarde gereproduceerd."
     },
-    {
-      "met": 3.414,
-      "label": "LOI",
-      "note": "Maanbaaninsertie. SPS ∆v ~0,88 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.511,
-      "label": "NEERKOMST",
-      "note": "Antares landet op Fra Mauro Highlands 1971-02-05 09:18 UTC — binnen 53 m van het doelwit ondanks een abort-programmafout in de LM-computer die het team in real-time patched.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "EVA-1",
-      "note": "Shepard + Mitchell zetten ALSEP uit + eerste maangeologieverkenning op deze missie.",
-      "type": "info"
-    },
-    {
-      "met": 5.4,
-      "label": "CONE CRATER + GOLF",
-      "note": "EVA-2: verkenning naar de Cone-krater (kwam ~30 m onder de rand). Slotminuten — Shepard slaat twee golfballen met een geïmproviseerde club.",
-      "type": "info"
-    },
-    {
-      "met": 5.907,
-      "label": "OPSTIJGING",
-      "note": "Antares stijgt op na 33 u 31 m op het oppervlak. 42 kg monsters teruggebracht.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.192,
-      "label": "TEI",
-      "note": "Trans-Earth injection. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.001,
-      "label": "WATERLANDING",
-      "note": "CM waterlanding in de zuidelijke Stille Oceaan 1971-02-09 21:05 UTC. Bergingsoperatie door USS New Orleans. Laatste Apollo-quarantaine.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.275,
+    "tcm-1": {
       "label": "MCC-2 — koerscorrectie",
-      "description": "Brandstap van de SPS bij GET 30:36:08 (1971-02-02 03:39 UTC), 10,1 seconden, die het ruimtevaartuig op de hybride baan richting Fra Mauro bracht."
+      "description": "Ontsteking van de SPS bij GET 30:36:08 (1971-02-02 03:39 UTC), 10,1 seconden, die het ruimtevaartuig op de hybride baan richting Fra Mauro bracht."
     },
-    {
-      "met": 3.207,
+    "tcm-2": {
       "label": "MCC-4 — koerscorrectie",
-      "description": "Een brandstap met minimale impuls van 0,65 seconde bij GET 76:58:12 (1971-02-04 02:01 UTC), ongeveer 5 uur voor de intrede in de maanbaan."
+      "description": "Een ontsteking met minimale impuls van 0,65 seconde bij GET 76:58:12 (1971-02-04 02:01 UTC), ongeveer 5 uur voor de intrede in de maanbaan."
     },
-    {
-      "met": 6.899,
+    "loi": {
+      "label": "LOI",
+      "note": "Maanbaaninsertie. SPS ∆v ~0,88 km/s."
+    },
+    "touchdown": {
+      "label": "NEERKOMST",
+      "note": "Antares landet op Fra Mauro Highlands 1971-02-05 09:18 UTC — binnen 53 m van het doelwit ondanks een abort-programmafout in de LM-computer die het team in real-time patched."
+    },
+    "eva-1": {
+      "label": "EVA-1",
+      "note": "Shepard + Mitchell zetten ALSEP uit + eerste maangeologieverkenning op deze missie."
+    },
+    "cone-crater-golf": {
+      "label": "CONE CRATER + GOLF",
+      "note": "EVA-2: verkenning naar de Cone-krater (kwam ~30 m onder de rand). Slotminuten — Shepard slaat twee golfballen met een geïmproviseerde club."
+    },
+    "ascent": {
+      "label": "OPSTIJGING",
+      "note": "Antares stijgt op na 33 u 31 m op het oppervlak. 42 kg monsters teruggebracht."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-Earth injection. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-3": {
       "label": "MCC-5 — koerscorrectie op de terugweg",
       "description": "Een correctie van 3,0 seconden bij GET 165:34:57 (1971-02-07 18:37 UTC) stelt het terugkeertraject bij; MCC-5 is de aanduiding in de AFJ (dag 7, deel 1)."
+    },
+    "earth-return": {
+      "label": "WATERLANDING",
+      "note": "CM waterlanding in de zuidelijke Stille Oceaan 1971-02-09 21:05 UTC. Bergingsoperatie door USS New Orleans. Laatste Apollo-quarantaine."
+    },
+    "descent-start": {
+      "label": "LM Antares-afdaling onder motorvermogen",
+      "description": "1971-02-05 09:05 UTC, GET 108:02:27. Een afdalingsontsteking van 764,6 seconden eindigt om GET 108:15:09 (1971-02-05 09:18 UTC) boven de Fra Mauro-formatie."
     }
-  ]
+  }
 }

@@ -6,37 +6,27 @@
   "type": "OBSERVATÓRIO DE RAIOS X",
   "first": "Nas palavras da ESA, o maior satélite científico já construído na Europa",
   "description": "XMM, o observatório de raios X da ESA, deixou Kourou no voo 504 do Ariane 5 em 10 de dezembro de 1999 às 14:32 UTC. Vinte e nove minutos depois o foguete o soltou a 826 km de altitude, em uma elipse que chegava a quase 114.000 km. Seus próprios propulsores elevaram então o ponto baixo da órbita, e em 16 de dezembro ele estava em sua órbita de trabalho: 7.000 por 114.000 km, inclinada 40 graus, uma volta a cada 48 horas. Seus instrumentos foram ligados um após o outro a partir de 4 de janeiro de 2000, e de 19 a 24 de janeiro suas três câmeras EPIC fizeram as primeiras vistas do céu. Em fevereiro a ESA mostrou as primeiras imagens e o rebatizou XMM-Newton, em homenagem a Isaac Newton, que, nas palavras da ESA, inventou a espectroscopia. Suas operações estão aprovadas até o fim de 2026, com uma extensão indicativa até 2029.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Ariane 5 voo 504 de Kourou, 10 de dezembro de 1999, 14:32 UTC.",
-      "type": "nominal"
+      "note": "Ariane 5 voo 504 de Kourou, 10 de dezembro de 1999, 14:32 UTC."
     },
-    {
-      "met": 0.0201,
+    "separation": {
       "label": "XMM SE SEPARA",
-      "note": "Vinte e nove minutos após a decolagem, a 826 km de altitude.",
-      "type": "nominal"
+      "note": "Vinte e nove minutos após a decolagem, a 826 km de altitude."
     },
-    {
-      "met": 1.9,
+    "phasing-1": {
       "label": "ELEVAÇÃO DO PERIGEU",
-      "note": "Queimas na primeira órbita de 53 e 98 min elevam o perigeu a 4.900 km.",
-      "type": "nominal"
+      "note": "Queimas na primeira órbita de 53 e 98 min elevam o perigeu a 4.900 km."
     },
-    {
-      "met": 6,
+    "phasing-2": {
       "label": "ÓRBITA DE TRABALHO",
-      "note": "16 de dezembro: 7.000 por 114.000 km, 48 h.",
-      "type": "nominal"
+      "note": "16 de dezembro: 7.000 por 114.000 km, 48 h."
     },
-    {
-      "met": 40,
+    "phasing-3": {
       "label": "PRIMEIRAS VISTAS DA EPIC",
-      "note": "19 de janeiro de 2000: as câmeras EPIC começam suas primeiras vistas.",
-      "type": "nominal"
+      "note": "19 de janeiro de 2000: as câmeras EPIC começam suas primeiras vistas."
     }
-  ],
+  },
   "vehicle_stage": "estágio superior do Ariane 5 (EPS)"
 }

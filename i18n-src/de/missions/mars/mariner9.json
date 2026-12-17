@@ -6,43 +6,39 @@
   "type": "ORBITER · GEFLOGEN",
   "first": "Erstes Raumschiff, das einen anderen Planeten umkreist",
   "description": "Mariner 9 machte jeden Orbiter möglich, der danach folgte. Nach einem 15-minütigen MOI-Bremsmanöver in die Marsumlaufbahn am 1971-11-14 war der Planet darunter unkenntlich — ein globaler Staubsturm hatte alles verborgen, außer den vier Gipfeln der Tharsis-Vulkane. JPL wartete ab. Im Laufe des Januar 1972 legte sich der Staub und Mariner 9 sendete 7.329 Bilder zurück, die ~85% der Marsoberfläche abdeckten und Olympus Mons (den größten Vulkan des Sonnensystems), Valles Marineris (das Canyonsystem, das seinen Namen trägt), ausgetrocknete Flusskanäle, die auf eine antike flüssige Ära hindeuten, und die ersten Nahaufnahmen von Phobos und Deimos offenbarten. Die Mission endete am 1972-10-27, als das Lagekontrollgas aufgebraucht war; das Raumschiff sollte jahrzehntelang im Orbit bleiben; ob es inzwischen verglüht ist, ist unbekannt.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas SLV-3C / Centaur von Cape Canaveral LC-36B.",
-      "type": "nominal"
+      "note": "Atlas SLV-3C / Centaur von Cape Canaveral LC-36B."
     },
-    {
-      "met": 5,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Erste Kurskorrektur im Flug.",
-      "type": "nominal"
+      "note": "Erste Kurskorrektur im Flug."
     },
-    {
-      "met": 98,
+    "tcm-2": {
       "label": "TCM-2",
-      "note": "Annäherungstrimmung zielt auf das MOI-Periapsis.",
-      "type": "nominal"
+      "note": "Annäherungstrimmung zielt auf das MOI-Periapsis."
     },
-    {
-      "met": 168,
+    "arrival": {
       "label": "MOI",
-      "note": "15-minütiges Bremsmanöver des flüssigtreibstoffbetriebenen Haupttriebwerks setzt Mariner 9 in eine 1398 × 17.917 km, 64,4°-Umlaufbahn — erste Umlaufbahn um einen anderen Planeten.",
-      "type": "info"
+      "note": "15-minütiges Bremsmanöver des flüssigtreibstoffbetriebenen Haupttriebwerks setzt Mariner 9 in eine 1398 × 17.917 km, 64,4°-Umlaufbahn — erste Umlaufbahn um einen anderen Planeten."
     },
-    {
-      "met": 200.092,
+    "dust-clears": {
       "label": "STAUB KLÄRT AUF",
-      "note": "Globaler Sturm klingt ab; Bildgebung beginnt.",
-      "type": "info"
+      "note": "Globaler Sturm klingt ab; Bildgebung beginnt."
     },
-    {
-      "met": 516,
+    "anomaly": {
       "label": "MISSIONSENDE",
-      "note": "1972-10-27. Lagekontrollgas aufgebraucht.",
-      "type": "warning"
+      "note": "1972-10-27. Lagekontrollgas aufgebraucht."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-Injektion",
+      "description": "Die Zündung der Centaur-D-1A-Oberstufe bringt Mariner 9 auf eine 167 Tage währende Transferbahn vom Typ I zum Mars."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken in die Marsumlaufbahn — erstmals überhaupt",
+      "description": "Eine 15-minütige Zündung ihres flüssigkeitsgetriebenen Haupttriebwerks um 00:18 UT am 14.11.1971 brachte Mariner 9 auf eine Umlaufbahn von 1398 × 17.917 km mit 64,4° Inklination – das erste Raumfahrzeug einer beliebigen Nation, das einen anderen Planeten umkreiste, und damit 13 Tage vor der sowjetischen Sonde Mars 2. Der Staub legte sich bis Januar; in den folgenden 11 Monaten übermittelte Mariner 9 7.329 Aufnahmen, die etwa 85 % der Marsoberfläche abdeckten, und entdeckte dabei Olympus Mons (den größten Vulkan des Sonnensystems), die Valles Marineris (das nach ihm benannte Canyonsystem) sowie die ersten Nahaufnahmen von Phobos und Deimos."
     }
-  ],
+  },
   "vehicle_stage": "Centaur-D-1A-Oberstufe"
 }

@@ -1,0 +1,372 @@
+[
+  {
+    "rel": "missions/saturn/cassini.json",
+    "at": "events.flyby-4.description",
+    "term": "trajectory",
+    "decision": "keep",
+    "why": "trajectory omitted naturally (гравитация добавляет скорость)"
+  },
+  {
+    "rel": "missions/didymos/hera.json",
+    "at": "events.arrival.label",
+    "term": "rendezvous",
+    "decision": "change",
+    "find": "Встреча",
+    "replace": "Сближение",
+    "why": "binding сближение"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.arrival-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "химическое включение",
+    "replace": "химическое включение двигателя",
+    "why": "engine firing needs двигателя"
+  },
+  {
+    "rel": "missions/mars/curiosity.json",
+    "at": "events.tcm-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Уточняющее включение",
+    "replace": "Уточняющее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/insight.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "последнее включение",
+    "replace": "последнее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/mangalyaan.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "последнее включение",
+    "replace": "последнее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/maven.json",
+    "at": "events.tcm-6.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "последнее включение",
+    "replace": "последнее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/mmx.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "корректирующее включение",
+    "replace": "корректирующее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/perseverance.json",
+    "at": "events.tcm-5.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "последнее включение",
+    "replace": "последнее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "корректирующее включение",
+    "replace": "корректирующее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tcm-4.label",
+    "term": "burn",
+    "decision": "change",
+    "find": "последнее включение",
+    "replace": "последнее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/mercury/mariner10.json",
+    "at": "events.tcm-3.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "включение 17,8",
+    "replace": "включение двигателя на 17,8",
+    "why": "\"на\" forced by the noun phrase"
+  },
+  {
+    "rel": "missions/moon/apollo17.json",
+    "at": "events.tei.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Включение SPS",
+    "replace": "Включение двигателя SPS",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "включение в перигее",
+    "replace": "включение двигателя в перигее",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-1.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Первое включение",
+    "replace": "Первое включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Второе включение",
+    "replace": "Второе включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-3.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Третье включение",
+    "replace": "Третье включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/chandrayaan3.json",
+    "at": "events.phasing-4.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Последнее включение",
+    "replace": "Последнее включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/change1.json",
+    "at": "events.edl-or-oi-2.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "тормозное включение",
+    "replace": "тормозное включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/change1.json",
+    "at": "events.edl-or-oi-3.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "10-минутное включение",
+    "replace": "10-минутное включение двигателя",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/luna17.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Включение разгонного",
+    "replace": "Включение двигателя разгонного",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/luna17.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/luna24.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "burn",
+    "decision": "change",
+    "find": "Включение разгонного",
+    "replace": "Включение двигателя разгонного",
+    "why": "binding form"
+  },
+  {
+    "rel": "missions/moon/luna24.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/lunar-prospector.json",
+    "at": "events.tcm-1.description",
+    "term": "burn",
+    "decision": "keep",
+    "why": "stem gap: включения осевых и тангенциальных двигателей"
+  },
+  {
+    "rel": "missions/bennu/osiris-rex.json",
+    "at": "events.tli-or-tmi-1.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/insight.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/mariner4.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/mariner9.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/mars-express.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/mars3.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/maven.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/opportunity.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/phoenix.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/spirit.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/tianwen1.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/mars/viking1.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/change5.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/change6.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/lro.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/luna9.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/moon/slim.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/sun/solar-orbiter.json",
+    "at": "events.tli-or-tmi.description",
+    "term": "stage",
+    "decision": "keep",
+    "why": "variant: разгонный блок (upper stage)"
+  },
+  {
+    "rel": "missions/ceres/dawn.json",
+    "at": "events.tli-or-tmi.label",
+    "term": "thrust",
+    "decision": "change",
+    "find": "ионная спираль",
+    "replace": "спираль на ионной тяге",
+    "why": "ion thrust was dropped; binding тяга"
+  },
+  {
+    "rel": "missions/psyche/psyche-mission.json",
+    "at": "events.tli-or-tmi-1.description",
+    "term": "thrust",
+    "decision": "change",
+    "find": "маломощное ускорение",
+    "replace": "ускорение малой тягой",
+    "why": "low-thrust -> тяга"
+  },
+  {
+    "rel": "missions/mars/escapade.json",
+    "at": "events.flyby-2.description",
+    "term": "flyby",
+    "decision": "change",
+    "find": "Гравитационный манёвр у Земли",
+    "replace": "Пролёт у Земли",
+    "why": "flyby binding пролёт; English says flyby"
+  }
+]

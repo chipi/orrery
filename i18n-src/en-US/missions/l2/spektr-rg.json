@@ -6,49 +6,49 @@
   "type": "X-RAY SKY SURVEY · ACTIVE",
   "first": "In MPE's words, the largest X-ray catalogue ever published: about 900,000 sources from half the sky in eROSITA's first survey",
   "description": "Spektr-RG, Russia's X-ray observatory built with Germany, left Baikonur on a Proton-M on 13 July 2019 at 12:30:57 UTC. The rocket's Blok DM-03 upper stage fired twice, a quarter of an hour after liftoff and again an hour and a half later, and released the observatory about two hours after launch on its way to the Sun–Earth L2 point, about 1.5 million km beyond the Earth on the side away from the Sun. It carried two X-ray telescopes, Germany's eROSITA and Russia's ART-XC. Two small course corrections followed, 13.59 m/s on 22 July and 3.49 m/s on 6 August; a third, planned for about day 40, was not needed. On 21 October, day 100, ground control reported Spektr-RG in its large halo orbit round L2. From eROSITA's first all-sky survey, made between December 2019 and June 2020, the German team published what MPE calls the largest X-ray catalogue ever: about 900,000 sources in its half of the sky. On 26 February 2022, after Russia's invasion of Ukraine and a recommendation to freeze co-operation with Russia, eROSITA was put into safe mode; ART-XC kept working.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-1": {
       "label": "LAUNCH",
       "note": "Proton-M / Blok DM-03 from Site 81, Baikonur, 13 July 2019, 12:30:57 UTC.",
-      "type": "nominal"
+      "title": "Launch from Baikonur",
+      "description": "13 July 2019 at 12:30:57 UTC, Proton-M with a Blok DM-03 upper stage from Site 81."
     },
-    {
-      "met": 0.01093,
+    "launch-2": {
       "label": "UPPER STAGE, FIRST BURN",
       "note": "3 min 11 s from 15 min 44 s after liftoff.",
-      "type": "nominal"
+      "title": "Upper stage, first burn",
+      "description": "The Blok DM-03 fired for 3 min 11 s from 15 min 44 s after liftoff."
     },
-    {
-      "met": 0.06736,
+    "launch-3": {
       "label": "UPPER STAGE, SECOND BURN",
       "note": "9 min 27 s from 1 h 37 min after liftoff, toward L2.",
-      "type": "nominal"
+      "title": "Upper stage, second burn",
+      "description": "A burn of 9 min 27 s from 1 h 37 min after liftoff, toward L2."
     },
-    {
-      "met": 0.0827,
+    "separation": {
       "label": "SPEKTR-RG SEPARATES",
       "note": "At 14:30 UTC, about two hours after liftoff.",
-      "type": "nominal"
+      "title": "Spektr-RG separates",
+      "description": "Released at 17:30 Moscow time (14:30 UTC), about two hours after liftoff."
     },
-    {
-      "met": 9,
+    "tcm-1": {
       "label": "COURSE CORRECTION 1",
       "note": "22 July: 13.59 m/s.",
-      "type": "nominal"
+      "title": "Course correction 1",
+      "description": "22 July: 13.59 m/s (time of day not published)."
     },
-    {
-      "met": 24,
+    "tcm-2": {
       "label": "COURSE CORRECTION 2",
       "note": "6 August: 3.49 m/s.",
-      "type": "nominal"
+      "title": "Course correction 2",
+      "description": "6 August: 3.49 m/s (time of day not published)."
     },
-    {
-      "met": 100,
+    "edl-or-oi": {
       "label": "IN ORBIT ROUND L2",
       "note": "21 October, day 100; the correction planned for about day 40 was not needed.",
-      "type": "nominal"
+      "title": "In orbit round L2",
+      "description": "On 21 October, day 100, ground control reported Spektr-RG in its halo orbit round L2; the third correction, planned for about day 40, had not been needed."
     }
-  ],
+  },
   "vehicle_stage": "Blok DM-03 upper stage"
 }

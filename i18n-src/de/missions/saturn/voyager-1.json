@@ -7,55 +7,39 @@
   "first": "Das entfernteste von Menschen geschaffene Objekt — derzeit ~170 AE von der Sonne im interstellaren Raum entfernt",
   "dispatch": "Voyager 1 ist das am weitesten entfernte Objekt, das die Menschheit je erschaffen hat. Ein enger Vorbeiflug an Saturns Riesenmond Titan — gewählt wegen der Wissenschaft — führte die Sonde unter Saturns Südpol hindurch, wo Saturns Schwerkraft ihre Flugbahn nach oben und aus der Ebene der Planeten heraus bog und sie auf den Rand des Sonnensystems ausrichtete, und seitdem steigt sie. Unterwegs entdeckte sie aktive Vulkane auf Io — die ersten Vulkane außerhalb der Erde — und 1990 wandte sie sich um, um den Pale Blue Dot zu fotografieren. 2012 wurde sie die erste Maschine, die in den interstellaren Raum eintrat. Sie sendet immer noch, mit schwächer werdendem Kernstrom, aus mehr als dem Hundertfachen der Entfernung zwischen Erde und Sonne.",
   "description": "16 Tage nach Voyager 2 gestartet, flog Voyager 1 schneller und erreichte zuerst den Jupiter (1979) und zuerst den Saturn (1980). Der Kurs auf Titan führte die Sonde unter Saturns Südpol hindurch, wo Saturns Schwerkraft die Flugbahn nach oben aus der Ekliptikebene bog; das beendete die Planetentour, aber sandte sie hinaus in Richtung Heliopause — die sie am 2012-08-25 überquerte, das erste von Menschen geschaffene Objekt, das den interstellaren Raum betrat. Aus einer heliozentrischen Entfernung von ~6 Milliarden km nahm sie das Porträt des Sonnensystems aus 60 Aufnahmen auf, zu dem der Pale Blue Dot gehört (1990-02-14); über dieses eine Bild der Erde schrieb Carl Sagan. Beide Voyager tragen die Golden Record als Visitenkarte der Menschheit.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Titan IIIE / Centaur hebt Voyager 1 von Cape Canaveral ab.",
-      "type": "nominal"
+      "note": "Titan IIIE / Centaur hebt Voyager 1 von Cape Canaveral ab."
     },
-    {
-      "met": 546.5035,
+    "flyby-1": {
       "label": "NÄCHSTE ANNÄHERUNG AN JUPITER",
-      "note": "Vorbeiflug in ~349.000 km Entfernung; Io-Vulkanismus entdeckt, Europa fotografiert.",
-      "type": "nominal"
+      "note": "Vorbeiflug in ~349.000 km Entfernung; Io-Vulkanismus entdeckt, Europa fotografiert."
     },
-    {
-      "met": 549,
+    "io-erupting": {
       "label": "IO BRICHT AUS",
-      "note": "Eine Navigationsaufnahme drei Tage nach Jupiter zeigt eine etwa 300 km hohe Fontäne über Ios Rand; Linda Morabito entdeckte sie am nächsten Tag. Der erste aktive Vulkan, der außerhalb der Erde gesehen wurde.",
-      "type": "nominal"
+      "note": "Eine Navigationsaufnahme drei Tage nach Jupiter zeigt eine etwa 300 km hohe Fontäne über Ios Rand; Linda Morabito entdeckte sie am nächsten Tag. Der erste aktive Vulkan, der außerhalb der Erde gesehen wurde."
     },
-    {
-      "met": 1164.237,
+    "flyby-2": {
       "label": "NÄCHSTE ANNÄHERUNG AN TITAN",
-      "note": "6490 km vom Titan-Mittelpunkt, 18 Stunden vor Saturn; dichter Dunst verbirgt die Oberfläche.",
-      "type": "nominal"
+      "note": "6490 km vom Titan-Mittelpunkt, 18 Stunden vor Saturn; dichter Dunst verbirgt die Oberfläche."
     },
-    {
-      "met": 1164.99,
+    "flyby-3": {
       "label": "NÄCHSTE ANNÄHERUNG AN SATURN",
-      "note": "Der Kurs auf Titan führte die Sonde unter Saturns Südpol hindurch; Saturns Schwerkraft bog die Bahn nach Norden aus der Ekliptikebene, kein Planet mehr voraus.",
-      "type": "nominal"
+      "note": "Der Kurs auf Titan führte die Sonde unter Saturns Südpol hindurch; Saturns Schwerkraft bog die Bahn nach Norden aus der Ekliptikebene, kein Planet mehr voraus."
     },
-    {
-      "met": 4545,
+    "milestone-1": {
       "label": "PALE BLUE DOT",
-      "note": "Rückblick aus rund 6 Milliarden km: die Erde kleiner als ein Pixel, in einem Band gestreuten Sonnenlichts. Die letzten Bilder, die Voyager 1 aufnahm.",
-      "type": "nominal"
+      "note": "Rückblick aus rund 6 Milliarden km: die Erde kleiner als ein Pixel, in einem Band gestreuten Sonnenlichts. Die letzten Bilder, die Voyager 1 aufnahm."
     },
-    {
-      "met": 12773,
+    "milestone-2": {
       "label": "HELIOPAUSE",
-      "note": "Bei rund 121 AE verlässt sie die Blase des Sonnenwinds: das erste von Menschen gebaute Objekt im interstellaren Raum.",
-      "type": "nominal"
+      "note": "Bei rund 121 AE verlässt sie die Blase des Sonnenwinds: das erste von Menschen gebaute Objekt im interstellaren Raum."
     },
-    {
-      "met": 17971.428,
+    "milestone-3": {
       "label": "EINEN LICHTTAG VON DER ERDE",
-      "note": "25,9 Milliarden km entfernt: Ein Signal braucht 24 Stunden, eine Antwort zwei Tage.",
-      "type": "nominal"
+      "note": "25,9 Milliarden km entfernt: Ein Signal braucht 24 Stunden, eine Antwort zwei Tage."
     }
-  ],
+  },
   "vehicle_stage": "Centaur + TE-364-4 (Star-37E)"
 }

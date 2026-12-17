@@ -9,6 +9,7 @@
  * Pure TypeScript, no Svelte, so the data tests in `science-links.test.ts` can run it over every file.
  */
 import type { Destination } from '$types/mission';
+import { flightHasParams } from '$lib/data/flight-record';
 
 export const SCIENCE_LINK_MAX = 5;
 
@@ -269,7 +270,7 @@ export function rankMissionScience(m: MissionScienceInput): ScienceRef[] {
     if (chosen.length >= SCIENCE_LINK_MAX) return;
     if (chosen.some((c) => c.tab === r.tab && c.section === r.section)) return;
     if ((perTab.get(r.tab) ?? 0) >= MAX_PER_TAB) return;
-    if (gated && m.flight != null) {
+    if (gated && m.flight && flightHasParams(m.flight)) {
       const gate = GATES[`${r.tab}/${r.section}`];
       if (gate && !gate(m.flight)) return;
     }

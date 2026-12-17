@@ -10,24 +10,22 @@
   "type": "BEMANNTER ERDORBIT · GEFLOGEN",
   "first": "Längster Solo-Erdorbitalflug — 4 Tage 23 Stunden, 81 Umläufe",
   "description": "Waleri Bykowskis 81-Umlauf-Flug von 4 Tagen 23 Stunden — bis heute die längste Solo-Erdorbital-Mission der Geschichte. Gestartet am 1963-06-14 um 11:59 UTC; die zweite Hälfte seiner Mission flog er parallel zu Vostok 6 (Tereschkowa, zwei Tage später gestartet). Die geplante 8-Tage-Dauer wurde wegen Bedenken bezüglich der Strahlung eines Sonnenausbruchs und eines langsamen Bahnzerfalls verkürzt. Landung am 1963-06-19 um 11:06 UTC bei Karatal nach Fallschirmtrennung.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Vostok-K von Baikonur Startplatz 1, 1963-06-14 11:59 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K von Baikonur Startplatz 1, 1963-06-14 11:59 UTC."
     },
-    {
-      "met": 2,
+    "vostok-6-join": {
       "label": "VOSTOK 6 STÖSST HINZU",
-      "note": "Vostok 6 (Tereschkowa) gestartet 1963-06-16 09:30 UTC.",
-      "type": "info"
+      "note": "Vostok 6 (Tereschkowa) gestartet 1963-06-16 09:30 UTC."
     },
-    {
-      "met": 4.965,
+    "closest-approach": {
+      "label": "NÄCHSTE ANNÄHERUNG",
+      "note": "Gegen 09:40 UTC am 16. Juni 1963 passiert Vostok 6 Vostok 5 in einer Entfernung von etwa 5 km, eine Schätzung mit bloßem Auge."
+    },
+    "eject-land": {
       "label": "AUSSTOSS + LANDUNG",
-      "note": "Landung in der Nähe von Karatal am 1963-06-19 um 11:06 UTC nach 81 Umläufen.",
-      "type": "nominal"
+      "note": "Landung in der Nähe von Karatal am 1963-06-19 um 11:06 UTC nach 81 Umläufen."
     }
-  ]
+  }
 }

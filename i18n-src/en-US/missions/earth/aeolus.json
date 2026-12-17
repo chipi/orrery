@@ -6,37 +6,37 @@
   "type": "WIND LIDAR · FLOWN",
   "first": "ESA's first satellite to profile Earth's wind on a global scale, and the first assisted reentry of its kind, in ESA's words",
   "description": "Aeolus, ESA's wind-profiling lidar satellite, left Kourou on a Vega on 22 August 2018 at 21:20 UTC and was released 55 minutes later into a Sun-synchronous orbit about 320 km up, heading north from the launch site. It carried one instrument, a Doppler lidar that measured wind from space on a global scale. It was planned to last 3 years and flew almost 5. From 19 June 2023 ESA stopped holding it at 320 km and let it fall, and on 24 July, at 280 km, ESA began a series of burns with the fuel left. The last, on 28 July, took it from 150 km to 120 km. ESA calls it the first assisted reentry of its kind, for a satellite not designed for one: it entered over Antarctica and ESA says the risk from surviving fragments was made 150 times lower than from a natural reentry.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Vega VV12 from Kourou, 22 August 2018, 21:20 UTC.",
-      "type": "nominal"
+      "title": "Launch from Kourou",
+      "description": "22 August 2018 at 21:20 UTC, Vega flight VV12 from French Guiana, heading north."
     },
-    {
-      "met": 0.0382,
+    "separation": {
       "label": "AEOLUS SEPARATES",
       "note": "54 min 57 s after liftoff, at about 320 km.",
-      "type": "nominal"
+      "title": "Aeolus separates",
+      "description": "54 minutes 57 seconds after liftoff, into a Sun-synchronous orbit at about 320 km."
     },
-    {
-      "met": 1762,
+    "phasing-1": {
       "label": "ORBIT DECAYS",
       "note": "From 19 June 2023 ESA let it fall from 320 km.",
-      "type": "nominal"
+      "title": "Orbit starts to decay",
+      "description": "From 19 June 2023 ESA stopped holding Aeolus at 320 km and let it fall, keeping its fuel for the reentry."
     },
-    {
-      "met": 1797,
+    "phasing-2": {
       "label": "REENTRY BURNS BEGIN",
       "note": "24 July 2023, at 280 km.",
-      "type": "nominal"
+      "title": "Reentry manoeuvres begin",
+      "description": "On 24 July 2023, at 280 km, the first of the burns that steered the final path."
     },
-    {
-      "met": 1801,
+    "arrival": {
       "label": "ASSISTED REENTRY",
       "note": "28 July 2023; last burn from 150 km to 120 km; entered over Antarctica.",
-      "type": "nominal"
+      "title": "Assisted reentry",
+      "description": "On 28 July 2023 a last burn took Aeolus from 150 km to 120 km, and it entered the atmosphere over Antarctica, with its path planned over the Atlantic. Its planned life was 3 years; it flew almost 5."
     }
-  ],
+  },
   "vehicle_stage": "Vega AVUM fourth stage"
 }

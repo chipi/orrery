@@ -6,44 +6,31 @@
   "type": "ZONNE-POLAIRE ORBITER · GEVLOGEN",
   "first": "Enige ruimtevaartuig ooit dat een heliocentrische baan met hoge inclinatie bereikte; enige directe metingen van de zonnewind op alle heliografische breedten",
   "description": "Gezamenlijke ESA- / NASA-missie. Gelanceerd op 1990-10-06 vanaf STS-41 Discovery + IUS + PAM-S boventrappen; Ulysses maakte op 1992-02-08 gebruik van een zwaartekrachtassist van Jupiter om zichzelf ~80° uit de ecliptica te buigen — de enige manier om vanuit het bijna equatoriale baanvlak van de Aarde een bijna polaire baan ten opzichte van de Zon te bereiken. Drie volledige polaire banen rond de Zon over 18,5 jaar karteerden de zonnewind, het heliosferische magneetveld en energetische deeltjes op alle heliografische breedten — directe metingen die onthulden hoe de structuur van de zonnewind varieert tussen equatoriale gebieden met trage wind en snelle windstromen op hoge breedten uit coronale gaten. Missie beëindigd op 2009-06-30 toen het hydrazine van de thruster in de leidingen bevroor. Hardware blijft in een heliocentrische polaire baan.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "STS-41 Discovery ontplooit Ulysses + IUS / PAM-S bovenste trappen.",
-      "type": "nominal"
+      "note": "STS-41 Discovery ontplooit Ulysses + IUS / PAM-S bovenste trappen."
     },
-    {
-      "met": 490,
+    "flyby": {
       "label": "JUPITER-SCHEERVLUCHT",
-      "note": "De zwaartekrachtassist buigt Ulysses ~80° uit de ecliptica naar een polaire baan ten opzichte van de zon.",
-      "type": "nominal"
+      "note": "De zwaartekrachtassist buigt Ulysses ~80° uit de ecliptica naar een polaire baan ten opzichte van de zon."
     },
-    {
-      "met": 1359,
+    "phasing-1": {
       "label": "EERSTE ZUIDPOOLPASSAGE",
-      "note": "Eerste directe metingen ooit van de zonnewind boven een zonpool.",
-      "type": "nominal"
+      "note": "Eerste directe metingen ooit van de zonnewind boven een zonpool."
     },
-    {
-      "met": 1758,
+    "phasing-2": {
       "label": "EERSTE NOORDPOOLPASSAGE",
-      "note": "Voltooiing van de eerste volledige polaire baan om de Zon.",
-      "type": "nominal"
+      "note": "Voltooiing van de eerste volledige polaire baan om de Zon."
     },
-    {
-      "met": 6842,
-      "label": "MISSIE-EINDE",
-      "note": "Leidingen van de stuurraketten bevriezen; laatste commando uitgegeven op 2009-06-30.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "bovenste trappen IUS + PAM-S",
-  "flight_events": [
-    {
-      "met": 2034.0088,
+    "milestone": {
       "label": "Door de staart van komeet Hyakutake",
       "description": "1996-05-01. Ulysses vloog bij toeval door de staart van komeet Hyakutake: de langste komeetstaart ooit geregistreerd."
+    },
+    "anomaly": {
+      "label": "MISSIE-EINDE",
+      "note": "Leidingen van de stuurraketten bevriezen; laatste commando uitgegeven op 2009-06-30."
     }
-  ]
+  },
+  "vehicle_stage": "bovenste trappen IUS + PAM-S"
 }

@@ -6,80 +6,59 @@
   "type": "LANDER · ROVER · GEVLOGEN",
   "first": "Eerste zachte landing nabij de zuidpool van de maan",
   "description": "Na het verlies van de Vikram-lander van Chandrayaan-2 in 2019, was ISRO's derde maanmissie opzettelijk conservatief — gericht op de lander in plaats van een orbiter mee te nemen. Vikram landde op 69,4° zuiderbreedte, de dichtste benadering van een maanpool door enig ruimtevaartuig tot dan toe (IM-2 landde in 2025 dichterbij). De Pragyan-rover deed de eerste in-situmeting van zwavel nabij de maanzuidpool en voerde in-situ thermische metingen uit. India werd het vierde land dat zacht op de maan landde, dichter bij een maanpool dan enig ruimtevaartuig daarvoor — een regio waar toekomstige mijnbouw van waterijs mogelijk kan worden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "LVM3 M4 (voorheen GSLV Mk III) van Sriharikota.",
-      "type": "nominal"
+      "note": "LVM3 M4 (voorheen GSLV Mk III) van Sriharikota."
     },
-    {
-      "met": 22.2,
-      "label": "LOI",
-      "note": "Maanbaaninsertie (met meerdere ontstekingen voor baanverhoging rond de Aarde en de Maan).",
-      "type": "nominal"
-    },
-    {
-      "met": 34,
-      "label": "LANDER SCHEIDING",
-      "note": "De Vikram-lander scheidt zich los van de voortstuwingsmodule.",
-      "type": "nominal"
-    },
-    {
-      "met": 40,
-      "label": "LANDING",
-      "note": "Vikram landde op Statio Shiv Shakti nabij zuidpool 2023-08-23 12:33 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 40.5,
-      "label": "PRAGYAN ONTPLOOID",
-      "note": "Rover rolt van de landingsramp; begint met oppervlaktewetenschap.",
-      "type": "info"
-    },
-    {
-      "met": 53,
-      "label": "MAANNACHT",
-      "note": "Lander/rover in winterslaap gezet als de maannacht begint.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "cryogene bovenste trap C25 van de LVM3",
-  "flight_events": [
-    {
-      "met": 17.8,
+    "tli-or-tmi": {
       "label": "Injectie richting de maan",
-      "description": "Laatste brandstap in het perigeum na 18 dagen geleidelijke verhoging van de baan om de aarde — dezelfde goedkope overdracht naar de maan die ISRO sinds Chandrayaan-1 gebruikt."
+      "description": "Laatste ontsteking in het perigeum na 18 dagen geleidelijke verhoging van de baan om de aarde — dezelfde goedkope overdracht naar de maan die ISRO sinds Chandrayaan-1 gebruikt."
     },
-    {
-      "met": 23.35,
+    "arrival": {
+      "label": "LOI",
+      "note": "Maanbaaninsertie (met meerdere ontstekingen voor baanverhoging rond de Aarde en de Maan)."
+    },
+    "phasing-1": {
       "label": "Verlaging van de maanbaan nr. 1",
-      "description": "2023-08-06. Eerste brandstap na de invangst door de maan: de baan zakt naar 170 × 4.313 km."
+      "description": "2023-08-06. Eerste ontsteking na de invangst door de maan: de baan zakt naar 170 × 4.313 km."
     },
-    {
-      "met": 26.2,
+    "phasing-2": {
       "label": "Verlaging van de maanbaan nr. 2",
-      "description": "2023-08-09. Tweede brandstap, die de baan dichter bij een vrijwel cirkelvormige brengt."
+      "description": "2023-08-09. Tweede ontsteking, die de baan dichter bij een vrijwel cirkelvormige brengt."
     },
-    {
-      "met": 31.2,
+    "phasing-3": {
       "label": "Verlaging van de maanbaan nr. 3",
-      "description": "2023-08-14. Derde verlagingsbrandstap."
+      "description": "2023-08-14. Derde verlagingsontsteking."
     },
-    {
-      "met": 33.1,
+    "phasing-4": {
       "label": "Verlaging van de maanbaan nr. 4",
-      "description": "2023-08-16. Laatste verlagingsbrandstap: een vrijwel cirkelvormige baan van 153 × 163 km."
+      "description": "2023-08-16. Laatste verlagingsontsteking: een vrijwel cirkelvormige baan van 153 × 163 km."
     },
-    {
-      "met": 35,
+    "separation": {
+      "label": "LANDER SCHEIDING",
+      "note": "De Vikram-lander scheidt zich los van de voortstuwingsmodule."
+    },
+    "phasing-5": {
       "label": "Afremming van de lander nr. 1",
       "description": "2023-08-18. De eerste afremming van Vikram verlaagt zijn baan naar 113 × 157 km."
     },
-    {
-      "met": 36.5,
+    "phasing-6": {
       "label": "Afremming van de lander nr. 2",
       "description": "De tweede afremming brengt Vikram in de lage afdalingsbaan, klaar voor de landingspoging."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Vikram landde op Statio Shiv Shakti nabij zuidpool 2023-08-23 12:33 UTC."
+    },
+    "pragyan-deployed": {
+      "label": "PRAGYAN ONTPLOOID",
+      "note": "Rover rolt van de landingsramp; begint met oppervlaktewetenschap."
+    },
+    "lunar-night": {
+      "label": "MAANNACHT",
+      "note": "Lander/rover in winterslaap gezet als de maannacht begint."
     }
-  ]
+  },
+  "vehicle_stage": "cryogene bovenste trap C25 van de LVM3"
 }

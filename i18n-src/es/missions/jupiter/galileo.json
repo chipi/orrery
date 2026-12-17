@@ -7,76 +7,59 @@
   "first": "Primera sonda en orbitar Júpiter; sonda atmosférica enviada a las nubes de Júpiter",
   "dispatch": "Galileo debería haber quedado inutilizada antes incluso de llegar. Su antena principal se quedó atascada a medio abrir camino a Júpiter, reduciendo su velocidad de transmisión a un hilo — pero la misión tuvo éxito de todas formas, porque los ingenieros reescribieron su software desde la Tierra para hacer pasar la ciencia por una pequeña antena de respaldo. Se convirtió en la primera sonda en orbitar Júpiter, lanzó una sonda a las nubes del gigante gaseoso y pasó ocho años recorriendo las lunas. Su mayor descubrimiento surgió lentamente de esa perseverancia: la forma en que el campo magnético de Júpiter se envolvía alrededor de Europa solo podía explicarse por un océano salado bajo el hielo — el caso más sólido hasta entonces de que una luna de Júpiter podría contener agua líquida, y vida. Al final fue enviada deliberadamente contra Júpiter, para que nunca pudiera caer sobre Europa y contaminarla.",
   "description": "Lanzada desde Space Shuttle Atlantis después de la larga pausa posterior al Challenger, Galileo atravesó el cinturón de asteroides interior y llevó a cabo el primer estudio a largo plazo de Júpiter y sus lunas desde la órbita. Descubrió el campo magnético inducido de Europa — fuerte evidencia de un océano subsuperficial — y presenció el impacto de Shoemaker-Levy 9 en Júpiter. La misión terminó con un descenso controlado a Júpiter en 2003 para evitar contaminar las lunas heladas que podrían albergar condiciones para la vida.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "STS-34 despliega Galileo y una etapa superior inercial desde Atlantis.",
-      "type": "nominal"
+      "note": "STS-34 despliega Galileo y una etapa superior inercial desde Atlantis."
     },
-    {
-      "met": 2242,
-      "label": "INSERCIÓN EN ÓRBITA DE JÚPITER",
-      "note": "El encendido del motor principal sitúa a Galileo en órbita; comienza una gira de 8 años de ciencia de las lunas.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, etapa superior)",
-  "flight_events": [
-    {
-      "met": 115,
+    "flyby-1": {
       "label": "Venus — asistencia gravitatoria",
       "description": "Máximo acercamiento de 16 000 km a Venus el 1990-02-10. Aquí comienza el perfil VEEGA (asistencias gravitatorias Venus-Tierra-Tierra): Galileo toma energía orbital de Venus para alejar su afelio. La carga térmica cerca de Venus superó la especificación original; los ingenieros añadieron aislamiento en el mástil de la antena, lo que después mantuvo cerrada la antena de alta ganancia."
     },
-    {
-      "met": 416,
+    "flyby-2": {
       "label": "Tierra n.º 1 — asistencia gravitatoria",
       "description": "Máximo acercamiento de 960 km el 1990-12-08. El primero de dos sobrevuelos de la Tierra; juntos curvan la trayectoria lo suficiente para llegar a Júpiter. Galileo también envió observaciones espectrales de la Tierra como prueba de los métodos de detección de vida: analizar el propio planeta como si se viera desde lejos."
     },
-    {
-      "met": 741,
+    "flyby-3": {
       "label": "Gaspra — primer encuentro con un asteroide",
       "description": "Máximo acercamiento de 1600 km al asteroide (951) Gaspra el 1991-10-29. Las primeras imágenes cercanas de un asteroide tomadas por una nave. Su forma irregular, de unos 20 km de largo, sugería un fragmento de colisión de un cuerpo progenitor mayor, lo que confirmaba la historia de colisiones del Sistema Solar primitivo."
     },
-    {
-      "met": 1147,
+    "flyby-4": {
       "label": "Tierra n.º 2 — asistencia gravitatoria",
       "description": "Máximo acercamiento de 304 km el 1992-12-08: la última asistencia necesaria para llegar a Júpiter. Se aprovechó el encuentro para probar una vez más el despliegue de la antena de alta ganancia (nunca se abrió del todo; la misión funcionó toda su vida con la antena de baja ganancia, lo que exigió amplias soluciones de compresión de datos)."
     },
-    {
-      "met": 1410,
+    "flyby-5": {
       "label": "Ida y Dáctilo — segundo encuentro con un asteroide",
       "description": "Máximo acercamiento de 2400 km al asteroide (243) Ida el 1993-08-28. Descubrió la diminuta luna de Ida, Dáctilo (1,4 km de diámetro): el primer sistema binario de asteroides confirmado. Demostró que los asteroides pueden tener satélites estables, lo que cambió los modelos de su dinámica."
     },
-    {
-      "met": 1731.2958,
+    "milestone-1": {
       "label": "Shoemaker-Levy 9 — la única vista directa",
       "description": "16–22 de julio de 1994. Fragmentos del cometa Shoemaker-Levy 9 chocaron contra la cara oculta de Júpiter. Galileo, aún en camino, fue la única plataforma de observación con vista directa de la zona del impacto."
     },
-    {
-      "met": 2094,
+    "arrival": {
       "label": "Separación de la sonda",
       "description": "La sonda atmosférica de Galileo se separó cinco meses antes de llegar a Júpiter, el 1995-07-13, en una trayectoria balística ligeramente distinta dirigida a la atmósfera del gigante. No llevaba propulsión: su geometría de llegada quedó fijada por completo por la maniobra de separación."
     },
-    {
-      "met": 2241.0361,
+    "flyby-6": {
       "label": "Ío — asistencia gravitatoria",
       "description": "1995-12-07, 897 km. Horas antes de la inserción orbital, la gravedad de Ío dio a Galileo un impulso hacia su captura en órbita alrededor de Júpiter."
     },
-    {
-      "met": 2443.566,
+    "edl-or-oi": {
+      "label": "INSERCIÓN EN ÓRBITA DE JÚPITER",
+      "note": "El encendido del motor principal sitúa a Galileo en órbita; comienza una gira de 8 años de ciencia de las lunas."
+    },
+    "flyby-7": {
       "label": "Ganímedes — un campo magnético propio",
       "description": "1996-06-27, a 835 km de la superficie. Los datos de este primer sobrevuelo de Ganímedes mostraron que la luna tiene su propia magnetosfera: el primer satélite conocido con campo magnético."
     },
-    {
-      "met": 2682.0062,
+    "flyby-8": {
       "label": "Europa — agua bajo el hielo",
       "description": "1997-02-20, 587 km. Las imágenes de balsas de hielo fracturadas de este paso llevaron al equipo de imágenes a concluir que Europa tenía, y quizá aún tiene, una fina corteza de hielo sobre agua líquida o aguanieve: parte de las pruebas de un océano bajo el hielo."
     },
-    {
-      "met": 5086.0854,
+    "milestone-2": {
       "label": "Dentro de Júpiter — fin de la misión",
       "description": "2003-09-21. Con el propelente casi agotado, Galileo fue dirigido hacia Júpiter a 48,2 km/s y se quemó en la atmósfera, para que nunca pudiera contaminar Europa y su posible océano."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, etapa superior)"
 }

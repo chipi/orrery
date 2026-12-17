@@ -11,48 +11,34 @@
   "type": "MISSIONE ORBITALE TERRESTRE CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo volo con equipaggio del LM — test di separazione del LM e di rendezvous in orbita terrestre",
   "description": "Il primo volo con equipaggio del Modulo Lunare. In orbita terrestre, McDivitt e Schweickart sganciarono il LM Spider dal CSM Gumdrop, si allontanarono fino a 183 km nell'arco di sei ore, poi eseguirono il rendezvous e si agganciarono di nuovo — ogni passo della procedura di rendezvous lunare fu collaudato senza la possibilità di riportare a casa l'equipaggio nel CSM in caso di problemi. Schweickart effettuò una EVA di circa 38 minuti sulla piattaforma del LM, dimostrando la tuta EVA dell'Apollo e lo zaino PLSS che gli equipaggi destinati a camminare sulla Luna avrebbero usato. Scott effettuò una EVA in piedi dal portello del CSM. Con l'hardware del LM e le procedure di rendezvous verificati, la NASA aveva via libera per inviare l'Apollo 10 sulla Luna due mesi dopo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Saturn V (AS-504) da Kennedy Space Center LC-39A 1969-03-03 16:00 UTC — terzo volo Saturn V, primo lancio con equipaggio che trasporta un LM.",
-      "type": "nominal"
+      "note": "Saturn V (AS-504) dal Kennedy Space Center, rampa LC-39A, 1969-03-03 16:00 UTC: il quarto volo del Saturn V e il primo lancio con equipaggio a trasportare un modulo lunare."
     },
-    {
-      "met": 0.13,
+    "csm-lm-extraction": {
       "label": "ESTRAZIONE CSM-LM",
-      "note": "Il CSM Gumdrop si gira e si aggancia al LM Spider nell'adattatore SLA — prima trasposizione e primo aggancio con equipaggio. Tutte le missioni lunari Apollo ripetono questa manovra.",
-      "type": "nominal"
+      "note": "Il CSM Gumdrop si gira e si aggancia al LM Spider nell'adattatore SLA — prima trasposizione e primo aggancio con equipaggio. Tutte le missioni lunari Apollo ripetono questa manovra."
     },
-    {
-      "met": 4.2,
-      "label": "SEPARAZIONE LM",
-      "note": "McDivitt e Schweickart sganciano lo Spider e si allontanano fino a 183 km dal Gumdrop nel corso di sei ore. Primo volo con equipaggio in cui veicolo spaziale ed equipaggio non sono entrambi collegati a un veicolo di rientro.",
-      "type": "info"
-    },
-    {
-      "met": 4.5,
+    "eva": {
       "label": "EVA",
-      "note": "Schweickart esegue una EVA di circa 38 min sulla piattaforma del LM. EVA in piedi di Scott dal portello del CSM. Prima convalida dello zaino PLSS dell'Apollo.",
-      "type": "info"
+      "note": "Schweickart esegue una EVA di circa 38 min sulla piattaforma del LM. EVA in piedi di Scott dal portello del CSM. Prima convalida dello zaino PLSS dell'Apollo."
     },
-    {
-      "met": 4.5,
+    "lm-separation": {
+      "label": "SEPARAZIONE LM",
+      "note": "McDivitt e Schweickart si sganciano con Spider e si allontanano fino a 183 km da Gumdrop nell'arco di sei ore: il primo volo con equipaggio di un modulo lunare."
+    },
+    "rendezvous-redock": {
       "label": "RENDEZVOUS E RIAGGANCIO",
-      "note": "Spider esegue rendezvous e si reaggancia a Gumdrop, completando la prova della procedura lunare in orbita terrestre.",
-      "type": "nominal"
+      "note": "Spider esegue rendezvous e si reaggancia a Gumdrop, completando la prova della procedura lunare in orbita terrestre."
     },
-    {
-      "met": 5,
+    "lm-jettison": {
       "label": "RILASCIO LM",
-      "note": "Lo stadio di discesa di Spider è stato fatto uscire dall'orbita (rientrato nel marzo 1969, Oceano Indiano); lo stadio di ascesa è stato acceso fino all'esaurimento e spinto in un'orbita alta — è decaduto nel 1981.",
-      "type": "nominal"
+      "note": "Lo stadio di discesa di Spider è stato fatto uscire dall'orbita (rientrato nel marzo 1969, Oceano Indiano); lo stadio di ascesa è stato acceso fino all'esaurimento e spinto in un'orbita alta — è decaduto nel 1981."
     },
-    {
-      "met": 10.04,
+    "splashdown": {
       "label": "AMMARAGGIO",
-      "note": "CM è ammarato nell'Oceano Atlantico settentrionale il 1969-03-13 17:00 UTC dopo 151 orbite. Recupero da parte di USS Guadalcanal.",
-      "type": "nominal"
+      "note": "CM è ammarato nell'Oceano Atlantico settentrionale il 1969-03-13 17:00 UTC dopo 151 orbite. Recupero da parte di USS Guadalcanal."
     }
-  ]
+  }
 }

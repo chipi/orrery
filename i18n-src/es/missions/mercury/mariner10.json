@@ -6,60 +6,43 @@
   "type": "SOBREVUELO PLANETARIO · REALIZADA",
   "first": "Primer sobrevuelo de Mercurio; primer sobrevuelo doble planetario; primera misión con asistencia gravitatoria",
   "description": "Primera nave en visitar Mercurio, primera en sobrevolar dos planetas y primera en utilizar una asistencia gravitatoria para alcanzar su destino. Lanzada el 1973-11-03 a las 05:45 UTC desde Cabo Cañaveral LC-36B en un Atlas SLV-3D Centaur AC-34. Mariner 10 sobrevoló Venus el 1974-02-05 (5768 km de mayor aproximación, primeras imágenes UV de las bandas nubosas de Venus) y aprovechó el encuentro para bajar su perihelio hasta la región orbital de Mercurio — el primer uso de la gravedad de un planeta para llegar a otro. Realizó tres sobrevuelos de Mercurio: 1974-03-29 (703 km), 1974-09-21 (48069 km) y 1975-03-16 (327 km). Fotografió aproximadamente el 45 % de la superficie de Mercurio — las únicas imágenes con resolución disponibles hasta MESSENGER (2008-2015). Descubrió el campo magnético intrínseco de Mercurio y su delgada exosfera de helio. La gestión térmica de los paneles solares fue un problema de ingeniería abierto en la misión: los científicos del proyecto inclinaron los paneles e hicieron rodar la nave para mantenerlos por debajo de 115 °C. La misión terminó el 1975-03-24 al agotarse el propelente de nitrógeno del control de actitud; se presume que la nave sigue en órbita heliocéntrica, pasando periódicamente por Mercurio.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Atlas SLV-3D Centaur AC-34 desde CCAFS LC-36B, 1973-11-03 05:45 UTC.",
-      "type": "nominal"
+      "note": "Atlas SLV-3D Centaur AC-34 desde CCAFS LC-36B, 1973-11-03 05:45 UTC."
     },
-    {
-      "met": 94.469,
-      "label": "SOBREVUELO DE VENUS",
-      "note": "Máxima aproximación de 5768 km el 1974-02-05; primer uso de la gravedad de un planeta para llegar a otro.",
-      "type": "nominal"
-    },
-    {
-      "met": 146.626,
-      "label": "MERCURIO 1",
-      "note": "Máxima aproximación de 703 km el 1974-03-29; primeras imágenes de Mercurio.",
-      "type": "nominal"
-    },
-    {
-      "met": 322,
-      "label": "MERCURIO 2",
-      "note": "Máxima aproximación de 48069 km el 1974-09-21; imágenes del hemisferio sur.",
-      "type": "nominal"
-    },
-    {
-      "met": 498,
-      "label": "MERCURIO 3",
-      "note": "Máxima aproximación de 327 km el 1975-03-16; reconfirmación del campo magnético.",
-      "type": "nominal"
-    },
-    {
-      "met": 506,
-      "label": "FIN DEL PROPELENTE",
-      "note": "Gas N₂ de control de actitud agotado el 1975-03-24; transmisor apagado por comando.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "etapa superior Centaur D-1A",
-  "flight_events": [
-    {
-      "met": 10.808,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "13 de noviembre de 1973 (PST), secuencia completada a las 5:08 p.m. PST = 01:08 UTC del 14 de noviembre. Un encendido de 19,9 segundos de unos 7,8 m/s (previsto) dirige la sonda al punto de asistencia gravitatoria de Venus."
     },
-    {
-      "met": 79.562,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "1974-01-21 19:14 UTC. El giro comenzó a las 11:50 a.m. PDT; 24 min después el motor se enciende durante 3,8 s, unos 1,3 m/s, y afina el sobrevuelo de Venus y la posterior llegada a Mercurio."
     },
-    {
-      "met": 133.256,
+    "flyby-1": {
+      "label": "SOBREVUELO DE VENUS",
+      "note": "Máxima aproximación de 5768 km el 1974-02-05; primer uso de la gravedad de un planeta para llegar a otro."
+    },
+    "tcm-3": {
       "label": "TCM-3 — maniobra en la línea del Sol",
       "description": "1974-03-16 11:54 UTC. Un encendido de 51 segundos de 17,8 m/s directamente en sentido opuesto al Sol traslada el primer sobrevuelo de Mercurio al lado nocturno del planeta y prepara un regreso seis meses después."
+    },
+    "flyby-2": {
+      "label": "MERCURIO 1",
+      "note": "Máxima aproximación de 703 km el 1974-03-29; primeras imágenes de Mercurio."
+    },
+    "mercury-2": {
+      "label": "MERCURIO 2",
+      "note": "Máxima aproximación de 48069 km el 1974-09-21; imágenes del hemisferio sur."
+    },
+    "mercury-3": {
+      "label": "MERCURIO 3",
+      "note": "Máxima aproximación de 327 km el 1975-03-16; reconfirmación del campo magnético."
+    },
+    "propellant-end": {
+      "label": "FIN DEL PROPELENTE",
+      "note": "Gas N₂ de control de actitud agotado el 1975-03-24; transmisor apagado por comando."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Centaur D-1A"
 }

@@ -84,6 +84,22 @@ export function buildPlanBeats(
 }
 
 /**
+ * The plan without the beats the flight has its own sourced event for: one launcher profile
+ * serves every flight of its vehicle (the Shuttle's is STS-68's, OMS-2 at T+35), so a flight's
+ * sourced event (STS-1's OMS-2 at T+44) is its time and the profile's beat is dropped. A beat is
+ * the event's when its label, as an id, is the event's id. LIFTOFF is the clock's zero and stays.
+ */
+export function withoutOwnBeats<B extends { label: string }>(
+  beats: B[],
+  events: readonly { id?: string; source?: string }[],
+): B[] {
+  const own = new Set(events.filter((e) => e.id && e.source).map((e) => e.id));
+  if (own.size === 0) return beats;
+  const asId = (label: string) => label.toLowerCase().replace(/\s+/g, '-');
+  return beats.filter((b) => b.label === 'LIFTOFF' || !own.has(asId(b.label)));
+}
+
+/**
  * The descent beats in the bar's own clock. The descent scene warps its sample clock so the
  * terminal EDL stays reachable (descent-timewarp), so a beat's trajectory time is unwarped to
  * where the scrubber (and the scene's clock readout) puts it.

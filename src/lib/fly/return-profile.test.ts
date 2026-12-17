@@ -10,6 +10,7 @@ import {
   parseGet,
   type ReturnProfileRaw,
 } from './return-profile';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 
 const DIR = resolve(process.cwd(), 'static/data/return-profiles');
 const load = (f: string): ReturnProfileRaw => JSON.parse(readFileSync(resolve(DIR, f), 'utf-8'));
@@ -101,7 +102,7 @@ describe('Apollo 12 and 14 figures (mission reports, SP-4029)', () => {
 describe('Apollo 15, 16 and 17 figures (mission reports, SP-4029)', () => {
   const read = (path: string) =>
     JSON.parse(readFileSync(resolve(process.cwd(), `static/data/${path}.json`), 'utf-8'));
-  const missionEvents = (id: string) => read(`missions/moon/${id}`).flight.events;
+  const missionEvents = (id: string) => readMissionFile(`moon/${id}`).flight!.events!;
   const a15 = expandReturnProfile(load('apollo15.json'));
   const a16 = expandReturnProfile(load('apollo16.json'));
   const a17 = expandReturnProfile(load('apollo17.json'));

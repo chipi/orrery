@@ -12,24 +12,18 @@
   "type": "BEMANDE AARDOMLOOPBAAN · GEVLOGEN",
   "first": "Eerste ruimtevlucht met meerdere bemanningsleden — drie kosmonauten in een van Vostok afgeleide capsule",
   "description": "Eerste ruimtevlucht met drie bemanningsleden in de geschiedenis. Komarov, Feoktistov en Jegorov vlogen van 1964-10-12 tot 1964-10-13 in een sterk aangepaste Vostok-capsule (aangeduid als Voskhod / 'Zonsopgang'). De schietstoelen werden verwijderd en het drukregelsysteem van de cabine werd herzien zodat drie mannen in hemdsmouwen konden zitten — een propagandazege op de geplande Amerikaanse Gemini-vluchten met twee bemanningsleden, maar een bruut compromis dat de bemanning tijdens lancering of terugkeer geen enkele mogelijkheid tot ontsnapping liet. Geland op 1964-10-13 07:47 UTC in het noorden van Kazachstan, ongeveer 312 km ten noordoosten van Kostanaj, met het nieuwe zachte landingssysteem met vastebrandstofretroraketten, omdat uitwerpen met een parachute niet mogelijk was. Kort na hun landing werd Chroesjtsjov afgezet; de bemanning werd door een nieuw Sovjetleiderschap ontvangen.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Voskhod 11A57 vanaf Bajkonoer, platform 1, 1964-10-12 07:30 UTC.",
-      "type": "nominal"
+      "note": "Voskhod 11A57 vanaf Bajkonoer, platform 1, 1964-10-12 07:30 UTC."
     },
-    {
-      "met": 1.01,
+    "land": {
       "label": "LANDING",
-      "note": "Zachte landing met retro-raketten in het noorden van Kazachstan, ongeveer 312 km ten noordoosten van Kostanaj, 1964-10-13 07:47 UTC.",
-      "type": "nominal"
+      "note": "Zachte landing met remraket in Kazachstan, 1964-10-13 07:47 UTC."
     },
-    {
-      "met": 1.4,
+    "khrushchev-deposed": {
       "label": "KHRUSHCHEV AFGEZET",
-      "note": "Chroesjtsjov werd op 13–14 oktober, kort na de landing, uit de macht gezet.",
-      "type": "info"
+      "note": "Chroesjtsjov werd op 13–14 oktober, kort na de landing, uit de macht gezet."
     }
-  ]
+  }
 }

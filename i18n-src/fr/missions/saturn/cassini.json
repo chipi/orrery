@@ -7,82 +7,63 @@
   "first": "13 ans en orbite autour de Saturne — Huygens s'est posée sur Titan le 2005-01-14 (premier atterrissage en douceur dans le système solaire externe)",
   "dispatch": "Cassini a fait ce qu'aucun vaisseau spatial n'avait fait auprès d'aucune planète géante : il s'est arrêté. Pendant treize ans il a vécu à Saturne, et les découvertes qui ont le plus compté sont venues du fait de rester — les geysers d'Encelade, saisis parce que l'orbiteur a volé assez près, assez souvent, pour voir une minuscule lune expulser son océan caché dans l'espace. Il a largué la sonde européenne Huygens sur Titan, le seul atterrissage jamais réalisé dans le système solaire externe, et a cartographié un monde de rivières et de lacs de méthane. À la fin, à court de carburant, il a été dirigé délibérément dans Saturne pour ne jamais pouvoir tomber sur les lunes-océans qu'il avait découvertes et les contaminer — une mission qui s'est achevée en protégeant les lieux qu'elle avait découverts.",
   "description": "Mission conjointe NASA-ESA-ASI. Après 7 ans de croisière avec des assistances gravitationnelles à Vénus, à la Terre et à Jupiter, Cassini est entrée en orbite autour de Saturne le 2004-07-01 et a fonctionné pendant 13 ans, accomplissant 294 orbites et 162 survols rapprochés de lunes. Elle a découvert les panaches du pôle sud d'Encelade (geysers actifs de glace d'eau), cartographié au radar les lacs de méthane de Titan et distingué la tempête polaire hexagonale de Saturne. Le Grand Finale (avril–septembre 2017) a enchaîné 22 orbites dans l'espace entre les anneaux et le sommet des nuages, pour s'achever par une entrée atmosphérique contrôlée afin d'écarter tout risque de contaminer Encelade ou Titan avec des microbes terrestres.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Titan IVB / Centaur soulève l'ensemble Cassini-Huygens.",
-      "type": "nominal"
+      "note": "Titan IVB / Centaur soulève l'ensemble Cassini-Huygens."
     },
-    {
-      "met": 193,
+    "flyby-1": {
       "label": "ASSISTANCE GRAVITATIONNELLE DE VÉNUS",
-      "note": "Première de quatre assistances qui accumulent l'énergie pour l'arrivée à Saturne.",
-      "type": "nominal"
+      "note": "Première de quatre assistances qui accumulent l'énergie pour l'arrivée à Saturne."
     },
-    {
-      "met": 2451,
-      "label": "MISE EN ORBITE AUTOUR DE SATURNE",
-      "note": "L'allumage du moteur principal place Cassini en orbite autour de Saturne, ouvrant la tournée de 13 ans.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "étage supérieur Centaur",
-  "flight_events": [
-    {
-      "met": 617,
+    "flyby-2": {
       "label": "Vénus n° 2 — assistance gravitationnelle",
       "description": "Deuxième rencontre avec Vénus (1999-06-24), à 623 km d'altitude, après une manœuvre dans l'espace lointain qui a remodelé l'orbite. Ensemble, les deux assistances de Vénus repoussent l'aphélie au-delà de la Terre et préparent la troisième assistance 55 jours plus tard."
     },
-    {
-      "met": 672,
+    "flyby-3": {
       "label": "Terre — assistance gravitationnelle",
       "description": "1 171 km au-dessus du Pacifique Sud (1999-08-18) — le survol planétaire le plus rapproché de toutes les missions interplanétaires sortantes à ce jour. L'orbite est désormais assez énergétique pour croiser celle de Jupiter, dont l'assistance finale mènera à Saturne."
     },
-    {
-      "met": 1172,
+    "flyby-4": {
       "label": "Jupiter — assistance gravitationnelle",
       "description": "9,85 millions de km de Jupiter le 2000-12-30, avec une observation conjointe simultanée avec Galileo (en orbite jovienne). La gravité de Jupiter apporte les 2,5 derniers km/s nécessaires pour un transfert de type Hohmann vers Saturne, atteinte 3,6 ans plus tard."
     },
-    {
-      "met": 2431.4514,
+    "flyby-5": {
       "label": "Phœbé — survol",
       "description": "2004-06-11, à 2 068 km de la petite lune extérieure de Saturne, 19 jours avant l'insertion en orbite."
     },
-    {
-      "met": 2627.7201,
+    "edl-or-oi": {
+      "label": "MISE EN ORBITE AUTOUR DE SATURNE",
+      "note": "L'allumage du moteur principal place Cassini en orbite autour de Saturne, ouvrant la tournée de 13 ans."
+    },
+    "milestone-1": {
       "label": "Larguage de Huygens",
       "description": "2004-12-25, 02:00 UTC. Cassini a lâché la sonde Huygens de l'ESA pour ses 20 jours de vol libre vers Titan."
     },
-    {
-      "met": 2648.1217,
+    "milestone-2": {
       "label": "Huygens se pose sur Titan",
       "description": "2005-01-14. Après 2 h 27 min sous ses parachutes, Huygens a touché le sol de Titan : le premier atterrissage dans le système solaire externe. Elle a continué d'émettre depuis la surface pendant environ 70 minutes."
     },
-    {
-      "met": 2829.4667,
+    "flyby-6": {
       "label": "Encelade — le panache",
       "description": "2005-07-14, 166 km. Cassini a trouvé un nuage de vapeur d'eau au-dessus du pôle sud d'Encelade, alimenté par des fractures relativement chaudes de la croûte."
     },
-    {
-      "met": 3201.6542,
+    "flyby-7": {
       "label": "Titan — des lacs",
       "description": "2006-07-22, 950 km. Le radar de Cassini a trouvé des lacs sur Titan, certains larges d'à peine 1 km."
     },
-    {
-      "met": 7133.0139,
+    "flyby-8": {
       "label": "Grand Finale — la première plongée à l'intérieur des anneaux",
       "description": "2017-04-26. La première de 22 plongées dans l'espace entre Saturne et son anneau le plus interne, un exploit qu'aucune sonde n'avait jamais tenté."
     },
-    {
-      "met": 7271.4312,
+    "flyby-9": {
       "label": "Titan — le dernier survol",
       "description": "2017-09-11, à environ 120 000 km. Le « baiser d'adieu » : la gravité de Titan a infléchi la trajectoire de Cassini vers Saturne."
     },
-    {
-      "met": 7275.0757,
+    "milestone-3": {
       "label": "Dans Saturne — fin de mission",
       "description": "2017-09-15. Cassini a plongé dans l'atmosphère de Saturne, transmettant des données jusqu'à la perte de son signal, afin de ne jamais pouvoir contaminer Titan ou Encelade."
     }
-  ]
+  },
+  "vehicle_stage": "étage supérieur Centaur"
 }

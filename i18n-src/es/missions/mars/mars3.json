@@ -6,49 +6,39 @@
   "type": "ORBITADOR · MÓDULO DE ATERRIZAJE · REALIZADA",
   "first": "Primera nave espacial en aterrizar suavemente en Marte",
   "description": "La audaz doble misión de la Unión Soviética a Marte en 1971 — Mars 2 y Mars 3, lanzadas con 9 días de diferencia. El módulo de aterrizaje de Mars 2 se estrelló; el de Mars 3 logró el primer aterrizaje suave en Marte, pero dejó de transmitir ~110 segundos después del contacto con la superficie — la transmisión real duró solo ~14,5 segundos — posiblemente a causa de la tormenta de polvo global que arreciaba en ese momento. El orbitador operó durante 8 meses y devolvió decenas de imágenes y mediciones atmosféricas. A pesar de la breve misión en la superficie, Mars 3 demostró que el problema del descenso y el aterrizaje en Marte tenía solución.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Protón-K con etapa Blok-D desde Baikonur.",
-      "type": "nominal"
+      "note": "Protón-K con etapa Blok-D desde Baikonur."
     },
-    {
-      "met": 188,
-      "label": "MOI DEL ORBITADOR",
-      "note": "El orbitador es capturado en órbita marciana durante la tormenta de polvo global.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.005,
-      "label": "SEPARACIÓN DEL MÓDULO",
-      "note": "El módulo se separa y comienza la entrada atmosférica.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.01,
-      "label": "CONTACTO CON LA SUPERFICIE",
-      "note": "Primer aterrizaje suave en Marte; comienza la transmisión.",
-      "type": "nominal"
-    },
-    {
-      "met": 188.013,
-      "label": "PÉRDIDA DE SEÑAL",
-      "note": "Señal perdida ~110 s después del contacto (la transmisión duró ~14,5 s). Causa no confirmada; la tormenta de polvo es la principal sospechosa.",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "etapa superior Blok-D",
-  "flight_events": [
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Primera corrección de trayectoria."
     },
-    {
-      "met": 150,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Ajuste de la fase de aproximación."
+    },
+    "arrival": {
+      "label": "MOI DEL ORBITADOR",
+      "note": "El orbitador es capturado en órbita marciana durante la tormenta de polvo global."
+    },
+    "lander-separation": {
+      "label": "SEPARACIÓN DEL MÓDULO",
+      "note": "El módulo se separa y comienza la entrada atmosférica."
+    },
+    "edl-or-oi": {
+      "label": "CONTACTO CON LA SUPERFICIE",
+      "note": "Primer aterrizaje suave en Marte; comienza la transmisión."
+    },
+    "anomaly": {
+      "label": "PÉRDIDA DE SEÑAL",
+      "note": "Señal perdida ~110 s después del contacto (la transmisión duró ~14,5 s). Causa no confirmada; la tormenta de polvo es la principal sospechosa."
+    },
+    "tli-or-tmi": {
+      "label": "Inyección trans-marciana",
+      "description": "El encendido de la etapa superior Blok D envía a Mars 3 en un tránsito de unos 6 meses."
     }
-  ]
+  },
+  "vehicle_stage": "etapa superior Blok-D"
 }

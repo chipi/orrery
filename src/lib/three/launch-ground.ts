@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { loadBitmapTexture } from './bitmap-texture';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * Launch-site ground detail (RFC-034 S8).
@@ -42,7 +43,7 @@ function radialAlphaTexture(): THREE.Texture {
   const S = 256;
   const cv = document.createElement('canvas');
   cv.width = cv.height = S;
-  const ctx = cv.getContext('2d')!;
+  const ctx = cv.getContext('2d', TEXTURE_2D)!;
   const g = ctx.createRadialGradient(S / 2, S / 2, S * 0.28, S / 2, S / 2, S * 0.5);
   g.addColorStop(0, '#ffffff');
   g.addColorStop(1, '#000000');

@@ -7,61 +7,47 @@
   "first": "保持火星车行驶里程纪录（45.16 km）直到2026年10月被Perseverance超越；在火星表面工作14年，而设计寿命仅90个火星日",
   "dispatch": "Opportunity在另一颗行星上跑了一场马拉松。它是Spirit的孪生姐妹，2004年着陆时只为九十天的任务而造，却工作了十四年，行驶超过四十五公里——这是任何车辆在任何天体上行驶过的最远距离，直到2026年10月被Perseverance超越。它靠运气降落在一个小撞击坑里，坑壁恰好露出了它被派来寻找的水成岩石，随后它就一路走下去，从一个撞击坑到另一个撞击坑，一英里又一英里地解读火星古老的水之故事。2018年，一场全球性尘暴终于让它沉默。",
   "description": "Opportunity（MER-B）中了行星级的头奖——裹着气囊的着陆器在子午线高原上弹跳了26次，全凭运气滚进一个22 m的撞击坑（Eagle），四周是裸露的基岩，火星车不必行驶就能解读。最初的图像显示出黄钾铁矾和“蓝莓”状赤铁矿结核，是当时火星早期存在稳定液态水的最有力矿物证据。在14年138天（5,111个火星日）里，Opportunity行驶了45.16 km——火星车马拉松纪录（保持到2026年10月被Perseverance超越）——造访了Endurance、Victoria和Endeavour三座撞击坑。2018年6月的一场全球性尘暴遮住了阳光，使其太阳能电池板无法发电；最后一次传输发生在2018-06-10，NASA于2019-02-13宣布任务结束。",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "发射",
-      "note": "Delta II 7925H Heavy从卡纳维拉尔角 LC-17B发射。",
-      "type": "nominal"
+      "note": "Delta II 7925H Heavy从卡纳维拉尔角 LC-17B发射。"
     },
-    {
-      "met": 12,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "第一次中途轨道修正。",
-      "type": "nominal"
+      "note": "第一次中途轨道修正。"
     },
-    {
-      "met": 195,
-      "label": "TCM-4",
-      "note": "进入着陆前的最终微调。",
-      "type": "nominal"
-    },
-    {
-      "met": 202,
-      "label": "EDL",
-      "note": "隔热罩、降落伞、减速火箭、充气气囊。",
-      "type": "info"
-    },
-    {
-      "met": 202.01,
-      "label": "着陆——进入鹰陨石坑",
-      "note": "反弹26次。凭巧合坠入22米深的陨石坑，周围被暴露的基岩环绕。",
-      "type": "info"
-    },
-    {
-      "met": 5452,
-      "label": "最后传输",
-      "note": "2018-06-10。全球尘暴切断太阳能供电。",
-      "type": "warning"
-    },
-    {
-      "met": 5700,
-      "label": "任务结束",
-      "note": "NASA 于2019-02-13宣布任务结束。行驶距离45.16 km。",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "Star 48B PAM-D 固体上面级",
-  "flight_events": [
-    {
-      "met": 70,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "巡航中途精修。"
     },
-    {
-      "met": 160,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "向子午线高原目标椭圆的接近微调。"
+    },
+    "tcm-4": {
+      "label": "TCM-4",
+      "note": "进入着陆前的最终微调。"
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "隔热罩、降落伞、减速火箭、充气气囊。"
+    },
+    "edl-or-oi": {
+      "label": "着陆——进入鹰陨石坑",
+      "note": "反弹26次。凭巧合坠入22米深的陨石坑，周围被暴露的基岩环绕。"
+    },
+    "final-transmission": {
+      "label": "最后传输",
+      "note": "2018-06-10。全球尘暴切断太阳能供电。"
+    },
+    "mission-end": {
+      "label": "任务结束",
+      "note": "NASA 于2019-02-13宣布任务结束。行驶距离45.16 km。"
+    },
+    "tli-or-tmi": {
+      "label": "奔火点火",
+      "description": "PAM-D固体上面级点火将Opportunity送入为期6.6个月的I型转移轨道，比其孪生兄弟Spirit晚出发三周。"
     }
-  ]
+  },
+  "vehicle_stage": "Star 48B PAM-D 固体上面级"
 }

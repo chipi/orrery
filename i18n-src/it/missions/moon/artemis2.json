@@ -12,43 +12,35 @@
   "type": "SORVOLO CON EQUIPAGGIO · COMPLETATA",
   "first": "Primo volo con equipaggio oltre l'orbita terrestre bassa dall'Apollo 17 (1972) — e la missione che ha ispirato questo progetto",
   "description": "Il primo volo con equipaggio del programma Artemis e la scintilla da cui nacque Orrery. Il 1° aprile 2026 l'SLS Block 1 della NASA ha lanciato una navicella Orion con quattro astronauti — Reid Wiseman (CDR), Victor Glover (PLT), Christina Koch (MS) e Jeremy Hansen (MS) della CSA — su una traiettoria di ritorno libero che li ha fatti girare attorno al lato nascosto della Luna a circa 6.500 km dalla superficie e li ha riportati a casa senza alcuna accensione di inserimento in orbita lunare. A 406.771 km dalla Terra hanno viaggiato più lontano di qualsiasi essere umano prima di loro, battendo il record dell'Apollo 13 del 1970. Dopo un volo di 9 giorni, Orion è ammarato nel Pacifico al largo di San Diego il 10 aprile. Il volo ha qualificato supporto vitale, navigazione e scudo termico di Orion per le missioni con equipaggio in vista del primo allunaggio, ora previsto con Artemis IV.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO SLS",
-      "note": "Orion decolla dal KSC LC-39B con quattro membri dell'equipaggio a bordo.",
-      "type": "nominal"
+      "note": "Orion decolla dal KSC LC-39B con quattro membri dell'equipaggio a bordo."
     },
-    {
-      "met": 1.05,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Accensione per l'iniezione translunare da parte del motore del modulo di servizio di Orion nel secondo giorno di volo: Orion parte sulla traiettoria cislunare.",
-      "type": "nominal"
+      "note": "Accensione per l'iniezione translunare da parte del motore del modulo di servizio di Orion nel secondo giorno di volo: Orion parte sulla traiettoria cislunare."
     },
-    {
-      "met": 1.5,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione di metà percorso.",
-      "type": "nominal"
+      "note": "Prima correzione di metà percorso."
     },
-    {
-      "met": 5.02,
+    "flyby": {
       "label": "SORVOLO LUNARE",
-      "note": "Massimo avvicinamento sul lato nascosto, a ~6.500 km di altitudine, e punto più lontano mai raggiunto da esseri umani: 406.771 km dalla Terra. Nessun inserimento in orbita: la geometria a ritorno libero riporta Orion sulla Terra.",
-      "type": "info"
+      "note": "Massimo avvicinamento sul lato nascosto, a ~6.500 km di altitudine, e punto più lontano mai raggiunto da esseri umani: 406.771 km dalla Terra. Nessun inserimento in orbita: la geometria a ritorno libero riporta Orion sulla Terra."
     },
-    {
-      "met": 6,
+    "tcm-2": {
       "label": "TCM-2",
-      "note": "Correzione della traiettoria di ritorno.",
-      "type": "nominal"
+      "note": "Correzione della traiettoria di ritorno."
     },
-    {
-      "met": 9.06,
+    "earth-return": {
       "label": "AMMARAGGIO",
-      "note": "Rientro di Orion e ammaraggio nell'Oceano Pacifico.",
-      "type": "info"
+      "note": "Rientro di Orion e ammaraggio nell'Oceano Pacifico."
+    },
+    "parking-orbit-exit": {
+      "label": "Verifica in orbita terrestre completata",
+      "description": "Orion + ICPS ha completato la verifica successiva al lancio in un'orbita terrestre alta. L'equipaggio ha fatto manovrare Orion attorno allo stadio ICPS esaurito per la dimostrazione manuale di operazioni di prossimità, unica di questa missione."
     }
-  ],
+  },
   "vehicle_stage": "SLS ICPS (stadio di propulsione criogenico provvisorio)"
 }

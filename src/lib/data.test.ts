@@ -322,7 +322,7 @@ describe('getMission', () => {
     expect(en?.flight?.launch?.vehicle_stage).toBe('Saturn V S-IVB (third stage)');
   });
 
-  it('translates structural flight events from the overlay flight_events', async () => {
+  it('translates the scene flight events from the overlay events, keyed by id (ADR-107)', async () => {
     const fr = await getMission('dawn', 'ceres', 'fr');
     const frMars = fr?.flight?.events?.find((e) => e.met_days === 510);
     expect(frMars?.label).toBe('Mars — assistance gravitationnelle');

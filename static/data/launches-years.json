@@ -38,7 +38,7 @@
       }
     },
     "1961": {
-      "n": 50,
+      "n": 52,
       "agencies": {
         "AFSSD": 23,
         "RVSN": 9,
@@ -47,7 +47,8 @@
         "LARCN": 3,
         "MSFC": 3,
         "AFSSD/STGL": 2,
-        "MSFC/AFSSD": 2
+        "MSFC/AFSSD": 2,
+        "NASA": 2
       }
     },
     "1962": {
@@ -1396,9 +1397,9 @@
       }
     },
     "2026": {
-      "n": 331,
+      "n": 334,
       "agencies": {
-        "SPX": 86,
+        "SPX": 87,
         "SpaceX": 52,
         "United Launch Alliance": 21,
         "Rocket Lab": 20,
@@ -1424,6 +1425,7 @@
         "Blue Origin": 2,
         "European Space Agency": 2,
         "EXPACE": 2,
+        "JAXA": 2,
         "KHRU": 2,
         "LANDSP": 2,
         "Relativity Space": 2,
@@ -1438,9 +1440,9 @@
         "Galactic Energy": 1,
         "i-Space": 1,
         "Innospace": 1,
+        "ISAR": 1,
         "ISRO": 1,
         "Japan Aerospace Exploration Agency": 1,
-        "JAXA": 1,
         "Korea Aerospace Research Institute": 1,
         "LandSpace": 1,
         "Latitude": 1,

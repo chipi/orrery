@@ -6,43 +6,50 @@
   "type": "SOLAR-ORBITER · ACTIVE",
   "first": "First mission designed to image the Sun's polar regions in detail; complements Parker Solar Probe's in-corona measurements with high-latitude remote sensing",
   "description": "ESA-led mission with a NASA launch and two instruments (SoloHI and the Heavy Ion Sensor). Where Parker Solar Probe goes closer than anyone has ever been, Solar Orbiter goes higher — using repeated Venus gravity assists over a decade to climb out of the ecliptic toward ~33° heliographic inclination. From that vantage point its instrument suite (PHI, EUI, SPICE, STIX, METIS, SoloHI + four in-situ packages) images the Sun's polar magnetic fields, traces solar-wind acceleration in real time, and links remote and in-situ measurements simultaneously. First perihelion 2020-06-15 at 0.51 AU. Perihelion P5 on 2022-10-12 at 0.29 AU (inside Mercury's perihelion).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "Atlas V 411 from Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "title": "Launch — Atlas V 411",
+      "description": "Cape Canaveral SLC-41, 2020-02-10. ESA-led mission with NASA launch + two instruments (SoloHI and the Heavy Ion Sensor). Solar Orbiter is the first spacecraft designed to image the Sun's polar regions in detail — a view inaccessible from Earth or any prior ecliptic-bound observatory."
     },
-    {
-      "met": 60,
+    "tli-or-tmi": {
+      "label": "Trans-Venus injection",
+      "description": "Centaur upper stage burn places Solar Orbiter onto a Venus-encounter trajectory for the inclination-shaping phase."
+    },
+    "tcm": {
       "label": "TCM-1",
       "note": "First mid-course correction.",
-      "type": "nominal"
+      "description": "First mid-course correction."
     },
-    {
-      "met": 126,
+    "arrival": {
       "label": "P1 — FIRST PERIHELION",
       "note": "2020-06-15, 0.51 AU. Initial science begins.",
-      "type": "info"
+      "title": "First perihelion (P1)",
+      "description": "2020-06-15. First close approach: 0.51 AU (~109 R☉). Initial science observations during Mercury's neighbourhood."
     },
-    {
-      "met": 937,
+    "flyby-1": {
       "label": "VGA-3",
       "note": "2022-09-04. Begins inclination climb out of the ecliptic.",
-      "type": "info"
+      "title": "Venus gravity assist 3",
+      "description": "2022-09-04. Third VGA tilts the orbital plane upward, beginning the climb out of the ecliptic toward the polar viewing geometry."
     },
-    {
-      "met": 975,
+    "edl-or-oi-1": {
       "label": "P5 — 0.29 AU",
       "note": "2022-10-12, 0.29 AU. Inside Mercury's perihelion.",
-      "type": "info"
+      "title": "Perihelion 5 (P5)",
+      "description": "2022-10-12. Reached 0.29 AU (~62 R☉) — within Mercury's perihelion distance. First close-approach observations using the full instrument suite."
     },
-    {
-      "met": 2200,
+    "flyby-2": {
+      "label": "Venus gravity assist 4",
+      "description": "2025-02. Fourth VGA continues raising heliographic latitude toward ~17° (extended mission target ~33°)."
+    },
+    "edl-or-oi-2": {
       "label": "POLAR IMAGING",
       "note": "Heliographic latitude exceeds 17° — first close-up polar magnetic field images.",
-      "type": "info"
+      "title": "First high-latitude polar imaging",
+      "description": "2025 onwards. Heliographic latitude exceeds 17° — the first close-up imaging of the Sun's polar magnetic field structures. The polar geometry is the unique scientific deliverable, complementary to Parker Solar Probe's in-corona measurements at low latitude."
     }
-  ],
+  },
   "vehicle_stage": "Centaur upper stage (Atlas V 411)"
 }

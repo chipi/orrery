@@ -363,9 +363,15 @@ export function resolveQualitySync(url?: URL): QualityConfig {
   if (user !== 'auto') return CONFIGS[user];
   if (typeof localStorage !== 'undefined') {
     const cached = localStorage.getItem(DETECTED_KEY);
-    if (cached && cached in CONFIGS) return CONFIGS[cached as QualityTier];
+    if (cached && cached in CONFIGS) return forRenderer(CONFIGS[cached as QualityTier]);
   }
-  return isSoftwareGl() ? CONFIGS.low : CONFIGS.medium;
+  return forRenderer(isSoftwareGl() ? CONFIGS.low : CONFIGS.medium);
+}
+
+// A multisampled scene target costs a software rasteriser about 3x a frame: /explore on
+// SwiftShader drew 10 fps with it and 30 without (0.9.14), at low's 2 samples as at medium's 4.
+function forRenderer(cfg: QualityConfig): QualityConfig {
+  return isSoftwareGl() && cfg.msaaSamples ? { ...cfg, msaaSamples: 0 } : cfg;
 }
 
 /** Returns which of the four precedence layers supplied the tier

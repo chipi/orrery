@@ -5,49 +5,65 @@
   "delta_v": "~2 km/s (ion engine cumulative)",
   "type": "SAMPLE RETURN + LANDERS · ACTIVE (extended)",
   "first": "Second asteroid sample return (Ryugu, 2020); first artificial impact crater on an asteroid; first subsurface asteroid material returned to Earth",
-  "description": "JAXA's follow-on to the original Hayabusa. Launched 2014-12-03, Hayabusa2 reached carbonaceous near-Earth asteroid (162173) Ryugu on 2018-06-27 after a 3.5-year low-thrust ion cruise + Earth gravity assist. Surface operations 2018–2019: two touchdown-and-go sample collections bracketing a Small Carry-on Impactor experiment (2019-04-05) that excavated a 14 m crater for the second sample. Three MINERVA-II rovers returned the first surface images from an asteroid; the DLR/CNES MASCOT lander operated for 17 hours. Sample return capsule reentry over Woomera on 2020-12-05 (UTC; recovered 2020-12-06 local/JST) delivered 5.4 g of pristine Ryugu material — the first asteroid sample with subsurface stratigraphy. Extended mission: flyby of 98943 Torifune (2001 CC21) in 2026-07; rendezvous with fast-rotating (1998 KY26) targeted for 2031-07.",
-  "events": [
-    {
-      "met": 0,
+  "description": "JAXA's follow-on to the original Hayabusa. Launched 2014-12-03, Hayabusa2 reached carbonaceous near-Earth asteroid (162173) Ryugu on 2018-06-27 after a 3.5-year low-thrust ion cruise + Earth gravity assist. Surface operations 2018–2019: two touchdown-and-go sample collections bracketing a Small Carry-on Impactor experiment (2019-04-05) that excavated a 14 m crater for the second sample. Two MINERVA-II1 rovers returned the first surface images from an asteroid; the DLR/CNES MASCOT lander operated for 17 hours. Sample return capsule reentry over Woomera on 2020-12-05 (UTC; recovered 2020-12-06 local/JST) delivered 5.4 g of pristine Ryugu material — the first asteroid sample with subsurface stratigraphy. Extended mission: flyby of 98943 Torifune (2001 CC21) in 2026-07; rendezvous with fast-rotating (1998 KY26) targeted for 2031-07.",
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "H-IIA 202 from Tanegashima begins the 3.5-year cruise to asteroid Ryugu.",
-      "type": "nominal"
+      "title": "Launch — H-IIA",
+      "description": "Tanegashima, Japan, 2014-12-03. JAXA's follow-up to the original Hayabusa, designed to bring back a larger, less-contaminated asteroid sample. Targets near-Earth asteroid 162173 Ryugu — a primitive C-type carbonaceous body that may preserve volatile organics from the early Solar System."
     },
-    {
-      "met": 365,
+    "flyby": {
       "label": "EARTH FLYBY",
       "note": "Earth gravity assist phases the rendezvous orbit.",
-      "type": "nominal"
+      "title": "Earth — gravity assist",
+      "description": "Closest approach 3,090 km on 2015-12-03. The Earth flyby raises the spacecraft's aphelion enough to reach Ryugu's slightly-larger heliocentric orbit. Ion engines (four xenon thrusters) handled the cruise propulsion, demonstrating Japan's electric propulsion lineage from Hayabusa 1."
     },
-    {
-      "met": 1302,
+    "arrival": {
       "label": "RYUGU ARRIVAL",
       "note": "Hover at 20 km — start of 1.5-year proximity operations including sample collection.",
-      "type": "nominal"
+      "title": "Ryugu rendezvous",
+      "description": "Arrived at asteroid Ryugu on 2018-06-27. Held station at 20 km for 18 months of mapping. Deployed three rovers (MASCOT and two MINERVA-II hoppers) that landed on the surface and operated in Ryugu's gravity of about 1/80,000 g — the first rovers to hop across an asteroid. Two touchdown sampling operations followed, including one inside an artificial crater made by a copper impactor."
     },
-    {
-      "met": 1806,
+    "milestone-1": {
+      "label": "MINERVA-II1: rovers on an asteroid",
+      "description": "2018-09-21. Hayabusa2 released two small hopping rovers onto Ryugu: the first rovers to land on the surface of an asteroid."
+    },
+    "milestone-2": {
+      "label": "MASCOT lands",
+      "description": "2018-10-03. Released 51 m above Ryugu, the German-French MASCOT lander came down on the surface and worked there for about 17 hours."
+    },
+    "descent-start": {
+      "label": "Ryugu first touchdown",
+      "description": "2019-02-21 22:29 UTC. After descent from 20 km, the final sequence from the 45 m checkpoint took 22 minutes; the tantalum projectile fired and the sampler touched Ryugu about 1 m from the centre of the 6 m target site."
+    },
+    "milestone-3": {
+      "label": "An artificial crater",
+      "description": "2019-04-05. Hayabusa2 released its Small Carry-on Impactor; 40 minutes later its charge fired a copper projectile into Ryugu, digging a crater to expose material from below the surface."
+    },
+    "milestone-4": {
+      "label": "Second touchdown",
+      "description": "2019-07-11. Hayabusa2 touched down beside its artificial crater, 60 cm from the target's centre, to collect material thrown out from below the surface."
+    },
+    "tli-or-tmi": {
       "label": "RYUGU DEPARTURE",
       "note": "2019-11-13. Chemical thrusters move Hayabusa2 away after 504 days at Ryugu; the ion-engine cruise home begins in December.",
-      "type": "nominal"
+      "title": "Ryugu departure",
+      "description": "2019-11-13, 10:05 JST (onboard time). After 504 days at Ryugu, Hayabusa2 fires its chemical thrusters to leave the asteroid. The ion engines were test-run from 2019-11-19 to 12-02, and the ion-engine cruise back to Earth began in December."
     },
-    {
-      "met": 2194,
+    "earth-return": {
       "label": "EARTH RETURN",
       "note": "Sample capsule lands in Woomera, Australia with 5.4 g of Ryugu material.",
-      "type": "nominal"
+      "title": "Earth re-entry — sample return capsule",
+      "description": "Sample capsule re-entered over Woomera, Australia, 2020-12-05 (UTC; recovered 2020-12-06 local/JST), parachuting down with 5.4 grams of Ryugu material — vastly exceeding the 0.1 g minimum. The mother spacecraft continued on an extended mission: flyby of 98943 Torifune (2001 CC21) in 2026-07, then rendezvous with asteroid 1998 KY26 planned for 2031-07. Ryugu samples already revealed amino acids and water-bearing minerals, supporting the asteroid-delivery model of early-Earth volatiles."
     },
-    {
-      "met": 4564,
+    "torifune-flyby": {
       "label": "TORIFUNE FLYBY",
-      "note": "Extended-mission flyby of 98943 Torifune (2001 CC21).",
-      "type": "info"
+      "note": "Extended-mission flyby of 98943 Torifune (2001 CC21)."
     },
-    {
-      "met": 6406,
+    "1998-ky26-rendezvous": {
       "label": "1998 KY26 RENDEZVOUS",
-      "note": "Planned rendezvous with fast-rotating asteroid (1998 KY26).",
-      "type": "info"
+      "note": "Planned rendezvous with fast-rotating asteroid (1998 KY26)."
     }
-  ]
+  }
 }

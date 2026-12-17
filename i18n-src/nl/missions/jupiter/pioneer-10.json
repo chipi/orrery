@@ -7,31 +7,23 @@
   "first": "Eerste ruimtevaartuig door de planetoïdengordel en eerste dat langs Jupiter vloog (1973-12-04)",
   "dispatch": "Pioneer 10 ging als eerste, twee gevaren tegemoet die niemand had gemeten. Geen enkel ruimtevaartuig had de asteroïdengordel doorkruist — verondersteld een schietbaan van puin te zijn — of Jupiters straling overleefd, waarvan werd aangenomen dat die dodelijk was voor elektronica. Pioneer 10 deed beide: het doorkruiste de gordel ongedeerd (de gordel, zo bleek, is grotendeels leeg), bereikte Jupiter in december 1973 als het eerste ruimtevaartuig ooit dat dit deed, en leverde de eerste close-upbeelden van de reuzenplaneet. Daarna werd het het eerste door mensen gemaakte object dat voor goed op weg werd gestuurd uit het zonnestelsel. De waarde ervan was bewijs — het veranderde de onbekende gevaren op de weg naar de buitenplaneten in bekende, zodat de Voyagers gebouwd konden worden om ze het hoofd te bieden.",
   "description": "Pioneer 10 was de baanbreker — eerst om de asteroïdengordel over te steken (waarvan we later ontdekten dat deze veel minder gevaarlijk was dan voorspeld), eerst om Jupiter op korte afstand af te beelden, eerst om een heliocentrische afstand groter dan Pluto's perihelium te bereiken (1983). Het draagt de Pioneer-plaquette die is ontworpen door Carl Sagan, Frank Drake en Linda Salzman Sagan — de eerste bewuste interstellaire boodschap van de mensheid. Laatste succesvolle contact op 2003-01-23 vanaf ~80 AE; het ruimtevaartuig drijft nu richting het sterrenbeeld Stier, met een ontmoeting in de buurt van Aldebaran in ongeveer twee miljoen jaar.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas-Centaur lanceert Pioneer 10 op een directe route naar Jupiter.",
-      "type": "nominal"
+      "note": "Atlas-Centaur lanceert Pioneer 10 op een directe route naar Jupiter."
     },
-    {
-      "met": 641,
-      "label": "JUPITER DICHTSTE NADERING",
-      "note": "Flyby op ~132.000 km — eerste opnamen van de planeet van dichtbij.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "derde trap TE-364-4 (Star-37E)",
-  "flight_events": [
-    {
-      "met": 134.4243,
+    "milestone-1": {
       "label": "Planetoïdengordel — de eerste doorkruising",
       "description": "1972-07-15. Pioneer 10 trad de hoofdgordel van planetoïden binnen, als eerste ruimtevaartuig ooit. Niemand wist of een ruimtevaartuig hem kon doorkruisen zonder geraakt te worden; Pioneer 10 kwam er op 1973-02-15 ongedeerd uit."
     },
-    {
-      "met": 4119.4243,
+    "flyby": {
+      "label": "JUPITER DICHTSTE NADERING",
+      "note": "Flyby op ~132.000 km — eerste opnamen van de planeet van dichtbij."
+    },
+    "milestone-2": {
       "label": "Voorbij de planeten — voorbij de baan van Neptunus",
       "description": "1983-06-13. Pioneer 10 kruiste de baan van Neptunus, het eerste door mensen gemaakte object dat voorbij Neptunus kwam. Pluto bevond zich toen binnen de baan van Neptunus, dus er lag geen planeet verder weg."
     }
-  ]
+  },
+  "vehicle_stage": "derde trap TE-364-4 (Star-37E)"
 }

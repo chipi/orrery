@@ -7,30 +7,22 @@
   "first": "Primer satélite artificial en orbitar la Tierra — inicio de la Era Espacial",
   "dispatch": "Sputnik 1 casi no hacía nada, y ese era el objetivo. Sin cámara, sin ningún experimento digno de ese nombre — una radio, una batería y una carcasa pulida, elegida para que el mundo pudiera ver el cohete que la llevaba. Su única tarea era llegar primero a la órbita y ser oído haciéndolo, y durante veintiún días lo consiguió: un pitido en onda corta que cualquiera en la Tierra podía sintonizar y que Washington no podía apagar. La máquina importaba mucho menos que el hecho mismo — la prueba, difundida a todo el mundo a la vez, de que la Unión Soviética había ganado a Estados Unidos en llegar a la órbita y volaba un cohete capaz de alcanzar cualquier ciudad del mapa. Ardió en la atmósfera en torno al cambio de año. La carrera que inició llegó hasta la Luna.",
   "description": "La esfera de aluminio pulido de Koroliov — 58 cm de ancho, 83,6 kg, dos transmisores en 20,005 y 40,002 MHz — se convirtió en el primer objeto creado por el ser humano en alcanzar la órbita el 1957-10-04 19:28 UTC. La trayectoria de 215 × 939 km con 65,1° emitió pitidos sobre América aquella noche y volvió a hacerlo cada 96 minutos, audible en onda corta para cualquiera que sintonizara. Las baterías se agotaron el 1957-10-26 (tras 21 días, ~315 órbitas); el satélite decayó y se desintegró durante la entrada atmosférica el 1958-01-04, después de unas 1440 órbitas. El vuelo fue un proyecto paralelo de OKB-1: Koroliov necesitaba una carga útil ligera para su ICBM R-7, aún en desarrollo, y le presentó a Jrushchov el «PS-1» (Prosteyshiy Sputnik — «satélite más simple») como un golpe de propaganda. Funcionó. La conmoción en Washington desencadenó la ARPA (fundada en 1958-02), la Ley Nacional de Aeronáutica y del Espacio (firmada en 1958-07) y la promesa de Kennedy de llegar a la Luna cuatro años después. El Sputnik 1 también aportó los primeros datos orbitales ionosféricos y de densidad atmosférica — los ingenieros usaron el desplazamiento Doppler en las portadoras de 20 / 40 MHz para cartografiar la densidad del aire a 215 km, un trabajo que alimentó todos los cálculos posteriores de entrada atmosférica.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "El Sputnik 8K71PS despega desde NIIP-5 Sitio 1 (más tarde Baikonur, Plataforma Gagarin) el 1957-10-04 19:28:34 UTC.",
-      "type": "nominal"
+      "note": "El Sputnik 8K71PS despega desde NIIP-5 Sitio 1 (más tarde Baikonur, Plataforma Gagarin) el 1957-10-04 19:28:34 UTC."
     },
-    {
-      "met": 0.001,
+    "orbit-insert": {
       "label": "INSERCIÓN EN ÓRBITA",
-      "note": "Corte de la segunda etapa + separación de la carga útil; órbita 215 × 939 km, inclinación de 65,1°, período de 96,2 min.",
-      "type": "nominal"
+      "note": "Corte de la segunda etapa + separación de la carga útil; órbita 215 × 939 km, inclinación de 65,1°, período de 96,2 min."
     },
-    {
-      "met": 21,
+    "transmitters-silent": {
       "label": "TRANSMISORES EN SILENCIO",
-      "note": "Las baterías de plata-zinc se agotaron el 1957-10-26; las portadoras enmudecen tras ~315 órbitas.",
-      "type": "info"
+      "note": "Las baterías de plata y zinc se agotaron el 26 de octubre de 1957; las portadoras dejan de emitir tras 326 órbitas."
     },
-    {
-      "met": 92,
+    "re-entry": {
       "label": "REENTRADA",
-      "note": "Decayó el 1958-01-04 tras ~1440 órbitas; se desintegró sobre el Atlántico.",
-      "type": "info"
+      "note": "Decayó el 1958-01-04 tras ~1440 órbitas; se desintegró sobre el Atlántico."
     }
-  ]
+  }
 }

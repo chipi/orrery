@@ -12,83 +12,62 @@
   "type": "POUSADOR TRIPULADO · REALIZADA",
   "first": "Terceiro pouso lunar — alvo perdido de Apollo 13 alcançado; tacadas de golfe de Shepard",
   "description": "O terceiro pouso humano na Lua e o segundo voo de Alan Shepard — tornando-o tanto o primeiro americano no espaço (Freedom 7, 1961) quanto o quinto homem na Lua, aos 47 anos o Moonwalker mais velho. Apollo 14 foi a missão de recuperação após o pouso abortado de Apollo 13, assumindo o alvo pretendido de Apollo 13 nas Terras Altas de Fra Mauro. Shepard e Mitchell implantaram o ALSEP, completaram dois EVAs totalizando 9 h 23 m, e puxaram o transportador de equipamento modular (MET, um carrinho estilo riquixá — o LRV ainda estava a uma missão de distância) em direção à Cratera Cone, embora ficassem cerca de ~30 m aquém da borda devido à incerteza de navegação no terreno cratéreo. Nos momentos finais do EVA-2, Shepard improvisou uma cabeça de taco de golfe seis-ferro em um cabo de coleta de amostras e bateu duas bolas de golfe \"milhas e milhas e milhas\" (uma foi posteriormente analisada por meio de imagens a ~22 m e ~37 m). Stuart Roosa carregou sementes de árvore em Kitty Hawk que se tornaram as \"Moon Trees\" plantadas em toda a US. 42 kg de amostras retornadas.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "Saturn V (AS-509) a partir do Centro Espacial Kennedy LC-39A, 1971-01-31 21:03 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-509) a partir do Centro Espacial Kennedy LC-39A, 1971-01-31 21:03 UTC."
     },
-    {
-      "met": 0.103,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Injeção translunar. S-IVB ∆v ~3,05 km/s.",
-      "type": "nominal"
+      "note": "Injeção translunar. S-IVB ∆v ~3,05 km/s."
     },
-    {
-      "met": 0.25,
+    "csm-lm-docking": {
       "label": "ACOPLAMENTO CSM-LM",
-      "note": "Seis tentativas de acoplamento (as cinco primeiras falharam) antes de Kitty Hawk capturar suavemente Antares — anomalia nos fechos de acoplamento; causa raiz nunca reproduzida em solo.",
-      "type": "warning"
+      "note": "Seis tentativas de acoplamento (as cinco primeiras falharam) antes de Kitty Hawk capturar suavemente Antares — anomalia nos fechos de acoplamento; causa raiz nunca reproduzida em solo."
     },
-    {
-      "met": 3.414,
-      "label": "LOI",
-      "note": "Inserção em órbita lunar. SPS ∆v ~0,88 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.511,
-      "label": "TOQUE NO SOLO",
-      "note": "Antares pousa em Fra Mauro Highlands 1971-02-05 09:18 UTC — a 53 m do alvo apesar de uma falha no programa de cancelamento no computador do LM que a equipe corrigiu em tempo real.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "EVA-1",
-      "note": "Shepard + Mitchell implantam ALSEP + primeira travessia de geologia lunar nesta missão.",
-      "type": "info"
-    },
-    {
-      "met": 5.4,
-      "label": "CONE CRATER + GOLFE",
-      "note": "EVA-2: travessia em direção à cratera Cone (ficou ~30 m aquém da borda). Minutos finais — Shepard golpeia duas bolas de golfe com um taco improvisado.",
-      "type": "info"
-    },
-    {
-      "met": 5.907,
-      "label": "SUBIDA",
-      "note": "Antares decola após 33 h 31 m na superfície. 42 kg de amostras retornadas.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.192,
-      "label": "TEI",
-      "note": "Injeção para a Terra. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.001,
-      "label": "AMERISSAGEM",
-      "note": "Módulo de comando amarissou no Oceano Pacífico Sul 1971-02-09 21:05 UTC. Recuperação pelo USS New Orleans. Último confinamento de quarentena da Apollo.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.275,
+    "tcm-1": {
       "label": "MCC-2 — correção de trajetória",
       "description": "Queima do SPS em GET 30:36:08 (1971-02-02 03:39 UTC), 10,1 segundos, que levou a nave à trajetória híbrida apontada para Fra Mauro."
     },
-    {
-      "met": 3.207,
+    "tcm-2": {
       "label": "MCC-4 — correção de trajetória",
       "description": "Uma queima de impulso mínimo de 0,65 segundo em GET 76:58:12 (1971-02-04 02:01 UTC), cerca de 5 h antes da inserção em órbita lunar."
     },
-    {
-      "met": 6.899,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserção em órbita lunar. SPS ∆v ~0,88 km/s."
+    },
+    "touchdown": {
+      "label": "TOQUE NO SOLO",
+      "note": "Antares pousa em Fra Mauro Highlands 1971-02-05 09:18 UTC — a 53 m do alvo apesar de uma falha no programa de cancelamento no computador do LM que a equipe corrigiu em tempo real."
+    },
+    "eva-1": {
+      "label": "EVA-1",
+      "note": "Shepard + Mitchell implantam ALSEP + primeira travessia de geologia lunar nesta missão."
+    },
+    "cone-crater-golf": {
+      "label": "CONE CRATER + GOLFE",
+      "note": "EVA-2: travessia em direção à cratera Cone (ficou ~30 m aquém da borda). Minutos finais — Shepard golpeia duas bolas de golfe com um taco improvisado."
+    },
+    "ascent": {
+      "label": "SUBIDA",
+      "note": "Antares decola após 33 h 31 m na superfície. 42 kg de amostras retornadas."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Injeção para a Terra. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-3": {
       "label": "MCC-5 — correção de trajetória no trecho de volta",
       "description": "Uma correção de 3,0 segundos em GET 165:34:57 (1971-02-07 18:37 UTC) ajusta a trajetória de reentrada; MCC-5 é a designação do AFJ (dia 7, parte 1)."
+    },
+    "earth-return": {
+      "label": "AMERISSAGEM",
+      "note": "Módulo de comando amarissou no Oceano Pacífico Sul 1971-02-09 21:05 UTC. Recuperação pelo USS New Orleans. Último confinamento de quarentena da Apollo."
+    },
+    "descent-start": {
+      "label": "Descida motorizada do LM Antares",
+      "description": "1971-02-05 09:05 UTC, GET 108:02:27. Uma queima de descida de 764,6 segundos termina em GET 108:15:09 (1971-02-05 09:18 UTC) sobre a formação Fra Mauro."
     }
-  ]
+  }
 }

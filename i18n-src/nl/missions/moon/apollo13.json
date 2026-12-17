@@ -12,55 +12,39 @@
   "first": "De missie die een bijna-ramp veranderde in de meest gevierde reddingsoperatie van NASA",
   "dispatch": "Apollo 13 is nooit geland, en toch is het de missie die iedereen zich herinnert. Twee dagen onderweg scheurde een zuurstoftank zichzelf uit elkaar en veranderde een routinevlucht naar de Fra Mauro-hooglanden in een probleem van vier dagen: drie mannen in leven houden in een stervend ruimtevaartuig, een kwart miljoen mijl van huis. Wat hen redde was geen heldendom; het was voorbereiding en een zaal vol mensen die het probleem in realtime aanpakten en uit alles wat al aan het voertuig vastgeschroefd zat een manier om te ademen en een weg naar huis improviseerden. NASA noemde het een succesvolle mislukking. Het is dichter bij de waarheid te zeggen dat het de vlucht was die bewees dat het agentschap net zo goed was als het beweerde.",
   "description": "Apollo 13 zou de derde bemande maanlanding zijn, gericht op de Fra Mauro-hooglanden. Op 55 uur en 54 minuten in de vlucht scheurde een zuurstoftank in de Service Module, wat de elektrische systemen en levensondersteuning van de Command-Service Module lamlegde. Met de landing afgelast schakelde de bemanning — James Lovell, Jack Swigert en Fred Haise — de CSM uit, verplaatste zich naar de Lunar Module Aquarius als reddingsboot en gebruikte de daalmotor van de LM voor een motorontsteking 2 uur na pericynthion die hen op een snelle vrije-terugkeerbaan plaatste. Ze vlogen voorbij de Maan op 254 km hoogte op 15 april 1970 en plonsden veilig neer in de Stille Oceaan op 17 april 1970. De missie wordt vandaag bestudeerd als een model van gedisciplineerde technische improvisatie in real time.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "SATURN V-LANCERING",
-      "note": "Lancering vanaf KSC LC-39A. Centraalmotor van S-II tweede trap schakelde twee minuten eerder uit — buitenmotoren compenseerden.",
-      "type": "nominal"
+      "note": "Lancering vanaf KSC LC-39A. Centraalmotor van S-II tweede trap schakelde twee minuten eerder uit — buitenmotoren compenseerden."
     },
-    {
-      "met": 0.117,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunaire injectiemanoeuvre door de S-IVB; CSM + LM leggen zich vast op een cislunair traject.",
-      "type": "nominal"
+      "note": "Trans-lunaire injectiemanoeuvre door de S-IVB; CSM + LM leggen zich vast op een cislunair traject."
     },
-    {
-      "met": 1.2,
+    "tcm-1": {
       "label": "MCC-2",
-      "note": "Koerscorrectie halverwege verplaatst het ruimtevaartuig van het vrije-terugkeertraject naar een Fra Mauro-benadering.",
-      "type": "nominal"
+      "note": "Koerscorrectie halverwege verplaatst het ruimtevaartuig van het vrije-terugkeertraject naar een Fra Mauro-benadering."
     },
-    {
-      "met": 2.33,
+    "anomaly": {
       "label": "ZUURSTOFTANK #2 GESCHEURD",
-      "note": "Het cryo-roerommando van de SM veroorzaakt een kortsluiting, brand en tankbreuk. ‘Houston, we've had a problem.’ Vermogen en water nemen af; LM Aquarius wordt de reddingsboot.",
-      "type": "warning"
+      "note": "Het cryo-roerommando van de SM veroorzaakt een kortsluiting, brand en tankbreuk. ‘Houston, we've had a problem.’ Vermogen en water nemen af; LM Aquarius wordt de reddingsboot."
     },
-    {
-      "met": 2.56,
+    "tcm-2": {
       "label": "VRIJE-TERUGKEERONTSTEKING",
-      "note": "34-seconde LM afdalingsmotorontsteking keert het ruimtevaartuig terug naar een vrije-terugkeer-baan.",
-      "type": "info"
+      "note": "34-seconde LM afdalingsmotorontsteking keert het ruimtevaartuig terug naar een vrije-terugkeer-baan."
     },
-    {
-      "met": 3.21,
+    "flyby": {
       "label": "MAANVOORBIJVLUCHT",
-      "note": "Dichtstbijzijnde benadering 254 km hoogte boven de achterkant van de maan — op 400.171 km de verste afstand die mensen van de Aarde hadden bereikt (record van 1970–2026, overtroffen door Artemis II in april 2026).",
-      "type": "info"
+      "note": "Dichtstbijzijnde benadering 254 km hoogte boven de achterkant van de maan — op 400.171 km de verste afstand die mensen van de Aarde hadden bereikt (record van 1970–2026, overtroffen door Artemis II in april 2026)."
     },
-    {
-      "met": 3.31,
+    "tcm-3": {
       "label": "PC+2-ONTSTEKING",
-      "note": "Pericynthion-plus-2-uur-ontsteking verkort de terugkeer-naar-Aarde-tijd met tien uur.",
-      "type": "nominal"
+      "note": "Pericynthion-plus-2-uur-ontsteking verkort de terugkeer-naar-Aarde-tijd met tien uur."
     },
-    {
-      "met": 5.95,
+    "earth-return": {
       "label": "SPLASH-DOWN",
-      "note": "Atmosferische intrede van de CSM en landing in zee in de zuidelijke Stille Oceaan, opgepikt door de USS Iwo Jima.",
-      "type": "info"
+      "note": "Atmosferische intrede van de CSM en landing in zee in de zuidelijke Stille Oceaan, opgepikt door de USS Iwo Jima."
     }
-  ],
+  },
   "vehicle_stage": "Saturn V S-IVB (derde trap)"
 }

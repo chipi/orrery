@@ -6,24 +6,18 @@
   "type": "AVION SPATIAL NON HABITÉ · RÉALISÉE",
   "first": "USA-299 / USSF-7 — 908 jours en orbite, KSC Shuttle Landing Facility",
   "description": "Sixième vol du X-37B — premier sous la nouvelle désignation organisationnelle de l'USSF ; record de 908 jours en orbite (~2,5 ans). Lancé le 2020-05-17 à 13:14 UTC depuis CCAFS SLC-41 sur Atlas V 501 AV-081 ; atterri à KSC SLF le 2022-11-12 à 10:22 UTC. Il emportait le PRAM du Naval Research Laboratory (Photovoltaic RF Antenna Module — expérience de 1 W de conversion d'énergie solaire en faisceau de micro-ondes) et un déployeur FalconSAT-8 de l'AFRL.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Atlas V 501 (AV-081) depuis CCAFS SLC-41 le 2020-05-17.",
-      "type": "nominal"
+      "note": "Atlas V 501 (AV-081) depuis CCAFS SLC-41 le 2020-05-17."
     },
-    {
-      "met": 454,
+    "on-orbit-ops": {
       "label": "OPÉRATIONS EN ORBITE",
-      "note": "Apogée ~400 km ; opérations de charge utile classifiées.",
-      "type": "info"
+      "note": "Apogée d'environ 400 km selon les observations d'amateurs (non publiée) ; opérations de charge utile classifiées."
     },
-    {
-      "met": 908,
+    "landing": {
       "label": "ATTERRISSAGE",
-      "note": "Atterrissage autonome sur piste à KSC Shuttle Landing Facility le 2022-11-12.",
-      "type": "nominal"
+      "note": "Atterrissage autonome sur piste à KSC Shuttle Landing Facility le 2022-11-12."
     }
-  ]
+  }
 }

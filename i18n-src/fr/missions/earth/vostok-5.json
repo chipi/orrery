@@ -10,24 +10,22 @@
   "type": "ORBITE TERRESTRE HABITÉE · RÉALISÉE",
   "first": "Plus long vol orbital terrestre en solo — 4 jours 23 heures, 81 orbites",
   "description": "Vol de 81 orbites et 4 jours 23 heures de Valeri Bykovski — encore aujourd'hui la plus longue mission orbitale terrestre en solo de l'histoire. Lancé le 1963-06-14 à 11:59 UTC ; il vola la seconde moitié de sa mission aux côtés de Vostok 6 (Terechkova, lancée 2 jours plus tard). La durée prévue de 8 jours fut écourtée en raison de risques de rayonnement liés à une éruption solaire et d'une lente dégradation orbitale. Atterrit le 1963-06-19 à 11:06 UTC près de Karatal après séparation du parachute.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Vostok-K depuis Baïkonour, site 1, 1963-06-14 11:59 UTC.",
-      "type": "nominal"
+      "note": "Vostok-K depuis Baïkonour, site 1, 1963-06-14 11:59 UTC."
     },
-    {
-      "met": 2,
+    "vostok-6-join": {
       "label": "VOSTOK 6 REJOINT",
-      "note": "Vostok 6 (Terechkova) lancé le 1963-06-16 à 09:30 UTC.",
-      "type": "info"
+      "note": "Vostok 6 (Terechkova) lancé le 1963-06-16 à 09:30 UTC."
     },
-    {
-      "met": 4.965,
+    "closest-approach": {
+      "label": "PASSAGE LE PLUS PROCHE",
+      "note": "Vers 09 h 40 UTC le 16 juin 1963, Vostok 6 passe à environ 5 km de Vostok 5, selon une estimation à l'œil."
+    },
+    "eject-land": {
       "label": "ÉJECTION + ATTERRISSAGE",
-      "note": "Atterrissage près de Karatal le 19 juin 1963 à 11:06 UTC après 81 orbites.",
-      "type": "nominal"
+      "note": "Atterrissage près de Karatal le 19 juin 1963 à 11:06 UTC après 81 orbites."
     }
-  ]
+  }
 }

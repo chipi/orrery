@@ -10,7 +10,8 @@ import { waitForHydration } from './_helpers/hydration';
  *  - the header folds the ruler and the choice survives a reload;
  *  - the bottom-left column (readout, locate chip, ruler, imagery card) owns separate pixels;
  *  - "who lives here" shows the resident's photo where there is one and the dot where there is not;
- *  - founding missions are links, without the country tag, and Hope resolves in German.
+ *  - the Hope founding-mission link resolves in German (the tags and link count: vitest,
+ *    src/lib/data/orbit-regime-firsts.test.ts).
  *
  * Runs on desktop-chromium, mobile-chromium and mobile-landscape-chromium; each test says which
  * device type it is for.
@@ -332,51 +333,8 @@ test.describe('who lives here and the founding missions', () => {
     await expect(link).toHaveAttribute('href', /\/missions\?id=luna10$/);
   });
 
-  // The ruler rows open each regime's panel in place: four page loads a locale, not twenty-one.
-  for (const loc of ['en', 'de', 'ru']) {
-    test(`${loc}: no founding mission ends in a country tag; 23 of 38 are links`, async ({
-      page,
-      hasTouch,
-    }) => {
-      test.skip(hasTouch, 'the data is the same on a phone; the drawer is covered above');
-      test.slow();
-      let links = 0;
-      const tails: string[] = [];
-      for (const [route, ids] of [
-        ['/earth', ['LEO', 'MEO', 'GEO', 'HEO', 'MOON', 'L2']],
-        ['/moon', ['LLO', 'HLO', 'NRHO', 'L2']],
-        ['/mars', ['LMO', 'HMO', 'DMO']],
-        [
-          '/explore',
-          ['SUN', 'TERRESTRIAL', 'BELT', 'GIANTS', 'KUIPER', 'SCATTERED', 'HELIOPAUSE', 'OORT'],
-        ],
-      ] as Array<[string, string[]]>) {
-        await open(page, withLocale(loc, route));
-        for (const id of ids) {
-          await page.locator(`.ruler .band[data-regime="${id}"]`).click();
-          await expect(page).toHaveURL(new RegExp(`regime=${id}(&|$)`));
-          await expect(page.locator('aside.panel .firsts').first()).toBeVisible();
-          await page.waitForTimeout(200);
-          links += await page.locator('aside.panel .firsts-link').count();
-          for (const t of await page
-            .locator('aside.panel .firsts li')
-            .locator('.firsts-link, .firsts-label')
-            .allTextContents()) {
-            const m = t.match(/[(（]([^()（）]*)[)）]\s*↗?\s*$/);
-            if (
-              m &&
-              /USA|USSR|UdSSR|США|СССР|China|Китай|Netherlands|Niederlande|Нидерланды|ESA/.test(
-                m[1],
-              )
-            )
-              tails.push(t.trim());
-          }
-        }
-      }
-      expect(tails).toEqual([]);
-      expect(links).toBe(23);
-    });
-  }
+  // No country tag on a founding mission and 23 of 38 as links (en, de, ru) is a data check:
+  // src/lib/data/orbit-regime-firsts.test.ts (plan C4; here it took 12 page loads and 63 panel opens).
 
   test('de: the Hope link resolves to the mission page', async ({ page }) => {
     test.slow();

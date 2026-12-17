@@ -6,74 +6,59 @@
   "type": "MULTI-SORVOLO · ATTIVA",
   "first": "Prima missione ai Troiani di Giove; visita 11 corpi su 8 asteroidi e i loro satelliti in un'unica traiettoria di 12 anni — un numero record di oggetti su orbite solari separate",
   "description": "Lucy punta alle nubi di Lagrange L4 e L5 — popolazioni di asteroidi primordiali che precedono e seguono Giove di 60°, ritenute custodi di materiale del disco protoplanetario esterno. Tre fionde gravitazionali terrestri (2022, 2024, 2030) plasmano un'unica traiettoria che visita sette asteroidi troiani più alcuni bersagli aggiuntivi della fascia principale. Primo incontro con un asteroide: 152830 Dinkinesh (2023-11-01, ~790 m), dove le immagini hanno rivelato il satellite Selam, un binario a contatto. Bersaglio aggiuntivo della fascia principale: Donaldjohanson 2025-04. Sciame L4: Euribate + la luna Queta (2027-08), Polimele (2027-09), Leuco (2028-04), Oro (2028-11). Dopo EGA-3 (2030-12), lo sciame L5 in coda: il binario Patroclo-Menezio (2033-03) — il più grande binario troiano conosciuto, un finale azzeccato per l'omonimia della missione (Lucy, il fossile di ominide; Patroclo e Menezio, i due personaggi che nell'Iliade caddero insieme).",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Atlas V 401 da Cape Canaveral SLC-41.",
-      "type": "nominal"
+      "note": "Atlas V 401 da Cape Canaveral SLC-41."
     },
-    {
-      "met": 365,
+    "flyby-1": {
       "label": "EGA-1",
-      "note": "Prima fionda gravitazionale terrestre 2022-10-16.",
-      "type": "info"
+      "note": "Prima fionda gravitazionale terrestre 2022-10-16."
     },
-    {
-      "met": 746,
+    "flyby-2": {
       "label": "DINKINESH",
-      "note": "2023-11-01. Primo sorvolo di un asteroide — corpo della fascia principale di ~790 m; scoperto il satellite Selam (binario a contatto).",
-      "type": "info"
+      "note": "2023-11-01. Primo sorvolo di un asteroide — corpo della fascia principale di ~790 m; scoperto il satellite Selam (binario a contatto)."
     },
-    {
-      "met": 1282,
-      "label": "DONALDJOHANSON",
-      "note": "Sorvolo aggiuntivo nella fascia principale, 2025-04. Asteroide binario a contatto di tipo C, lungo circa 8 km.",
-      "type": "info"
-    },
-    {
-      "met": 2126.001,
-      "label": "EURYBATES + QUETA",
-      "note": "2027-08. Primo incontro con un troiano. Asteroide di tipo C di 64 km + luna di 1 km.",
-      "type": "info"
-    },
-    {
-      "met": 2160,
-      "label": "POLYMELE",
-      "note": "Troiano di tipo P di 21 km con un satellite senza nome.",
-      "type": "info"
-    },
-    {
-      "met": 2376,
-      "label": "LEUCUS",
-      "note": "Troiano di tipo D di 35 km, rotatore lento (446 h).",
-      "type": "info"
-    },
-    {
-      "met": 2583,
-      "label": "ORUS",
-      "note": "Troiano D-type di 51 km.",
-      "type": "info"
-    },
-    {
-      "met": 3358,
-      "label": "EGA-3",
-      "note": "Ultima fionda gravitazionale terrestre nel 2030-12. Si dirige verso la nube L5.",
-      "type": "info"
-    },
-    {
-      "met": 4155,
-      "label": "PATROCLUS-MENOETIUS",
-      "note": "2033-03. Culmine della missione: troiano binario di 113 km + 104 km.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 1154,
+    "flyby-3": {
       "label": "Fionda gravitazionale terrestre n. 2",
       "description": "2024-12-13 (secondo il profilo di missione rivisto)."
+    },
+    "flyby-4": {
+      "label": "DONALDJOHANSON",
+      "note": "Sorvolo aggiuntivo nella fascia principale, 2025-04. Asteroide binario a contatto di tipo C, lungo circa 8 km."
+    },
+    "flyby-5": {
+      "label": "EURYBATES + QUETA",
+      "note": "2027-08. Primo incontro con un troiano. Asteroide di tipo C di 64 km + luna di 1 km."
+    },
+    "flyby-6": {
+      "label": "POLYMELE",
+      "note": "Troiano di tipo P di 21 km con un satellite senza nome."
+    },
+    "flyby-7": {
+      "label": "LEUCUS",
+      "note": "Troiano di tipo D di 35 km, rotatore lento (446 h)."
+    },
+    "flyby-8": {
+      "label": "ORUS",
+      "note": "Troiano D-type di 51 km."
+    },
+    "flyby-9": {
+      "label": "EGA-3",
+      "note": "Ultima fionda gravitazionale terrestre nel 2030-12. Si dirige verso la nube L5."
+    },
+    "edl-or-oi": {
+      "label": "PATROCLUS-MENOETIUS",
+      "note": "2033-03. Culmine della missione: troiano binario di 113 km + 104 km."
+    },
+    "tli-or-tmi": {
+      "label": "Inserimento trans-troiano",
+      "description": "Lo stadio superiore Centaur porta Lucy su una complessa traiettoria con più incontri, che sfrutta tre fionde gravitazionali terrestri (2022, 2024, 2030) per raggiungere entrambi gli sciami troiani."
+    },
+    "arrival": {
+      "label": "Avvicinamento a Eurybates (troiano L4)",
+      "description": "2027-08-12. Lucy raggiunge la nube troiana L4."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore Centaur (Atlas V 401)"
 }

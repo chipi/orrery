@@ -111,7 +111,11 @@ jobs:
     # Matrix: desktop and mobile are sharded across 4 parallel legs each,
     # mobile-landscape across 3 (desktop 2 → 4 and landscape 2 → 3 on
     # 2026-10-29; history below),
-    # via Playwright's `--shard=N/M` (GH #277 / W7).
+    # via Playwright's `--shard=N/M` (GH #277 / W7) until 2026-12-15; since then each leg's
+    # spec files come from scripts/e2e-shard.mjs, packed by recorded duration
+    # (tests/e2e/shard-durations.json). Playwright's shards are contiguous runs of equal test
+    # count in file order, so the explore-* specs fell together: 8.9-31.3 min of tests a leg
+    # on run 49512752194, against ~20 min each packed by duration.
     #
     # Sharding history:
     #   - Originally desktop + mobile each ran as a single matrix entry
@@ -299,10 +303,47 @@ jobs:
 
       - run: npm ci
 
+      # The browser download has failed with ENOTFOUND on
+      # playwright.download.prss.microsoft.com (runs 39593426169,
+      # 39608387925) and once took 937 s (40304194615). Cache the browser
+      # per Playwright version and retry both network steps.
+      - name: Resolve Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      # Runs while the app builds (9-32 s a leg in run 49512752194); the step
+      # before the tests waits for it and fails the leg if it failed.
+      - name: Start the Playwright Chromium install
+        run: |
+          (
+            set +e
+            # The runner image's packages.microsoft.com source answered 403 on 2026-12-15 and
+            # failed apt-get update inside install-deps; nothing here installs from it.
+            grep -l 'packages.microsoft.com' /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
+            retry() { for i in 1 2 3; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 15)); done; return 1; }
+            if [ "${{ steps.pw-cache.outputs.cache-hit }}" = 'true' ]; then
+              retry npx playwright install-deps chromium
+            else
+              retry npx playwright install --with-deps chromium
+            fi
+            echo $? > "$RUNNER_TEMP/pw-install.exit"
+          ) > "$RUNNER_TEMP/pw-install.log" 2>&1 &
+
       # Produce build/ on the runner. The web container bind-mounts it,
       # so this step is the precondition for `docker compose up -d web`
       # to serve anything.
       - run: npm run build
+        # CI's validate-data step gates this commit on these events (plan C1); schedule and
+        # workflow_dispatch have no paired CI run and keep the build's own pass.
+        env:
+          ORRERY_VALIDATE_DATA_GATED_BY_CI: ${{ contains(fromJSON('["pull_request","push","workflow_run"]'), github.event_name) && '1' || '' }}
 
       - name: Bring up web container
         run: docker compose up -d web
@@ -331,38 +372,35 @@ jobs:
           curl -sfI http://localhost:8080/data/launches.json | grep -i 'cache-control: no-cache'
           curl -sfI http://localhost:8080/data/launches.json | grep -i 'content-type: application/json'
 
-      # The browser download has failed with ENOTFOUND on
-      # playwright.download.prss.microsoft.com (runs 39593426169,
-      # 39608387925) and once took 937 s (40304194615). Cache the browser
-      # per Playwright version and retry both network steps.
-      - name: Resolve Playwright version
-        id: pw
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        id: pw-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
-
-      - name: Install Playwright Chromium
+      - name: Wait for the Playwright Chromium install
         run: |
-          retry() { for i in 1 2 3; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 15)); done; return 1; }
-          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = 'true' ]; then
-            retry npx playwright install-deps chromium
-          else
-            retry npx playwright install --with-deps chromium
-          fi
+          # The foreground step's worst case: three attempts and 90 s of backoff.
+          for i in $(seq 1 600); do [ -f "$RUNNER_TEMP/pw-install.exit" ] && break; sleep 2; done
+          if [ ! -f "$RUNNER_TEMP/pw-install.exit" ]; then cat "$RUNNER_TEMP/pw-install.log"; echo "Playwright install still running after 20 min"; exit 1; fi
+          cat "$RUNNER_TEMP/pw-install.log"
+          exit "$(cat "$RUNNER_TEMP/pw-install.exit")"
 
       - name: Run Playwright against docker web (${{ matrix.project }} ${{ matrix.shard_id }})
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:8080
-        # Per-shard run. Desktop legs use `1/2` + `2/2`, mobile legs
-        # `1/4`..`4/4`; Playwright partitions tests across shards by file
-        # count. fail-fast: false on the strategy so one shard's failure
+        # Per-shard run: this leg's spec files, packed by recorded duration
+        # (scripts/e2e-shard.mjs). fail-fast: false on the strategy so one shard's failure
         # doesn't suppress the others' diagnostics.
-        run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }} --workers=${{ inputs.workers || '1' }}
+        run: |
+          node scripts/e2e-shard.mjs ${{ matrix.project }} ${{ matrix.shard }} > shard-files.txt
+          echo "Spec files in this shard:" && sed 's/^/  /' shard-files.txt
+          mapfile -t files < shard-files.txt
+          npx playwright test --project=${{ matrix.project }} --workers=${{ inputs.workers || '1' }} "${files[@]}"
+
+      # Every leg's report, for scripts/e2e-durations.mjs to refresh the shard durations.
+      - name: Upload the JSON report for the shard durations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: e2e-results-${{ matrix.project }}-${{ matrix.shard_id }}
+          path: playwright-results.json
+          retention-days: 30
+          if-no-files-found: ignore
 
       - name: Tests that needed a retry
         if: always()

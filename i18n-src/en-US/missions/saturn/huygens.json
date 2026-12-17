@@ -7,31 +7,47 @@
   "first": "First and only soft landing in the outer solar system — parachuted through Titan's atmosphere on 2005-01-14",
   "dispatch": "Huygens was sent not to orbit but to fall. Strapped to Cassini for seven years, it detached on Christmas Day 2004 and coasted alone toward Titan for twenty days. When it hit Titan's atmosphere at six kilometres per second, a heat shield bought the time it needed; then three parachute stages slowed it for two and a half hours through an orange haze no instrument had ever crossed. It photographed river valleys, measured wind speeds, smelled the atmosphere — and touched down on a floodplain of rounded water-ice pebbles. It was the first landing ever made in the outer solar system, and no spacecraft has landed there since.",
   "description": "ESA's Huygens probe rode aboard NASA's Cassini spacecraft on a 7-year interplanetary cruise to the Saturn system, arriving at Saturn in July 2004. Released on 2004-12-25, it coasted for 20 days before entering Titan's nitrogen–methane atmosphere on 2005-01-14 at 6 km/s. An aeroshell slowed the probe to subsonic speed; three successive parachute stages then guided it through 2 hours 27 minutes of descent, collecting the first direct measurements of Titan's atmosphere — temperature, pressure, wind, and chemical composition at all altitudes. The probe transmitted 350 images during descent and continued transmitting from the surface for 72 minutes, revealing a floodplain of rounded water-ice pebbles beneath a thin veneer of liquid methane at 10.3°S, 192.3°W.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH (WITH CASSINI)",
       "note": "Titan IVB / Centaur lifts the Cassini–Huygens stack. Huygens rides as an attached probe for the 7-year VVEJGA cruise.",
-      "type": "nominal"
+      "title": "Launch (with Cassini)",
+      "description": "Titan IVB / Centaur lifts the 5712 kg Cassini–Huygens stack from Cape Canaveral. Huygens rides aboard Cassini as an attached entry probe; the 7-year VVEJGA cruise to Saturn begins."
     },
-    {
-      "met": 2451,
+    "flyby-1": {
+      "label": "Venus #1 — gravity assist",
+      "description": "First Venus flyby (1998-04-26, 284 km altitude). Gravity assist raises the spacecraft's aphelion as part of the energy-building VVEJGA sequence."
+    },
+    "flyby-2": {
+      "label": "Venus #2 — gravity assist",
+      "description": "Second Venus flyby (1999-06-24, 623 km). Together with the first assist, sets up the Earth flyby 55 days later."
+    },
+    "flyby-3": {
+      "label": "Earth — gravity assist",
+      "description": "1171 km above the South Pacific (1999-08-18). The orbit is now energetic enough to cross Jupiter's."
+    },
+    "flyby-4": {
+      "label": "Jupiter — gravity assist",
+      "description": "9.85 million km from Jupiter (2000-12-30). Final assist delivers the remaining velocity for Saturn arrival."
+    },
+    "edl-or-oi-1": {
       "label": "SATURN ORBIT INSERTION",
       "note": "Cassini (and attached Huygens) captured into Saturn orbit 2004-07-01.",
-      "type": "nominal"
+      "title": "Saturn orbit insertion (Cassini)",
+      "description": "Cassini's main-engine burn (2004-07-01) captures the stack into Saturn orbit. Huygens remains dormant, attached to Cassini, for the next six months while the orbiter homes in on a Titan flyby geometry."
     },
-    {
-      "met": 2628,
+    "separation": {
       "label": "HUYGENS RELEASE",
       "note": "Probe released from Cassini 2004-12-25; 20-day ballistic coast to Titan.",
-      "type": "nominal"
+      "title": "Huygens release",
+      "description": "Huygens released from Cassini on 2004-12-25, coasting toward Titan on a ballistic trajectory with no propulsion. The probe then hibernated for 20 days."
     },
-    {
-      "met": 2648,
+    "edl-or-oi-2": {
       "label": "TITAN ENTRY + LANDING",
       "note": "2005-01-14: heat shield, three parachute stages, 2.5-hour descent, surface landing — first outer-solar-system soft landing.",
-      "type": "nominal"
+      "title": "Titan atmosphere entry — EDL",
+      "description": "2005-01-14: entry at 6 km/s, heat shield slows to subsonic; main chute at 160 km deploys; 2.5-hour parachute descent through Titan's haze transmitting 350 images and full atmospheric profiles. Touchdown on a floodplain of rounded water-ice pebbles at 10.3°S, 192.3°W — the first and only soft landing in the outer solar system."
     }
-  ],
+  },
   "vehicle_stage": "Centaur upper stage"
 }

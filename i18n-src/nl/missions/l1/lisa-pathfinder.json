@@ -6,49 +6,35 @@
   "type": "TECHNOLOGIETEST VOOR ZWAARTEKRACHTSGOLVEN · UITGEVOERD",
   "first": "De test van ESA of twee vrij zwevende testmassa's in vrije val gehouden en gemeten konden worden, als basis voor een ruimteobservatorium voor zwaartekrachtsgolven",
   "description": "LISA Pathfinder, ESA's test van de technologie voor een observatorium voor zwaartekrachtsgolven in de ruimte, verliet Kourou op een Vega op 3 december 2015 om 04:04 UTC en scheidde 1 uur 45 minuten later in een baan van 200 km bij 1540 km. De aandrijfmodule verhoogde het apogeum in zes ontstekingen van 7 tot 12 december, en het ruimtevaartuig bereikte op 22 januari 2016 zijn baan rond het punt L1 van zon en aarde, ongeveer 1,5 miljoen km van de aarde, waar het de module losliet. De twee testmassa's werden op 15 en 16 februari vrijgegeven en de wetenschap begon op 1 maart, gepland voor zes maanden en uitgevoerd gedurende 16. De massa's bleven in vrije val tot op ongeveer tien miljardsten van een miljardste van de zwaartekracht van de aarde. De missie werd afgesloten op 30 juni 2017.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Vega VV06 vanaf Kourou, 3 december 2015, 04:04 UTC.",
-      "type": "nominal"
+      "note": "Vega VV06 vanaf Kourou, 3 december 2015, 04:04 UTC."
     },
-    {
-      "met": 0.0733,
+    "separation": {
       "label": "SCHEIDING",
-      "note": "1 u 45 min na de lancering, in een baan van 200 km bij 1540 km.",
-      "type": "nominal"
+      "note": "1 u 45 min na de lancering, in een baan van 200 km bij 1540 km."
     },
-    {
-      "met": 4,
+    "phasing-1": {
       "label": "BAANVERHOGING",
-      "note": "Zes ontstekingen om het apogeum te verhogen van 7 tot 12 december 2015.",
-      "type": "nominal"
+      "note": "Zes ontstekingen om het apogeum te verhogen van 7 tot 12 december 2015."
     },
-    {
-      "met": 50,
+    "arrival-1": {
       "label": "AANKOMST BIJ L1",
-      "note": "22 januari 2016, 1,5 miljoen km van de aarde; aandrijfmodule afgeworpen.",
-      "type": "nominal"
+      "note": "22 januari 2016, 1,5 miljoen km van de aarde; aandrijfmodule afgeworpen."
     },
-    {
-      "met": 74,
+    "phasing-2": {
       "label": "TESTMASSA'S VRIJ",
-      "note": "Vrijgegeven op 15 en 16 februari 2016.",
-      "type": "nominal"
+      "note": "Vrijgegeven op 15 en 16 februari 2016."
     },
-    {
-      "met": 89,
+    "phasing-3": {
       "label": "WETENSCHAP BEGINT",
-      "note": "1 maart 2016; er volgden 16 maanden operaties.",
-      "type": "nominal"
+      "note": "1 maart 2016; er volgden 16 maanden operaties."
     },
-    {
-      "met": 575,
+    "arrival-2": {
       "label": "MISSIE AFGESLOTEN",
-      "note": "30 juni 2017; laatste commando op 18 juli.",
-      "type": "nominal"
+      "note": "30 juni 2017; laatste commando op 18 juli."
     }
-  ],
+  },
   "vehicle_stage": "vierde trap AVUM van de Vega"
 }

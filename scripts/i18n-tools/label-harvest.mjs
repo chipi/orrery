@@ -30,8 +30,8 @@ for (const [loc, set] of Object.entries(need)) {
     if (!fs.existsSync(lp)) continue;
     const e = JSON.parse(fs.readFileSync(p, 'utf8'));
     const t = JSON.parse(fs.readFileSync(lp, 'utf8'));
-    (e.events ?? []).forEach((x, i) => {
-      const tl = t.events?.[i]?.label;
+    Object.entries(e.events ?? {}).forEach(([id, x]) => {
+      const tl = t.events?.[id]?.label;
       if (set.has(x.label) && tl && tl !== x.label)
         (seen[x.label] ||= {})[tl] = ((seen[x.label] ||= {})[tl] || 0) + 1;
     });

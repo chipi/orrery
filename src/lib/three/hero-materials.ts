@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * "Hero-level" PBR material + environment toolkit (Tier B render upgrade).
@@ -18,7 +19,10 @@ import * as THREE from 'three';
 
 // ── Environment (image-based lighting) ─────────────────────────────────────
 
-let cachedEnv: THREE.Texture | null = null;
+// One per renderer: the environment is a render target, which exists only in the WebGL context
+// that drew it. Shared, every renderer after the first (each /fly act, after the cruise) bound a
+// texture its context did not have and got no image-based lighting at all.
+const cachedEnv = new WeakMap<THREE.WebGLRenderer, THREE.Texture>();
 
 /**
  * A dramatic "deep space" IBL scene: a dark navy surround, one bright warm SUN
@@ -58,12 +62,13 @@ function buildSpaceEnvScene(): THREE.Scene {
  * HDRI file. Reused across scenes/cards — build it once per renderer.
  */
 export function heroEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
-  if (cachedEnv) return cachedEnv;
+  const cached = cachedEnv.get(renderer);
+  if (cached) return cached;
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const scene = buildSpaceEnvScene();
-  cachedEnv = pmrem.fromScene(scene, 0.02).texture;
+  const env = pmrem.fromScene(buildSpaceEnvScene(), 0.02).texture;
   pmrem.dispose();
-  return cachedEnv;
+  cachedEnv.set(renderer, env);
+  return env;
 }
 
 /**
@@ -90,7 +95,7 @@ export function solarCellTexture(): THREE.Texture {
   const s = 256;
   const c = document.createElement('canvas');
   c.width = c.height = s;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   ctx.fillStyle = '#16233f';
   ctx.fillRect(0, 0, s, s);
   const n = 12;
@@ -131,7 +136,7 @@ function foilRoughnessTexture(): THREE.Texture {
   const s = 128;
   const c = document.createElement('canvas');
   c.width = c.height = s;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext('2d', TEXTURE_2D)!;
   const img = ctx.createImageData(s, s);
   for (let i = 0; i < s * s; i++) {
     // value-noise-ish: mix a couple of hashed frequencies. Keep the range

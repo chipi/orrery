@@ -293,7 +293,13 @@
   });
 </script>
 
-<div class="coast" class:hud-hidden={hudHidden} data-testid="coast-scene" data-warm={warmNote}>
+<div
+  class="coast"
+  class:hud-hidden={hudHidden}
+  class:external={externalClock}
+  data-testid="coast-scene"
+  data-warm={warmNote}
+>
   <div class="canvas" class:unpainted={!painted} bind:this={container}></div>
   {#if beatEvent?.note}
     <p class="beat-caption" data-testid="coast-beat-caption">
@@ -562,6 +568,10 @@
     font-family: var(--font-mono, 'Space Mono', monospace);
     color: #cfe4ff;
   }
+  /* The readouts let the drag through to the camera; their (i) chips still take a click. */
+  .hud :global(a.chip) {
+    pointer-events: auto;
+  }
   .title {
     position: absolute;
     top: 1.1rem;
@@ -693,6 +703,17 @@
     position: absolute;
     bottom: 1rem;
     right: 1.2rem;
+  }
+  /* Under /fly's play bar (14-72 px up on a desktop, 9-46 on a phone) the chip was covered and
+     could not be pressed: it sits above the bar. */
+  .coast.external .show-hud-slot {
+    bottom: 84px;
+  }
+  /* On touch /fly's tab bar carries the HUD toggle beside CAPCOM. */
+  @media (hover: none), (pointer: coarse) {
+    .coast.external .show-hud-slot {
+      display: none;
+    }
   }
   /* Portrait phones: the title + top-right readouts collide at ~393px. Drop the
      mission name/agency (the phase chip carries the context) + shrink the

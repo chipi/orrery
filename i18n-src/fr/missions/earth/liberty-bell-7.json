@@ -10,30 +10,22 @@
   "first": "Deuxième vol suborbital américain ; une défaillance de l'écoutille a fait perdre la capsule (récupérée en 1999)",
   "dispatch": "Liberty Bell 7 a volé sans défaut et reste dans les mémoires pour les trente secondes qui ont suivi son arrêt de vol. Le saut suborbital de Gus Grissom a répété celui de Shepard — preuve que le premier vol n'était pas un coup de chance — mais sur l'eau, la nouvelle écoutille explosive s'est déclenchée toute seule, la capsule s'est remplie d'eau et a coulé au fond de l'Atlantique, tandis que Grissom manquait de se noyer dans sa combinaison qui se remplissait. Avait-il heurté la commande, ou s'était-elle déclenchée d'elle-même ? On en a débattu jusqu'à la fin de sa vie sans jamais trancher. La vraie leçon du vol était plus discrète et plus utile : la partie la plus dangereuse d'un vol spatial n'est pas toujours le vol spatial lui-même.",
   "description": "Vol suborbital de 15 min de Gus Grissom — deuxième Américain dans l'espace, premier vol Mercury doté d'une écoutille de secours explosive. Après l'amerrissage, l'écoutille s'est déclenchée prématurément, la capsule s'est remplie d'eau et Liberty Bell 7 a coulé par 4900 m de fond ; Grissom s'est échappé, mais sa combinaison a pris l'eau et il a failli se noyer lors de la récupération par hélicoptère. La cause du déclenchement de l'écoutille est restée controversée pendant des décennies ; Grissom a toujours affirmé ne pas avoir heurté le percuteur. Récupérée le 1999-07-20 par une expédition Oceaneering/Discovery Channel, restaurée et aujourd'hui exposée au Kansas Cosmosphere & Space Center, Hutchinson KS. Le livre de Tom Wolfe / film de 1983 The Right Stuff a dramatisé ce vol + la controverse de l'écoutille.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "MR-4 depuis Cap Canaveral LC-5 1961-07-21 12:20 UTC.",
-      "type": "nominal"
+      "note": "MR-4 depuis Cap Canaveral LC-5 1961-07-21 12:20 UTC."
     },
-    {
-      "met": 0.0035,
+    "apogee": {
       "label": "APOGÉE",
-      "note": "Apogée 190 km après 2,5 minutes ; ~5 min d'impesanteur.",
-      "type": "info"
+      "note": "Apogée à 190 km environ 5 minutes après le décollage ; environ 5 min d'apesanteur."
     },
-    {
-      "met": 0.0108,
+    "splashdown": {
       "label": "AMERRISSAGE",
-      "note": "Océan Atlantique 486 km en aval. Écoutille déclenchée prématurément — capsule inondée et coulée. Grissom s'est échappé ; récupéré par l'USS Randolph.",
-      "type": "warning"
+      "note": "Océan Atlantique, à 486 km en aval de la trajectoire. La trappe a sauté prématurément (la cause fait toujours débat) ; la capsule s'est remplie d'eau et a coulé. Grissom s'est échappé et a été récupéré par l'USS Randolph."
     },
-    {
-      "met": 13880,
+    "capsule-recovery": {
       "label": "RÉCUPÉRATION DE LA CAPSULE",
-      "note": "Liberty Bell 7 remontée de 4900 m de profondeur par Oceaneering International, 1999-07-20.",
-      "type": "info"
+      "note": "Liberty Bell 7 remontée de 4900 m de profondeur par Oceaneering International, 1999-07-20."
     }
-  ]
+  }
 }

@@ -37,5 +37,72 @@
     { "id": "proton-k", "role": "launcher" },
     { "id": "salyut-7", "role": "station" },
     { "id": "baikonur-200", "role": "launch-site" }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "operational-orbit",
+        "met_days": 15.18,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-crew-docks",
+        "met_days": 24.66,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "contact-lost",
+        "met_days": 1028.18,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "rescue-docking",
+        "met_days": 1145.55,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "kosmos-1686-docks",
+        "met_days": 1261.6,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "last-crew",
+        "met_days": 1477.88,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "last-crew-leaves",
+        "met_days": 1527.8007,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "re-entry",
+        "met_days": 3215.18,
+        "time_precision": "hour",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

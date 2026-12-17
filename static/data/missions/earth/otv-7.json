@@ -47,5 +47,30 @@
       "id": "lc-39a",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "on-orbit-ops",
+        "met_days": 217,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      },
+      {
+        "id": "landing",
+        "met_days": 434,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      }
+    ]
+  }
 }

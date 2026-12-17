@@ -6,15 +6,39 @@
   "type": "DEMOSTRADOR DE ENTRADA ATMOSFÉRICA, DESCENSO Y ATERRIZAJE · ESTRELLADO",
   "first": "Primer intento de la ESA con un módulo de aterrizaje propio en Marte; tenía la intención de demostrar la tecnología de EDL antes de ExoMars Rosalind Franklin",
   "description": "Schiaparelli era el demostrador de entrada, descenso y aterrizaje que viajaba como carga secundaria en el ExoMars Trace Gas Orbiter (TGO). Llamada así por el astrónomo italiano Giovanni Schiaparelli, la sonda se construyó para poner a prueba el sistema de EDL que la ESA pensaba ampliar para el róver Rosalind Franklin. Schiaparelli se separó del TGO el 16 de octubre de 2016 y entró en la atmósfera marciana tres días después. El perfil de descenso se vino abajo: una unidad de medición inercial saturada hizo que el software de navegación creyera que la sonda ya había aterrizado, cuando aún estaba en altura — el paracaídas se soltó antes de tiempo y los propulsores de frenado se apagaron tras funcionar solo 3 segundos. Schiaparelli golpeó la superficie a ~150 m/s. El propio TGO completó con éxito la inserción orbital y sigue operando.",
-  "events": [
-    { "met": 0, "label": "LANZAMIENTO", "note": "Proton-M desde Baikonur, 2016-03-14. Conjunto TGO + Schiaparelli.", "type": "nominal" },
-    { "met": 0.01, "label": "TMI", "note": "Inyección trans-Marte en la etapa superior Briz-M.", "type": "nominal" },
-    { "met": 30, "label": "TCM 1", "note": "Primera corrección de trayectoria durante el crucero de 7 meses.", "type": "info" },
-    { "met": 120, "label": "TCM 2", "note": "Corrección de rumbo a mitad del crucero.", "type": "info" },
-    { "met": 216, "label": "TCM 3", "note": "Corrección final de aproximación antes de la separación del TGO/Schiaparelli.", "type": "info" },
-    { "met": 216.5, "label": "SEPARACIÓN", "note": "Schiaparelli se separó del TGO el 2016-10-16, tres días antes de la entrada atmosférica.", "type": "nominal" },
-    { "met": 219, "label": "ENTRADA", "note": "Entrada en la atmósfera el 19 de octubre de 2016.", "type": "nominal" },
-    { "met": 219.01, "label": "ANOMALÍA EN EL DESCENSO", "note": "Saturación de la IMU → expulsión prematura del paracaídas + corte de los propulsores en altitud → impacto a ~150 m/s en Meridiani Planum.", "type": "warning" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LANZAMIENTO",
+      "note": "Proton-M desde Baikonur, 2016-03-14. Conjunto TGO + Schiaparelli."
+    },
+    "tli-or-tmi": {
+      "label": "TMI",
+      "note": "Inyección trans-Marte en la etapa superior Briz-M."
+    },
+    "tcm-1": {
+      "label": "TCM 1",
+      "note": "Primera corrección de trayectoria durante el crucero de 7 meses."
+    },
+    "tcm-2": {
+      "label": "TCM 2",
+      "note": "Corrección de rumbo a mitad del crucero."
+    },
+    "tcm-3": {
+      "label": "TCM 3",
+      "note": "Corrección final de aproximación antes de la separación del TGO/Schiaparelli."
+    },
+    "separation": {
+      "label": "SEPARACIÓN",
+      "note": "Schiaparelli se separó del TGO el 2016-10-16, tres días antes de la entrada atmosférica."
+    },
+    "edl-or-oi": {
+      "label": "ENTRADA",
+      "note": "Entrada en la atmósfera el 19 de octubre de 2016."
+    },
+    "anomaly": {
+      "label": "ANOMALÍA EN EL DESCENSO",
+      "note": "Saturación de la IMU → expulsión prematura del paracaídas + corte de los propulsores en altitud → impacto a ~150 m/s en Meridiani Planum."
+    }
+  },
   "vehicle_stage": "Proton-M con etapa superior Briz-M; ExoMars 2016 lanzó juntos TGO y Schiaparelli"
 }

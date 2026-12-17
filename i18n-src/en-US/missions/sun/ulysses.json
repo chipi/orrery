@@ -6,37 +6,41 @@
   "type": "SOLAR POLAR ORBITER · FLOWN",
   "first": "Only spacecraft ever to enter a high-inclination heliocentric orbit; only direct measurements of the solar wind at all heliographic latitudes",
   "description": "Joint ESA / NASA mission. Launched 1990-10-06 from STS-41 Discovery + IUS + PAM-S upper stages, Ulysses used a Jupiter gravity assist on 1992-02-08 to deflect itself ~80° out of the ecliptic — the only way to reach a near-polar Sun-relative orbit from Earth's near-equatorial orbital plane. Three full polar orbits of the Sun over 18.5 years mapped the solar wind, heliospheric magnetic field, and energetic particles at all heliographic latitudes — direct measurements that revealed how solar-wind structure varies between equatorial slow-wind regions and high-latitude fast-wind streams from coronal holes. Mission terminated 2009-06-30 when thruster hydrazine froze in the lines. Hardware remains in heliocentric polar orbit.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "STS-41 Discovery deploys Ulysses + IUS / PAM-S upper stages.",
-      "type": "nominal"
+      "title": "Launch — STS-41 Discovery / IUS+PAM-S",
+      "description": "Cape Canaveral, 1990-10-06. Joint ESA / NASA mission, deployed from Space Shuttle Discovery and accelerated by a two-stage upper stage (Inertial Upper Stage + Payload Assist Module-S) — the fastest spacecraft ever launched at the time (15.4 km/s relative to Earth after the upper stages fired)."
     },
-    {
-      "met": 490,
+    "flyby": {
       "label": "JUPITER FLYBY",
       "note": "Gravity assist deflects Ulysses ~80° out of the ecliptic into a polar Sun-relative orbit.",
-      "type": "nominal"
+      "title": "Jupiter — out-of-ecliptic gravity assist",
+      "description": "Closest approach 380,000 km above Jupiter's cloud tops (6.3 Jupiter radii from its centre) on 1992-02-08. The encounter was used for one purpose: bend Ulysses's trajectory ~80° out of the ecliptic plane, an angle no chemical rocket could deliver from Earth directly. The flyby left Ulysses on a polar solar orbit — the only spacecraft ever to study the Sun's poles."
     },
-    {
-      "met": 1359,
+    "phasing-1": {
       "label": "FIRST SOUTH POLAR PASS",
       "note": "First-ever direct measurements of solar wind over a Sun pole.",
-      "type": "nominal"
+      "title": "First south polar pass",
+      "description": "September 1994. Ulysses passed over the Sun's south solar pole for the first time, mapping the polar magnetic field structure + the high-speed solar wind streaming from the polar coronal holes. The solar minimum conditions made for a 'clean' polar wind sample."
     },
-    {
-      "met": 1758,
+    "phasing-2": {
       "label": "FIRST NORTH POLAR PASS",
       "note": "Completion of the first full solar polar orbit.",
-      "type": "nominal"
+      "title": "First north polar pass",
+      "description": "July 1995. Companion to the south polar pass, this time over the northern solar pole. The two passes together delivered the first true 3D map of the heliosphere — confirming the Sun's polar magnetic-field structure flips during solar maximum (a finding Ulysses confirmed in its second polar pass set, 2000-2001)."
     },
-    {
-      "met": 6842,
+    "milestone": {
+      "label": "Through comet Hyakutake's tail",
+      "description": "1996-05-01. Ulysses flew through the tail of comet Hyakutake, by chance: the longest comet tail ever recorded."
+    },
+    "anomaly": {
       "label": "MISSION END",
       "note": "Thruster lines freeze; final command issued 2009-06-30.",
-      "type": "info"
+      "title": "End of mission — propellant frozen",
+      "description": "2009-06-30. Ulysses was decommissioned after 18 years of operation — far beyond the planned 5-year mission. The cause was thermal: as the RTG decayed below the threshold needed to keep hydrazine propellant lines warm, the propellant would have frozen and the spacecraft become unrecoverable. Three polar pass sets had been completed by then; the heliospheric data archive remains the standard reference."
     }
-  ],
+  },
   "vehicle_stage": "IUS + PAM-S upper stage"
 }

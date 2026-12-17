@@ -50,5 +50,55 @@
       "id": "jiuquan-slc-43",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+  {
+    "id": "liftoff",
+    "met_days": 0,
+    "time_precision": "minute",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "orbit-insert",
+    "met_days": 0.006794,
+    "time_precision": "second",
+    "source": "https://en.cmse.gov.cn/missions/shenzhouv/ (\"At 587 seconds spaceship separated from the rocket and entered an elliptical orbit with inclination of 42.4o\")",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "module-separation",
+    "met_days": 0.858333,
+    "time_precision": "minute",
+    "source": "https://en.people.cn/200310/16/eng20031016_126110.shtml (\"At 05:36, the re-entry module separated from the orbital module.\")",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "retrofire",
+    "met_days": 0.859722,
+    "time_precision": "minute",
+    "source": "https://en.people.cn/200310/16/eng20031016_126110.shtml (\"At 05:38, the retros were ignited to slowdown the re-entry.\")",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "reentry",
+    "met_days": 0.877778,
+    "time_precision": "minute",
+    "source": "https://en.people.cn/200310/16/eng20031016_126110.shtml (\"At 06:04, the module was in the 'black-out' zone, when it entered the atmosphere.\")",
+    "kind": "note",
+    "severity": "nominal"
+  },
+  {
+    "id": "landing",
+    "met_days": 0.8908,
+    "time_precision": "minute",
+    "kind": "note",
+    "severity": "nominal"
+  }
+]
+  }
 }

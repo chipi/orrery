@@ -6,31 +6,23 @@
   "type": "DIMOSTRAZIONE SU MARTE SENZA EQUIPAGGIO · ANNULLATA",
   "first": "Primo sistema di lancio completamente riutilizzabile per tentare l'atterraggio su Marte",
   "description": "Una dimostrazione senza equipaggio dell'architettura Starship per Marte: lancio su Super Heavy, rifornimento in LEO da una variante cisterna, poi iniezione trans-marziana di una Starship completamente rifornita e discesa propulsa verso la superficie marziana. SpaceX puntava alla finestra di fine 2026. Nel febbraio 2026 Elon Musk ha dato la priorità alla Luna e ha detto che il lavoro su Marte sarebbe iniziato tra circa cinque-sette anni, abbandonando l'obiettivo di fine 2026; non c'è una nuova data. Una Starship marziana porterebbe circa cento tonnellate per atterraggio, contro poche migliaia di chilogrammi dei lander attuali.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Starship da Boca Chica o Cape Canaveral: primo lancio interplanetario super pesante.",
-      "type": "nominal"
+      "note": "Starship da Boca Chica o Cape Canaveral: primo lancio interplanetario super pesante."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "RICARICA ORBITALE",
-      "note": "Rendezvous con la Starship cisterna e trasferimento di propellente in LEO nell'arco di più voli.",
-      "type": "nominal"
+      "note": "Rendezvous con la Starship cisterna e trasferimento di propellente in LEO nell'arco di più voli."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "ACCENSIONE TMI",
-      "note": "Iniezione Trans-Mars dallo stato LEO a pieno carburante.",
-      "type": "nominal"
+      "note": "Iniezione Trans-Mars dallo stato LEO a pieno carburante."
     },
-    {
-      "met": 274,
+    "mars-landing": {
       "label": "SBARCO DI MARTE",
-      "note": "Discesa motorizzata sulla superficie di Marte: senza paracadute, senza airbag, senza gru aerea.",
-      "type": "info"
+      "note": "Discesa motorizzata sulla superficie di Marte: senza paracadute, senza airbag, senza gru aerea."
     }
-  ],
+  },
   "vehicle_stage": "stadio superiore Starship"
 }

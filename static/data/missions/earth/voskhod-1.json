@@ -47,5 +47,31 @@
       "id": "baikonur-1-5",
       "role": "launch-site"
     }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "land",
+        "met_days": 1.0118,
+        "time_precision": "minute",
+        "source": "https://en.wikipedia.org/wiki/Voskhod_1 + https://spacefacts.de/mission/english/voskhod-1.htm (landing 07:47:04 UTC)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "khrushchev-deposed",
+        "met_days": 1.4,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

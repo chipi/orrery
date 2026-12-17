@@ -9,7 +9,7 @@
   import * as THREE from 'three';
   import { disposeScene } from '$lib/three/dispose-object3d';
   import { createAnimateLoop } from '$lib/three/animate-loop';
-  import { createFlyFrameRunner } from '$lib/three/fly-frame-runner';
+  import { createFlyFrameRunner, type BeatWarmView } from '$lib/three/fly-frame-runner';
   import { createFlyInputHandlers } from '$lib/three/fly-input-handlers';
   import { createFlySceneHost } from '$lib/three/fly-scene-host';
   import { portraitFov } from '$lib/three/phone-framing';
@@ -106,8 +106,6 @@
   import PhaseMarkerLabel from '$lib/components/PhaseMarkerLabel.svelte';
   import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import FdPhaseMarkerLabel from '$lib/components/FdPhaseMarkerLabel.svelte';
-  import FlybyDebugViewer from '$lib/components/FlybyDebugViewer.svelte';
-  import LaunchDirectorDebugViewer from '$lib/components/LaunchDirectorDebugViewer.svelte';
   import { launchSiteForPad, resolveLaunchContext } from '$lib/launches/launch-instant';
   import type { PadSpec } from '$lib/launches/pad-family';
   import type { LaunchInstant } from '$lib/orbital/launch-sun';
@@ -166,13 +164,30 @@
     type JumpToMetContext,
     type MasterScrubTarget,
   } from '$lib/fly/fly-clock';
-  import { declutterMarkers, journeyMarkers, type JourneyMarker } from '$lib/fly/journey-markers';
-  import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
   import {
-    anomalyLevel as deriveAnomalyLevel,
-    dvRemaining as deriveDvRemaining,
-    pastEvents as derivePastEvents,
+    declutterMarkers,
+    eventPct,
+    eventPips,
+    journeyMarkers,
+    notePassed,
+    type EventPip,
+    type JourneyMarker,
+  } from '$lib/fly/journey-markers';
+  import {
+    buildPlanBeats,
+    descentPlanBeats,
+    withoutOwnBeats,
+  } from '$lib/orbital/flight-plan-beats';
+  import {
+    beatCardDate,
+    formatTMinus,
+    labGoalFor,
+    metStyle,
+    wallState,
+    wallVisible,
   } from '$lib/fly/capcom';
+  import { flightHasParams } from '$lib/data/flight-record';
+  import type { WallMapInput } from '$lib/fly/capcom-wall-map';
   import { PLANET_SIZES } from '$lib/orbital/find-flyby-planet';
 
   import {
@@ -218,7 +233,8 @@
   import type { WingedProfile } from '$lib/fly/winged-profile';
   import { getEarthOrbitCoast } from '$lib/orbital/earth-orbit-registry';
   import { preloadFlyCraft } from '$lib/three/fly-craft';
-  import { preloadLauncherModel } from '$lib/three/launcher-models';
+  import { preloadLauncherModel, prepareLauncherModel } from '$lib/three/launcher-models';
+  import { VEHICLE_LENGTH_KM } from '$lib/three/ascent-scene';
   import { LOOP_CAP as LEO_LOOP_CAP } from '$lib/orbital/coast-craft';
   import {
     loadLaunchProfile,
@@ -389,7 +405,7 @@
     const rise = earthriseFrame ? earthriseCam?.earthriseMet : null;
     if (rise != null) return missionEvents.find((e) => Math.abs(e.met - rise) < 0.01) ?? null;
     const b = frameBeat;
-    if (!b || b.event < 0) return null;
+    if (!b || b.event == null) return null;
     // A beat that names its event's day takes that event, not a later one in reach (Triton,
     // 5 hours after a Neptune the mission file logs on the rounded day).
     if (b.eventMetDays != null) return beatEventFor(b, missionEvents);
@@ -473,9 +489,14 @@
   let launchT = $state(-T_MINUS_S);
   /** An act is linking its shaders while still hidden (RFC-042): the master clock holds. */
   let actWarming = $state(false);
+  /** The cruise warm-up is still linking: a SKIP before it ends must not start the film. */
+  let cruiseWarming = $state(false);
   /** Links the cruise's programs, hidden objects too, while the opening card is up (RFC-042). */
   let warmCruise: (() => void) | null = null;
+  /** The frame runner's beat views for a mission, built for the cruise warm-up to link. */
+  let prepareBeatViews: ((id: string) => BeatWarmView[]) | null = null;
   let cruiseWarmedFor: string | null = null;
+  let cruiseRun = 0;
   $effect(() => {
     const id = mission?.id ?? null;
     if (!openingShown || !id || id === cruiseWarmedFor || !warmCruise) return;
@@ -521,6 +542,7 @@
       orbiterId: mission.fleet_refs?.find((r) => r.role === 'spacecraft')?.id,
       date: mission.dep_label,
     },
+    events: missionEvents,
   });
   function startLaunch() {
     // Until the URL's flight is applied, `mission` is still the default ORRERY-1 flight: a launch
@@ -530,45 +552,138 @@
     if (!launcher) return;
     // Load the profile first, THEN swap the opening for the launch overlay — no
     // flash of the cruise scene during the fetch.
-    // The showcase craft (CSM, Soyuz, Dragon, probes) loads with the profile, so the ascent
-    // and coast scenes can build it synchronously.
-    void Promise.all([
-      loadLaunchProfile(launcher.id, fetch, base, launcher.name),
-      preloadFlyCraft(mission.id ?? ''),
-      loadLauncherHeight(),
-      preloadLauncherModel(launcher.id),
-    ])
-      .then(async ([p]) => {
-        if (!p) return;
-        // The real launch time and pad for the launch's light (null for a Plan flight or a
-        // mission with no time of day: the light is then seeded).
-        const depDate = /^\d{4}-\d{2}-\d{2}$/.test(mission.dep_label)
-          ? mission.dep_label
-          : undefined;
-        const ctx = await resolveLaunchContext(
-          {
-            missionId: mission.id,
-            departureDate: depDate,
-            launcherId: launcher.id,
-            launchSiteRef: mission.fleet_refs?.find((r) => r.role === 'launch-site')?.id,
-          },
-          p.launchSite,
-          fetch,
-          base,
-        ).catch(() => null);
-        launchInstant = ctx?.instant ?? null;
-        launchSiteName = ctx?.pad?.name;
-        launchPadSpec = ctx?.padSpec ?? null;
-        launchSepDelayS = payloadSeparationDelayFor(p, mission.id);
-        // The flight's own launch (payload, a suborbital cutoff) merged once here, so the scene
-        // and the play bar integrate the same ascent.
-        // A flight from another pad than the vehicle's usual one (DART, SPHEREx) is drawn there.
-        const flown = profileForMission(p, mission.id);
-        launchProfile = { ...flown, launchSite: launchSiteForPad(flown.launchSite, ctx?.pad) };
+    void prepareLaunch(launcher)
+      .then((prep) => {
+        if (!prep) return;
+        launchInstant = prep.instant;
+        launchSiteName = prep.siteName;
+        launchPadSpec = prep.padSpec;
+        launchSepDelayS = prep.sepDelayS;
+        launchProfile = prep.profile;
         dispatchPhase({ type: 'startLaunch' });
       })
       .catch(dataLoadFailed);
   }
+  interface LaunchPrep {
+    profile: LaunchProfile;
+    instant: LaunchInstant | null;
+    siteName: string | undefined;
+    padSpec: PadSpec | null;
+    sepDelayS: number | undefined;
+  }
+  // One preparation per mission and launcher, shared by the opening screen (which starts it
+  // while it waits) and the launch.
+  let launchPrep: { key: string; done: Promise<LaunchPrep | null> } | null = null;
+  function prepareLaunch(launcher: { id: string; name: string }): Promise<LaunchPrep | null> {
+    const key = `${mission.id}|${launcher.id}`;
+    if (launchPrep?.key === key) return launchPrep.done;
+    const missionId = mission.id;
+    const depLabel = mission.dep_label;
+    const siteRef = mission.fleet_refs?.find((r) => r.role === 'launch-site')?.id;
+    // The showcase craft (CSM, Soyuz, Dragon, probes) loads with the profile, so the ascent
+    // and coast scenes can build it synchronously.
+    const done = Promise.all([
+      loadLaunchProfile(launcher.id, fetch, base, launcher.name),
+      preloadFlyCraft(missionId ?? ''),
+      loadLauncherHeight(),
+      preloadLauncherModel(launcher.id),
+    ]).then(async ([p]): Promise<LaunchPrep | null> => {
+      if (!p) return null;
+      // The real launch time and pad for the launch's light (null for a Plan flight or a
+      // mission with no time of day: the light is then seeded).
+      const depDate = /^\d{4}-\d{2}-\d{2}$/.test(depLabel) ? depLabel : undefined;
+      const ctx = await resolveLaunchContext(
+        { missionId, departureDate: depDate, launcherId: launcher.id, launchSiteRef: siteRef },
+        p.launchSite,
+        fetch,
+        base,
+      ).catch(() => null);
+      // The flight's own launch (payload, a suborbital cutoff) merged once here, so the scene
+      // and the play bar integrate the same ascent.
+      // A flight from another pad than the vehicle's usual one (DART, SPHEREx) is drawn there.
+      const flown = profileForMission(p, missionId);
+      return {
+        profile: { ...flown, launchSite: launchSiteForPad(flown.launchSite, ctx?.pad) },
+        instant: ctx?.instant ?? null,
+        siteName: ctx?.pad?.name,
+        padSpec: ctx?.padSpec ?? null,
+        sepDelayS: payloadSeparationDelayFor(p, missionId),
+      };
+    });
+    launchPrep = { key, done };
+    // A failed load is tried again by the next call, not remembered.
+    done.catch(() => {
+      if (launchPrep?.done === done) launchPrep = null;
+    });
+    return done;
+  }
+  // The launch instant, resolved when the mission is applied: the CAPCOM wall's UTC, and the
+  // light of a flight that skipped its launch (until 0.9.14 only `startLaunch` set it).
+  let launchUtcMs = $state<number | null>(null);
+  let launchUtcFor: string | null = null;
+  $effect(() => {
+    const id = mission?.id;
+    if (!requestedFlightLoaded || !id || id === launchUtcFor) return;
+    launchUtcFor = id;
+    // A previous mission's instant must not light this one.
+    launchUtcMs = null;
+    launchInstant = null;
+    const depLabel = mission.dep_label;
+    // A flight without a date (the demo, a Plan pick) has no launch entry: no decade files fetched.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(depLabel ?? '')) return;
+    void resolveLaunchContext(
+      {
+        missionId: id,
+        departureDate: depLabel,
+        launcherId: resolveLauncher(mission.fleet_refs, mission.vehicle)?.id,
+        launchSiteRef: mission.fleet_refs?.find((r) => r.role === 'launch-site')?.id,
+      },
+      undefined,
+      fetch,
+      base,
+    )
+      .then((ctx) => {
+        // A later mission's apply owns the clock now.
+        if (mission?.id !== id) return;
+        launchUtcMs = ctx.utcMs;
+        if (!launchInstant && ctx.instant) launchInstant = ctx.instant;
+      })
+      .catch(() => undefined);
+  });
+  const whenIdle = (fn: () => void): void => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1000 });
+    else setTimeout(fn, 50);
+  };
+  // While the opening screen waits for a tap: the launch's data, then its ascent, then its
+  // launcher model, one idle slot each. Done when the launch opened, they were one frame
+  // (STS-1, phone profile: ~0.6 s, the Shuttle's model ~200 ms and the ascent ~100 ms of it).
+  $effect(() => {
+    if (!openingShown || !launchAvailable || !requestedFlightLoaded) return;
+    const launcher = resolveLauncher(mission.fleet_refs, mission.vehicle);
+    if (!launcher) return;
+    const flight = launchDossier.flight;
+    let live = true;
+    whenIdle(() => {
+      if (!live) return;
+      void prepareLaunch(launcher)
+        .then((prep) => {
+          if (!prep || !live) return;
+          whenIdle(() => {
+            if (!live) return;
+            ascentSummaryFor(prep.profile);
+            whenIdle(() => {
+              if (!live) return;
+              const p = prep.profile;
+              prepareLauncherModel(p.id, VEHICLE_LENGTH_KM, p.boosters?.count ?? 0, flight);
+            });
+          });
+        })
+        .catch(() => undefined);
+    });
+    return () => {
+      live = false;
+    };
+  });
   // ?launch=1 deep-link → auto-start once the URL-requested mission is loaded.
   const launchDeepParams =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -1511,6 +1626,8 @@
   // future part" semantics dropped: the full mission path now stays
   // visible so users can see start + end + curve at all times.
   let outLine: THREE.Mesh | undefined;
+  /** Tube rebuilds since mount, for the test hook (ADR-056). */
+  let tubeBuilds = 0;
   let retLine: THREE.Mesh | undefined;
   // v0.6.3 #228 rewrite: each arc is ONE tube with a custom shader
   // that paints bright/dim per fragment based on uProgress. See the
@@ -1598,8 +1715,16 @@
     outLine.geometry = flyUpdaters.helio.rebuildTubeGeometry(outArc, outRadius);
     retLine.geometry.dispose();
     retLine.geometry = flyUpdaters.helio.rebuildTubeGeometry(retArc, retRadius);
-    flyUpdaters?.helio.apsidesRecompute();
+    tubeBuilds += 1;
     retLine.visible = retArc.length >= 2;
+  });
+
+  // The apsides apart from the tubes: on a Moon mission they are found about the Earth on the
+  // film's day, so this reruns every frame the clock moves. In the effect above it rebuilt both
+  // tubes each such frame too (Apollo 11, ~30 rebuilds of 601 points a second).
+  $effect(() => {
+    void outPts;
+    flyUpdaters?.helio.apsidesRecompute();
   });
 
   // Position the per-mission DEPARTURE + ARRIVAL anchor rings + their
@@ -1939,6 +2064,7 @@
       lastAppliedMissionId: () => lastAppliedMissionId,
       outPtsLength: () => outPts.length,
       outVertexHash: () => outVertexHash,
+      tubeBuilds: () => tubeBuilds,
     }),
   );
 
@@ -1953,12 +2079,17 @@
   // same-day one), and the timeline doubles it as a round trip or falls back to 250 days when it
   // is 0 (Vostok 1 read DAY 500), so these flights show their real time on orbit (plan A10).
   let etaDays = $derived(earthCoast ? earthCoast.coastDurationS / 86400 : totalDays);
-  let met = $derived(Math.max(0, arcProgress * totalDays));
-  let beatDate = $derived(
-    /^\d{4}-\d{2}-\d{2}$/.test(mission.dep_label ?? '')
-      ? new Date(Date.parse(mission.dep_label) + met * 86_400_000).toISOString().slice(0, 10)
-      : '',
+  // The HUD's ETA is the day of its ARRIVAL row; the film can run past it (Cassini 2004 to 2017,
+  // Parker to its 22nd perihelion, a Moon flight to splashdown), so it is not etaDays.
+  let hudEtaDays = $derived(
+    earthCoast || !(mission.arrival_days && mission.arrival_days > 0)
+      ? etaDays
+      : mission.arrival_days,
   );
+  let met = $derived(Math.max(0, arcProgress * totalDays));
+  // The beat's MET counts from liftoff: from the departure date at midnight, Cassini's Huygens
+  // release (02:00 UTC, 25 Dec 2004) read the 24th.
+  let beatDate = $derived(beatCardDate(mission.dep_label, launchUtcMs, met));
 
   // Fire mission-complete once when the trajectory reaches arrival (by
   // playback or scrub). Completes the /fly load→complete funnel.
@@ -2037,26 +2168,15 @@
   // surface the scenario's headline numbers without re-running an
   // optimal-burn schedule. A future slice with per-burn data could
   // refine this into a live consume-as-you-go ledger.
-  let dvRemaining = $derived(deriveDvRemaining(mission.dv_total, mission.dv_used));
-
-  // ─── CAPCOM derivations (pure logic in $lib/fly/capcom) ──────────
-  // Past events (met ≤ current met), most-recent-first.
-  let pastEvents = $derived(derivePastEvents(missionEvents, met));
-  // Anomaly state — worst-case banner from past `warning` events and the ∆v
-  // ledger (missions carry no ledger: dv_used null).
-  let anomalyLevel = $derived(deriveAnomalyLevel(dvRemaining, pastEvents));
-  let anomalyLabel = $derived(
-    anomalyLevel === 'critical'
-      ? m.fly_capcom_anomaly_critical()
-      : anomalyLevel === 'caution'
-        ? m.fly_capcom_anomaly_caution()
-        : m.fly_capcom_anomaly_nominal(),
+  // Null when the source carries no ledger (missions: dv_used null); a Plan flight has one.
+  let dvRemaining = $derived(
+    mission.dv_used == null ? null : Math.max(0, mission.dv_total - mission.dv_used),
   );
 
   // FLIGHT PARAMS HUD readout (ADR-027). Visible only when the loaded
   // mission has structured flight data; missing fields render as `—`
   // (em-dash) — never fake numbers.
-  let hasFlightParams = $derived(mission.flight != null);
+  let hasFlightParams = $derived(flightHasParams(mission.flight));
   let flightCaveat = $derived.by<string | null>(() => {
     const q = mission.flight_data_quality;
     if (q === 'reconstructed') return m.fly_flight_caveat_reconstructed();
@@ -2076,15 +2196,6 @@
     if (value == null) return '—';
     return value.toFixed(digits);
   }
-
-  // NEXT EVENT row (v0.1.13). The first event whose met > current met,
-  // surfaced as "T+Nd · LABEL" in the FLIGHT PARAMS HUD. Displays "—"
-  // when all events have passed or no events are loaded.
-  let nextFlightEvent = $derived.by(() => {
-    const events = missionEvents;
-    if (!events || events.length === 0) return null;
-    return events.find((e) => e.met > met) ?? null;
-  });
 
   // W3.7 — find the midpoint of the longest cruise gap between two
   // consecutive labeled events. Returns null when no qualifying gap
@@ -2171,6 +2282,55 @@
     flightBeats(mission.id ?? '').find((b) => b.insertMetS)?.insertMetS ??
       (launchSummaryFly ? secoTimeS(launchSummaryFly) : 0),
   );
+
+  // ─── CAPCOM wall (plan 0.9.14 §7; pure logic in $lib/fly/capcom) ──
+  // One MET for the wall and the HUD's NEXT. The coast act runs its own clock from orbit
+  // insertion; the coast HUD adds the insertion time, and so does the wall.
+  let wallMet = $derived(flyAct === 'coast' ? coastMetDays + coastInsertMetS / 86_400 : met);
+  // The MET the film spans, and the last one it reaches: an Earth-orbit flight's film plays on
+  // through the deorbit and the landing, so every one of its events is reached.
+  let wallFilmDays = $derived(earthCoast ? etaDays + coastInsertMetS / 86_400 : etaDays);
+  let wallReachDays = $derived(earthCoast ? Number.POSITIVE_INFINITY : etaDays);
+  let wallNow = $derived(wallState(missionEvents, wallMet, wallReachDays));
+  let wallStyle = $derived(metStyle(wallFilmDays));
+  let wallTrajectoryKind = $derived(
+    trajectoryType({
+      earthCoast,
+      dest: mission.dest,
+      isMoonMission,
+      isFreeReturn,
+      activeDestination,
+    }),
+  );
+  let wallLabGoal = $derived(labGoalFor(wallTrajectoryKind, mission.dest));
+  const LAB_MAP_TITLE: Record<string, () => string> = {
+    'reach-orbit': m.lab_map_orbit_title,
+    'apollo-round-trip': m.lab_map_apollo_title,
+    'reach-the-moon': m.lab_map_moon_title,
+    'leave-the-solar-system': m.lab_map_tour_title,
+    'get-to-mars': m.lab_map_mars_title,
+    'plan-a-mission': m.lab_map_plan_title,
+  };
+  function wallMapInput(): WallMapInput {
+    return {
+      kind: wallTrajectoryKind,
+      metDays: wallMet,
+      filmDays: wallFilmDays,
+      simDaysPerMetDay: totalDays > 0 ? arcTotalDays / totalDays : 1,
+      mission,
+      activeDestination,
+      isMoonMission,
+      simDay,
+      arcTimeline,
+      outPts,
+      retPts,
+      cislunarTrajectory,
+      // The small map snaps to its fit: it redraws at 4 Hz, too seldom to ease.
+      reducedMotion: true,
+    };
+  }
+  // The HUD's NEXT row: the wall's next event (reachable, on the same clock).
+  let nextFlightEvent = $derived(wallNow.next?.event ?? null);
   // The ascent slice of the unified scrubber spans pad → SECO → (injection beat).
   // When the mission has an injection burn, extend the ascent duration by the
   // coast + burn + spacecraft-separation window so the seam lands after the
@@ -2367,15 +2527,18 @@
         timeline: hasLaunchAct ? masterTimeline : null,
         arcTotalDays,
         ascentBeats: launchSummaryFly
-          ? buildPlanBeats(
-              launchSummaryFly,
-              launchInjectionBurn,
-              launchSepDelayS,
-              launchProfile ? landingsFor(launchProfile, mission.id) : [],
-              [],
-              launchProfile && !launchInjectionBurn
-                ? upperStageBurnEndFor(launchProfile, mission.id)
-                : undefined,
+          ? withoutOwnBeats(
+              buildPlanBeats(
+                launchSummaryFly,
+                launchInjectionBurn,
+                launchSepDelayS,
+                launchProfile ? landingsFor(launchProfile, mission.id) : [],
+                [],
+                launchProfile && !launchInjectionBurn
+                  ? upperStageBurnEndFor(launchProfile, mission.id)
+                  : undefined,
+              ),
+              missionEvents,
             ).map((b) => ({
               label: hudLabel(b.label),
               t: toAscentBar(b.t),
@@ -2389,21 +2552,8 @@
               actT: b.t,
             }))
           : [],
-        milestones:
-          arcTotalDays > 0
-            ? (mission.flight?.events ?? []).flatMap((e, idx) =>
-                e.label && e.met_days != null
-                  ? [
-                      {
-                        id: `ms-${idx}-${e.met_days}`,
-                        label: e.label,
-                        metDays: e.met_days,
-                        description: e.description,
-                      },
-                    ]
-                  : [],
-              )
-            : [],
+        // The mission's events are the numbered pips below (eventRow), not journey markers.
+        milestones: [],
         stages:
           arcTotalDays > 0
             ? fdScrubberTicks.map((t) => ({ id: t.id, label: t.label, metDays: t.met_days }))
@@ -2412,11 +2562,72 @@
       trackWidthPx,
     ),
   );
+  // The bar's numbered event pips (round 6 option A, operator 2026-12-16): every event of the
+  // wall's one list, numbered as the wall numbers it, notes hollow. Beats and stages stay as
+  // faint ticks in journeyRow. An Earth-orbit flight places its events on its time on orbit.
+  let eventRow = $derived(
+    eventPips(
+      missionEvents,
+      (metDays) =>
+        eventPct(metDays, {
+          timeline: hasLaunchAct ? masterTimeline : null,
+          arcTotalDays,
+          ...(earthCoast
+            ? { coast: { insertDays: coastInsertMetS / 86_400, coastDays: coastDurationDays } }
+            : {}),
+          ascentBar: toAscentBar,
+        }),
+      trackWidthPx,
+      wallMet,
+      wallNow.next?.n ?? null,
+    ),
+  );
+  // A note (an editorial moment the scene does not stage) gets a caption card as the playing film
+  // passes it (round 6, operator 2026-12-16): its number, label and text, for NOTE_CAPTION_MS. A
+  // drag across notes while it plays shows the last one crossed; a pip click shows its own note.
+  const NOTE_CAPTION_MS = 6000;
+  let noteCaption = $state<{ n: number; label: string; note: string } | null>(null);
+  let noteCaptionPrevMet = 0;
+  let noteCaptionTimer: ReturnType<typeof setTimeout> | undefined;
+  function showNoteCaption(e: { n: number; label: string; note: string }) {
+    noteCaption = { n: e.n, label: e.label, note: e.note };
+    clearTimeout(noteCaptionTimer);
+    noteCaptionTimer = setTimeout(() => (noteCaption = null), NOTE_CAPTION_MS);
+  }
+  $effect(() => {
+    const now = wallMet;
+    const prev = noteCaptionPrevMet;
+    noteCaptionPrevMet = now;
+    if (!filmPlaying || now <= prev) return;
+    const passed = notePassed(
+      untrack(() => missionEvents),
+      prev,
+      now,
+    );
+    if (passed) showNoteCaption(passed);
+  });
+  $effect(() => () => clearTimeout(noteCaptionTimer));
+  function seekPip(pip: EventPip<MissionEvent>) {
+    const metDays = Math.max(0, pip.events[0].met);
+    // A seek lands on the note, so the film never passes it: a click on a note shows its caption.
+    const note = pip.events.find((e) => e.kind === 'note');
+    if (note) showNoteCaption(note);
+    seekMarker({
+      id: pip.key,
+      kind: 'milestone',
+      pct: pip.pct,
+      label: pip.events[0].label,
+      seek: { phase: 'cruise', metDays },
+    });
+  }
   /** A click on a marker seeks there. A cruise marker on the cruise-only bar (or in the cruise
    *  act) is the old milestone jump; everything else goes through the unified bar's own scrub,
    *  so a marker lands exactly where the same spot on the bar would. */
   function seekMarker(mk: JourneyMarker) {
-    if (mk.seek.phase === 'cruise' && (!hasLaunchAct || flyAct === 'cruise')) {
+    // A marker in the ascent slice (the launch, a stage at MET 0) seeks through the bar like a
+    // beat, into the launch act: a cruise MET of 0 would keep the cruise.
+    const inAscent = hasLaunchAct && mk.pct < masterTimeline.ascentScrubberFraction * 100;
+    if (mk.seek.phase === 'cruise' && !inAscent && (!hasLaunchAct || flyAct === 'cruise')) {
       jumpToMet(mk.seek.metDays);
       return;
     }
@@ -2776,6 +2987,13 @@
   // W3.5 chrome-suppression flag — drives `.cinematic-hidden` class on
   // HUD stack, scrubber, FD banner, CAPCOM panel.
   let inCinematicHeldBeat = $state(false);
+  // The CAPCOM wall: over the cruise and the coast, never over a beat (capcom.ts wallVisible).
+  let wallShown = $derived(
+    wallVisible(flyAct, inCinematicHeldBeat || frameBeat != null || coastBeat != null),
+  );
+  // An act with no wall (opening, launch, descent, recovery) leaves CAP unpressed and disabled:
+  // a pressed CAP there opened nothing (operator 2026-12-17). A beat does not: the wall returns.
+  let capAvailable = $derived(wallVisible(flyAct, false));
   // W3.6 cut overlay opacity — driven by animate() each frame.
   let cutBlackOpacity = $state(0);
   // #82 end-of-mission epilogue — fades in from black to a wide top-
@@ -3411,13 +3629,27 @@
       // scene through the composer on the tiers with post-processing, else straight to the canvas,
       // as the cislunar scene always is. No hidden frame: the cruise is on screen under the card.
       const target = quality.postEnabled ? helioHandles.composer.readBuffer : null;
+      // The clocks hold until it ends (ADR-106): a SKIP inside its ~2 s left the rest to link
+      // once the film had started.
+      const run = (cruiseRun += 1);
+      cruiseWarming = mode !== 'off';
+      const beatViews = prepareBeatViews?.(mission.id ?? '') ?? [];
       void warmShaders(renderer, scene, camera, { target, mode })
         .then(() =>
           isMoonMission
             ? warmShaders(renderer, cislunarScene, cislunarCamera, { target: null, mode })
             : null,
         )
-        .catch(() => undefined);
+        .then(async () => {
+          for (const v of beatViews) {
+            v.before?.();
+            await warmShaders(renderer, v.scene, v.camera, { target: null, mode });
+          }
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          if (run === cruiseRun) cruiseWarming = false;
+        });
     };
     earthriseCam = flyCam;
     // Backflow — component $state a $lib module can't write. DebugPanel "Rendering"
@@ -3696,8 +3928,8 @@
       get isPlaying() {
         return isPlaying;
       },
-      get actWarming() {
-        return actWarming;
+      get shadersWarming() {
+        return actWarming || cruiseWarming;
       },
       set isPlaying(v) {
         isPlaying = v;
@@ -3967,6 +4199,7 @@
       SCALE_CISLUNAR,
     };
     const frameRunner = createFlyFrameRunner(frameBridge, frameRefs);
+    prepareBeatViews = frameRunner.prepareBeatViews;
     lifecycle.add(frameRunner.dispose);
     // The runner keeps its own reduced-motion rules (bridge.reducedMotion); the loop only times.
     const loop = createAnimateLoop({ onFrame: frameRunner.frame, reducedMotion: () => false });
@@ -4233,16 +4466,19 @@
   {#if showLaunch && launchDirectorDebug}
     <!-- The launch camera director (G3): the ascent path, every planned shot's camera, the live
          camera and a readout. Plot maths: $lib/orbital/launch-director-debug-plot.ts -->
-    <LaunchDirectorDebugViewer
-      model={launchDirectorDebug.model}
-      live={launchDirectorDebug.live}
-      trail={launchDirectorDebug.trail}
-      vehicle={launchDirectorDebug.vehicle}
-      light={launchDirectorDebug.light}
-      cover={launchDirectorDebug.cover}
-      opening={launchDirectorDebug.opening}
-      seed={launchDirectorDebug.seed}
-    />
+    <!-- Debug-only: loaded when the panel shows it, not in /fly's first load. -->
+    {#await import('$lib/components/LaunchDirectorDebugViewer.svelte') then { default: LaunchDirectorDebugViewer }}
+      <LaunchDirectorDebugViewer
+        model={launchDirectorDebug.model}
+        live={launchDirectorDebug.live}
+        trail={launchDirectorDebug.trail}
+        vehicle={launchDirectorDebug.vehicle}
+        light={launchDirectorDebug.light}
+        cover={launchDirectorDebug.cover}
+        opening={launchDirectorDebug.opening}
+        seed={launchDirectorDebug.seed}
+      />
+    {/await}
   {:else if earthCoast}
     <!-- Tier-1 Earth-orbit re-entry (RFC-034 §13) — pad→coast→re-entry phase state,
          the counterpart of the flyby/cislunar debug for the launch/descent acts. -->
@@ -4388,33 +4624,35 @@
           ? earthPos(arcTimeline.dep_day + peakMet)
           : destinationPos(arcTimeline.dep_day + peakMet, planetIdGuess)}
       {@const planetRadiusForDebug = PLANET_SIZES[planetIdGuess] ?? 2.5}
-      <FlybyDebugViewer
-        planetId={planetIdGuess}
-        planetPos={{ x: planetPosForDebug.x * SCALE_3D, z: planetPosForDebug.z * SCALE_3D }}
-        planetRadius={planetRadiusForDebug}
-        {peakMet}
-        liveMet={simDay - arcTimeline.dep_day}
-        liveCameraPos={debugCamWorld}
-        liveCameraTarget={debugCamTargetWorld}
-        activeShot={debugMontageShot}
-        shipPosAtMet={(met: number) => {
-          const totalOutboundDays = arcTimeline.arr_day - arcTimeline.dep_day;
-          if (totalOutboundDays <= 0 || outPts.length < 2) return null;
-          const fraction = Math.max(0, Math.min(1, met / totalOutboundDays));
-          const idxF = fraction * (outPts.length - 1);
-          const i = Math.floor(idxF);
-          const t = idxF - i;
-          const a = outPts[i];
-          const b = outPts[Math.min(i + 1, outPts.length - 1)];
-          const ay = a.y ?? 0;
-          const by = b.y ?? 0;
-          return {
-            x: (a.x + (b.x - a.x) * t) * SCALE_3D,
-            y: (ay + (by - ay) * t) * SCALE_3D,
-            z: (a.z + (b.z - a.z) * t) * SCALE_3D,
-          };
-        }}
-      />
+      {#await import('$lib/components/FlybyDebugViewer.svelte') then { default: FlybyDebugViewer }}
+        <FlybyDebugViewer
+          planetId={planetIdGuess}
+          planetPos={{ x: planetPosForDebug.x * SCALE_3D, z: planetPosForDebug.z * SCALE_3D }}
+          planetRadius={planetRadiusForDebug}
+          {peakMet}
+          liveMet={simDay - arcTimeline.dep_day}
+          liveCameraPos={debugCamWorld}
+          liveCameraTarget={debugCamTargetWorld}
+          activeShot={debugMontageShot}
+          shipPosAtMet={(met: number) => {
+            const totalOutboundDays = arcTimeline.arr_day - arcTimeline.dep_day;
+            if (totalOutboundDays <= 0 || outPts.length < 2) return null;
+            const fraction = Math.max(0, Math.min(1, met / totalOutboundDays));
+            const idxF = fraction * (outPts.length - 1);
+            const i = Math.floor(idxF);
+            const t = idxF - i;
+            const a = outPts[i];
+            const b = outPts[Math.min(i + 1, outPts.length - 1)];
+            const ay = a.y ?? 0;
+            const by = b.y ?? 0;
+            return {
+              x: (a.x + (b.x - a.x) * t) * SCALE_3D,
+              y: (ay + (by - ay) * t) * SCALE_3D,
+              z: (a.z + (b.z - a.z) * t) * SCALE_3D,
+            };
+          }}
+        />
+      {/await}
     {:else if cislunarHeroEvents.length > 0}
       <!-- Follow-up 5 — cislunar missions don't emit flyby/edl_or_oi
            events; their iconic moments are loi / tei / descent_start
@@ -4681,6 +4919,7 @@
        no app-visible UI change. -->
   <div
     data-testid="fly-render-state"
+    data-shaders-warming={actWarming || cruiseWarming}
     data-sc-x={scState.pos.x.toFixed(6)}
     data-sc-z={scState.pos.z.toFixed(6)}
     data-sc-progress={scState.progress.toFixed(4)}
@@ -5157,14 +5396,12 @@
           </div>
         {/if}
         <!-- NEXT EVENT row (v0.1.13). Reads from the merged events
-             list (mergeFlightEvents fuses editorial + structural). -->
+             list (ADR-107: every event, the note kind included). -->
         <div class="hud-row" data-testid="fly-next-event">
           <span class="hud-key">{m.fly_hud_next_event()}</span>
           <span class="hud-val accent-vinf">
             {#if nextFlightEvent}
-              {m.fly_hud_event_t_plus({
-                day: Math.round(nextFlightEvent.met - met).toString(),
-              })}
+              <bdi>{formatTMinus(nextFlightEvent.met - wallMet, wallStyle)}</bdi>
               · {nextFlightEvent.label}
             {:else}
               —
@@ -5197,7 +5434,9 @@
       {/if}
       <div class="hud-row">
         <span class="hud-key">{m.fly_hud_eta()}</span>
-        <span class="hud-val">{m.fly_hud_eta_value({ day: Math.round(etaDays).toString() })}</span>
+        <span class="hud-val"
+          >{m.fly_hud_eta_value({ day: Math.round(hudEtaDays).toString() })}</span
+        >
       </div>
     </aside>
 
@@ -5270,8 +5509,35 @@
            mission's milestones (gold dots), the flight-director stages (gold diamonds) and the
            descent beats. A click seeks there; ticks closer than 10 px collapse into the first.
            The test id is the one the milestone specs already use. -->
-      {#if journeyRow.length > 0}
+      {#if journeyRow.length > 0 || eventRow.length > 0}
         <div class="milestone-track" data-testid="milestone-track">
+          {#each eventRow as pip (pip.key)}
+            <button
+              type="button"
+              class="milestone-tick-button event-pip"
+              class:past={pip.past}
+              class:next={pip.next}
+              class:note={pip.note}
+              class:edge-start={pip.pct < 12}
+              class:edge-end={pip.pct > 88}
+              style="left: {pip.pct}%;"
+              aria-label={pip.events
+                .map((e) => m.fly_milestone_aria({ label: `${e.n} · ${e.label}`, days: e.met }))
+                .join('; ')}
+              onclick={() => seekPip(pip)}
+              data-met-days={pip.events[0].met}
+              data-marker-kind="milestone"
+              data-event-n={pip.label}
+            >
+              <span class="pip-num" aria-hidden="true">{pip.label}</span>
+              <span class="milestone-tooltip">
+                {#each pip.events as e (e.n)}
+                  <span class="milestone-tooltip-label">{e.n} · {e.label}</span>
+                  {#if e.note}<span class="milestone-tooltip-desc">{e.note}</span>{/if}
+                {/each}
+              </span>
+            </button>
+          {/each}
           {#each journeyRow as mk (mk.id)}
             {@const past = mk.pct / 100 < scrubValue}
             {@const more = mk.more ?? 0}
@@ -5386,6 +5652,21 @@
         {/each}
       </ChipGroup>
     </div>
+    <!-- Desktop: HUD, CAP, 2D (and the lens row) live in the play bar, which out-stacks the launch
+         and coast films; at the top right they sat under both (round 6, operator 2026-12-16).
+         Touch screens use the tabs and hide this, as before. -->
+    <div class="fly-toggle-rows-desktop bar-toggles">
+      {@render flyToggles()}
+    </div>
+  </div>
+
+  <div class="note-caption-region" role="status" data-testid="fly-note-caption">
+    {#if noteCaption && !inCinematicHeldBeat}
+      <div class="note-caption">
+        <span class="note-caption-head">{noteCaption.n} · {noteCaption.label}</span>
+        {#if noteCaption.note}<span class="note-caption-body">{noteCaption.note}</span>{/if}
+      </div>
+    {/if}
   </div>
 
   <!-- Toggle controls shared between desktop inline and mobile drawer.
@@ -5452,7 +5733,8 @@
       </Chip>
       <Chip
         kind="toggle"
-        active={showCapcom}
+        active={showCapcom && capAvailable}
+        disabled={!capAvailable}
         title={m.fly_toggle_capcom_title()}
         onclick={() => (showCapcom = !showCapcom)}
       >
@@ -5464,11 +5746,6 @@
     </div>
   {/snippet}
 
-  <!-- Desktop (≥768 px): inline fixed clusters, hidden on mobile via CSS. -->
-  <div class="fly-toggle-rows-desktop">
-    {@render flyToggles()}
-  </div>
-
   <!-- Mobile (≤767 px): the toggle drawer is replaced by the bottom tab
        accordion below (hidden on phones via CSS). -->
   <div class="fly-mobile-view-drawer" style="--mcd-bottom:88px">
@@ -5478,26 +5755,49 @@
   <!-- Mobile (≤767 px): bottom tab accordion — one HUD panel open at a time
        so the 3D scene stays the hero. MISSION / EVENTS / PHASE fold in the
        free-floating panels; PHASE is lens-gated. -->
-  <div class="fly-mtabs" role="group" aria-label={m.fly_view_toggles_aria()}>
+  <!-- Over the coast act (a full-frame film with its own HUD) a phone keeps HUD and CAPCOM, raised
+       above the scene on the right: MISSION and PHASE would cover the coast's readouts (UXD-059). -->
+  <div
+    class="fly-mtabs"
+    class:over-coast={showCoast}
+    role="group"
+    aria-label={m.fly_view_toggles_aria()}
+  >
+    {#if !showCoast}
+      <button
+        type="button"
+        class="fly-mtab"
+        class:active={mobilePanel === 'mission'}
+        aria-pressed={mobilePanel === 'mission'}
+        onclick={() => setMobilePanel('mission')}
+      >
+        {m.fleet_mission_cta_label()}
+      </button>
+    {:else}
+      <!-- The coast's HUD toggle sits beside CAPCOM, in the desktop's order (HUD, CAP). -->
+      <button
+        type="button"
+        class="fly-mtab"
+        class:active={!hudHidden}
+        aria-pressed={!hudHidden}
+        aria-label={hudHidden ? m.coast_show_hud() : m.coast_hide_hud()}
+        onclick={toggleHud}
+      >
+        HUD
+      </button>
+    {/if}
     <button
       type="button"
       class="fly-mtab"
-      class:active={mobilePanel === 'mission'}
-      aria-pressed={mobilePanel === 'mission'}
-      onclick={() => setMobilePanel('mission')}
-    >
-      {m.fleet_mission_cta_label()}
-    </button>
-    <button
-      type="button"
-      class="fly-mtab"
-      class:active={mobilePanel === 'events'}
-      aria-pressed={mobilePanel === 'events'}
+      class:active={mobilePanel === 'events' && capAvailable}
+      aria-pressed={mobilePanel === 'events' && capAvailable}
+      disabled={!capAvailable}
+      title={m.fly_toggle_capcom_title()}
       onclick={() => setMobilePanel('events')}
     >
-      {m.mp_flight_section_events()}
+      CAP
     </button>
-    {#if lensOnState}
+    {#if lensOnState && !showCoast}
       <button
         type="button"
         class="fly-mtab"
@@ -5510,71 +5810,29 @@
     {/if}
   </div>
 
-  <!-- CAPCOM panel: shown when a mission is loaded AND the user hasn't
-       dismissed it via the CAP toggle in the top-right row. -->
-  {#if mission && showCapcom}
+  <!-- CAPCOM wall (plan 0.9.14 §7): shown with a mission over the cruise and the coast, unless
+       the CAP toggle dismissed it. A lazy chunk. -->
+  {#if mission && showCapcom && wallShown}
     <aside
       class="capcom-panel"
-      class:cinematic-hidden={inCinematicHeldBeat}
+      class:over-coast={showCoast}
       class:m-open={mobilePanel === 'events'}
       aria-label={m.fly_capcom_panel_label()}
     >
-      <!-- Static header: anomaly + comms always visible. The events
-           section below scrolls independently so the most-recent
-           events stay readable as the timeline accumulates. -->
-      <div class="capcom-header">
-        <section class="capcom-section">
-          <h3>{m.fly_capcom_anomaly_title()}</h3>
-          <div class="anomaly anomaly-{anomalyLevel}">
-            <span class="anomaly-dot" aria-hidden="true"></span>
-            <span class="anomaly-label">{anomalyLabel}</span>
-            {#if dvRemaining != null}
-              <span class="anomaly-detail">
-                {m.plan_budget_margin({ value: dvRemaining.toFixed(2) })}
-              </span>
-            {/if}
-          </div>
-        </section>
-
-        <section class="capcom-section">
-          <h3>{m.fly_capcom_comms_title()}</h3>
-          <div class="comm-grid">
-            <div class="comm-row">
-              <span class="comm-key">{m.fly_capcom_signal_delay()}</span>
-              <span class="comm-val">{m.fly_capcom_lmin({ value: signalDelayMin.toFixed(2) })}</span
-              >
-            </div>
-            <div class="comm-row">
-              <span class="comm-key">{m.fly_capcom_rtt()}</span>
-              <span class="comm-val"
-                >{m.fly_capcom_lmin({ value: (signalDelayMin * 2).toFixed(2) })}</span
-              >
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Scrolling events feed — latest at top (pastEvents is already
-           reversed in the $derived above). New entries appear at the
-           top so the eye doesn't have to chase them. -->
-      <section class="capcom-section capcom-events">
-        <h3>{m.fly_capcom_events_title()}</h3>
-        {#if pastEvents.length === 0}
-          <p class="empty">{m.fly_capcom_no_events()}</p>
-        {:else}
-          <ul>
-            {#each pastEvents as event, idx (idx + '@' + event.met + '@' + event.label)}
-              <li class="event event-{event.type}">
-                <span class="event-time">
-                  {m.fly_capcom_event_at({ day: Math.round(event.met).toString() })}
-                </span>
-                <span class="event-label">{event.label}</span>
-                <p class="event-note">{event.note}</p>
-              </li>
-            {/each}
-          </ul>
-        {/if}
-      </section>
+      {#await import('$lib/components/CapcomWall.svelte') then { default: CapcomWall }}
+        <CapcomWall
+          missionId={mission.id ?? ''}
+          events={missionEvents}
+          getMet={() => wallMet}
+          filmDays={wallFilmDays}
+          reachDays={wallReachDays}
+          {launchUtcMs}
+          trajectoryLabel={trajectoryTypeLabel}
+          labGoal={wallLabGoal}
+          labTitle={wallLabGoal ? (LAB_MAP_TITLE[wallLabGoal]?.() ?? null) : null}
+          getMapInput={wallMapInput}
+        />
+      {/await}
     </aside>
   {/if}
 </div>
@@ -7375,29 +7633,23 @@
     align-items: center;
     justify-content: center;
   }
+  /* Beats and stages are faint ticks (round 6 option A): the numbered event pips carry the bar. */
   .fd-stage-tick-button::before {
     content: '';
-    width: 5px;
-    height: 5px;
-    background: #ffc850;
-    transform: rotate(45deg);
-    box-shadow: 0 0 4px rgba(255, 200, 80, 0.85);
+    width: 1px;
+    height: 6px;
+    background: rgba(255, 200, 80, 0.45);
     transition:
       transform 120ms,
-      box-shadow 120ms,
       background 120ms;
   }
   .fd-stage-tick-button.past::before {
-    background: rgba(255, 200, 80, 0.45);
-    box-shadow: 0 0 2px rgba(255, 200, 80, 0.3);
+    background: rgba(255, 200, 80, 0.25);
   }
   .fd-stage-tick-button:hover::before,
   .fd-stage-tick-button:focus-visible::before {
-    transform: rotate(45deg) scale(1.5);
+    transform: scaleY(1.8);
     background: #ffd766;
-    box-shadow:
-      0 0 10px rgba(255, 215, 102, 0.95),
-      0 0 2px rgba(255, 255, 255, 0.7);
   }
   .fd-stage-tick-button:focus-visible {
     outline: none;
@@ -7516,6 +7768,45 @@
     color: rgba(255, 200, 80, 0.85);
     letter-spacing: 0.05em;
   }
+  /* The numbered event pips (round 6 option A): the CAPCOM wall's numbers above each pip,
+     NEXT ringed, a note hollow, flown pips dimmed. */
+  /* Over the faint beat and stage ticks that share the track, so a tick at the launch (a stage
+     at MET 0) never takes the tap meant for the pip. */
+  .event-pip {
+    z-index: 1;
+  }
+  .event-pip.next::before {
+    width: 11px;
+    height: 11px;
+    box-shadow:
+      0 0 0 2px rgba(8, 10, 22, 0.9),
+      0 0 0 3.5px #ffc850;
+  }
+  .event-pip.note::before {
+    background: rgba(8, 10, 22, 0.9);
+    box-shadow: inset 0 0 0 1.5px #ffc850;
+  }
+  .event-pip.note.past::before {
+    box-shadow: inset 0 0 0 1.5px rgba(255, 200, 80, 0.55);
+  }
+  .pip-num {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #ffc850;
+    pointer-events: none;
+  }
+  .event-pip.past .pip-num {
+    color: rgba(255, 200, 80, 0.6);
+  }
   .milestone-tooltip-desc {
     font-size: var(--size-meta);
     line-height: 1.4;
@@ -7542,16 +7833,15 @@
   }
   .journey-tick-button::before {
     content: '';
-    width: 2px;
-    height: 14px;
-    border-radius: 1px;
-    background: #889fe7;
+    width: 1px;
+    height: 6px;
+    background: rgba(136, 159, 231, 0.55);
     transition:
       transform 120ms,
       background 120ms;
   }
   .journey-tick-button.past::before {
-    background: rgba(136, 159, 231, 0.5);
+    background: rgba(136, 159, 231, 0.3);
   }
   .journey-tick-button:hover::before,
   .journey-tick-button:focus-visible::before {
@@ -7652,6 +7942,49 @@
      (FD/LYR/CON) sits to the LEFT of the blue always-visible cluster
      (HUD/CAP/2D), separated by a small gap. On narrow viewports they
      wrap onto a second line rather than overflowing. */
+  /* A note's caption (round 6): under the act's phase label, above the full-frame films. */
+  .note-caption-region {
+    position: fixed;
+    top: 132px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 260;
+    width: max-content;
+    max-width: min(520px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .note-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 200, 80, 0.55);
+    border-radius: 6px;
+    background: rgba(7, 11, 20, 0.86);
+    backdrop-filter: blur(4px);
+  }
+  .note-caption-head {
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffc850;
+  }
+  .note-caption-body {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #dbe3ef;
+  }
+  /* In the play bar (desktop): the rows sit inline, after the speeds. */
+  .bar-toggles {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .bar-toggles .fly-toggle-row {
+    position: static;
+    flex-wrap: nowrap;
+  }
   .fly-toggle-row {
     position: fixed;
     top: calc(var(--nav-height) + 12px);
@@ -7797,6 +8130,11 @@
       border-color: var(--color-accent-strong);
       color: #dde4ff;
     }
+    /* As a disabled chip (chip.css): CAP in an act with no wall. */
+    .fly-mtab:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
     /* Landscape inline row — parity with explore's bottomInline drawer: the
        view-switch pills drop to the scrubber's line and right-align to
        content-width; the scrubber yields room on the right so both share ONE
@@ -7899,17 +8237,26 @@
     border-radius: 4px;
     backdrop-filter: blur(8px);
     padding: 14px 16px;
-    /* Flex column — header is fixed-height, events fill the rest and
-       scroll independently so the most-recent items stay readable. */
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    overflow: hidden;
+    /* A phone's sheet scrolls as one (the wall's LED sticks to its top); a desktop column
+       holds still and the wall scrolls its plan. */
+    overflow-y: auto;
     font-family: var(--font-mono, 'Space Mono', monospace);
     color: rgba(255, 255, 255, 0.85);
   }
-  .capcom-header {
-    flex-shrink: 0;
+  /* Over the coast act (a full-frame film at z-index 200): on a desktop, under the coast HUD's
+     readouts; a touch screen has no tabs in that act, so the wall waits for the cruise. */
+  .capcom-panel.over-coast {
+    z-index: 201;
+  }
+  :global(html[data-touch]) .capcom-panel.over-coast {
+    z-index: 203;
+  }
+  :global(html[data-touch]) .fly-mtabs.over-coast {
+    z-index: 202;
+  }
+  /* HUD and CAPCOM sit together on the right, as on a desktop (operator 2026-12-16). */
+  :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-coast {
+    left: auto;
   }
   /* ─── ≥ 768 px — capcom-panel becomes right-pinned 320 px column ─
      Mobile-first inversion: phone bottom-sheet is the base; desktop
@@ -7922,142 +8269,14 @@
       right: 16px;
       width: 320px;
       max-height: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       border-bottom-left-radius: 4px;
       border-bottom-right-radius: 4px;
     }
-  }
-  .capcom-events {
-    flex: 1 1 auto;
-    overflow-y: auto;
-    /* Counter-act the .capcom-section's bottom margin — we want the
-       events list to butt up against the panel bottom. */
-    margin-bottom: 0;
-  }
-
-  .capcom-section {
-    margin-bottom: 14px;
-  }
-  .capcom-section h3 {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--color-state);
-    margin: 0 0 6px;
-  }
-
-  .anomaly {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 3px;
-    border: 1px solid;
-  }
-  .anomaly-nominal {
-    color: var(--color-state);
-    border-color: var(--color-accent-edge);
-    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
-  }
-  .anomaly-caution {
-    color: #ffc850;
-    border-color: rgba(255, 200, 80, 0.5);
-    background: rgba(255, 200, 80, 0.08);
-  }
-  .anomaly-critical {
-    color: #c1440e;
-    border-color: rgba(193, 68, 14, 0.6);
-    background: rgba(193, 68, 14, 0.12);
-  }
-  .anomaly-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-  .anomaly-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 700;
-  }
-  .anomaly-detail {
-    margin-left: auto;
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  /* Same label/value grid as .hud: the rows share one label column, the value wraps inside
-     its own column. Each row draws its own rule across both columns. */
-  .comm-grid {
-    display: grid;
-    grid-template-columns: fit-content(50%) minmax(0, 1fr);
-    column-gap: 10px;
-    align-items: baseline;
-  }
-  .comm-row {
-    display: contents;
-  }
-  .comm-key,
-  .comm-val {
-    padding: 4px 0;
-    font-size: 11px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  }
-  .comm-key {
-    color: var(--color-text-label);
-    letter-spacing: 2px;
-    font-weight: 700;
-  }
-  .comm-val {
-    color: #fff;
-    font-weight: 700;
-  }
-
-  .capcom-events ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .event {
-    padding: 6px 10px;
-    border-left: 2px solid transparent;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 0 3px 3px 0;
-  }
-  .event-nominal {
-    border-left-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-  }
-  .event-info {
-    border-left-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-  }
-  .event-warning {
-    border-left-color: #ffc850;
-    background: rgba(255, 200, 80, 0.05);
-  }
-  .event-time {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--color-text-label);
-    margin-right: 8px;
-  }
-  .event-label {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #fff;
-    font-weight: 700;
-  }
-  .event-note {
-    margin: 4px 0 0;
-    font-size: var(--size-meta);
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.6);
-  }
-  .empty {
-    font-size: var(--size-meta);
-    color: var(--color-text-label);
+    .capcom-panel.over-coast {
+      top: 168px;
+    }
   }
 </style>

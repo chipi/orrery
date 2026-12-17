@@ -5,7 +5,7 @@ import { buildGenericProfile } from '$lib/physics/ascent/launch-profile-registry
 import { integrateDescent } from '$lib/physics/descent/descent-physics';
 import { expandDescentProfile } from '$lib/physics/descent/descent-profile-registry';
 import { buildDescentBeats } from './descent-hud';
-import { buildPlanBeats, descentPlanBeats } from './flight-plan-beats';
+import { buildPlanBeats, descentPlanBeats, withoutOwnBeats } from './flight-plan-beats';
 
 const summary = integrateAscent(buildGenericProfile('x', 'X'));
 
@@ -108,5 +108,29 @@ describe('buildPlanBeats — parts lost on the way up', () => {
     expect(beats).toContainEqual({ label: 'SHIELD LOST', t: 63 });
     const ts = beats.map((b) => b.t);
     expect(ts).toEqual([...ts].sort((a, b) => a - b));
+  });
+});
+
+describe("withoutOwnBeats — a mission's sourced event replaces the profile's beat", () => {
+  const beats = [
+    { label: 'LIFTOFF', t: 0 },
+    { label: 'MECO', t: 515 },
+    { label: 'OMS-2', t: 2112 },
+  ];
+
+  it("drops the Shuttle profile's OMS-2 (STS-68's T+35) when the flight has its own OMS-2 (STS-1's T+44)", () => {
+    const kept = withoutOwnBeats(beats, [
+      { id: 'oms-2', source: 'STS-1 Orbiter Final Mission Report' },
+    ]);
+    expect(kept.map((b) => b.label)).toEqual(['LIFTOFF', 'MECO']);
+  });
+
+  it('keeps the beat for an event without a source, or with another id', () => {
+    expect(withoutOwnBeats(beats, [{ id: 'oms-2' }])).toHaveLength(3);
+    expect(withoutOwnBeats(beats, [{ id: 'payload-bay-doors-open', source: 'x' }])).toHaveLength(3);
+  });
+
+  it('never drops LIFTOFF', () => {
+    expect(withoutOwnBeats(beats, [{ id: 'liftoff', source: 'x' }])).toHaveLength(3);
   });
 });

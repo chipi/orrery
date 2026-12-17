@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { TEXTURE_2D } from './texture-canvas';
 
 /**
  * Vega 1's balloon beat (flight-beats.ts, sight `balloon`): its own small scene in metres, drawn
@@ -29,7 +30,7 @@ function deckTexture(): THREE.Texture | null {
   const cv = document.createElement('canvas');
   cv.width = W;
   cv.height = H;
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d', TEXTURE_2D);
   if (!ctx) return null;
   const img = ctx.createImageData(W, H);
   let seed = 977;
@@ -104,6 +105,9 @@ export function createBalloonView() {
 
   const light = new THREE.Color();
   return {
+    /** For the cruise warm-up to link its programs before the film reaches the beat. */
+    scene,
+    camera,
     /** Draw the beat at `f` (0 at entry, 1 at the last signal) with `renderer`. */
     render(renderer: THREE.WebGLRenderer, aspect: number, f: number): void {
       // The Sun rises slowly at the balloon's pace: dark until the terminator, then climbing.

@@ -7,76 +7,59 @@
   "first": "Primo veicolo spaziale in orbita attorno a Giove; sonda atmosferica nelle nubi di Giove",
   "dispatch": "Galileo avrebbe dovuto essere paralizzato ancora prima di arrivare. La sua antenna principale rimase semiaperta durante il viaggio verso Giove, riducendo drasticamente la velocità di trasmissione dei dati — eppure la missione ebbe comunque successo, perché gli ingegneri riscrissero il software dal nostro pianeta per far passare la scienza attraverso una minuscola antenna di riserva. Divenne il primo veicolo spaziale a entrare in orbita attorno a Giove, lanciò una sonda nelle nubi del gigantesco pianeta e trascorse otto anni esplorando i satelliti. La sua scoperta più importante emerse lentamente da questa perseveranza: il modo in cui il campo magnetico di Giove si avvolgeva intorno a Europa poteva essere spiegato solo dalla presenza di un oceano salato sotto il ghiaccio — la prova più convincente fino a quel momento che una luna di Giove potrebbe contenere acqua liquida e vita. Alla fine fu mandata deliberatamente a disintegrarsi in Giove, così da non potere mai cadere su Europa e contaminarla.",
   "description": "Lanciata dallo Space Shuttle Atlantis dopo la lunga pausa successiva al disastro dello Challenger, Galileo attraversò la fascia asteroidale interna e condusse il primo studio a lungo termine di Giove e dei suoi satelliti dall'orbita. Scoprì il campo magnetico indotto di Europa — forte indizio di un oceano subsuperficiale — e osservò Shoemaker-Levy 9 schiantarsi su Giove. La missione terminò con un tuffo controllato in Giove nel 2003 per evitare di contaminare le lune ghiacciate che potrebbero ospitare condizioni favorevoli alla vita.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "STS-34 rilascia Galileo e uno stadio superiore inerziale da Atlantis.",
-      "type": "nominal"
+      "note": "STS-34 rilascia Galileo e uno stadio superiore inerziale da Atlantis."
     },
-    {
-      "met": 2242,
-      "label": "INSERIMENTO IN ORBITA DI GIOVE",
-      "note": "L'accensione del motore principale cattura Galileo in orbita; inizia un tour di otto anni dedicato alla scienza dei satelliti.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Inertial Upper Stage (IUS, stadio superiore)",
-  "flight_events": [
-    {
-      "met": 115,
+    "flyby-1": {
       "label": "Venere — fionda gravitazionale",
       "description": "Massimo avvicinamento di 16.000 km a Venere il 1990-02-10. Qui inizia il profilo VEEGA (fionde gravitazionali Venere-Terra-Terra): Galileo sottrae energia orbitale a Venere per spingere più in fuori il proprio afelio. Il carico termico vicino a Venere superò le specifiche originali; gli ingegneri aggiunsero isolamento sull'asta dell'antenna, che in seguito tenne chiusa l'antenna ad alto guadagno."
     },
-    {
-      "met": 416,
+    "flyby-2": {
       "label": "Terra n. 1 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 960 km il 1990-12-08. Il primo di due sorvoli della Terra; insieme piegano la traiettoria abbastanza da raggiungere Giove. Galileo inviò anche osservazioni spettrali della Terra come prova dei metodi di rilevamento della vita: analizzare il proprio pianeta come se lo si vedesse da lontano."
     },
-    {
-      "met": 741,
+    "flyby-3": {
       "label": "Gaspra — primo incontro con un asteroide",
       "description": "Massimo avvicinamento di 1.600 km all'asteroide (951) Gaspra il 1991-10-29. Le prime immagini ravvicinate di un asteroide riprese da una sonda. La forma irregolare di Gaspra, lunga circa 20 km, suggeriva un frammento di collisione di un corpo progenitore più grande, a conferma della storia delle collisioni nel Sistema solare primordiale."
     },
-    {
-      "met": 1147,
+    "flyby-4": {
       "label": "Terra n. 2 — fionda gravitazionale",
       "description": "Massimo avvicinamento di 304 km il 1992-12-08: l'ultima fionda necessaria per raggiungere Giove. L'incontro servì a provare ancora una volta l'apertura dell'antenna ad alto guadagno (non si aprì mai del tutto; la missione funzionò per tutta la vita con l'antenna a basso guadagno, con ampie soluzioni di compressione dei dati)."
     },
-    {
-      "met": 1410,
+    "flyby-5": {
       "label": "Ida e Dattilo — secondo incontro con un asteroide",
       "description": "Massimo avvicinamento di 2.400 km all'asteroide (243) Ida il 1993-08-28. Scoperta della minuscola luna di Ida, Dattilo (1,4 km di diametro): il primo sistema binario di asteroidi confermato. Dimostrò che gli asteroidi possono avere satelliti stabili, cambiando i modelli della loro dinamica."
     },
-    {
-      "met": 1731.2958,
+    "milestone-1": {
       "label": "Shoemaker-Levy 9 — l'unica vista diretta",
       "description": "16–22 luglio 1994. Frammenti della cometa Shoemaker-Levy 9 colpirono il lato nascosto di Giove. Galileo, ancora in viaggio, era l'unica piattaforma di osservazione con una vista diretta dell'area d'impatto."
     },
-    {
-      "met": 2094,
+    "arrival": {
       "label": "Rilascio della sonda",
       "description": "La sonda atmosferica di Galileo si separò cinque mesi prima dell'arrivo a Giove, il 1995-07-13, su una traiettoria balistica leggermente diversa diretta nell'atmosfera del pianeta gigante. Non aveva propulsione: la sua geometria di arrivo fu fissata interamente dalla manovra di separazione."
     },
-    {
-      "met": 2241.0361,
+    "flyby-6": {
       "label": "Io — fionda gravitazionale",
       "description": "1995-12-07, 897 km. Poche ore prima dell'inserimento in orbita, la gravità di Io diede a Galileo una spinta verso la cattura in orbita attorno a Giove."
     },
-    {
-      "met": 2443.566,
+    "edl-or-oi": {
+      "label": "INSERIMENTO IN ORBITA DI GIOVE",
+      "note": "L'accensione del motore principale cattura Galileo in orbita; inizia un tour di otto anni dedicato alla scienza dei satelliti."
+    },
+    "flyby-7": {
       "label": "Ganimede — un campo magnetico proprio",
       "description": "1996-06-27, a 835 km dalla superficie. I dati di questo primo sorvolo di Ganimede mostrarono che la luna ha una propria magnetosfera: il primo satellite noto con un campo magnetico."
     },
-    {
-      "met": 2682.0062,
+    "flyby-8": {
       "label": "Europa — acqua sotto il ghiaccio",
       "description": "1997-02-20, 587 km. Le immagini di zattere di ghiaccio spezzate di questo passaggio portarono il team di imaging a concludere che Europa aveva, e forse ha ancora, una sottile crosta di ghiaccio sopra acqua liquida o fanghiglia: parte delle prove di un oceano sotto il ghiaccio."
     },
-    {
-      "met": 5086.0854,
+    "milestone-2": {
       "label": "Dentro Giove — fine della missione",
       "description": "2003-09-21. Con il propellente quasi esaurito, Galileo fu diretta contro Giove a 48,2 km/s e bruciò nell'atmosfera, così da non poter mai contaminare Europa e il suo possibile oceano."
     }
-  ]
+  },
+  "vehicle_stage": "Inertial Upper Stage (IUS, stadio superiore)"
 }

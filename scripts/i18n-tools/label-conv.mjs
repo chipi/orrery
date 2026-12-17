@@ -17,12 +17,12 @@ for (const loc of locs) {
   for (const p of walk(`${R}/en-US/missions`)) {
     const lp = p.replace('/en-US/', `/${loc}/`);
     if (!fs.existsSync(lp)) continue;
-    const e = JSON.parse(fs.readFileSync(p, 'utf8')).events ?? [];
-    const t = JSON.parse(fs.readFileSync(lp, 'utf8')).events ?? [];
-    e.forEach((x, i) => {
-      if (WANT.includes(x.label) && t[i]?.label)
-        (counts[x.label] ||= {})[t[i].label] = (counts[x.label][t[i].label] || 0) + 1;
-    });
+    const e = JSON.parse(fs.readFileSync(p, 'utf8')).events ?? {};
+    const t = JSON.parse(fs.readFileSync(lp, 'utf8')).events ?? {};
+    for (const [id, x] of Object.entries(e)) {
+      if (WANT.includes(x.label) && t[id]?.label)
+        (counts[x.label] ||= {})[t[id].label] = (counts[x.label][t[id].label] || 0) + 1;
+    }
   }
   const best = Object.fromEntries(
     Object.entries(counts).map(([k, v]) => [

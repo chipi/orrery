@@ -67,34 +67,39 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Falcon 9 (rideshare)",
-        "description": "Cape Canaveral SLC-40, 2022-12-11, 07:38 UTC. Hakuto-R separated from the upper stage at T+46:59, about six minutes before NASA's Lunar Flashlight."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "loi",
         "met_days": 99.7,
-        "type": "loi",
-        "label": "Lunar orbit insertion",
-        "description": "2023-03-21: the first insertion burn, at about 01:24 UTC (10:24 JST), after about three months on a low-energy transfer that reached 1.38 million km from Earth."
+        "time_precision": "day",
+        "kind": "loi",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 123,
-        "type": "arrival",
-        "label": "100 km circular orbit",
-        "description": "2023-04-13: a 10-minute burn put Hakuto-R into the 100 km circular orbit from which the descent began."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "descent-start",
         "met_days": 135.33,
-        "type": "descent_start",
-        "label": "Descent from 100 km",
-        "description": "2023-04-25, 15:40 UTC (26 April 00:40 JST). The descent to Atlas crater, on the south-east edge of Mare Frigoris, took about an hour."
+        "time_precision": "hour",
+        "kind": "descent_start",
+        "severity": "nominal"
       },
       {
+        "id": "anomaly",
         "met_days": 135.38,
-        "type": "anomaly",
-        "label": "Altimeter rejected — lander still about 5 km up",
-        "description": "Scheduled landing, 16:43 UTC. Passing a crater rim about 3 km high, the measured altitude jumped; the software judged the altimeter abnormal and discarded all later sensor data, so the lander believed it was at 0 m while about 5 km up. It descended slowly until its propellant ran out, then fell. Impact time and speed were not published."
+        "time_precision": "hour",
+        "kind": "anomaly",
+        "severity": "warning"
       }
     ],
     "cislunar_profile": {

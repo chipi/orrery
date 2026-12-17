@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
+import '../../lib/gateway-env.mjs'; // the homelab gateway key, never a .env key
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'static/data/i18n/en-US/science/_landing.json');
@@ -98,7 +99,7 @@ async function main() {
     if (fs.existsSync(dst)) continue;
     try {
       const r = await client.messages.create({
-        model: 'claude-sonnet-4-5',
+        model: 'claude-auto-sonnet',
         max_tokens: 16384,
         system: SYSTEM,
         tools: [tool],

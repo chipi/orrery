@@ -11,24 +11,18 @@
   "first": "14-daagse uithoudingsvlucht; rendez-vousdoelwit voor Gemini 6A",
   "dispatch": "Gemini 7 beantwoordde de minst glamoureuze maar meest fundamentele vraag: kon een bemanning even lang overleven als een reis naar de Maan en terug? Frank Borman en Jim Lovell brachten veertien dagen door opgesloten in een cabine ter grootte van de voorbank van een kleine auto — geen ruimte om te staan, zich uit te rekken of aan elkaar te ontsnappen — om te bewijzen dat het menselijk lichaam en de geest het aankonden. Het was saai en lichamelijk ellendig, en het werkte: ze kwamen gezond terug, waarmee de angst verdween dat lange ruimtevluchten onmogelijk zouden zijn. Onderweg dienden ze ook als doelwit voor het rendez-vous van Gemini 6A, zodat die ene vlucht stilletjes twee van Apollo's vereisten tegelijk bewees — dat mensen de afstand konden volhouden en dat twee ruimtevaartuigen elkaar konden ontmoeten.",
   "description": "Frank Borman en Jim Lovell voerden vanaf 4 december 1965 een uithoudingsmissie van 14 dagen en 206 banen uit — de langste bemande ruimtevlucht tot dan toe — en dienden als doelwit voor het rendez-vous van Gemini 6A. Het toonde aan dat een bemanning een ruimtevlucht kon doorstaan die even lang duurde als een volledige maanmissie.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Titan II GLV (GT-7) vanaf Cape Canaveral LC-19, 1965-12-04 19:30 UTC.",
-      "type": "nominal"
+      "note": "Titan II GLV (GT-7) vanaf Cape Canaveral LC-19, 1965-12-04 19:30 UTC."
     },
-    {
-      "met": 11,
+    "rendezvous-target": {
       "label": "RENDEZVOUS-DOELWIT",
-      "note": "Dient als doelwit voor het eerste bemande rendez-vous van Gemini 6A.",
-      "type": "info"
+      "note": "Dient als doelwit voor het eerste bemande rendez-vous van Gemini 6A."
     },
-    {
-      "met": 14,
+    "splashdown": {
       "label": "WATERLANDING",
-      "note": "Waterlanding in de Atlantische Oceaan na 14 dagen / 206 banen.",
-      "type": "nominal"
+      "note": "Waterlanding in de Atlantische Oceaan na 13 dagen en 18 uur / 206 banen."
     }
-  ]
+  }
 }

@@ -6,31 +6,23 @@
   "type": "VOM SHUTTLE AUSGESETZTES GAMMASTRAHLEN-OBSERVATORIUM · BEENDET",
   "first": "Der Shuttle-Flug, der das Compton Gamma Ray Observatory vom Roboterarm freigab, nachdem ein Notfall-Weltraumausstieg die festsitzende Antenne gelöst hatte",
   "description": "STS-37 startete die Atlantis am 5. April 1991 um 14:22:45 UTC von Rampe 39B; in der Nutzlastbucht lag das Gamma Ray Observatory (GRO), das zweite der vier Großen Observatorien der NASA. Am dritten Flugtag hob der Arm das Observatorium an, doch seine Hochgewinnantenne entfaltete sich nicht, und Schütteln mit Triebwerken und mit dem Arm half nicht. Es folgte ein Notfall-Weltraumausstieg von Jerry Ross und Jay Apt, bei dem die Antenne früh gelöst wurde. Der Arm gab das Observatorium am 7. April um 22:36:47 UTC frei, drei Umläufe später als geplant. Ein geplanter Weltraumausstieg am vierten Flugtag testete Ausrüstung und Armbedienung. Die Atlantis landete am 11. April auf der Edwards Air Force Base, wegen starken Winds einen Tag später. Das Observatorium, später Compton genannt, arbeitete bis Juni 2000; die NASA nennt den 4. Juni 2000 als sein Ende, als es in die Atmosphäre eintrat.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlantis von Rampe 39B, 5. April 1991, 14:22:45 UTC.",
-      "type": "nominal"
+      "note": "Atlantis von Rampe 39B, 5. April 1991, 14:22:45 UTC."
     },
-    {
-      "met": 2.343,
+    "anomaly": {
       "label": "ANTENNE KLEMMT",
-      "note": "Die Hochgewinnantenne entfaltete sich nicht; Schütteln mit Triebwerken und Arm scheiterte, ein Notfall-Weltraumausstieg löste sie. Der Bericht nennt keine Uhrzeit.",
-      "type": "warning"
+      "note": "Die Hochgewinnantenne entfaltete sich nicht; Schütteln mit Triebwerken und Arm scheiterte, ein Notfall-Weltraumausstieg löste sie. Der Bericht nennt keine Uhrzeit."
     },
-    {
-      "met": 2.343,
+    "separation": {
       "label": "OBSERVATORIUM FREIGEGEBEN",
-      "note": "Am 7. April um 22:36:47 UTC vom Arm freigegeben, drei Umläufe später als geplant.",
-      "type": "nominal"
+      "note": "Am 7. April um 22:36:47 UTC vom Arm freigegeben, drei Umläufe später als geplant."
     },
-    {
-      "met": 5.9811,
+    "earth-return": {
       "label": "LANDUNG",
-      "note": "Edwards, Piste 33 auf dem Trockensee, 11. April 1991, 13:55:29 UTC, wegen starken Winds einen Tag später.",
-      "type": "nominal"
+      "note": "Edwards, Piste 33 auf dem Trockensee, 11. April 1991, 13:55:29 UTC, wegen starken Winds einen Tag später."
     }
-  ],
+  },
   "vehicle_stage": "Space Shuttle"
 }

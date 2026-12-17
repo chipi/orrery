@@ -10,30 +10,22 @@
   "type": "BEMANNT ERDORBIT · GEFLOGEN",
   "first": "Erster Amerikaner in der Erdumlaufbahn",
   "description": "John Glenns 3-Orbit-Flug — erster Amerikaner im Orbit um die Erde, 10 Monate nach Gagarin und 6 Monate nach Titow. Bahn: 159 × 265 km, Inklination 32,5°. Ein Wärmeschutzschild-Warnungsindikator in der Flugkontrolle deutete darauf hin, dass das Schild möglicherweise locker war — das Retropack blieb als Sicherung während des Wiedereintritts angebracht. Im ersten Orbit, bei Sonnenaufgang, machte Glenn seine berühmte Beobachtung der „Glühwürmchen\" — Eiskristalle, die sich von der Außenhaut des Raumschiffs lösten. Wasserlandung 1287 km südöstlich von Cape Canaveral, 4 h 55 min nach dem Start. Glenn kehrte 36 Jahre später auf STS-95 (1998) im Alter von 77 Jahren ins All zurück. Friendship 7 ist im National Air and Space Museum, Washington DC, ausgestellt.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas LV-3B von Cape Canaveral LC-14, 1962-02-20 14:47 UTC.",
-      "type": "nominal"
+      "note": "Atlas LV-3B von Cape Canaveral LC-14, 1962-02-20 14:47 UTC."
     },
-    {
-      "met": 0.0001,
+    "orbit-insert": {
       "label": "BAHNEINSCHUSS",
-      "note": "Einschuss in eine Erdumlaufbahn von 159 × 265 km, Inklination 32,5°.",
-      "type": "nominal"
+      "note": "Einschuss in eine Erdumlaufbahn von 159 × 265 km, Inklination 32,5°."
     },
-    {
-      "met": 0.005,
+    "fireflies": {
       "label": "„GLÜHWÜRMCHEN“",
-      "note": "Glenn meldet leuchtende „Glühwürmchen“ vor dem Fenster — Eiskristalle, die sich von der Außenhaut des Raumschiffs lösten, gesehen bei Sonnenaufgang im Orbit.",
-      "type": "info"
+      "note": "Beim ersten Sonnenaufgang im Orbit berichtet Glenn von leuchtenden „Glühwürmchen“ vor dem Fenster, die später auf Eispartikel zurückgeführt wurden, die das Raumfahrzeug abgestoßen hatte."
     },
-    {
-      "met": 0.205,
+    "splashdown": {
       "label": "WASSERUNG",
-      "note": "Die Kapsel wasserte 1287 km südöstlich von Cape Canaveral nach 3 Umläufen / 4 h 55 min. Bergung durch die USS Noa.",
-      "type": "nominal"
+      "note": "Die Kapsel wasserte 1287 km südöstlich von Cape Canaveral nach 3 Umläufen / 4 h 55 min. Bergung durch die USS Noa."
     }
-  ]
+  }
 }

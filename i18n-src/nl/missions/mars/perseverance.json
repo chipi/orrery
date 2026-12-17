@@ -7,71 +7,51 @@
   "first": "Eerste helikopter op een andere planeet (Ingenuity); eerste monstercaching op Mars",
   "dispatch": "Perseverance ging naar Mars om naar de doden te zoeken. Geland in 2021 op de bodem van Jezero-krater — een bekken met de delta van een rivier die miljarden jaren geleden een meer voedde, precies het soort plek waar leven sporen zou hebben achtergelaten — het is de eerste rover speciaal gebouwd om naar tekenen van oud leven te zoeken, en om iets te doen wat geen missie eerder had gedaan: Martiaans gesteente in buizen sluiten en opzij zetten voor een toekomstig ruimtevaartuig om mee naar huis te nemen. Het bracht ook Ingenuity mee, de kleine helikopter die de eerste gemotoriseerde vlucht op een andere planeet maakte. Als de monsters die het opslaat ooit terugkomen, zullen het de eerste stukken van het oppervlak van een andere planeet zijn die naar de Aarde zijn gebracht.",
   "description": "Perseverance is de meest ambitieuze Marsoppervlaktemissie ooit uitgevoerd. De rover heeft monsters bewaard in buizen die bedoeld waren voor Mars Sample Return, maar NASA en ESA hebben die missie in 2026 geannuleerd, dus voor de buizen is geen ophaalmissie gepland. Ingenuity, de eerste helikopter op een andere planeet, voerde 72 vluchten uit voordat het in januari 2024 met beschadigde rotorbladen met pensioen ging — wat bewijst dat gecontroleerde vlucht mogelijk is in de dunne atmosfeer van Mars. MOXIE, een zuurstof-uit-CO2-demonstrator, produceerde de eerste ter plaatse gemaakte zuurstof op een andere planeet, een repetitie voor bemande Marsmissies.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Atlas V 541 van Cape Canaveral SLC-41 — dezelfde voertuigklasse als Curiosity.",
-      "type": "nominal"
+      "note": "Atlas V 541 van Cape Canaveral SLC-41 — dezelfde voertuigklasse als Curiosity."
     },
-    {
-      "met": 0.005,
+    "tli-or-tmi": {
       "label": "TMI-ONTSTEKING",
-      "note": "Trans-Marsjectie.",
-      "type": "nominal"
+      "note": "Trans-Marsjectie."
     },
-    {
-      "met": 15,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste midbaan-correctie.",
-      "type": "nominal"
+      "note": "Eerste midbaan-correctie."
     },
-    {
-      "met": 203,
-      "label": "EDL",
-      "note": "Sky-crane levert rover af in de Jezero-krater 2021-02-18 — plaats van een oude rivieredelta.",
-      "type": "nominal"
-    },
-    {
-      "met": 203.01,
-      "label": "NEERKOMST",
-      "note": "Perseverance landt in Jezero om 20:55 UTC.",
-      "type": "nominal"
-    },
-    {
-      "met": 271,
-      "label": "INGENUITY EERSTE VLUCHT",
-      "note": "Eerste gemotoriseerde, gecontroleerde vlucht op een andere planeet — 39,1 seconden op 3 m hoogte.",
-      "type": "info"
-    },
-    {
-      "met": 1278,
-      "label": "INGENUITY MET PENSIOEN",
-      "note": "Rotorblad beschadigd op 72e vlucht 2024-01-18; helikopter gegrond, omgevormd tot vast weerstation en datastation dat aflezingen opslaat voor toekomstige ophaling.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-bovenste trap (Atlas V 541)",
-  "flight_events": [
-    {
-      "met": 40.6,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 60,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 140,
+    "tcm-4": {
       "label": "TCM-4",
       "description": "Bijstelling in de naderingsfase."
     },
-    {
-      "met": 180,
-      "label": "TCM-5 — laatste brandstap voor de EDL",
+    "tcm-5": {
+      "label": "TCM-5 — laatste ontsteking voor de EDL",
       "description": "Scherpt de naderingsrichting aan op de EDL-ellips in de krater Jezero."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Sky-crane levert rover af in de Jezero-krater 2021-02-18 — plaats van een oude rivieredelta."
+    },
+    "edl-or-oi": {
+      "label": "NEERKOMST",
+      "note": "Perseverance landt in Jezero om 20:55 UTC."
+    },
+    "ingenuity-first-flight": {
+      "label": "INGENUITY EERSTE VLUCHT",
+      "note": "Eerste gemotoriseerde, gecontroleerde vlucht op een andere planeet — 39,1 seconden op 3 m hoogte."
+    },
+    "ingenuity-retired": {
+      "label": "INGENUITY MET PENSIOEN",
+      "note": "Rotorblad beschadigd op 72e vlucht 2024-01-18; helikopter gegrond, omgevormd tot vast weerstation en datastation dat aflezingen opslaat voor toekomstige ophaling."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-bovenste trap (Atlas V 541)"
 }

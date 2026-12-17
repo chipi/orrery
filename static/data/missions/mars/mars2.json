@@ -63,22 +63,25 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Proton-K / Blok D",
-        "description": "Baikonur, 1971-05-19: an orbiter and a lander, nine days before its twin Mars 3."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival",
         "met_days": 192,
-        "type": "arrival",
-        "label": "Mars orbit insertion",
-        "description": "1971-11-27. The orbiter entered an 18-hour orbit and reported until about August 1972."
+        "time_precision": "day",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "anomaly",
         "met_days": 192.1,
-        "type": "anomaly",
-        "label": "Lander lost",
-        "description": "The descent module separated about 4.5 hours before arrival; its descent system malfunctioned, the parachute did not deploy and the lander crashed."
+        "time_precision": "day",
+        "kind": "anomaly",
+        "severity": "warning"
       }
     ],
     "interplanetary_profile": {

@@ -6,55 +6,39 @@
   "type": "RETORNO DE AMOSTRA TRIPULADA · CONCEITO",
   "first": "Viagem tripulada de ida e volta a Marte proposta pela SpaceX",
   "description": "A arquitetura tripulada de Marte da SpaceX conforme descrito nas apresentações IAC de Elon Musk em 2016, 2017 e 2024. Uma Starship decola da Terra totalmente abastecida em órbita baixa da Terra por meio de uma frota de voos de reabastecimento, realiza injeção transmarciana e pousa uma tripulação de cerca de 10 pessoas com carga e equipamento ISRU na superfície marciana. O propelente de retorno (metano + oxigênio líquido) é fabricado em Marte a partir de CO₂ atmosférico e gelo de água subterrânea por meio do processo Sabatier, permitindo que a mesma Starship decole novamente, execute a injeção trans-Terra e devolva a tripulação. A duração da viagem de ida e volta depende da janela de lançamento e da permanência na superfície; o cronograma ilustrativo mostrado aqui é de aproximadamente 2,5 anos de porta em porta (213 dias de saída, aproximadamente 500 dias de permanência na superfície, retorno na próxima janela favorável). A arquitetura é conceitual - data e parâmetros sujeitos a revisão substancial enquanto se aguarda a maturação da Starship e validação ISRU. Em fevereiro de 2026, Musk disse que o trabalho em Marte começaria em cerca de cinco a sete anos; a data de 2031 mostrada aqui é anterior a esse anúncio, e não há nova data.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "starship-launch": {
       "label": "LANÇAMENTO DA NAVE",
-      "note": "Um Starship tripulado sai de Boca Chica ou Cabo Canaveral.",
-      "type": "nominal"
+      "note": "Um Starship tripulado sai de Boca Chica ou Cabo Canaveral."
     },
-    {
-      "met": 1,
+    "orbital-refilling": {
       "label": "REABASTECIMENTO ORBITAL",
-      "note": "Encontro da frota de petroleiros e transferência de propelente em LEO em vários voos.",
-      "type": "nominal"
+      "note": "Encontro da frota de petroleiros e transferência de propelente em LEO em vários voos."
     },
-    {
-      "met": 2,
+    "tmi-burn": {
       "label": "QUEIMADURA DE TMI",
-      "note": "Injeção Trans-Mars do estado LEO totalmente abastecido.",
-      "type": "nominal"
+      "note": "Injeção Trans-Mars do estado LEO totalmente abastecido."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção no meio do curso.",
-      "type": "nominal"
+      "note": "Primeira correção no meio do curso."
     },
-    {
-      "met": 213,
+    "mars-landing": {
       "label": "ATERRAGEM EM MARTE",
-      "note": "Descida motorizada até a superfície de Marte – sem pára-quedas, sem airbags, sem guindaste celeste.",
-      "type": "info"
+      "note": "Descida motorizada até a superfície de Marte – sem pára-quedas, sem airbags, sem guindaste celeste."
     },
-    {
-      "met": 700,
+    "return-prop-complete": {
       "label": "PROPÓSITO DE RETORNO COMPLETO",
-      "note": "A planta ISRU produziu metano + LOX suficiente para propelente de viagem de retorno.",
-      "type": "info"
+      "note": "A planta ISRU produziu metano + LOX suficiente para propelente de viagem de retorno."
     },
-    {
-      "met": 750,
+    "tei-burn": {
       "label": "TEI QUEIMAR",
-      "note": "Injeção Trans-Terra – Starship decola da superfície de Marte e queima para a trajetória de retorno à Terra.",
-      "type": "nominal"
+      "note": "Injeção Trans-Terra – Starship decola da superfície de Marte e queima para a trajetória de retorno à Terra."
     },
-    {
-      "met": 950,
+    "earth-arrival": {
       "label": "CHEGADA À TERRA",
-      "note": "Entrada atmosférica. Missão concluída.",
-      "type": "info"
+      "note": "Entrada atmosférica. Missão concluída."
     }
-  ],
+  },
   "vehicle_stage": "estágio superior Starship"
 }

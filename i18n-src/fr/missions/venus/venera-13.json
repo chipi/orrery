@@ -6,18 +6,14 @@
   "type": "ATTERRISSEUR · RÉALISÉE",
   "first": "Plus longue survie en surface de toute mission vers Vénus (127 min) ; premières images panoramiques en couleur et premier enregistrement audio depuis la surface d'une autre planète",
   "description": "Apogée du programme soviétique Venera. Venera 13 a été lancée le 1981-10-30 et s'est posée le 1982-03-01 à 7,5°S 303°E dans les hautes terres de Phoebe Regio. Conditions de surface à l'atterrissage : 457 °C, 89 atm, brume d'acide sulfurique. L'atterrisseur a survécu 127 minutes — environ quatre fois les 32 minutes prévues — a retourné les premières panoramiques couleur de la surface d'une autre planète, a enregistré l'audio d'un microphone à vent et a utilisé sa foreuse et son spectromètre de fluorescence X embarqué pour déterminer que le basalte du site était une composition leucitique alcaline faiblement différenciée. Son jumeau Venera 14 a réalisé des opérations identiques sur un autre site cinq jours plus tard. La série Venera (1967–1983) reste à ce jour le seul programme de surface réussi sur Vénus.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCEMENT",
-      "note": "Le Proton-K / D-1 lance Venera 13 depuis Baïkonour pour une croisière de 122 jours.",
-      "type": "nominal"
+      "note": "Le Proton-K / D-1 lance Venera 13 depuis Baïkonour pour une croisière de 122 jours."
     },
-    {
-      "met": 122,
+    "edl-or-oi": {
       "label": "ATTERRISSAGE SURFACE VÉNUS",
-      "note": "Atterrissage à Phoebe Regio à 7,5°S 303°E ; 127 minutes d'opérations en surface sous 457 °C / 89 atm.",
-      "type": "nominal"
+      "note": "Atterrissage à Phoebe Regio à 7,5°S 303°E ; 127 minutes d'opérations en surface sous 457 °C / 89 atm."
     }
-  ]
+  }
 }

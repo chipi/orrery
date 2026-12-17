@@ -7,54 +7,43 @@
   "first": "Eerste wielen op Mars; demonstreerde airbag-landing",
   "dispatch": "Mars Pathfinder was het bewijs van NASA dat landen op Mars geen fortuin hoefde te kosten. In plaats van de zweefvlucht op remraketten van de Vikings kwam het achter een hitteschild de atmosfeer in, opende een parachute, blies een cocon van airbags op en stuiterde ongeveer vijftien keer over het oppervlak voordat het tot stilstand kwam en zich opende als een bloem. Eruit reed Sojourner — een rover ter grootte van een magnetron, de eerste wielen ooit die op een andere planeet draaiden. De wetenschap was bescheiden; het ging om de methode. De airbaglanding en de sneller-goedkoper-beter-aanpak die daarmee werd bewezen, werden het voorbeeld voor de veel ambitieuzere rovers — Spirit en Opportunity — die volgden.",
   "description": "De missie die bewees dat goedkope interplanetaire missies konden werken. Pathfinder gebruikte een nieuw airbag-landingssysteem — ongeveer vijftien keer stuiteren over het oppervlak voordat het tot rust kwam — en bracht Sojourner af, de eerste rover die op een ander hemellichaam opereerde. Sojourner legde 100 m af, onderzocht een dozijn rotsen en werkte ver voorbij haar ontwerplevensduur van 8 sols. Pathfinder werkte gedurende bijna drie maanden (85 dagen); het succes van de missie herleefde NASA's interplanetaire programma na de mislukkingen van de jaren 1990.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Delta II 7925 vanaf Cape Canaveral.",
-      "type": "nominal"
+      "note": "Delta II 7925 vanaf Cape Canaveral."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Eerste baancorrectie.",
-      "type": "nominal"
+      "note": "Eerste baancorrectie."
     },
-    {
-      "met": 212,
-      "label": "LANDING",
-      "note": "Directe atmosferische intrede — geen baaninsertie. Hitteescherm, parachute, remraket, daarna airbag-opblazing.",
-      "type": "nominal"
-    },
-    {
-      "met": 212.01,
-      "label": "LANDING",
-      "note": "Lander stuitert 15 keer over Ares Vallis voordat het tot rust komt.",
-      "type": "nominal"
-    },
-    {
-      "met": 213,
-      "label": "SOJOURNER GEPLAATST",
-      "note": "Eerste wielen op een ander hemellichaam.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "vastestofbovenste trap PAM-D",
-  "flight_events": [
-    {
-      "met": 48.76,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 86.92,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4 — laatste voor de EDL",
       "description": "Laatste naderingsrichting op het EDL-doelgebied Ares Vallis."
+    },
+    "arrival": {
+      "label": "LANDING",
+      "note": "Directe atmosferische intrede — geen baaninsertie. Hitteescherm, parachute, remraket, daarna airbag-opblazing."
+    },
+    "edl-or-oi": {
+      "label": "LANDING",
+      "note": "Lander stuitert 15 keer over Ares Vallis voordat het tot rust komt."
+    },
+    "sojourner-deployed": {
+      "label": "SOJOURNER GEPLAATST",
+      "note": "Eerste wielen op een ander hemellichaam."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mars-injectie",
+      "description": "Een ontsteking van de tweede trap van de Delta II stuurt Pathfinder op een overbrenging van 7 maanden naar Mars."
     }
-  ]
+  },
+  "vehicle_stage": "vastestofbovenste trap PAM-D"
 }

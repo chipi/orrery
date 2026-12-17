@@ -6,18 +6,27 @@
   "type": "UNBEMANNTER LANDER + ROVER · GEFLOGEN",
   "first": "Erste chinesische Weichlandung auf dem Mond; setzte Yutu aus, Chinas ersten Mondrover",
   "description": "Chang'e 3 war der erste Lander (die dritte Mission) im Chang'e-Programm der CNSA und die erste erfolgreiche Weichlandung auf dem Mond seit der sowjetischen Luna 24 im Jahr 1976 – eine 37-jährige Lücke. Die Long March 3B startete im Dezember 2013 auf direkter Mondtrajektorie mit einer einzigen Mittelkurskorrektur vor dem Einschwenken in die Mondumlaufbahn. Die Sonde landete am 14. Dezember in Mare Imbrium und setzte den Mondrover Yutu (Jade Rabbit) aus, der 31 Monate lang betrieben wurde, obwohl ein Mobilitätsschaden sein Fahren am Mondtag 2 beendete. Der Lander von Chang'e 3 setzte die Bildaufnahmen Jahre lang danach fort.",
-  "flight_events": [
-    {
-      "met": 14,
+  "events": {
+    "launch": {
+      "label": "START",
+      "note": "Long March 3B von Xichang, 2013-12-01."
+    },
+    "tli-or-tmi": {
+      "label": "TLI",
+      "note": "Direkte Erd-Mond-Übergangsinjektion auf der Oberstufe der LM-3B."
+    },
+    "loi": {
+      "label": "EINSCHWENKEN IN DIE MONDUMLAUFBAHN",
+      "note": "Einfang in 100-km-zirkuläre Mondumlaufbahn 2013-12-06."
+    },
+    "edl-or-oi": {
+      "label": "LANDUNG",
+      "note": "Aufsetzen in Mare Imbrium um 13:11 UTC am 2013-12-14, nach einem 12-minütigen Triebwerksabstieg aus 15 km Höhe und einem kurzen Schweben in 100 m Höhe, um eine freie Stelle zu wählen. Die erste Weichlandung auf dem Mond seit Luna 24 im Jahr 1976; China wurde das dritte Land, das dort landete."
+    },
+    "arrival": {
       "label": "Oberflächeneinsatz des Rovers Yutu",
       "description": "Yutu („Jadehase“) fuhr um 20:35 UTC am 2013-12-14, 7 h 24 min nach dem Aufsetzen, die Rampe des Landers hinunter; am 15. Dezember fotografierten sich Lander und Rover gegenseitig. Yutu fuhr 114,8 m, bis ein Mechanikschaden ihn 42 Tage nach der Landung stoppte; der Lander arbeitete noch jahrelang weiter."
     }
-  ],
-  "events": [
-    { "met": 0, "label": "START", "note": "Long March 3B von Xichang, 2013-12-01.", "type": "nominal" },
-    { "met": 0.01, "label": "TLI", "note": "Direkte Erd-Mond-Übergangsinjektion auf der Oberstufe der LM-3B.", "type": "nominal" },
-    { "met": 5, "label": "EINSCHWENKEN IN DIE MONDUMLAUFBAHN", "note": "Einfang in 100-km-zirkuläre Mondumlaufbahn 2013-12-06.", "type": "nominal" },
-    { "met": 13, "label": "LANDUNG", "note": "Aufsetzen in Mare Imbrium um 13:11 UTC am 2013-12-14, nach einem 12-minütigen Triebwerksabstieg aus 15 km Höhe und einem kurzen Schweben in 100 m Höhe, um eine freie Stelle zu wählen. Die erste Weichlandung auf dem Mond seit Luna 24 im Jahr 1976; China wurde das dritte Land, das dort landete.", "type": "nominal" }
-  ],
+  },
   "vehicle_stage": "Long March 3B/E mit Oberstufe YZ-1"
 }

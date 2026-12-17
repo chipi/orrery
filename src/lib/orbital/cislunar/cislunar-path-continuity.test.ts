@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
+import { readMissionFile } from '$lib/test-helpers/mission-file';
 import { join } from 'node:path';
 import {
   buildCislunarTrajectory,
@@ -25,7 +26,7 @@ interface MoonMission {
 
 const missions: MoonMission[] = readdirSync(DIR)
   .filter((f) => f.endsWith('.json') && f !== 'index.json')
-  .map((f) => JSON.parse(readFileSync(join(DIR, f), 'utf8')) as MoonMission)
+  .map((f) => readMissionFile(join(DIR, f)) as unknown as MoonMission)
   .filter((m) => (m.flight?.cislunar_profile?.waypoints_km?.length ?? 0) >= 2);
 
 // A trans-Earth leg leaves the Moon. A first point left at the Moon's position from the arrival

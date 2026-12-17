@@ -6,58 +6,51 @@
   "type": "ORBITER · AKTIV",
   "first": "Mondkarten mit der höchsten Auflösung, die jemals erstellt wurden",
   "description": "LRO umkreist den Mond seit 2009 in einer mittleren Mondhöhe von 50 km. Die Bilder der Schmalwinkelkamera von LRO sind mit 50 cm/Pixel hoch genug, um Apollo-Abstiegsstufen, Rover-Spuren und Fußwege der Astronauten zu sehen, die noch im Regolith erhalten sind. Es fand Lunokhod 1 neununddreißig Jahre, nachdem der Rover verstummt war. Es wurden mehr als 200 mögliche Landeplätze für Artemis identifiziert. Die Wassereisablagerungen am Südpol des Mondes, die jedes moderne Mondprogramm vorantreiben, wurden mit LRO-Instrumenten quantifiziert. Eine Erkundungsmission, die den Grundstein für das moderne Mondzeitalter legte.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Atlas V 401 von Cape Canaveral SLC-41 (mit LCROSS-Impaktor als Sekundärrakete).",
-      "type": "nominal"
+      "note": "Atlas V 401 von Cape Canaveral SLC-41 (mit LCROSS-Impaktor als Sekundärrakete)."
     },
-    {
-      "met": 5,
-      "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn 23.06.2009.",
-      "type": "nominal"
-    },
-    {
-      "met": 90,
-      "label": "PRIMÄRMISSION",
-      "note": "Die einjährige Explorationsphase (NASA-Programm) beginnt.",
-      "type": "info"
-    },
-    {
-      "met": 455,
-      "label": "ERWEITERTE WISSENSCHAFT",
-      "note": "Die Mission wurde unter NASA SMD auf eine mehrjährige Wissenschaftsphase ausgeweitet.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "Centaur-Oberstufe (Atlas V 401)",
-  "flight_events": [
-    {
-      "met": 1,
+    "tcm-1": {
       "label": "MCC-1",
       "description": "Erste Kurskorrektur nach dem Einschuss zum Mond."
     },
-    {
-      "met": 1.04,
+    "tcm-2": {
       "label": "MCC-2",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 1.78,
+    "tcm-3": {
       "label": "MCC-3",
       "description": "Feinkorrektur zur Flugmitte."
     },
-    {
-      "met": 2.52,
+    "tcm-4": {
       "label": "MCC-4",
       "description": "Feinkorrektur in der Anflugphase."
     },
-    {
-      "met": 3.27,
+    "tcm-5": {
       "label": "MCC-5 — letzte vor dem Einschwenken in die Mondumlaufbahn",
       "description": "Letzte Anflugausrichtung vor dem Einschwenken in die Mondumlaufbahn."
+    },
+    "arrival": {
+      "label": "LOI",
+      "note": "Einschwenken in die Mondumlaufbahn 23.06.2009."
+    },
+    "prime-mission": {
+      "label": "PRIMÄRMISSION",
+      "note": "Die einjährige Explorationsphase (NASA-Programm) beginnt."
+    },
+    "extended-science": {
+      "label": "ERWEITERTE WISSENSCHAFT",
+      "note": "Die Mission wurde unter NASA SMD auf eine mehrjährige Wissenschaftsphase ausgeweitet."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-Mond-Injektion",
+      "description": "Die Zündung der Centaur-Oberstufe versetzt LRO in einen viertägigen Transitflug zum Mond ohne Antrieb."
+    },
+    "edl-or-oi": {
+      "label": "Einschwenken in die Mondumlaufbahn",
+      "description": "2009-06-23. Eine Serie von 4 Zündungen über 4 Tage brachte LRO in eine polare Kartierungsumlaufbahn von 30 × 216 km. Die LROC-NAC-Bildgebung mit 0,5 m pro Pixel – 17 Jahre später noch in Betrieb – lieferte die erste wirklich hochauflösende globale Mondkarte und lokalisierte jeden Apollo-Landeplatz auf wenige Meter genau."
     }
-  ]
+  },
+  "vehicle_stage": "Centaur-Oberstufe (Atlas V 401)"
 }

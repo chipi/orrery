@@ -131,3 +131,6 @@ docker-compose.override.yml
 
 # Impeccable design-review workspace (local, per checkout; operator 2026-12-04).
 .impeccable/
+
+# npm run data:sheet (generated, read-only)
+data-sheet/

@@ -12,89 +12,66 @@
   "first": "Primera misión J — estadía extendida, primer Lunar Roving Vehicle, «Genesis Rock»",
   "dispatch": "Con el Apollo 15, la carrera hacía tiempo que había terminado y la ciencia tomó el volante, literalmente. Fue el primer vuelo en llevar el rover lunar, que convirtió un radio de caminata de dos millas en una verdadera expedición de campo de dieciocho millas, y se posó no en una llanura plana y segura, sino en un valle entre una cordillera y un cañón sinuoso. Scott e Irwin volvieron a casa con la «Genesis Rock», un fragmento de cuatro mil millones de años de la corteza original de la Luna que confirmó cómo se había formado. El Apollo había dejado de visitar la Luna y había empezado a estudiarla — y siguió mejorando en ello hasta que se canceló.",
   "description": "La primera «misión J»: un Apollo científico de estancia prolongada con el nuevo Lunar Roving Vehicle. El LRV dio a Scott e Irwin un alcance de desplazamiento de 27,9 km (frente a los 3,5 km del Apollo 14, limitado a ir a pie), lo que abrió el espectacular emplazamiento de Hadley-Apeninos, al pie de una cordillera de 4,5 km y en el borde del sinuoso surco Hadley. Tres EVA con una duración total de 18 h 35 m y 77 kg de muestras recuperadas, entre ellas la famosa «Genesis Rock» (muestra 15415), una anortosita de 4100 millones de años que confirmó el origen de océano de magma de la corteza de las tierras altas lunares. La «caída del martillo y la pluma» televisada de Scott verificó en directo la ley de la gravitación de Galileo. Worden, en órbita lunar, operó una bahía SIM llena de instrumentos de teledetección (cámaras cartográficas y espectrómetros de rayos gamma, rayos X y partículas alfa) y realizó la primera EVA en el espacio profundo durante el viaje de regreso (una EVA de ~39 minutos a ~317 000 km de la Tierra para recuperar los botes de película). La recuperación del Apollo 15 se vio empañada por el fallo de uno de los tres paracaídas, que no se abrió: el CM amerizó con dureza, pero la tripulación estaba a salvo.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANZAMIENTO",
-      "note": "Saturn V (AS-510) desde el Centro Espacial Kennedy LC-39A 1971-07-26 13:34 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-510) desde el Centro Espacial Kennedy LC-39A 1971-07-26 13:34 UTC."
     },
-    {
-      "met": 0.118,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Inyección translunar.",
-      "type": "nominal"
+      "note": "Inyección translunar."
     },
-    {
-      "met": 3.272,
-      "label": "LOI",
-      "note": "Inserción orbital lunar. SPS ∆v ~0,91 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.363,
-      "label": "ALUNIZAJE",
-      "note": "Falcon aterriza en Hadley-Apennine 1971-07-30 22:16 UTC — alunizaje junto a la Rima Hadley, al pie de los montes Apeninos.",
-      "type": "nominal"
-    },
-    {
-      "met": 5,
-      "label": "PRIMER RECORRIDO CON LRV",
-      "note": "EVA-1: Primer despliegue del Lunar Roving Vehicle + recorrido de 10,3 km hasta el cráter Elbow + el borde del surco Hadley.",
-      "type": "info"
-    },
-    {
-      "met": 5.5,
-      "label": "ROCA GÉNESIS",
-      "note": "EVA-2: En el Cráter Spur, Scott e Irwin recuperan la muestra 15415 — una anortosita de 4,1 mil millones de años de la corteza lunar original.",
-      "type": "info"
-    },
-    {
-      "met": 6.1,
-      "label": "LANZAMIENTO DE MARTILLO-PLUMA",
-      "note": "EVA-3 / previo al ascenso: Scott transmite televisivamente un martillo y una pluma lanzados juntos; ambos golpean el regolito simultáneamente, verificando la predicción de Galileo de 1589 en directo.",
-      "type": "info"
-    },
-    {
-      "met": 7.151,
-      "label": "ASCENSO",
-      "note": "Falcon despega después de 66 h 55 m en la superficie. 77 kg de muestras + primer ascenso transmitido televisivamente desde la cámara montada en el LRV (operada remotamente por Houston).",
-      "type": "nominal"
-    },
-    {
-      "met": 9.326,
-      "label": "TEI",
-      "note": "Inyección de retorno a la Tierra. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 9.5,
-      "label": "EVA EN ESPACIO PROFUNDO",
-      "note": "Worden realiza el primer EVA en espacio cislunar (~39 min a ~317 000 km de la Tierra) para recuperar los cartuchos de película de la bahía SIM.",
-      "type": "info"
-    },
-    {
-      "met": 12.3,
-      "label": "AMARAJE",
-      "note": "El CM amerizó en el Pacífico Norte 1971-08-07 20:46 UTC. Uno de los tres paracaídas principales no se desplegó por completo; amerizaje brusco pero seguro. Recuperación a cargo del USS Okinawa.",
-      "type": "warning"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.195,
+    "tcm-1": {
       "label": "Corrección de trayectoria",
       "description": "Encendido del SPS a GET 28:40:22 (1971-07-27 18:14 UTC), 0,8 s y 5,3 ft/s (1,6 m/s), que sirvió también como prueba del motor SPS."
     },
-    {
-      "met": 3.063,
+    "tcm-2": {
       "label": "Corrección de trayectoria",
       "description": "Encendido del SPS a GET 73:31:15 (1971-07-29 15:05 UTC), 0,9 s y 5,4 ft/s (1,6 m/s), la última corrección translunar antes de la inserción en órbita lunar."
     },
-    {
-      "met": 12.164,
+    "loi": {
+      "label": "LOI",
+      "note": "Inserción orbital lunar. SPS ∆v ~0,91 km/s."
+    },
+    "touchdown": {
+      "label": "ALUNIZAJE",
+      "note": "Falcon aterriza en Hadley-Apennine 1971-07-30 22:16 UTC — alunizaje junto a la Rima Hadley, al pie de los montes Apeninos."
+    },
+    "first-lrv-traverse": {
+      "label": "PRIMER RECORRIDO CON LRV",
+      "note": "EVA-1: Primer despliegue del Lunar Roving Vehicle + recorrido de 10,3 km hasta el cráter Elbow + el borde del surco Hadley."
+    },
+    "genesis-rock": {
+      "label": "ROCA GÉNESIS",
+      "note": "EVA-2: En el Cráter Spur, Scott e Irwin recuperan la muestra 15415 — una anortosita de 4,1 mil millones de años de la corteza lunar original."
+    },
+    "hammer-feather-drop": {
+      "label": "LANZAMIENTO DE MARTILLO-PLUMA",
+      "note": "EVA-3 / previo al ascenso: Scott transmite televisivamente un martillo y una pluma lanzados juntos; ambos golpean el regolito simultáneamente, verificando la predicción de Galileo de 1589 en directo."
+    },
+    "ascent": {
+      "label": "ASCENSO",
+      "note": "Falcon despega después de 66 h 55 m en la superficie. 77 kg de muestras + primer ascenso transmitido televisivamente desde la cámara montada en el LRV (operada remotamente por Houston)."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Inyección de retorno a la Tierra. SPS ∆v ~1,0 km/s."
+    },
+    "deep-space-eva": {
+      "label": "EVA EN ESPACIO PROFUNDO",
+      "note": "Worden realiza el primer EVA en espacio cislunar (~39 min a ~317 000 km de la Tierra) para recuperar los cartuchos de película de la bahía SIM."
+    },
+    "tcm-3": {
       "label": "Corrección de trayectoria en el trayecto de regreso",
       "description": "Corrección de 22,3 segundos con el RCS a GET 291:56:50 (1971-08-07 17:30 UTC), 5,6 ft/s, tres horas antes de la reentrada."
+    },
+    "earth-return": {
+      "label": "AMARAJE",
+      "note": "El CM amerizó en el Pacífico Norte 1971-08-07 20:46 UTC. Uno de los tres paracaídas principales no se desplegó por completo; amerizaje brusco pero seguro. Recuperación a cargo del USS Okinawa."
+    },
+    "descent-start": {
+      "label": "Descenso motorizado del LM Falcon",
+      "description": "1971-07-30 22:04 UTC, GET 104:30:09. Un encendido de descenso de 739,2 segundos termina en GET 104:42:29 (1971-07-30 22:16 UTC) en Hadley Rille, el primer alunizaje de una misión J de Apollo."
     }
-  ]
+  }
 }

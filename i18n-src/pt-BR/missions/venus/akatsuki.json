@@ -6,55 +6,51 @@
   "type": "ORBITADOR · REALIZADA",
   "first": "Recuperada de uma suspensão de 5 anos em órbita solar para alcançar órbita venusiana numa tentativa de reserva; o único orbitador de Vênus ativo nos seus últimos anos de operação",
   "description": "Akatsuki — \"amanhecer\" — foi a primeira missão venusiana do Japão. Lançada em 2010-05-20 de Tanegashima em um H-IIA 202, emparelhada com o demonstrador de vela solar IKAROS. A inserção orbital planejada em Vênus para 2010-12-07 falhou quando depósitos de sal bloquearam uma válvula de retenção entre o tanque de hélio pressurizante e o tanque de combustível; o motor, sem combustível, operou com excesso de oxidante e superaqueceu, e a espaçonave entrou em modo de segurança cerca de 152 segundos após o início da queima. A JAXA manteve a espaçonave viva em órbita solar por cinco anos, doze manobras corretivas, até a próxima janela de encontro com Vênus. Em 2015-12-07 uma queima de 1228 segundos usando quatro propulsores de controle de atitude — nunca projetados para inserção orbital — colocou Akatsuki em uma órbita altamente elíptica de 400 × 440.000 km, inclinação de 3°. Um dos salvamentos de missão mais dramáticos na história da exploração espacial. O contato foi perdido em 2024; a JAXA declarou as operações completas em 2025-09-18.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANÇAMENTO",
-      "note": "H-IIA 202 de Tanegashima, emparelhada com vela solar IKAROS.",
-      "type": "nominal"
+      "note": "H-IIA 202 de Tanegashima, emparelhada com vela solar IKAROS."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primeira correção de trajetória intermediária.",
-      "type": "nominal"
+      "note": "Primeira correção de trajetória intermediária."
     },
-    {
-      "met": 201,
-      "label": "VOI-1 FALHA",
-      "note": "2010-12-07. Anomalia no acelerador do OME 152s após o início da queima; espaçonave segue para órbita solar.",
-      "type": "warning"
-    },
-    {
-      "met": 1000,
-      "label": "SUSPENSÃO EM ÓRBITA SOLAR",
-      "note": "12 manobras ao longo de 5 anos para manter uma trajetória de re-encontro com Vênus.",
-      "type": "info"
-    },
-    {
-      "met": 2027,
-      "label": "VOI-R2 SUCESSO",
-      "note": "2015-12-07. Queima de propulsor RCS de 1228s para órbita de 400 × 440.000 km, 3° de inclinação.",
-      "type": "info"
-    },
-    {
-      "met": 2200,
-      "label": "OPERAÇÕES CIENTÍFICAS",
-      "note": "Rastreamento de características de nuvens UV/IR; estudos de super-rotação; ondas gravitacionais em forma de arco acima de Aphrodite Terra. Contato perdido em 2024; operações declaradas completas em 2025-09-18.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "segundo estágio do H-IIA 202",
-  "flight_events": [
-    {
-      "met": 120,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Refinamento no meio do cruzeiro."
     },
-    {
-      "met": 195,
+    "tcm-3": {
       "label": "TCM-3 — última antes da inserção em órbita de Vênus",
       "description": "Último retoque antes da chegada."
+    },
+    "arrival-1": {
+      "label": "VOI-1 FALHA",
+      "note": "2010-12-07. Anomalia no acelerador do OME 152s após o início da queima; espaçonave segue para órbita solar."
+    },
+    "phasing": {
+      "label": "SUSPENSÃO EM ÓRBITA SOLAR",
+      "note": "12 manobras ao longo de 5 anos para manter uma trajetória de re-encontro com Vênus."
+    },
+    "arrival-2": {
+      "label": "VOI-R2 SUCESSO",
+      "note": "2015-12-07. Queima de propulsor RCS de 1228s para órbita de 400 × 440.000 km, 3° de inclinação."
+    },
+    "science-operations": {
+      "label": "OPERAÇÕES CIENTÍFICAS",
+      "note": "Rastreamento de características de nuvens UV/IR; estudos de super-rotação; ondas gravitacionais em forma de arco acima de Aphrodite Terra. Contato perdido em 2024; operações declaradas completas em 2025-09-18."
+    },
+    "tli-or-tmi": {
+      "label": "Injeção trans-Vênus",
+      "description": "O segundo estágio do H-IIA coloca a Akatsuki em uma transferência direta de 6 meses até Vênus. O Orbit Maneuvering Engine (OME) foi reservado para a inserção orbital em Vênus (VOI) planejada."
+    },
+    "anomaly": {
+      "label": "Falha na VOI-1 — válvula de retenção de hélio bloqueada por sal",
+      "description": "Cerca de 152 segundos após o início da queima planejada de VOI, de 720 segundos, a sonda entrou em modo de segurança: depósitos de sal haviam bloqueado uma válvula de retenção entre o tanque de hélio pressurizante e o tanque de combustível, e o Orbit Maneuvering Engine, privado de combustível, passou a operar com excesso de oxidante e superaqueceu. A Akatsuki passou por Vênus e seguiu para uma órbita solar. Plano de recuperação: manter a espaçonave viva em órbita solar até a próxima janela de encontro com Vênus (2015 ou 2016) e, então, tentar a VOI novamente usando os propulsores de controle de atitude."
+    },
+    "edl-or-oi": {
+      "label": "Inserção orbital em Vênus — recuperação com RCS",
+      "description": "A queima de 1228 segundos, usando quatro propulsores de controle de atitude (originalmente dimensionados para cerca de 50 m/s de delta-v; operaram 244 m/s), colocou a Akatsuki em uma órbita altamente elíptica de 400 × 440.000 km, com inclinação de 3° e movimento prógrado. A JAXA confirmou o sucesso da VOI-R2 no dia seguinte. A recuperação é uma das salvamentos de missão mais dramáticos da história da exploração espacial. A Akatsuki mapeou as feições de nuvens de Vênus no ultravioleta e no infravermelho, confirmou ondas de gravidade em forma de arco acima de Aphrodite Terra e forneceu rastreamento contínuo da superrotação atmosférica até a perda de contato em 2024. A JAXA declarou as operações encerradas em 18/09/2025."
     }
-  ]
+  },
+  "vehicle_stage": "segundo estágio do H-IIA 202"
 }

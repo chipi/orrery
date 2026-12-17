@@ -7,54 +7,43 @@
   "first": "Prime ruote su Marte; ha dimostrato l'atterraggio con airbag",
   "dispatch": "Mars Pathfinder fu la dimostrazione della NASA che atterrare su Marte non doveva costare una fortuna. Invece del volo stazionario con retrorazzi usato dai Viking, entrò nell'atmosfera protetto da uno scudo termico, aprì un paracadute, gonfiò un bozzolo di airbag e rimbalzò una quindicina di volte sulla superficie prima di fermarsi e aprirsi come un fiore. Ne uscì Sojourner — un rover grande quanto un forno a microonde, le prime ruote a girare su un altro pianeta. La scienza fu modesta; il punto era il metodo. L'atterraggio con airbag e l'approccio «più veloce, più economico, migliore» che dimostrò divennero il modello per i rover molto più ambiziosi — Spirit e Opportunity — che seguirono.",
   "description": "La missione che dimostrò che le missioni interplanetarie a basso costo potevano funzionare. Pathfinder usò un innovativo sistema di atterraggio con airbag — rimbalzando una quindicina di volte sulla superficie prima di fermarsi — e consegnò Sojourner, il primo rover a operare su un altro pianeta. Sojourner percorse 100 m, esaminò una dozzina di rocce e funzionò ben oltre la sua vita utile di progetto di 8 sol. Pathfinder operò per quasi tre mesi (85 giorni); il successo della missione rilanciò il programma interplanetario della NASA dopo i fallimenti degli anni '90.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "Delta II 7925 da Cape Canaveral.",
-      "type": "nominal"
+      "note": "Delta II 7925 da Cape Canaveral."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Primo cambio di traiettoria.",
-      "type": "nominal"
+      "note": "Primo cambio di traiettoria."
     },
-    {
-      "met": 212,
-      "label": "EDL",
-      "note": "Ingresso atmosferico diretto — nessun inserimento in orbita. Scudo termico, paracadute, retrorazzi, quindi gonfiaggio degli airbag.",
-      "type": "nominal"
-    },
-    {
-      "met": 212.01,
-      "label": "CONTATTO CON IL SUOLO",
-      "note": "Il lander rimbalza 15 volte attraverso Ares Vallis prima di fermarsi.",
-      "type": "nominal"
-    },
-    {
-      "met": 213,
-      "label": "SOJOURNER DISPIEGATO",
-      "note": "Prime ruote su un altro pianeta.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "stadio superiore a propellente solido PAM-D",
-  "flight_events": [
-    {
-      "met": 48.76,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 86.92,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 100,
+    "tcm-4": {
       "label": "TCM-4 — ultima prima dell'EDL",
       "description": "Puntamento finale di avvicinamento verso la zona di EDL di Ares Vallis."
+    },
+    "arrival": {
+      "label": "EDL",
+      "note": "Ingresso atmosferico diretto — nessun inserimento in orbita. Scudo termico, paracadute, retrorazzi, quindi gonfiaggio degli airbag."
+    },
+    "edl-or-oi": {
+      "label": "CONTATTO CON IL SUOLO",
+      "note": "Il lander rimbalza 15 volte attraverso Ares Vallis prima di fermarsi."
+    },
+    "sojourner-deployed": {
+      "label": "SOJOURNER DISPIEGATO",
+      "note": "Prime ruote su un altro pianeta."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-marziana",
+      "description": "L'accensione del secondo stadio del Delta II invia Pathfinder su un trasferimento verso Marte della durata di 7 mesi."
     }
-  ]
+  },
+  "vehicle_stage": "stadio superiore a propellente solido PAM-D"
 }

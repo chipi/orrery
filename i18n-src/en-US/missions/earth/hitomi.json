@@ -6,43 +6,43 @@
   "type": "X-RAY OBSERVATORY · LOST",
   "first": "In NASA's words, it charted the hot winds of a galaxy cluster, Perseus, for the first time",
   "description": "Hitomi (ASTRO-H), Japan's X-ray observatory built with NASA and institutions in Canada and Europe, left Tanegashima on an H-IIA on 17 February 2016 at 08:45 UTC and separated about 14 minutes later into a circular orbit about 575 km up, about 96 minutes a lap. Around 22 February its X-ray spectrometer reached 50 thousandths of a degree above absolute zero, and by 29 February it had been tested and the bench carrying the hard X-ray imagers had been extended. In its first weeks it looked at the Perseus galaxy cluster and, in NASA's words, charted the hot winds of a galaxy cluster for the first time: the motion of the gas at its heart. Late on 25 March UTC, after a planned turn toward an active galactic nucleus, its attitude control wrongly judged it to be rotating; the reaction wheels meant to stop the rotation started a real one, and thrusters fired with the wrong control settings spun it faster. At about 01:37 UTC on 26 March it broke apart, both solar arrays most likely torn off at their bases. On 28 April JAXA stopped trying to restore it.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
       "note": "H-IIA flight 30 from Tanegashima, 17 February 2016, 08:45 UTC.",
-      "type": "nominal"
+      "title": "Launch from Tanegashima",
+      "description": "17 February 2016 at 17:45 JST (08:45 UTC), H-IIA flight 30."
     },
-    {
-      "met": 0.0099,
+    "separation": {
       "label": "HITOMI SEPARATES",
       "note": "About 14 min 15 s after liftoff.",
-      "type": "nominal"
+      "title": "Hitomi separates",
+      "description": "About 14 min 15 s after liftoff, into a circular orbit about 575 km up."
     },
-    {
-      "met": 5,
+    "phasing-1": {
       "label": "SPECTROMETER COLD",
       "note": "Around 22 February: 50 millikelvin.",
-      "type": "nominal"
+      "title": "Spectrometer cold",
+      "description": "Around 22 February the SXS reached 50 millikelvin, 50 thousandths of a degree above absolute zero."
     },
-    {
-      "met": 12,
+    "phasing-2": {
       "label": "CRITICAL PHASE COMPLETE",
       "note": "29 February: cooler on, SXS tested, bench extended.",
-      "type": "nominal"
+      "title": "Critical phase complete",
+      "description": "By 29 February the cooler was on, the SXS tested and the extensible optical bench extended."
     },
-    {
-      "met": 37.434,
+    "anomaly-1": {
       "label": "ATTITUDE ANOMALY",
       "note": "About 19:10 UTC on 25 March; it wrongly judged itself to be rotating.",
-      "type": "warning"
+      "title": "Attitude anomaly",
+      "description": "From about 04:10 JST on 26 March (19:10 UTC on 25 March), after a planned turn: the attitude control wrongly judged the craft to be rotating, and the reaction wheels meant to stop it set it spinning."
     },
-    {
-      "met": 37.7028,
+    "anomaly-2": {
       "label": "BREAKUP",
       "note": "About 01:37 UTC on 26 March; both solar arrays most likely broke off.",
-      "type": "warning"
+      "title": "Breakup",
+      "description": "Estimated by JAXA at about 10:37 JST (01:37 UTC) on 26 March: thrusters fired with the wrong settings had spun it faster, and both solar arrays most likely broke off at their bases."
     }
-  ],
+  },
   "vehicle_stage": "H-IIA second stage"
 }

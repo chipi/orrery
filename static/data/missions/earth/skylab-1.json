@@ -32,5 +32,51 @@
     { "id": "saturn-v", "role": "launcher" },
     { "id": "skylab", "role": "station" },
     { "id": "lc-39a", "role": "launch-site" }
-  ]
+  ],
+  "flight": {
+    "events": [
+      {
+        "id": "launch",
+        "met_days": 0,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "shield-lost",
+        "met_days": 0.00073,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "warning"
+      },
+      {
+        "id": "orbit-insert",
+        "met_days": 0.00693,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "shroud-jettison",
+        "met_days": 0.01065,
+        "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "first-crew-arrives",
+        "met_days": 11,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "re-entry",
+        "met_days": 2249,
+        "time_precision": "day",
+        "kind": "note",
+        "severity": "info"
+      }
+    ]
+  }
 }

@@ -12,61 +12,47 @@
   "type": "LANDER MIT BESATZUNG · GEFLOGEN",
   "first": "Erste Menschen auf einem anderen Himmelskörper",
   "description": "Die Mission, die Kennedys Versprechen von 1961 erfüllte, bis zum Ende des Jahrzehnts einen Menschen auf den Mond zu bringen. Armstrong und Aldrin verbrachten 21 Stunden und 36 Minuten auf der Mondoberfläche – 2,5 Stunden EVA, 21,55 kg Proben und eine einzige Gedenktafel. Der von ihnen am Mare Tranquillitatis installierte Laser-Retroreflektor empfängt noch heute Impulse und misst den Abstand zwischen Erde und Mond millimetergenau. Die Mission wurde von rund 600 Millionen Menschen live verfolgt, einem Fünftel der damaligen Menschheit.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "START",
-      "note": "Saturn V (AS-506) vom Kennedy Space Center LC-39A 16.07.1969 13:32 UTC.",
-      "type": "nominal"
+      "note": "Saturn V (AS-506) vom Kennedy Space Center LC-39A 16.07.1969 13:32 UTC."
     },
-    {
-      "met": 0.13,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Translunare Injektionszündung – S-IVB-Stufe treibt CSM/LM in Richtung Mond.",
-      "type": "nominal"
+      "note": "Translunare Injektionszündung – S-IVB-Stufe treibt CSM/LM in Richtung Mond."
     },
-    {
-      "met": 3.13,
+    "loi": {
       "label": "LOI",
-      "note": "Einschwenken in die Mondumlaufbahn.",
-      "type": "nominal"
+      "note": "Einschwenken in die Mondumlaufbahn."
     },
-    {
-      "met": 4.25,
+    "touchdown": {
       "label": "LANDUNG",
-      "note": "Mondlandefähre Eagle landet im Mare Tranquillitatis 1969-07-20 20:17:40 UTC. Armstrong: „Houston, hier Tranquility Base. Eagle ist gelandet.“",
-      "type": "nominal"
+      "note": "Mondlandefähre Eagle landet im Mare Tranquillitatis 1969-07-20 20:17:40 UTC. Armstrong: „Houston, hier Tranquility Base. Eagle ist gelandet.“"
     },
-    {
-      "met": 4.56,
+    "first-step": {
       "label": "ERSTER SCHRITT",
-      "note": "Armstrong betritt die Mondoberfläche; „Ein kleiner Schritt für [einen] Mann“.",
-      "type": "info"
+      "note": "Armstrong betritt die Mondoberfläche; „Ein kleiner Schritt für [einen] Mann“."
     },
-    {
-      "met": 5.18,
+    "ascent": {
       "label": "AUFSTIEG",
-      "note": "Eagle hebt nach 21 Stunden und 36 Minuten an der Oberfläche ab.",
-      "type": "nominal"
+      "note": "Eagle hebt nach 21 Stunden und 36 Minuten an der Oberfläche ab."
     },
-    {
-      "met": 8.13,
-      "label": "WASSERUNG",
-      "note": "CM Columbia bringt Besatzung am 24.07.1969 zum Pazifik zurück.",
-      "type": "nominal"
-    }
-  ],
-  "vehicle_stage": "Saturn V S-IVB (dritte Stufe)",
-  "flight_events": [
-    {
-      "met": 1.4,
-      "label": "MCC-2 — Kurskorrektur",
-      "description": "Bahnkorrektur zur Flugmitte. Die Missionsplanung sah 4 Kurskorrekturen vor; nur MCC-2 war nötig, weil der Einschuss zum Mond so genau war, dass die anderen drei entfielen."
-    },
-    {
-      "met": 5.64,
+    "tei": {
       "label": "Einschuss Richtung Erde",
       "description": "1969-07-22. Zündung des SPS-Triebwerks zum Verlassen der Mondumlaufbahn. Sie brachte Apollo 11 auf Kurs zurück zur Erde."
+    },
+    "earth-return": {
+      "label": "WASSERUNG",
+      "note": "CM Columbia bringt Besatzung am 24.07.1969 zum Pazifik zurück."
+    },
+    "tcm": {
+      "label": "MCC-2 — Kurskorrektur auf der Transferbahn",
+      "description": "Flugbahnkorrektur auf halber Strecke. Die Missionsplanung sah 4 Kurskorrekturen (MCCs) vor; benötigt wurde nur MCC-2, weil die TLI-Zündung so präzise war, dass auf die anderen drei verzichtet werden konnte."
+    },
+    "descent-start": {
+      "label": "LM Eagle beim angetriebenen Abstieg",
+      "description": "1969-07-20, 20:05 UTC. Nach dem Abkoppeln von Columbia begann Eagle den angetriebenen Abstieg aus 15 km Höhe bis zur Oberfläche. Die berühmten Programmalarme 1201 und 1202 – Überläufe des Bordcomputers – wurden von dem 24-jährigen Steve Bales in der Missionskontrolle als „GO“ bewertet. Armstrong steuerte manuell an einem Geröllfeld vorbei und landete mit weniger als 30 Sekunden Treibstoffreserve."
     }
-  ]
+  },
+  "vehicle_stage": "Saturn V S-IVB (dritte Stufe)"
 }

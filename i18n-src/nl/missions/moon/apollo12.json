@@ -12,77 +12,58 @@
   "first": "Tweede bemande maanlanding — precieze landing 163 m van Surveyor 3",
   "description": "De tweede bemande maanlanding. Saturn V werd tijdens de opstijging twee keer door bliksem getroffen (T+36 s en T+52 s) — Bean herstelde het ruimtevaartuig via de beroemde \"SCE to AUX\"-oproep van EECOM John Aaron, waarna de bemanning de traagheidsmeeteenheid opnieuw uitlijnde in maanbaan. Conrad en Bean voerden een puntprecieze landing uit op de Oceaan der Stormen binnen 163 m van Surveyor 3 (die in april 1967 zacht was geland), liepen vervolgens naar Surveyor 3 en verwijderden de camera + een monster van het oppervlak — stukken die naar de aarde kwamen voor analyse van langdurige blootstelling aan het maanoppervlak. Ze plaatsten ALSEP (het volledige Apollo Lunar Surface Experiments Package — het eerste ALSEP, vergeleken met Apollo 11's eenvoudigere EASEP) dat 8 jaar lang gegevens uitzond. De missie bracht 34 kg aan monsters terug, waaronder donkere mare-basalten.",
   "dispatch": "Als Apollo 11 bewees dat je de maan kon bereiken, bewees Apollo 12 dat je een specifieke plek erop kon bereiken. Zesendertig seconden na de lancering trof de bliksem de raket en vielen de instrumenten van het ruimtevaartuig uit; een jonge controller genaamd John Aaron haalde een obscure oplossing — \"SCE to AUX\" — uit zijn geheugen, en de vlucht ging door. Toen zetten Conrad en Bean hun Lunar Module neer op de Oceaan der Stormen op een paar honderd voet van een sonde die daar al twee jaar stond, liepen ernaartoe en brachten stukken ervan naar huis. Die precisie was het echte resultaat: de maan was opgehouden een bestemming te zijn en was een adres geworden.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "Saturn V (AS-507) vanaf Kennedy Space Center LC-39A 1969-11-14 16:22 UTC. Twee blikseminslagen op de stapel (T+36 s, T+52 s) schakelden brandstofcellen uit; hersteld via \"SCE to AUX\"-oproep.",
-      "type": "warning"
+      "note": "Saturn V (AS-507) vanaf Kennedy Space Center LC-39A 1969-11-14 16:22 UTC. Twee blikseminslagen op de stapel (T+36 s, T+52 s) schakelden brandstofcellen uit; hersteld via \"SCE to AUX\"-oproep."
     },
-    {
-      "met": 0.116,
+    "tli-or-tmi": {
       "label": "TLI",
-      "note": "Trans-lunaire injectie — herstel van blikseminslagen geverifieerd; missie GO voor de Maan.",
-      "type": "nominal"
+      "note": "Trans-lunaire injectie — herstel van blikseminslagen geverifieerd; missie GO voor de Maan."
     },
-    {
-      "met": 3.476,
-      "label": "LOI",
-      "note": "Maanbaaninsertie. SPS ∆v ~0,89 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 4.607,
-      "label": "LANDING",
-      "note": "Intrepid landt op Oceanus Procellarum (Statio Cognitum) 1969-11-19 06:54 UTC — binnen 163 m van Surveyor 3 (de meest precieze maanlanding tot nu toe).",
-      "type": "nominal"
-    },
-    {
-      "met": 5.58,
-      "label": "SURVEYOR 3 BEZOEK",
-      "note": "Conrad + Bean lopen naar Surveyor 3 (~163 m verderop), verwijderen de TV-camera + monsters voor terugkeer naar aarde — eerste keer dat een bemanning een eerder geland robotisch ruimtevaartuig bezocht.",
-      "type": "info"
-    },
-    {
-      "met": 5.919,
-      "label": "OPSTIJGING",
-      "note": "Intrepid stijgt op na 31 u 31 m op het oppervlak. 34 kg aan monsters teruggebracht.",
-      "type": "nominal"
-    },
-    {
-      "met": 6.25,
-      "label": "LM INSLAG",
-      "note": "Intrepid-opstijgtrap opzettelijk op de maan laten neerstorten om ALSEP-seismometers te kalibreren — de eerste bemande-missie ruimtevaartuigtrap die opzettelijk op de maan werd geïmpacteerd en geregistreerd door een oppervlakteseismometer.",
-      "type": "info"
-    },
-    {
-      "met": 7.186,
-      "label": "TEI",
-      "note": "Trans-aarde injectie. SPS ∆v ~1,0 km/s.",
-      "type": "nominal"
-    },
-    {
-      "met": 10.192,
-      "label": "NEERKOMEN",
-      "note": "CM maakte een waterlanding in de zuidelijke Stille Oceaan 1969-11-24 20:58 UTC. Berging door USS Hornet.",
-      "type": "nominal"
-    }
-  ],
-  "flight_events": [
-    {
-      "met": 1.287,
+    "tcm-1": {
       "label": "MCC-2 — koerscorrectie",
-      "description": "Brandstap van de SPS bij GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s), die Apollo 12 van de vrije-terugkeerbaan op de hybride baan zonder vrije terugkeer bracht, nodig voor de precisielanding."
+      "description": "Ontsteking van de SPS bij GET 30:52:44 (1969-11-15 23:14 UTC), 61,8 ft/s (18,8 m/s), die Apollo 12 van de vrije-terugkeerbaan op de hybride baan zonder vrije terugkeer bracht, nodig voor de precisielanding."
     },
-    {
-      "met": 7.852,
+    "loi": {
+      "label": "LOI",
+      "note": "Maanbaaninsertie. SPS ∆v ~0,89 km/s."
+    },
+    "touchdown": {
+      "label": "LANDING",
+      "note": "Intrepid landt op Oceanus Procellarum (Statio Cognitum) 1969-11-19 06:54 UTC — binnen 163 m van Surveyor 3 (de meest precieze maanlanding tot nu toe)."
+    },
+    "surveyor-3-visit": {
+      "label": "SURVEYOR 3 BEZOEK",
+      "note": "Conrad + Bean lopen naar Surveyor 3 (~163 m verderop), verwijderen de TV-camera + monsters voor terugkeer naar aarde — eerste keer dat een bemanning een eerder geland robotisch ruimtevaartuig bezocht."
+    },
+    "ascent": {
+      "label": "OPSTIJGING",
+      "note": "Intrepid stijgt op na 31 u 31 m op het oppervlak. 34 kg aan monsters teruggebracht."
+    },
+    "lm-impact": {
+      "label": "LM INSLAG",
+      "note": "Intrepid-opstijgtrap opzettelijk op de maan laten neerstorten om ALSEP-seismometers te kalibreren — de eerste bemande-missie ruimtevaartuigtrap die opzettelijk op de maan werd geïmpacteerd en geregistreerd door een oppervlakteseismometer."
+    },
+    "tei": {
+      "label": "TEI",
+      "note": "Trans-aarde injectie. SPS ∆v ~1,0 km/s."
+    },
+    "tcm-2": {
       "label": "Koerscorrectie op de terugweg 1",
       "description": "Kleine correctie bij GET 188:27:16 (1969-11-22 12:49 UTC); een tweede volgt bij GET 241:22:00."
     },
-    {
-      "met": 10.057,
+    "tcm-3": {
       "label": "Koerscorrectie op de terugweg 2",
       "description": "Laatste bijstelling van de terugkeercorridor bij GET 241:22:00 (1969-11-24 17:44 UTC), ongeveer 3 uur voor het loskoppelen van de commandomodule."
+    },
+    "earth-return": {
+      "label": "NEERKOMEN",
+      "note": "CM maakte een waterlanding in de zuidelijke Stille Oceaan 1969-11-24 20:58 UTC. Berging door USS Hornet."
+    },
+    "descent-start": {
+      "label": "LM Intrepid aangedreven afdaling",
+      "description": "1969-11-19 06:42 UTC, GET 110:20:38. Conrad en Bean beginnen met de aangedreven afdaling en landen om GET 110:32:36, binnen 535 ft (163 m) van Surveyor 3 in de Oceanus Procellarum."
     }
-  ]
+  }
 }

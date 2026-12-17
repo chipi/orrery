@@ -72,52 +72,60 @@
     },
     "events": [
       {
+        "id": "launch",
         "met_days": 0,
-        "type": "launch",
-        "label": "Launch — Soyuz-U2 and Soyuz T-15 from Baikonur",
-        "description": "13 March 1986 at 12:33:09 UTC from Baikonur Site 1/5: Leonid Kizim and Vladimir Solovyov, the first crew to Mir."
+        "time_precision": "minute",
+        "kind": "launch",
+        "severity": "nominal"
       },
       {
+        "id": "arrival-1",
         "met_days": 2.0455,
-        "type": "arrival",
-        "label": "Docking at the forward port of Mir",
-        "description": "15 March 1986 at 13:38:42 UTC. The older Soyuz T had only the Igla rendezvous system, which locked on to Mir's aft port and brought the ship in from behind; at 200 m it was shut off and Kizim flew the Soyuz by hand around the station to the forward port (NASA RP-1357, RussianSpaceWeb). No source gives the radius or duration of the fly-around, a separate soft-capture time or the closing speed."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "separation-1",
         "met_days": 52.9854,
-        "type": "separation",
-        "label": "Undocking from Mir",
-        "description": "5 May 1986 at 12:12:09 UTC. Mir had been lowered by 13 km the day before so that the Soyuz, with limited fuel, could catch up with Salyut 7, then about 2,500 km away (NASA RP-1357)."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "arrival-2",
         "met_days": 54.1838,
-        "type": "arrival",
-        "label": "Docking at the aft port of Salyut 7",
-        "description": "6 May 1986 at 16:57:52 UTC, about 29 hours after leaving Mir, at the aft port of Salyut 7 (Spacefacts, Weebau), manually with the laser range finder (Spacefacts, Wikipedia on Mir EO-1). Salyut 7 and Cosmos 1686 had been unoccupied since 21 November 1985."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "separation-2",
         "met_days": 104.1006,
-        "type": "separation",
-        "label": "Undocking from Salyut 7",
-        "description": "25 June 1986 at 14:58:00 UTC, for the return flight to Mir."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "arrival-3",
         "met_days": 105.3007,
-        "type": "arrival",
-        "label": "Docking at the forward port of Mir again",
-        "description": "26 June 1986 at 19:46:07 UTC. No source used describes the approach of this second Mir docking."
+        "time_precision": "minute",
+        "kind": "arrival",
+        "severity": "nominal"
       },
       {
+        "id": "separation-3",
         "met_days": 124.8588,
-        "type": "separation",
-        "label": "Undocking from Mir",
-        "description": "16 July 1986 at 09:09:50 UTC, the last undocking of the flight."
+        "time_precision": "minute",
+        "kind": "separation",
+        "severity": "nominal"
       },
       {
+        "id": "earth-return",
         "met_days": 125.0006,
-        "type": "earth_return",
-        "label": "Landing in Kazakhstan",
-        "description": "16 July 1986 at 12:34:05 UTC, about 55 km north-east of Arkalyk (Spacefacts, Wikipedia, RussianSpaceWeb), after 125 days and 56 seconds."
+        "time_precision": "minute",
+        "kind": "earth_return",
+        "severity": "nominal"
       }
     ]
   }

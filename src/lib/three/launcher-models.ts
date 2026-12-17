@@ -5184,6 +5184,47 @@ export function buildLauncherModel(
   boosterCount = 0,
   look?: LauncherLook,
 ): LauncherModel {
+  const key = preparedKey(launcherId, vehLen, boosterCount, look);
+  const ready = prepared.get(key);
+  if (ready) {
+    prepared.delete(key);
+    return ready;
+  }
+  return buildNow(launcherId, vehLen, boosterCount, look);
+}
+
+// Models built ahead, each handed to one build: the launch scene moves and jettisons their parts.
+const prepared = new Map<string, LauncherModel>();
+const preparedKey = (
+  launcherId: string | undefined,
+  vehLen: number,
+  boosterCount: number,
+  look: LauncherLook | undefined,
+) => JSON.stringify([launcherId ?? null, vehLen, boosterCount, look ?? null]);
+
+/**
+ * Build a launcher's model ahead, for the next buildLauncherModel with the same arguments. /fly
+ * does this while its opening screen waits: built as the launch opened, the Shuttle's took ~200 ms
+ * of a 0.6 s frame (STS-1, phone profile, dev, 2026-12-15). Load it with preloadLauncherModel first.
+ */
+export function prepareLauncherModel(
+  launcherId: string | undefined,
+  vehLen: number,
+  boosterCount = 0,
+  look?: LauncherLook,
+): LauncherModel {
+  const key = preparedKey(launcherId, vehLen, boosterCount, look);
+  let model = prepared.get(key);
+  if (!model) prepared.set(key, (model = buildNow(launcherId, vehLen, boosterCount, look)));
+  return model;
+}
+
+function buildNow(
+  launcherId: string | undefined,
+  vehLen: number,
+  boosterCount: number,
+  look: LauncherLook | undefined,
+): LauncherModel {
   const build = launcherId ? BUILDERS[launcherId] : undefined;
   // Both the dedicated silhouettes and the generic body receive the profile's real
   // per-variant `boosterCount`, so strap-on vehicles draw their strap-ons into a

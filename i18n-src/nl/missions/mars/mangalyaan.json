@@ -6,59 +6,47 @@
   "type": "ORBITER · GEVLOGEN",
   "first": "Eerste Aziatische Marsmissie; eerste Marsucces op eerste poging",
   "description": "De Mars Orbiter Mission van ISRO kostte $74 miljoen — minder dan het budget van de film Gravity ($100 mln) en een fractie van NASA's MAVEN ($671 mln), die twee dagen eerder arriveerde. Gebouwd in 18 maanden als technologiedemonstrator, slaagde Mangalyaan in elk doel: trans-Mars-injectie, navigatie in de diepe ruimte, baaninsertie bij Mars en 8 jaar wetenschappelijke opbrengst. India werd het vierde ruimtevaartagentschap bij Mars en het eerste dat in één keer slaagde.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCERING",
-      "note": "PSLV-XL (C25) vanaf Sriharikota — een relatief kleine draagraket die een lus voor baanverhoging vereiste.",
-      "type": "nominal"
+      "note": "PSLV-XL (C25) vanaf Sriharikota — een relatief kleine draagraket die een lus voor baanverhoging vereiste."
     },
-    {
-      "met": 1,
+    "perigee-burn-1": {
       "label": "PERIGEUM-ONTSTEKING 1",
-      "note": "Eerste van zes baanverhogingsontstekingen rond Aarde voorafgaand aan trans-Mars-injectie.",
-      "type": "nominal"
+      "note": "Eerste van zes baanverhogingsontstekingen rond Aarde voorafgaand aan trans-Mars-injectie."
     },
-    {
-      "met": 25.43,
+    "tli-or-tmi": {
       "label": "TRANS-MARS-INJECTIE",
-      "note": "Laatste perigeum-ontsteking plaatst het ruimtevaartuig op Mars-traject.",
-      "type": "nominal"
+      "note": "Laatste perigeum-ontsteking plaatst het ruimtevaartuig op Mars-traject."
     },
-    {
-      "met": 324,
-      "label": "MARS-BAANINSERTIE",
-      "note": "Liquid Apogee Motor ontsteekt na ongeveer 10 maanden inactief — brandt 24 minuten om in een baan te worden ingevangen.",
-      "type": "nominal"
-    },
-    {
-      "met": 3300,
-      "label": "MISSIËINDE",
-      "note": "Contactverlies in 2022-04 nadat de drijfstof op was en de batterij tijdens lange verduisteringen onder haar veilige grens was ontladen (ISRO).",
-      "type": "warning"
-    }
-  ],
-  "vehicle_stage": "vierde trap PS4 van de PSLV",
-  "flight_events": [
-    {
-      "met": 50,
+    "tcm-1": {
       "label": "TCM-1",
       "description": "Eerste reiscorrectie na de injectie richting Mars."
     },
-    {
-      "met": 97.62,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 150,
+    "tcm-3": {
       "label": "TCM-3",
       "description": "Verfijning halverwege de reis."
     },
-    {
-      "met": 250,
-      "label": "TCM-4 — laatste brandstap voor de intrede in een baan om Mars",
+    "tcm-4": {
+      "label": "TCM-4 — laatste ontsteking voor de intrede in een baan om Mars",
       "description": "Laatste naderingsrichting voor de intrede in een baan om Mars."
+    },
+    "arrival": {
+      "label": "MARS-BAANINSERTIE",
+      "note": "Liquid Apogee Motor ontsteekt na ongeveer 10 maanden inactief — brandt 24 minuten om in een baan te worden ingevangen."
+    },
+    "mission-end": {
+      "label": "MISSIËINDE",
+      "note": "Contactverlies in 2022-04 nadat de drijfstof op was en de batterij tijdens lange verduisteringen onder haar veilige grens was ontladen (ISRO)."
+    },
+    "edl-or-oi": {
+      "label": "Mars-baaninsertie",
+      "description": "Een ontsteking van de hoofdmotor van 24 minuten bracht Mangalyaan in een sterk elliptische baan van 421,7 × 76.994 km. De missie was ontworpen voor 6 maanden, maar heeft ongeveer 8 jaar bij Mars gewerkt voordat het contact in 2022 verloren ging."
     }
-  ]
+  },
+  "vehicle_stage": "vierde trap PS4 van de PSLV"
 }

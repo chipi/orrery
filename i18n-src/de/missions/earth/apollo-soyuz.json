@@ -12,36 +12,30 @@
   "first": "Erste internationale Zusammenarbeit im bemannten Raumflug; erstes Rendezvous und Docking zwischen den USA und der UdSSR",
   "dispatch": "Apollo-Soyuz ist der Ort, wo das Raumrennen endet — nicht an einer Ziellinie, sondern mit einem Händedruck. Im Juli 1975 trafen sich Apollo und Soyuz, die rivalisierenden Raumfahrzeuge der rivalisierenden Supermächte, im Orbit und dockten an. Tom Stafford und Alexei Leonow schüttelten sich durch die offene Luke zwischen ihnen die Hand. Es brauchte einen gemeinsam gebauten Kopplungsadapter, zwei Besatzungen, die die Sprache der jeweils anderen lernten, und eine Entspannung im Kalten Krieg, die tiefgreifend genug war, um den heftigsten Wettbewerbern der Ära eine Zusammenarbeit in voller Öffentlichkeit zu ermöglichen. Nichts davon war streng notwendig; darin lag der Sinn. Nach achtzehn Jahren des Wettlaufs um den ersten Platz entschieden sich die beiden Programme bei einem Flug einfach zu begegnen — und schufen die Vorlage für die internationale Zusammenarbeit, die eines Tages die Raumstation bauen würde.",
   "description": "Das Apollo-Soyuz Test Project — erster internationaler bemannter Raumflug, erstes Rendezvous und Docking zwischen den USA und der UdSSR und letzter Flug eines Apollo CSM. Apollo (Stafford + Brand + Slayton) startete am 15.07.1975 von LC-39B; Soyuz 19 (Leonow + Kubassow) startete am selben Tag von Baikonur. Apollos Kopplungsmodul (gebaut von NASA + Rockwell) verwendete einen neuen androgynen Kopplungsring (APAS), der es beiden Raumfahrzeugen erlaubte, aktiv zu sein — der Vorläufer jedes internationalen Dockingsystems seit damals (Mir, ISS, Tiangong, Dragon, Starliner). Lukenöffnung am 17.07.1975 ≈16:00 UTC; die Besatzungen tauschten Flaggen, Geschenke und gemeinsame Experimente bei 2 Dockings aus (erstes am 17. Juli, Übungs-Docking am 19. Juli) mit insgesamt ≈44 Stunden angedockt. Soyuz 19 landete am 21.07.1975; Apollo blieb noch 5 weitere Tage im Orbit, bevor es am 24.07.1975 wasserte — das letzte Apollo-Wassern aller Zeiten. CSM-111 ist im California Science Center in Los Angeles ausgestellt (neben Endeavour). Die während der Entspannungszeit durchgeführte Zusammenarbeit, die ASTP verkörperte, inspirierte das Shuttle-Mir-Programm 20 Jahre später.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch-apollo": {
       "label": "START (Apollo)",
-      "note": "Saturn IB (AS-210) von LC-39B am 15.07.1975 19:50 UTC. 7,5 h nach Soyuz 19 (Baikonur 15.07.1975 12:20 UTC).",
-      "type": "nominal"
+      "note": "Saturn IB (AS-210) von LC-39B am 15.07.1975 19:50 UTC. 7,5 h nach Soyuz 19 (Baikonur 15.07.1975 12:20 UTC)."
     },
-    {
-      "met": 1.85,
+    "docking": {
       "label": "KOPPLUNG",
-      "note": "Apollo + Soyuz 19 nehmen am 17.07.1975 16:09 UTC ersten Kontakt auf (festes Andocken ≈16:12 UTC). Erstes US-UdSSR-Rendezvous + Docking. Die Luke öffnet sich um 19:17 UTC; Stafford und Leonow schütteln sich etwa zwei Minuten später die Hände (≈19:19 UTC).",
-      "type": "info"
+      "note": "Apollo + Soyuz 19 nehmen am 17.07.1975 16:09 UTC ersten Kontakt auf (festes Andocken ≈16:12 UTC). Erstes US-UdSSR-Rendezvous + Docking. Die Luke öffnet sich um 19:17 UTC; Stafford und Leonow schütteln sich etwa zwei Minuten später die Hände (≈19:19 UTC)."
     },
-    {
-      "met": 2,
+    "joint-ops": {
       "label": "GEMEINSAME OPERATIONEN",
-      "note": "Flaggen- + Geschenkaustausch; gemeinsame Experimente; 2 Dockings über ≈44 Stunden angedockt.",
-      "type": "nominal"
+      "note": "Flaggen- + Geschenkaustausch; gemeinsame Experimente; 2 Dockings über ≈44 Stunden angedockt."
     },
-    {
-      "met": 3.8,
+    "undock": {
       "label": "UNDOCKING",
-      "note": "Finales Undocking am 19.07.1975 16:26 UTC. Soyuz 19 landet am 21.07.1975 in Kasachstan.",
-      "type": "nominal"
+      "note": "Endgültiges Abdocken am 19.07.1975 um 15:26 UTC."
     },
-    {
-      "met": 9.06,
+    "soyuz-19-lands": {
+      "label": "SOJUS 19 LANDET",
+      "note": "Soyuz 19 landet am 21. Juli 1975 um 10:50 UTC in Kasachstan."
+    },
+    "splashdown-apollo": {
       "label": "WASSERN (Apollo)",
-      "note": "Apollo wasserte im Pazifik am 24.07.1975 21:18 UTC — das letzte Apollo-Wassern aller Zeiten und die letzte US-amerikanische Wasserlandung mit Besatzung bis zu SpaceX Crew Dragon 2020. CSM-111 ist im California Science Center Los Angeles ausgestellt.",
-      "type": "nominal"
+      "note": "Apollo wasserte im Pazifik am 24.07.1975 21:18 UTC — das letzte Apollo-Wassern aller Zeiten und die letzte US-amerikanische Wasserlandung mit Besatzung bis zu SpaceX Crew Dragon 2020. CSM-111 ist im California Science Center Los Angeles ausgestellt."
     }
-  ]
+  }
 }

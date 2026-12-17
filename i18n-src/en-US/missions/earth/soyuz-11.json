@@ -7,24 +7,26 @@
   "first": "First crew to a space station (Salyut 1); all 3 died of decompression on reentry",
   "dispatch": "Soyuz 11 achieved something extraordinary and then lost its crew in the last minutes of the flight. Georgy Dobrovolsky, Vladislav Volkov, and Viktor Patsayev became the first people to live aboard a space station, spending twenty-two days aboard Salyut 1 — and then, during reentry, a valve jolted open at the instant the modules separated and let their cabin air hiss out into space. They wore no pressure suits; there had been no room for suits when the couches were fitted for three. Within seconds, at the edge of space, all three were dead. The capsule landed itself, perfectly on target; the recovery team opened it to find the crew still strapped in their seats. They remain the only human beings to have died in space — and the price bought a rule that has held ever since: crews wear pressure suits through launch and reentry, always.",
   "description": "The first crewed mission to a space station — Salyut 1 — launched 6 June 1971 with Georgy Dobrovolsky, Vladislav Volkov, and Viktor Patsayev. The crew spent 22 days aboard Salyut 1 (total mission duration 23 days 18 hours). During reentry on 29 June a pressure-equalisation valve opened prematurely at module separation (~168 km); the cabin depressurised and the three cosmonauts, unsuited, died within seconds. The capsule landed normally. They remain the only humans to have died above the Kármán line.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LAUNCH",
-      "note": "Soyuz 11A511 from Baikonur, 1971-06-06 04:55 UTC.",
-      "type": "nominal"
+      "note": "Soyuz 11A511 from Baikonur, 1971-06-06 04:55 UTC."
     },
-    {
-      "met": 1.12,
+    "dock-salyut-1": {
       "label": "DOCK — SALYUT 1",
-      "note": "First crew to board a space station; 22 days aboard Salyut 1.",
-      "type": "info"
+      "note": "First crew to board a space station; 22 days aboard Salyut 1."
     },
-    {
-      "met": 23.77,
+    "undock": {
+      "label": "UNDOCK",
+      "note": "Soyuz 11 undocks from Salyut 1 on 29 June 1971 at 18:28 UTC."
+    },
+    "decompression": {
       "label": "DECOMPRESSION",
-      "note": "Valve opens at module separation; cabin depressurises at ~168 km. Crew lost.",
-      "type": "warning"
+      "note": "Valve opens at module separation; cabin depressurises at ~168 km. Crew lost."
+    },
+    "landing": {
+      "label": "LANDING",
+      "note": "The descent module lands in Kazakhstan at 23:16:52 UTC; the recovery team finds Dobrovolsky, Volkov and Patsayev dead."
     }
-  ]
+  }
 }

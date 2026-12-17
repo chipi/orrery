@@ -6,13 +6,69 @@
   "type": "FAR-SIDE SAMPLE RETURN · FLOWN",
   "first": "First sample return from the lunar far side",
   "description": "Combines the architectures of Chang'e 4 (far-side communications) and Chang'e 5 (sample return). The Queqiao-2 relay satellite was launched first (March 2024) to support the mission. Chang'e 6 then collected 1.935 kg from Apollo Crater on the far side — material with very different composition from any lunar sample previously returned. The Moon's two hemispheres are radically different (the far side has thicker crust, fewer mare); these samples may finally explain why.",
-  "events": [
-    { "met": 0, "label": "LAUNCH", "note": "Long March 5 from Wenchang.", "type": "nominal" },
-    { "met": 5, "label": "LOI", "note": "Lunar orbit insertion.", "type": "nominal" },
-    { "met": 29.54, "label": "TOUCHDOWN", "note": "Lander descends to Apollo Crater (far side) 2024-06-01 (UTC). All comms via Queqiao-2 relay.", "type": "nominal" },
-    { "met": 29.6, "label": "SAMPLING", "note": "1.935 kg collected from far-side regolith.", "type": "info" },
-    { "met": 31.59, "label": "ASCENT", "note": "Ascent vehicle lifts off; rendezvous with orbiter.", "type": "nominal" },
-    { "met": 53, "label": "EARTH RETURN", "note": "Capsule lands in Inner Mongolia 2024-06-25 with the first far-side samples ever recovered.", "type": "info" }
-  ],
+  "events": {
+    "launch": {
+      "label": "LAUNCH",
+      "note": "Long March 5 from Wenchang.",
+      "title": "Launch — Long March 5",
+      "description": "Wenchang, China, 2024-05-03. Chang'e 6 — first sample return from the lunar far side. Uses the same multi-component architecture as Chang'e 5 plus the Queqiao-2 relay satellite (launched 2024-03) in an elliptical frozen orbit around the Moon for far-side comms."
+    },
+    "tli-or-tmi": {
+      "label": "Trans-lunar injection",
+      "description": "Long March 5 upper stage burn places Chang'e 6 on translunar trajectory."
+    },
+    "tcm-1": {
+      "label": "MCC-1",
+      "description": "First post-TLI cleanup."
+    },
+    "tcm-2": {
+      "label": "MCC-2",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-3": {
+      "label": "MCC-3",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-4": {
+      "label": "MCC-4",
+      "description": "Mid-cruise refinement."
+    },
+    "tcm-5": {
+      "label": "MCC-5 — final pre-LOI",
+      "description": "Final approach targeting."
+    },
+    "loi": {
+      "label": "LOI",
+      "note": "Lunar orbit insertion.",
+      "title": "Lunar orbit insertion",
+      "description": "2024-05-08. Captured into 200-km circular lunar orbit. CNSA spent ~25 days adjusting orbit + waiting for far-side sunlight conditions at the landing site."
+    },
+    "descent-start": {
+      "label": "TOUCHDOWN",
+      "note": "Lander descends to Apollo Crater (far side) 2024-06-01 (UTC). All comms via Queqiao-2 relay.",
+      "title": "Far-side powered descent — Apollo crater",
+      "description": "2024-06-01. Lander descended to Apollo crater (41.64°S, 153.99°W) inside the South Pole-Aitken basin — the largest, deepest, oldest impact basin on the Moon. Communicated via the Queqiao-2 relay; drilled + scooped 1,935 g of far-side regolith."
+    },
+    "sampling": {
+      "label": "SAMPLING",
+      "note": "1.935 kg collected from far-side regolith."
+    },
+    "ascent": {
+      "label": "ASCENT",
+      "note": "Ascent vehicle lifts off; rendezvous with orbiter.",
+      "title": "Far-side ascent — first ever",
+      "description": "2024-06-03. Ascender lifted off the lunar far side — the first launch from the Moon's far side in history. Rendezvoused with the orbiter for sample transfer."
+    },
+    "tei": {
+      "label": "Trans-Earth injection",
+      "description": "2024-06-21. Orbiter departed lunar orbit on return trajectory."
+    },
+    "earth-return": {
+      "label": "EARTH RETURN",
+      "note": "Capsule lands in Inner Mongolia 2024-06-25 with the first far-side samples ever recovered.",
+      "title": "Sample return capsule landing — Inner Mongolia",
+      "description": "2024-06-25. Capsule re-entered Earth's atmosphere using skip-entry, parachuted to Inner Mongolia. First samples from the lunar far side, expected to settle the South Pole-Aitken basin's age + composition + the long-standing near-side/far-side asymmetry question."
+    }
+  },
   "vehicle_stage": "Long March 5 YZ-1 upper stage"
 }

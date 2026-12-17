@@ -6,55 +6,51 @@
   "type": "ORBITER · COMPLETATA",
   "first": "Recuperata da un blocco di 5 anni in orbita solare per raggiungere l'orbita di Venere al secondo tentativo; l'unico orbiter di Venere ancora attivo negli ultimi anni di operazione",
   "description": "Akatsuki — «alba» — è stata la prima missione giapponese su Venere. Lanciata il 2010-05-20 da Tanegashima su un H-IIA 202, insieme al dimostratore di vela solare IKAROS. L'inserimento in orbita di Venere previsto per il 2010-12-07 fallì quando depositi di sale bloccarono una valvola di non ritorno tra il serbatoio dell'elio di pressurizzazione e quello del combustibile; il motore, a corto di combustibile, funzionò con eccesso di ossidante e si surriscaldò, e la sonda entrò in modalità sicura circa 152 secondi dopo l'inizio dell'accensione. La JAXA mantenne la sonda attiva in orbita solare per cinque anni, con dodici manovre di correzione, fino alla successiva finestra di incontro con Venere. Il 2015-12-07 un'accensione di 1228 secondi con quattro propulsori di controllo d'assetto — mai progettati per l'inserimento orbitale — collocò Akatsuki in un'orbita molto ellittica di 400 × 440.000 km con inclinazione di 3°. Uno dei salvataggi di missione più drammatici nella storia dei voli spaziali. Il contatto è andato perso nel 2024; la JAXA ha dichiarato concluse le operazioni il 2025-09-18.",
-  "events": [
-    {
-      "met": 0,
+  "events": {
+    "launch": {
       "label": "LANCIO",
-      "note": "H-IIA 202 da Tanegashima, accoppiato con la vela solare IKAROS.",
-      "type": "nominal"
+      "note": "H-IIA 202 da Tanegashima, accoppiato con la vela solare IKAROS."
     },
-    {
-      "met": 30,
+    "tcm-1": {
       "label": "TCM-1",
-      "note": "Prima correzione di traiettoria.",
-      "type": "nominal"
+      "note": "Prima correzione di traiettoria."
     },
-    {
-      "met": 201,
-      "label": "VOI-1 FALLIMENTO",
-      "note": "2010-12-07. Anomalia della regolazione di spinta dell'OME a 152 s dall'inizio dell'accensione; il veicolo spaziale prosegue oltre, in orbita solare.",
-      "type": "warning"
-    },
-    {
-      "met": 1000,
-      "label": "BLOCCO IN ORBITA SOLARE",
-      "note": "12 manovre in 5 anni per mantenere una traiettoria di reincontro con Venere.",
-      "type": "info"
-    },
-    {
-      "met": 2027,
-      "label": "VOI-R2 SUCCESSO",
-      "note": "2015-12-07. Accensione RCS di 1228s in orbita di 400 × 440.000 km con inclinazione di 3°.",
-      "type": "info"
-    },
-    {
-      "met": 2200,
-      "label": "OPERAZIONI SCIENTIFICHE",
-      "note": "Tracciamento delle caratteristiche delle nuvole UV/IR; studi della super-rotazione; onde di gravità a forma di arco sopra Aphrodite Terra. Contatto perso nel 2024; operazioni dichiarate complete il 2025-09-18.",
-      "type": "info"
-    }
-  ],
-  "vehicle_stage": "secondo stadio dell'H-IIA 202",
-  "flight_events": [
-    {
-      "met": 120,
+    "tcm-2": {
       "label": "TCM-2",
       "description": "Affinamento a metà crociera."
     },
-    {
-      "met": 195,
+    "tcm-3": {
       "label": "TCM-3 — ultima prima dell'inserimento in orbita attorno a Venere",
       "description": "Ultimo ritocco prima dell'arrivo."
+    },
+    "arrival-1": {
+      "label": "VOI-1 FALLIMENTO",
+      "note": "2010-12-07. Anomalia della regolazione di spinta dell'OME a 152 s dall'inizio dell'accensione; il veicolo spaziale prosegue oltre, in orbita solare."
+    },
+    "phasing": {
+      "label": "BLOCCO IN ORBITA SOLARE",
+      "note": "12 manovre in 5 anni per mantenere una traiettoria di reincontro con Venere."
+    },
+    "arrival-2": {
+      "label": "VOI-R2 SUCCESSO",
+      "note": "2015-12-07. Accensione RCS di 1228s in orbita di 400 × 440.000 km con inclinazione di 3°."
+    },
+    "science-operations": {
+      "label": "OPERAZIONI SCIENTIFICHE",
+      "note": "Tracciamento delle caratteristiche delle nuvole UV/IR; studi della super-rotazione; onde di gravità a forma di arco sopra Aphrodite Terra. Contatto perso nel 2024; operazioni dichiarate complete il 2025-09-18."
+    },
+    "tli-or-tmi": {
+      "label": "Iniezione trans-Venere",
+      "description": "Lo stadio superiore del H-IIA immette Akatsuki su un trasferimento diretto di 6 mesi verso Venere. Il motore per le manovre orbitali (OME) è stato riservato alla VOI prevista."
+    },
+    "anomaly": {
+      "label": "Guasto della VOI-1 — valvola di ritegno dell'elio bloccata dal sale",
+      "description": "Circa 152 secondi dopo l'inizio della pianificata accensione VOI da 720 secondi, la sonda è entrata in modalità provvisoria: depositi di sale avevano bloccato una valvola di ritegno tra il serbatoio dell'elio pressurizzante e il serbatoio del carburante, e il motore per le manovre orbitali, privo di carburante, ha funzionato con un eccesso di ossidante e si è surriscaldato. Akatsuki è sfrecciato oltre Venere ed è finito in orbita solare. Piano di recupero: mantenere in vita il veicolo spaziale in orbita solare fino alla successiva finestra di incontro con Venere (2015 o 2016), per poi tentare di nuovo la VOI usando i propulsori per il controllo d'assetto."
+    },
+    "edl-or-oi": {
+      "label": "Inserimento in orbita attorno a Venere — recupero con RCS",
+      "description": "L'accensione di 1228 secondi, effettuata con quattro propulsori di controllo d'assetto (progettati per circa 50 m/s di delta-v; ne hanno erogati 244 m/s), ha immesso Akatsuki in un'orbita altamente ellittica di 400 × 440.000 km, prograda, con inclinazione di 3°. JAXA ha confermato il successo della VOI-R2 il giorno seguente. Il recupero è uno dei salvataggi di missione più spettacolari nella storia dell'esplorazione spaziale. Akatsuki ha mappato le strutture nuvolose di Venere nei raggi UV e IR, ha confermato onde gravitazionali a forma di arco sopra Aphrodite Terra e ha fornito un monitoraggio continuo della super-rotazione atmosferica fino alla perdita del contatto nel 2024. JAXA ha dichiarato concluse le operazioni il 18 settembre 2025."
     }
-  ]
+  },
+  "vehicle_stage": "secondo stadio dell'H-IIA 202"
 }

@@ -2016,6 +2016,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       camT,
       camP,
       flying: flyActive,
+      dolly: dollyActive,
       ringVisible: selHalo.visible,
       ringAt: selHalo.position.toArray(),
       viewShiftPx: framer.shift(),

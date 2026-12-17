@@ -106,8 +106,6 @@
   import PhaseMarkerLabel from '$lib/components/PhaseMarkerLabel.svelte';
   import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import FdPhaseMarkerLabel from '$lib/components/FdPhaseMarkerLabel.svelte';
-  import FlybyDebugViewer from '$lib/components/FlybyDebugViewer.svelte';
-  import LaunchDirectorDebugViewer from '$lib/components/LaunchDirectorDebugViewer.svelte';
   import { launchSiteForPad, resolveLaunchContext } from '$lib/launches/launch-instant';
   import type { PadSpec } from '$lib/launches/pad-family';
   import type { LaunchInstant } from '$lib/orbital/launch-sun';
@@ -4468,16 +4466,19 @@
   {#if showLaunch && launchDirectorDebug}
     <!-- The launch camera director (G3): the ascent path, every planned shot's camera, the live
          camera and a readout. Plot maths: $lib/orbital/launch-director-debug-plot.ts -->
-    <LaunchDirectorDebugViewer
-      model={launchDirectorDebug.model}
-      live={launchDirectorDebug.live}
-      trail={launchDirectorDebug.trail}
-      vehicle={launchDirectorDebug.vehicle}
-      light={launchDirectorDebug.light}
-      cover={launchDirectorDebug.cover}
-      opening={launchDirectorDebug.opening}
-      seed={launchDirectorDebug.seed}
-    />
+    <!-- Debug-only: loaded when the panel shows it, not in /fly's first load. -->
+    {#await import('$lib/components/LaunchDirectorDebugViewer.svelte') then { default: LaunchDirectorDebugViewer }}
+      <LaunchDirectorDebugViewer
+        model={launchDirectorDebug.model}
+        live={launchDirectorDebug.live}
+        trail={launchDirectorDebug.trail}
+        vehicle={launchDirectorDebug.vehicle}
+        light={launchDirectorDebug.light}
+        cover={launchDirectorDebug.cover}
+        opening={launchDirectorDebug.opening}
+        seed={launchDirectorDebug.seed}
+      />
+    {/await}
   {:else if earthCoast}
     <!-- Tier-1 Earth-orbit re-entry (RFC-034 §13) — pad→coast→re-entry phase state,
          the counterpart of the flyby/cislunar debug for the launch/descent acts. -->
@@ -4623,33 +4624,35 @@
           ? earthPos(arcTimeline.dep_day + peakMet)
           : destinationPos(arcTimeline.dep_day + peakMet, planetIdGuess)}
       {@const planetRadiusForDebug = PLANET_SIZES[planetIdGuess] ?? 2.5}
-      <FlybyDebugViewer
-        planetId={planetIdGuess}
-        planetPos={{ x: planetPosForDebug.x * SCALE_3D, z: planetPosForDebug.z * SCALE_3D }}
-        planetRadius={planetRadiusForDebug}
-        {peakMet}
-        liveMet={simDay - arcTimeline.dep_day}
-        liveCameraPos={debugCamWorld}
-        liveCameraTarget={debugCamTargetWorld}
-        activeShot={debugMontageShot}
-        shipPosAtMet={(met: number) => {
-          const totalOutboundDays = arcTimeline.arr_day - arcTimeline.dep_day;
-          if (totalOutboundDays <= 0 || outPts.length < 2) return null;
-          const fraction = Math.max(0, Math.min(1, met / totalOutboundDays));
-          const idxF = fraction * (outPts.length - 1);
-          const i = Math.floor(idxF);
-          const t = idxF - i;
-          const a = outPts[i];
-          const b = outPts[Math.min(i + 1, outPts.length - 1)];
-          const ay = a.y ?? 0;
-          const by = b.y ?? 0;
-          return {
-            x: (a.x + (b.x - a.x) * t) * SCALE_3D,
-            y: (ay + (by - ay) * t) * SCALE_3D,
-            z: (a.z + (b.z - a.z) * t) * SCALE_3D,
-          };
-        }}
-      />
+      {#await import('$lib/components/FlybyDebugViewer.svelte') then { default: FlybyDebugViewer }}
+        <FlybyDebugViewer
+          planetId={planetIdGuess}
+          planetPos={{ x: planetPosForDebug.x * SCALE_3D, z: planetPosForDebug.z * SCALE_3D }}
+          planetRadius={planetRadiusForDebug}
+          {peakMet}
+          liveMet={simDay - arcTimeline.dep_day}
+          liveCameraPos={debugCamWorld}
+          liveCameraTarget={debugCamTargetWorld}
+          activeShot={debugMontageShot}
+          shipPosAtMet={(met: number) => {
+            const totalOutboundDays = arcTimeline.arr_day - arcTimeline.dep_day;
+            if (totalOutboundDays <= 0 || outPts.length < 2) return null;
+            const fraction = Math.max(0, Math.min(1, met / totalOutboundDays));
+            const idxF = fraction * (outPts.length - 1);
+            const i = Math.floor(idxF);
+            const t = idxF - i;
+            const a = outPts[i];
+            const b = outPts[Math.min(i + 1, outPts.length - 1)];
+            const ay = a.y ?? 0;
+            const by = b.y ?? 0;
+            return {
+              x: (a.x + (b.x - a.x) * t) * SCALE_3D,
+              y: (ay + (by - ay) * t) * SCALE_3D,
+              z: (a.z + (b.z - a.z) * t) * SCALE_3D,
+            };
+          }}
+        />
+      {/await}
     {:else if cislunarHeroEvents.length > 0}
       <!-- Follow-up 5 — cislunar missions don't emit flyby/edl_or_oi
            events; their iconic moments are loi / tei / descent_start

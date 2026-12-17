@@ -364,6 +364,7 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
         ) {
           const sel = sels.find((s) => this.canvas.matches(s));
           if (sel) {
+            this.canvas.dataset.labDrew = '1';
             const px = parseFloat(/([\d.]+)px/.exec(this.font)?.[1] ?? '0');
             sizes.push({ sel, px, text: String(text).slice(0, 20) });
           }
@@ -391,7 +392,19 @@ test.describe('converted Lab figures keep the floor (v0.9.13 Phase 1)', () => {
       }, FLOOR);
       expect.soft(dom.texts, `figure text nodes found on ${goal}`).toBeGreaterThan(3);
       expect.soft(dom.out, `figure DOM text under ${FLOOR}px on ${goal}`).toEqual([]);
-      await page.waitForTimeout(1500);
+      // Every figure canvas has drawn text, then one more beat for a second pass (the fixed 1.5 s
+      // a goal was ~37 s of this test's ~58 s in CI); a canvas that draws no text ends the wait.
+      await page
+        .waitForFunction(
+          (sels) =>
+            sels.every((s) =>
+              [...document.querySelectorAll<HTMLCanvasElement>(s)].every((c) => c.dataset.labDrew),
+            ),
+          LAB_FIGURE_CANVASES,
+          { timeout: 1500 },
+        )
+        .catch(() => {});
+      await page.waitForTimeout(250);
       const drawn = await page.evaluate(
         () =>
           (window as unknown as { __labText: { sel: string; px: number; text: string }[] })

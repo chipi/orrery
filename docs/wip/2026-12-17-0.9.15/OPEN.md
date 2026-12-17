@@ -25,6 +25,12 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 ## Watch
 
 - explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
+- `fly-launch.spec.ts:105` (a phone scrubbed back into the launch, mobile 6-of-6 on
+  `e0ec101692d`, passed on retry): the MISSION tap hit Apollo 11's descent scene, open over the
+  tab bar (`descent-scene`, class `external`) for the whole 90 s. How the landing act opened after
+  the opening's SKIP is not known (the tap reaching ▼ SKIP TO LANDING, or a re-armed opening);
+  not reproduced locally (mobile-chromium, 10/10, 23-25 s each). The CI artifact has no
+  screenshot.
 - docker-e2e retries: the two of 2026-12-17 (`fly-event-pips` play bar, `fly-render-validation`
   Mars 3) are fixed in `604ccc94558` and `e0ec101692d`.
 

@@ -10814,7 +10814,7 @@
   },
   "missions/earth/sts-1.json": {
     "delta_v": "dba9cc13e9",
-    "description": "0b32cf9c85",
+    "description": "4c0bb3132b",
     "events.deorbit-burn.label": "e02db49002",
     "events.deorbit-burn.note": "4ecb70abc8",
     "events.landing.label": "062b45fc77",

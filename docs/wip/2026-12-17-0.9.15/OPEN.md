@@ -1,0 +1,48 @@
+# 0.9.15: what is open (2026-12-17)
+
+0.9.14 shipped on 2026-12-17 (tag `v0.9.14` on `66ce9effd87`, deployed, `validate-prod` 77 passed).
+Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9.14/OPEN.md).
+
+## Moved here from 0.9.14 (operator, 2026-12-17)
+
+- #672: 3D Lambert porkchops.
+- A mini flight map on /fly linking /fly and the Lab (`../2026-12-08-fly-flight-map-next.md`):
+  assessment only, decide scope first. It includes two Apollo 11 event times in `apollo11.json`
+  that disagree with NASA (LOI, MCC-2).
+- Waiting on the operator: C4 (museum rows, five open questions), R2 (#652, streamed 3D tiles),
+  C6 (observability drill, which path to take down), W8-S2 (real devices on prod), a look at F8
+  phase 1 on prod.
+
+## Waiting on the operator
+
+- `LAUNCHES_BOT_TOKEN`: the repo secret is still dated 2026-08-28; the Regenerate-snapshots
+  workflow fails on it. Set with `gh secret set LAUNCHES_BOT_TOKEN --repo chipi/orrery`, then
+  re-run that workflow.
+- The e2e build's compression (about 3 min a docker-e2e leg): skipping it there means nginx's
+  `.br` serving is no longer tested. Compressing the client output only, without `.map` files,
+  is safe for prod and e2e alike.
+
+## Watch
+
+- explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
+- docker-e2e retries: the two of 2026-12-17 (`fly-event-pips` play bar, `fly-render-validation`
+  Mars 3) are fixed in `604ccc94558` and `e0ec101692d`.
+
+## Later (operator, 2026-12-17)
+
+The anniversaries, real-phone act opens, flight films v2, A11Y, D9 (`.impeccable/`), W7, W4,
+F8 phase 2, Itokawa, the four Earth missions with two events or fewer, and the rendering items
+under "Rendering, not now" in the 0.9.14 list. The artifact page comes over from the operator's
+other account.
+
+## Release (when 0.9.15 is cut)
+
+Version bump, `build-offline-manifest`, `build-tech-bom`, iOS `MARKETING_VERSION`, CHANGELOG date,
+`route-lastmod` last; `preflight:coverage`; full local e2e on the three projects, one project per
+run (one run of all three passes the 2 h background limit); docker-e2e green on the branch and on
+`main`; deploy; `validate-prod`; tag and Release; IndexNow (operator's go).
+
+## Scratch and untracked
+
+Never stage `docs/wip/2026-11-29-w12-closeout/`, `scripts/data/horizons/raw/fly/`,
+`static/images/missions/mars2/02-640.webp`, `.impeccable/`, `data-sheet/` or `zz-*.tmp.*`.

@@ -146,12 +146,10 @@ Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a834
   confirmed against a source).
 - Anniversaries on the site, not tuned: Mariner 2 (14 Dec), Galileo at Jupiter (7 Dec), Huygens
   (25 Dec), New Horizons at Arrokoth (1 Jan), Chang'e 4 (3 Jan).
-- `/fly`'s budgets (`check-route-budget.mjs --report`, 2026-12-16): first load 408 of 415 KB, lazy
-  213 of 215. The page's own chunk is 97.3 KB br; by its source map the beat views (moon pass,
-  balloon, narrow-angle) are about 1.9 KB of it, not the 8 KB estimated earlier, and the debug
-  viewers (`FlybyDebugViewer`, `LaunchDirectorDebugViewer` and its plot) about 5.7 KB. Moving the
-  viewers behind `{#await import()}` moves those 5.7 KB into the lazy budget, which has 2 KB
-  left: a budget decision (operator), taken when the note-events work shows what it adds.
+- Done 2026-12-17 (operator: "explain and adjust"): the debug viewers load on demand
+  (`1dee9a1b812`). `/fly` first load 411 -> 407 of 415 KB, lazy 213 -> 221, lazy budget 215 -> 230
+  (SENTRY_SOURCEMAPS=1). As their own chunks they are 8.3 KB br; inside the page node they cost
+  about 4.
 
 ## Flight map and the CAPCOM wall (operator, 2026-12-15; built 2026-12-16)
 
@@ -214,16 +212,33 @@ Found on the way, not fixed:
   phase-marker parity specs off the phone legs, the `type-floor` duplicate gone), `validate-data`
   skipped in the e2e builds (`2cd7a59addd`), the /explore 2.5 s sleeps replaced by a camera-rest
   wait (`8deb72918b8`, `b8c0911353f`), durations refreshed (`16254f178bb`).
-- Still open, by wall time per risk (advisor, not measured): attribute the 149 s silent
-  stretch in `npm run build` with one timed build (brotli q11 suspected; lowering it is the
-  operator's call); desktop trims (orbit-ruler locale checks to vitest, `surface-selected-site-zoom` poll,
-  `type-floor` Lab fold); landscape skips only together with a leg move; Playwright install in the
-  background during the build.
+- 2026-12-17 (operator: "do now"), from run 49955261443's 20 logs (`1005d3c5c17`; 5,456 tests,
+  333 test-minutes: desktop 150 over 8 legs, mobile 88 over 6, landscape 96 over 6; wall 31 min):
+  - The legs are packed evenly on the recorded times (18.5-18.7 min each on desktop); the
+    15.0-22.4 min they ran is each file's run-to-run spread, not the packing.
+  - Done: `type-floor`'s Lab test waits for its canvases, not 1.5 s a goal (`48d6e8e22fd`;
+    54.0 -> 30.6 s desktop, same machine).
+  - Not done: the orbit-ruler locale tests check rendered line wrapping, which vitest cannot;
+    `surface-selected-site-zoom`'s 800 ms waits also let the phone's follow-up click land on the
+    gallery preview (about 40 s in all, a flake risk). /explore's load alone is 4-6 s a test on
+    desktop, so the four heavy /explore specs shrink only by merging tests.
+  - The build's two silent stretches (117 s after the client chunks, 86 s after the server's) are
+    the compression plugin: brotli and gzip over every js, json, svg and map file, the server
+    output included. docker-e2e serves those `.br` files through nginx, so skipping it there
+    changes what the e2e tests; the operator's call.
+  - The Playwright install already runs during the build (`ce2c2d9a639`).
 - Rejected: the keyword-grep landscape skip, station-assembly de/ar desktop-only, readability
   narrow-only, workers=2 (0.9.10 run 44638239726 timed out), retries changes (0 retries in all 20
   legs).
 - Not covered: about half the desktop test time is in specs nobody read (`fly-render-validation`
   371 s, `footer-dock`'s body, `image-weight`, ...); flake rate beyond one run; the 20-job cap.
+
+## Moved to the next release (operator, 2026-12-17)
+
+Items 4-5 of the 2026-12-17 list: the two deferred items below, and everything waiting on the
+operator under "Carried from the 0.9.12 plan". Later: the anniversaries (ignored for now), real-phone
+act opens, flight films v2, A11Y, D9, W7, W4, F8 phase 2, Itokawa, the four Earth missions with two
+events or fewer. The artifact page comes over from the operator's other account.
 
 ## Deferred to this release (operator, 2026-12-08 and 2026-12-10)
 

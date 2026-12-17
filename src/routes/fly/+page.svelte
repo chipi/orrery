@@ -7779,7 +7779,7 @@
     left: 50%;
     transform: translateX(-50%);
     font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -7789,7 +7789,7 @@
     pointer-events: none;
   }
   .event-pip.past .pip-num {
-    color: rgba(255, 200, 80, 0.55);
+    color: rgba(255, 200, 80, 0.6);
   }
   .milestone-tooltip-desc {
     font-size: var(--size-meta);

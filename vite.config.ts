@@ -28,6 +28,19 @@ const pkg = JSON.parse(
  * The static manifest (static/manifest.webmanifest) is shipped as-is
  * by adapter-static; we tell the plugin not to generate one.
  */
+function debugIdPlugins() {
+  return process.env.SENTRY_SOURCEMAPS === '1'
+    ? [
+        sentryVitePlugin({
+          telemetry: false,
+          authToken: '',
+          release: { create: false, inject: false },
+          sourcemaps: { disable: 'disable-upload' },
+        }),
+      ]
+    : [];
+}
+
 export default defineConfig(({ mode, command }) => {
   // loadEnv() reads .env / .env.local / .env.<mode> in CWD merged into
   // a plain map — same precedence vite uses for app-time env, but
@@ -195,16 +208,7 @@ export default defineConfig(({ mode, command }) => {
       // Upload stays with the homelab mini: `disable-upload` skips the plugin's
       // upload step, and authToken '' blocks the SENTRY_AUTH_TOKEN env fallback.
       // scripts/sourcemaps/package.mjs pairs ids into the artifact's maps.
-      ...(process.env.SENTRY_SOURCEMAPS === '1'
-        ? [
-            sentryVitePlugin({
-              telemetry: false,
-              authToken: '',
-              release: { create: false, inject: false },
-              sourcemaps: { disable: 'disable-upload' },
-            }),
-          ]
-        : []),
+      ...debugIdPlugins(),
       // Emit .br and .gz alongside every text-ish asset at build time
       // (GH #273 / W3). nginx serves them with brotli_static / gzip_static
       // when the client's Accept-Encoding allows. Images and fonts are
@@ -499,6 +503,11 @@ export default defineConfig(({ mode, command }) => {
       // id into the artifact's js/map copies for the homelab uploader and removes
       // every *.map* from build/ before the rsync. Served files are not modified.
       sourcemap: process.env.SENTRY_SOURCEMAPS === '1' ? 'hidden' : false,
+    },
+    // Workers are bundled by their own plugin list: without it the ground-texture worker shipped
+    // with no debug id and package.mjs refused the 0.9.14 deploy (run 50122893853).
+    worker: {
+      plugins: debugIdPlugins,
     },
     test: {
       include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.test.ts', 'server/**/*.test.ts'],

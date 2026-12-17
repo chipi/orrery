@@ -71,6 +71,15 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
 Also reported: the Shuttle ascent's OMS-2 beat at T+35:12 (STS-68 profile) against STS-1's own
 OMS-2 at about T+44 min (its final mission report).
 
+Operator, 2026-12-17 ("fix those 2"; "1a, 2a, 3a"):
+- Data: STS-1 36 orbits (fixed); STS-1's own OMS-2 replaces the profile's beat (fixed, by
+  `withoutOwnBeats`: also drops Shenzhou 1's generic ORBIT for its sourced one at 10 min);
+  Shenzhou 5's landing MET 0.8908 is right (22:22:48 UTC), my report was wrong.
+- 1a: the `agency` "Roscosmos" on Soviet-era records stays.
+- 2a: CAP disabled in every act with no wall (opening, launch, descent, recovery), not only the
+  descent: the launch had the same pressed-and-nothing state.
+- 3a: the wall map fits the flight (`wallExtentAu`) and keeps 14 px for the anchor rings.
+
 Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a83423ba87`,
 `73d4f48097c`); RFC-042 to its end (§5d, ADR-106's end-user simulation).
 

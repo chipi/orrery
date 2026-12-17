@@ -110,6 +110,20 @@ Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106
   MINERVA-II1 rovers, not three (JAXA); Dawn's Ceres capture at 12:39 UTC (JPL); JUICE's Moon and
   Earth passes at 750 and 6,840 km (ESA); Vega 1's balloon 46.5 hours; Vega 2 names the Soviet
   Intercosmos; Apollo 11's touchdown at 102:45:39.9 GET, after the descent start (NASA SP-4029).
+- **STS-1 flew 36 orbits** (NASA history), not 37 revolutions, in all 14 languages.
+- **/fly: a flight's own sourced event replaces its launcher profile's beat**: the Shuttle profile
+  is STS-68's (OMS-2 at T+35), so STS-1 showed it beside its own OMS-2 at T+44 (its mission
+  report); the launch HUD and the play bar now show STS-1's.
+- **/fly: CAP is disabled in the acts with no CAPCOM wall** (the opening, launch, descent and
+  recovery): it read pressed there and opened nothing.
+- **The CAPCOM wall's map is framed to the flight**: Giotto's and the Vegas' flights sat on the
+  Sun at the centre of a map out to Halley's orbit; Voyager 1's ARRIVAL ring touched the top edge.
+- **/fly: the play bar's event numbers are 11 px**, the type floor (they were 10).
+
+### Security
+
+- **vite 8.1.7** for GHSA-p4f5-76q4-ffq7 (critical: a network-exposed dev server permits remote
+  code execution); the pin was 8.1.6.
 
 ### Docs
 

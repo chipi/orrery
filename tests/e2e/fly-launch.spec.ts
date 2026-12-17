@@ -288,17 +288,24 @@ test.describe('launch ascent HUD (desktop)', () => {
   test('the Shuttle coast plays compressed: the OMS-2 marker seeks to its T+35 min (STS-68: 2110 s)', async ({
     page,
   }) => {
-    await enterLaunch(page, 'sts-1');
+    // STS-71 flies the Shuttle profile's OMS-2 (STS-68's); STS-1 has its own (below).
+    await enterLaunch(page, 'sts-71');
     // The bar lays the ascent out on the play clock; its OMS-2 marker must still seek (and
     // label itself) in mission time — the 26-minute coast between MECO and OMS-2 is 15 s of play.
-    // The ascent beat's tick, not STS-1's numbered "2 · OMS-2 BURN" event pip, which sits over the
-    // faint tick on the bar: the tick is reached from the keyboard.
     const oms = page.locator('.journey-tick-button[aria-label^="OMS-2"]').first();
     await expect(oms).toHaveAttribute('aria-label', /T\+35:\d\d/);
-    await oms.focus();
-    await page.keyboard.press('Enter');
+    await oms.click();
     await expect(page.locator('.launch .clock .met')).toHaveText(/T\+35:\d\d/, { timeout: 10_000 });
     await expect(page.locator('.launch .status')).toHaveText(/OMS-2|COAST/);
+  });
+
+  test("STS-1's own OMS-2 (T+44, its mission report) replaces the profile's T+35 beat", async ({
+    page,
+  }) => {
+    await enterLaunch(page, 'sts-1');
+    await expect(page.locator('.journey-tick-button[aria-label^="MECO"]').first()).toBeAttached();
+    await expect(page.locator('.journey-tick-button[aria-label^="OMS-2"]')).toHaveCount(0);
+    await expect(page.locator('.launch .plan .lbl', { hasText: /^OMS-2$/ })).toHaveCount(0);
   });
 
   test('an Atlas V Earth-orbit flight (OTV-1) separates 169 s after SECO, not at it', async ({

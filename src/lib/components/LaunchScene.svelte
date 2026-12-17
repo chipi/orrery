@@ -84,7 +84,7 @@
     type InjectionBurnParams,
   } from '$lib/physics/transfer/injection-burn';
   import { formatAscentClock } from '$lib/orbital/ascent-clock';
-  import { buildPlanBeats } from '$lib/orbital/flight-plan-beats';
+  import { buildPlanBeats, withoutOwnBeats } from '$lib/orbital/flight-plan-beats';
   import { SHED_EVENTS } from '$lib/orbital/launch-shed-events';
   import { advanceMissionT, launchCoastWarp, toSceneT } from '$lib/orbital/launch-coast-warp';
   import * as m from '$lib/paraglide/messages';
@@ -126,6 +126,8 @@
     /** The post-SECO injection burn (RFC-034 §3.1); null when the mission has no
      *  kick/upper injection stage — the beat is then absent. */
     injectionBurn?: InjectionBurnParams | null;
+    /** The flight's events: a sourced one replaces the profile's beat of the same name. */
+    events?: readonly { id?: string; source?: string }[];
   }
 
   interface Props {
@@ -302,13 +304,16 @@
   // spacecraft separation when the mission leaves orbit.
   // (One source with the markers on /fly's play bar: $lib/orbital/flight-plan-beats.)
   const planBeats = $derived(
-    buildPlanBeats(
-      summary,
-      injection,
-      separationDelayS,
-      landings,
-      SHED_EVENTS[profile.id],
-      directBurnEndT,
+    withoutOwnBeats(
+      buildPlanBeats(
+        summary,
+        injection,
+        separationDelayS,
+        landings,
+        SHED_EVENTS[profile.id],
+        directBurnEndT,
+      ),
+      mission.events ?? [],
     ),
   );
   /** The inset shows the first landing (Falcon Heavy's two side boosters are one entry). */

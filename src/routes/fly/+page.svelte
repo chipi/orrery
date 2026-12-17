@@ -175,7 +175,11 @@
     type EventPip,
     type JourneyMarker,
   } from '$lib/fly/journey-markers';
-  import { buildPlanBeats, descentPlanBeats } from '$lib/orbital/flight-plan-beats';
+  import {
+    buildPlanBeats,
+    descentPlanBeats,
+    withoutOwnBeats,
+  } from '$lib/orbital/flight-plan-beats';
   import {
     beatCardDate,
     formatTMinus,
@@ -540,6 +544,7 @@
       orbiterId: mission.fleet_refs?.find((r) => r.role === 'spacecraft')?.id,
       date: mission.dep_label,
     },
+    events: missionEvents,
   });
   function startLaunch() {
     // Until the URL's flight is applied, `mission` is still the default ORRERY-1 flight: a launch
@@ -2524,15 +2529,18 @@
         timeline: hasLaunchAct ? masterTimeline : null,
         arcTotalDays,
         ascentBeats: launchSummaryFly
-          ? buildPlanBeats(
-              launchSummaryFly,
-              launchInjectionBurn,
-              launchSepDelayS,
-              launchProfile ? landingsFor(launchProfile, mission.id) : [],
-              [],
-              launchProfile && !launchInjectionBurn
-                ? upperStageBurnEndFor(launchProfile, mission.id)
-                : undefined,
+          ? withoutOwnBeats(
+              buildPlanBeats(
+                launchSummaryFly,
+                launchInjectionBurn,
+                launchSepDelayS,
+                launchProfile ? landingsFor(launchProfile, mission.id) : [],
+                [],
+                launchProfile && !launchInjectionBurn
+                  ? upperStageBurnEndFor(launchProfile, mission.id)
+                  : undefined,
+              ),
+              missionEvents,
             ).map((b) => ({
               label: hudLabel(b.label),
               t: toAscentBar(b.t),
@@ -2985,6 +2993,9 @@
   let wallShown = $derived(
     wallVisible(flyAct, inCinematicHeldBeat || frameBeat != null || coastBeat != null),
   );
+  // An act with no wall (opening, launch, descent, recovery) leaves CAP unpressed and disabled:
+  // a pressed CAP there opened nothing (operator 2026-12-17). A beat does not: the wall returns.
+  let capAvailable = $derived(wallVisible(flyAct, false));
   // W3.6 cut overlay opacity — driven by animate() each frame.
   let cutBlackOpacity = $state(0);
   // #82 end-of-mission epilogue — fades in from black to a wide top-
@@ -5719,7 +5730,8 @@
       </Chip>
       <Chip
         kind="toggle"
-        active={showCapcom}
+        active={showCapcom && capAvailable}
+        disabled={!capAvailable}
         title={m.fly_toggle_capcom_title()}
         onclick={() => (showCapcom = !showCapcom)}
       >
@@ -5774,8 +5786,9 @@
     <button
       type="button"
       class="fly-mtab"
-      class:active={mobilePanel === 'events'}
-      aria-pressed={mobilePanel === 'events'}
+      class:active={mobilePanel === 'events' && capAvailable}
+      aria-pressed={mobilePanel === 'events' && capAvailable}
+      disabled={!capAvailable}
       title={m.fly_toggle_capcom_title()}
       onclick={() => setMobilePanel('events')}
     >
@@ -8113,6 +8126,11 @@
       background: color-mix(in srgb, var(--color-accent) 18%, transparent);
       border-color: var(--color-accent-strong);
       color: #dde4ff;
+    }
+    /* As a disabled chip (chip.css): CAP in an act with no wall. */
+    .fly-mtab:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
     /* Landscape inline row — parity with explore's bottomInline drawer: the
        view-switch pills drop to the scrubber's line and right-align to

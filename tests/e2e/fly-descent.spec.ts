@@ -57,6 +57,16 @@ test.describe('descent EDL HUD (desktop)', () => {
     await expect(page.locator('.descent .readouts')).toContainText(/DECEL/);
   });
 
+  // The CAPCOM wall is for the cruise and the coast: over the descent CAP read pressed and opened
+  // nothing (operator 2026-12-17: unavailable there).
+  test('CAP is disabled and unpressed over the descent', async ({ page }) => {
+    await enterDescent(page, 'apollo11');
+    const cap = page.locator('.ui-chip', { hasText: /^\s*CAP\s*$/ });
+    await expect(cap).toBeDisabled();
+    await expect(cap).not.toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('capcom-wall')).toHaveCount(0);
+  });
+
   test('Curiosity descent dossier names the sky-crane EDL system', async ({ page }) => {
     await enterDescent(page, 'curiosity');
     await expect(page.locator('[data-testid="descent-mission"]')).toHaveText('Curiosity');

@@ -290,6 +290,27 @@ events or fewer. The artifact page comes over from the operator's other account.
   C6 (observability drill, which path to take down), W8-S2 (real devices on prod), a look at F8
   phase 1 on prod.
 
+## Rendering, not now (from the 0.9.13 notes, 2026-12-11)
+
+Not started, each with what would start it. Nothing here was measured on a phone GPU; the frame
+rates behind it are SwiftShader's.
+
+- KTX2 / Basis textures (136 JPEGs in `static/textures`, 48 at 4k): new dependencies (operator
+  approval). Start: an iOS memory problem (tab killed, context lost).
+- One WebGL context for the cruise and every act (two at once today; a refactor of six act
+  components). Start: iOS memory pressure, or first-visit shader links too slow.
+- `alpha: false` on the renderers (F7; MDN: "can cause significant performance cost on some
+  platforms"): a compositor effect SwiftShader cannot show. Start: an iPhone Safari measurement.
+- The acts' film clock runs slow when frames are slow (STS-1 launch at about 4 fps: T+00:17 after
+  15 s of wall time); the cause (a per-frame dt clamp?) was not read. Not checked since RFC-042.
+- MSAA on /fly: the tier's `msaaSamples` never reaches the /fly composers (`fly-helio-scene.ts`).
+  Quality, not speed. Start: the operator wants smoother edges.
+- Static shadow maps for the landed descent (high+ only); context restore in place (a lost context
+  reloads the page, `webgl-recovery.ts`); WebGPU, a render worker, pmndrs `postprocessing`, and
+  geometry compression (no glTF shipped): later, each after a measured need.
+- Two phone layout points from 2026-12-10 (the arrival title over the status card, the play bar
+  over MISSION / EVENTS): reported then, not checked against today's layout.
+
 ## Release (when 0.9.14 is cut)
 
 - Version bump in the release commit, with the generated files: `build-offline-manifest`,
@@ -301,6 +322,7 @@ events or fewer. The artifact page comes over from the operator's other account.
 
 Never stage `docs/wip/2026-11-29-w12-closeout/`, `scripts/data/horizons/raw/fly/`,
 `static/images/missions/mars2/02-640.webp`, `.impeccable/` or `zz-*.tmp.*`. The untracked 0.9.13
-notes (`iconic-missions-plan.md`, `iconic-sources/`, `lab-visuals/`, `mobile-feedback/`,
-`rendering-fixes-plan.md`, `threejs-performance-opportunities.md`, `../rendering-todo.md`) are
-the operator's to keep or drop.
+notes were deleted on 2026-12-17 (operator: "delete all we don't need"); what was still open in
+them is under "Rendering, not now" above. Done there and not carried: the rendering fixes F1-F6
+(`770e779f1c5`, `e6278e2689a`, `c321631c959`, `8f7cb213529`, `391a8d7ed8d`, F4, F5) and the 64
+iconic heroes with their source notes (in `flight-beats.ts`).

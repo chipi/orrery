@@ -58,7 +58,18 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
     moon-pass view 5-8 at Enceladus, Io, Europa, 67P, now 0 (`e121ceb1e6d`).
 11. /explore on CI: the multisampled scene target on a software renderer; fixed (Test and CI
     health).
-12-14. Open.
+12. explore-readability hover flake: cause still unknown. CI drew /explore at about 10 fps
+    until item 11's fix; whether that moved the label is not shown. Watch the next docker-e2e runs.
+13. The CAPCOM map on all 175 missions (dev, SwiftShader, 1280 px, contact sheets): no mark off
+    the map or on another. Earth-orbit flights draw Earth, the orbit and the craft, no marks (by
+    design). Open: Giotto, Vega 1 and 2 put the whole flight and its marks on the Sun at the
+    centre (the frame fits Halley's orbit); Voyager 1's ARRIVAL ring is cut by the top edge.
+14. The descent and the wall: on desktop the CAP chip reads pressed over the descent and no wall
+    shows (the wall is for the cruise and the coast); on a phone the descent covers the HUD and
+    CAP tabs (`elementFromPoint` at CAP: the descent canvas), so the wall cannot be opened there.
+    The coast's raised tabs (`97c280033bb`) were an operator decision; the descent's is theirs too.
+Also reported: the Shuttle ascent's OMS-2 beat at T+35:12 (STS-68 profile) against STS-1's own
+OMS-2 at about T+44 min (its final mission report).
 
 Done from the 2026-12-14 list: the gallery and Mars phase-marker retries (`3a83423ba87`,
 `73d4f48097c`); RFC-042 to its end (§5d, ADR-106's end-user simulation).

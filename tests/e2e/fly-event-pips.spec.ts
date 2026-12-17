@@ -59,6 +59,16 @@ test('desktop: HUD, CAP and 2D sit in the play bar over the launch film', async 
   await expect(page.locator('[data-testid="launch-scene"]')).toBeVisible({ timeout: 30_000 });
   const toggle = page.locator('.scrubber [data-testid="fly-view-toggle"]');
   await expect(toggle).toBeVisible();
-  // Reachable: the film does not cover it (the top-right row sat under the films at z 35).
-  await toggle.click({ trial: true, timeout: 5_000 });
+  // Reachable: the film does not cover it (the top-right row sat under the films at z 35). A hit
+  // test, not a trial click: the click waited on /fly's URL updates while the launch loads and
+  // timed out after its trial had passed (docker-e2e on 66ce9effd87, desktop 4-of-8).
+  const box = (await toggle.boundingBox())!;
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-testid="fly-view-toggle"]'),
+        [box.x + box.width / 2, box.y + box.height / 2],
+      ),
+    )
+    .toBe(true);
 });

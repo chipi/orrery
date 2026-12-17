@@ -291,9 +291,12 @@ test.describe('launch ascent HUD (desktop)', () => {
     await enterLaunch(page, 'sts-1');
     // The bar lays the ascent out on the play clock; its OMS-2 marker must still seek (and
     // label itself) in mission time — the 26-minute coast between MECO and OMS-2 is 15 s of play.
-    const oms = page.locator('.journey-tick-button', { hasText: 'OMS-2' }).first();
+    // The ascent beat's tick, not STS-1's numbered "2 · OMS-2 BURN" event pip, which sits over the
+    // faint tick on the bar: the tick is reached from the keyboard.
+    const oms = page.locator('.journey-tick-button[aria-label^="OMS-2"]').first();
     await expect(oms).toHaveAttribute('aria-label', /T\+35:\d\d/);
-    await oms.click();
+    await oms.focus();
+    await page.keyboard.press('Enter');
     await expect(page.locator('.launch .clock .met')).toHaveText(/T\+35:\d\d/, { timeout: 10_000 });
     await expect(page.locator('.launch .status')).toHaveText(/OMS-2|COAST/);
   });

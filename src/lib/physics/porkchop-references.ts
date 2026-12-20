@@ -8,6 +8,8 @@
  */
 import { REFERENCE_CASES, type RefSourceId } from './reference-cases';
 import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
+import { vInfPair } from './transfer/lambert-grid';
+import { DESTINATIONS, type DestinationId } from './transfer/lambert-grid.constants';
 
 export interface PorkchopReference {
   destination: string;
@@ -210,4 +212,102 @@ export const PORKCHOP_REFERENCES: readonly PorkchopReference[] = [...handbook, .
 /** The references for one destination, every row (excluded ones carry `excluded`). */
 export function porkchopReferences(destination: string): PorkchopReference[] {
   return PORKCHOP_REFERENCES.filter((r) => r.destination === destination);
+}
+
+/** What a comparison checks: launch energy C3 (km²/s²) or the speed at either end (v∞, km/s). */
+export type ComparedQuantity = 'c3' | 'vinf-dep' | 'vinf-arr';
+
+export interface Compared {
+  quantity: ComparedQuantity;
+  theirs: number;
+  ours: number;
+  /** ours ÷ theirs − 1, in percent. */
+  deltaPct: number;
+}
+
+/** A reference beside the kernel's own 3D transfer at its dates: what /plan's References tab, the
+ *  Lab's porkchop card and MCP's `references` field show. */
+export interface ReferenceComparison {
+  /** Stable: source, launch and arrival dates. */
+  key: string;
+  ref: PorkchopReference;
+  /** What the source minimised; a handbook transfer that is both a window's lowest C3 and its
+   *  lowest arrival v∞ is one row with both. Empty for a flown mission. */
+  optimizes: ('c3' | 'vinf-arr')[];
+  /** Days from the grid epoch (2026-01-01), and the time of flight in days. */
+  depDay: number;
+  tofDays: number;
+  /** Inside the given departure and time-of-flight ranges. */
+  onChart: boolean;
+  /** Empty when the row is excluded (`ref.excluded`) or the kernel finds no transfer. */
+  compared: Compared[];
+}
+
+const gridDay = (iso: string) =>
+  (Date.parse(`${iso}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / 86_400_000;
+
+const QUANTITIES: Record<PorkchopReference['kind'], ComparedQuantity[]> = {
+  'published-optimum': ['c3', 'vinf-arr'],
+  'tool-optimum': ['vinf-dep', 'vinf-arr'],
+  flown: ['c3'],
+};
+
+const theirs = (r: PorkchopReference, q: ComparedQuantity) =>
+  q === 'c3' ? r.c3 : q === 'vinf-dep' ? r.vInfDepKms : r.vInfArrKms;
+
+/** Every reference for a destination beside the kernel's transfer at its dates, rows with the same
+ *  source and dates merged, sorted by launch window with Type II before Type I. `onChart` says which
+ *  fall inside `depRange` (grid days) and `tofRange` (days). Small bodies and Pluto need the Horizons
+ *  orbits loaded first. Empty for a destination that is not a heliocentric Lambert body. */
+export function compareReferences(
+  destination: string,
+  depRange: [number, number],
+  tofRange: [number, number],
+): ReferenceComparison[] {
+  const body = DESTINATIONS[destination as DestinationId];
+  if (!body) return [];
+  const merged = new Map<string, ReferenceComparison>();
+  for (const ref of porkchopReferences(destination)) {
+    const key = `${ref.source}|${ref.dep}|${ref.arr}`;
+    const seen = merged.get(key);
+    if (seen) {
+      if (ref.optimizes && !seen.optimizes.includes(ref.optimizes))
+        seen.optimizes.push(ref.optimizes);
+      continue;
+    }
+    const depDay = gridDay(ref.dep);
+    const tofDays = gridDay(ref.arr) - depDay;
+    const v = ref.excluded ? null : vInfPair(depDay, depDay + tofDays, body);
+    const ours = v && { c3: v.dep * v.dep, 'vinf-dep': v.dep, 'vinf-arr': v.arr };
+    const compared: Compared[] = [];
+    if (ours)
+      for (const quantity of QUANTITIES[ref.kind]) {
+        const t = theirs(ref, quantity);
+        if (t === undefined) continue;
+        compared.push({
+          quantity,
+          theirs: t,
+          ours: ours[quantity],
+          deltaPct: (ours[quantity] / t - 1) * 100,
+        });
+      }
+    merged.set(key, {
+      key,
+      ref,
+      optimizes: ref.optimizes ? [ref.optimizes] : [],
+      depDay,
+      tofDays,
+      onChart:
+        depDay >= depRange[0] &&
+        depDay <= depRange[1] &&
+        tofDays >= tofRange[0] &&
+        tofDays <= tofRange[1],
+      compared,
+    });
+  }
+  const typeRank = (r: ReferenceComparison) => (r.ref.transferType === 'I' ? 1 : 0);
+  return [...merged.values()].sort(
+    (a, b) =>
+      a.ref.window.localeCompare(b.ref.window) || typeRank(a) - typeRank(b) || a.depDay - b.depDay,
+  );
 }

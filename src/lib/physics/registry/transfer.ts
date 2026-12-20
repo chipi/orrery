@@ -1,5 +1,6 @@
 /** Transfer formulas: interplanetary Lambert transfer, launch window, porkchop grid, cislunar transfer. */
-import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import type { FormulaDef, FormulaResult, Vec2, Quantity, ResultReference } from '../spec';
+import { compareReferences } from '../porkchop-references';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
 import { computePorkchopFields, vInfPair } from '../transfer/lambert-grid';
@@ -368,6 +369,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
   id: 'porkchop',
   titleKey: 'lab.f.porkchop.title',
   inWordsKey: 'lab.f.porkchop.in-words',
+  toolNoteKey: 'lab.f.porkchop.tool-note',
   citationKey: 'porkchop/what-is-a-porkchop',
   alsoScience: ['transfers/lambert-problem', 'porkchop/dv-heatmap', 'porkchop/contour-reading'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Porkchop_plot', source: 'wikipedia' },
@@ -442,7 +444,24 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       if (v && Math.abs(v.dep * v.dep - m.values.launchC3.value) <= 2)
         refPoint = { depDay, tofDay, c3: m.values.launchC3.value, labelKey: m.labelKey };
     }
+    // The published transfers in this window, each beside the kernel's at its dates (RFC-043).
+    const references: ResultReference[] = compareReferences(destination, win.dep, win.tof)
+      .filter((r) => r.onChart && !r.ref.excluded)
+      .map((r) => ({
+        source: r.ref.source,
+        kind: r.ref.kind,
+        window: r.ref.window,
+        ...(r.ref.mission ? { mission: r.ref.mission } : {}),
+        ...(r.ref.transferType ? { transferType: r.ref.transferType } : {}),
+        optimizes: r.optimizes,
+        dep: r.ref.dep,
+        arr: r.ref.arr,
+        depDay: r.depDay,
+        tofDay: r.tofDays,
+        compared: r.compared,
+      }));
     return {
+      ...(references.length ? { references } : {}),
       values: {
         minC3: { value: min, units: 'km2/s2' },
         bestDepartureDay: { value: res.depDays[mi], units: 'day' },
@@ -466,6 +485,11 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         angleGrid: res.angleDeg,
         epochIso: '2026-01-01',
         refPoint,
+        destination,
+        // Flown missions are already the refPoint; the figure marks the published optima.
+        ...(references.some((r) => r.kind !== 'flown')
+          ? { references: references.filter((r) => r.kind !== 'flown') }
+          : {}),
         window: destination === 'mars' ? c3Window(res.depDays, res.c3, mi) : undefined,
         units: 'km2/s2',
       },

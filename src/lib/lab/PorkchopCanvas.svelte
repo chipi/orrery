@@ -4,7 +4,9 @@
   ARRIVAL date up, the launch energy C3 (km²/s²) as a single-hue field with labelled contours,
   arrival v∞ (km/s) as dashed contours, flight-time diagonals, and the transfer angle's 180°
   line between Type I and Type II. The lowest-C3 transfer is ringed; in the 2020 Mars window the
-  flown Mars 2020 launch is a hollow diamond. Pointing at the plot reads out any transfer.
+  flown Mars 2020 launch is a hollow diamond, and NASA Glenn's published optima for the window are
+  filled diamonds (RFC-043). Pointing at the plot reads out any transfer or reference; a link opens
+  the window in /plan.
   Geometry (resampling, contours, month ticks): porkchop-scene.ts.
 -->
 <script lang="ts">
@@ -17,6 +19,7 @@
   import { arrivalLattice, contourSegments, monthTicks, type Lattice } from './porkchop-scene';
   import { REFERENCE_CASES, REF_SOURCES } from '$lib/physics/reference-cases';
   import FigureFrame from './FigureFrame.svelte';
+  import { localHref } from '$lib/locale';
 
   type Porkchop = Extract<FigureSpec, { kind: 'porkchop' }>;
   type Props = {
@@ -89,8 +92,40 @@
         : '') +
       (figure.refPoint || figure.window
         ? ` · ${t('lab.fig.reference', { source: REF_SOURCES[REFERENCE_CASES.mars2020.values.launchC3.source].title })}`
+        : '') +
+      (figure.references?.length
+        ? ` · ${t('lab.fig.reference', { source: REF_SOURCES[figure.references[0].source].title })}`
         : ''),
   );
+  // Whose numbers the published markers are (names are never translated).
+  const REF_NAME: Record<string, string> = { R36: 'NASA Glenn', R43: 'JPL' };
+  const refs = $derived(figure.references ?? []);
+  const refName = (r: (typeof refs)[number]): string =>
+    `${REF_NAME[r.source] ?? r.source} · ${r.window}${r.transferType ? ` Type ${r.transferType}` : ''}`;
+  const fixed = (v: number, n: number): string =>
+    new Intl.NumberFormat(locale, { minimumFractionDigits: n, maximumFractionDigits: n }).format(v);
+  const signed = (pct: number): string => `${pct < -0.005 ? '−' : '+'}${fixed(Math.abs(pct), 2)} %`;
+  const refCheck = $derived.by(() => {
+    const c3s = refs.flatMap((r) => r.compared.filter((c) => c.quantity === 'c3'));
+    if (c3s.length === 0) return null;
+    const worst = Math.max(...c3s.map((c) => Math.abs(c.deltaPct)));
+    return {
+      label: t('lab.fig.ref-check', { source: REF_NAME[refs[0].source] ?? refs[0].source }),
+      value: t('lab.fig.ref-check-value', {
+        count: refs.length,
+        pct: fixed(Math.max(0.01, Math.ceil(worst * 100) / 100), 2),
+      }),
+    };
+  });
+  // /plan covers 2026–2029 departures for these destinations: open the lowest-C3 transfer there.
+  const planHref = $derived(
+    figure.destination && best.dep >= 0 && best.dep <= 1460
+      ? localHref(
+          `/plan?${figure.destination === 'mars' ? '' : `dest=${figure.destination}&`}view=c3&dep=${Math.round(best.dep)}&tof=${Math.round(best.tof)}`,
+        )
+      : null,
+  );
+
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
@@ -111,6 +146,7 @@
                 },
               ]
             : []),
+          ...(refCheck ? [{ label: refCheck.label, value: refCheck.value }] : []),
           ...(best.vinf !== undefined && Number.isFinite(best.vinf)
             ? [
                 {
@@ -137,6 +173,19 @@
                 )}, C3 ${q(figure.refPoint.c3)}`,
               ]
             : []),
+          ...refs.flatMap((r) => {
+            const c = r.compared.find((x) => x.quantity === 'c3');
+            return c
+              ? [
+                  t('lab.fig.ref-at', {
+                    name: refName(r),
+                    value: fixed(c.theirs, 3),
+                    ours: fixed(c.ours, 3),
+                    delta: signed(c.deltaPct),
+                  }),
+                ]
+              : [];
+          }),
         ].join('. '),
   );
 
@@ -360,6 +409,23 @@
       ctx.fillText(name, nx, ny);
     }
 
+    // Published optima: filled diamonds with a dark keyline, so they read on the bright field.
+    for (const ref of refs) {
+      const px = X(ref.depDay);
+      const py = Y(ref.depDay + ref.tofDay);
+      ctx.beginPath();
+      ctx.moveTo(px, py - 6);
+      ctx.lineTo(px + 6, py);
+      ctx.lineTo(px, py + 6);
+      ctx.lineTo(px - 6, py);
+      ctx.closePath();
+      ctx.fillStyle = r.text;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(4,4,12,0.9)'; // a3-keep: Lab figure ground, the marker's keyline
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
     // The window for a flown mission's launch energy: a bracket over the departure days, named
     // with its width (≥ when the span runs off the grid)
     if (figure.window) {
@@ -397,6 +463,25 @@
     const l = field;
     const dep = l.dep[0] + ((x - left) / (right - left)) * (l.dep[l.dep.length - 1] - l.dep[0]);
     const arr = l.arr[0] + ((bottom - y) / (bottom - top)) * (l.arr[l.arr.length - 1] - l.arr[0]);
+    const near = refs.find((ref) => {
+      const px =
+        left + ((ref.depDay - l.dep[0]) / (l.dep[l.dep.length - 1] - l.dep[0])) * (right - left);
+      const py =
+        bottom -
+        ((ref.depDay + ref.tofDay - l.arr[0]) / (l.arr[l.arr.length - 1] - l.arr[0])) *
+          (bottom - top);
+      return Math.hypot(px - x, py - y) < 10;
+    });
+    const nearC3 = near?.compared.find((c) => c.quantity === 'c3');
+    if (near && nearC3) {
+      hover = t('lab.fig.ref-at', {
+        name: refName(near),
+        value: fixed(nearC3.theirs, 3),
+        ours: fixed(nearC3.ours, 3),
+        delta: signed(nearC3.deltaPct),
+      });
+      return;
+    }
     const v = sample(l, dep, arr);
     if (!Number.isFinite(v)) {
       hover = '';
@@ -450,8 +535,19 @@
     ></canvas>
   {/snippet}
 </FigureFrame>
+{#if planHref}
+  <a class="pc-plan" href={planHref}>{t('lab.fig.plan-it')} →</a>
+{/if}
 
 <style>
+  .pc-plan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    color: var(--color-state);
+  }
   .pc-canvas {
     display: block;
     width: 100%;

@@ -233,3 +233,29 @@ describe('S4 · fixture: injected + serverCap branches', () => {
     );
   });
 });
+
+describe('RFC-043 · the porkchop tool carries its references', () => {
+  it('says it is 3D and names its references in the description', () => {
+    const tool = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn }).find(
+      (x) => x.name === 'porkchop',
+    )!;
+    expect(tool.description).toContain('3D');
+    expect(tool.description).toContain('references');
+    expect(tool.description).toContain('NASA/TM-2010-216764');
+  });
+
+  it('returns NASA Glenn’s 2026 optima beside the kernel’s own, within 0.1 %', () => {
+    const { result } = callTool(REGISTRY, 'porkchop', { destination: 'mars', window: '2026' }, tEn);
+    const refs = result.references ?? [];
+    expect(refs.length).toBe(3);
+    for (const r of refs) {
+      expect(r.source).toBe('R36');
+      for (const c of r.compared) expect(Math.abs(c.deltaPct)).toBeLessThan(0.1);
+    }
+  });
+
+  it('returns the flown Mars 2020 launch for the 2020 window', () => {
+    const { result } = callTool(REGISTRY, 'porkchop', { destination: 'mars', window: '2020' }, tEn);
+    expect(result.references?.map((r) => r.mission)).toEqual(['Mars 2020']);
+  });
+});

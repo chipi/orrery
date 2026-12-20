@@ -87,6 +87,9 @@ export interface FormulaDef<I = Record<string, number | string>> {
   // back to earlier rungs (FB2). Rendered under the symbolic equation, BEFORE the inputs, so
   // the learner meets the formula as meaning before substituting numbers. i18n-keyed, ×14.
   inWordsKey?: string;
+  /** i18n key: what an MCP agent must know beyond the title and outputs (the model, the result's
+   *  extra fields). Appended to the tool's description. */
+  toolNoteKey?: string;
   compute(inputs: I): FormulaResult;
 }
 
@@ -123,6 +126,32 @@ export interface FormulaResult {
   assumptions: string[];
   /** data staleness (TLE/ephemeris); the bound is FormulaDef.staleAfterDays. */
   epochAgeDays?: number;
+  /** Published values beside the kernel's at the same conditions (RFC-043): the porkchop's
+   *  references for its window. Additive; absent where a formula has none. */
+  references?: ResultReference[];
+}
+
+/** One published transfer and the kernel's own at its dates (`compareReferences`). */
+export interface ResultReference {
+  source: RefSourceId;
+  kind: 'published-optimum' | 'tool-optimum' | 'flown';
+  /** The launch window as the source names it; the mission for a flown row. */
+  window: string;
+  mission?: string;
+  transferType?: 'I' | 'II';
+  /** What the source minimised (empty for a flown mission). */
+  optimizes: ('c3' | 'vinf-arr')[];
+  /** Launch and arrival, ISO dates, and the same as grid days (from 2026-01-01). */
+  dep: string;
+  arr: string;
+  depDay: number;
+  tofDay: number;
+  compared: {
+    quantity: 'c3' | 'vinf-dep' | 'vinf-arr';
+    theirs: number;
+    ours: number;
+    deltaPct: number;
+  }[];
 }
 
 // ─── FigureSpec + provenance ────────────────────────────────────────────────
@@ -246,6 +275,10 @@ export type FigureSpec = FigureBase &
         epochIso?: string;
         // A flown mission on the same axes (Mars 2020), when the model agrees with its C3.
         refPoint?: { depDay: number; tofDay: number; c3: number; labelKey: string };
+        // Published optima on the same axes (RFC-043): NASA Glenn's handbook rows for the window.
+        references?: ResultReference[];
+        // The destination (a /plan destination id), so the card can open the window in /plan.
+        destination?: string;
         // How wide the window is for a launcher with a flown mission's launch energy: the
         // departure days (grid days, interpolated) on which some flight time needs no more C3
         // than `c3`. `clipped` when the span runs off the grid (the width is then a floor).

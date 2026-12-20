@@ -14,6 +14,12 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   on /plan's fixed 3.2–16.2 km/s colour scale (the cheapest Saturn cell is 16.10 km/s), as before
   3D; scale the colours per destination (the grid format already has `dv_color_range`)? Also: the
   Pluto chart's cheapest 3D cell sits on the axis edge (12000 d).
+- Open question for the operator (from the #672 copy sweep): the audio episodes
+  `content/episodes/en-US/porkchop.md` and `guide-plan.md` say /plan's vertical axis is the arrival
+  date (it is the flight time), describe contour lines and a "C-shape" (/plan draws a heat map; in
+  3D each window is two lobes split by the 180° ridge), tell the listener to drag a time slider
+  /plan does not have, and call Jupiter's windows "rarer" (every ~13 months, more often than Mars's
+  26). Fixing them means regenerating the audio; not done.
 - Fixed on the branch (also on prod): after `/plan?dest=saturn`, choosing Mars in the select
   snapped back to Saturn.
 - Done (checked 2026-12-20): the mini flight map on /fly linking /fly and the Lab

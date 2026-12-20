@@ -98,7 +98,7 @@
   "plan_explainer_y_desc": "Wie lange die Reise dauert (in Tagen).",
   "plan_explainer_y_desc_years": "Wie lange die Reise dauert (in Jahren).",
   "plan_explainer_color": "Farbe · Start-∆v",
-  "plan_explainer_color_desc": "Tiefblau = am günstigsten. Grün = mittel. Rot = am teuersten sowie alles oberhalb der Skala. Schraffiert = kein Transfer.",
+  "plan_explainer_color_desc": "Dunkelblau = günstigster Transfer in diesem Diagramm. Grün = mittel. Rot = am teuersten. Die Skala unten zeigt die Werte dieses Diagramms. Schraffiert = kein Transfer.",
   "plan_lens_body": "Jede Zelle löst ein Lambert-Problem in 3D, zwischen den tatsächlichen Positionen der Planeten. Die tiefblauen Lappen markieren die günstigsten Startfenster für diese Daten – die Physik entscheidet, wann interplanetare Reisen erschwinglich sind, nicht der Kalender.",
   "plan_explainer_how_to": "So nutzt du ihn",
   "plan_explainer_how_to_desc": "Klicke auf einen tiefblauen Bereich – das ist ein Startfenster. Ein Fenster kann zwei Lappen haben: schnellere Typ-I-Flüge unterhalb der gestrichelten Linie, längere Typ-II-Flüge oberhalb davon. Das rechte Feld zeigt die genauen Daten und das ∆v.",

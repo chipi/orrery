@@ -98,7 +98,7 @@
   "plan_explainer_y_desc": "Quanto tempo leva a viagem (em dias).",
   "plan_explainer_y_desc_years": "Quanto tempo leva a viagem (em anos).",
   "plan_explainer_color": "Cor · ∆v no lançamento",
-  "plan_explainer_color_desc": "Azul-escuro = mais barato. Verde = moderado. Vermelho = mais caro, e tudo acima da escala. Hachurado = sem transferência.",
+  "plan_explainer_color_desc": "Azul-escuro = a transferência mais barata deste gráfico. Verde = moderada. Vermelho = a mais cara. A escala abaixo mostra os valores deste gráfico. Hachurado = sem transferência.",
   "plan_lens_body": "Cada célula resolve um problema de Lambert em 3D, entre as posições reais dos planetas. Os lóbulos azul-escuros marcam as janelas mais baratas para estas datas: é a física que decide quando viajar entre os planetas sai a um custo acessível, não o calendário.",
   "plan_explainer_how_to": "Como usar",
   "plan_explainer_how_to_desc": "Clique em uma região azul-escura: essa é uma janela de lançamento. Uma janela pode ter dois lóbulos: as viagens mais rápidas do Tipo I ficam abaixo da linha tracejada, e as mais longas, do Tipo II, ficam acima dela. O painel à direita mostra as datas exatas e o ∆v.",

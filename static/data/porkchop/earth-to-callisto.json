@@ -20,8 +20,8 @@
   },
   "tof_axis_unit": "years",
   "dv_color_range": [
-    12.1049,
-    65.231
+    12.3,
+    25.3
   ],
   "model": "3d",
   "solver": "izzo",

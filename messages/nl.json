@@ -102,7 +102,7 @@
   "plan_explainer_y_desc": "Hoelang de reis duurt (in dagen).",
   "plan_explainer_y_desc_years": "Hoelang de reis duurt (in jaren).",
   "plan_explainer_color": "Kleur · lanceer-∆v",
-  "plan_explainer_color_desc": "Diepblauw = goedkoopst. Groen = gematigd. Rood = duurst, en alles boven de schaal. Gearceerd = geen overdracht.",
+  "plan_explainer_color_desc": "Donkerblauw = de goedkoopste transfer in deze grafiek. Groen = gemiddeld. Rood = het duurst. De schaal hieronder toont de waarden van deze grafiek. Gearceerd = geen transfer.",
   "plan_lens_body": "Elke cel lost een Lambert-probleem op in 3D, tussen de werkelijke posities van de planeten. De donkerblauwe lobben markeren de goedkoopste lanceervensters voor deze data — de natuurkunde bepaalt wanneer interplanetaire reizen betaalbaar zijn, niet de kalender.",
   "plan_explainer_how_to": "Hoe gebruik je het",
   "plan_explainer_how_to_desc": "Klik op een diepblauw gebied: dat is een lanceervenster. Een venster kan twee lobben hebben: snellere type I-reizen onder de stippellijn en langere type II-reizen erboven. Het rechterpaneel toont de exacte data en de ∆v.",

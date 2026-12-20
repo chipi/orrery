@@ -20,8 +20,8 @@
   },
   "tof_axis_unit": "days",
   "dv_color_range": [
-    4.6889,
-    102.8237
+    4.8,
+    17.8
   ],
   "model": "3d",
   "solver": "izzo",

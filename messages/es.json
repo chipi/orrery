@@ -98,7 +98,7 @@
   "plan_explainer_y_desc": "Cuánto dura el viaje (en días).",
   "plan_explainer_y_desc_years": "Cuánto dura el viaje (en años).",
   "plan_explainer_color": "Color · ∆v de lanzamiento",
-  "plan_explainer_color_desc": "Azul intenso = más barato. Verde = moderado. Rojo = más caro, y cualquier valor por encima de la escala. Rayado = sin transferencia.",
+  "plan_explainer_color_desc": "Azul oscuro = la transferencia más barata de este gráfico. Verde = moderada. Rojo = la más cara. La escala de abajo indica las cifras de este gráfico. Rayado = sin transferencia.",
   "plan_lens_body": "Cada celda resuelve un problema de Lambert en 3D entre las posiciones reales de los planetas. Los lóbulos azul intenso marcan las ventanas más económicas para estas fechas: es la física, y no el calendario, la que decide cuándo resulta asequible viajar entre planetas.",
   "plan_explainer_how_to": "Cómo usarlo",
   "plan_explainer_how_to_desc": "Haz clic en una región azul intenso: es una ventana de lanzamiento. Una ventana puede tener dos lóbulos: los viajes de tipo I, más rápidos, por debajo de la línea discontinua, y los de tipo II, más largos, por encima. El panel de la derecha muestra las fechas exactas y el ∆v.",

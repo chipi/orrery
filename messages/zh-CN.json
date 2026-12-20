@@ -109,7 +109,7 @@
   "plan_explainer_y_desc": "旅行需要多长时间(以天计).",
   "plan_explainer_y_desc_years": "旅行需要多长时间(以年计).",
   "plan_explainer_color": "颜色 · 发射 ∆v",
-  "plan_explainer_color_desc": "深蓝色 = 最省燃料。绿色 = 中等。红色 = 最耗燃料，以及超出刻度范围的部分。斜线填充 = 无可用转移。",
+  "plan_explainer_color_desc": "深蓝色 = 此图中成本最低的转移。绿色 = 成本适中。红色 = 成本最高。下方色标给出此图的具体数值。斜线填充 = 无可行转移。",
   "plan_lens_body": "每个单元格都在三维空间中，依据行星的真实位置求解一个兰伯特问题。深蓝色的瓣状区域标出了这些日期内成本最低的发射窗口——决定星际旅行何时划算的是物理规律，而不是日历。",
   "plan_tab_window": "窗口",
   "plan_tab_references": "参考资料",

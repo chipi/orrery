@@ -19,6 +19,10 @@
     "FLYBY": 0
   },
   "tof_axis_unit": "years",
+  "dv_color_range": [
+    14.4,
+    27.4
+  ],
   "model": "3d",
   "solver": "izzo",
   "grid": [

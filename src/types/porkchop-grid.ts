@@ -27,9 +27,9 @@ export interface PorkchopGrid {
   /** Y-axis tick label unit. ADR-026 §Y-axis units: auto-switch to
    *  years when tof_range_days[1] > 730. */
   tof_axis_unit: 'days' | 'years';
-  /** Optional colour-scale window [min, max] km/s for the heatmap. Omitted →
-   *  the default heliocentric span [3.2, 16.2]. The geocentric Earth→Moon grid
-   *  sets a narrow range (~3.9–4.3) so its porkchop isn't a flat blob (ADR-085). */
+  /** Colour-scale window [min, max] km/s for the heatmap; the build bakes it into every grid: the
+   *  cheapest cell to 13 km/s above it, except Earth→Moon, whose narrow range (~3.9–4.3) keeps its
+   *  porkchop from being a flat blob (ADR-085, ADR-108). Omitted → the old fixed [3.2, 16.2]. */
   dv_color_range?: [number, number];
   /** Geometry the grid was solved in (RFC-043). */
   model?: '3d' | 'ecliptic-plane';

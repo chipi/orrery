@@ -21,6 +21,10 @@
     "FLYBY": 0
   },
   "tof_axis_unit": "days",
+  "dv_color_range": [
+    6.8,
+    19.8
+  ],
   "model": "3d",
   "solver": "izzo",
   "grid": [

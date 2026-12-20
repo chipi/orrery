@@ -98,7 +98,7 @@
   "plan_explainer_y_desc": "Quanto dura il viaggio (in giorni).",
   "plan_explainer_y_desc_years": "Quanto dura il viaggio (in anni).",
   "plan_explainer_color": "Colore · ∆v al lancio",
-  "plan_explainer_color_desc": "Blu intenso = più economico. Verde = moderato. Rosso = più costoso, e tutto ciò che supera la scala. Tratteggiato = nessun trasferimento.",
+  "plan_explainer_color_desc": "Blu intenso = il trasferimento più economico di questo grafico. Verde = moderato. Rosso = il più costoso. La scala qui sotto riporta i valori di questo grafico. Tratteggio = nessun trasferimento.",
   "plan_lens_body": "Ogni cella risolve un problema di Lambert in 3D, tra le posizioni reali dei pianeti. I lobi blu intenso indicano le finestre più economiche per queste date: è la fisica a stabilire quando viaggiare tra i pianeti è conveniente, non il calendario.",
   "plan_explainer_how_to": "Come si usa",
   "plan_explainer_how_to_desc": "Fai clic su una regione blu intenso: è una finestra di lancio. Una finestra può avere due lobi: i trasferimenti di Tipo I, più rapidi, sotto la linea tratteggiata; quelli di Tipo II, più lunghi, sopra. Il pannello a destra mostra le date esatte e il ∆v.",

@@ -96,7 +96,7 @@ const DESTINATIONS: DestinationSpec[] = [
   },
   {
     id: 'pluto',
-    tof_range_days: [12000, 22000],
+    tof_range_days: [6000, 22000],
     mission_types: ['FLYBY'],
     dv_orbit_insertion: { FLYBY: 0 },
     tof_axis_unit: 'years',
@@ -115,7 +115,7 @@ const DESTINATIONS: DestinationSpec[] = [
     // Inner-belt at 2.36 AU — similar Lambert convergence window as Ceres
     // but slightly shorter (a is smaller). LANDING ∆v lower than Ceres
     // because Vesta's escape velocity (~360 m/s) is a fraction of Ceres'.
-    tof_range_days: [100, 420],
+    tof_range_days: [100, 620],
     mission_types: ['LANDING', 'FLYBY'],
     dv_orbit_insertion: { LANDING: 2.5, FLYBY: 0 },
     tof_axis_unit: 'days',
@@ -125,7 +125,7 @@ const DESTINATIONS: DestinationSpec[] = [
     // Outer-belt at 2.92 AU — Lambert window stretches longer than Ceres
     // and the LANDING insertion shows the same low-gravity discount as
     // Vesta (Psyche is metal-rich but small).
-    tof_range_days: [140, 540],
+    tof_range_days: [140, 720],
     mission_types: ['LANDING', 'FLYBY'],
     dv_orbit_insertion: { LANDING: 2.5, FLYBY: 0 },
     tof_axis_unit: 'days',
@@ -136,7 +136,7 @@ const DESTINATIONS: DestinationSpec[] = [
     // almost-free insertion (Bennu's escape velocity is < 0.2 m/s; the
     // 1.0 km/s figure is the OSIRIS-REx rendezvous-and-survey budget,
     // not actual gravitational capture). Eccentric arrival (e=0.20).
-    tof_range_days: [60, 300],
+    tof_range_days: [60, 450],
     mission_types: ['LANDING', 'FLYBY'],
     dv_orbit_insertion: { LANDING: 1.0, FLYBY: 0 },
     tof_axis_unit: 'days',
@@ -152,6 +152,16 @@ const OUT_DIR = 'static/data/porkchop';
  *  byte-identical idempotency). */
 function quantise(n: number): number {
   return Math.round(n * 10000) / 10000;
+}
+
+/** The colour window every chart but Earth→Moon uses: its cheapest cell (rounded down to 0.1 km/s)
+ *  to 13 km/s above it, the width of the old fixed scale. Deep blue is this chart's cheapest. */
+const COLOUR_SPAN_KMS = 13;
+function colourRange(grid: (number | null)[][]): [number, number] {
+  let min = Infinity;
+  for (const row of grid) for (const v of row) if (v !== null && v < min) min = v;
+  const lo = Math.floor(min * 10) / 10;
+  return [quantise(lo), quantise(lo + COLOUR_SPAN_KMS)];
 }
 
 async function precomputeOne(spec: DestinationSpec): Promise<string> {
@@ -181,6 +191,7 @@ async function precomputeOne(spec: DestinationSpec): Promise<string> {
     mission_types: spec.mission_types,
     dv_orbit_insertion: spec.dv_orbit_insertion,
     tof_axis_unit: spec.tof_axis_unit,
+    dv_color_range: colourRange(grid),
     model: '3d',
     solver: 'izzo',
     grid,
@@ -270,8 +281,6 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
 
   const grid: (number | null)[][] = new Array(h);
   let failed = 0;
-  let dvMin = Infinity;
-  let dvMax = -Infinity;
   for (let j = 0; j < h; j++) {
     const tofDays = tofStart + (j / (h - 1)) * (tofEnd - tofStart);
     const tofYr = tofDays / 365.25;
@@ -281,16 +290,11 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
       const t = interplanetaryMoonDv(dep, dep + tofDays, tofYr, host, moon);
       const dv = quantise(t.total);
       grid[j][i] = t.feasible ? dv : null;
-      if (t.feasible) {
-        if (dv < dvMin) dvMin = dv;
-        if (dv > dvMax) dvMax = dv;
-      } else {
-        failed++;
-      }
+      if (!t.feasible) failed++;
     }
   }
   const cells = w * h;
-  const colorRange: [number, number] = [quantise(dvMin - 0.2), quantise(dvMax + 0.2)];
+  const colorRange = colourRange(grid);
 
   const out = {
     destination: moon.id,

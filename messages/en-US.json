@@ -1846,7 +1846,7 @@
   "plan_empty_hint_mobile": "On mobile, touch and hold the plot to open the magnifier.",
   "plan_empty_title": "PICK A LAUNCH WINDOW",
   "plan_explainer_color": "Color · launch ∆v",
-  "plan_explainer_color_desc": "Deep blue = cheapest. Green = moderate. Red = most expensive, and anything above the scale. Hatched = no transfer.",
+  "plan_explainer_color_desc": "Deep blue = this chart's cheapest transfer. Green = moderate. Red = most expensive. The scale below gives this chart's numbers. Hatched = no transfer.",
   "plan_lens_body": "Each cell solves a Lambert problem in 3D, between the planets' real positions. The deep-blue lobes mark the cheapest windows for these dates — physics decides when interplanetary travel is affordable, not the calendar.",
   "plan_tab_window": "Window",
   "plan_tab_references": "References",

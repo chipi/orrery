@@ -212,6 +212,21 @@ describe('sentry dev rung (vite dev, no deploy env)', () => {
       ).not.toBeNull();
     });
 
+    // ORRERY-PROD-KV and ~880 more (2026-12): one crawler's aborted route-map fetches, each page
+    // its own issue. They stay reported, as one issue per kind of failure.
+    it('groups every i18n route-map failure into one issue per kind, keeps them reported', () => {
+      const network = run({ type: 'Error', value: 'i18n route map: Failed to fetch' });
+      expect(network?.fingerprint).toEqual(['i18n-route-map', 'network']);
+      initMock.mockClear();
+      expect(run({ type: 'Error', value: 'i18n route map: HTTP 403' })?.fingerprint).toEqual([
+        'i18n-route-map',
+        'HTTP 403',
+      ]);
+      initMock.mockClear();
+      expect(run({ type: 'TypeError', value: 'Failed to fetch' })?.fingerprint).toBeUndefined();
+      initMock.mockClear();
+    });
+
     it('keeps CSS preload failures (not skew: guard reloads, stable hash) and still drops chunk skew', () => {
       expect(
         run({

@@ -3,6 +3,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import {
   installPreloadReloadGuard,
   notePendingNavigation,
+  reloadForSkew,
   _resetPreloadGuardForTests,
   SKEW_WINDOW_MS,
 } from './preload-guard';
@@ -60,6 +61,26 @@ describe('preload reload guard', () => {
   it('after the window it reloads again', () => {
     sessionStorage.setItem('orrery.skew-reload-at', String(Date.now() - SKEW_WINDOW_MS - 1));
     expect(fire().defaultPrevented).toBe(true);
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ORRERY-PROD-97 / 9U: a tab from before a deploy asks for the old build's route map, which the
+// deploy removed. The layout reloads through the same once-per-window guard.
+describe('reloadForSkew (route map gone after a deploy)', () => {
+  beforeEach(() => _resetPreloadGuardForTests());
+
+  it('loads the navigation target once, then refuses inside the window', () => {
+    expect(reloadForSkew('https://o.test/plan')).toBe(true);
+    expect(assign).toHaveBeenCalledWith('https://o.test/plan');
+    assign.mockClear();
+    expect(reloadForSkew('https://o.test/plan')).toBe(false);
+    expect(assign).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('reloads the page when the target is the page itself', () => {
+    expect(reloadForSkew('https://o.test/credits')).toBe(true);
     expect(reload).toHaveBeenCalledTimes(1);
   });
 });

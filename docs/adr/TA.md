@@ -1,5 +1,5 @@
 # TA — Technical Authority
-*Orrery · Reference document · v4.1 · November 2026 · current as of v0.9.11 (the 0.9.7, no-staging, 0.9.8, 0.9.9 and 0.9.11 items in the v3.6–v4.1 rows: November 2026)*
+*Orrery · Reference document · v4.2 · December 2026 · current as of v0.9.15 for the Lambert solver, the /plan porkchops and the worker's removal (ADR-108, December 2026); every other section is current as of v0.9.11 (the 0.9.7, no-staging, 0.9.8, 0.9.9 and 0.9.11 items in the v3.6–v4.1 rows: November 2026)*
 
 This is the reference document for the technical plane. RFCs anchor to it by section. ADRs update `§stack` and `§map` when decisions are locked. Authoritative listings: [`index.md`](index.md) (ADRs), [`../rfc/index.md`](../rfc/index.md) (RFCs), [`../prd/index.md`](../prd/index.md) (PRDs).
 
@@ -81,7 +81,7 @@ _Top-level routes: catalog · colophon · credits · earth · essays · explore 
 |---|---|---|
 | `/` | Sectioned discovery grid — 23 leaf cards in 5 nav-mirroring sections (EXPLORE · WORLDS · PLAN & FLY · CATALOG · LEARN: Lab, Essays, Science), the heading's count computed from the grid; hero CTA + about prose, the hero two columns from 1024 px (copy left, the picture right); every card icon is drawn by the shared `RouteGlyph` + `RouteGlyphDefs` (also used by `RouteCardGrid` on the section hubs); TV two-panel layout (RFC-031 S6, pinned hero + scrolling grid, `landing-tv.spec.ts`) | PRD-013 / RFC-038 / IA.md §home-cards / [UXD-039](../uxs/decisions/UXD-039-home-two-column-hero-one-glyph-component-and-type-scale.md) |
 | `/explore` | Solar System Explorer · 3D orrery + per-body Science Lens layers · per-planet 4K texture LOD swap (#287) for Mercury/Venus/Earth/Mars/Jupiter/Saturn/Sun; Uranus + Neptune stay 2K (SSS publishes no higher res) · user time controls — pause / 1×–100× days-per-sec / reset-to-today over a real-J2000-anchored sim clock (#351) | PRD-001 / ADR-012 / #287 / #351 |
-| `/plan` | Mission Configurator · porkchop plot (22 destinations in five `optgroup`s: Inner system, Asteroids, Jupiter system, Saturn system, Outer system). **The `/plan` → `/fly` contract (UXD-042):** FLY MISSION sends `/fly?dest&type&dep&tof&rocket` (no mission id); `rocket` is a `rockets.json` id that `/plan` also keeps in its own URL once picked, mapped on `/fly` by `resolveRocketHandoff` (`src/lib/plan/rocket-handoff.ts`) to the vehicle name and a `fleet_refs` launcher ref; the payload line is "Generic spacecraft · N kg" (N = `profile.payloadKg`); `resolvePlanFlightDestination` (`src/lib/plan/flight-destination.ts`) resolves every plan destination, a planetary moon to its host's arc with `LoadedMission.targetMoon` set | PRD-002 / RFC-006 / ADR-023 / ADR-026 / ADR-028 / ADR-086 |
+| `/plan` | Mission Configurator · porkchop plot (22 destinations in five `optgroup`s: Inner system, Asteroids, Jupiter system, Saturn system, Outer system). **The `/plan` → `/fly` contract (UXD-042):** FLY MISSION sends `/fly?dest&type&dep&tof&rocket` (no mission id); `rocket` is a `rockets.json` id that `/plan` also keeps in its own URL once picked, mapped on `/fly` by `resolveRocketHandoff` (`src/lib/plan/rocket-handoff.ts`) to the vehicle name and a `fleet_refs` launcher ref; the payload line is "Generic spacecraft · N kg" (N = `profile.payloadKg`); `resolvePlanFlightDestination` (`src/lib/plan/flight-destination.ts`) resolves every plan destination, a planetary moon to its host's arc with `LoadedMission.targetMoon` set. **Reading the plot (ADR-108):** a Δv / C3 switch (`?view=c3`, remembered in `localStorage`); the dashed 180° Type I / II line; a hatch on cells with no transfer; exact dates through `?dep=&tof=` (off the grid, with a banner and a "Back to the grid cell" action; Fly uses them); a **References** tab (`PlanReferences.svelte`, rows from `src/lib/plan/references.ts` over the kernel `compareReferences`); a credit line (Orbits NASA JPL · References NASA Glenn / JPL Small-Body Mission Design / ULA) linking to `/credits` | PRD-002 / RFC-006 / ADR-023 / ADR-026 / ADR-028 / ADR-086 / ADR-108 |
 | `/fly` | Mission Arc · one continuous pad→arrival scrubber — **launch/ascent** (Scene 0: pad → orbit, integrated ascent EOM + per-vehicle launch profiles + procedural launchers), orbit-coast, heliocentric transfer (+ cislunar Earth-centered view), and **EDL descent** to touchdown/splashdown (a booster's full-frame return, UXD-052; an Apollo landing's way home, UXD-053); force-vector Science Lens across every segment. **CAPCOM wall** (`CapcomWall.svelte`, a lazy chunk, UXD-059): LED clock (MET; UTC from the launch instant, which `resolveLaunchContext` resolves when the mission is applied, `utcMs`), a flight map with the merged events numbered (`drawPlanView` compact, or `drawLocalMap` for Earth orbit, suborbital, L1/L2) and the numbered flight plan; pure rules in `src/lib/fly/capcom.ts` (clock format, reachable events, `wallVisible`) | PRD-003 / PRD-032 / RFC-034 / ADR-030 / ADR-058 / #412 / UXD-059 |
 | `/missions` | Mission Catalog · flown / active / planned / concept missions (count: generated block above) (+ `/missions/launches` calendar, PRD-020) | PRD-004 / ADR-020 / ADR-027 |
 | `/earth` | One unified `SurfaceScene` (#290): launchpads (every fleet `launch-site` entry, via `earth-launch-site-adapter.ts`), museums (`static/data/museums.json`) and observatories (`static/data/observatories.json`) as surface layers, plus the orbital stack (ISS, Tiangong, Hubble, JWST, GNSS constellations, atmosphere, ozone, moon ghost) behind one ORBITERS chip; the layer chips are one flat row (`LayerChipRow`, UXD-015). Launchpads carry the Tier-2 zoom ladder, 6 with Tier-3 ground panoramas (#546). `?mode=surface` is kept for old links and no longer changes rendering. | PRD-005 / PRD-027 (museums) / PRD-028 (observatories) / ADR-046 / ADR-072 / #285 / #290 / #546 |
@@ -137,9 +137,9 @@ _Top-level routes: catalog · colophon · credits · earth · essays · explore 
 
 **Scale library** (`src/lib/scale.ts`) — rendering scale helpers. `auToPx(a_au)` — compressed log-linear scale for the solar-system 2D explorer. `altToOrbitRadius(alt_km)` — maps satellite altitude (km) to radial distance in the `/earth` 3D scene.
 
-**Lambert library** (`src/lib/lambert.ts`) — Lagrange-Gauss short-way Lambert solver. Called only from the Lambert worker, never from the main thread. See ADR-008, RFC-003.
+**Lambert solver and propagator** (`src/lib/physics/transfer/lambert.ts`, in the pure physics kernel) — the one Lambert solver in the code (ADR-108, December 2026). `lambert(r1, r2, tof, mu, { retrograde?, pole?, revs?: 0 })` is Izzo's 2015 method in 3D, single revolution, with a bracketed Householder iteration; `propagateConic(r1, v1, mu)` is a bracketed-Newton universal-variable Kepler propagator. The porkchop grids, the Lab, MCP, `/fly`'s arcs, the moon missions, the Earth→Moon grid (`pole` = ecliptic north) and the blueprint and waypoint scripts all call them. Multi-revolution transfers are #680. Do not add a second solver. The Lagrange–Gauss solver, `lambertLeg3`, `scripts/lib/conic-leg.ts` and the Lambert Web Worker were deleted. ADR-008 and ADR-022's worker is superseded by ADR-108.
 
-**Lambert worker** (`src/workers/lambert.worker.ts`) — runs the solver off the main thread. id-based cancellation, every-10-row progress, single result message; `destinationId` ∈ `{mercury, venus, mars, jupiter, saturn, uranus, neptune, pluto, ceres}`. See RFC-003, ADR-022, ADR-026, ADR-028. Worker is dormant for the 9 default destinations whose grids are pre-computed at build time.
+**Porkchop references** (`src/lib/physics/porkchop-references.ts`, ledger sources R36–R43 in `reference-cases.ts`) — published launch-window numbers (NASA Glenn's Mars handbook, JPL Small-Body Mission Design, ULA mission booklets) and `compareReferences`, the one comparison that `/plan`'s References tab, the Lab porkchop card and MCP's `FormulaResult.references` read. `porkchop-acceptance.test.ts` checks each row at its own dates: handbook 28 rows (largest 0.13 %), JPL 31 rows (largest 1.02 %), four flown missions within 5 %.
 
 **Fly-physics** (`src/lib/fly-physics.ts`) — transfer-ellipse math (`transferEllipse`), Tsiolkovsky rocket equation, per-mission validation harness. See ADR-030.
 
@@ -475,7 +475,7 @@ Adding a new flyby body / destination touches ~10 files. Worked examples in orde
 Per-body steps:
 
 1. **Orbital data** — `static/data/small-bodies.json` entry: `a`, `e`, `T`, `L0`, `incl`, `color`, `radius_km`, `discovered`, `mission_visited`, `description`, `wiki`. Bodies with `e > 0.20` need eccentric-arrival treatment (see Bennu / Pluto pattern in `buildDwarfDestination`); below that the circular model is fine for small bodies. Planets and Earth always carry their eccentricity (ADR-095: the JPL ephemeris is the reference, every planet within 0.6°). Comets get `buildCometDestination` so the Lambert-convergence concern (which doesn't apply since no porkchop grid ships) is logged.
-2. **`DestinationId` widening** — `src/lib/lambert-grid.constants.ts`. Add literal to the union, add `DESTINATIONS[id]` entry calling the appropriate `build*Destination` builder.
+2. **`DestinationId` widening** — `src/lib/physics/transfer/lambert-grid.constants.ts`. Add literal to the union, add `DESTINATIONS[id]` entry calling the appropriate `build*Destination` builder.
 3. **`PLANET_SIZES`** — `src/lib/orbital/find-flyby-planet.ts`. Stylised render radius (small bodies need 0.3–0.9 to read against the bloom).
 4. **Label parser** — same file: add to `findFlybyPlanetFromLabel` candidates + `findClosestPlanetToShip` candidates. Add a synonym branch if the label's data form (e.g. "Churyumov" → '67p') differs from the id.
 5. **`PlanetId` union + `PLANET_COMPOSITION`** — `src/lib/orbital/flyby-camera-plan.ts`. Tune `camRMultiplier` (6× for small bodies, 4× for giants), `iconicLeadDays` (2–3 for outer/sparse trajectory data, 1 for inner-system).
@@ -564,7 +564,7 @@ Per-body steps:
 
 ### 2D scenes (non-WebGL)
 
-- **`/plan` porkchop plot** — pure 2D canvas. Pre-computed grids in `static/data/porkchop/earth-to-<dest>.json` per ADR-016 + ADR-026 + ADR-028; rendered via canvas with a per-pixel colourised delta-v value. Magnifier interaction per ADR-023 (5×5-cell window, 140 px bubble).
+- **`/plan` porkchop plot** — pure 2D canvas. Pre-computed grids in `static/data/porkchop/earth-to-<dest>.json` per ADR-016 + ADR-026 + ADR-028; rendered via canvas with a per-pixel colourised delta-v value (3D, unclamped, `null` cells hatched; ADR-108). The C3 view, the 180° line and exact-date transfers are solved in the browser by the kernel (`src/lib/plan/chart.ts`); the grid itself never is. Magnifier interaction per ADR-023 (5×5-cell window, 140 px bubble).
 - **`/missions` timeline** — pure DOM + CSS. SVG ribbons per phase (cruise / arrival / EVA / sample-return) from `mission.flight.events`.
 - **`/science` diagrams** — pure SVG, embedded inline; KaTeX renders maths into adjacent HTML at build time.
 
@@ -753,11 +753,11 @@ Walks `i18n-src/en-US/science/<tab>/*.json` for the canonical (en-US) section li
 
 ### Pipeline 9 — Porkchop pre-computation (`scripts/precompute-porkchops.ts`)
 
-**Goal:** ship pre-computed Lambert grids for every default destination so `/plan` first-paint never spawns a worker.
+**Goal:** ship a pre-computed porkchop grid for every `/plan` destination, so `/plan` computes no grid in the browser (ADR-108).
 
-9 destinations: Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres. Each grid is 112 × 100 cells × `dv_kms` (~50 KB JSON gzipped). Committed to `static/data/porkchop/earth-to-<dest>.json` per ADR-016 + ADR-026 + ADR-028.
+22 destinations: 12 heliocentric bodies (Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres, Vesta, Psyche, Bennu), Earth→Moon, and 9 moon trips (Phobos, Deimos, Io, Europa, Ganymede, Callisto, Titan, Enceladus, Triton). Each grid is 112 × 100 cells over 1,460 departure days from 2026-01-01, committed to `static/data/porkchop/earth-to-<dest>.json` (schema `static/data/schemas/porkchop.schema.json`, type `src/types/porkchop-grid.ts`). Cells hold the unclamped Δv from the kernel's `lambert`, or `null` where no transfer exists; the file carries `model` (`'3d'` or `'ecliptic-plane'`) and `solver: 'izzo'`. The Earth→Moon grid is still `ecliptic-plane` (#682), and a moon trip's second leg takes its best-case arrival along the moon's orbit (#681). Per ADR-016, ADR-026, ADR-028 and ADR-108.
 
-The Lambert worker stays in the bundle for any future custom-range computation (user-driven date-range editor); dormant on the default scenarios.
+In the browser `/plan` solves only the C3 field (C3 view), the 180° Type I / II line (kernel `typeBoundary`) and exact-date transfers (kernel `transferDv`), in `src/lib/plan/chart.ts`.
 
 ### Pipeline 10 — i18n + translation (`scripts/wave23/`)
 
@@ -959,30 +959,9 @@ Locked by `image-provenance.schema.json`, `link-provenance.schema.json`, `text-s
 
 Invariants: one canonical card per real thing (alias helpers `fleetAliasesMission` / `siteAliasMissionId` / `earthObjectCardAlias` decide ownership identically for panels, generator and stubs); hero = the entity's override-blessed `gallery[0]`, never derived; chrome strings are paraglide keys; values keep the mono en-US register (dates, units, status enums). Kinds: `mission · fleet · moon-site · mars-site · planet · moon · small-body`.
 
-### Lambert worker message protocol
+### Lambert worker message protocol (removed)
 
-Locked by ADR-022 (closes RFC-003); generalised over destination by ADR-026 (closes RFC-007); outer-system destinations added by ADR-028. Every message carries a monotonic `id` for implicit cancellation.
-
-**Main → Worker (request):**
-```json
-{ "id": 1, "depRange": [0, 1460], "arrRange": [80, 520], "steps": [112, 100], "destinationId": "mars" }
-```
-
-`destinationId` optional (defaults to `"mars"`). Valid: `mercury | venus | mars | jupiter | saturn | uranus | neptune | pluto | ceres`.
-
-**Worker → Main (progress, every 10 rows):**
-```json
-{ "id": 1, "progress": 0.42 }
-```
-
-**Worker → Main (final result):**
-```json
-{ "id": 1, "grid": [[dv, ...], ...], "depDays": [...], "arrDays": [...] }
-```
-
-Failed cells: sentinel `28` km/s — clamps into the deepest red of the colour scale.
-
-Note: the worker is dormant for the 9 default destinations because their grids are pre-computed at build time and committed to `static/data/porkchop/earth-to-<id>.json` per ADR-016 + ADR-026 + ADR-028.
+The Lambert Web Worker (`src/workers/lambert.worker.ts`) and its message protocol (ADR-022, RFC-003) were removed by ADR-108: nothing imported the worker, and `/plan` downloads pre-computed grids (§Pipeline 9). The solver now lives in the kernel (`src/lib/physics/transfer/lambert.ts`) and runs on the calling thread.
 
 ### Orbital constants
 
@@ -1145,8 +1124,8 @@ Locked technical choices. Each entry points to its ADR.
 | Curator Tour resume | `orrery_tour` cookie (narrow exception #2 to "no client storage"; `{ep, pos, idx, cmp}` only) | ADR-075 |
 | Data validation | ajv JSON schema + symmetric cross-reference checks on every build | ADR-019, ADR-052 |
 | Mission data format | Static JSON under `static/data/` (served as `/data/...`) | ADR-006 |
-| Lambert solver | Web Worker with id-based cancellation + 9-destination protocol | ADR-008, ADR-022, ADR-026, ADR-028 |
-| Porkchop grids | Pre-computed at build time per ADR-016; 9 destinations | ADR-026, ADR-028 |
+| Lambert solver | One kernel solver (Izzo, 3D, single revolution) + `propagateConic`; no worker (the worker of ADR-008 / ADR-022 is superseded) | ADR-108 |
+| Porkchop grids | Pre-computed at build time per ADR-016; 22 destinations, 3D, unclamped Δv, `null` for no transfer | ADR-026, ADR-028, ADR-108 |
 | Default `/fly` scenario | ORRERY-1 free-return Mars flyby | ADR-009 |
 | Transfer arcs | Keplerian half-ellipses (heliocentric); cislunar profile for Moon missions | ADR-010, ADR-058 |
 | `/fly` math validation | Pure-function isolation + per-mission validation harness | ADR-030 |
@@ -1184,7 +1163,7 @@ State board for all RFCs and ADRs. Authoritative copies live in [`index.md`](ind
 |---|---|---|---|
 | RFC-001 | Router design | Closed (superseded by ADR-013) | ADR-013 |
 | RFC-002 | Mission JSON schema | Closed | ADR-020 |
-| RFC-003 | Lambert worker protocol | Closed | ADR-022 |
+| RFC-003 | Lambert worker protocol | Closed (worker since removed) | ADR-022, ADR-108 |
 | RFC-004 | Mission URL sharing | Closed | ADR-024 |
 | RFC-005 | Accessibility tier-1 | Closed | ADR-025 |
 | RFC-006 | Porkchop mobile interaction | Closed | ADR-023 |
@@ -1200,6 +1179,7 @@ State board for all RFCs and ADRs. Authoritative copies live in [`index.md`](ind
 | RFC-016 | Spaceflight Fleet | Closed | ADR-052, ADR-053, ADR-054 |
 | RFC-017 | Surface Hotspots (LOD + ground views + hardware models) | Open | ADR-059 / 060 / 061 / 062 (planned v0.7) |
 | RFC-037 | Physics Kernel — Lab subsystem + MCP server (+ Amendment 01: mechanics, Goals, access control, identity) | Shipped (v0.9) | ADR-087 / 088 / 089 / 090 / 091 / 094 cover parts; the kernel-boundary + `FigureSpec` + MCP-hosting ADR was never written (see §components Physics Lab, Open questions) |
+| RFC-043 | One 3D Lambert solver (Izzo) in the kernel; porkchops in 3D checked against published references | Closed | ADR-108 |
 
 ### ADRs
 
@@ -1247,6 +1227,7 @@ Listed here in numeric order; full title and date in [`index.md`](index.md).
 | ADR-104 | Accepted (amends ADR-088 for the lunar returns) | **The Apollo CMC's closed-loop entry** — `systems/apollo-entry-guidance.ts` ports the Colossus 249 entry steering (INITROLL, constant drag, HUNTEST, UPCONTROL, KEPLER, the final phase, the g-limiter, roll reversals; 2 s cycle, roll at the sourced 5 deg/s²); the nine lunar returns fly it, the other guided entries keep the constant-bank solve. Apollo 10's dip and P67 start are measured, not gated. The Lab's `entry-closed-loop` card flies a planned bank against the CMC on Apollo 11's entry with the learner's error. |
 | ADR-105 | Accepted | **Skip entries** — Artemis I, Chang'e 5 and Chang'e 6 come home on return legs (`<id>-return.json`) flown by the CMC port; `entryComputerNames` names its programs as Orion's PredGuid or Chang'e's skip phases. Gates from AAS 24-174 and CAST's flight results in `skip-entries.test.ts`; Orion's L/D, CD and mass and Chang'e's L/D and drag area are declared settings inside sourced bounds. Amendment: Artemis II's direct entry flies the constant-bank solve (the CMC port lofts it into a 6–7 g pulse). |
 | ADR-106 | Accepted (closes RFC-042 for /fly) | **Shader warm-up** — `src/lib/three/shader-warmup.ts` `warmShaders` links every program a /fly scene can show before it is seen: compiles issued one object per slot into the scene's real target, the links forced out of sight (`sliced`) or polled (`parallel`, by capability, never by tier; WebKit links synchronously anyway), one hidden frame through the composer. The six acts call `ar.warm()` at mount and stay `.unpainted` while /fly holds its clock; the cruise and cislunar warm at mission load under the opening card. Past `capMs` the rest links at once, still hidden. `?shaders=lazy` turns it off. Guard: `fly-shader-warmup.spec.ts` counts links per canvas after an act's reveal. |
+| ADR-108 | Accepted (closes RFC-043; supersedes ADR-008 / ADR-022's worker and ADR-028's solver; amends ADR-026, ADR-085, ADR-086, ADR-095) | **One 3D Lambert solver** — `lambert` (Izzo 2015) and `propagateConic` in `src/lib/physics/transfer/lambert.ts` serve every caller; the Lambert worker and four older solvers are deleted. The 22 `/plan` grids are 3D (Earth→Moon stays ecliptic-plane, #682), store unclamped Δv with `null` for no transfer, and are checked against NASA Glenn, JPL and flown-mission references (`porkchop-acceptance.test.ts`). /plan gains the References tab, a Δv / C3 switch, exact dates, the dashed 180° Type I / II line, a no-transfer hatch and a credit line. |
 | ADR-067, ADR-068, ADR-081, ADR-082 | Accepted | **Observability / telemetry.** Sentry SDK → self-hosted **GlitchTip** errors (ADR-067), docker log shipping (ADR-068), self-hosted **Umami** analytics (ADR-081), and the **dev → prod env ladder** (staging retired 2026-11) — isolated GlitchTip project + Umami site per rung, dev via the tailnet `homelab` host, fork-silent by construction (ADR-082) |
 
 ---
@@ -1285,3 +1266,4 @@ Listed here in numeric order; full title and date in [`index.md`](index.md).
 | **v3.8** | **November 2026** | **Authoritative catalogue layer (GitHub #658).** Every catalogue-derived value in `deep-sky-objects.json`, `black-holes.json`, `local-group.json` and `local-group-galaxies.json` has a sibling `catalogue.<field>` = `{ value, source, bibcode, record_url, note? }` (distances: Baumgardt & Vasiliev 2021, Hunt & Reffert 2023 / Cantat-Gaudin 2020, Cosmicflows-4, McConnachie 2012, SIMBAD; V magnitudes: Harris, OpenNGC, SIMBAD; black-hole mass and distance: GRAVITY 2022, EHT 2019, Miller-Jones 2021); named stars and exoplanet hosts carry `records` (SIMBAD, NASA Exoplanet Archive). Refreshed by hand, never at runtime: `refresh-messier-catalog.mjs` → `build-universe-deep-sky.ts`, `refresh-black-hole-catalogue.mjs`, `refresh-local-group-catalogue.mjs` (services and rules in `scripts/lib/catalogue-sources.mjs`, `deep-sky-catalogues.mjs`). `validate-data` fails a sourced value without source / record_url / matching scalar and any magnitude that is not V. Panels and the star / black-hole entity pages show the catalogue next to each value (`$lib/catalogue.ts`, `DataSources.svelte`); `/credits` lists each catalogue with its acknowledgement. |
 | **v4.0** | **November 2026** | **0.9.9 catch-up** (at the start of 0.9.10). Header moved from "current as of v0.9.1" to v0.9.9. §components "Routes": a "One UI system (0.9.9)" paragraph — the accent, type scale, page shell, chip and layer-row decisions (UXD-001/002/012/014/015), the shared catalogue-page pattern with era tiles (UXD-048), list thumbnails (UXD-025), the Plan to Fly groups and handoff (UXD-042), the /fly launch director and real pads (UXD-046/047), the deep-sky IN THE SKY tab (UXD-049). §stack "Telemetry environments": the real GlitchTip projects (prod 18, dev 30, lab-api 31, mcp 32; 6 is the retired staging project; the stale "dev 7" corrected) and the `worktree` tag on the dev servers. §map: ADR-073/074, ADR-076/085, ADR-084, ADR-093, ADR-096 and ADR-097, which the table lacked. |
 | **v4.1** | **November 2026** | **0.9.11 catch-up.** Header moved to v0.9.11. §components "Physics & math": the booster return scene (UXD-052: `booster-return-scene.ts`, `entryBurnS` recovery data, the `LaunchScene` full-frame gate, the `~` on approximate landing times, ESCAPADE as the 141st mission), the landing-day rule (`landingDay`), the lunar-return lift-up hold and its recorded model limit, the descent-profile count (85). The way home (UXD-053: `fly-return-scene.ts`, `return-profile.ts`, `static/data/return-profiles/`, the `wayHome` flag inside the descent act, `returnComplete`, the splashdown profile swap by `descentDue`), the central showcase models (Falcon 9 and New Glenn boosters, drone ship, Jacklyn, Landing Zone 1, the Apollo CSM Block II with the J-mission SIM bay, the LM stages, the PFS subsatellite, the LRV TV camera). |
+| **v4.2** | **December 2026** | **One 3D Lambert solver (ADR-108, closes RFC-043; #672).** §components: the Lambert library and worker entries became one kernel solver + propagator entry and a porkchop-references entry; the `/plan` row and porkchop component describe the References tab, the Δv / C3 switch, exact dates, the 180° line and the hatch. §pipelines 9: 22 grids, 3D, unclamped, `null` for no transfer. "Lambert worker message protocol" reduced to a removal note. ADR-108 added to the ADR table, RFC-043 to the RFC table. |

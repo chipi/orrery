@@ -107,7 +107,7 @@ Do not propose alternatives. If a locked decision needs revisiting, write an ADR
 | Mission flight params | Optional `flight` sub-object + `flight_data_quality` honesty flag | ADR-027 |
 | Panel tabs + galleries | Tabbed detail panels (OVERVIEW · GALLERY · IN THE SKY (stars and deep-sky objects) · TECHNICAL · SIZES · LEARN · FLIGHT); GALLERY is always the 2nd tab when present (conditional on per-category manifest); LEARN links in locale overlays | ADR-017, ADR-016 |
 | Star / outer-scale / black-hole panels | One shared `UniversePanelBody` (and `UniverseFacts`): one hero or none (no hero, no slot), GALLERY second and only with two or more images, a star's IN THE SKY tab holds the constellation finder, lead `.editorial`, no `rem` font size; heroes from `static/data/universe/panel-heroes.json` (every key needs a file and a provenance row, checked by validate-data); a black hole opens in place and "See the lensing simulation" enters the takeover; enforced by `bash scripts/check-universe-panels.sh` | UXD-023 |
-| Lambert solver | Web Worker | ADR-008 |
+| Lambert solver | One kernel solver (`physics/transfer/lambert.ts`), no worker; `/plan` downloads baked grids | ADR-108 |
 | Default fly scenario | ORRERY-1 free-return flyby (library missions add landings / cislunar arcs) | ADR-009 |
 | Transfer arc | Keplerian half-ellipses | ADR-010 |
 | `/science` math rendering | KaTeX server-rendered at build; client receives plain HTML, no JS math library | ADR-034 |
@@ -175,7 +175,6 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   ├── data.ts                       ← fetch + cache + i18n shallow merge (ADR-017)
 │   │   ├── orbital.ts                    ← keplerPos(), visViva()
 │   │   ├── scale.ts                      ← auToPx(), altToOrbitRadius()
-│   │   ├── lambert.ts                    ← solver (worker only)
 │   │   ├── fly-physics.ts                ← transfer ellipse + Tsiolkovsky + per-mission validation (ADR-030)
 │   │   ├── cislunar-geometry.ts          ← Earth-Centered Inertial trajectory builder (ADR-058)
 │   │   ├── science-lens.ts               ← attribute-on-<html> lens state (ADR-055)
@@ -201,8 +200,6 @@ Superseded (do not use): ADR-002 (vanilla JS), ADR-003 (Vite standalone), ADR-00
 │   │   ├── image-credits.ts              ← per-image TASL parsing for lightbox
 │   │   ├── credits-grouping.ts           ← /credits page section grouping
 │   │   └── library-grouping.ts           ← /library page section grouping
-│   ├── workers/
-│   │   └── lambert.worker.ts
 │   └── types/
 │       ├── mission.ts      ← Mission, MissionIndex interfaces
 │       ├── science.ts
@@ -1100,7 +1097,7 @@ When code and TA.md / ADRs disagree, one is wrong. Fix the wrong one. Do not tol
 - Do not fetch data directly — use `src/lib/data.ts`
 - Do not add outbound LEARN links without re-running `npm run build-link-provenance` — every link must have a provenance row (ADR-051)
 - Do not link to Wikipedia as the *only* source on a non-US entity — the operator's own page must be the first `intro` link (ADR-051)
-- Do not run Lambert solver on main thread
+- Do not add a second Lambert solver: `lambert` and `propagateConic` in `src/lib/physics/transfer/lambert.ts` are the only ones (ADR-108); `/plan` downloads the baked grids in `static/data/porkchop/` and computes no grid in the browser
 - Do not change physics constants without ADR
 - Do not design desktop-first
 - Do not use `any` in TypeScript without justification

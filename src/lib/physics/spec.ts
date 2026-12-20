@@ -271,6 +271,9 @@ export type FigureSpec = FigureBase &
         vInfArrGrid?: number[][];
         // Transfer angle (deg) per cell; its 180 contour splits Type I from Type II.
         angleGrid?: number[][];
+        // The 180° line itself, traced by the kernel (`typeBoundary`, the one /plan draws):
+        // polylines of [departure day, time of flight in days]. Drawn in place of angleGrid's contour.
+        typeLine?: [number, number][][];
         // Calendar date of grid day 0 (departure day d is epochIso + d days).
         epochIso?: string;
         // A flown mission on the same axes (Mars 2020), when the model agrees with its C3.

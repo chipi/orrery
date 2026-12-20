@@ -3,7 +3,7 @@ import type { FormulaDef, FormulaResult, Vec2, Quantity, ResultReference } from 
 import { compareReferences } from '../porkchop-references';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
-import { computePorkchopFields, vInfPair } from '../transfer/lambert-grid';
+import { computePorkchopFields, typeBoundary, vInfPair } from '../transfer/lambert-grid';
 import { DESTINATIONS } from '../transfer/lambert-grid.constants';
 import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
@@ -490,6 +490,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         grid: res.c3,
         vInfArrGrid: res.vInfArr,
         angleGrid: res.angleDeg,
+        typeLine: typeBoundary(DESTINATIONS[destination as DestinationId], win.dep, win.tof),
         epochIso: '2026-01-01',
         refPoint,
         destination,

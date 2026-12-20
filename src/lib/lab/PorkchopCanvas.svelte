@@ -306,8 +306,17 @@
     }
     // Type I / Type II: the 180° transfer-angle line.
     let typeSegs: [number, number, number, number][] = [];
-    if (angle) {
-      typeSegs = contourSegments(angle.value, 180);
+    if (figure.typeLine) {
+      // The kernel's line (the one /plan draws), as lattice segments for the shared stroke and label.
+      const col = (d: number) => ((d - d0) / (d1 - d0)) * (l.dep.length - 1);
+      const row = (a: number) => ((a - a0) / (a1 - a0)) * (l.arr.length - 1);
+      for (const line of figure.typeLine)
+        for (let k = 1; k < line.length; k++) {
+          const [p, q] = [line[k - 1], line[k]];
+          typeSegs.push([col(p[0]), row(p[0] + p[1]), col(q[0]), row(q[0] + q[1])]);
+        }
+    } else if (angle) typeSegs = contourSegments(angle.value, 180);
+    if (typeSegs.length) {
       ctx.strokeStyle = r.textDim;
       ctx.lineWidth = 1.5;
       ctx.setLineDash([8, 3, 2, 3]);

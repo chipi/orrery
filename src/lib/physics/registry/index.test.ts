@@ -398,3 +398,12 @@ describe('porkchop 2028 window (RFC-043 §6.2): NASA’s worked example', () => 
     expect(r.values.minC3.value).toBeLessThan(9.3);
   });
 });
+
+describe('porkchop figure: the 180° line is the kernel’s (one line for /plan and the Lab)', () => {
+  it('carries typeBoundary’s polylines for the window', () => {
+    const r = REGISTRY.get('porkchop')!.compute({ destination: 'mars', window: '2026' } as never);
+    const fig = r.figure as { typeLine?: [number, number][][] };
+    expect(fig.typeLine?.length).toBeGreaterThan(0);
+    for (const line of fig.typeLine!) expect(line.length).toBeGreaterThan(1);
+  });
+});

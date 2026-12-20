@@ -4641,7 +4641,7 @@
   "plan_refs_col_published": "Gepubliceerd",
   "plan_refs_empty_body": "Deze kaart is Orrery's eigen 3D-oplossing tussen de JPL-posities. Waar NASA of JPL er zelf een publiceert (Mars, Bennu, Ceres, Vesta, Psyche), zet dit tabblad hun cijfers naast die van ons.",
   "plan_refs_empty_body_moon": "Deze grafiek is een eigen schatting van Orrery, berekend in het vlak van de baan van de aarde (de kanteling van de maanbaan is nog niet gemodelleerd). Er is geen gepubliceerde porkchopplot om hem mee te vergelijken.",
-  "plan_refs_empty_body_moons": "De reis naar {host} wordt in 3D berekend tussen JPL-posities; het laatste traject, de baan om de maan in, gaat uit van de gunstigste aankomstgeometrie. Er is geen gepubliceerde porkchopplot om het mee te vergelijken.",
+  "plan_refs_empty_body_moons": "De reis naar {host} wordt in 3D berekend tussen JPL-posities; het laatste traject neemt de beste 3D-nadering naar de maan, getimed om haar te ontmoeten. Er is geen gepubliceerde porkchopplot om het mee te vergelijken.",
   "plan_refs_empty_cta": "Naar Mars wisselen",
   "plan_refs_empty_title": "Nog geen gepubliceerde porkchop voor {dest}",
   "plan_refs_excluded": "Er is geen directe overdracht tussen deze datums die overeenkomt met de gepubliceerde cijfers, dus er is niets om mee te vergelijken.",
@@ -4660,5 +4660,8 @@
   "lab_goal_gtm_ridge": "Nu 2028. De stippellijn markeert overgangsbanen die precies een halve omloop om de Zon maken: de Aarde bij de lancering en Mars bij aankomst liggen dan aan tegenovergestelde kanten. Twee tegenover elkaar liggende punten leggen geen vlak vast, en de baan van Mars helt 1,85° ten opzichte van die van de Aarde. Vlak bij die lijn moet de overgangsbaan dus steil kantelen om Mars te bereiken, en de energie schiet omhoog: de dunne rug dwars door de vallei. Die splitst elk venster in tweeën. Type I-overgangen maken minder dan een halve omloop (onder de lijn, kortere reizen); type II maakt er meer dan een halve (erboven). In 2028 is de goedkoopste lancering van NASA een type II, die op 2 december vertrekt voor een aankomst in oktober 2029 bij een C3 van 8,93. Een kaart met alle planeten in één vlak heeft geen rug, en bij de eigen data van NASA kwam de lanceerenergie van dit venster daarmee ongeveer een vijfde te laag uit.",
   "plan_colour_by": "Kleur de grafiek op",
   "plan_credit_orbits": "Banen",
-  "plan_credit_references": "Referenties"
+  "plan_credit_references": "Referenties",
+  "plan_moon_tilt": "arriveert {deg}° buiten het baanvlak van {moon}",
+  "plan_explainer_moon_title": "De laatste etappe",
+  "plan_explainer_moon": "Het ruimtevaartuig valt van de aankomst bij de planeet naar de baan van de maan en wordt getimed om de maan te ontmoeten. De snelheid van de maan helpt alleen langs haar eigen baan, dus een aankomst die buiten het baanvlak van de maan binnenkomt, wordt onder een steilere hoek ontmoet en kost meer om te worden ingevangen."
 }

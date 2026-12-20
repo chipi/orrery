@@ -4641,7 +4641,7 @@
   "plan_refs_col_published": "Veröffentlicht",
   "plan_refs_empty_body": "Dieses Diagramm ist die eigene 3D-Lösung von Orrery zwischen den JPL-Positionen. Wo NASA oder JPL eine eigene veröffentlichen (Mars, Bennu, Ceres, Vesta, Psyche), stellt dieser Tab ihre Zahlen neben unsere.",
   "plan_refs_empty_body_moon": "Dieses Diagramm ist eine eigene Schätzung von Orrery, berechnet in der Ebene der Erdumlaufbahn (die Neigung der Mondbahn ist noch nicht modelliert). Es gibt kein veröffentlichtes Porkchop-Diagramm, mit dem man es vergleichen könnte.",
-  "plan_refs_empty_body_moons": "Die Reise zu {host} wird in 3D zwischen JPL-Positionen berechnet; der letzte Abschnitt, in die Umlaufbahn um den Mond, setzt die günstigste Ankunftsgeometrie voraus. Es gibt kein veröffentlichtes Porkchop-Diagramm, mit dem sich das vergleichen ließe.",
+  "plan_refs_empty_body_moons": "Die Reise zu {host} wird in 3D zwischen JPL-Positionen berechnet; der letzte Abschnitt nimmt die beste 3D-Annäherung an den Mond und ist zeitlich so abgestimmt, dass er ihn trifft. Es gibt kein veröffentlichtes Porkchop-Diagramm, mit dem sich das Ergebnis vergleichen ließe.",
   "plan_refs_empty_cta": "Zu Mars wechseln",
   "plan_refs_excluded": "Für diese Daten gibt es keinen direkten Transfer, der zu den veröffentlichten Werten passt, daher gibt es nichts zu vergleichen.",
   "plan_refs_fly": "Fliegen",
@@ -4660,5 +4660,8 @@
   "plan_colour_by": "Diagramm einfärben nach",
   "plan_credit_orbits": "Bahnen",
   "plan_credit_references": "Referenzen",
-  "plan_refs_empty_title": "Für {dest} gibt es noch kein veröffentlichtes Porkchop"
+  "plan_refs_empty_title": "Für {dest} gibt es noch kein veröffentlichtes Porkchop",
+  "plan_moon_tilt": "trifft {deg}° außerhalb der Bahnebene von {moon} ein",
+  "plan_explainer_moon_title": "Die letzte Etappe",
+  "plan_explainer_moon": "Das Raumfahrzeug fällt von der Ankunft beim Planeten hinab zur Umlaufbahn des Mondes und wird so getaktet, dass es den Mond trifft. Die Geschwindigkeit des Mondes hilft nur entlang seiner eigenen Umlaufbahn: Eine Ankunft außerhalb der Bahnebene des Mondes trifft ihn daher unter einem steileren Winkel und kostet beim Einfang mehr."
 }

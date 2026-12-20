@@ -30,8 +30,15 @@ function moon(id: string): MoonParams {
   return m;
 }
 
-/** Min-total cell over the host's dep/tof grid (the one the porkchop shades cheapest). */
+/** Each moon's cheapest cell, computed once for the file (the 3D moon leg costs ~1 ms a cell). */
+const minTotalMemo = new Map<string, ReturnType<typeof minTotalOf>>();
 function minTotal(m: MoonParams) {
+  if (!minTotalMemo.has(m.id)) minTotalMemo.set(m.id, minTotalOf(m));
+  return minTotalMemo.get(m.id)!;
+}
+
+/** Min-total cell over the host's dep/tof grid (the one the porkchop shades cheapest). */
+function minTotalOf(m: MoonParams) {
   const host = DESTINATIONS[m.host as keyof typeof DESTINATIONS];
   // Host TOF bands mirror the precompute DestinationSpec ranges. Beyond a host's
   // Hohmann TOF the heliocentric leg (low-branch only, like the existing planet
@@ -44,9 +51,9 @@ function minTotal(m: MoonParams) {
         : m.host === 'saturn'
           ? [800, 3000]
           : [10000, 20000]; // neptune
-  let best = { total: Infinity, departure: 0, moi: 0, vInfHost: 0 };
-  for (let dep = 0; dep <= 365; dep += 10) {
-    for (let tofDays = tofStart; tofDays <= tofEnd; tofDays += (tofEnd - tofStart) / 40) {
+  let best = { total: Infinity, departure: 0, moi: 0, vInfHost: 0, outOfPlaneDeg: 0 };
+  for (let dep = 0; dep <= 365; dep += 15) {
+    for (let tofDays = tofStart; tofDays <= tofEnd; tofDays += (tofEnd - tofStart) / 25) {
       const r = interplanetaryMoonDv(dep, dep + tofDays, tofDays / 365.25, host, m);
       if (r.feasible && r.total < best.total) best = r;
     }
@@ -125,14 +132,36 @@ describe('interplanetaryMoonDv — vector v∞ regression guard (B1)', () => {
     expect(fast.vInfHost).toBeGreaterThan(10);
   });
 
-  it('faster transfers are MORE expensive (correct TOF gradient, not inverted)', () => {
+  it('faster transfers arrive faster (correct TOF gradient, not inverted)', () => {
+    // The total is not compared: since #681 the moon leg also pays for the arrival's tilt out of
+    // Europa's plane (the 2.4-yr transfer, near 180°, comes in 17° out of it; the 1.4-yr one 0.8°).
     expect(fast.feasible && nearHohmann.feasible).toBe(true);
     expect(fast.vInfHost).toBeGreaterThan(nearHohmann.vInfHost);
-    expect(fast.total).toBeGreaterThan(nearHohmann.total);
+    expect(nearHohmann.outOfPlaneDeg).toBeGreaterThan(fast.outOfPlaneDeg);
   });
 
   it('the near-Hohmann arrival v∞ is in the Galileo/Europa-Clipper band (~5–7 km/s)', () => {
     expect(nearHohmann.vInfHost).toBeGreaterThan(4.5);
     expect(nearHohmann.vInfHost).toBeLessThan(8);
+  });
+});
+
+describe('interplanetaryMoonDv — the moon leg in 3D (#681)', () => {
+  it('Europa: the best direct insertion stays below JPL’s realistic direct figure', () => {
+    // JPL's 2012 Europa Study (JPL D-71990, Table B.2.6-4): direct insertion with no tour costs more
+    // than 5.5 km/s above the tour case's 1.94 km/s, so at least ~7.4 km/s (our sum), into a
+    // near-polar 100 km orbit with real constraints. This model's best case (a 100 km orbit in the
+    // cheapest plane, the arrival timed to meet Europa) must come out below that.
+    const best = minTotal(moon('europa'));
+    expect(best.moi).toBeLessThan(7.4);
+    expect(best.moi).toBeGreaterThan(4);
+  });
+
+  it('reports how far the arrival comes in out of the moon’s plane, and Triton (retrograde) pays most', () => {
+    const tri = minTotal(moon('triton'));
+    const cal = minTotal(moon('callisto'));
+    expect(tri.outOfPlaneDeg).toBeGreaterThanOrEqual(0);
+    expect(tri.outOfPlaneDeg).toBeLessThanOrEqual(90);
+    expect(cal.outOfPlaneDeg).toBeLessThan(10);
   });
 });

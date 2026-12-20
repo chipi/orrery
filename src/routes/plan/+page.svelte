@@ -1556,6 +1556,10 @@
                 {/each}
               </div>
             </dd>
+            {#if isMoonMissionDestination}
+              <dt>{m.plan_explainer_moon_title()}</dt>
+              <dd>{m.plan_explainer_moon()}</dd>
+            {/if}
             {#if boundary.length > 0}
               <dt>
                 {m.plan_type_ii()} / {m.plan_type_i()}<ScienceChip
@@ -1635,6 +1639,10 @@
                     · {m.plan_moon_split({
                       dep: moonSplit.departure.toFixed(1),
                       moi: moonSplit.moi.toFixed(1),
+                    })}
+                    · {m.plan_moon_tilt({
+                      deg: Math.round(moonSplit.outOfPlaneDeg),
+                      moon: destinationLabel(destinationId),
                     })}{/if}
                 </span>
               {/if}

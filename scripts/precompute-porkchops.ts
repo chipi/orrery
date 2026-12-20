@@ -16,6 +16,7 @@
  */
 
 import { writeFile, mkdir } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { computePorkchopGrid, type LambertRequest } from '../src/lib/physics/transfer/lambert-grid';
 import {
@@ -315,9 +316,48 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
   return JSON.stringify(out, null, 2) + '\n';
 }
 
+/** One moon grid, written by a child process: `--moon=<id>`. */
+async function writeMoon(id: string) {
+  const moon = MOONS.find((m) => m.id === id);
+  if (!moon) throw new Error(`unknown moon '${id}'`);
+  const json = precomputeMoonMission(moon);
+  await writeFile(join(OUT_DIR, `earth-to-${moon.id}.json`), json);
+  return json.length;
+}
+
+/** The moon grids in parallel child processes: the 3D moon leg (#681) costs ~1 ms a cell, about
+ *  13 s a grid, two minutes in series. */
+function moonsInParallel(): Promise<void[]> {
+  return Promise.all(
+    MOONS.map(
+      (moon) =>
+        new Promise<void>((resolve, reject) => {
+          const child = spawn(
+            process.execPath,
+            [...process.execArgv, process.argv[1], `--moon=${moon.id}`],
+            {
+              stdio: ['ignore', 'inherit', 'inherit'],
+            },
+          );
+          child.on('exit', (code) =>
+            code === 0 ? resolve() : reject(new Error(`moon grid ${moon.id} exited ${code}`)),
+          );
+        }),
+    ),
+  );
+}
+
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
+  const only = process.argv.find((a) => a.startsWith('--moon='));
+  if (only) {
+    const id = only.slice('--moon='.length);
+    const bytes = await writeMoon(id);
+    process.stdout.write(`  ${id} (moon grid)… ${(bytes / 1024).toFixed(0)} KB\n`);
+    return;
+  }
   console.log('Pre-computing porkchop grids:');
+  const moons = moonsInParallel();
   for (const spec of DESTINATIONS) {
     const path = join(OUT_DIR, `earth-to-${spec.id}.json`);
     process.stdout.write(`  ${spec.id}…`);
@@ -331,13 +371,8 @@ async function main() {
   await writeFile(join(OUT_DIR, 'earth-to-moon.json'), moonJson);
   process.stdout.write(` ${(moonJson.length / 1024).toFixed(0)} KB\n`);
 
-  // Planetary-moon multi-leg grids (ADR-086).
-  for (const moon of MOONS) {
-    process.stdout.write(`  ${moon.id} (via ${moon.host})…`);
-    const json = precomputeMoonMission(moon);
-    await writeFile(join(OUT_DIR, `earth-to-${moon.id}.json`), json);
-    process.stdout.write(` ${(json.length / 1024).toFixed(0)} KB\n`);
-  }
+  // Planetary-moon multi-leg grids (ADR-086), started above.
+  await moons;
 
   console.log(`Done. ${DESTINATIONS.length + 1 + MOONS.length} grids written to ${OUT_DIR}/`);
 }

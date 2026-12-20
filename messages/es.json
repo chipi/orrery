@@ -4641,7 +4641,7 @@
   "plan_refs_col_published": "Publicado",
   "plan_refs_empty_body": "Este gráfico es la solución 3D propia de Orrery entre posiciones de JPL. Cuando NASA o JPL publican una (Marte, Bennu, Ceres, Vesta, Psyche), esta pestaña pone sus cifras junto a las nuestras.",
   "plan_refs_empty_body_moon": "Este gráfico es una estimación propia de Orrery, calculada en el plano de la órbita de la Tierra (la inclinación de la Luna aún no está modelada). No existe ningún diagrama porkchop publicado con el que compararlo.",
-  "plan_refs_empty_body_moons": "El viaje a {host} se resuelve en 3D entre posiciones de JPL; el último tramo, hasta la órbita alrededor de la luna, supone la geometría de llegada más favorable. No hay ningún diagrama porkchop publicado con el que compararlo.",
+  "plan_refs_empty_body_moons": "El viaje a {host} se resuelve en 3D entre posiciones de JPL; el último tramo sigue la mejor aproximación en 3D a la luna, calculada para coincidir con ella en el momento justo. No hay ningún diagrama porkchop publicado con el que compararlo.",
   "plan_refs_empty_cta": "Cambiar a Marte",
   "plan_refs_empty_title": "Todavía no hay ningún diagrama porkchop publicado para {dest}",
   "plan_refs_excluded": "Ninguna transferencia directa entre estas fechas coincide con las cifras publicadas, así que no hay nada que comparar.",
@@ -4660,5 +4660,8 @@
   "lab_goal_gtm_ridge": "Ahora, 2028. La línea discontinua marca las transferencias que dan exactamente media vuelta al Sol: la Tierra en el lanzamiento y Marte en la llegada, en lados opuestos. Dos puntos opuestos no determinan un plano, y la órbita de Marte está inclinada 1,85° respecto a la de la Tierra, de modo que cerca de esa línea la transferencia debe inclinarse con fuerza para alcanzar Marte y la energía se dispara: es la fina cresta que cruza el valle. Divide cada ventana en dos. Las transferencias de tipo I recorren menos de media vuelta (por debajo de la línea, trayectos más cortos); las de tipo II, más de media vuelta (por encima). En 2028, el lanzamiento más económico de NASA es de tipo II: sale el 2 de diciembre y llega en octubre de 2029 con un C3 de 8,93. Un gráfico con todos los planetas en un mismo plano carece de cresta y, con las propias fechas de NASA, situaba la energía de lanzamiento de esta ventana aproximadamente una quinta parte por debajo de su valor real.",
   "plan_colour_by": "Colorear el gráfico por",
   "plan_credit_orbits": "Órbitas",
-  "plan_credit_references": "Referencias"
+  "plan_credit_references": "Referencias",
+  "plan_moon_tilt": "llega con {deg}° de desviación respecto al plano orbital de {moon}",
+  "plan_explainer_moon_title": "El último tramo",
+  "plan_explainer_moon": "La nave cae desde la llegada al planeta hasta la órbita de la luna y se sincroniza para encontrarse con ella. La velocidad de la luna solo ayuda a lo largo de su propia órbita, así que una llegada que entra fuera del plano orbital de la luna se encuentra con ella en un ángulo más pronunciado y cuesta más capturarla."
 }

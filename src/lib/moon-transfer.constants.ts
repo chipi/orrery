@@ -27,6 +27,15 @@ export const MU_HOST = {
 
 export type HostId = keyof typeof MU_HOST;
 
+/** Host equatorial radii (km), IAU WGCCRE 2015 (Archinal et al. 2018, as in NAIF pck00011): the
+ *  lowest periapsis an approach to a moon can use (#681). */
+export const R_HOST: Record<HostId, number> = {
+  mars: 3396.19,
+  jupiter: 71_492,
+  saturn: 60_268,
+  neptune: 24_764,
+};
+
 export interface MoonParams {
   /** Moon id (matches the /plan destination + explore-scene satellite id). */
   id: string;

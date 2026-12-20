@@ -4641,7 +4641,7 @@
   "plan_refs_col_published": "Publicado",
   "plan_refs_empty_body": "Este gráfico é a solução 3D própria do Orrery entre as posições do JPL. Onde a NASA ou o JPL publicam uma (Marte, Bennu, Ceres, Vesta, Psyche), esta aba coloca os números deles ao lado dos nossos.",
   "plan_refs_empty_body_moon": "Este gráfico é uma estimativa própria do Orrery, resolvida no plano da órbita da Terra (a inclinação da órbita da Lua ainda não é modelada). Não há nenhum gráfico porkchop publicado para comparação.",
-  "plan_refs_empty_body_moons": "A viagem até {host} é resolvida em 3D entre posições do JPL; o último trecho, até a órbita ao redor da lua, pressupõe a melhor geometria de chegada. Não há nenhum gráfico porkchop publicado para comparação.",
+  "plan_refs_empty_body_moons": "A viagem até {host} é resolvida em 3D entre posições do JPL; o último trecho segue a melhor aproximação em 3D até a lua, calculada para encontrá-la no momento certo. Não há nenhum gráfico porkchop publicado para comparação.",
   "plan_refs_empty_cta": "Mudar para Marte",
   "plan_refs_empty_title": "Ainda não há gráfico porkchop publicado para {dest}",
   "plan_refs_excluded": "Nenhuma transferência direta entre essas datas corresponde aos números publicados, por isso não há nada para comparar.",
@@ -4660,5 +4660,8 @@
   "lab_goal_gtm_ridge": "Agora, 2028. A linha tracejada marca as transferências que percorrem exatamente meia volta em torno do Sol: a Terra no lançamento e Marte na chegada ficam em lados opostos. Dois pontos opostos não definem um plano, e a órbita de Marte é inclinada 1,85° em relação à da Terra; por isso, perto dessa linha a transferência precisa se inclinar bruscamente para alcançar Marte, e a energia dispara: é a crista estreita que cruza o vale. Ela divide cada janela em duas. As transferências do Tipo I percorrem menos de meia volta (abaixo da linha, viagens mais curtas); as do Tipo II percorrem mais de meia volta (acima dela). Em 2028, o lançamento mais barato da NASA é do Tipo II, com partida em 2 de dezembro e chegada em outubro de 2029, a um C3 de 8,93. Um gráfico com todos os planetas num único plano não tem crista e, nas datas da própria NASA, deu para a energia de lançamento desta janela um valor cerca de um quinto menor que o real.",
   "plan_colour_by": "Colorir o gráfico por",
   "plan_credit_orbits": "Órbitas",
-  "plan_credit_references": "Referências"
+  "plan_credit_references": "Referências",
+  "plan_moon_tilt": "chega com {deg}° fora do plano orbital de {moon}",
+  "plan_explainer_moon_title": "O último trecho",
+  "plan_explainer_moon": "A nave cai da chegada ao planeta até a órbita da lua e é cronometrada para encontrar a lua. A velocidade da lua só ajuda ao longo da própria órbita; por isso, uma chegada que ocorre fora do plano orbital da lua é encontrada em um ângulo mais acentuado e custa mais para ser capturada."
 }

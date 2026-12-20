@@ -4641,7 +4641,7 @@
   "plan_refs_col_published": "Publié",
   "plan_refs_empty_body": "Ce graphique est la solution 3D propre à Orrery entre les positions du JPL. Lorsque la NASA ou le JPL en publient une (Mars, Bennu, Cérès, Vesta, Psyche), cet onglet met leurs valeurs en regard des nôtres.",
   "plan_refs_empty_body_moon": "Ce graphique est une estimation propre à Orrery, résolue dans le plan de l'orbite terrestre (l'inclinaison de l'orbite de la Lune n'est pas encore modélisée). Il n'existe aucun diagramme porkchop publié auquel le comparer.",
-  "plan_refs_empty_body_moons": "Le trajet vers {host} est résolu en 3D entre les positions JPL ; le dernier tronçon, jusqu’à la mise en orbite autour de la lune, suppose la géométrie d’arrivée la plus favorable. Il n’existe aucun diagramme porkchop publié auquel le comparer.",
+  "plan_refs_empty_body_moons": "Le trajet vers {host} est résolu en 3D entre des positions JPL ; le dernier tronçon emprunte la meilleure approche 3D de la lune, calée dans le temps pour la rejoindre. Il n’existe aucun diagramme porkchop publié auquel le comparer.",
   "plan_refs_empty_cta": "Passer à Mars",
   "plan_refs_empty_title": "Aucun diagramme de porkchop publié pour {dest} pour l'instant",
   "plan_refs_excluded": "Aucun transfert direct entre ces dates ne correspond aux valeurs publiées ; il n’y a donc rien à comparer.",
@@ -4660,5 +4660,8 @@
   "lab_goal_gtm_ridge": "Nous sommes en 2028. La ligne en tirets marque les transferts qui font exactement un demi-tour autour du Soleil : la Terre au lancement et Mars à l'arrivée se trouvent de part et d'autre, à l'opposé. Deux points opposés ne suffisent pas à définir un plan, et l'orbite de Mars est inclinée de 1,85° par rapport à celle de la Terre ; près de cette ligne, le transfert doit donc s'incliner fortement pour rejoindre Mars, et l'énergie grimpe en flèche : c'est la fine crête qui traverse la vallée. Elle coupe chaque fenêtre en deux. Les transferts de type I font moins d'un demi-tour (sous la ligne, trajets plus courts) ; ceux de type II font plus d'un demi-tour (au-dessus). En 2028, le lancement le moins coûteux de la NASA est de type II : départ le 2 décembre, arrivée en octobre 2029, avec un C3 de 8,93. Un graphique où toutes les planètes sont dans un même plan n'a aucune crête ; aux dates mêmes de la NASA, il sous-estimait d'environ un cinquième l'énergie de lancement de cette fenêtre.",
   "plan_colour_by": "Colorer le graphique par",
   "plan_credit_orbits": "Orbites",
-  "plan_credit_references": "Références"
+  "plan_credit_references": "Références",
+  "plan_moon_tilt": "arrive à {deg}° du plan orbital de {moon}",
+  "plan_explainer_moon_title": "Le dernier tronçon",
+  "plan_explainer_moon": "L'engin descend de l'arrivée à la planète jusqu'à l'orbite de la lune, et son passage est chronométré pour rencontrer celle-ci. La vitesse de la lune n'aide que le long de sa propre orbite : une arrivée qui se présente hors du plan orbital de la lune la rencontre sous un angle plus raide et coûte plus cher à capturer."
 }

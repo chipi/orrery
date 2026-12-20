@@ -154,7 +154,7 @@
   "plan_refs_empty_title": "{dest} 暂无已发布的 猪排图",
   "plan_refs_empty_body": "这张图表是 Orrery 在 JPL 各位置数据之间自行求解的三维轨道结果。凡 NASA 或 JPL 公布了相应数据的天体（火星、贝努、谷神星、灶神星、灵神星 Psyche），本标签页会将他们的数值与我们的并列对照。",
   "plan_refs_empty_body_moon": "这张图表是 Orrery 自行得出的估算结果，求解是在地球轨道平面内进行的（尚未对月球轨道的倾角建模）。目前没有已发布的 猪排图可供对比。",
-  "plan_refs_empty_body_moons": "前往{host}的行程是在 JPL 位置数据之间以三维方式求解的;最后一段,即进入环绕该卫星的轨道,则假定采用最佳抵达几何。目前没有已发布的 猪排图可供比对。",
+  "plan_refs_empty_body_moons": "前往{host}的行程是在JPL位置数据之间以三维方式求解的;最后一段则选取飞向该卫星的最佳三维接近路径,并经过时间安排以便与它相会。目前没有已发布的porkchop图可供对比。",
   "plan_refs_empty_cta": "切换到火星",
   "plan_refs_close": "关闭",
   "plan_exact_banner": "精确日期 · {label}",
@@ -4660,5 +4660,8 @@
   "hud_telemetry": "遥测",
   "hud_systems_go": "系统正常",
   "hud_group_propulsion": "推进",
-  "hud_group_loads": "载荷"
+  "hud_group_loads": "载荷",
+  "plan_moon_tilt": "抵达时与{moon}的轨道平面相差{deg}°",
+  "plan_explainer_moon_title": "最后一程",
+  "plan_explainer_moon": "航天器从抵达行星的轨道下落至卫星轨道,并经过精确计时,以便与卫星相会。卫星的速度只在其自身轨道方向上有所助益,因此,若抵达时偏离卫星的轨道平面,与卫星相遇的夹角就会更陡,被捕获所付出的代价也就更大。"
 }

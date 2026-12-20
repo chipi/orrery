@@ -11,7 +11,7 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   step 6 (copy sweep, science review, translations of the new strings), step 7 (docs), the gates,
   the PR. Follow-ups #680 (multi-rev), #681 (moons), #682 (Earth→Moon in 3D).
 - Next, in this order (operator, 2026-12-20), each its own design round: (1) the per-destination
-  colour scale and (2) Pluto's chart edge, below; then #681, #680, #682.
+  colour scale and (2) Pluto's chart edge, below; then #681 (built 2026-12-20, see its decisions note), #680, #682.
 - Open question for the operator (from #672 design round 1): Saturn and Jupiter are almost all red
   on /plan's fixed 3.2–16.2 km/s colour scale (the cheapest Saturn cell is 16.10 km/s), as before
   3D; scale the colours per destination (the grid format already has `dv_color_range`)? Also: the

@@ -47,6 +47,15 @@ Jupiter, 9° at Saturn, 22° at Mars, adding 0.04–0.43 km/s (median) and up to
    other moons' empty References text says the last leg takes the best 3D approach to the moon,
    timed to meet it.
 
+**Amended 2026-12-20 (operator: "B falling down to A").** The MMX check failed at the design
+paper's dates: our Mars-arrival v∞ 2.48 / 2.65 km/s against MMX's 3.384 / 3.638, the direction more
+than 10° off in either frame, with neither pairing of numbers to windows matching. MMX launched on
+2026-10-20 (arrival August 2027, JAXA press release 2026-08-20), but no source gives the flown
+trajectory's arrival v∞ or declination. So MMX is dropped: no Mars-arrival check beyond #672's
+handbook v∞ rows, and no reference row on Phobos (Q5 falls back to text only). The Europa check is a
+bound: our best direct insertion is 5.43 km/s (cheapest total 14.34), below JPL's realistic direct
+figure (at least ~7.4 km/s by sum, a near-polar 100 km orbit with real constraints).
+
 6. **The readout shows the tilt (A):** the moon split gains a clause, "DEP 6.1 + MOI 1.8 · arrives 9°
    out of Titan's plane"; the explainer one sentence on why the tilt costs.
 

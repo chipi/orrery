@@ -8,12 +8,12 @@
  *     term. The spacecraft is NOT captured at the host — its hyperbolic arrival
  *     v∞ is carried straight into the moon leg (no separate host-capture burn).
  *   • **moi** — the moon-orbit insertion. Fall down the host's gravity well from
- *     the interplanetary arrival v∞ to the moon's orbital radius, take the excess
- *     relative to the moon (tangential approximation), then capture into a low
+ *     the interplanetary arrival v∞ to the moon's orbital radius, meet the moon on
+ *     the best 3D approach (#681: the arrival v∞'s direction against the moon's
+ *     orbital plane, the arrival timed to meet the moon), then capture into a low
  *     circular moon orbit (µ_moon).
  *
- * A two-body teaching estimate (leg 1 in 3D since RFC-043; leg 2 assumes arrival along the moon's
- * orbit, follow-up #681), the giant-planet analogue of the geocentric
+ * A two-body teaching estimate (both legs in 3D: RFC-043, #681), the giant-planet analogue of the geocentric
  * Earth→Moon model (ADR-085) — same honesty bar: it ships only if the numbers
  * match reality (Europa direct-EOI ~5 km/s, Galileo Europa flyby v∞ ~6 km/s).
  * Real missions use gravity-assist tours to slash the moon leg; the direct
@@ -21,6 +21,9 @@
  */
 
 import { lambert } from '$lib/physics/transfer/lambert';
+import { bestMoonArrival } from '$lib/physics/transfer/moon-arrival';
+import { moonOrbitPole } from '$lib/physics/ephemeris/moon-planes';
+import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
 import { DV_FAILED } from '$lib/physics/transfer/lambert-grid';
 import { bodyHelio, bodyHelioVel } from '$lib/physics/transfer/helio-state';
 import {
@@ -30,6 +33,7 @@ import {
 } from '$lib/physics/transfer/lambert-grid.constants';
 import {
   MU_HOST,
+  R_HOST,
   lowOrbitRadiusKm,
   moonOrbitRadiusKm,
   type MoonParams,
@@ -54,6 +58,8 @@ export interface MoonMissionDv {
   total: number;
   /** Arrival v∞ at the host planet, km/s (diagnostic / honesty checks). */
   vInfHost: number;
+  /** How far the arrival comes in out of the moon's orbital plane, deg (#681). */
+  outOfPlaneDeg: number;
   /** False when the heliocentric leg has no feasible Lambert solution. */
   feasible: boolean;
 }
@@ -63,6 +69,7 @@ const INFEASIBLE: MoonMissionDv = {
   moi: 0,
   total: DV_FAILED,
   vInfHost: 0,
+  outOfPlaneDeg: 0,
   feasible: false,
 };
 
@@ -93,19 +100,29 @@ export function interplanetaryMoonDv(
   const vH = bodyHelioVel(t2, host);
   const departure =
     Math.hypot(sol.v1.x - vE.x, sol.v1.y - vE.y, sol.v1.z - vE.z) * AU_PER_YR_TO_KMS;
-  const vInfHost = Math.hypot(sol.v2.x - vH.x, sol.v2.y - vH.y, sol.v2.z - vH.z) * AU_PER_YR_TO_KMS;
+  const vInfVec = {
+    x: (sol.v2.x - vH.x) * AU_PER_YR_TO_KMS,
+    y: (sol.v2.y - vH.y) * AU_PER_YR_TO_KMS,
+    z: (sol.v2.z - vH.z) * AU_PER_YR_TO_KMS,
+  };
+  const vInfHost = Math.hypot(vInfVec.x, vInfVec.y, vInfVec.z);
 
-  // ── Leg 2: host well → moon-orbit insertion (patched-conic) ──
-  const muHost = MU_HOST[moon.host];
-  const aMoon = moonOrbitRadiusKm(moon);
-  const vMoonCirc = Math.sqrt(muHost / aMoon); // moon's circular speed around host
-  const vAtMoon = Math.sqrt(vInfHost * vInfHost + (2 * muHost) / aMoon); // speed at the moon's radius
-  const vInfMoon = Math.abs(vAtMoon - vMoonCirc); // excess relative to the moon (tangential)
+  // ── Leg 2: host well → moon-orbit insertion (patched-conic, in 3D) ──
+  // The arrival's direction against the moon's orbital plane on the arrival date (both J2000
+  // ecliptic): the best approach the host's gravity allows, the arrival timed to meet the moon.
+  const arrival = bestMoonArrival(
+    vInfVec,
+    moonOrbitPole(moon.id, t2 + SIM_DAY_0_JD),
+    MU_HOST[moon.host],
+    moonOrbitRadiusKm(moon),
+    R_HOST[moon.host],
+  );
+  const vInfMoon = arrival.vRel;
   const rLo = lowOrbitRadiusKm(moon);
   const moi =
     Math.sqrt(vInfMoon * vInfMoon + (2 * moon.muMoon) / rLo) - Math.sqrt(moon.muMoon / rLo);
 
   const total = departure + moi;
   if (!isFinite(total)) return INFEASIBLE;
-  return { departure, moi, total, vInfHost, feasible: true };
+  return { departure, moi, total, vInfHost, outOfPlaneDeg: arrival.outOfPlaneDeg, feasible: true };
 }

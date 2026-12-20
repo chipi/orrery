@@ -40,7 +40,7 @@
   import { illustrationFor } from './illustration';
   import { composeReportCard, downloadBlob, type ReportCardLine } from './report-card';
   import { assetUrl } from '$lib/asset-url';
-  import { getFlightMap, renderFlightMap } from './flight-maps';
+  import { getFlightMap, getFlyMission, renderFlightMap } from './flight-maps';
   import { getLocale } from '$lib/paraglide/runtime';
   import { dataLoadFailed } from '$lib/data/core';
 
@@ -130,6 +130,7 @@
   /** The capstone/milestone GRAND HERO — a whole-mission flight map, shown atop the notebook. */
   const flightMapData = $derived(restored ? null : getFlightMap(goal.id));
   const flightMap = $derived(flightMapData ? renderFlightMap(flightMapData, t, getLocale()) : null);
+  const flyMission = $derived(flightMap ? getFlyMission(goal.id) : null);
 
   // First client load: an incoming ?nb= share link overrides the goal seed and
   // becomes a custom notebook. Post-hydration so SSR and first render agree. We do
@@ -568,6 +569,11 @@
       <figure class="nb__flightmap">
         <FlightMapCanvas flight={flightMap} translate={t} stepHref={(s) => `#nb-step-${s}`} />
       </figure>
+      {#if flyMission}
+        <a class="nb__fly" href={localHref(`/fly?mission=${flyMission.mission}`)}>
+          {t('lab.map.fly-it', { mission: flyMission.name })}
+        </a>
+      {/if}
       <!-- The map's events as readable text, open at every width (the map's annotations are
            small even at full size); the keyboard and screen-reader path to the lesson-step
            links. -->
@@ -959,6 +965,16 @@
   .nb__ev-step {
     color: var(--color-gold);
     min-height: 24px;
+  }
+  .nb__fly {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 0.5rem;
+    color: var(--color-gold);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
   }
   /* A step reached from the map flashes once (no motion when the reader asks for none). */
   .nb__step:target {

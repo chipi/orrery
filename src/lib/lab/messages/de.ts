@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "Trimm, wenige m/s",
   lab_map_film_heading: "Raumfahrzeugkonfiguration — Phase für Phase",
   lab_map_first_stage_spent: "erste Stufe verbraucht",
+  lab_map_fly_it: "{mission} auf /fly fliegen →",
   lab_map_full_thrust_vertical: "volle Schubkraft, senkrecht",
   lab_map_heliocentric_cruise: "Heliozentrischer Flug",
   lab_map_in_leo: "in LEO",

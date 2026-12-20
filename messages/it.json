@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "quando Terra e bersaglio si allineano",
   "lab_map_step": "gradino {n}",
   "lab_map_events_heading": "Eventi del volo ({n})",
+  "lab_map_fly_it": "Vola con {mission} su /fly →",
   "lab_cv_downrange_to": "distanza → {km} km",
   "lab_cv_vinf_in": "v∞ ingresso",
   "lab_cv_vinf_out": "v∞ uscita",

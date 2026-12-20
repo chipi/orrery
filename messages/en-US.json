@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "when Earth & target align",
   "lab_map_step": "step {n}",
   "lab_map_events_heading": "Flight events ({n})",
+  "lab_map_fly_it": "Fly {mission} on /fly →",
   "lab_cv_downrange_to": "downrange → {km} km",
   "lab_cv_vinf_in": "v∞ in",
   "lab_cv_vinf_out": "v∞ out",

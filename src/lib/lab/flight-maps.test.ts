@@ -1,6 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { readdirSync } from 'node:fs';
 import { overwriteGetLocale } from '$lib/paraglide/runtime';
-import { getFlightMap, renderFlightMap, type ShownFlightMap } from './flight-maps';
+import {
+  FLIGHT_MAPS,
+  FLY_MISSIONS,
+  getFlightMap,
+  renderFlightMap,
+  type ShownFlightMap,
+} from './flight-maps';
 import { loadLabMessages, t } from './t';
 import { readMissionFile } from '$lib/test-helpers/mission-file';
 
@@ -144,5 +151,31 @@ describe("/fly's Apollo 11 events read the Lab map's times", () => {
     ];
     for (const [type, name] of pairs)
       expect(Math.abs(onFly(type) - onMap(name)), `${type} vs ${name}`).toBeLessThan(3);
+  });
+});
+
+describe('each map links to the /fly mission it draws from', () => {
+  const ids = new Set(
+    readdirSync('static/data/missions', { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .flatMap((d) => readdirSync(`static/data/missions/${d.name}`))
+      .map((f) => f.replace(/\.json$/, '')),
+  );
+
+  it('every map but the generic capstone has a mission, and every mission exists', () => {
+    const linked = Object.keys(FLIGHT_MAPS).filter((g) => FLY_MISSIONS[g]);
+    expect(linked.sort()).toEqual(
+      Object.keys(FLIGHT_MAPS)
+        .filter((g) => g !== 'plan-a-mission')
+        .sort(),
+    );
+    for (const [goal, { mission }] of Object.entries(FLY_MISSIONS)) {
+      expect(FLIGHT_MAPS[goal], goal).toBeDefined();
+      expect(ids.has(mission), mission).toBe(true);
+    }
+  });
+
+  it('the link text names the mission', () => {
+    expect(t('lab.map.fly-it', { mission: 'Voyager 2' })).toBe('Fly Voyager 2 on /fly →');
   });
 });

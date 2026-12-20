@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "кад се Земља и циљ поравнају",
   "lab_map_step": "корак {n}",
   "lab_map_events_heading": "Догађаји лета ({n})",
+  "lab_map_fly_it": "Управљај мисијом {mission} на /fly →",
   "lab_cv_downrange_to": "домет → {km} km",
   "lab_cv_vinf_in": "v∞ улаз",
   "lab_cv_vinf_out": "v∞ излаз",

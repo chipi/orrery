@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "地球与目标对齐时",
   "lab_map_step": "第 {n} 阶",
   "lab_map_events_heading": "飞行事件（{n}）",
+  "lab_map_fly_it": "在 /fly 中飞行 {mission} →",
   "lab_cv_downrange_to": "航程 → {km} km",
   "lab_cv_vinf_in": "v∞ 入",
   "lab_cv_vinf_out": "v∞ 出",

@@ -12,9 +12,10 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   0.9.14 OPEN.md "Flight map and the CAPCOM wall"). /fly links to the Lab from the wall
   (`CapcomWall.svelte`, `labGoalFor()`); the Lab links to /fly from each goal's connections
   (`goals.ts`, 52 `/fly?mission=` links; all six map goals have some). The
-  Apollo 11 LOI and MCC-2 times were fixed in 0.9.13 (`d37b6ef54fc`: 3.16 d, 1.115 d). Not built:
-  a "Fly it" link beside the Lab map itself (`Notebook.svelte`, `nb__flightmap`); the links sit in
-  the connections box further down the page.
+  Apollo 11 LOI and MCC-2 times were fixed in 0.9.13 (`d37b6ef54fc`: 3.16 d, 1.115 d). Built
+  2026-12-20: a "Fly <mission> on /fly" link under five of the six Lab maps (`FLY_MISSIONS` in
+  `flight-maps.ts`; Apollo 11 for reach-orbit, reach-the-moon and apollo-round-trip, Voyager 2,
+  Perseverance; none for the generic plan-a-mission), key `lab_map_fly_it` in 14 locales.
 - Waiting on the operator: C4 (museum rows, five open questions), R2 (#652, streamed 3D tiles),
   C6 (observability drill, which path to take down), W8-S2 (real devices on prod), a look at F8
   phase 1 on prod.

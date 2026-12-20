@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "когда Земля и цель выстроятся",
   "lab_map_step": "этап {n}",
   "lab_map_events_heading": "События полёта ({n})",
+  "lab_map_fly_it": "Полетать на {mission} в /fly →",
   "lab_cv_downrange_to": "дальность → {km} km",
   "lab_cv_vinf_in": "v∞ вход",
   "lab_cv_vinf_out": "v∞ выход",

@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "quand la Terre et la cible s'alignent",
   "lab_map_step": "échelon {n}",
   "lab_map_events_heading": "Événements du vol ({n})",
+  "lab_map_fly_it": "Voler avec {mission} sur /fly →",
   "lab_cv_downrange_to": "portée → {km} km",
   "lab_cv_vinf_in": "v∞ entrée",
   "lab_cv_vinf_out": "v∞ sortie",

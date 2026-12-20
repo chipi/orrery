@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "cuando la Tierra y el objetivo se alinean",
   "lab_map_step": "escalón {n}",
   "lab_map_events_heading": "Eventos del vuelo ({n})",
+  "lab_map_fly_it": "Vuela {mission} en /fly →",
   "lab_cv_downrange_to": "alcance → {km} km",
   "lab_cv_vinf_in": "v∞ entrada",
   "lab_cv_vinf_out": "v∞ salida",

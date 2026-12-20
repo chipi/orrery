@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "जब पृथ्वी और लक्ष्य संरेखित हों",
   "lab_map_step": "पायदान {n}",
   "lab_map_events_heading": "उड़ान की घटनाएँ ({n})",
+  "lab_map_fly_it": "/fly पर {mission} उड़ाएँ →",
   "lab_cv_downrange_to": "डाउनरेंज → {km} km",
   "lab_cv_vinf_in": "v∞ आगमन",
   "lab_cv_vinf_out": "v∞ निर्गमन",

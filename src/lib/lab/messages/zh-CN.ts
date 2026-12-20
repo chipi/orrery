@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "几 m/s 微调",
   lab_map_film_heading: "航天器构型——逐阶段",
   lab_map_first_stage_spent: "一级耗尽",
+  lab_map_fly_it: "在 /fly 中飞行 {mission} →",
   lab_map_full_thrust_vertical: "满推力，垂直",
   lab_map_heliocentric_cruise: "日心巡航",
   lab_map_in_leo: "在 LEO",

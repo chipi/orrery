@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "wenn Erde und Ziel fluchten",
   "lab_map_step": "Schritt {n}",
   "lab_map_events_heading": "Flugereignisse ({n})",
+  "lab_map_fly_it": "{mission} auf /fly fliegen →",
   "lab_cv_downrange_to": "Reichweite → {km} km",
   "lab_cv_vinf_in": "v∞ ein",
   "lab_cv_vinf_out": "v∞ aus",

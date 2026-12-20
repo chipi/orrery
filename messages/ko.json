@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "지구와 목표가 정렬될 때",
   "lab_map_step": "단계 {n}",
   "lab_map_events_heading": "비행 이벤트 ({n})",
+  "lab_map_fly_it": "/fly에서 {mission} 비행하기 →",
   "lab_cv_downrange_to": "다운레인지 → {km} km",
   "lab_cv_vinf_in": "v∞ 입사",
   "lab_cv_vinf_out": "v∞ 출사",

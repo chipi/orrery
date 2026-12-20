@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "подстройка на пару m/s",
   lab_map_film_heading: "Конфигурация аппарата — фаза за фазой",
   lab_map_first_stage_spent: "первая ступень выработана",
+  lab_map_fly_it: "Полетать на {mission} в /fly →",
   lab_map_full_thrust_vertical: "полная тяга, вертикально",
   lab_map_heliocentric_cruise: "Гелиоцентрический перелёт",
   lab_map_in_leo: "на LEO",

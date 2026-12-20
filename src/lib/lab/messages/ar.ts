@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "تعديل بضعة m/s",
   lab_map_film_heading: "تهيئة المركبة — مرحلة بمرحلة",
   lab_map_first_stage_spent: "المرحلة الأولى استُنفدت",
+  lab_map_fly_it: "طِر بمهمة {mission} على /fly ←",
   lab_map_full_thrust_vertical: "دفع كامل، رأسي",
   lab_map_heliocentric_cruise: "رحلة شمسية المركز",
   lab_map_in_leo: "في LEO",

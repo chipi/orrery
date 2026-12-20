@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "عندما تصطف الأرض والهدف",
   "lab_map_step": "الدرجة {n}",
   "lab_map_events_heading": "أحداث الرحلة ({n})",
+  "lab_map_fly_it": "طِر بمهمة {mission} على /fly ←",
   "lab_cv_downrange_to": "المدى الأمامي ← {km} km",
   "lab_cv_vinf_in": "v∞ دخول",
   "lab_cv_vinf_out": "v∞ خروج",

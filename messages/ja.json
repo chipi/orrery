@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "地球と目標が並ぶとき",
   "lab_map_step": "段階 {n}",
   "lab_map_events_heading": "飛行イベント（{n}）",
+  "lab_map_fly_it": "/fly で {mission} を飛ばす →",
   "lab_cv_downrange_to": "ダウンレンジ → {km} km",
   "lab_cv_vinf_in": "v∞ 入",
   "lab_cv_vinf_out": "v∞ 出",

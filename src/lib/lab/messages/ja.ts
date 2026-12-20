@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "数 m/s の微調整",
   lab_map_film_heading: "宇宙機の構成 — フェーズごと",
   lab_map_first_stage_spent: "第1段燃焼終了",
+  lab_map_fly_it: "/fly で {mission} を飛ばす →",
   lab_map_full_thrust_vertical: "全推力・垂直",
   lab_map_heliocentric_cruise: "太陽中心巡航",
   lab_map_in_leo: "LEOで",

@@ -4397,6 +4397,7 @@
   "lab_map_p_align": "als Aarde en doel op één lijn staan",
   "lab_map_step": "trede {n}",
   "lab_map_events_heading": "Vluchtgebeurtenissen ({n})",
+  "lab_map_fly_it": "Vlieg {mission} op /fly →",
   "lab_cv_downrange_to": "afstand → {km} km",
   "lab_cv_vinf_in": "v∞ in",
   "lab_cv_vinf_out": "v∞ uit",

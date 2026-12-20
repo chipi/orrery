@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "कुछ m/s का ट्रिम",
   lab_map_film_heading: "यान विन्यास — चरण दर चरण",
   lab_map_first_stage_spent: "प्रथम चरण समाप्त",
+  lab_map_fly_it: "/fly पर {mission} उड़ाएँ →",
   lab_map_full_thrust_vertical: "पूर्ण थ्रस्ट, ऊर्ध्वाधर",
   lab_map_heliocentric_cruise: "सूर्यकेंद्रीय यात्रा",
   lab_map_in_leo: "LEO में",

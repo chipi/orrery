@@ -1364,6 +1364,7 @@ const messages: Record<string, string> = {
   lab_map_few_m_s_trim: "수 m/s 미세 조정",
   lab_map_film_heading: "우주선 구성 — 단계별",
   lab_map_first_stage_spent: "1단 소진",
+  lab_map_fly_it: "/fly에서 {mission} 비행하기 →",
   lab_map_full_thrust_vertical: "전추력, 수직",
   lab_map_heliocentric_cruise: "태양중심 순항",
   lab_map_in_leo: "LEO에서",

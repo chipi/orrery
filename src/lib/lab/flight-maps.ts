@@ -724,6 +724,21 @@ export function getFlightMap(goalId: string): FlightMap | null {
   return FLIGHT_MAPS[goalId] ?? null;
 }
 
+/** The /fly mission each map draws from, linked under the map. The ascent times come from
+ *  Apollo 11 (SP-4029), so reach-orbit flies it too. Plan a mission is a generic capstone and has
+ *  none; Get to Mars is a Hohmann sketch, and Perseverance is the Mars flight /fly has. */
+export const FLY_MISSIONS: Record<string, { mission: string; name: string }> = {
+  'apollo-round-trip': { mission: 'apollo11', name: 'Apollo 11' },
+  'get-to-mars': { mission: 'perseverance', name: 'Perseverance' },
+  'leave-the-solar-system': { mission: 'voyager-2', name: 'Voyager 2' },
+  'reach-orbit': { mission: 'apollo11', name: 'Apollo 11' },
+  'reach-the-moon': { mission: 'apollo11', name: 'Apollo 11' },
+};
+
+export function getFlyMission(goalId: string): { mission: string; name: string } | null {
+  return FLY_MISSIONS[goalId] ?? null;
+}
+
 /** The Lab's translator (`t` from ./t), passed in so this module stays free of the message tables. */
 export type Translate = (key: string, params?: Record<string, string | number>) => string;
 

@@ -247,7 +247,8 @@
   }
   .refs-table tbody.picked {
     background: rgba(80, 112, 255, 0.12);
-    box-shadow: inset 3px 0 0 var(--color-accent, #5070ff);
+    outline: 1px solid rgba(80, 112, 255, 0.55);
+    outline-offset: -1px;
   }
   .refs-row-head {
     padding: 0;

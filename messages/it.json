@@ -4651,7 +4651,7 @@
   "plan_refs_group_flown_note": "Energia di lancio ricavata dai fascicoli di missione del costruttore del razzo (ULA). Questi lanci sono avvenuti prima degli anni coperti da questo grafico, quindi non hanno alcun indicatore al suo interno.",
   "plan_refs_group_handbook": "NASA Glenn · Manuale su Marte",
   "chip_label_contour_reading": "Lettura dei lobi e della cresta",
-  "lab_f_porkchop_tool_note": "Risolto in 3D dal solutore di Lambert del kernel (Izzo 2015) tra posizioni JPL. Dove un valore pubblicato copre la finestra, il campo `references` del risultato lo riporta accanto al valore proprio del kernel alle stesse date, con la differenza in percentuale: gli ottimi del manuale su Marte di NASA Glenn per il 2026 (NASA/TM-2010-216764), il lancio effettivamente volato di Mars 2020 per il 2020.",
+  "lab_f_porkchop_tool_note": "Risolto in 3D dal solutore di Lambert del kernel (Izzo 2015) tra posizioni JPL (orbite di Horizons per Cerere, Vesta, Psyche e Bennu). Dove un valore pubblicato copre la finestra, il campo `references` del risultato lo riporta accanto al valore del kernel nelle stesse date e alla differenza in percentuale: gli ottimi del manuale su Marte del NASA Glenn per il 2026 e il 2028 (NASA/TM-2010-216764), il lancio effettivo di Mars 2020 per il 2020, gli ottimi della Small-Body Mission Design di JPL per i quattro corpi minori.",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "Apri questa finestra in Piano",
   "lab_fig_ref_at": "{name}: C3 {value}, Orrery {ours} ({delta})",
@@ -4663,5 +4663,10 @@
   "plan_credit_references": "Riferimenti",
   "plan_moon_tilt": "arriva con un'inclinazione di {deg}° rispetto al piano orbitale di {moon}",
   "plan_explainer_moon_title": "L'ultima tappa",
-  "plan_explainer_moon": "Il veicolo scende dall'arrivo al pianeta fino all'orbita della luna ed è temporizzato per incontrarla. La velocità della luna aiuta solo lungo la propria orbita: un arrivo che giunge fuori dal piano orbitale della luna viene incontrato con un angolo più ripido e costa di più per essere catturato."
+  "plan_explainer_moon": "Il veicolo scende dall'arrivo al pianeta fino all'orbita della luna ed è temporizzato per incontrarla. La velocità della luna aiuta solo lungo la propria orbita: un arrivo che giunge fuori dal piano orbitale della luna viene incontrato con un angolo più ripido e costa di più per essere catturato.",
+  "lab_f_porkchop_err_orbits": "I dati sull'orbita di questo corpo non sono ancora stati caricati; riprova tra un momento.",
+  "lab_body_ceres": "Cerere",
+  "lab_body_vesta": "Vesta",
+  "lab_body_psyche": "Psyche",
+  "lab_fig_ref_at_vinf": "{name}: velocità all'infinito al lancio v∞ {value} km/s, Orrery {ours} ({delta})"
 }

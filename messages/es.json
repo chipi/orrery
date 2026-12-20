@@ -4651,7 +4651,7 @@
   "plan_refs_group_flown_note": "Energía de lanzamiento procedente de los dosieres de misión del fabricante del cohete (ULA). Se lanzaron antes de los años que abarca este gráfico, por lo que no tienen marcador en él.",
   "plan_refs_group_handbook": "NASA Glenn · Manual de Marte",
   "chip_label_contour_reading": "Lectura de los lóbulos y la cresta",
-  "lab_f_porkchop_tool_note": "Resuelto en 3D por el solucionador de Lambert del núcleo (Izzo 2015) entre posiciones de JPL. Cuando un valor publicado cubre la ventana, el campo `references` del resultado lo ofrece junto al valor propio del núcleo en las mismas fechas y la diferencia en porcentaje: los óptimos del manual de Marte de NASA Glenn para 2026 (NASA/TM-2010-216764) y el lanzamiento real de Mars 2020 para 2020.",
+  "lab_f_porkchop_tool_note": "Resuelto en 3D por el solucionador de Lambert del núcleo (Izzo 2015) entre posiciones de JPL (órbitas de Horizons para Ceres, Vesta, Psyche y Bennu). Cuando existe un valor publicado que abarca la ventana, el campo `references` del resultado lo ofrece junto al valor propio del núcleo en las mismas fechas y la diferencia en porcentaje: los óptimos del manual de Marte de NASA Glenn para 2026 y 2028 (NASA/TM-2010-216764), el lanzamiento real de Mars 2020 para 2020 y los óptimos de Small-Body Mission Design de JPL para los cuatro cuerpos menores.",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "Abrir esta ventana en Plan",
   "lab_fig_ref_at": "{name}: C3 {value}, Orrery {ours} ({delta})",
@@ -4663,5 +4663,10 @@
   "plan_credit_references": "Referencias",
   "plan_moon_tilt": "llega con {deg}° de desviación respecto al plano orbital de {moon}",
   "plan_explainer_moon_title": "El último tramo",
-  "plan_explainer_moon": "La nave cae desde la llegada al planeta hasta la órbita de la luna y se sincroniza para encontrarse con ella. La velocidad de la luna solo ayuda a lo largo de su propia órbita, así que una llegada que entra fuera del plano orbital de la luna se encuentra con ella en un ángulo más pronunciado y cuesta más capturarla."
+  "plan_explainer_moon": "La nave cae desde la llegada al planeta hasta la órbita de la luna y se sincroniza para encontrarse con ella. La velocidad de la luna solo ayuda a lo largo de su propia órbita, así que una llegada que entra fuera del plano orbital de la luna se encuentra con ella en un ángulo más pronunciado y cuesta más capturarla.",
+  "lab_f_porkchop_err_orbits": "Los datos de la órbita de este cuerpo aún no se han cargado; inténtalo de nuevo en un momento.",
+  "lab_body_ceres": "Ceres",
+  "lab_body_vesta": "Vesta",
+  "lab_body_psyche": "Psyche",
+  "lab_fig_ref_at_vinf": "{name}: v∞ de lanzamiento {value} km/s, Orrery {ours} ({delta})"
 }

@@ -4636,7 +4636,7 @@
   "plan_plot_title_c3": "PORKCHOP · 地球 → {dest} · C3 km²/s²",
   "plan_readout_c3": "C3 {c3} km²/s² · 到着時の v∞ {vinf} km/s",
   "chip_label_contour_reading": "ローブと尾根の読み取り",
-  "lab_f_porkchop_tool_note": "カーネルのランベルト解法(Izzo 2015)により、JPLの位置データ間で3次元的に解いています。公表値が当該ウィンドウをカバーしている場合、結果の `references` フィールドには、その公表値と、同じ日付におけるカーネル自身の値、およびその差(パーセント)が併記されます。2026年についてはNASA Glennの火星ハンドブックにある最適値(NASA/TM-2010-216764)、2020年については実際に飛行した Mars 2020 の打ち上げが参照されます。",
+  "lab_f_porkchop_tool_note": "カーネルのランベルト解法(Izzo 2015)により、JPLの位置データ間で3次元的に解いています(Ceres、Vesta、Psyche、Bennuの軌道にはHorizonsの軌道を使用)。該当する期間について公表値がある場合、結果の `references` フィールドには、同じ日付でのカーネル自身の値と並べて、その公表値と差(パーセント)が示されます。参照している公表値は、2026年と2028年の火星についてはNASAグレン研究センターの火星ハンドブックの最適値(NASA/TM-2010-216764)、2020年については実際に打ち上げられたMars 2020の launch、4つの小天体についてはJPLのSmall-Body Mission Designの最適値です。",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "「計画」でこのウィンドウを開く",
   "lab_fig_ref_at": "{name}：C3 {value}、Orrery {ours}（{delta}）",
@@ -4663,5 +4663,10 @@
   "plan_refs_group_handbook": "NASA グレン · 火星ハンドブック",
   "plan_moon_tilt": "{moon}の軌道面から{deg}°ずれた状態で到着",
   "plan_explainer_moon_title": "最後の行程",
-  "plan_explainer_moon": "探査機は、惑星への到着軌道から衛星の軌道へと落下していき、衛星と会合するようタイミングが調整されます。衛星の速度が役立つのは、その軌道に沿った方向だけです。そのため、衛星の軌道面から外れて進入する場合は、より急な角度で衛星に出会うことになり、捕獲にはそのぶん多くのコストがかかります。"
+  "plan_explainer_moon": "探査機は、惑星への到着軌道から衛星の軌道へと落下していき、衛星と会合するようタイミングが調整されます。衛星の速度が役立つのは、その軌道に沿った方向だけです。そのため、衛星の軌道面から外れて進入する場合は、より急な角度で衛星に出会うことになり、捕獲にはそのぶん多くのコストがかかります。",
+  "lab_f_porkchop_err_orbits": "この天体の軌道データはまだ読み込まれていません。しばらくしてから再度お試しください。",
+  "lab_body_ceres": "ケレス",
+  "lab_body_vesta": "ベスタ",
+  "lab_body_psyche": "プシケ",
+  "lab_fig_ref_at_vinf": "{name}：打ち上げ時の v∞ {value} km/s、Orrery 値 {ours}（{delta}）"
 }

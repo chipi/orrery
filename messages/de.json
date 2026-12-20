@@ -4650,7 +4650,7 @@
   "plan_refs_group_flown_note": "Startenergie laut den Missionsbroschüren des Raketenherstellers (ULA). Die Starts erfolgten vor den Jahren, die dieses Diagramm abdeckt, daher haben sie darin keine Markierung.",
   "plan_refs_group_handbook": "NASA Glenn · Mars-Handbuch",
   "chip_label_contour_reading": "Lappen und Grat ablesen",
-  "lab_f_porkchop_tool_note": "Gelöst in 3D vom Lambert-Löser des Kernels (Izzo 2015) zwischen JPL-Positionen. Wo ein veröffentlichter Wert das Zeitfenster abdeckt, nennt das Feld `references` des Ergebnisses ihn neben dem eigenen Wert des Kernels für dieselben Daten, dazu die Abweichung in Prozent: für 2026 die Optima aus NASA Glenns Mars-Handbuch (NASA/TM-2010-216764), für 2020 den tatsächlich geflogenen Start von Mars 2020.",
+  "lab_f_porkchop_tool_note": "In 3D gelöst mit dem Lambert-Löser des Kernels (Izzo 2015) zwischen JPL-Positionen (Horizons-Umlaufbahnen für Ceres, Vesta, Psyche und Bennu). Wo ein veröffentlichter Wert das Zeitfenster abdeckt, nennt das Feld `references` des Ergebnisses ihn neben dem eigenen Wert des Kernels für dieselben Daten sowie die Abweichung in Prozent: die Optima aus dem Mars-Handbuch von NASA Glenn für 2026 und 2028 (NASA/TM-2010-216764), der tatsächlich durchgeführte Launch von Mars 2020 für 2020, die Optima des Small-Body Mission Design von JPL für die vier Kleinkörper.",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "Dieses Fenster in „Plan“ öffnen",
   "lab_fig_ref_at": "{name}: C3 {value}, Orrery {ours} ({delta})",
@@ -4663,5 +4663,10 @@
   "plan_refs_empty_title": "Für {dest} gibt es noch kein veröffentlichtes Porkchop",
   "plan_moon_tilt": "trifft {deg}° außerhalb der Bahnebene von {moon} ein",
   "plan_explainer_moon_title": "Die letzte Etappe",
-  "plan_explainer_moon": "Das Raumfahrzeug fällt von der Ankunft beim Planeten hinab zur Umlaufbahn des Mondes und wird so getaktet, dass es den Mond trifft. Die Geschwindigkeit des Mondes hilft nur entlang seiner eigenen Umlaufbahn: Eine Ankunft außerhalb der Bahnebene des Mondes trifft ihn daher unter einem steileren Winkel und kostet beim Einfang mehr."
+  "plan_explainer_moon": "Das Raumfahrzeug fällt von der Ankunft beim Planeten hinab zur Umlaufbahn des Mondes und wird so getaktet, dass es den Mond trifft. Die Geschwindigkeit des Mondes hilft nur entlang seiner eigenen Umlaufbahn: Eine Ankunft außerhalb der Bahnebene des Mondes trifft ihn daher unter einem steileren Winkel und kostet beim Einfang mehr.",
+  "lab_f_porkchop_err_orbits": "Die Umlaufbahndaten dieses Himmelskörpers wurden noch nicht geladen; bitte versuche es in einem Moment erneut.",
+  "lab_body_ceres": "Ceres",
+  "lab_body_vesta": "Vesta",
+  "lab_body_psyche": "Psyche",
+  "lab_fig_ref_at_vinf": "{name}: Start v∞ {value} km/s, Orrery {ours} ({delta})"
 }

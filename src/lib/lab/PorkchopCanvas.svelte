@@ -105,10 +105,26 @@
   const fixed = (v: number, n: number): string =>
     new Intl.NumberFormat(locale, { minimumFractionDigits: n, maximumFractionDigits: n }).format(v);
   const signed = (pct: number): string => `${pct < -0.005 ? '−' : '+'}${fixed(Math.abs(pct), 2)} %`;
+  /** A reference's headline comparison: its C3 (the handbook), else launch v∞ (JPL's tool). */
+  const headline = (r: (typeof refs)[number]) =>
+    r.compared.find((c) => c.quantity === 'c3') ??
+    r.compared.find((c) => c.quantity === 'vinf-dep');
+  /** The hover and text-equivalent line for a reference. */
+  const refLine = (r: (typeof refs)[number]): string | null => {
+    const c = headline(r);
+    if (!c) return null;
+    const p = {
+      name: refName(r),
+      value: fixed(c.theirs, 3),
+      ours: fixed(c.ours, 3),
+      delta: signed(c.deltaPct),
+    };
+    return c.quantity === 'c3' ? t('lab.fig.ref-at', p) : t('lab.fig.ref-at-vinf', p);
+  };
   const refCheck = $derived.by(() => {
-    const c3s = refs.flatMap((r) => r.compared.filter((c) => c.quantity === 'c3'));
-    if (c3s.length === 0) return null;
-    const worst = Math.max(...c3s.map((c) => Math.abs(c.deltaPct)));
+    const all = refs.flatMap((r) => r.compared);
+    if (all.length === 0) return null;
+    const worst = Math.max(...all.map((c) => Math.abs(c.deltaPct)));
     return {
       label: t('lab.fig.ref-check', { source: REF_NAME[refs[0].source] ?? refs[0].source }),
       value: t('lab.fig.ref-check-value', {
@@ -173,19 +189,7 @@
                 )}, C3 ${q(figure.refPoint.c3)}`,
               ]
             : []),
-          ...refs.flatMap((r) => {
-            const c = r.compared.find((x) => x.quantity === 'c3');
-            return c
-              ? [
-                  t('lab.fig.ref-at', {
-                    name: refName(r),
-                    value: fixed(c.theirs, 3),
-                    ours: fixed(c.ours, 3),
-                    delta: signed(c.deltaPct),
-                  }),
-                ]
-              : [];
-          }),
+          ...refs.flatMap((r) => refLine(r) ?? []),
         ].join('. '),
   );
 
@@ -418,15 +422,22 @@
       ctx.fillText(name, nx, ny);
     }
 
-    // Published optima: filled diamonds with a dark keyline, so they read on the bright field.
+    // Published optima: filled diamonds (a tool's optima triangles, as on /plan) with a dark
+    // keyline, so they read on the bright field.
     for (const ref of refs) {
       const px = X(ref.depDay);
       const py = Y(ref.depDay + ref.tofDay);
       ctx.beginPath();
-      ctx.moveTo(px, py - 6);
-      ctx.lineTo(px + 6, py);
-      ctx.lineTo(px, py + 6);
-      ctx.lineTo(px - 6, py);
+      if (ref.kind === 'tool-optimum') {
+        ctx.moveTo(px, py - 6);
+        ctx.lineTo(px + 6, py + 5);
+        ctx.lineTo(px - 6, py + 5);
+      } else {
+        ctx.moveTo(px, py - 6);
+        ctx.lineTo(px + 6, py);
+        ctx.lineTo(px, py + 6);
+        ctx.lineTo(px - 6, py);
+      }
       ctx.closePath();
       ctx.fillStyle = r.text;
       ctx.fill();
@@ -481,14 +492,9 @@
           (bottom - top);
       return Math.hypot(px - x, py - y) < 10;
     });
-    const nearC3 = near?.compared.find((c) => c.quantity === 'c3');
-    if (near && nearC3) {
-      hover = t('lab.fig.ref-at', {
-        name: refName(near),
-        value: fixed(nearC3.theirs, 3),
-        ours: fixed(nearC3.ours, 3),
-        delta: signed(nearC3.deltaPct),
-      });
+    const line = near ? refLine(near) : null;
+    if (line) {
+      hover = line;
       return;
     }
     const v = sample(l, dep, arr);

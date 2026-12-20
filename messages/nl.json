@@ -4651,7 +4651,7 @@
   "plan_refs_group_flown_note": "Lanceerenergie uit de missiebrochures van de raketbouwer (ULA). Ze zijn gelanceerd vóór de jaren die deze grafiek beslaat, dus ze hebben er geen markering op.",
   "plan_refs_group_handbook": "NASA Glenn · Mars-handboek",
   "chip_label_contour_reading": "Lobben en de rug aflezen",
-  "lab_f_porkchop_tool_note": "In 3D opgelost door de Lambert-oplosser van de kernel (Izzo 2015) tussen JPL-posities. Waar een gepubliceerde waarde het venster dekt, vermeldt het veld `references` van het resultaat die waarde naast de eigen waarde van de kernel op dezelfde data, met het verschil in procenten: de optima uit het Mars-handboek van NASA Glenn voor 2026 (NASA/TM-2010-216764) en de gevlogen Mars 2020-launch voor 2020.",
+  "lab_f_porkchop_tool_note": "Opgelost in 3D met de Lambert-oplosser van de kernel (Izzo 2015) tussen JPL-posities (Horizons-banen voor Ceres, Vesta, Psyche en Bennu). Waar een gepubliceerde waarde het venster dekt, geeft het veld `references` van het resultaat die waarde naast de eigen waarde van de kernel voor dezelfde data, met het verschil in procenten: de optima uit het Mars-handboek van NASA Glenn voor 2026 en 2028 (NASA/TM-2010-216764), de gevlogen Mars 2020-launch voor 2020 en de optima uit JPL's Small-Body Mission Design voor de vier kleine hemellichamen.",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "Dit venster openen in Plan",
   "lab_fig_ref_at": "{name}: C3 {value}, Orrery {ours} ({delta})",
@@ -4663,5 +4663,10 @@
   "plan_credit_references": "Referenties",
   "plan_moon_tilt": "arriveert {deg}° buiten het baanvlak van {moon}",
   "plan_explainer_moon_title": "De laatste etappe",
-  "plan_explainer_moon": "Het ruimtevaartuig valt van de aankomst bij de planeet naar de baan van de maan en wordt getimed om de maan te ontmoeten. De snelheid van de maan helpt alleen langs haar eigen baan, dus een aankomst die buiten het baanvlak van de maan binnenkomt, wordt onder een steilere hoek ontmoet en kost meer om te worden ingevangen."
+  "plan_explainer_moon": "Het ruimtevaartuig valt van de aankomst bij de planeet naar de baan van de maan en wordt getimed om de maan te ontmoeten. De snelheid van de maan helpt alleen langs haar eigen baan, dus een aankomst die buiten het baanvlak van de maan binnenkomt, wordt onder een steilere hoek ontmoet en kost meer om te worden ingevangen.",
+  "lab_f_porkchop_err_orbits": "De baangegevens van dit hemellichaam zijn nog niet geladen; probeer het over een ogenblik opnieuw.",
+  "lab_body_ceres": "Ceres",
+  "lab_body_vesta": "Vesta",
+  "lab_body_psyche": "Psyche",
+  "lab_fig_ref_at_vinf": "{name}: lanceer v∞ {value} km/s, Orrery {ours} ({delta})"
 }

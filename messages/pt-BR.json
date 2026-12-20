@@ -4651,7 +4651,7 @@
   "plan_refs_group_flown_note": "Energia de lançamento extraída dos folhetos de missão do fabricante do foguete (ULA). Esses lançamentos ocorreram antes dos anos cobertos por este gráfico, por isso não têm marcador nele.",
   "plan_refs_group_handbook": "NASA Glenn · Manual de Marte",
   "chip_label_contour_reading": "Lendo os lóbulos e a crista",
-  "lab_f_porkchop_tool_note": "Resolvido em 3D pelo solucionador de Lambert do kernel (Izzo 2015) entre posições do JPL. Onde um valor publicado cobre a janela, o campo `references` do resultado o apresenta ao lado do valor do próprio kernel nas mesmas datas, com a diferença em porcentagem: os ótimos do manual de Marte do NASA Glenn para 2026 (NASA/TM-2010-216764) e o lançamento realizado da Mars 2020 para 2020.",
+  "lab_f_porkchop_tool_note": "Resolvido em 3D pelo solucionador de Lambert do kernel (Izzo 2015) entre posições do JPL (órbitas do Horizons para Ceres, Vesta, Psyche e Bennu). Onde um valor publicado cobre a janela, o campo `references` do resultado o apresenta ao lado do valor do próprio kernel nas mesmas datas, junto com a diferença em porcentagem: os ótimos do manual de Marte do NASA Glenn para 2026 e 2028 (NASA/TM-2010-216764), o lançamento da Mars 2020 efetivamente realizado para 2020 e os ótimos do Small-Body Mission Design do JPL para os quatro corpos menores.",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "Abrir esta janela no Plano",
   "lab_fig_ref_at": "{name}: C3 {value}, Orrery {ours} ({delta})",
@@ -4663,5 +4663,10 @@
   "plan_credit_references": "Referências",
   "plan_moon_tilt": "chega com {deg}° fora do plano orbital de {moon}",
   "plan_explainer_moon_title": "O último trecho",
-  "plan_explainer_moon": "A nave cai da chegada ao planeta até a órbita da lua e é cronometrada para encontrar a lua. A velocidade da lua só ajuda ao longo da própria órbita; por isso, uma chegada que ocorre fora do plano orbital da lua é encontrada em um ângulo mais acentuado e custa mais para ser capturada."
+  "plan_explainer_moon": "A nave cai da chegada ao planeta até a órbita da lua e é cronometrada para encontrar a lua. A velocidade da lua só ajuda ao longo da própria órbita; por isso, uma chegada que ocorre fora do plano orbital da lua é encontrada em um ângulo mais acentuado e custa mais para ser capturada.",
+  "lab_f_porkchop_err_orbits": "Os dados de órbita deste corpo ainda não foram carregados; tente novamente em instantes.",
+  "lab_body_ceres": "Ceres",
+  "lab_body_vesta": "Vesta",
+  "lab_body_psyche": "Psyche",
+  "lab_fig_ref_at_vinf": "{name}: v∞ de lançamento {value} km/s, Orrery {ours} ({delta})"
 }

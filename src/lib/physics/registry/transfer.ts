@@ -1,6 +1,7 @@
 /** Transfer formulas: interplanetary Lambert transfer, launch window, porkchop grid, cislunar transfer. */
 import type { FormulaDef, FormulaResult, Vec2, Quantity, ResultReference } from '../spec';
 import { compareReferences } from '../porkchop-references';
+import { hasHorizonsOrbit, horizonsOrbitsLoaded } from '../ephemeris/horizons-orbits';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
 import { computePorkchopFields, typeBoundary, vInfPair } from '../transfer/lambert-grid';
@@ -303,6 +304,24 @@ export const launchWindow: FormulaDef<{ depart: string; arrive: string }> = {
 /** Days from the grid epoch (2026-01-01) to an ISO date. */
 const gridDay = (iso: string): number => (Date.parse(iso) - Date.parse('2026-01-01')) / 86_400_000;
 
+/** The four small bodies JPL's Small-Body Mission Design covers (their /plan references): two
+ *  launch years a window, on /plan's flight-time ranges. Their orbits are JPL Horizons snapshots,
+ *  loaded by the caller (the Lab page, the MCP server). */
+const SMALL_BODY_TOF: Record<string, [number, number]> = {
+  ceres: [120, 480],
+  vesta: [100, 620],
+  psyche: [140, 720],
+  bennu: [60, 450],
+};
+function SMALL_BODY_WINDOWS(from: string, to: string) {
+  return Object.fromEntries(
+    Object.entries(SMALL_BODY_TOF).map(([id, tof]) => [
+      id,
+      { dep: [gridDay(from), gridDay(to)] as [number, number], tof },
+    ]),
+  );
+}
+
 /** Per-destination porkchop windows (grid days from 2026-01-01): the departure span and the
  *  time-of-flight band that frame one window. Mars is framed tight on each opportunity, as the
  *  mission-design handbooks plot it; Venus and Jupiter keep about one synodic period. The 2020
@@ -315,21 +334,32 @@ const PORKCHOP_WINDOWS: Record<
     venus: { dep: [0, 584], tof: [80, 300] },
     mars: { dep: [gridDay('2026-08-01'), gridDay('2027-02-01')], tof: [120, 400] },
     jupiter: { dep: [0, 400], tof: [700, 1400] },
+    ...SMALL_BODY_WINDOWS('2026-01-01', '2027-12-31'),
   },
   // The window NASA Glenn's handbook works through (its cheapest launch a Type II, 2028-12-02).
   '2028': {
     venus: { dep: [gridDay('2028-01-01'), gridDay('2029-08-07')], tof: [80, 300] },
     mars: { dep: [gridDay('2028-09-15'), gridDay('2029-03-15')], tof: [120, 400] },
     jupiter: { dep: [gridDay('2028-01-01'), gridDay('2029-02-04')], tof: [700, 1400] },
+    ...SMALL_BODY_WINDOWS('2028-01-01', '2029-12-31'),
   },
   '2020': {
     venus: { dep: [gridDay('2020-01-01'), gridDay('2021-08-07')], tof: [80, 300] },
     mars: { dep: [gridDay('2020-05-01'), gridDay('2020-11-01')], tof: [120, 400] },
     jupiter: { dep: [gridDay('2020-01-01'), gridDay('2021-02-04')], tof: [700, 1400] },
+    ...SMALL_BODY_WINDOWS('2020-01-01', '2021-12-31'),
   },
 };
 
-const PORKCHOP_DEST_IDS = ['venus', 'mars', 'jupiter'] as const;
+const PORKCHOP_DEST_IDS = [
+  'venus',
+  'mars',
+  'jupiter',
+  'ceres',
+  'vesta',
+  'psyche',
+  'bennu',
+] as const;
 
 /**
  * Porkchop plot (mission-design launch-window optimizer) — the chart every interplanetary
@@ -414,6 +444,16 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
   compute: ({ destination, window }) => {
     const set = PORKCHOP_WINDOWS[window === '2020' || window === '2028' ? window : '2026'];
     const win = set[destination] ?? set.mars;
+    if (
+      destination in SMALL_BODY_TOF &&
+      !(horizonsOrbitsLoaded() && hasHorizonsOrbit(destination))
+    ) {
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.porkchop.err-orbits' },
+        assumptions: ['lab.assume.lambert-two-body'],
+      } satisfies FormulaResult;
+    }
     const res = computePorkchopFields({
       depRange: win.dep,
       arrRange: win.tof,

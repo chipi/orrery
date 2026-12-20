@@ -407,3 +407,26 @@ describe('porkchop figure: the 180° line is the kernel’s (one line for /plan 
     for (const line of fig.typeLine!) expect(line.length).toBeGreaterThan(1);
   });
 });
+
+describe('porkchop for the small bodies (JPL Small-Body Mission Design references)', () => {
+  it('without the Horizons orbits it says so instead of throwing', async () => {
+    const { setHorizonsOrbits } = await import('../ephemeris/horizons-orbits');
+    setHorizonsOrbits({ bodies: {} });
+    const r = REGISTRY.get('porkchop')!.compute({ destination: 'bennu', window: '2028' } as never);
+    expect(r.status).toEqual({ ok: false, reasonKey: 'lab.f.porkchop.err-orbits' });
+  });
+
+  it('with them, Bennu 2028 carries JPL’s rows beside the kernel’s own, within 5 %', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { setHorizonsOrbits } = await import('../ephemeris/horizons-orbits');
+    setHorizonsOrbits(JSON.parse(readFileSync('static/data/small-body-orbits.json', 'utf8')));
+    const r = REGISTRY.get('porkchop')!.compute({ destination: 'bennu', window: '2028' } as never);
+    expect(r.status.ok).toBe(true);
+    const refs = r.references ?? [];
+    expect(refs.length).toBeGreaterThan(0);
+    for (const x of refs) {
+      expect(x.source).toBe('R43');
+      for (const c of x.compared) expect(Math.abs(c.deltaPct)).toBeLessThan(5);
+    }
+  });
+});

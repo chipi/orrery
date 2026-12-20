@@ -43,6 +43,8 @@
   import { getFlightMap, getFlyMission, renderFlightMap } from './flight-maps';
   import { getLocale } from '$lib/paraglide/runtime';
   import { dataLoadFailed } from '$lib/data/core';
+  import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
+  import { horizonsOrbitsLoaded } from '$lib/physics/ephemeris/horizons-orbits';
 
   type Props = {
     goal: Goal;
@@ -124,8 +126,19 @@
       .catch(dataLoadFailed);
   });
 
+  // The small bodies' porkchops need JPL's Horizons orbits (a 74 KB file): fetched once a porkchop
+  // card is on the page, then the notebook recomputes with them.
+  let horizonsReady = $state(horizonsOrbitsLoaded());
+  $effect(() => {
+    if (horizonsReady || !cells.some((c) => c.formulaId === 'porkchop')) return;
+    ensureHorizonsOrbits().then(() => (horizonsReady = true), dataLoadFailed);
+  });
+
   // The whole notebook recomputes on any input edit — trivially cheap for M1.
-  const computed = $derived(recomputeNotebook(cells, REGISTRY, injectedInputs));
+  const computed = $derived.by(() => {
+    void horizonsReady;
+    return recomputeNotebook(cells, REGISTRY, injectedInputs);
+  });
 
   /** The capstone/milestone GRAND HERO — a whole-mission flight map, shown atop the notebook. */
   const flightMapData = $derived(restored ? null : getFlightMap(goal.id));

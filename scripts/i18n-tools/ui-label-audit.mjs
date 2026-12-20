@@ -40,7 +40,7 @@ const NOT_THE_TERM = new Set([
 
 // The asteroid 16 Psyche is a body, so it takes the native form (ja プシケ);
 // problems() reads "Psyche" as the mission's name. Same exemption as name-drift-scan.
-const NATIVE_BODY = new Set(['plan_destination_psyche']);
+const NATIVE_BODY = new Set(['plan_destination_psyche', 'lab_body_psyche']);
 
 /** The glossary forms for a label: exact term, or an ALL-CAPS label ("CERES"). */
 function termFor(terms, e) {

@@ -649,6 +649,11 @@
     "en": "b0263db001",
     "tr": "64bb560ba8"
   },
+  "zh-CN|messages|lab_fig_ref_at_vinf": {
+    "why": "placeholders, v∞ and its unit and the name Orrery around Chinese punctuation: it keeps the English length",
+    "en": "8c85d6abbf",
+    "tr": "abe006ac9c"
+  },
   "zh-CN|messages|mir_docked_legend": {
     "why": "the docked ships are names kept in Latin (Soyuz TM, Progress M, Space Shuttle Atlantis); only the first word is translated",
     "en": "69f728349e",

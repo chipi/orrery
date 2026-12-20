@@ -4651,7 +4651,7 @@
   "plan_refs_group_flown_note": "Énergie de lancement tirée des dossiers de mission du constructeur de la fusée (ULA). Ces missions ont été lancées avant la période couverte par ce graphique ; elles ne sont donc pas repérées par un marqueur sur ce graphique.",
   "plan_refs_group_handbook": "NASA Glenn · Manuel de Mars",
   "chip_label_contour_reading": "Lecture des lobes et de la crête",
-  "lab_f_porkchop_tool_note": "Résolu en 3D par le solveur de Lambert du noyau (Izzo 2015) entre des positions JPL. Lorsqu’une valeur publiée couvre la fenêtre, le champ `references` du résultat la fournit à côté de la valeur propre du noyau aux mêmes dates, avec l’écart en pourcentage : les optima du manuel martien du centre Glenn de la NASA pour 2026 (NASA/TM-2010-216764), le lancement effectif de Mars 2020 pour 2020.",
+  "lab_f_porkchop_tool_note": "Résolu en 3D par le solveur de Lambert du noyau (Izzo 2015) entre des positions JPL (orbites Horizons pour Cérès, Vesta, Psyche et Bennu). Lorsqu’une valeur publiée couvre la fenêtre, le champ `references` du résultat la donne à côté de la valeur propre du noyau aux mêmes dates, ainsi que l’écart en pourcentage : optima du manuel Mars de NASA Glenn pour 2026 et 2028 (NASA/TM-2010-216764), lancement effectif de Mars 2020 pour 2020, optima de la Small-Body Mission Design de JPL pour les quatre petits corps.",
   "lab_f_porkchop_window_2028": "2028–29",
   "lab_fig_plan_it": "Ouvrir cette fenêtre dans Plan",
   "lab_fig_ref_at": "{name} : C3 {value}, Orrery {ours} ({delta})",
@@ -4663,5 +4663,10 @@
   "plan_credit_references": "Références",
   "plan_moon_tilt": "arrive à {deg}° du plan orbital de {moon}",
   "plan_explainer_moon_title": "Le dernier tronçon",
-  "plan_explainer_moon": "L'engin descend de l'arrivée à la planète jusqu'à l'orbite de la lune, et son passage est chronométré pour rencontrer celle-ci. La vitesse de la lune n'aide que le long de sa propre orbite : une arrivée qui se présente hors du plan orbital de la lune la rencontre sous un angle plus raide et coûte plus cher à capturer."
+  "plan_explainer_moon": "L'engin descend de l'arrivée à la planète jusqu'à l'orbite de la lune, et son passage est chronométré pour rencontrer celle-ci. La vitesse de la lune n'aide que le long de sa propre orbite : une arrivée qui se présente hors du plan orbital de la lune la rencontre sous un angle plus raide et coûte plus cher à capturer.",
+  "lab_f_porkchop_err_orbits": "Les données d'orbite de cet astre n'ont pas encore été chargées ; réessayez dans un instant.",
+  "lab_body_ceres": "Cérès",
+  "lab_body_vesta": "Vesta",
+  "lab_body_psyche": "Psyche",
+  "lab_fig_ref_at_vinf": "{name} : v∞ au lancement {value} km/s, Orrery {ours} ({delta})"
 }

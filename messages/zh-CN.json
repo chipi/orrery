@@ -3053,7 +3053,7 @@
   "lab_f_interplanetary_in_words": "同样的霍曼求和 Δv = Δv₁ + Δv₂，只是换到更大的尺度：现在由太阳的 μ 主宰，两个圆是地球轨道和目标行星的轨道，半个椭圆要飞数月到数年。",
   "lab_f_synodic_in_words": "1/S = |1/T₁ − 1/T₂|：会合周期 S 是两颗行星多久回到一次相同排列——也就是它们公转周期之间的拍频。这个拍频决定你要等多久才能搭上下一班廉价转移。",
   "lab_f_porkchop_in_words": "每一个出发日期与飞行时间,都对应一个发射能量 C3 = v∞²,即离开地球时、在逃逸速度之外还必须具备的速度的平方。这张图上的谷地就是发射窗口:转移与窗口卡片针对所有日期同时计算,基于行星真实的椭圆轨道,以 3D 呈现。",
-  "lab_f_porkchop_tool_note": "由内核的兰伯特求解器(Izzo 2015)在 JPL 位置数据之间以三维方式求解。凡有已发布数值覆盖该发射窗口之处,结果的 `references` 字段会将其与内核在相同日期算得的数值并列给出,并注明两者的百分比差异:2026 年采用 NASA Glenn 火星手册中的最优值(NASA/TM-2010-216764),2020 年则采用已实际飞行的 Mars 2020 发射。",
+  "lab_f_porkchop_tool_note": "由内核的 Lambert 求解器（Izzo 2015）在三维空间中求解，使用 JPL 位置数据（谷神星、灶神星、Psyche 和贝努采用 Horizons 轨道）。若已发表的数值覆盖该发射窗口，结果的 `references` 字段会将其与内核在相同日期算得的数值并列给出，并附上以百分比表示的差值：2026 年和 2028 年采用 NASA Glenn 的火星手册最优值（NASA/TM-2010-216764），2020 年采用已实际飞行的 Mars 2020 发射，四颗小天体则采用 JPL 的 Small-Body Mission Design 最优值。",
   "lab_f_cislunar_in_words": "飞向月球的半个椭圆：a = ½(r_LEO + r_Moon)，飞行时间 t_of = π√(a³/μ⊕)。与行星转移相同的霍曼几何——月球近到只需数天而非数月。",
   "lab_f_ascent_in_words": "爬升的完整账单：Δv_needed = v_orbit + ℓ_grav + ℓ_drag + ℓ_steer。每个 ℓ 都是火箭烧掉却没能留下的速度——也就是轨道标价与上升真实成本之间的差距。",
   "lab_f_guidance_in_words": "线性正切转向：sin γ = A + B·t——俯仰角的正弦随时间沿直线变化。两个常数就能操纵从竖直起飞到水平入轨的整个爬升；这种简洁正是实际制导（PEG）采用它的原因。",
@@ -4162,6 +4162,7 @@
   "lab_fig_ref_check": "已对照{source}核对",
   "lab_fig_ref_check_value": "已发布的转移方案 {count} 条，Orrery 误差在 {pct}% 以内",
   "lab_fig_ref_at": "{name}：C3 {value}，Orrery {ours}（{delta}）",
+  "lab_fig_ref_at_vinf": "{name}：发射 v∞ {value} 公里/秒，Orrery {ours}（{delta}）",
   "lab_fig_plan_it": "在“规划”中打开此窗口",
   "lab_fig_curve_title": "{y}随{x}的变化",
   "lab_fig_curve_drag_hint": "沿曲线拖动该点，或使用上方的输入框。",
@@ -4663,5 +4664,9 @@
   "hud_group_loads": "载荷",
   "plan_moon_tilt": "抵达时与{moon}的轨道平面相差{deg}°",
   "plan_explainer_moon_title": "最后一程",
-  "plan_explainer_moon": "航天器从抵达行星的轨道下落至卫星轨道,并经过精确计时,以便与卫星相会。卫星的速度只在其自身轨道方向上有所助益,因此,若抵达时偏离卫星的轨道平面,与卫星相遇的夹角就会更陡,被捕获所付出的代价也就更大。"
+  "plan_explainer_moon": "航天器从抵达行星的轨道下落至卫星轨道,并经过精确计时,以便与卫星相会。卫星的速度只在其自身轨道方向上有所助益,因此,若抵达时偏离卫星的轨道平面,与卫星相遇的夹角就会更陡,被捕获所付出的代价也就更大。",
+  "lab_f_porkchop_err_orbits": "该天体的轨道数据尚未加载；请稍后再试。",
+  "lab_body_ceres": "谷神星",
+  "lab_body_vesta": "灶神星",
+  "lab_body_psyche": "灵神星"
 }

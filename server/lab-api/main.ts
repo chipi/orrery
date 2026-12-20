@@ -3,6 +3,7 @@
  * server/mcp/main.ts so importing index.ts never listens). Observability
  * starts here too, so tests that build the server stay silent (ADR-094).
  */
+import '../horizons-orbits';
 import { initObservability, obsConfigFromEnv } from '../observability';
 import { assertProductionConfig, buildLabApi, configFromEnv, PORT } from './index';
 

@@ -322,6 +322,9 @@
   // an $effect (further down) consumes them once the grid lands.
   let pendingSelectedDeepLink = $state<{ dep: number; tof: number } | null>(null);
 
+  /** Set once the URL's filters have been applied: from then on the reader's choices win over it. */
+  let urlApplied = false;
+
   function applyUrlFilters(url: URL) {
     const dest = (url.searchParams.get('dest') ?? '').toLowerCase();
     if (dest && !(DESTINATION_IDS as string[]).includes(dest)) {
@@ -367,6 +370,7 @@
     if (rocketParam) {
       pendingRocketDeepLink = rocketParam;
     }
+    urlApplied = true;
   }
 
   /** Coerce missionType to the first valid type for the active grid
@@ -389,7 +393,9 @@
       // default 'mars'. Without this, loading /plan?dest=jupiter would
       // strip ?dest before it takes effect. Same three-tier guard as the
       // dep/tof preservation below. (#312 — dormant under the Mars-only cut.)
-      const urlDest = (page.url.searchParams.get('dest') ?? '').toLowerCase();
+      // Only before the URL is applied: after that, Mars here is the reader's choice (choosing
+      // Mars after /plan?dest=saturn snapped back to Saturn).
+      const urlDest = urlApplied ? '' : (page.url.searchParams.get('dest') ?? '').toLowerCase();
       if ((DESTINATION_IDS as string[]).includes(urlDest) && urlDest !== 'mars') {
         params.set('dest', urlDest);
       }
@@ -1085,7 +1091,7 @@
     drawPlot();
   }
   function flyReference(row: PlanReference) {
-    useReference(row);
+    // Straight to /fly: changing the selection here would queue /plan's own URL update after it.
     const t = exactTransfer(destinationId, row.depDay, row.tofDays);
     if (t.dv === null) return;
     const dv = t.dv + (DV_ORBIT_INSERTION[missionType] ?? 0);
@@ -1377,7 +1383,7 @@
         class:left={callout.left}
         style:left="{callout.x}px"
         style:top="{callout.y}px"
-        role="status"
+        aria-live="polite"
         data-testid="plan-ref-callout"
       >
         <span class="callout-title">{referenceTitle(pickedRef)}</span>
@@ -1482,7 +1488,7 @@
             onPick={pickReference}
             onUse={useReference}
             onFly={flyReference}
-            onShowMars={() => setDestination('mars')}
+            onShowMars={() => goto(localizeHref(localHref('/plan')))}
           />
         </div>
       {:else}

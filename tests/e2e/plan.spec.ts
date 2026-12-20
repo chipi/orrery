@@ -374,3 +374,15 @@ test.describe('/plan — porkchop point deeplink (?dep + ?tof)', () => {
     await expect(panel).toContainText(/READING THE PORKCHOP|PICK A LAUNCH WINDOW/);
   });
 });
+
+test.describe('/plan — the destination select after a ?dest= link', () => {
+  test('choosing Mars after /plan?dest=saturn keeps Mars (it snapped back to Saturn)', async ({
+    page,
+  }) => {
+    await page.goto('/plan?dest=saturn');
+    await expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
+    await page.locator('.dest-select').selectOption('mars');
+    await expect(page).not.toHaveURL(/dest=saturn/);
+    await expect(page.locator('.dest-select')).toHaveValue('mars');
+  });
+});

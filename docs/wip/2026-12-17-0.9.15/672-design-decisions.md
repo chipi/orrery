@@ -119,6 +119,18 @@ Found on the way: TA.md's Lambert entries are stale (`src/lib/lambert.ts`, a dor
     flat-model wording. Every changed or new string passes the science reviewer, then is translated
     into 13 locales through the gateway under the i18n lock, with the en-US source manifest updated.
 
+16. **Step-0 corrections (operator, 2026-12-20).** The handbook's 2035, 2037 and 2039 tables (12 rows)
+    are excluded from the acceptance test, the evidence recorded: they match no direct transfer
+    between their printed dates (our Earth and Mars match JPL Horizons within 0.01° there), and
+    match within about 1 % once both dates move forward together (Type II minima +62 / +80 / +74
+    days). The acceptance test uses the other 7 windows (28 rows). The reference values live in the
+    kernel's ledger, not a JSON file: `src/lib/physics/porkchop-references.ts` (handbook and flown
+    rows, sources R36-R43 in `reference-cases.ts`, Mars 2020 read from the existing case) and the
+    generated `porkchop-references.jpl.data.ts`; JPL's raw porkchops are provenance under
+    `scripts/data/references/jpl-mdesign/`, never shipped. Credits: every source gets a
+    data-sources entry on /credits (with its translations, in the copy step) and /plan a visible
+    credit line like /fly's, linking to them.
+
 ## Open
 
 None: every question is settled. Next: the RFC, written from this note.

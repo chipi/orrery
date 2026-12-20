@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { PORKCHOP_REFERENCES, porkchopReferences } from './porkchop-references';
+import { REF_SOURCES, REFERENCE_CASES } from './reference-cases';
+
+const iso = /^\d{4}-\d{2}-\d{2}$/;
+
+describe('porkchop references', () => {
+  it('every row cites a ledger source and has sane dates and energies', () => {
+    for (const r of PORKCHOP_REFERENCES) {
+      const tag = `${r.destination} ${r.window} ${r.kind} ${r.optimizes ?? r.mission}`;
+      expect(REF_SOURCES[r.source], tag).toBeDefined();
+      expect(r.dep, tag).toMatch(iso);
+      expect(r.arr, tag).toMatch(iso);
+      expect(Date.parse(r.arr) > Date.parse(r.dep), tag).toBe(true);
+      expect(r.c3, tag).toBeGreaterThan(0);
+      expect(r.where.length, tag).toBeGreaterThan(0);
+    }
+  });
+
+  it('NASA Glenn handbook: 10 Mars windows, 4 rows each; 2035-2039 excluded with the reason', () => {
+    const rows = PORKCHOP_REFERENCES.filter((r) => r.source === 'R36');
+    expect(rows).toHaveLength(40);
+    const excluded = [...new Set(rows.filter((r) => r.excluded).map((r) => r.window))];
+    expect(excluded).toEqual(['2035', '2037', '2039']);
+    expect(rows.filter((r) => r.excluded)).toHaveLength(12);
+  });
+
+  it('Mars 2020 is read from the kernel ledger, not copied', () => {
+    const m = porkchopReferences('mars').find((r) => r.mission === 'Mars 2020')!;
+    expect(m.c3).toBe(REFERENCE_CASES.mars2020.values.launchC3.value);
+    expect(m.dep).toBe('2020-07-30');
+    expect(m.arr).toBe('2021-02-18');
+  });
+
+  it('JPL rows: 4 small bodies x 4 launch years x 2 criteria; the unmatched row excluded', () => {
+    const rows = PORKCHOP_REFERENCES.filter((r) => r.source === 'R43');
+    expect(rows).toHaveLength(32);
+    expect(new Set(rows.map((r) => r.destination))).toEqual(
+      new Set(['bennu', 'ceres', 'vesta', 'psyche']),
+    );
+    expect(rows.filter((r) => r.excluded).map((r) => `${r.destination} ${r.window}`)).toEqual([
+      'bennu 2027',
+    ]);
+    for (const r of rows) expect(r.c3).toBeCloseTo((r.vInfDepKms ?? 0) ** 2, 2);
+  });
+});

@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R33 (R19, a secondary source, retired) are the proposal's reference ledger
+ * from such a value, and says which. Ids R1–R43 (R19, a secondary source, retired) are the reference ledger (R36–R43: the porkchop references, RFC-043)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -134,6 +134,48 @@ export const REF_SOURCES = {
     title:
       'NASA MSC Mission Planning and Analysis Division, Apollo 11 Entry Postflight Analysis (MSC Internal Note 70-FM-30, Feb 1970)',
     url: 'https://apollojournals.org/afj/ap11fj/pdf/19740072963_as11-entry-analysis-19700220.pdf',
+    primary: true,
+  },
+  R36: {
+    title:
+      'Burke, Falck & McGuire (NASA Glenn), Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities 2026 to 2045 (NASA/TM-2010-216764, Oct 2010)',
+    url: 'https://ntrs.nasa.gov/citations/20100037210',
+    primary: true,
+  },
+  R37: {
+    title: 'ULA, Atlas V MSL mission overview booklet (2011)',
+    url: 'https://www.ulalaunch.com/docs/default-source/news-items/av_msl_mob.pdf',
+    primary: true,
+  },
+  R38: {
+    title: 'ULA, Atlas V MAVEN mission overview booklet (2013)',
+    url: 'https://www.ulalaunch.com/docs/default-source/news-items/av_maven_mob.pdf',
+    primary: true,
+  },
+  R39: {
+    title: 'ULA, Atlas V InSight mission overview booklet (2018)',
+    url: 'https://www.ulalaunch.com/docs/default-source/launch-booklets/mob_insightfinal.pdf',
+    primary: true,
+  },
+  R40: {
+    title: 'NASA, Mars InSight launch press kit (May 2018)',
+    url: 'https://solarsystem.nasa.gov/system/downloadable_items/2705_mars_insight_launch_presskit.pdf',
+    primary: true,
+  },
+  R41: {
+    title:
+      'Abilleira, 2011 MSL Trajectory Reconstruction and Performance from Launch Through Landing (NASA NTRS)',
+    url: 'https://ntrs.nasa.gov/citations/20150007334',
+    primary: true,
+  },
+  R42: {
+    title: 'JPL, NASA Mars spacecraft ready for Sept. 21 orbit insertion (MAVEN, 2014)',
+    url: 'https://www.jpl.nasa.gov/news/nasa-mars-spacecraft-ready-for-sept-21-orbit-insertion/',
+    primary: true,
+  },
+  R43: {
+    title: 'NASA/JPL Solar System Dynamics, Small-Body Mission Design API (mode M)',
+    url: 'https://ssd-api.jpl.nasa.gov/doc/mdesign.html',
     primary: true,
   },
 } as const satisfies Record<string, RefSource>;

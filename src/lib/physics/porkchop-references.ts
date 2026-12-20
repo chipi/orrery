@@ -1,0 +1,213 @@
+/**
+ * Published Earth-departure transfers to compare the porkchops with, and to credit (RFC-043 §5.2):
+ * NASA Glenn's Earth-to-Mars handbook (its minima tables), JPL's Small-Body Mission Design porkchops
+ * (generated, `porkchop-references.jpl.data.ts`) and flown direct Mars missions. /plan, the Lab, MCP
+ * and the acceptance test read this one list. Values as the source prints them; a row the evidence
+ * shows is not a direct prograde single-revolution transfer between its dates stays listed, with
+ * `excluded` saying why, and is left out of the comparison.
+ */
+import { REFERENCE_CASES, type RefSourceId } from './reference-cases';
+import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
+
+export interface PorkchopReference {
+  destination: string;
+  source: RefSourceId;
+  kind: 'published-optimum' | 'tool-optimum' | 'flown';
+  /** Launch opportunity as the source names it (handbook: the year; JPL: the launch year). */
+  window: string;
+  /** What the source minimised for this row; absent for a flown mission. */
+  optimizes?: 'c3' | 'vinf-arr';
+  /** Type I (transfer angle under 180°) or II (over), as the source labels it. */
+  transferType?: 'I' | 'II';
+  /** Launch and arrival, ISO dates (UTC). */
+  dep: string;
+  arr: string;
+  /** Launch energy, km²/s². */
+  c3: number;
+  vInfDepKms?: number;
+  vInfArrKms?: number;
+  /** Where in the source: table and page, or the API query and orbit solution. */
+  where: string;
+  /** Mission name for a flown row (names stay in English). */
+  mission?: string;
+  /** Where a flown row's launch or arrival date comes from, when not from `source`. */
+  dateSource?: RefSourceId;
+  note?: string;
+  /** Why the row is left out of the comparison, with the evidence. */
+  excluded?: string;
+}
+
+const days2000 = (d: number): string =>
+  new Date(Date.UTC(2000, 0, 1) + d * 86_400_000).toISOString().slice(0, 10);
+
+// The 2035, 2037 and 2039 tables do not match a direct transfer between their printed dates, with
+// positions checked against JPL Horizons (within 0.01° on those dates); each row matches within
+// about 1 % once both dates move forward together (Type II minima: +62, +80, +74 days). Checked
+// 2026-12-20 (RFC-043 §4.2).
+const HANDBOOK_DATES =
+  'the table does not match a direct transfer between its printed dates; it matches within about 1 % with both dates moved forward together (Type II minima +62 / +80 / +74 days for 2035 / 2037 / 2039), consistent with a date offset in this table (checked 2026-12-20)';
+
+// [window, table, page, type, optimizes, departure, arrival, C3, RA°, Dec°, arrival v∞]
+type HandbookRow = [
+  string,
+  number,
+  number,
+  'I' | 'II',
+  'c3' | 'vinf-arr',
+  string,
+  string,
+  number,
+  number,
+  number,
+  number,
+];
+const HANDBOOK: HandbookRow[] = [
+  ['2026', 2, 12, 'I', 'c3', '2026-11-14', '2027-08-09', 11.11, 120, 28.28, 2.915],
+  ['2026', 2, 12, 'II', 'c3', '2026-10-31', '2027-08-19', 9.144, 130.7, 23.16, 2.729],
+  ['2026', 2, 12, 'I', 'vinf-arr', '2026-11-14', '2027-08-09', 11.11, 120, 28.28, 2.915],
+  ['2026', 2, 12, 'II', 'vinf-arr', '2026-11-06', '2027-09-08', 9.646, 130, 32.8, 2.565],
+  ['2028', 3, 19, 'I', 'c3', '2028-12-10', '2029-07-20', 9.048, 158.9, 1.581, 4.892],
+  ['2028', 3, 19, 'II', 'c3', '2028-12-02', '2029-10-16', 8.928, 185.1, 29.34, 3.261],
+  ['2028', 3, 19, 'I', 'vinf-arr', '2029-01-17', '2029-09-02', 24.12, 140.9, 1.581, 3.593],
+  ['2028', 3, 19, 'II', 'vinf-arr', '2028-11-20', '2029-09-18', 9.315, 182.8, 25.51, 2.966],
+  ['2031', 4, 26, 'I', 'c3', '2031-01-28', '2031-08-06', 9.0, 193.8, -34.2, 5.541],
+  ['2031', 4, 26, 'II', 'c3', '2031-02-23', '2032-01-09', 8.237, 252.9, 1.015, 5.53],
+  ['2031', 4, 26, 'I', 'vinf-arr', '2031-03-01', '2031-09-27', 17.89, 177.7, -25.3, 3.777],
+  ['2031', 4, 26, 'II', 'vinf-arr', '2030-12-13', '2031-09-25', 12.48, 225.9, 8.543, 3.445],
+  ['2033', 5, 33, 'I', 'c3', '2033-04-06', '2033-10-01', 8.412, 271, -54.9, 3.956],
+  ['2033', 5, 33, 'II', 'c3', '2033-04-28', '2034-01-27', 7.781, 311.4, -11.2, 4.377],
+  ['2033', 5, 33, 'I', 'vinf-arr', '2033-04-20', '2033-11-06', 9.266, 267.1, -53.2, 3.311],
+  ['2033', 5, 33, 'II', 'vinf-arr', '2033-01-26', '2033-10-17', 17.78, 278.3, -2.53, 3.831],
+  ['2035', 6, 40, 'I', 'c3', '2035-04-21', '2035-11-03', 10.19, 0.5033, 6.135, 2.692],
+  ['2035', 6, 40, 'II', 'c3', '2035-06-12', '2036-07-28', 17.52, 54.36, 2.953, 4.063],
+  ['2035', 6, 40, 'I', 'vinf-arr', '2035-05-07', '2035-11-23', 11.8, 351.3, 6.892, 2.6],
+  ['2035', 6, 40, 'II', 'vinf-arr', '2035-03-12', '2035-11-07', 19.33, 17.9, -13.5, 2.697],
+  ['2037', 7, 47, 'I', 'c3', '2037-06-02', '2037-12-17', 17.07, 43.45, 39.79, 3.344],
+  ['2037', 7, 47, 'II', 'c3', '2037-06-18', '2038-07-19', 14.84, 74.97, 13.59, 3.356],
+  ['2037', 7, 47, 'I', 'vinf-arr', '2037-06-30', '2038-02-19', 28.33, 26.54, 32.34, 2.334],
+  ['2037', 7, 47, 'II', 'vinf-arr', '2037-04-13', '2038-02-07', 31.13, 66.88, 1.891, 2.422],
+  ['2039', 8, 54, 'I', 'c3', '2039-07-19', '2040-02-16', 18.65, 82.89, 49.48, 4.03],
+  ['2039', 8, 54, 'II', 'c3', '2039-07-15', '2040-07-09', 12.17, 94.37, 18.66, 2.701],
+  ['2039', 8, 54, 'I', 'vinf-arr', '2039-08-12', '2040-05-04', 29.07, 63.6, 40.89, 2.361],
+  ['2039', 8, 54, 'II', 'vinf-arr', '2039-06-11', '2040-05-10', 19.29, 101.7, 10.12, 2.384],
+  ['2041', 9, 61, 'I', 'c3', '2041-10-31', '2042-06-20', 14.86, 119.6, 46.18, 4.016],
+  ['2041', 9, 61, 'II', 'c3', '2041-10-19', '2042-08-31', 9.818, 119.9, 21.71, 2.49],
+  ['2041', 9, 61, 'I', 'vinf-arr', '2041-11-12', '2042-08-31', 15.84, 104.2, 39.59, 2.489],
+  ['2041', 9, 61, 'II', 'vinf-arr', '2041-10-21', '2042-09-04', 9.819, 119.1, 23.5, 2.483],
+  ['2043', 10, 68, 'I', 'c3', '2043-11-23', '2044-07-20', 9.032, 149.1, 6.097, 4.263],
+  ['2043', 10, 68, 'II', 'c3', '2043-11-15', '2044-09-16', 8.969, 163.8, 31.18, 2.793],
+  ['2043', 10, 68, 'I', 'vinf-arr', '2043-12-31', '2044-08-29', 22.88, 163.8, 31.18, 3.386],
+  ['2043', 10, 68, 'II', 'vinf-arr', '2043-11-13', '2044-09-14', 9.006, 164.3, 29.53, 2.793],
+  ['2045', 11, 75, 'I', 'c3', '2046-01-08', '2046-07-27', 9.061, 178.8, -22.0, 5.512],
+  ['2045', 11, 75, 'II', 'c3', '2046-01-22', '2046-12-18', 8.587, 227.6, 11.17, 5.119],
+  ['2045', 11, 75, 'I', 'vinf-arr', '2046-02-11', '2046-09-17', 20.71, 161.5, -14.4, 3.767],
+  ['2045', 11, 75, 'II', 'vinf-arr', '2045-12-03', '2046-09-21', 10.84, 209.6, 15.49, 3.256],
+];
+
+const handbook: PorkchopReference[] = HANDBOOK.map(
+  ([window, table, page, transferType, optimizes, dep, arr, c3, , , vInfArrKms]) => ({
+    destination: 'mars',
+    source: 'R36',
+    kind: 'published-optimum',
+    window,
+    optimizes,
+    transferType,
+    dep,
+    arr,
+    c3,
+    vInfArrKms,
+    where: `Table ${table}, p. ${page}`,
+    ...(['2035', '2037', '2039'].includes(window) ? { excluded: HANDBOOK_DATES } : {}),
+  }),
+);
+
+const M2020 = REFERENCE_CASES.mars2020.values;
+const flown: PorkchopReference[] = [
+  {
+    destination: 'mars',
+    source: 'R8',
+    kind: 'flown',
+    mission: 'Mars 2020',
+    window: '2020',
+    dep: days2000(M2020.launchDay.value),
+    arr: days2000(M2020.landingDay.value),
+    c3: M2020.launchC3.value,
+    where: 'launch C3 and date: ULA booklet; landing: JPL press kit',
+    dateSource: 'R10',
+  },
+  {
+    destination: 'mars',
+    source: 'R37',
+    kind: 'flown',
+    mission: 'Mars Science Laboratory',
+    window: '2011',
+    transferType: 'I',
+    dep: '2011-11-25',
+    arr: '2012-08-06',
+    c3: 10.78,
+    where: 'Flight Profile, p. 9; landing 2012-08-06 05:17:57 UTC',
+    dateSource: 'R41',
+    note: 'The booklet gives the trajectory for the first launch day, 25 Nov 2011; MSL launched a day later, 26 Nov 15:02 UTC.',
+  },
+  {
+    destination: 'mars',
+    source: 'R38',
+    kind: 'flown',
+    mission: 'MAVEN',
+    window: '2013',
+    transferType: 'II',
+    dep: '2013-11-18',
+    arr: '2014-09-22',
+    c3: 12.2,
+    where:
+      'Hyperbolic Departure, p. 8 ("Approximate Values"); orbit insertion 21 Sep 2014 21:50 EDT',
+    dateSource: 'R42',
+    note: 'Launched 18 Nov 2013, the first day of its launch period.',
+  },
+  {
+    destination: 'mars',
+    source: 'R39',
+    kind: 'flown',
+    mission: 'InSight',
+    window: '2018',
+    dep: '2018-05-05',
+    arr: '2018-11-26',
+    c3: 8.19,
+    where: 'Flight Profile ("All Values Approximate"); dates: press kit p. 14',
+    dateSource: 'R40',
+    note: 'The booklet gives no date for its C3; taken as the first launch day, 5 May 2018.',
+  },
+];
+
+// Bennu 2027, lowest arrival v∞: JPL's v∞ 5.67 / 6.15 km/s; a prograde single-revolution transfer
+// between those dates needs about 38 km/s at each end (3D Lambert, checked 2026-12-20). JPL's tool
+// does not document which transfer it found there.
+const JPL_UNMATCHED: Record<string, string> = {
+  'bennu|2027|vinf-arr':
+    'no prograde single-revolution transfer between these dates matches (it needs about 38 km/s at each end, JPL gives 5.67 / 6.15); the documentation does not say which transfer JPL found (checked 2026-12-20)',
+};
+
+const jpl: PorkchopReference[] = JPL_MISSION_DESIGN_ROWS.map((r) => {
+  const excluded = JPL_UNMATCHED[`${r.destination}|${r.window}|${r.optimizes}`];
+  return {
+    destination: r.destination,
+    source: 'R43',
+    kind: 'tool-optimum',
+    window: r.window,
+    optimizes: r.optimizes,
+    dep: r.dep,
+    arr: r.arr,
+    c3: r.c3,
+    vInfDepKms: r.vInfDepKms,
+    vInfArrKms: r.vInfArrKms,
+    where: `mode M, SBDB orbit ${r.orbitId}, 10-day steps, fetched ${r.fetched}`,
+    ...(excluded ? { excluded } : {}),
+  };
+});
+
+export const PORKCHOP_REFERENCES: readonly PorkchopReference[] = [...handbook, ...flown, ...jpl];
+
+/** The references for one destination, every row (excluded ones carry `excluded`). */
+export function porkchopReferences(destination: string): PorkchopReference[] {
+  return PORKCHOP_REFERENCES.filter((r) => r.destination === destination);
+}

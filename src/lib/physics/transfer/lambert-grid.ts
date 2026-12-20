@@ -213,8 +213,9 @@ export function computePorkchopFields(
 
 /** The Type I / Type II boundary on a porkchop chart: where the transfer angle is 180°, as polylines
  * of [departure day, time of flight in days]. In 3D the transfer plane is undefined at 180°, so the
- * chart's ridge of expensive cells runs along this line. `columns` departure samples, `rows` time
- * samples to find each crossing, then bisection to 0.01 day. */
+ * chart's ridge of expensive cells runs along this line. Traced over a `columns` × `rows` lattice
+ * (marching squares, any slope: Pluto's line is nearly vertical), each crossing bisected along its
+ * lattice edge to 0.01 day, the pieces then chained into polylines. */
 export function typeBoundary(
   destination: HelioBody,
   depRange: [number, number],
@@ -222,47 +223,78 @@ export function typeBoundary(
   columns = 160,
   rows = 120,
 ): [number, number][][] {
-  const angle = (dep: number, tof: number) => transferAngleDeg(dep, dep + tof, destination) - 180;
-  const maxJump = (tofRange[1] - tofRange[0]) / 8;
-  const done: [number, number][][] = [];
-  let open: [number, number][][] = [];
-  for (let i = 0; i < columns; i++) {
-    const dep = depRange[0] + (i / (columns - 1)) * (depRange[1] - depRange[0]);
-    const hits: number[] = [];
-    let t0 = tofRange[0];
-    let f0 = angle(dep, t0);
-    for (let j = 1; j < rows; j++) {
-      const t1 = tofRange[0] + (j / (rows - 1)) * (tofRange[1] - tofRange[0]);
-      const f1 = angle(dep, t1);
-      // A sign change through 180°, not the wrap from 360° to 0°.
-      if (f0 * f1 <= 0 && Math.abs(f1 - f0) < 180) {
-        let lo = t0;
-        let hi = t1;
-        let flo = f0;
-        while (hi - lo > 0.01) {
-          const mid = (lo + hi) / 2;
-          const fm = angle(dep, mid);
-          if (flo * fm <= 0) hi = mid;
-          else {
-            lo = mid;
-            flo = fm;
-          }
-        }
-        hits.push((lo + hi) / 2);
+  const f = (dep: number, tof: number) => transferAngleDeg(dep, dep + tof, destination) - 180;
+  const dep = (i: number) => depRange[0] + (i / (columns - 1)) * (depRange[1] - depRange[0]);
+  const tof = (j: number) => tofRange[0] + (j / (rows - 1)) * (tofRange[1] - tofRange[0]);
+  const v: number[][] = [];
+  for (let j = 0; j < rows; j++)
+    v.push(Array.from({ length: columns }, (_, i) => f(dep(i), tof(j))));
+  // A sign change through 180°, not the wrap from 360° to 0°.
+  const crosses = (a: number, b: number) => a * b <= 0 && a !== b && Math.abs(a - b) < 180;
+  /** The 180° point on a lattice edge, bisected between its two ends. */
+  const cut = (d0: number, t0: number, d1: number, t1: number, f0: number): [number, number] => {
+    let lo = 0;
+    let hi = 1;
+    let flo = f0;
+    const span = Math.max(Math.abs(d1 - d0), Math.abs(t1 - t0));
+    while ((hi - lo) * span > 0.01) {
+      const mid = (lo + hi) / 2;
+      const fm = f(d0 + mid * (d1 - d0), t0 + mid * (t1 - t0));
+      if (flo * fm <= 0) hi = mid;
+      else {
+        lo = mid;
+        flo = fm;
       }
-      t0 = t1;
-      f0 = f1;
     }
-    const next: [number, number][][] = [];
-    for (const tof of hits) {
-      const k = open.findIndex((seg) => Math.abs(seg[seg.length - 1][1] - tof) < maxJump);
-      const seg = k >= 0 ? open.splice(k, 1)[0] : [];
-      seg.push([dep, tof]);
-      next.push(seg);
+    const t = (lo + hi) / 2;
+    return [d0 + t * (d1 - d0), t0 + t * (t1 - t0)];
+  };
+  // Each lattice edge's crossing once, keyed so neighbouring cells share it.
+  const points = new Map<string, [number, number]>();
+  const edge = (i0: number, j0: number, i1: number, j1: number): string | null => {
+    if (!crosses(v[j0][i0], v[j1][i1])) return null;
+    const key = `${i0},${j0},${i1},${j1}`;
+    if (!points.has(key)) points.set(key, cut(dep(i0), tof(j0), dep(i1), tof(j1), v[j0][i0]));
+    return key;
+  };
+  const links = new Map<string, string[]>();
+  const link = (a: string, b: string) => {
+    links.set(a, [...(links.get(a) ?? []), b]);
+    links.set(b, [...(links.get(b) ?? []), a]);
+  };
+  for (let j = 0; j < rows - 1; j++)
+    for (let i = 0; i < columns - 1; i++) {
+      const hits = [
+        edge(i, j, i + 1, j),
+        edge(i + 1, j, i + 1, j + 1),
+        edge(i, j + 1, i + 1, j + 1),
+        edge(i, j, i, j + 1),
+      ].filter((k): k is string => k !== null);
+      if (hits.length === 2) link(hits[0], hits[1]);
+      else if (hits.length === 4) {
+        link(hits[0], hits[1]);
+        link(hits[2], hits[3]);
+      }
     }
-    done.push(...open);
-    open = next;
-  }
-  done.push(...open);
-  return done.filter((seg) => seg.length > 1);
+  // Chain the pieces: start at line ends (one link), then whatever closed loops remain.
+  const seen = new Set<string>();
+  const lines: [number, number][][] = [];
+  const walk = (start: string) => {
+    const line: [number, number][] = [];
+    let prev: string | null = null;
+    let cur: string | null = start;
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      line.push(points.get(cur)!);
+      const next: string | undefined = (links.get(cur) ?? []).find(
+        (k) => k !== prev && !seen.has(k),
+      );
+      prev = cur;
+      cur = next ?? null;
+    }
+    if (line.length > 1) lines.push(line);
+  };
+  for (const [k, ls] of links) if (ls.length === 1 && !seen.has(k)) walk(k);
+  for (const k of links.keys()) if (!seen.has(k)) walk(k);
+  return lines;
 }

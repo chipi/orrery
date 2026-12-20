@@ -222,11 +222,22 @@ describe('typeBoundary (RFC-043 §6.1, the 180° line)', () => {
     expect(lines.length).toBeGreaterThan(0);
     for (const seg of lines)
       for (const [dep, tof] of seg) {
-        const before = transferAngleDeg(dep, dep + tof - 1, MARS) - 180;
-        const after = transferAngleDeg(dep, dep + tof + 1, MARS) - 180;
-        expect(Math.sign(before)).toBe(-Math.sign(after));
-        expect(Math.abs(transferAngleDeg(dep, dep + tof, MARS) - 180)).toBeLessThan(2);
+        const at = (d: number, t: number) => transferAngleDeg(d, d + t, MARS) - 180;
+        // Bisected along a lattice edge: the angle flips across it in flight time or departure.
+        const flipsT = Math.sign(at(dep, tof - 1)) === -Math.sign(at(dep, tof + 1));
+        const flipsD = Math.sign(at(dep - 1, tof)) === -Math.sign(at(dep + 1, tof));
+        expect(flipsT || flipsD).toBe(true);
+        expect(Math.abs(at(dep, tof))).toBeLessThan(2);
       }
+  });
+
+  it('traces a nearly vertical line too (Pluto: the angle changes little with flight time)', () => {
+    const pluto = typeBoundary(DESTINATIONS.pluto, [0, 1460], [6000, 22000]);
+    const pts = pluto.flat();
+    expect(pts.length).toBeGreaterThan(50);
+    // The line spans most of the flight-time axis.
+    const tofs = pts.map((p) => p[1]);
+    expect(Math.max(...tofs) - Math.min(...tofs)).toBeGreaterThan(10000);
   });
 
   it('runs through both Mars windows of 2026–2029, where the published Type I and II optima sit either side', () => {

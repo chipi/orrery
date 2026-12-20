@@ -10,7 +10,7 @@
   "body_paragraphs": [
     "Pick a departure date on the X axis. Pick a transit time on the Y axis. The colour of that cell tells you how much ∆v it would cost to fly that mission. Cool teal: cheap. Yellow: moderate. Red: very expensive. Repeat for every pixel and you get a porkchop plot — named for the way the cheap-zone contours form a pork-chop-shaped lobe.",
     "Each cell is the answer to a Lambert problem: 'leave Earth on date X, arrive at the destination on date X + Y, what's the ∆v required?' Solve Lambert for every cell of a date grid and the pattern emerges. The cheap zones are the launch windows. Each window has up to two lobes, a quicker Type I and a longer Type II, with a thin ridge of expensive cells between them.",
-    "Orrery's `/plan` route shows you the porkchop for any of 22 destinations, from Mercury and Mars to the giant planets, Pluto, asteroids and the moons of Jupiter, Saturn and Neptune. Hover any cell to see the exact dates and ∆v. Click to load that mission into `/fly`."
+    "Orrery's `/plan` route shows you the porkchop for any of 22 destinations, from the Moon, Mercury and Mars to the giant planets, Pluto, asteroids and the moons of Mars, Jupiter, Saturn and Neptune. Hover any cell to see the exact dates and ∆v. Click to load that mission into `/fly`."
   ],
   "diagram_caption": "Porkchop plot: X = departure date, Y = transit time, colour = ∆v cost (standard plots show C3 / arrival V∞; /plan can switch to C3). The cheap zones are the launch windows."
 }

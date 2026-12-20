@@ -59,7 +59,7 @@
       "source_url": "https://ssd-api.jpl.nasa.gov/doc/mdesign.html",
       "license_short": "PD-USGov",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-      "license_rationale": "NASA technical-memorandum and JPL reference data are US-Government public domain; only the published numbers are used.",
+      "license_rationale": "JPL Solar System Dynamics API output is US-Government public domain; only the published numbers are used.",
       "used_on": [
         "plan"
       ]

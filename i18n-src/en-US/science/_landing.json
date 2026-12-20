@@ -49,7 +49,7 @@
       "diagram_caption": "A porkchop. Each contour is constant ∆v; the lobe is when nature makes Mars cheap.",
       "paragraphs": [
         "Earth and Mars don't sit still. Earth races around the Sun every 365 days, Mars every 687. Their relative geometry repeats only every ~26 months — and most of those months, the planets are too far apart, on the wrong sides of the Sun, to reach cheaply. Mission design starts with a calendar, not a rocket.",
-        "The [porkchop plot](porkchop/what-is-a-porkchop) is how engineers see this. Departure date along [one axis](porkchop/departure-axis), [flight time](porkchop/tof-axis) along the other, ∆v as a [colour heatmap](porkchop/dv-heatmap). Cheap zones appear as a pair of lobes, a quick Type I and a longer Type II — the launch windows. Outside them: red, expensive, impossible-with-current-rockets. [Reading the contours](porkchop/contour-reading) is half the job of a flight dynamicist.",
+        "The [porkchop plot](porkchop/what-is-a-porkchop) is how engineers see this. Departure date along [one axis](porkchop/departure-axis), [flight time](porkchop/tof-axis) along the other, ∆v as a [colour heatmap](porkchop/dv-heatmap). Cheap zones appear, often as a pair of lobes, a quick Type I and a longer Type II — the launch windows. Outside them: red, expensive, impossible-with-current-rockets. [Reading the contours](porkchop/contour-reading) is half the job of a flight dynamicist.",
         "Two technical terms you'll see everywhere: [C3](propulsion/c3) is the launch energy your rocket needs to leave Earth's gravity well. [V∞](propulsion/v-infinity) (\"v-infinity\") is your speed relative to the destination at the moment you arrive. Both come straight out of the porkchop math."
       ]
     },

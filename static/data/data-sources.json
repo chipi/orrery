@@ -36,6 +36,66 @@
       ]
     },
     {
+      "id": "nasa-glenn-mars-handbook",
+      "name": "NASA Glenn · Earth-to-Mars mission opportunities handbook",
+      "catalog": "Burke L. M., Falck R. D. and McGuire M. L. 2010, Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities 2026 to 2045, NASA/TM-2010-216764 (NASA Glenn Research Center)",
+      "category": "planetary-model",
+      "description": "NASA's published porkchop plots for every Earth-to-Mars launch opportunity from 2026 to 2045, with each window's lowest launch energy (C3) and lowest arrival speed, for Type I and Type II transfers. /plan's References tab sets the 2026 and 2028 windows beside Orrery's own 3D solution at the same dates (they agree within 0.1 %), and the Physics Lab's porkchop card marks them. The 2035, 2037 and 2039 tables are left out: they do not match a direct transfer between their printed dates.",
+      "source_url": "https://ntrs.nasa.gov/citations/20100037210",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA technical-memorandum and JPL reference data are US-Government public domain; only the published numbers are used.",
+      "used_on": [
+        "plan",
+        "lab"
+      ]
+    },
+    {
+      "id": "jpl-sbdb-mission-design",
+      "name": "NASA JPL · Small-Body Mission Design",
+      "catalog": "NASA/JPL Solar System Dynamics, Small-Body Database Mission Design API (mode M: Earth-departure porkchop plots for an asteroid or comet)",
+      "category": "planetary-model",
+      "description": "JPL's own porkchop calculator for asteroids and comets. For Bennu, Ceres, Vesta and Psyche, /plan's References tab lists, per launch year, the transfers with the lowest launch energy and the lowest arrival speed that JPL's tool finds, beside Orrery's 3D solution at the same dates (they agree within about 1 %). One row (Bennu, 2027, lowest arrival speed) is not compared: no direct transfer between its dates matches it.",
+      "source_url": "https://ssd-api.jpl.nasa.gov/doc/mdesign.html",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA technical-memorandum and JPL reference data are US-Government public domain; only the published numbers are used.",
+      "used_on": [
+        "plan"
+      ]
+    },
+    {
+      "id": "ula-mission-booklets",
+      "name": "ULA · Atlas V mission overview booklets (Mars missions)",
+      "catalog": "United Launch Alliance, Atlas V mission overview booklets for Mars Science Laboratory (2011), MAVEN (2013), InSight (2018) and Mars 2020 (2020)",
+      "category": "planetary-model",
+      "description": "The launch energy (C3) each Mars mission was launched to, from the rocket maker's own mission booklets. /plan's References tab compares Orrery's 3D solution at each mission's launch and arrival dates with it: four flown direct transfers to Mars.",
+      "source_url": "https://www.ulalaunch.com/missions",
+      "license_short": "Facts-only",
+      "license_url": "https://www.ulalaunch.com/",
+      "license_rationale": "Only the published launch energies are used; the booklets themselves are not reproduced.",
+      "used_on": [
+        "plan",
+        "lab"
+      ]
+    },
+    {
+      "id": "izzo-2015-lambert",
+      "name": "Izzo · Revisiting Lambert's problem (2015)",
+      "catalog": "Izzo D. 2015, \"Revisiting Lambert's problem\", Celestial Mechanics and Dynamical Astronomy 121, 1–15 (doi:10.1007/s10569-014-9587-y)",
+      "category": "planetary-model",
+      "description": "The method Orrery's one Lambert solver follows: given two positions and the time between them, the orbit that joins them. It computes /plan's launch windows in 3D, the Physics Lab's porkchop and transfer formulas, and the coasting arcs /fly draws between real positions.",
+      "source_url": "https://doi.org/10.1007/s10569-014-9587-y",
+      "license_short": "Facts-only",
+      "license_url": "https://doi.org/10.1007/s10569-014-9587-y",
+      "license_rationale": "The published algorithm is implemented from the paper; no text or figures are reproduced.",
+      "used_on": [
+        "plan",
+        "lab",
+        "fly"
+      ]
+    },
+    {
       "id": "hyg-v41",
       "name": "HYG Database",
       "catalog": "HYG Database v4.1 (astronexus)",

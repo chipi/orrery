@@ -130,10 +130,10 @@
       "items": {
         "type": "array",
         "items": {
-          "type": "number"
+          "type": ["number", "null"]
         }
       },
-      "description": "2D grid of ∆v values, indexed [row][col]. row = TOF axis (height = steps[1]); col = departure axis (width = steps[0]). Values are in km/s; sentinel 28 is used for cells where Lambert returned no solution."
+      "description": "2D grid of ∆v values, indexed [row][col]. row = TOF axis (height = steps[1]); col = departure axis (width = steps[0]). Values are in km/s, unclamped; null where no transfer exists (RFC-043)."
     },
     "credit": {
       "type": "string",

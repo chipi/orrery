@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { computePorkchopGrid, DV_FAILED } from './lambert-grid';
+import { computePorkchopGrid, transferAngleDeg, typeBoundary } from './lambert-grid';
+import { DESTINATIONS } from './lambert-grid.constants';
 import type { LambertRequest } from './lambert-grid';
 
 const REQ: LambertRequest = {
@@ -45,18 +46,18 @@ describe('computePorkchopGrid', () => {
     }
   });
 
-  it('every cell is a finite ∆v in the canonical km/s range', () => {
+  it('every cell is a finite, positive ∆v in km/s (the solver finds every Earth→Mars transfer)', () => {
     const result = computePorkchopGrid(
       REQ,
       () => {},
       () => false,
     );
     if (!result) throw new Error('expected non-null result');
+    expect(result.failed).toBe(0);
     for (const row of result.grid) {
       for (const dv of row) {
         expect(Number.isFinite(dv)).toBe(true);
-        expect(dv).toBeGreaterThanOrEqual(3.2);
-        expect(dv).toBeLessThanOrEqual(DV_FAILED);
+        expect(dv).toBeGreaterThan(0);
       }
     }
   });
@@ -113,9 +114,9 @@ describe('computePorkchopGrid', () => {
     // Earth → Mars is ~5.6 km/s and typical low-energy launch windows
     // come out around 6–8 km/s with this simplified model.
     let min = Infinity;
-    for (const row of result.grid) for (const dv of row) if (dv < min) min = dv;
+    for (const row of result.grid) for (const dv of row) if (dv !== null && dv < min) min = dv;
     expect(min).toBeLessThan(10);
-    expect(min).toBeGreaterThan(3.2); // floor sentinel
+    expect(min).toBeGreaterThan(5.5); // no cell beats Hohmann's ~5.6 km/s
   });
 });
 
@@ -137,7 +138,7 @@ describe('computePorkchopGrid — multi-destination', () => {
     // Same grid for default-vs-explicit Mars (back-compat invariant).
     for (let j = 0; j < a.grid.length; j++) {
       for (let i = 0; i < a.grid[j].length; i++) {
-        expect(a.grid[j][i]).toBeCloseTo(b.grid[j][i], 9);
+        expect(a.grid[j][i]).toBe(b.grid[j][i]);
       }
     }
   });
@@ -181,12 +182,13 @@ describe('computePorkchopGrid — multi-destination', () => {
     let realCells = 0;
     for (const row of result.grid) {
       for (const dv of row) {
+        if (dv === null) continue;
         expect(Number.isFinite(dv)).toBe(true);
-        expect(dv).toBeGreaterThanOrEqual(3.2);
-        expect(dv).toBeLessThanOrEqual(DV_FAILED);
-        if (dv < DV_FAILED) realCells++;
+        expect(dv).toBeGreaterThan(0);
+        realCells++;
       }
     }
+    expect(realCells + result.failed).toBe(result.grid.length * result.grid[0].length);
     // Sanity: at least some cells converged (else the destination
     // is fully unreachable in the chosen window — wrong calibration).
     expect(realCells).toBeGreaterThan(0);
@@ -204,7 +206,45 @@ describe('computePorkchopGrid — multi-destination', () => {
       () => false,
     );
     if (!mars || !jupiter) throw new Error('expected non-null results');
-    const minOf = (g: number[][]) => g.reduce((m, r) => Math.min(m, ...r), Infinity);
+    const minOf = (g: (number | null)[][]) =>
+      g.reduce((m, r) => Math.min(m, ...r.filter((v) => v !== null)), Infinity);
     expect(minOf(jupiter.grid)).toBeGreaterThan(minOf(mars.grid));
+  });
+});
+
+describe('typeBoundary (RFC-043 §6.1, the 180° line)', () => {
+  const MARS = DESTINATIONS.mars;
+  const lines = typeBoundary(MARS, [0, 1460], [80, 520]);
+
+  it('every point is where the transfer passes 180°: under it a day earlier, over it a day later', () => {
+    // In 3D the two positions are never exactly opposite (Mars' orbit is tilted), so the angle
+    // steps across 180° by the tilt instead of touching it.
+    expect(lines.length).toBeGreaterThan(0);
+    for (const seg of lines)
+      for (const [dep, tof] of seg) {
+        const before = transferAngleDeg(dep, dep + tof - 1, MARS) - 180;
+        const after = transferAngleDeg(dep, dep + tof + 1, MARS) - 180;
+        expect(Math.sign(before)).toBe(-Math.sign(after));
+        expect(Math.abs(transferAngleDeg(dep, dep + tof, MARS) - 180)).toBeLessThan(2);
+      }
+  });
+
+  it('runs through both Mars windows of 2026–2029, where the published Type I and II optima sit either side', () => {
+    // NASA's 2026 Type I (Nov 14 → Aug 9 2027, 268 d) and Type II (Oct 31 → Aug 19 2027, 292 d).
+    const at = (dep: number) =>
+      lines.flat().reduce((b, p) => (Math.abs(p[0] - dep) < Math.abs(b[0] - dep) ? p : b));
+    const typeI = { dep: 317, tof: 268 };
+    const typeII = { dep: 303, tof: 292 };
+    expect(at(typeI.dep)[1]).toBeGreaterThan(typeI.tof);
+    expect(at(typeII.dep)[1]).toBeLessThan(typeII.tof);
+  });
+
+  it('a cell with no transfer is null, never a sentinel', () => {
+    const g = computePorkchopGrid(
+      REQ,
+      () => {},
+      () => false,
+    )!;
+    for (const row of g.grid) for (const dv of row) expect(dv === null || dv > 0).toBe(true);
   });
 });

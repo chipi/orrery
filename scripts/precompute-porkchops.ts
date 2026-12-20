@@ -170,8 +170,7 @@ async function precomputeOne(spec: DestinationSpec): Promise<string> {
   if (!result)
     throw new Error(`Lambert returned null for ${spec.id} — should be impossible at build time`);
 
-  const grid = result.grid.map((row) => row.map(quantise));
-  // The solver's own count: a cell clamped at DV_FAILED because it is expensive is not a failure.
+  const grid = result.grid.map((row) => row.map((dv) => (dv === null ? null : quantise(dv))));
   const failed = result.failed;
   const cells = grid.length * grid[0].length;
   const out = {
@@ -208,7 +207,7 @@ function precomputeGeoMoon(): string {
   const [depStart, depEnd] = MOON_DEP_RANGE_DAYS;
   const [tofStart, tofEnd] = MOON_TOF_RANGE_DAYS;
 
-  const grid: number[][] = new Array(h);
+  const grid: (number | null)[][] = new Array(h);
   let failed = 0;
   let dvMin = Infinity;
   let dvMax = -Infinity;
@@ -219,7 +218,7 @@ function precomputeGeoMoon(): string {
       const dep = depStart + (i / (w - 1)) * (depEnd - depStart);
       const t = geoTransferDv(dep, tof);
       const dv = quantise(t.total);
-      grid[j][i] = dv;
+      grid[j][i] = t.feasible ? dv : null;
       if (t.feasible) {
         if (dv < dvMin) dvMin = dv;
         if (dv > dvMax) dvMax = dv;
@@ -269,7 +268,7 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
   const [tofStart, tofEnd] = spec.tof_range_days;
   const [depStart, depEnd] = DEP_RANGE_DAYS;
 
-  const grid: number[][] = new Array(h);
+  const grid: (number | null)[][] = new Array(h);
   let failed = 0;
   let dvMin = Infinity;
   let dvMax = -Infinity;
@@ -281,7 +280,7 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
       const dep = depStart + (i / (w - 1)) * (depEnd - depStart);
       const t = interplanetaryMoonDv(dep, dep + tofDays, tofYr, host, moon);
       const dv = quantise(t.total);
-      grid[j][i] = dv;
+      grid[j][i] = t.feasible ? dv : null;
       if (t.feasible) {
         if (dv < dvMin) dvMin = dv;
         if (dv > dvMax) dvMax = dv;

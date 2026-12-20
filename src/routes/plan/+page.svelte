@@ -49,6 +49,29 @@
   import { createBitmapSlot } from '$lib/plan/bitmap-slot';
   import { PLAN_DESTINATION_GROUPS, PLAN_DESTINATION_IDS } from '$lib/plan/destinations';
   import { ROCKET_FLEET_ID } from '$lib/plan/rocket-handoff';
+  import PanelTabRow from '$lib/components/PanelTabRow.svelte';
+  import PlanReferences from '$lib/components/PlanReferences.svelte';
+  import {
+    formatDelta,
+    formatRefValue,
+    planReferences,
+    referenceRows,
+    type PlanReference,
+    type ReferenceGroupId,
+  } from '$lib/plan/references';
+  import { formatNumber } from '$lib/format';
+  import { referenceTitle } from '$lib/plan/reference-label';
+  import {
+    c3ColourRange,
+    c3Field,
+    chartBody,
+    chartTypeBoundary,
+    exactTransfer,
+    needsHorizons,
+  } from '$lib/plan/chart';
+  import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
+  import { getLocale } from '$lib/paraglide/runtime';
+  import type { LocaleCode } from '$lib/locale';
 
   // v0.8 (#312 / ADR-076 / RFC-026): /plan ships the full twelve-destination
   // set. Every destination now has a committed porkchop grid at
@@ -114,6 +137,26 @@
   });
   let progress = $state(0);
 
+  // ─── References, the C3 view, exact dates (RFC-043 §6.1) ────────
+  type PanelTab = 'window' | 'refs';
+  let panelTab = $state<PanelTab>('window');
+  /** What the chart is coloured by: the ∆v /plan budgets against the rocket, or the launch energy
+   *  C3 the published porkchops plot. Remembered per reader and carried in the URL (?view=c3). */
+  let view = $state<'dv' | 'c3'>('dv');
+  const VIEW_KEY = 'orrery.plan.view';
+  /** Whose numbers sit beside ours, in the chart's credit line (names are never translated). */
+  const CREDIT_NAME: Record<ReferenceGroupId, string> = {
+    handbook: 'NASA Glenn',
+    tool: 'JPL Small-Body Mission Design',
+    flown: 'ULA',
+  };
+  /** Pluto and the small bodies need the Horizons orbits before anything is computed for them. */
+  let horizonsReady = $state(false);
+  /** The picked reference row: its marker and callout on the chart. */
+  let pickedKey = $state<string | null>(null);
+  /** Dates off the grid (a reference row, a URL or a Lab link): the readout and Fly use them. */
+  let exact = $state<{ dep: number; tof: number; label: string | null } | null>(null);
+
   let canvas: HTMLCanvasElement | undefined = $state();
   let selected = $state<{ i: number; j: number } | null>(null);
   let hoverCell = $state<{ i: number; j: number } | null>(null);
@@ -142,7 +185,7 @@
    *  departure + moon-orbit-insertion split (not TLI/LOI), and the axes are the
    *  host planet's heliocentric departure/TOF (integer-scale, like any planet). */
   let isMoonMissionDestination = $derived(isMoonMissionDest(destinationId));
-  let grid: number[][] | null = $derived(activeGrid?.grid ?? null);
+  let grid: (number | null)[][] | null = $derived(activeGrid?.grid ?? null);
   let depDays: number[] = $derived.by(() => {
     if (!activeGrid) return [];
     const [w] = activeGrid.steps;
@@ -155,6 +198,35 @@
     const [a, b] = activeGrid.tof_range_days;
     return Array.from({ length: h }, (_, j) => a + (j / (h - 1)) * (b - a));
   });
+
+  /** The grid on screen belongs to the selected destination and its orbits are ready. */
+  let chartReady = $derived(
+    activeGrid !== null &&
+      activeGrid.destination === destinationId &&
+      (horizonsReady || !needsHorizons(destinationId)),
+  );
+  let refGroups = $derived(
+    chartReady && activeGrid
+      ? planReferences(destinationId, activeGrid.dep_range_days, activeGrid.tof_range_days)
+      : [],
+  );
+  let refRows = $derived(referenceRows(refGroups));
+  let pickedRef = $derived(refRows.find((r) => r.key === pickedKey) ?? null);
+  let hasC3View = $derived(chartBody(destinationId) !== null);
+  let boundary = $derived(
+    chartReady && activeGrid ? chartTypeBoundary(destinationId, activeGrid) : [],
+  );
+  let c3 = $derived(
+    view === 'c3' && hasC3View && chartReady && activeGrid
+      ? c3Field(destinationId, activeGrid)
+      : null,
+  );
+  let c3Range = $derived(c3 ? c3ColourRange(c3) : null);
+  /** The colour window and legend of what is on screen. */
+  let colourRange = $derived<[number, number] | null>(c3Range ?? DV_COLOR_RANGE);
+  let legend = $derived(dvLegend(colourRange?.[0], colourRange?.[1]));
+  let hasNoTransfer = $derived(!!grid && grid.some((row) => row.some((v) => v === null)));
+  const locale = $derived(getLocale() as LocaleCode);
 
   let isLandingAvailable = $derived(MISSION_TYPES.includes('LANDING'));
   let isFlybyAvailable = $derived(MISSION_TYPES.includes('FLYBY'));
@@ -286,6 +358,8 @@
     } else {
       pendingSelectedDeepLink = null;
     }
+    const viewParam = url.searchParams.get('view');
+    if (viewParam === 'c3' || viewParam === 'dv') view = viewParam;
     // Deep-link: ?rocket=<rockets.json id> pre-selects a launcher (the Lab's
     // real-rocket stat rows land here, FB3). Sticky like a manual pick; an
     // unknown id is ignored and auto-suggest proceeds as usual.
@@ -344,7 +418,11 @@
     //   1. selected (post-grid) → write resolved depDays[i]/arrDays[j]
     //   2. pendingSelectedDeepLink (pre-resolve)  → write its target
     //   3. fallback: copy whatever dep/tof the current URL carries
-    if (selected && depDays.length > 0 && arrDays.length > 0) {
+    if (view === 'c3') params.set('view', 'c3');
+    if (exact) {
+      params.set('dep', planCoord(exact.dep));
+      params.set('tof', planCoord(exact.tof));
+    } else if (selected && depDays.length > 0 && arrDays.length > 0) {
       params.set('dep', planCoord(depDays[selected.i]));
       params.set('tof', planCoord(arrDays[selected.j]));
     } else if (pendingSelectedDeepLink) {
@@ -399,6 +477,11 @@
         }
       }
       selected = { i: bestI, j: bestJ };
+      // Dates the URL rounds a cell to resolve to that cell; anything further off is exact.
+      const tol = isGeoDestination ? 0.005 : 0.5;
+      const offGrid = bestIDist > tol || bestJDist > tol;
+      const same = exact && exact.dep === target.dep && exact.tof === target.tof;
+      exact = offGrid ? (same ? exact : { dep: target.dep, tof: target.tof, label: null }) : null;
       pendingSelectedDeepLink = null;
       drawPlot();
     });
@@ -408,6 +491,8 @@
   // user can share their picked cell.
   $effect(() => {
     void selected;
+    void exact;
+    void view;
     untrack(() => pushFiltersToUrl());
   });
   $effect(() => {
@@ -443,7 +528,17 @@
     gridRD = loading();
     selected = null;
     pinned = null;
-    const result = await getPorkchopGrid(id);
+    exact = null;
+    pickedKey = null;
+    const [result] = await Promise.all([
+      getPorkchopGrid(id),
+      needsHorizons(id)
+        ? ensureHorizonsOrbits().then(
+            () => (horizonsReady = true),
+            () => {},
+          )
+        : null,
+    ]);
     if (myId !== loadId) return; // superseded by a newer load
     if (!result) {
       gridRD = rdError(new Error(`porkchop grid for '${id}' not found`));
@@ -467,15 +562,16 @@
   // Swaps only once the new bitmap exists — a redraw mid-rebuild never sees a closed one (#564).
   const heatBitmap = createBitmapSlot<ImageBitmap>();
 
-  async function buildHeatmapBitmap() {
-    if (!grid) return;
+  async function buildHeatmapBitmap(field: (number | null)[][], range: [number, number] | null) {
     const img = new ImageData(GRID_W, GRID_H);
     for (let j = 0; j < GRID_H; j++) {
-      const srcRow = grid[GRID_H - 1 - j];
+      const srcRow = field[GRID_H - 1 - j];
       for (let i = 0; i < GRID_W; i++) {
-        const dv = srcRow[i];
-        const [r, g, b] = dvToRGB(dv, DV_COLOR_RANGE?.[0], DV_COLOR_RANGE?.[1]);
+        const v = srcRow[i];
         const idx = (j * GRID_W + i) * 4;
+        // No transfer: transparent, so the hatch drawn under the heat map shows through.
+        if (v === null || !Number.isFinite(v)) continue;
+        const [r, g, b] = dvToRGB(v, range?.[0], range?.[1]);
         img.data[idx] = r;
         img.data[idx + 1] = g;
         img.data[idx + 2] = b;
@@ -483,6 +579,118 @@
       }
     }
     await heatBitmap.replace(() => createImageBitmap(img));
+  }
+
+  /** Canvas position of a departure day and time of flight, matched to the heat map's cells. */
+  function plotPoint(dep: number, tof: number, PW: number, PH: number): [number, number] {
+    const fi = ((dep - DEP_RANGE[0]) / (DEP_RANGE[1] - DEP_RANGE[0])) * (GRID_W - 1);
+    const fj = ((tof - TOF_RANGE[0]) / (TOF_RANGE[1] - TOF_RANGE[0])) * (GRID_H - 1);
+    return [ML + (fi + 0.5) * (PW / GRID_W), MT + (GRID_H - 1 - fj + 0.5) * (PH / GRID_H)];
+  }
+
+  /** Where the picked reference's callout sits, in the plot area's CSS pixels. */
+  let callout = $state<{ x: number; y: number; left: boolean } | null>(null);
+
+  function drawHatch(ctx: CanvasRenderingContext2D, PW: number, PH: number) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(ML, MT, PW, PH);
+    ctx.clip();
+    ctx.fillStyle = '#14141e';
+    ctx.fillRect(ML, MT, PW, PH);
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 2;
+    for (let d = -PH; d < PW; d += 8) {
+      ctx.beginPath();
+      ctx.moveTo(ML + d, MT + PH);
+      ctx.lineTo(ML + d + PH, MT);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /** The 180° line, dashed with a dark halo so it reads on blue and on red, and its Type labels. */
+  function drawTypeLine(ctx: CanvasRenderingContext2D, PW: number, PH: number) {
+    if (boundary.length === 0) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(ML, MT, PW, PH);
+    ctx.clip();
+    const pts = boundary.map((seg) => seg.map(([d, t]) => plotPoint(d, t, PW, PH)));
+    for (const [width, colour, dash] of [
+      [4, 'rgba(4,4,12,0.55)', []],
+      [1.5, 'rgba(255,255,255,0.85)', [5, 4]],
+    ] as const) {
+      ctx.lineWidth = width;
+      ctx.strokeStyle = colour;
+      ctx.setLineDash(dash as unknown as number[]);
+      for (const seg of pts) {
+        ctx.beginPath();
+        seg.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    // Label the longest segment once, at about a third of its length: Type II above, Type I below.
+    const longest = pts.reduce((a, b) => (b.length > a.length ? b : a));
+    const inside = longest.filter(
+      ([x, y]) => x > ML + 40 && x < ML + PW - 40 && y > MT + 30 && y < MT + PH - 30,
+    );
+    if (inside.length < 4) return;
+    const [x, y] = inside[Math.floor(inside.length / 3)];
+    const small = PW < 480;
+    ctx.font = `${small ? 10 : 11}px 'Space Mono', monospace`;
+    ctx.textBaseline = 'middle';
+    const chip = (text: string, cx: number, cy: number, alignRight: boolean) => {
+      const w = ctx.measureText(text).width + 12;
+      const h = small ? 18 : 20;
+      const left = Math.min(Math.max(alignRight ? cx - w : cx, ML + 2), ML + PW - w - 2);
+      const top = alignRight ? cy - h : cy;
+      ctx.fillStyle = 'rgba(4,4,12,0.85)';
+      ctx.fillRect(left, top, w, h);
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(left + 0.5, top + 0.5, w - 1, h - 1);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.textAlign = 'left';
+      ctx.fillText(text, left + 6, top + h / 2 + 0.5);
+    };
+    chip(m.plan_type_ii(), x - 6, y - 6, true);
+    chip(m.plan_type_i(), x + 6, y + 6, false);
+  }
+
+  /** A reference marker: a diamond for a published optimum, a triangle for a tool's, gold for flown. */
+  function drawMarker(ctx: CanvasRenderingContext2D, ref: PlanReference, x: number, y: number) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, 13, 0, Math.PI * 2);
+    ctx.strokeStyle = '#5070ff';
+    ctx.lineWidth = 2.5;
+    ctx.shadowColor = 'rgba(80,112,255,0.6)';
+    ctx.shadowBlur = 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    const s = 7;
+    ctx.beginPath();
+    if (ref.ref.kind === 'published-optimum') {
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s, y);
+      ctx.lineTo(x, y + s);
+      ctx.lineTo(x - s, y);
+    } else if (ref.ref.kind === 'tool-optimum') {
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s, y + s * 0.8);
+      ctx.lineTo(x - s, y + s * 0.8);
+    } else {
+      ctx.arc(x, y, s - 1, 0, Math.PI * 2);
+    }
+    ctx.closePath();
+    ctx.fillStyle = ref.ref.kind === 'flown' ? '#ffc850' : '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#04040c';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
   }
 
   function drawPlot() {
@@ -502,11 +710,13 @@
     const PH = cssH - MT - MB;
     if (PW <= 0 || PH <= 0) return;
 
+    if (hasNoTransfer) drawHatch(ctx, PW, PH);
     if (heatBitmap.current) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(heatBitmap.current, ML, MT, PW, PH);
     }
+    drawTypeLine(ctx, PW, PH);
 
     ctx.strokeStyle = 'rgba(255,255,255,0.2)';
     ctx.lineWidth = 1;
@@ -533,7 +743,32 @@
     if (pinned && (!selected || pinned.i !== selected.i || pinned.j !== selected.j)) {
       drawCellHighlight(pinned, '#ffc850', 2);
     }
-    if (selected) drawCellHighlight(selected, '#fff', 2);
+    if (exact) {
+      // Exact dates sit between cells: a ring with a cross, never the cell square.
+      const [ex, ey] = plotPoint(exact.dep, exact.tof, PW, PH);
+      ctx.save();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 8, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ex - 13, ey);
+      ctx.lineTo(ex - 4, ey);
+      ctx.moveTo(ex + 4, ey);
+      ctx.lineTo(ex + 13, ey);
+      ctx.moveTo(ex, ey - 13);
+      ctx.lineTo(ex, ey - 4);
+      ctx.moveTo(ex, ey + 4);
+      ctx.lineTo(ex, ey + 13);
+      ctx.stroke();
+      ctx.restore();
+    } else if (selected) drawCellHighlight(selected, '#fff', 2);
+    if (pickedRef?.onChart) {
+      const [rx, ry] = plotPoint(pickedRef.depDay, pickedRef.tofDays, PW, PH);
+      drawMarker(ctx, pickedRef, rx, ry);
+      callout = { x: rx, y: ry + canvas.offsetTop, left: rx > ML + PW * 0.55 };
+    } else callout = null;
 
     // Axes
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
@@ -598,7 +833,8 @@
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText(m.plan_plot_title({ dest: destinationLabel(destinationId).toUpperCase() }), ML, 6);
+    const titleDest = { dest: destinationLabel(destinationId).toUpperCase() };
+    ctx.fillText(c3 ? m.plan_plot_title_c3(titleDest) : m.plan_plot_title(titleDest), ML, 6);
   }
 
   // ─── Pointer hit-test → grid cell ────────────────────────────────
@@ -634,6 +870,7 @@
     const cell = cellFromCanvas(e.clientX, e.clientY);
     if (cell) {
       selected = cell;
+      exact = null;
       reportWindowSelect(cell.i);
       drawPlot();
     }
@@ -683,6 +920,7 @@
     e.preventDefault();
     if (mag) {
       selected = { i: mag.i, j: mag.j };
+      exact = null;
       reportWindowSelect(mag.i);
       mag = null;
       drawPlot();
@@ -694,14 +932,32 @@
   // orbit-insertion cost (per ADR-026 §Mission-type semantics).
   // FLYBY adds 0; LANDING adds the destination's dv_orbit_insertion.LANDING.
   type Readout = { dep: string; tof: number; arr: string; dv: number };
+  /** The picked dates: exact ones when set, else the selected cell's. */
+  let pickedDates = $derived.by(() => {
+    if (exact) return { dep: exact.dep, tof: exact.tof };
+    if (!selected || depDays.length === 0) return null;
+    return { dep: depDays[selected.i], tof: arrDays[selected.j] };
+  });
+  /** Launch energy and arrival speed at the picked dates (the heliocentric leg). */
+  let pickedLeg = $derived(
+    pickedDates && chartReady
+      ? exactTransfer(destinationId, pickedDates.dep, pickedDates.tof)
+      : null,
+  );
+  /** The picked dates have no transfer (a cell or exact dates the solver cannot join). */
+  let noTransfer = $derived.by(() => {
+    if (exact) return pickedLeg !== null && pickedLeg.dv === null;
+    return !!selected && !!grid && grid[selected.j][selected.i] === null;
+  });
   let readout: Readout | null = $derived.by(() => {
-    if (!selected || !grid) return null;
-    const cellDv = grid[selected.j][selected.i];
+    if (!pickedDates || !grid) return null;
+    const cellDv = exact ? (pickedLeg?.dv ?? null) : grid[selected!.j][selected!.i];
+    if (cellDv === null) return null;
     const insertionDv = DV_ORBIT_INSERTION[missionType] ?? 0;
     return {
-      dep: dayToLongDate(depDays[selected.i]),
-      tof: arrDays[selected.j],
-      arr: dayToLongDate(depDays[selected.i] + arrDays[selected.j]),
+      dep: dayToLongDate(pickedDates.dep),
+      tof: pickedDates.tof,
+      arr: dayToLongDate(pickedDates.dep + pickedDates.tof),
       dv: cellDv + insertionDv,
     };
   });
@@ -716,6 +972,7 @@
   let pinnedReadout: Readout | null = $derived.by(() => {
     if (!pinned || !grid) return null;
     const cellDv = grid[pinned.j][pinned.i];
+    if (cellDv === null) return null;
     const insertionDv = DV_ORBIT_INSERTION[missionType] ?? 0;
     return {
       dep: dayToLongDate(depDays[pinned.i]),
@@ -726,15 +983,12 @@
   });
 
   let compareDelta: { ddep: number; dtof: number; ddv: number } | null = $derived.by(() => {
-    if (!pinned || !selected || !grid) return null;
-    if (pinned.i === selected.i && pinned.j === selected.j) return null;
-    const insertionDv = DV_ORBIT_INSERTION[missionType] ?? 0;
-    const dvSel = grid[selected.j][selected.i] + insertionDv;
-    const dvPin = grid[pinned.j][pinned.i] + insertionDv;
+    if (!pinned || !pickedDates || !readout || !pinnedReadout) return null;
+    if (!exact && selected && pinned.i === selected.i && pinned.j === selected.j) return null;
     return {
-      ddep: depDays[selected.i] - depDays[pinned.i],
-      dtof: arrDays[selected.j] - arrDays[pinned.j],
-      ddv: dvSel - dvPin,
+      ddep: pickedDates.dep - depDays[pinned.i],
+      dtof: pickedDates.tof - arrDays[pinned.j],
+      ddv: readout.dv - pinnedReadout.dv,
     };
   });
 
@@ -765,8 +1019,8 @@
   /** For the geocentric Moon: the TLI/LOI breakdown of the selected cell,
    *  recomputed from the pure kernel (the grid only stores the total). ADR-085. */
   let geoSplit = $derived.by(() => {
-    if (!isGeoDestination || !selected) return null;
-    const t = geoTransferDv(depDays[selected.i], arrDays[selected.j]);
+    if (!isGeoDestination || !pickedDates) return null;
+    const t = geoTransferDv(pickedDates.dep, pickedDates.tof);
     return t.feasible ? t : null;
   });
 
@@ -775,11 +1029,11 @@
    *  grid stores only the total). depDays[i] = Earth-departure day, arrDays[j] =
    *  the heliocentric Earth→host TOF (days). */
   let moonSplit = $derived.by(() => {
-    if (!isMoonMissionDestination || !selected) return null;
+    if (!isMoonMissionDestination || !pickedDates) return null;
     const moon = MOONS.find((mn) => mn.id === destinationId);
     if (!moon) return null;
-    const depDay = depDays[selected.i];
-    const tofDays = arrDays[selected.j];
+    const depDay = pickedDates.dep;
+    const tofDays = pickedDates.tof;
     const t = interplanetaryMoonDv(
       depDay,
       depDay + tofDays,
@@ -799,19 +1053,64 @@
   }
 
   function flyMission() {
-    if (!viable || !readout || !selected) return;
-    // Pass destination + mission type + the selected cell's dep_day
-    // and tof so /fly can build the right outbound arc per ADR-026
-    // §FLY-button experience. Mars stays the default destination if
-    // omitted; dep/tof are required for non-Mars destinations.
+    if (!viable || !readout || !pickedDates) return;
+    goto(flyHref(pickedDates, selectedRocketId));
+  }
+
+  /** /fly for these dates, with the destination and mission type so /fly builds the right outbound
+   *  arc. Mars stays the default destination if omitted; dep/tof are required for other
+   *  destinations (ADR-026 §FLY-button experience). */
+  function flyHref(dates: { dep: number; tof: number }, rocketId: string | null): string {
     const params = new URLSearchParams();
     if (destinationId !== 'mars') params.set('dest', destinationId);
     params.set('type', missionType.toLowerCase());
     // The rocket the Δv budget was checked against (`viable`): /fly flies that launcher.
-    if (selectedRocketId) params.set('rocket', selectedRocketId);
-    params.set('dep', String(Math.round(depDays[selected.i])));
-    params.set('tof', String(Math.round(arrDays[selected.j])));
-    goto(localHref(`/fly?${params.toString()}`));
+    if (rocketId) params.set('rocket', rocketId);
+    params.set('dep', String(Math.round(dates.dep)));
+    params.set('tof', String(Math.round(dates.tof)));
+    return localHref(`/fly?${params.toString()}`);
+  }
+
+  // ─── Reference rows (the References tab) ─────────────────────────
+  function pickReference(row: PlanReference) {
+    pickedKey = pickedKey === row.key ? null : row.key;
+    drawPlot();
+  }
+  function useReference(row: PlanReference) {
+    exact = { dep: row.depDay, tof: row.tofDays, label: referenceTitle(row) };
+    selected = nearestCell(row.depDay, row.tofDays);
+    pickedKey = row.key;
+    panelTab = 'window';
+    reportWindowSelect(selected.i);
+    drawPlot();
+  }
+  function flyReference(row: PlanReference) {
+    useReference(row);
+    const t = exactTransfer(destinationId, row.depDay, row.tofDays);
+    if (t.dv === null) return;
+    const dv = t.dv + (DV_ORBIT_INSERTION[missionType] ?? 0);
+    const rocketId = userPickedRocket ? selectedRocketId : suggestRocket(rocketList, dv);
+    goto(flyHref({ dep: row.depDay, tof: row.tofDays }, rocketId));
+  }
+  function nearestCell(dep: number, tof: number): { i: number; j: number } {
+    const fi = ((dep - DEP_RANGE[0]) / (DEP_RANGE[1] - DEP_RANGE[0])) * (GRID_W - 1);
+    const fj = ((tof - TOF_RANGE[0]) / (TOF_RANGE[1] - TOF_RANGE[0])) * (GRID_H - 1);
+    return {
+      i: Math.min(GRID_W - 1, Math.max(0, Math.round(fi))),
+      j: Math.min(GRID_H - 1, Math.max(0, Math.round(fj))),
+    };
+  }
+  function snapToGrid() {
+    exact = null;
+    drawPlot();
+  }
+  function setView(v: 'dv' | 'c3') {
+    view = v;
+    try {
+      localStorage.setItem(VIEW_KEY, v);
+    } catch {
+      // Private mode or blocked storage: the URL still carries the view.
+    }
   }
 
   // ─── Magnifier render (separate canvas overlay) ──────────────────
@@ -845,7 +1144,8 @@
         const j = mag.j - dy; // Flip so dy positive = visually up
         if (i < 0 || i >= GRID_W || j < 0 || j >= GRID_H) continue;
         const dv = grid[j][i];
-        ctx.fillStyle = dvToCss(dv, DV_COLOR_RANGE?.[0], DV_COLOR_RANGE?.[1]);
+        ctx.fillStyle =
+          dv === null ? '#14141e' : dvToCss(dv, DV_COLOR_RANGE?.[0], DV_COLOR_RANGE?.[1]);
         ctx.fillRect(
           (dx + halfWindow) * cellSize,
           (dy + halfWindow) * cellSize,
@@ -878,7 +1178,11 @@
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(0,0,0,0.85)';
     ctx.shadowBlur = 4;
-    ctx.fillText(m.mp_flight_unit_kms({ value: dv.toFixed(1) }), MAG_RADIUS, sz - 10);
+    ctx.fillText(
+      dv === null ? '—' : m.mp_flight_unit_kms({ value: dv.toFixed(1) }),
+      MAG_RADIUS,
+      sz - 10,
+    );
   }
 
   $effect(() => {
@@ -888,9 +1192,16 @@
   // Rebuild the heatmap bitmap whenever the active grid swaps.
   // Reading `activeGrid` here makes the effect react to destination changes.
   $effect(() => {
-    if (activeGrid) {
-      void buildHeatmapBitmap().then(() => drawPlot());
-    }
+    const field = c3 ?? grid;
+    const range = colourRange;
+    if (field) void buildHeatmapBitmap(field, range).then(() => drawPlot());
+  });
+  // The overlays (180° line, picked reference) arrive after the grid: redraw when they change.
+  $effect(() => {
+    void boundary;
+    void pickedRef;
+    void exact;
+    untrack(() => drawPlot());
   });
 
   // Re-load the grid whenever destinationId changes (post-mount + on
@@ -906,6 +1217,13 @@
   });
 
   onMount(() => {
+    if (!page.url.searchParams.has('view')) {
+      try {
+        if (localStorage.getItem(VIEW_KEY) === 'c3') view = 'c3';
+      } catch {
+        // Storage unavailable: ∆v stays the default.
+      }
+    }
     applyUrlFilters(page.url);
     // Pre-warm fleet hero overrides for the rocket-photo reference shot.
     void loadHeroOverrides('fleet');
@@ -987,6 +1305,48 @@
         </Chip>
       </ChipGroup>
     </div>
+    <div class="chart-bar" data-testid="plan-chart-bar">
+      {#if hasC3View}
+        <div class="view-switch" role="radiogroup" aria-label={m.plan_colour_by()}>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={view === 'dv'}
+            data-testid="plan-view-dv"
+            onclick={() => setView('dv')}>{m.plan_view_dv()}</button
+          >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={view === 'c3'}
+            data-testid="plan-view-c3"
+            onclick={() => setView('c3')}>{m.plan_view_c3()}</button
+          >
+        </div>
+      {/if}
+      <div class="chart-legend">
+        <!-- a3-keep: data colour (the heat map's own ramp, src/lib/porkchop.ts) -->
+        <span class="legend-ramp" aria-hidden="true" style="background: {legend.gradient}"></span>
+        <span class="legend-text" dir="ltr">{legend.ticks[0]}–{legend.ticks.at(-1)}</span>
+        <span class="legend-text">{c3 ? m.plan_legend_c3() : m.plan_legend_dv()}</span>
+        {#if hasNoTransfer}
+          <span class="legend-hatch" aria-hidden="true"></span>
+          <span class="legend-text">{m.plan_legend_no_transfer()}</span>
+        {/if}
+      </div>
+      <p class="chart-credit" data-testid="plan-credit">
+        {m.plan_credit_orbits()}
+        <a href={localHref('/credits#src-data-catalogues')}>NASA JPL</a>
+        {#if refGroups.length}
+          <span aria-hidden="true">·</span>
+          {m.plan_credit_references()}
+          {#each refGroups as g, k (g.id)}
+            {#if k > 0}<span aria-hidden="true">·</span>{/if}
+            <a href={localHref('/credits#src-data-catalogues')}>{CREDIT_NAME[g.id]}</a>
+          {/each}
+        {/if}
+      </p>
+    </div>
     <canvas
       class="porkchop"
       data-audio-stage="porkchop-plot"
@@ -1008,6 +1368,33 @@
          on (hover: none) devices via CSS. -->
     {#if !mag}
       <p class="touch-hint" aria-hidden="true">{m.plan_touch_hint()}</p>
+    {/if}
+
+    {#if callout && pickedRef}
+      {@const c = pickedRef.compared[0]}
+      <div
+        class="ref-callout"
+        class:left={callout.left}
+        style:left="{callout.x}px"
+        style:top="{callout.y}px"
+        role="status"
+        data-testid="plan-ref-callout"
+      >
+        <span class="callout-title">{referenceTitle(pickedRef)}</span>
+        {#if c}
+          <span class="callout-value" dir="ltr"
+            >{c.quantity === 'c3' ? 'C3' : 'v∞'}
+            {formatRefValue(c.theirs, locale)} · {m.plan_refs_col_orrery()}
+            {formatRefValue(c.ours, locale)} ({formatDelta(c.deltaPct, locale)})</span
+          >
+        {/if}
+        <button
+          type="button"
+          class="callout-close"
+          aria-label={m.plan_refs_close()}
+          onclick={() => pickReference(pickedRef!)}>×</button
+        >
+      </div>
     {/if}
 
     {#if mag}
@@ -1065,260 +1452,329 @@
       {/if}
       <span class="sheet-caret" aria-hidden="true">{sheetOpen ? '▾' : '▴'}</span>
     </button>
-    <!-- Educational primer. Collapsible <details> so the porkchop is
+    <PanelTabRow
+      tabs={[
+        { id: 'window', label: m.plan_tab_window(), testid: 'plan-tab-window' },
+        {
+          id: 'refs',
+          label: `${m.plan_tab_references()} · ${refRows.length}`,
+          testid: 'plan-tab-refs',
+        },
+      ]}
+      bind:active={panelTab}
+      rowClass="plan-tabs"
+      buttonClass="plan-tab"
+      idPrefix="plan"
+    />
+    <div
+      id="plan-tabpanel"
+      class="plan-tabpanel"
+      role="tabpanel"
+      aria-labelledby="plan-tab-{panelTab}"
+    >
+      {#if panelTab === 'refs'}
+        <div class="refs-panel">
+          <PlanReferences
+            groups={refGroups}
+            dest={destinationLabel(destinationId)}
+            {locale}
+            {pickedKey}
+            onPick={pickReference}
+            onUse={useReference}
+            onFly={flyReference}
+            onShowMars={() => setDestination('mars')}
+          />
+        </div>
+      {:else}
+        <!-- Educational primer. Collapsible <details> so the porkchop is
          interpretable on first paint (open by default) but auto-folds
          on cell-selection to free vertical space for rocket + mission
          details. User can manually expand at any time. -->
-    <details class="explainer" bind:open={explainerOpen}>
-      <summary>
-        <span class="explainer-title">{m.plan_explainer_title()}</span>
-      </summary>
-      <p class="explainer-intro">
-        {m.plan_explainer_intro()}<ScienceChip
-          tab="porkchop"
-          section="what-is-a-porkchop"
-          label={m.chip_label_what_is_a_porkchop()}
-        />
-      </p>
-      <dl class="explainer-list">
-        <dt>
-          {m.plan_explainer_x_axis()}<ScienceChip
-            tab="porkchop"
-            section="departure-axis"
-            label={m.chip_label_departure_axis()}
-          />
-        </dt>
-        <dd>{m.plan_explainer_x_desc()}</dd>
-        <dt>
-          {m.plan_explainer_y_axis()}<ScienceChip
-            tab="porkchop"
-            section="tof-axis"
-            label={m.chip_label_tof_axis()}
-          />
-        </dt>
-        <dd>
-          {TOF_AXIS_UNIT === 'years' ? m.plan_explainer_y_desc_years() : m.plan_explainer_y_desc()}
-        </dd>
-        <dt>
-          {m.plan_explainer_color()}<ScienceChip
-            tab="porkchop"
-            section="dv-heatmap"
-            label={m.chip_label_dv_heatmap()}
-          /><ScienceChip tab="porkchop" section="contour-reading" />
-        </dt>
-        <dd>
-          {m.plan_explainer_color_desc()}
-          <!-- a3-keep: data colour (the porkchop heat map's own ramp, src/lib/porkchop.ts) -->
-          <div class="color-bar" aria-hidden="true" style="background: {dvKey.gradient}"></div>
-          <div class="color-bar-labels" aria-hidden="true">
-            {#each dvKey.ticks as tick, i (i)}
-              <span
-                >{i === dvKey.ticks.length - 1 ? m.mp_flight_unit_kms({ value: tick }) : tick}</span
-              >
-            {/each}
-          </div>
-        </dd>
-        <dt>
-          {m.plan_explainer_how_to()}<ScienceChip tab="porkchop" section="viability" />
-        </dt>
-        <dd>{m.plan_explainer_how_to_desc()}</dd>
-      </dl>
-    </details>
-    <hr class="panel-divider" aria-hidden="true" />
+        <details class="explainer" bind:open={explainerOpen}>
+          <summary>
+            <span class="explainer-title">{m.plan_explainer_title()}</span>
+          </summary>
+          <p class="explainer-intro">
+            {m.plan_explainer_intro()}<ScienceChip
+              tab="porkchop"
+              section="what-is-a-porkchop"
+              label={m.chip_label_what_is_a_porkchop()}
+            />
+          </p>
+          <dl class="explainer-list">
+            <dt>
+              {m.plan_explainer_x_axis()}<ScienceChip
+                tab="porkchop"
+                section="departure-axis"
+                label={m.chip_label_departure_axis()}
+              />
+            </dt>
+            <dd>{m.plan_explainer_x_desc()}</dd>
+            <dt>
+              {m.plan_explainer_y_axis()}<ScienceChip
+                tab="porkchop"
+                section="tof-axis"
+                label={m.chip_label_tof_axis()}
+              />
+            </dt>
+            <dd>
+              {TOF_AXIS_UNIT === 'years'
+                ? m.plan_explainer_y_desc_years()
+                : m.plan_explainer_y_desc()}
+            </dd>
+            <dt>
+              {m.plan_explainer_color()}<ScienceChip
+                tab="porkchop"
+                section="dv-heatmap"
+                label={m.chip_label_dv_heatmap()}
+              /><ScienceChip tab="porkchop" section="contour-reading" />
+            </dt>
+            <dd>
+              {m.plan_explainer_color_desc()}
+              <!-- a3-keep: data colour (the porkchop heat map's own ramp, src/lib/porkchop.ts) -->
+              <div class="color-bar" aria-hidden="true" style="background: {dvKey.gradient}"></div>
+              <div class="color-bar-labels" aria-hidden="true">
+                {#each dvKey.ticks as tick, i (i)}
+                  <span
+                    >{i === dvKey.ticks.length - 1
+                      ? m.mp_flight_unit_kms({ value: tick })
+                      : tick}</span
+                  >
+                {/each}
+              </div>
+            </dd>
+            {#if boundary.length > 0}
+              <dt>{m.plan_type_ii()} / {m.plan_type_i()}</dt>
+              <dd>{m.plan_explainer_ridge()}</dd>
+            {/if}
+            <dt>
+              {m.plan_explainer_how_to()}<ScienceChip tab="porkchop" section="viability" />
+            </dt>
+            <dd>{m.plan_explainer_how_to_desc()}</dd>
+          </dl>
+        </details>
+        <hr class="panel-divider" aria-hidden="true" />
 
-    {#if !readout}
-      <div class="empty">
-        <div class="empty-title">{m.plan_empty_title()}</div>
-        <p class="empty-hint">{m.plan_empty_hint_desktop()}</p>
-        <p class="empty-hint">{m.plan_empty_hint_mobile()}</p>
-      </div>
-    {:else}
-      <!-- Readout 4-up grid (J.5): DEP / ARR / TRANSIT / ∆V REQUIRED
+        {#if !readout}
+          <div class="empty">
+            {#if noTransfer}
+              <p class="empty-hint" data-testid="plan-no-transfer">{m.plan_no_transfer()}</p>
+            {/if}
+            <div class="empty-title">{m.plan_empty_title()}</div>
+            <p class="empty-hint">{m.plan_empty_hint_desktop()}</p>
+            <p class="empty-hint">{m.plan_empty_hint_mobile()}</p>
+          </div>
+        {:else}
+          <!-- Readout 4-up grid (J.5): DEP / ARR / TRANSIT / ∆V REQUIRED
            in a 2×2 layout so the panel doesn't spill below the
            viewport on small screens — keeps FLY MISSION button in
            reach without scroll once a vehicle's selected. -->
-      <div class="readout-grid">
-        <div class="cell">
-          <span class="label">{m.plan_label_departure()}</span>
-          <span class="value">{readout.dep}</span>
-        </div>
-        <div class="cell">
-          <span class="label">{m.plan_label_arrival()}</span>
-          <span class="value">{readout.arr}</span>
-        </div>
-        <div class="cell">
-          <span class="label">{m.plan_label_transit()}</span>
-          <span class="value">{m.plan_transit_days({ count: readout.tof.toFixed(0) })}</span>
-        </div>
-        <div class="cell strong">
-          <span class="label">{m.plan_label_dv_required()}</span>
-          <span class="value">
-            {m.mp_flight_unit_kms({ value: readout.dv.toFixed(2) })}<WhyPopover
-              title={m.why_dv_required_title()}
-              body={m.why_dv_required_body()}
-              tab="propulsion"
-              section="dv-budget"
-            />
-          </span>
-          {#if isGeoDestination}
-            <span class="label geo-caveat">
-              {m.plan_dv_from_leo()}{#if geoSplit}
-                · TLI {geoSplit.tli.toFixed(2)} + LOI {geoSplit.loi.toFixed(2)}{/if}
-            </span>
-          {:else if isMoonMissionDestination}
-            <span class="label geo-caveat">
-              {m.plan_dv_multileg()}{#if moonSplit}
-                · {m.plan_moon_split({
-                  dep: moonSplit.departure.toFixed(1),
-                  moi: moonSplit.moi.toFixed(1),
-                })}{/if}
-            </span>
+          {#if exact}
+            <div class="exact-banner" data-testid="plan-exact">
+              <span class="exact-title"
+                >{exact.label
+                  ? m.plan_exact_banner({ label: exact.label })
+                  : m.plan_exact_banner_url()}</span
+              >
+              <span class="exact-note">{m.plan_exact_note()}</span>
+              <button type="button" class="exact-snap" onclick={snapToGrid}
+                >{m.plan_exact_snap()}</button
+              >
+            </div>
           {/if}
-        </div>
-      </div>
-
-      <!-- Mission Sandbox (C.7): pin a cell, then click another to see
-           the deltas. The pin draws as a gold ring on the canvas. -->
-      <div class="sandbox" data-testid="plan-sandbox">
-        {#if pinned && pinnedReadout}
-          <div class="sandbox-pinned">
-            <span class="sandbox-eyebrow">{m.plan_sandbox_pinned()}</span>
-            <span class="sandbox-pin-summary">
-              {pinnedReadout.dep} · {m.plan_transit_days({
-                count: pinnedReadout.tof.toFixed(0),
-              })} · {m.mp_flight_unit_kms({ value: pinnedReadout.dv.toFixed(2) })}
-            </span>
-            <Chip kind="action" quiet onclick={clearPin}>{m.plan_sandbox_clear()}</Chip>
+          <div class="readout-grid">
+            <div class="cell">
+              <span class="label">{m.plan_label_departure()}</span>
+              <span class="value">{readout.dep}</span>
+            </div>
+            <div class="cell">
+              <span class="label">{m.plan_label_arrival()}</span>
+              <span class="value">{readout.arr}</span>
+            </div>
+            <div class="cell">
+              <span class="label">{m.plan_label_transit()}</span>
+              <span class="value">{m.plan_transit_days({ count: readout.tof.toFixed(0) })}</span>
+            </div>
+            <div class="cell strong">
+              <span class="label">{m.plan_label_dv_required()}</span>
+              <span class="value">
+                {m.mp_flight_unit_kms({ value: readout.dv.toFixed(2) })}<WhyPopover
+                  title={m.why_dv_required_title()}
+                  body={m.why_dv_required_body()}
+                  tab="propulsion"
+                  section="dv-budget"
+                />
+              </span>
+              {#if isGeoDestination}
+                <span class="label geo-caveat">
+                  {m.plan_dv_from_leo()}{#if geoSplit}
+                    · TLI {geoSplit.tli.toFixed(2)} + LOI {geoSplit.loi.toFixed(2)}{/if}
+                </span>
+              {:else if isMoonMissionDestination}
+                <span class="label geo-caveat">
+                  {m.plan_dv_multileg()}{#if moonSplit}
+                    · {m.plan_moon_split({
+                      dep: moonSplit.departure.toFixed(1),
+                      moi: moonSplit.moi.toFixed(1),
+                    })}{/if}
+                </span>
+              {/if}
+            </div>
           </div>
-          {#if compareDelta}
-            <dl class="sandbox-compare" data-testid="plan-sandbox-compare">
-              <div class="sandbox-row">
-                <dt>{m.plan_sandbox_d_dep()}</dt>
-                <dd>{m.plan_sandbox_days({ value: signed(compareDelta.ddep) })}</dd>
-              </div>
-              <div class="sandbox-row">
-                <dt>{m.plan_sandbox_d_tof()}</dt>
-                <dd>{m.plan_sandbox_days({ value: signed(compareDelta.dtof) })}</dd>
-              </div>
-              <div class="sandbox-row strong" class:cheaper={compareDelta.ddv < 0}>
-                <dt>{m.plan_sandbox_d_dv()}</dt>
-                <dd>
-                  {m.plan_sandbox_kms({ value: signed(compareDelta.ddv, 2) })}
-                  <span class="sandbox-tag">
-                    {compareDelta.ddv < 0
-                      ? m.plan_sandbox_cheaper()
-                      : compareDelta.ddv > 0
-                        ? m.plan_sandbox_costlier()
-                        : ''}
-                  </span>
-                </dd>
-              </div>
-            </dl>
-          {/if}
-        {:else}
-          <Chip kind="action" data-testid="plan-sandbox-pin" onclick={pinSelectedCell}>
-            {m.plan_sandbox_pin_button()}
-          </Chip>
-          <p class="sandbox-hint">{m.plan_sandbox_pin_hint()}</p>
-        {/if}
-      </div>
 
-      <div class="divider"></div>
-
-      <label class="vehicle">
-        <span class="label">{m.plan_label_vehicle()}</span>
-        <select
-          bind:value={selectedRocketId}
-          onchange={() => {
-            userPickedRocket = true;
-          }}
-        >
-          {#each rocketList as r (r.id)}
-            <option value={r.id}>
-              {r.name ?? r.id} — {m.mp_flight_unit_kms({
-                value: r.delta_v_capability_km_s.toFixed(1),
+          {#if pickedLeg?.c3 != null && pickedLeg.vInfArr != null}
+            <p class="readout-leg" dir="ltr" data-testid="plan-readout-c3">
+              {m.plan_readout_c3({
+                c3: formatNumber(pickedLeg.c3, locale, 2),
+                vinf: formatNumber(pickedLeg.vInfArr, locale, 2),
               })}
-            </option>
-          {/each}
-        </select>
-      </label>
+            </p>
+          {/if}
 
-      {#if selectedRocket}
-        <!-- Rocket reference photo (Wikimedia Commons, fetched at build).
+          <!-- Mission Sandbox (C.7): pin a cell, then click another to see
+           the deltas. The pin draws as a gold ring on the canvas. -->
+          <div class="sandbox" data-testid="plan-sandbox">
+            {#if pinned && pinnedReadout}
+              <div class="sandbox-pinned">
+                <span class="sandbox-eyebrow">{m.plan_sandbox_pinned()}</span>
+                <span class="sandbox-pin-summary">
+                  {pinnedReadout.dep} · {m.plan_transit_days({
+                    count: pinnedReadout.tof.toFixed(0),
+                  })} · {m.mp_flight_unit_kms({ value: pinnedReadout.dv.toFixed(2) })}
+                </span>
+                <Chip kind="action" quiet onclick={clearPin}>{m.plan_sandbox_clear()}</Chip>
+              </div>
+              {#if compareDelta}
+                <dl class="sandbox-compare" data-testid="plan-sandbox-compare">
+                  <div class="sandbox-row">
+                    <dt>{m.plan_sandbox_d_dep()}</dt>
+                    <dd>{m.plan_sandbox_days({ value: signed(compareDelta.ddep) })}</dd>
+                  </div>
+                  <div class="sandbox-row">
+                    <dt>{m.plan_sandbox_d_tof()}</dt>
+                    <dd>{m.plan_sandbox_days({ value: signed(compareDelta.dtof) })}</dd>
+                  </div>
+                  <div class="sandbox-row strong" class:cheaper={compareDelta.ddv < 0}>
+                    <dt>{m.plan_sandbox_d_dv()}</dt>
+                    <dd>
+                      {m.plan_sandbox_kms({ value: signed(compareDelta.ddv, 2) })}
+                      <span class="sandbox-tag">
+                        {compareDelta.ddv < 0
+                          ? m.plan_sandbox_cheaper()
+                          : compareDelta.ddv > 0
+                            ? m.plan_sandbox_costlier()
+                            : ''}
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+              {/if}
+            {:else}
+              <Chip kind="action" data-testid="plan-sandbox-pin" onclick={pinSelectedCell}>
+                {m.plan_sandbox_pin_button()}
+              </Chip>
+              <p class="sandbox-hint">{m.plan_sandbox_pin_hint()}</p>
+            {/if}
+          </div>
+
+          <div class="divider"></div>
+
+          <label class="vehicle">
+            <span class="label">{m.plan_label_vehicle()}</span>
+            <select
+              bind:value={selectedRocketId}
+              onchange={() => {
+                userPickedRocket = true;
+              }}
+            >
+              {#each rocketList as r (r.id)}
+                <option value={r.id}>
+                  {r.name ?? r.id} — {m.mp_flight_unit_kms({
+                    value: r.delta_v_capability_km_s.toFixed(1),
+                  })}
+                </option>
+              {/each}
+            </select>
+          </label>
+
+          {#if selectedRocket}
+            <!-- Rocket reference photo (Wikimedia Commons, fetched at build).
              {#key} forces a re-mount on rocket change so a previous
              onerror's display:none doesn't persist into the next
              rocket selection. -->
-        {#key selectedRocket.id}
-          {@const fleetId = ROCKET_FLEET_ID[selectedRocket.id] ?? selectedRocket.id}
-          <figure class="rocket-photo">
-            <img
-              src={pickHero('fleet', fleetId)}
-              style:object-position={heroPositionFor(pickHero('fleet', fleetId))}
-              alt={m.plan_rocket_photo_alt({ name: selectedRocket.name ?? selectedRocket.id })}
-              loading="lazy"
-              onerror={(e) => {
-                const fig = (e.currentTarget as HTMLImageElement).closest('figure');
-                if (fig) fig.style.display = 'none';
-              }}
-              decoding="async"
-            />
-          </figure>
-        {/key}
+            {#key selectedRocket.id}
+              {@const fleetId = ROCKET_FLEET_ID[selectedRocket.id] ?? selectedRocket.id}
+              <figure class="rocket-photo">
+                <img
+                  src={pickHero('fleet', fleetId)}
+                  style:object-position={heroPositionFor(pickHero('fleet', fleetId))}
+                  alt={m.plan_rocket_photo_alt({ name: selectedRocket.name ?? selectedRocket.id })}
+                  loading="lazy"
+                  onerror={(e) => {
+                    const fig = (e.currentTarget as HTMLImageElement).closest('figure');
+                    if (fig) fig.style.display = 'none';
+                  }}
+                  decoding="async"
+                />
+              </figure>
+            {/key}
 
-        {#if selectedRocket.launch_site}
-          <div class="row launch-site">
-            <span class="label">{m.fly_launch_dossier_site()}</span>
-            <span class="value">{selectedRocket.launch_site}</span>
-          </div>
-        {/if}
+            {#if selectedRocket.launch_site}
+              <div class="row launch-site">
+                <span class="label">{m.fly_launch_dossier_site()}</span>
+                <span class="value">{selectedRocket.launch_site}</span>
+              </div>
+            {/if}
 
-        {#if ROCKET_FLEET_ID[selectedRocket.id]}
-          <!-- Single in-app link to the fleet detail panel — that's
+            {#if ROCKET_FLEET_ID[selectedRocket.id]}
+              <!-- Single in-app link to the fleet detail panel — that's
                where the agency / spec-sheet / deep-dive links live
                (tiered intro/core/deep). Every rocket /plan surfaces
                now has a fleet entry; the prior external-link fallback
                row was removed once starship / pslv-xl / long-march-3b
                were backfilled into fleet/launcher/. -->
-          <div class="rocket-links">
-            <a
-              class="rocket-link fleet-link"
-              href={localHref(`/fleet?id=${ROCKET_FLEET_ID[selectedRocket.id]}`)}
-            >
-              {m.plan_view_in_fleet({ label: selectedRocket.name ?? selectedRocket.id })} →
-            </a>
-          </div>
-        {/if}
-
-        <div class="row">
-          <span class="label">{m.plan_label_vehicle_dv()}</span>
-          <span class="value">{m.mp_flight_unit_kms({ value: dvBudget.toFixed(2) })}</span>
-        </div>
-
-        <div class="budget" class:viable class:deficit={!viable}>
-          <div
-            class="budget-fill"
-            style:width="{Math.min(100, (readout.dv / Math.max(dvBudget, readout.dv)) * 100)}%"
-          ></div>
-          <div class="budget-label">
-            {#if viable}
-              {m.plan_budget_margin({ value: (dvBudget - readout.dv).toFixed(2) })}
-            {:else}
-              {m.plan_budget_deficit({ value: dvDeficit.toFixed(2) })}
+              <div class="rocket-links">
+                <a
+                  class="rocket-link fleet-link"
+                  href={localHref(`/fleet?id=${ROCKET_FLEET_ID[selectedRocket.id]}`)}
+                >
+                  {m.plan_view_in_fleet({ label: selectedRocket.name ?? selectedRocket.id })} →
+                </a>
+              </div>
             {/if}
-          </div>
-        </div>
-      {/if}
 
-      {#if (GRAVITY_ASSIST_CAVEAT_DESTINATIONS as readonly string[]).includes(destinationId)}
-        <p class="gravity-caveat">{m.plan_gravity_assist_caveat()}</p>
-      {/if}
-      <!-- The one chip (UXD-014, plan L30/L31): the same action chip and trajectory-arc glyph as
+            <div class="row">
+              <span class="label">{m.plan_label_vehicle_dv()}</span>
+              <span class="value">{m.mp_flight_unit_kms({ value: dvBudget.toFixed(2) })}</span>
+            </div>
+
+            <div class="budget" class:viable class:deficit={!viable}>
+              <div
+                class="budget-fill"
+                style:width="{Math.min(100, (readout.dv / Math.max(dvBudget, readout.dv)) * 100)}%"
+              ></div>
+              <div class="budget-label">
+                {#if viable}
+                  {m.plan_budget_margin({ value: (dvBudget - readout.dv).toFixed(2) })}
+                {:else}
+                  {m.plan_budget_deficit({ value: dvDeficit.toFixed(2) })}
+                {/if}
+              </div>
+            </div>
+          {/if}
+
+          {#if (GRAVITY_ASSIST_CAVEAT_DESTINATIONS as readonly string[]).includes(destinationId)}
+            <p class="gravity-caveat">{m.plan_gravity_assist_caveat()}</p>
+          {/if}
+          <!-- The one chip (UXD-014, plan L30/L31): the same action chip and trajectory-arc glyph as
            the mission panel's Fly. Full width in the summary column. -->
-      <Chip kind="action" class="plan-fly" disabled={!viable} onclick={flyMission}>
-        {#snippet icon()}<TrajectoryArrowIcon />{/snippet}
-        {m.plan_fly_button()}
-      </Chip>
-    {/if}
+          <Chip kind="action" class="plan-fly" disabled={!viable} onclick={flyMission}>
+            {#snippet icon()}<TrajectoryArrowIcon />{/snippet}
+            {m.plan_fly_button()}
+          </Chip>
+        {/if}
+      {/if}
+    </div>
   </aside>
 </div>
 
@@ -1421,6 +1877,194 @@
     :global([data-science-lens='on']) .porkchop {
       margin-top: 60px;
     }
+  }
+  /* ─── Chart bar: colour switch, legend, credit (RFC-043 §6.1) ─── */
+  .chart-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 6px 14px;
+    flex: 0 0 auto;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    color: var(--color-text-label);
+  }
+  .view-switch {
+    display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .view-switch button {
+    min-width: 44px;
+    min-height: 30px;
+    padding: 2px 12px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--color-text-label);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .view-switch button[aria-checked='true'] {
+    color: #fff;
+    background: rgba(80, 112, 255, 0.22);
+    box-shadow: inset 0 0 0 1px var(--color-accent, #5070ff);
+  }
+  .view-switch button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  @media (pointer: coarse) {
+    .view-switch button {
+      min-height: 44px;
+    }
+  }
+  .chart-legend {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-ramp {
+    width: 96px;
+    height: 8px;
+    border-radius: 1px;
+  }
+  .legend-hatch {
+    width: 14px;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, #14141e 0 3px, rgba(255, 255, 255, 0.3) 3px 4px);
+  }
+  .chart-credit {
+    margin: 0 0 0 auto;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+  }
+  .chart-credit span {
+    margin: 0 0.4em;
+  }
+  .chart-credit a {
+    color: var(--color-state);
+    text-underline-offset: 3px;
+  }
+
+  /* ─── The picked reference's callout ─── */
+  .ref-callout {
+    position: absolute;
+    z-index: 4;
+    transform: translate(20px, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: min(320px, 70vw);
+    padding: 8px 34px 8px 10px;
+    background: rgba(4, 4, 12, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: auto;
+  }
+  .ref-callout.left {
+    transform: translate(calc(-100% - 20px), -50%);
+  }
+  .callout-title {
+    color: #fff;
+  }
+  .callout-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    color: var(--color-text-label);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .callout-close:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+
+  /* ─── Window / References tabs ─── */
+  .right-panel :global(.plan-tabs) {
+    display: flex;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .right-panel :global(.plan-tab) {
+    flex: 1 1 0;
+    min-height: 40px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-label);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .right-panel :global(.plan-tab.active) {
+    color: #fff;
+    background: rgba(80, 112, 255, 0.18);
+    box-shadow: inset 0 -2px 0 var(--color-accent, #5070ff);
+  }
+  .right-panel :global(.plan-tab:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  /* The tab panel lays its children out as the panel's own, so the phone sheet's rules reach them. */
+  .plan-tabpanel {
+    display: contents;
+  }
+
+  .exact-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    background: rgba(255, 200, 80, 0.08);
+    border: 1px solid rgba(255, 200, 80, 0.45);
+    border-radius: 4px;
+  }
+  .exact-title {
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    color: var(--color-gold, #ffc850);
+  }
+  .exact-note {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-dim, rgba(255, 255, 255, 0.72));
+  }
+  .exact-snap {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 4px 12px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    color: var(--color-text);
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .exact-snap:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .readout-leg {
+    margin: -4px 0 0;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    color: var(--color-text-label);
   }
   .load-banner {
     position: absolute;
@@ -1661,8 +2305,14 @@
     .right-panel.collapsed {
       overflow: hidden;
     }
-    .right-panel.collapsed > :not(.sheet-handle):not(.budget):not(:global(.plan-fly)) {
+    .right-panel.collapsed
+      > :not(.sheet-handle):not(.budget):not(.plan-tabpanel):not(:global(.plan-fly)),
+    .right-panel.collapsed > :global(.plan-tabs),
+    .right-panel.collapsed .plan-tabpanel > :not(.budget):not(:global(.plan-fly)) {
       display: none;
+    }
+    .plan-tabpanel > :global(*) {
+      flex-shrink: 0;
     }
     .sheet-handle {
       display: grid;

@@ -36,8 +36,8 @@ export interface PorkchopGrid {
   /** The kernel's Lambert solver that computed it (RFC-043). */
   solver?: 'izzo';
   /** 2D grid of ∆v values, [row][col]. Row = TOF axis, col = dep axis.
-   *  Values in km/s; sentinel 28 marks no-solution cells. */
-  grid: number[][];
+   *  Values in km/s, unclamped; null where no transfer exists (RFC-043). */
+  grid: (number | null)[][];
   /** Provenance + how the grid was computed. */
   credit: string;
 }

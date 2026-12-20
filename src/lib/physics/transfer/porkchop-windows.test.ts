@@ -64,7 +64,7 @@ function bestDepartureNear(
   let best = { day: NaN, dv: Infinity };
   res.grid.forEach((row) =>
     row.forEach((dv, i) => {
-      if (dv < best.dv) best = { day: res.depDays[i]!, dv };
+      if (dv !== null && dv < best.dv) best = { day: res.depDays[i]!, dv };
     }),
   );
   return best;

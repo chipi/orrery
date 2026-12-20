@@ -24,9 +24,8 @@ import {
 
 const AU_PER_YR_TO_KMS = 4.7404;
 
-/** Sentinel ∆v for cells where Lambert returned no solution. Clamps
- * into the deep-red end of the colour scale so failed cells render
- * as visually unreachable. */
+/** Sentinel total ∆v the geocentric and moon-mission models give an infeasible transfer, beside
+ * their `feasible: false`. The baked grids store such a cell as null (RFC-043). */
 export const DV_FAILED = 28;
 
 export interface LambertRequest {
@@ -49,13 +48,14 @@ export interface LambertProgress {
 
 export interface LambertGrid {
   id: number;
-  /** 2D grid of ∆v values, indexed [row][col]. row = TOF axis, col = departure axis. */
-  grid: number[][];
+  /** 2D grid of ∆v values (km/s, unclamped), indexed [row][col]. row = TOF axis, col = departure
+   *  axis. Null where no transfer exists. */
+  grid: (number | null)[][];
   /** Departure days (size = steps[0]). */
   depDays: number[];
   /** Time-of-flight days (size = steps[1]). */
   arrDays: number[];
-  /** Cells with no transfer (stored as DV_FAILED in `grid`, apart from expensive cells clamped there). */
+  /** Cells with no transfer (null in `grid`). */
   failed: number;
 }
 
@@ -88,7 +88,7 @@ export function computePorkchopGrid(
     arrDays[j] = tofStart + (j / (h - 1)) * (tofEnd - tofStart);
   }
 
-  const grid: number[][] = new Array(h);
+  const grid: (number | null)[][] = new Array(h);
   let failed = 0;
   for (let j = 0; j < h; j++) {
     if (shouldCancel()) return null;
@@ -99,9 +99,9 @@ export function computePorkchopGrid(
     for (let i = 0; i < w; i++) {
       const depDay = depDays[i];
       const arrDay = depDay + tofDay;
-      const v = vInfPair(depDay, arrDay, destination);
-      if (!v) failed++;
-      grid[j][i] = v ? Math.max(3.2, Math.min(v.dep + v.arr, DV_FAILED)) : DV_FAILED;
+      const dv = transferDv(depDay, arrDay, destination);
+      if (dv === null) failed++;
+      grid[j][i] = dv;
     }
 
     if (j % 10 === 0 || j === h - 1) {
@@ -140,6 +140,14 @@ export function vInfPair(
     dep: Math.hypot(s.v1.x - vE.x, s.v1.y - vE.y, s.v1.z - vE.z) * AU_PER_YR_TO_KMS,
     arr: Math.hypot(s.v2.x - vD.x, s.v2.y - vD.y, s.v2.z - vD.z) * AU_PER_YR_TO_KMS,
   };
+}
+
+/** A porkchop cell's ∆v (km/s): departure plus arrival |v∞|, the quantity /plan colours and budgets
+ * against the rocket (before the destination's orbit-insertion cost). Null when no transfer exists.
+ * The baked grids and /plan's exact-date readout both come from here. */
+export function transferDv(depDay: number, arrDay: number, destination: HelioBody): number | null {
+  const v = vInfPair(depDay, arrDay, destination);
+  return v ? v.dep + v.arr : null;
 }
 
 /** Prograde angle (deg, 0–360) the transfer sweeps around the Sun from Earth at departure to the
@@ -201,4 +209,60 @@ export function computePorkchopFields(
     angleDeg.push(angRow);
   }
   return { depDays, tofDays, c3, vInfArr, angleDeg };
+}
+
+/** The Type I / Type II boundary on a porkchop chart: where the transfer angle is 180°, as polylines
+ * of [departure day, time of flight in days]. In 3D the transfer plane is undefined at 180°, so the
+ * chart's ridge of expensive cells runs along this line. `columns` departure samples, `rows` time
+ * samples to find each crossing, then bisection to 0.01 day. */
+export function typeBoundary(
+  destination: HelioBody,
+  depRange: [number, number],
+  tofRange: [number, number],
+  columns = 160,
+  rows = 120,
+): [number, number][][] {
+  const angle = (dep: number, tof: number) => transferAngleDeg(dep, dep + tof, destination) - 180;
+  const maxJump = (tofRange[1] - tofRange[0]) / 8;
+  const done: [number, number][][] = [];
+  let open: [number, number][][] = [];
+  for (let i = 0; i < columns; i++) {
+    const dep = depRange[0] + (i / (columns - 1)) * (depRange[1] - depRange[0]);
+    const hits: number[] = [];
+    let t0 = tofRange[0];
+    let f0 = angle(dep, t0);
+    for (let j = 1; j < rows; j++) {
+      const t1 = tofRange[0] + (j / (rows - 1)) * (tofRange[1] - tofRange[0]);
+      const f1 = angle(dep, t1);
+      // A sign change through 180°, not the wrap from 360° to 0°.
+      if (f0 * f1 <= 0 && Math.abs(f1 - f0) < 180) {
+        let lo = t0;
+        let hi = t1;
+        let flo = f0;
+        while (hi - lo > 0.01) {
+          const mid = (lo + hi) / 2;
+          const fm = angle(dep, mid);
+          if (flo * fm <= 0) hi = mid;
+          else {
+            lo = mid;
+            flo = fm;
+          }
+        }
+        hits.push((lo + hi) / 2);
+      }
+      t0 = t1;
+      f0 = f1;
+    }
+    const next: [number, number][][] = [];
+    for (const tof of hits) {
+      const k = open.findIndex((seg) => Math.abs(seg[seg.length - 1][1] - tof) < maxJump);
+      const seg = k >= 0 ? open.splice(k, 1)[0] : [];
+      seg.push([dep, tof]);
+      next.push(seg);
+    }
+    done.push(...open);
+    open = next;
+  }
+  done.push(...open);
+  return done.filter((seg) => seg.length > 1);
 }

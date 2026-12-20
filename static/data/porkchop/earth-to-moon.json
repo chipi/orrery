@@ -23,6 +23,8 @@
     3.8429,
     4.2483
   ],
+  "model": "ecliptic-plane",
+  "solver": "izzo",
   "grid": [
     [
       4.0516,
@@ -11425,5 +11427,5 @@
       4.0975
     ]
   ],
-  "credit": "Computed at build time via the geocentric Lambert model (src/lib/physics/transfer/lambert-geocentric.ts, ADR-085). Earth→Moon: 100% cells feasible (0 of 11200 below the parabolic floor). Full [3, 14 d] TOF band — low-branch Lambert to the ~5 d minimum-energy ceiling, high branch (α → 2π − α) for the slow/phasing transfers above it. ∆v = TLI (µ_Earth LEO departure) + LOI (patched-conic, µ_Moon). Moon ephemeris: src/lib/physics/ephemeris/moon.ts (Schlyter/Brown analytic). Representative two-body estimate — validated against Apollo TLI ~3.05–3.15 / LOI ~0.8–0.9 km/s."
+  "credit": "Computed at build time via the geocentric Lambert model (src/lib/physics/transfer/lambert-geocentric.ts, ADR-085), solved by the kernel's Lambert solver (Izzo 2015, RFC-043) in the ecliptic plane. Earth→Moon: 0 of 11200 cells have no transfer. Full [3, 14 d] TOF band, the fast and the slow (phasing) transfers on one solution curve. ∆v = TLI (µ_Earth LEO departure) + LOI (patched-conic, µ_Moon). Moon ephemeris: src/lib/physics/ephemeris/moon.ts (Schlyter/Brown analytic). Representative two-body estimate — validated against Apollo TLI ~3.05–3.15 / LOI ~0.8–0.9 km/s."
 }

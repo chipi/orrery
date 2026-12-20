@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "Ziel: ein 100-km-Suborbitalflug (die Kármán-Linie)",
   lab_assume_target_tli: "Ziel: Translunarinjection aus einer 200-km-Parkbahn",
   lab_assume_target_venus: "Ziel: Venus",
+  lab_assume_three_d: "In 3D: Die realen Bahnneigungen der Erde und des Ziels, aus den Bahnelementen des JPL und den Umlaufbahnen von Horizons",
   lab_assume_transit_altitude: "Höhe bei Meridiandurchgang (Refraktion vernachlässigt)",
   lab_assume_twilight: "Bürgerliche Dämmerung: Sonne 6° unter dem Horizont (Modelleinstellung); Beobachter auf 0° Länge; keine atmosphärische Refraktion",
   lab_assume_two_dof_entry: "2-D-Auftriebseintritt (Höhe, Geschwindigkeit, Flugbahnwinkel), exponentielle Atmosphäre, Rollgesetz mit konstantem g",

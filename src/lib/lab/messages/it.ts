@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "Obiettivo: un salto suborbitale di 100 km (la linea di Kármán)",
   lab_assume_target_tli: "Obiettivo: iniezione translunar da un'orbita di parcheggio a 200 km",
   lab_assume_target_venus: "Obiettivo: Venere",
+  lab_assume_three_d: "In 3D: inclinazioni orbitali reali della Terra e della destinazione, dagli elementi orbitali del JPL e dalle orbite di Horizons",
   lab_assume_transit_altitude: "Altezza al transito meridiano (rifrazione non considerata)",
   lab_assume_twilight: "Crepuscolo civile: Sole 6° sotto l'orizzonte (impostazione del modello); osservatore a longitudine 0°; nessuna rifrazione atmosferica",
   lab_assume_two_dof_entry: "Rientro in portanza 2-D (quota, velocità, angolo di traiettoria), atmosfera esponenziale, legge di rollio a g costante",

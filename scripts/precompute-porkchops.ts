@@ -17,11 +17,7 @@
 
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import {
-  computePorkchopGrid,
-  DV_FAILED,
-  type LambertRequest,
-} from '../src/lib/physics/transfer/lambert-grid';
+import { computePorkchopGrid, type LambertRequest } from '../src/lib/physics/transfer/lambert-grid';
 import {
   DESTINATIONS as DEST_ELEMENTS,
   type DestinationId,
@@ -175,14 +171,9 @@ async function precomputeOne(spec: DestinationSpec): Promise<string> {
     throw new Error(`Lambert returned null for ${spec.id} — should be impossible at build time`);
 
   const grid = result.grid.map((row) => row.map(quantise));
-  let failed = 0;
-  for (const row of grid) {
-    for (const cell of row) {
-      if (cell >= DV_FAILED - 1e-6) failed++;
-    }
-  }
+  // The solver's own count: a cell clamped at DV_FAILED because it is expensive is not a failure.
+  const failed = result.failed;
   const cells = grid.length * grid[0].length;
-  const convPct = Math.round((100 * (cells - failed)) / cells);
   const out = {
     destination: spec.id,
     dep_range_days: DEP_RANGE_DAYS,
@@ -191,8 +182,10 @@ async function precomputeOne(spec: DestinationSpec): Promise<string> {
     mission_types: spec.mission_types,
     dv_orbit_insertion: spec.dv_orbit_insertion,
     tof_axis_unit: spec.tof_axis_unit,
+    model: '3d',
+    solver: 'izzo',
     grid,
-    credit: `Computed at build time via Lambert solver (src/lib/lambert.ts). ${spec.id}: ${convPct}% cells converged (${failed} of ${cells} marked no-solution). Ephemerides: static/data/planets.json and static/data/small-bodies.json (Ceres, Pluto). dv_orbit_insertion approximated from public agency technical reports.`,
+    credit: `Computed at build time by the kernel's 3D Lambert solver (Izzo 2015; src/lib/physics/transfer/lambert.ts, RFC-043) between JPL positions: planets from JPL's approximate Keplerian elements, Pluto and the small bodies from JPL Horizons orbits. ${spec.id}: ${failed} of ${cells} cells have no transfer. dv_orbit_insertion approximated from public agency technical reports.`,
   };
   return JSON.stringify(out, null, 2) + '\n';
 }
@@ -236,7 +229,6 @@ function precomputeGeoMoon(): string {
     }
   }
   const cells = w * h;
-  const convPct = Math.round((100 * (cells - failed)) / cells);
   // A touch of headroom so the cheapest cells aren't pinned to the darkest stop.
   const colorRange: [number, number] = [quantise(dvMin - 0.1), quantise(dvMax + 0.1)];
 
@@ -251,8 +243,10 @@ function precomputeGeoMoon(): string {
     dv_orbit_insertion: { LANDING: 0 } as Partial<Record<MissionType, number>>,
     tof_axis_unit: 'days' as const,
     dv_color_range: colorRange,
+    model: 'ecliptic-plane',
+    solver: 'izzo',
     grid,
-    credit: `Computed at build time via the geocentric Lambert model (src/lib/physics/transfer/lambert-geocentric.ts, ADR-085). Earth→Moon: ${convPct}% cells feasible (${failed} of ${cells} below the parabolic floor). Full [3, 14 d] TOF band — low-branch Lambert to the ~5 d minimum-energy ceiling, high branch (α → 2π − α) for the slow/phasing transfers above it. ∆v = TLI (µ_Earth LEO departure) + LOI (patched-conic, µ_Moon). Moon ephemeris: src/lib/physics/ephemeris/moon.ts (Schlyter/Brown analytic). Representative two-body estimate — validated against Apollo TLI ~3.05–3.15 / LOI ~0.8–0.9 km/s.`,
+    credit: `Computed at build time via the geocentric Lambert model (src/lib/physics/transfer/lambert-geocentric.ts, ADR-085), solved by the kernel's Lambert solver (Izzo 2015, RFC-043) in the ecliptic plane. Earth→Moon: ${failed} of ${cells} cells have no transfer. Full [3, 14 d] TOF band, the fast and the slow (phasing) transfers on one solution curve. ∆v = TLI (µ_Earth LEO departure) + LOI (patched-conic, µ_Moon). Moon ephemeris: src/lib/physics/ephemeris/moon.ts (Schlyter/Brown analytic). Representative two-body estimate — validated against Apollo TLI ~3.05–3.15 / LOI ~0.8–0.9 km/s.`,
   };
   return JSON.stringify(out, null, 2) + '\n';
 }
@@ -297,7 +291,6 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
     }
   }
   const cells = w * h;
-  const convPct = Math.round((100 * (cells - failed)) / cells);
   const colorRange: [number, number] = [quantise(dvMin - 0.2), quantise(dvMax + 0.2)];
 
   const out = {
@@ -311,8 +304,10 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
     dv_orbit_insertion: { LANDING: 0 } as Partial<Record<MissionType, number>>,
     tof_axis_unit: spec.tof_axis_unit,
     dv_color_range: colorRange,
+    model: '3d',
+    solver: 'izzo',
     grid,
-    credit: `Computed at build time via the multi-leg patched-conic model (src/lib/moon-transfer.ts, ADR-086). Earth→${moon.host}→${moon.id}: ${convPct}% cells feasible. ∆v = heliocentric Earth→${moon.host} departure + ${moon.id}-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate — the honest direct-capture upper bound; real missions use gravity-assist tours to reduce the moon leg.`,
+    credit: `Computed at build time via the multi-leg patched-conic model (src/lib/moon-transfer.ts, ADR-086): the Earth→${moon.host} leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg assuming arrival along ${moon.id}'s orbit (#681). Earth→${moon.host}→${moon.id}: ${failed} of ${cells} cells have no transfer. ∆v = heliocentric Earth→${moon.host} departure + ${moon.id}-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate — the honest direct-capture upper bound; real missions use gravity-assist tours to reduce the moon leg.`,
   };
   return JSON.stringify(out, null, 2) + '\n';
 }

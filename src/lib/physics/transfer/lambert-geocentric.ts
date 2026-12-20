@@ -66,8 +66,7 @@ export function geoTransferDv(depDay: number, tofDay: number): GeoTransfer {
     MU_EARTH,
     { pole: { x: 0, y: 0, z: 1 } },
   );
-  // RFC-043 step 1: hyperbolic transfers stay infeasible until step 4 (decision 14).
-  if (!res || res.a < 0) return INFEASIBLE;
+  if (!res) return INFEASIBLE;
 
   // TLI — both speeds geocentric. The transfer is ≥99.9% tangential at LEO
   // (perigee of the 180° arc), so the scalar departure ∆v is exact to 2nd order.

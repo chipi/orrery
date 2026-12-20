@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "目標：100 km の準軌道ホップ（カーマン線）",
   lab_assume_target_tli: "目標：200 km の待機軌道からの月遷移軌道投入",
   lab_assume_target_venus: "目標: 金星",
+  lab_assume_three_d: "3Dでは、JPLの軌道要素とHorizonsの軌道に基づく、地球と目的地の実際の軌道傾斜を使用",
   lab_assume_transit_altitude: "子午線通過時の高度（大気差は無視）",
   lab_assume_twilight: "常用薄明：太陽は地平線の6°下（モデル設定）。観測者は経度0°。大気差なし",
   lab_assume_two_dof_entry: "2次元揚力進入（高度・速度・飛行経路角）、指数関数大気、一定gバンク則",

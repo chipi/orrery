@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "Fisica, dai principi fondamentali",
   "landing_card_lab_desc": "Un quaderno interattivo: forza, peso, spinta, l'equazione del razzo — ogni regola che puoi vedere in azione, fino a lanciare un razzo.",
   "lab_assume_coplanar": "Orbite coplanari",
+  "lab_assume_three_d": "In 3D: inclinazioni orbitali reali della Terra e della destinazione, dagli elementi orbitali del JPL e dalle orbite di Horizons",
   "lab_axis_altitude": "Altitudine",
   "lab_axis_radius": "Distanza dal centro",
   "lab_body_primary": "Corpo centrale",

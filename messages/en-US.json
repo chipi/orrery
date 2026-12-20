@@ -905,6 +905,7 @@
   "lab_assume_constant_isp": "Constant specific impulse",
   "lab_assume_constant_thrust": "Constant-thrust vertical braking burn",
   "lab_assume_coplanar": "Coplanar orbits",
+  "lab_assume_three_d": "In 3D: Earth's and the destination's real orbital tilts, from JPL's orbital elements and Horizons orbits",
   "lab_assume_flat_ground": "Flat ground",
   "lab_assume_from_planet_orbit": "Δv from the departure planet's solar orbit (excludes launch + escape)",
   "lab_assume_ideal_no_losses": "Ideal — no gravity or drag losses",

@@ -13,7 +13,7 @@
  */
 
 import { lambert } from './lambert';
-import { bodyHelioVelXY, bodyHelioXY, type HelioBody } from './helio-state';
+import { bodyHelio, bodyHelioVel, type HelioBody } from './helio-state';
 import {
   DESTINATIONS,
   EARTH_ORBIT,
@@ -55,6 +55,8 @@ export interface LambertGrid {
   depDays: number[];
   /** Time-of-flight days (size = steps[1]). */
   arrDays: number[];
+  /** Cells with no transfer (stored as DV_FAILED in `grid`, apart from expensive cells clamped there). */
+  failed: number;
 }
 
 /**
@@ -87,6 +89,7 @@ export function computePorkchopGrid(
   }
 
   const grid: number[][] = new Array(h);
+  let failed = 0;
   for (let j = 0; j < h; j++) {
     if (shouldCancel()) return null;
 
@@ -96,7 +99,9 @@ export function computePorkchopGrid(
     for (let i = 0; i < w; i++) {
       const depDay = depDays[i];
       const arrDay = depDay + tofDay;
-      grid[j][i] = computeDv(depDay, arrDay, destination);
+      const v = vInfPair(depDay, arrDay, destination);
+      if (!v) failed++;
+      grid[j][i] = v ? Math.max(3.2, Math.min(v.dep + v.arr, DV_FAILED)) : DV_FAILED;
     }
 
     if (j % 10 === 0 || j === h - 1) {
@@ -105,7 +110,7 @@ export function computePorkchopGrid(
   }
 
   if (shouldCancel()) return null;
-  return { grid, depDays, arrDays };
+  return { grid, depDays, arrDays, failed };
 }
 
 /** |v∞| at departure and at arrival (km/s) for an Earth → destination transfer, each the VECTOR
@@ -121,40 +126,33 @@ export function vInfPair(
   // Grid days count from 2026-01-01; the elements are at J2000.
   const t1 = depDay + HELIO_GRID_EPOCH_SIM_DAY;
   const t2 = arrDay + HELIO_GRID_EPOCH_SIM_DAY;
-  const [x1, y1] = bodyHelioXY(t1, EARTH_ORBIT);
-  const [x2, y2] = bodyHelioXY(t2, destination);
+  // In 3D (RFC-043): the transfer leaves Earth's orbital plane for the destination's, and pays for it.
   const s = lambert(
-    { x: x1, y: y1, z: 0 },
-    { x: x2, y: y2, z: 0 },
+    bodyHelio(t1, EARTH_ORBIT),
+    bodyHelio(t2, destination),
     (arrDay - depDay) / 365.25,
     MU_SUN,
   );
-  // RFC-043 step 1: a cell the old elliptic solver could not solve stays failed until step 4
-  // switches hyperbolic transfers on (decision 14).
-  if (!s || s.a < 0) return null;
-  const vE = bodyHelioVelXY(t1, EARTH_ORBIT);
-  const vD = bodyHelioVelXY(t2, destination);
+  if (!s) return null;
+  const vE = bodyHelioVel(t1, EARTH_ORBIT);
+  const vD = bodyHelioVel(t2, destination);
   return {
-    dep: Math.hypot(s.v1.x - vE[0], s.v1.y - vE[1]) * AU_PER_YR_TO_KMS,
-    arr: Math.hypot(s.v2.x - vD[0], s.v2.y - vD[1]) * AU_PER_YR_TO_KMS,
+    dep: Math.hypot(s.v1.x - vE.x, s.v1.y - vE.y, s.v1.z - vE.z) * AU_PER_YR_TO_KMS,
+    arr: Math.hypot(s.v2.x - vD.x, s.v2.y - vD.y, s.v2.z - vD.z) * AU_PER_YR_TO_KMS,
   };
-}
-
-/** Sum of the two |v∞| (km/s), clamped to the colour scale; DV_FAILED when there is no solution.
- * The /explore porkchop shades this. */
-function computeDv(depDay: number, arrDay: number, destination: HelioBody): number {
-  const v = vInfPair(depDay, arrDay, destination);
-  if (!v) return DV_FAILED;
-  return Math.max(3.2, Math.min(v.dep + v.arr, DV_FAILED));
 }
 
 /** Prograde angle (deg, 0–360) the transfer sweeps around the Sun from Earth at departure to the
  * destination at arrival. Under 180 is a Type I transfer, over 180 a Type II. */
 export function transferAngleDeg(depDay: number, arrDay: number, destination: HelioBody): number {
-  const r1 = bodyHelioXY(depDay + HELIO_GRID_EPOCH_SIM_DAY, EARTH_ORBIT);
-  const r2 = bodyHelioXY(arrDay + HELIO_GRID_EPOCH_SIM_DAY, destination);
-  const a = (Math.atan2(r2[1], r2[0]) - Math.atan2(r1[1], r1[0])) * (180 / Math.PI);
-  return ((a % 360) + 360) % 360;
+  const r1 = bodyHelio(depDay + HELIO_GRID_EPOCH_SIM_DAY, EARTH_ORBIT);
+  const r2 = bodyHelio(arrDay + HELIO_GRID_EPOCH_SIM_DAY, destination);
+  const cos =
+    (r1.x * r2.x + r1.y * r2.y + r1.z * r2.z) /
+    (Math.hypot(r1.x, r1.y, r1.z) * Math.hypot(r2.x, r2.y, r2.z));
+  const a = (Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI;
+  // Prograde: past 180° the transfer plane's pole r1 × r2 points south of the ecliptic.
+  return r1.x * r2.y - r1.y * r2.x >= 0 ? a : 360 - a;
 }
 
 export interface PorkchopFields {

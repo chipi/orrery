@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "Doel: een suborbitale sprong van 100 km (de Kármán-lijn)",
   lab_assume_target_tli: "Doel: trans-lunaire injectie vanuit een 200 km parkeerorbiet",
   lab_assume_target_venus: "Doel: Venus",
+  lab_assume_three_d: "In 3D: de echte baanhellingen van de Aarde en van de bestemming, op basis van de baanelementen van JPL en de banen uit Horizons",
   lab_assume_transit_altitude: "Hoogte bij meridiaandoorgang (refractie genegeerd)",
   lab_assume_twilight: "Burgerlijke schemering: Zon 6° onder de horizon (modelinstelling); waarnemer op lengtegraad 0°; geen atmosferische refractie",
   lab_assume_two_dof_entry: "2D-lift-intrede (hoogte, snelheid, baanhoek), exponentiële atmosfeer, bankwet met constante g",

@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "제1원리에서 출발하는 물리학",
   "landing_card_lab_desc": "직접 다뤄보는 노트북: 힘, 무게, 추력, 로켓 방정식 — 각 원리가 작동하는 모습을 직접 볼 수 있으며, 마지막에는 로켓을 발사하기까지 이어집니다.",
   "lab_assume_coplanar": "동일 평면 궤도",
+  "lab_assume_three_d": "3차원 계산: 지구와 목적지 행성의 실제 궤도 경사각을 JPL의 궤도 요소와 Horizons 궤도 자료에서 가져옴",
   "lab_axis_altitude": "고도",
   "lab_axis_radius": "중심으로부터의 거리",
   "lab_body_primary": "주천체",

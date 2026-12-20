@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "从第一性原理出发的物理学",
   "landing_card_lab_desc": "一本动手实践的笔记：力、重量、推力、火箭方程——每条规则你都能亲眼看到其运作，逐步搭建直至发射一枚火箭。",
   "lab_assume_coplanar": "共面轨道",
+  "lab_assume_three_d": "三维计算：采用地球和目的地的真实轨道倾角，数据来自 JPL 轨道根数与 Horizons 轨道",
   "lab_axis_altitude": "高度",
   "lab_axis_radius": "到中心的距离",
   "lab_body_primary": "中心天体",

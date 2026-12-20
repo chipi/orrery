@@ -452,13 +452,13 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       status: { ok: true },
       assumptions: [
         'lab.assume.lambert-two-body',
-        'lab.assume.coplanar',
+        'lab.assume.three-d',
         'lab.assume.patched-conic',
       ],
       figure: {
         kind: 'porkchop',
         provenance: { fidelity: 'computed', module: 'transfer/lambert-grid' },
-        assumptions: ['lab.assume.lambert-two-body', 'lab.assume.coplanar'],
+        assumptions: ['lab.assume.lambert-two-body', 'lab.assume.three-d'],
         depDays: res.depDays,
         tofDays: res.tofDays,
         grid: res.c3,

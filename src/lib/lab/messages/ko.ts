@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "목표: 100 km 준궤도 도약 (카르만 선)",
   lab_assume_target_tli: "목표: 200 km 주차 궤도에서의 달 전이 궤도 진입",
   lab_assume_target_venus: "목표: 금성",
+  lab_assume_three_d: "3차원 계산: 지구와 목적지 행성의 실제 궤도 경사각을 JPL의 궤도 요소와 Horizons 궤도 자료에서 가져옴",
   lab_assume_transit_altitude: "자오선 통과 시 고도 (대기 굴절 무시)",
   lab_assume_twilight: "시민 박명: 태양이 지평선 6° 아래 (모델 설정). 관측자는 경도 0°. 대기 굴절 없음",
   lab_assume_two_dof_entry: "2차원 양력 진입(고도, 속도, 비행경로각), 지수 대기, 일정 g 뱅크 법칙",

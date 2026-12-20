@@ -110,6 +110,21 @@
       ],
       "description": "Y-axis tick label unit. ADR-026 §Y-axis units: auto-switch to years when tof_range_days[1] > 730."
     },
+    "model": {
+      "type": "string",
+      "enum": [
+        "3d",
+        "ecliptic-plane"
+      ],
+      "description": "Geometry the grid was solved in (RFC-043): '3d' with the real orbital tilts, 'ecliptic-plane' for the Earth→Moon grid (ADR-085, follow-up #682)."
+    },
+    "solver": {
+      "type": "string",
+      "enum": [
+        "izzo"
+      ],
+      "description": "The kernel's Lambert solver that computed the grid (RFC-043: Izzo 2015)."
+    },
     "grid": {
       "type": "array",
       "items": {

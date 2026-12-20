@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "Alvo: um salto suborb­ital de 100 km (a linha de Kármán)",
   lab_assume_target_tli: "Alvo: injeção translunar a partir de uma órbita de estacionamento de 200 km",
   lab_assume_target_venus: "Alvo: Vênus",
+  lab_assume_three_d: "Em 3D: as inclinações orbitais reais da Terra e do destino, a partir dos elementos orbitais do JPL e das órbitas do Horizons",
   lab_assume_transit_altitude: "Altitude na passagem pelo meridiano (refração ignorada)",
   lab_assume_twilight: "Crepúsculo civil: o Sol 6° abaixo do horizonte (ajuste do modelo); observador na longitude 0°; sem refração atmosférica",
   lab_assume_two_dof_entry: "Entrada com sustentação 2-D (altitude, velocidade, ângulo de trajetória), atmosfera exponencial, lei de rolagem com g constante",

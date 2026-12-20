@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "Física, desde los principios básicos",
   "landing_card_lab_desc": "Un cuaderno interactivo: fuerza, peso, empuje, la ecuación del cohete — cada regla que puedes ver en funcionamiento, construyendo hasta el lanzamiento de un cohete.",
   "lab_assume_coplanar": "Órbitas coplanares",
+  "lab_assume_three_d": "En 3D: las inclinaciones orbitales reales de la Tierra y del destino, a partir de los elementos orbitales del JPL y de las órbitas de Horizons",
   "lab_axis_altitude": "Altitud",
   "lab_axis_radius": "Distancia desde el centro",
   "lab_body_primary": "Cuerpo central",

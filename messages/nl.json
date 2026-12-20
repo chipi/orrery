@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "Natuurkunde, vanuit de grondbeginselen",
   "landing_card_lab_desc": "Een interactief notitieboek: kracht, gewicht, stuwkracht, de raketvergelijking — elke regel kun je zien werken, opbouwend naar het lanceren van een raket.",
   "lab_assume_coplanar": "Coplanaire banen",
+  "lab_assume_three_d": "In 3D: de echte baanhellingen van de Aarde en van de bestemming, op basis van de baanelementen van JPL en de banen uit Horizons",
   "lab_axis_altitude": "Hoogte",
   "lab_axis_radius": "Afstand tot middelpunt",
   "lab_body_primary": "Centraal hemellichaam",

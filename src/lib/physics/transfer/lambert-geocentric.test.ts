@@ -112,11 +112,13 @@ describe('geoTransferDv — high branch (#308 full [3,14 d] band)', () => {
 });
 
 describe('geoTransferDv — grid behaviour', () => {
-  it('marks cells below the parabolic floor as infeasible (no false orbit)', () => {
-    // A 0.5-day Earth→Moon transfer is physically impossible (short-way).
-    const r = geoTransferDv(0, 0.5);
-    expect(r.feasible).toBe(false);
-    expect(r.total).toBeGreaterThan(20); // DV_FAILED sentinel
+  it('solves a transfer faster than a parabola as the hyperbola it is, and prices it high', () => {
+    // A 0.5-day Earth→Moon transfer needs a hyperbolic departure (RFC-043 decision 14: shown as
+    // computed, no longer marked infeasible). It costs about three times the 5-day transfer.
+    const fast = geoTransferDv(0, 0.5);
+    const normal = geoTransferDv(0, 5);
+    expect(fast.feasible).toBe(true);
+    expect(fast.total).toBeGreaterThan(3 * normal.total);
   });
 
   it('is deterministic for a fixed cell', () => {

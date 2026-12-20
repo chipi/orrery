@@ -1,11 +1,9 @@
 /**
- * Heliocentric state of a body, and the velocity vectors at both ends of a Lambert transfer —
- * shared by the porkchop grids (planets and moons).
- *
- * Positions come from JPL (`ephemeris/bodies.ts`: the planets' Keplerian elements, Horizons
- * orbits for Pluto and the small bodies), projected onto the ecliptic: the grids solve Lambert
- * in the plane (3D solver: issue #672). AU; velocities AU/yr (the grids' units, µ = MU_SUN).
+ * Heliocentric state of a body for the porkchop grids (planets and moons), in the grids' units:
+ * AU and AU/yr (µ = MU_SUN). Positions come from JPL (`ephemeris/bodies.ts`: the planets' Keplerian
+ * elements, Horizons orbits for Pluto and the small bodies), in 3D since RFC-043 (#672).
  */
+import type { Vec3 } from '../ephemeris/planets';
 import { bodyPosition, bodyVelocity } from '../ephemeris/bodies';
 
 export interface HelioBody {
@@ -19,8 +17,13 @@ export function bodyHelioXY(day: number, body: HelioBody): [number, number] {
   return [p.x, p.y];
 }
 
-/** Velocity (AU/yr) on `day`, in the ecliptic plane. */
-export function bodyHelioVelXY(day: number, body: HelioBody): [number, number] {
+/** Position (AU) on `day` (days from 2000-01-01), heliocentric ecliptic J2000, in 3D. */
+export function bodyHelio(day: number, body: HelioBody): Vec3 {
+  return bodyPosition(body.id, day);
+}
+
+/** Velocity (AU/yr) on `day`, in 3D. */
+export function bodyHelioVel(day: number, body: HelioBody): Vec3 {
   const v = bodyVelocity(body.id, day);
-  return [v.x * 365.25, v.y * 365.25];
+  return { x: v.x * 365.25, y: v.y * 365.25, z: v.z * 365.25 };
 }

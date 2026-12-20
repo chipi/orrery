@@ -2090,6 +2090,7 @@
   "landing_card_lab_title": "Física, a partir dos princípios fundamentais",
   "landing_card_lab_desc": "Um caderno prático: força, peso, empuxo, a equação do foguete — cada regra que você pode ver funcionando, construindo até o lançamento de um foguete.",
   "lab_assume_coplanar": "Órbitas coplanares",
+  "lab_assume_three_d": "Em 3D: as inclinações orbitais reais da Terra e do destino, a partir dos elementos orbitais do JPL e das órbitas do Horizons",
   "lab_axis_altitude": "Altitude",
   "lab_axis_radius": "Distância do centro",
   "lab_body_primary": "Corpo central",

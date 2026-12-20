@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "目标：100 km亚轨道跳跃（卡门线）",
   lab_assume_target_tli: "目标：从 200 km停泊轨道进行月球转移注入",
   lab_assume_target_venus: "目标：金星",
+  lab_assume_three_d: "三维计算：采用地球和目的地的真实轨道倾角，数据来自 JPL 轨道根数与 Horizons 轨道",
   lab_assume_transit_altitude: "中天时的高度（忽略大气折射）",
   lab_assume_twilight: "民用曙暮光：太阳在地平线下 6°（模型设定）；观测者在经度 0°；不计大气折射",
   lab_assume_two_dof_entry: "二维升力再入（高度、速度、航迹角），指数大气，恒 g 倾侧律",

@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "Physique, depuis les principes fondamentaux",
   "landing_card_lab_desc": "Un cahier interactif : force, poids, poussée, l'équation de la fusée — chaque principe à observer en action, jusqu'à lancer une fusée.",
   "lab_assume_coplanar": "Orbites coplanaires",
+  "lab_assume_three_d": "En 3D : inclinaisons orbitales réelles de la Terre et de la destination, d'après les éléments orbitaux du JPL et les orbites de Horizons",
   "lab_axis_altitude": "Altitude",
   "lab_axis_radius": "Distance du centre",
   "lab_body_primary": "Corps central",

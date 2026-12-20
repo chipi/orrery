@@ -96,6 +96,7 @@ const messages: Record<string, string> = {
   lab_assume_target_suborbital: "Target: a 100 km sub-orbital hop (the Kármán line)",
   lab_assume_target_tli: "Target: trans-lunar injection from a 200 km parking orbit",
   lab_assume_target_venus: "Target: Venus",
+  lab_assume_three_d: "In 3D: Earth's and the destination's real orbital tilts, from JPL's orbital elements and Horizons orbits",
   lab_assume_transit_altitude: "Altitude at meridian transit (refraction ignored)",
   lab_assume_twilight: "Civil twilight: the Sun 6° below the horizon (a model setting); observer at longitude 0°; no atmospheric refraction",
   lab_assume_two_dof_entry: "2-D lifting entry (altitude, speed, flight-path angle), exponential atmosphere, constant-g bank law",

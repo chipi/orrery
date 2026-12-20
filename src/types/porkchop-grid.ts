@@ -31,6 +31,10 @@ export interface PorkchopGrid {
    *  the default heliocentric span [3.2, 16.2]. The geocentric Earth→Moon grid
    *  sets a narrow range (~3.9–4.3) so its porkchop isn't a flat blob (ADR-085). */
   dv_color_range?: [number, number];
+  /** Geometry the grid was solved in (RFC-043). */
+  model?: '3d' | 'ecliptic-plane';
+  /** The kernel's Lambert solver that computed it (RFC-043). */
+  solver?: 'izzo';
   /** 2D grid of ∆v values, [row][col]. Row = TOF axis, col = dep axis.
    *  Values in km/s; sentinel 28 marks no-solution cells. */
   grid: number[][];

@@ -2086,6 +2086,7 @@
   "landing_card_lab_title": "Physik von Grund auf",
   "landing_card_lab_desc": "Ein interaktives Notizbuch: Kraft, Gewicht, Schub, die Raketengleichung — jede Regel kannst du bei der Arbeit beobachten und schrittweise zum Raketenstart aufbauen.",
   "lab_assume_coplanar": "Koplanare Umlaufbahnen",
+  "lab_assume_three_d": "In 3D: Die realen Bahnneigungen der Erde und des Ziels, aus den Bahnelementen des JPL und den Umlaufbahnen von Horizons",
   "lab_axis_altitude": "Höhe",
   "lab_axis_radius": "Abstand vom Mittelpunkt",
   "lab_body_primary": "Primärkörper",

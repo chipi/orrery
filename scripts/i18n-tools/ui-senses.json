@@ -71,5 +71,6 @@
   "fly_capcom_all_flown": "status line: every event of the flight has already happened (none left to come), not \"all flight events\"",
   "fly_capcom_legend_flown": "map legend beside a solid line: the part of the path already travelled (past participle, not \"he flew\")",
   "fly_capcom_legend_planned": "map legend beside a dashed line: the part of the path still to come",
-  "fly_capcom_after_film": "badge on an event the animation does not reach: it happens after the end of the film (the playback)"
+  "fly_capcom_after_film": "badge on an event the animation does not reach: it happens after the end of the film (the playback)",
+  "lab_assume_three_d": "A model assumption: the transfer is computed in three dimensions, with the planets' real orbital tilts. \"In 3D\" means the calculation, not a 3D view or picture."
 }

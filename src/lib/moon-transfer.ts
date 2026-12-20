@@ -12,7 +12,8 @@
  *     relative to the moon (tangential approximation), then capture into a low
  *     circular moon orbit (µ_moon).
  *
- * A 2D two-body teaching estimate, the giant-planet analogue of the geocentric
+ * A two-body teaching estimate (leg 1 in 3D since RFC-043; leg 2 assumes arrival along the moon's
+ * orbit, follow-up #681), the giant-planet analogue of the geocentric
  * Earth→Moon model (ADR-085) — same honesty bar: it ships only if the numbers
  * match reality (Europa direct-EOI ~5 km/s, Galileo Europa flyby v∞ ~6 km/s).
  * Real missions use gravity-assist tours to slash the moon leg; the direct
@@ -21,7 +22,7 @@
 
 import { lambert } from '$lib/physics/transfer/lambert';
 import { DV_FAILED } from '$lib/physics/transfer/lambert-grid';
-import { bodyHelioVelXY, bodyHelioXY } from '$lib/physics/transfer/helio-state';
+import { bodyHelio, bodyHelioVel } from '$lib/physics/transfer/helio-state';
 import {
   EARTH_ORBIT,
   HELIO_GRID_EPOCH_SIM_DAY,
@@ -81,20 +82,18 @@ export function interplanetaryMoonDv(
   // Grid days count from 2026-01-01; the elements are at J2000.
   const t1 = depDay + HELIO_GRID_EPOCH_SIM_DAY;
   const t2 = arrDay + HELIO_GRID_EPOCH_SIM_DAY;
-  const [x1, y1] = bodyHelioXY(t1, EARTH_ORBIT);
-  const [x2, y2] = bodyHelioXY(t2, host);
-  const sol = lambert({ x: x1, y: y1, z: 0 }, { x: x2, y: y2, z: 0 }, tofYr, MU_SUN);
-  // RFC-043 step 1: hyperbolic transfers stay infeasible until step 4 (decision 14).
-  if (!sol || sol.a < 0) return INFEASIBLE;
+  const sol = lambert(bodyHelio(t1, EARTH_ORBIT), bodyHelio(t2, host), tofYr, MU_SUN);
+  if (!sol) return INFEASIBLE;
 
   // VECTOR hyperbolic excesses (B1): the transfer's velocity (Lagrange f/g) minus Earth's and
   // the host's own velocity on their eccentric orbits. A scalar |vDest − v2| collapses on fast
   // transfers, where the speeds match but the vectors diverge, and v∞ is squared into the
   // well-drop below; "the planet moves tangentially" misses an eccentric host's radial motion.
-  const vE = bodyHelioVelXY(t1, EARTH_ORBIT);
-  const vH = bodyHelioVelXY(t2, host);
-  const departure = Math.hypot(sol.v1.x - vE[0], sol.v1.y - vE[1]) * AU_PER_YR_TO_KMS;
-  const vInfHost = Math.hypot(sol.v2.x - vH[0], sol.v2.y - vH[1]) * AU_PER_YR_TO_KMS;
+  const vE = bodyHelioVel(t1, EARTH_ORBIT);
+  const vH = bodyHelioVel(t2, host);
+  const departure =
+    Math.hypot(sol.v1.x - vE.x, sol.v1.y - vE.y, sol.v1.z - vE.z) * AU_PER_YR_TO_KMS;
+  const vInfHost = Math.hypot(sol.v2.x - vH.x, sol.v2.y - vH.y, sol.v2.z - vH.z) * AU_PER_YR_TO_KMS;
 
   // ── Leg 2: host well → moon-orbit insertion (patched-conic) ──
   const muHost = MU_HOST[moon.host];

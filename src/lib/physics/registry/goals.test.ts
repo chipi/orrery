@@ -1167,8 +1167,11 @@ describe('Family C plan-a-mission · assist-chain physics + capstone wiring', ()
       'interplanetary-transfer',
       'launch-window',
       'porkchop',
+      'porkchop',
       'delta-v-margin',
     ]);
+    // The second porkchop is NASA's worked 2028 window, the ridge's lesson (RFC-043 §6.2).
+    expect(GOALS.get('get-to-mars')!.path[3].presetInputs).toEqual({ window: '2028' });
   });
 
   it('cislunar-transfer surfaces the kernel geo-Lambert: Apollo-class TLI/LOI on the ~5-day Hohmann', () => {

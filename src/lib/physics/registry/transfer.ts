@@ -308,13 +308,19 @@ const gridDay = (iso: string): number => (Date.parse(iso) - Date.parse('2026-01-
  *  mission-design handbooks plot it; Venus and Jupiter keep about one synodic period. The 2020
  *  set is the opportunity Mars 2020 flew (launched 2020-07-30, landed 2021-02-18). */
 const PORKCHOP_WINDOWS: Record<
-  '2026' | '2020',
+  '2026' | '2028' | '2020',
   Record<string, { dep: [number, number]; tof: [number, number] }>
 > = {
   '2026': {
     venus: { dep: [0, 584], tof: [80, 300] },
     mars: { dep: [gridDay('2026-08-01'), gridDay('2027-02-01')], tof: [120, 400] },
     jupiter: { dep: [0, 400], tof: [700, 1400] },
+  },
+  // The window NASA Glenn's handbook works through (its cheapest launch a Type II, 2028-12-02).
+  '2028': {
+    venus: { dep: [gridDay('2028-01-01'), gridDay('2029-08-07')], tof: [80, 300] },
+    mars: { dep: [gridDay('2028-09-15'), gridDay('2029-03-15')], tof: [120, 400] },
+    jupiter: { dep: [gridDay('2028-01-01'), gridDay('2029-02-04')], tof: [700, 1400] },
   },
   '2020': {
     venus: { dep: [gridDay('2020-01-01'), gridDay('2021-08-07')], tof: [80, 300] },
@@ -394,6 +400,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       default: '2026',
       enumValues: [
         { value: '2026', labelKey: 'lab.f.porkchop.window-2026' },
+        { value: '2028', labelKey: 'lab.f.porkchop.window-2028' },
         { value: '2020', labelKey: 'lab.f.porkchop.window-2020' },
       ],
     },
@@ -405,7 +412,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
     { key: 'arrVInfKms', labelKey: 'lab.f.porkchop.arrvinf', units: 'km/s' },
   ],
   compute: ({ destination, window }) => {
-    const set = PORKCHOP_WINDOWS[window === '2020' ? '2020' : '2026'];
+    const set = PORKCHOP_WINDOWS[window === '2020' || window === '2028' ? window : '2026'];
     const win = set[destination] ?? set.mars;
     const res = computePorkchopFields({
       depRange: win.dep,

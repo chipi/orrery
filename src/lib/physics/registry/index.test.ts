@@ -382,3 +382,19 @@ describe('curve figures: drag, flown cases and ruled-out bands', () => {
     );
   });
 });
+
+describe('porkchop 2028 window (RFC-043 §6.2): NASA’s worked example', () => {
+  it('marks all four handbook optima and finds the Type II minimum near NASA’s', () => {
+    const def = REGISTRY.get('porkchop')!;
+    const r = def.compute({ destination: 'mars', window: '2028' } as never);
+    expect(r.status.ok).toBe(true);
+    const refs = r.references ?? [];
+    expect(refs.map((x) => x.transferType).sort()).toEqual(['I', 'I', 'II', 'II']);
+    for (const x of refs)
+      for (const c of x.compared) expect(Math.abs(c.deltaPct)).toBeLessThan(0.1);
+    // NASA: lowest C3 8.928 km²/s² (Type II, 2028-12-02 → 2029-10-16); the 48 × 40 grid's lowest
+    // cell sits close to it.
+    expect(r.values.minC3.value).toBeGreaterThan(8.9);
+    expect(r.values.minC3.value).toBeLessThan(9.3);
+  });
+});

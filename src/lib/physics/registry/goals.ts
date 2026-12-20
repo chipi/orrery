@@ -393,6 +393,12 @@ export const getToMars: Goal = {
     { formulaId: 'launch-window', narrativeKey: 'lab.goal.gtm.window' },
     // The real launch-window optimizer: the porkchop plot, run on the kernel's Lambert solver.
     { formulaId: 'porkchop', narrativeKey: 'lab.goal.gtm.porkchop' },
+    // Why the chart has a ridge: NASA's worked 2028 window, a Type II launch (RFC-043 §6.2).
+    {
+      formulaId: 'porkchop',
+      narrativeKey: 'lab.goal.gtm.ridge',
+      presetInputs: { window: '2028' },
+    },
     {
       formulaId: 'delta-v-margin',
       narrativeKey: 'lab.goal.gtm.verdict',

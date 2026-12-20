@@ -24,10 +24,9 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 
 - Done 2026-12-20: `LAUNCHES_BOT_TOKEN` renewed by the operator (secret dated
   2026-12-20T09:05:11Z). Regenerate visual snapshots on `tech-debt/0.9.15` (run 50605459608)
-  succeeded: checkout passed (it failed there before, `could not read Username`), and it found
-  "No baseline changes", so the bot's push was not exercised. The next push with the token is
-  Refresh station TLEs (04:00 UTC daily, failing at checkout since at least 2026-12-17): check its
-  run on 2026-12-21.
+  succeeded: checkout passed (it failed there before, `could not read Username`). The bot pushes with
+  it too: Refresh station TLEs pushed `4826cbf54fa` (scheduled, 09:59 UTC) and `bcff8e24803`
+  (dispatched, 14:49 UTC) to `main`.
 - The e2e build's compression (about 3 min a docker-e2e leg): skipping it there means nginx's
   `.br` serving is no longer tested. Compressing the client output only, without `.map` files,
   is safe for prod and e2e alike.

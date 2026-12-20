@@ -10,7 +10,7 @@
   "body_paragraphs": [
     "Immagina di essere in un'orbita circolare attorno al Sole e di voler raggiungerne una più alta — diciamo da Terra a Marte. Il modo più economico è un trasferimento di Hohmann: un'ellisse il cui perielio sfiora l'orbita di partenza e il cui afelio sfiora l'orbita di destinazione. Bastano due accensioni del motore. Una al perielio per lasciare l'orbita della Terra ed entrare nell'ellisse. Una all'afelio per circolarizzare l'orbita di destinazione.",
     "È il percorso a impulso fisso più economico, ma è anche il più lento. Il viaggio dalla Terra a Marte richiede circa 259 giorni con un trasferimento di Hohmann. Vuoi andare più veloce? Spingi di più, percorri un'ellisse allungata con velocità al perielio più alta. La V∞ di arrivo aumenta, l'accensione di inserimento alla destinazione è più grande, il costo totale in ∆v sale rapidamente.",
-    "Nel porkchop `/plan` di Orrery vedrai questo direttamente: c'è una tranquilla conca di celle verde acqua intorno alla finestra naturale di Hohmann, ogni 26 mesi per Marte, e contorni sempre più costosi mentre spingi verso tempi di transito più brevi."
+    "Sul porkchop di `/plan` di Orrery lo vedrai direttamente: un tranquillo bacino di celle di un blu freddo ogni 26 mesi per Marte, con i trasferimenti più economici vicini a quello di Hohmann (qualche settimana più veloci o più lenti, perché la vera orbita di Marte è ellittica e inclinata), e celle sempre più costose man mano che ci si spinge verso tempi di transito più brevi."
   ],
   "diagram_caption": "Orbita della Terra (interna) · Orbita di Marte (esterna) · Ellisse di trasferimento di Hohmann con perielio alla Terra, afelio a Marte."
 }

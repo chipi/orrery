@@ -3,7 +3,7 @@
   "seo_title": "Raumfahrt-Lexikon: Bahnen, Raketen, Planeten",
   "seo_description": "175 verständliche Artikel zu Bahnmechanik, Transfers, Antrieb, Missionsphasen, Exoplaneten und Leben im All, mit interaktiven Diagrammen.",
   "intro_paragraphs": [
-    "Willkommen. Dies ist der Teil von Orrery, in dem die Knöpfe aufhören, Magie zu sein. Jede Beschriftung im HUD, jede farbige Kontur im Porkchop, jede Manövermarkierung auf der Flugbahn – dieser Abschnitt erklärt, woher sie kommen. Lesen Sie ihn wie einen Comic: Die Diagramme leisten den Großteil der Arbeit, und jeder kursiv gesetzte Begriff ist ein Link, dem Sie so tief folgen können, wie Sie möchten.",
+    "Willkommen. Hier hört bei Orrery die Magie der Schaltflächen auf. Jede Beschriftung im HUD, jede farbige Zelle im Porkchop-Diagramm, jede Zündungsmarkierung auf der Flugbahn – dieser Bereich erklärt, woher sie kommt. Lies ihn wie einen Comic: Die Diagramme leisten den Großteil der Arbeit, und jeder kursiv gesetzte Begriff ist ein Link, dem du so tief folgen kannst, wie du möchtest.",
     "Wir bauen gemeinsam eine Rakete. Keine echte – Orrery ist ein Simulator –, aber mit derselben Kette von Entscheidungen, die ein echtes Flugteam trifft, und in derselben Reihenfolge. Am Ende wissen Sie, warum Startfenster zum Mars nur alle 26 Monate und zum Mond jeden Monat auftreten, warum es eine Free-Return-Flugbahn gibt und warum der Schub der billigste Teil einer Mission ist, während der Treibstoff der eigentliche Kampf ist."
   ],
   "chapters": [
@@ -38,7 +38,7 @@
       "paragraphs": [
         "Robert Heinlein hat es so formuliert: „Sobald Sie im Orbit sind, sind Sie auf halbem Weg zu überall im Sonnensystem.“ Er scherzte nicht. Den niedrigen Erdorbit zu erreichen kostet ~9,4 km/s an ∆v. Von dort zum Mars zu gelangen kostet weitere ~3,6 km/s. Der schwierigste Teil liegt bereits hinter Ihnen.",
         "Die billigste interplanetare Route ist ein [Hohmann-Transfer](transfers/hohmann-transfer): eine Ellipse, die an einem Ende die Erdumlaufbahn und am anderen die Umlaufbahn des Ziels gerade eben berührt. Zwei Zündungen, kein verschwendeter Treibstoff. Bis zum Mars dauert sie ~8,5 Monate. Langsam, aber optimal.",
-        "Wollen Sie schneller sein? Lösen Sie ein [Lambert-Problem](transfers/lambert-problem) – wählen Sie Ihr Abflugdatum und Ihre Transferzeit, und Lambert liefert Ihnen die eindeutige [Transferellipse](transfers/transfer-ellipse), die beide verbindet. Genau das erledigt die [/plan](app:/plan)-Ansicht von Orrery zehntausendmal parallel, um einen Porkchop-Plot zu zeichnen.",
+        "Schneller ans Ziel? Dann löse ein [lambertsches Problem](transfers/lambert-problem): Wähle Abflugdatum und Flugzeit, und Lambert liefert dir die eindeutige [Transferellipse](transfers/transfer-ellipse), die beide verbindet. Genau das tut Orrery für jede Zelle eines Porkchop-Diagramms: rund elftausend Lambert-Probleme pro Diagramm, in 3D gelöst, wenn die Website gebaut wird – damit [/plan](app:/plan) gleich mit der Antwort öffnet.",
         "Sie wollen noch weiter hinaus? Dann stehlen Sie einem Planeten Geschwindigkeit. Ein [Swing-by](transfers/gravity-assist) nutzt einen Vorbeiflug, um Ihre Flugbahn ohne Treibstoffkosten zu ändern – Voyager 2 nutzte vier davon, um Neptun zu erreichen. Das gesamte Sonnensystem fügt sich zu [Patched Conics](transfers/patched-conics) zusammen: einer Reihe von [Kegelschnitt](transfers/conic-sections)-Bögen, die zwischen den Gravitationsbereichen wie Staffelstäbe in einem Staffellauf weitergereicht werden."
       ]
     },
@@ -49,7 +49,7 @@
       "diagram_caption": "Ein Porkchop. Jede Kontur markiert ein konstantes ∆v; im Lappen macht die Natur den Mars günstig.",
       "paragraphs": [
         "Erde und Mars stehen nicht still. Die Erde rast alle 365 Tage um die Sonne, der Mars alle 687. Ihre relative Geometrie wiederholt sich nur alle ~26 Monate – und in den meisten dieser Monate stehen die Planeten zu weit auseinander, auf den falschen Seiten der Sonne, um sie günstig zu erreichen. Die Missionsplanung beginnt mit einem Kalender, nicht mit einer Rakete.",
-        "Im [Porkchop-Plot](porkchop/what-is-a-porkchop) sehen Ingenieure das. Das Abflugdatum liegt auf [einer Achse](porkchop/departure-axis), die [Flugzeit](porkchop/tof-axis) auf der anderen, ∆v als [Farb-Heatmap](porkchop/dv-heatmap). Günstige Zonen erscheinen als ovale Lappen – die Startfenster. Außerhalb des Lappens: rot, teuer, mit heutigen Raketen unmöglich. [Das Lesen der Konturen](porkchop/contour-reading) ist die halbe Arbeit eines Flugdynamikers.",
+        "Das [Porkchop-Diagramm](porkchop/what-is-a-porkchop) ist das Werkzeug, mit dem Ingenieure das sehen. Das Abflugdatum liegt auf [der einen Achse](porkchop/departure-axis), die [Flugzeit](porkchop/tof-axis) auf der anderen, das ∆v erscheint als [farbige Heatmap](porkchop/dv-heatmap). Günstige Zonen zeichnen sich ab, oft als Paar von Lappen, ein schneller Typ I und ein längerer Typ II – das sind die Startfenster. Außerhalb davon: Rot, teuer, mit heutigen Raketen nicht zu erreichen. [Die Höhenlinien zu lesen](porkchop/contour-reading) ist die halbe Arbeit eines Flugdynamikers.",
         "Zwei Fachbegriffe, die Ihnen überall begegnen werden: [C3](propulsion/c3) ist die Startenergie, die Ihre Rakete benötigt, um dem Gravitationsfeld der Erde zu entkommen. [V∞](propulsion/v-infinity) („V-unendlich“) ist Ihre Geschwindigkeit relativ zum Ziel in dem Moment, in dem Sie ankommen. Beide ergeben sich direkt aus der Porkchop-Mathematik."
       ]
     },
@@ -110,7 +110,7 @@
       "paths": [
         "/plan"
       ],
-      "text": "Wählen Sie ein Ziel, wählen Sie ein Startjahr, sehen Sie den Porkchop. Der Lappen ist dort, wo sich Hohmann-Transfers verstecken."
+      "text": "Wähle ein Ziel, sieh dir das Porkchop-Diagramm an und gleiche es mit den Diagrammen von NASA und JPL ab."
     },
     {
       "paths": [

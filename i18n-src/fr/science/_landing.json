@@ -3,7 +3,7 @@
   "seo_title": "Encyclopédie spatiale : orbites, fusées, planètes",
   "seo_description": "175 articles clairs : mécanique orbitale, transferts, propulsion, phases de mission, exoplanètes et vie dans l'espace, avec schémas interactifs.",
   "intro_paragraphs": [
-    "Bienvenue. Voici la partie d'Orrery où les boutons cessent d'être magiques. Chaque étiquette dans le HUD, chaque contour coloré dans le diagramme porkchop, chaque marqueur d'allumage sur la trajectoire — cette section explique d'où cela vient. Lisez ceci comme une bande dessinée : les diagrammes font l'essentiel du travail, et chaque terme en italique est un lien que vous pouvez suivre aussi loin que vous le souhaitez.",
+    "Bienvenue. C'est ici, dans Orrery, que les boutons cessent d'être magiques. Chaque libellé de l'interface, chaque cellule colorée du diagramme porkchop, chaque marqueur d'allumage sur la trajectoire : cette section explique d'où tout cela vient. Lisez-la comme une bande dessinée : les schémas font l'essentiel du travail, et chaque terme en italique est un lien que vous pouvez suivre aussi loin que vous le souhaitez.",
     "Nous allons construire une fusée ensemble. Pas une vraie — Orrery est un simulateur — mais la même chaîne de décisions qu'une véritable équipe de vol prend, dans l'ordre où elle les prendrait. À la fin, vous saurez pourquoi les fenêtres de lancement se produisent tous les 26 mois pour Mars et tous les mois pour la Lune, pourquoi une trajectoire de retour libre existe, et pourquoi la poussée est la partie la moins chère d'une mission et le carburant est tout le combat."
   ],
   "chapters": [
@@ -38,7 +38,7 @@
       "paragraphs": [
         "Robert Heinlein l'a écrit : « Une fois en orbite, vous êtes à mi-chemin de n'importe où dans le système solaire. » Il ne plaisantait pas. Atteindre l'orbite terrestre basse coûte ~9,4 km/s de ∆v. Aller de là à Mars coûte encore ~3,6 km/s. La partie la plus difficile est déjà derrière vous.",
         "La route interplanétaire la moins chère est un [transfert de Hohmann](transfers/hohmann-transfer) : une ellipse qui effleure à peine l'orbite de la Terre à une extrémité et l'orbite de la destination à l'autre. Deux allumages, pas de carburant gaspillé. Vers Mars, cela prend ~8,5 mois. Lent, mais optimal.",
-        "Envie d'aller plus vite ? Résolvez un [problème de Lambert](transfers/lambert-problem) — choisissez votre date de départ et votre temps de transit, et Lambert vous donne l'[ellipse de transfert](transfers/transfer-ellipse) unique qui les relie. C'est exactement ce que fait l'écran [/plan](app:/plan) d'Orrery, dix mille fois en parallèle, pour tracer un diagramme porkchop.",
+        "Envie d'aller plus vite ? Résolvez un [problème de Lambert](transfers/lambert-problem) : choisissez votre date de départ et votre durée de transit, et Lambert vous donne l'unique [ellipse de transfert](transfers/transfer-ellipse) qui les relie. C'est ce que fait Orrery pour chaque cellule d'un diagramme « porkchop » : environ onze mille problèmes de Lambert par graphique, résolus en 3D lors de la construction du site, de sorte que [/plan](app:/plan) s'ouvre avec la réponse déjà prête.",
         "Besoin d'aller encore plus loin ? Dérobez de la vitesse à une planète. Une [assistance gravitationnelle](transfers/gravity-assist) utilise un survol pour changer votre trajectoire sans aucun coût en carburant — Voyager 2 en a utilisé quatre pour atteindre Neptune. Tout le système solaire s'assemble en [coniques raccordées](transfers/patched-conics) : une série d'arcs de [sections coniques](transfers/conic-sections) transmis d'un voisinage gravitationnel à l'autre comme des témoins dans une course de relais."
       ]
     },
@@ -49,7 +49,7 @@
       "diagram_caption": "Un diagramme porkchop. Chaque contour correspond à un delta-v constant ; le lobe indique le moment où la nature rend Mars bon marché.",
       "paragraphs": [
         "La Terre et Mars ne restent pas immobiles. La Terre fait le tour du Soleil tous les 365 jours, Mars tous les 687. Leur géométrie relative ne se répète que tous les ~26 mois — et la plupart de ces mois, les planètes sont trop éloignées, du mauvais côté du Soleil, pour être atteintes à moindre coût. La conception de mission commence par un calendrier, pas une fusée.",
-        "Le [diagramme porkchop](porkchop/what-is-a-porkchop) est la façon dont les ingénieurs voient cela. La date de départ s'étend le long d'[un axe](porkchop/departure-axis), le [temps de vol](porkchop/tof-axis) le long de l'autre, et le delta-v apparaît sous forme de [carte thermique en couleurs](porkchop/dv-heatmap). Les zones bon marché prennent la forme de lobes ovales — les fenêtres de lancement. En dehors du lobe : rouge, cher, impossible avec les fusées actuelles. [Lire les contours](porkchop/contour-reading) représente la moitié du métier d'un dynamicien de vol.",
+        "Le [diagramme porkchop](porkchop/what-is-a-porkchop) est l'outil par lequel les ingénieurs voient tout cela. La date de départ s'étend le long d'[un axe](porkchop/departure-axis), la [durée de vol](porkchop/tof-axis) le long de l'autre, et le ∆v prend la forme d'une [carte de chaleur en couleurs](porkchop/dv-heatmap). Des zones économiques apparaissent, souvent sous la forme d'une paire de lobes : un transfert rapide de type I et un plus long de type II — ce sont les fenêtres de lancement. En dehors : du rouge, du coûteux, de l'impossible avec les fusées actuelles. [Savoir lire les courbes de niveau](porkchop/contour-reading), c'est la moitié du métier d'un spécialiste de la dynamique du vol.",
         "Deux termes techniques que vous verrez partout : le [C3](propulsion/c3) est l'énergie de lancement dont votre fusée a besoin pour quitter le puits gravitationnel de la Terre. La [V∞](propulsion/v-infinity) (« v-infini ») est votre vitesse par rapport à la destination au moment de l'arrivée. Toutes deux découlent directement des mathématiques du diagramme porkchop."
       ]
     },
@@ -110,7 +110,7 @@
       "paths": [
         "/plan"
       ],
-      "text": "Choisissez une destination, choisissez une année de lancement, voyez le diagramme porkchop. Le lobe est l'endroit où se cachent les transferts de Hohmann."
+      "text": "Choisissez une destination, observez le diagramme porkchop, puis comparez-le à ceux de la NASA et du JPL."
     },
     {
       "paths": [

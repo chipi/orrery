@@ -644,10 +644,20 @@
     "en": "466d71e18a",
     "tr": "209ed3e1ae"
   },
+  "zh-CN|messages|lab_fig_ref_at": {
+    "why": "placeholders, C3 and the name Orrery around one Chinese colon: it keeps the English length",
+    "en": "b0263db001",
+    "tr": "64bb560ba8"
+  },
   "zh-CN|messages|mir_docked_legend": {
     "why": "the docked ships are names kept in Latin (Soyuz TM, Progress M, Space Shuttle Atlantis); only the first word is translated",
     "en": "69f728349e",
     "tr": "3bb596a4e8"
+  },
+  "zh-CN|messages|plan_readout_c3": {
+    "why": "a formula line: C3 and v∞ with their values and units, which keep their length in Chinese",
+    "en": "eae4da58e6",
+    "tr": "7e292725df"
   },
   "zh-CN|missions/earth/otv-6.json|events.launch.note": {
     "why": "read: a fuller rendering (grammar, glosses, spelled-out names or units); nothing is added to the meaning",

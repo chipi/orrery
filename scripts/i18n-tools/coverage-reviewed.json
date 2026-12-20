@@ -879,6 +879,11 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
+  "de|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
+  },
   "de|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -1673,6 +1678,11 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "f88fe58331",
     "tr": "f88fe58331"
+  },
+  "es|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
   },
   "es|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -3129,6 +3139,11 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
+  "hi|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
+  },
   "hi|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -3848,6 +3863,11 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "f88fe58331",
     "tr": "f88fe58331"
+  },
+  "it|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
   },
   "it|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -5244,6 +5264,11 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
+  "ko|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
+  },
   "ko|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -5948,6 +5973,11 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "f88fe58331",
     "tr": "f88fe58331"
+  },
+  "nl|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
   },
   "nl|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -6954,6 +6984,11 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
+  "pt-BR|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
+  },
   "pt-BR|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -7674,6 +7709,11 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
+  "ru|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
+  },
   "ru|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -8283,6 +8323,11 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "f88fe58331",
     "tr": "f88fe58331"
+  },
+  "sr-Cyrl|messages.json|lab_fig_ref_at": {
+    "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
+    "en": "b0263db001",
+    "tr": "b0263db001"
   },
   "sr-Cyrl|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",

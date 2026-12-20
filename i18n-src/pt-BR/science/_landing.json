@@ -3,7 +3,7 @@
   "seo_title": "Enciclopédia espacial: órbitas, foguetes, planetas",
   "seo_description": "175 artigos em linguagem simples sobre mecânica orbital, transferências, propulsão, fases da missão, exoplanetas e vida no espaço, com diagramas interativos.",
   "intro_paragraphs": [
-    "Bem-vindo. Esta é a parte do Orrery onde os botões deixam de ser mágicos. Cada rótulo no HUD, cada contorno colorido no porkchop, cada marcador de queima na trajetória — esta seção explica de onde vem. Leia como uma história em quadrinhos: os diagramas fazem a maior parte do trabalho, e cada termo em itálico é um link que você pode seguir tão fundo quanto quiser.",
+    "Boas-vindas. Esta é a parte do Orrery em que os botões deixam de ser mágica. Cada rótulo do HUD, cada célula colorida do porkchop, cada marcador de queima na trajetória: esta seção explica de onde tudo isso vem. Leia como se fosse uma história em quadrinhos: os diagramas fazem a maior parte do trabalho, e cada termo em itálico é um link que você pode seguir até onde quiser.",
     "Vamos construir um foguete juntos. Não um literal — Orrery é um simulador — mas a mesma cadeia de decisões que uma equipe de voo real toma, na ordem em que tomariam. No final você saberá por que janelas de lançamento acontecem a cada 26 meses para Marte e todo mês para a Lua, por que existe uma trajetória de retorno livre, e por que o empuxo é a parte mais barata de uma missão e o combustível é a luta inteira."
   ],
   "chapters": [
@@ -38,7 +38,7 @@
       "paragraphs": [
         "Robert Heinlein escreveu: \"Uma vez em órbita, você está no meio do caminho para qualquer lugar no sistema solar.\" Ele não estava brincando. Alcançar a órbita baixa da Terra custa ~9,4 km/s de ∆v. Ir de lá para Marte custa outros ~3,6 km/s. A parte mais difícil já está para trás.",
         "A rota interplanetária mais barata é uma [transferência de Hohmann](transfers/hohmann-transfer): uma elipse que mal toca a órbita da Terra em uma ponta e a órbita do destino na outra. Duas queimas, combustível zero desperdiçado. Para Marte leva ~8,5 meses. Lento, mas ideal.",
-        "Quer ir mais rápido? Resolva um [problema de Lambert](transfers/lambert-problem) — escolha sua data de partida e seu tempo de trânsito, e Lambert diz a você a [elipse de transferência](transfers/transfer-ellipse) única que as conecta. É exatamente isso que a tela [/plan](app:/plan) do Orrery faz, dez mil vezes em paralelo, para desenhar um gráfico porkchop.",
+        "Quer ir mais rápido? Resolva um [problema de Lambert](transfers/lambert-problem): escolha a data de partida e o tempo de trânsito, e Lambert lhe diz qual é a única [elipse de transferência](transfers/transfer-ellipse) que liga os dois pontos. É isso que o Orrery faz para cada célula de um gráfico porkchop: cerca de onze mil problemas de Lambert por gráfico, resolvidos em 3D na construção do site, de modo que [/plan](app:/plan) já abre com a resposta.",
         "Precisa ir ainda mais longe? Roube velocidade de um planeta. Uma [assistência gravitacional](transfers/gravity-assist) usa um sobrevoo para mudar sua trajetória com custo zero de combustível — Voyager 2 usou quatro delas para alcançar Netuno. Todo o sistema solar se costura como [cônicas remendadas](transfers/patched-conics): uma série de arcos de [seções cônicas](transfers/conic-sections) passados entre vizinhanças gravitacionais como bastões em uma corrida de revezamento."
       ]
     },
@@ -49,7 +49,7 @@
       "diagram_caption": "Um porkchop. Cada contorno é ∆v constante; o lobo é quando a natureza torna Marte barato.",
       "paragraphs": [
         "Terra e Marte não ficam parados. A Terra corre ao redor do Sol a cada 365 dias, Marte a cada 687. Sua geometria relativa se repete apenas a cada ~26 meses — e na maioria desses meses, os planetas estão muito distantes, nos lados errados do Sol, para alcançar barato. O design de missão começa com um calendário, não um foguete.",
-        "O [gráfico porkchop](porkchop/what-is-a-porkchop) é como os engenheiros veem isso. Data de partida ao longo de [um eixo](porkchop/departure-axis), [tempo de voo](porkchop/tof-axis) ao longo do outro, ∆v como um [mapa de calor colorido](porkchop/dv-heatmap). Zonas baratas aparecem como lobos ovais — as janelas de lançamento. Fora do lobo: vermelho, caro, impossível-com-foguetes-atuais. [Ler os contornos](porkchop/contour-reading) é metade do trabalho de um dinamicista de voo.",
+        "O [gráfico porkchop](porkchop/what-is-a-porkchop) é a forma como os engenheiros enxergam isso. A data de partida fica em [um eixo](porkchop/departure-axis), o [tempo de voo](porkchop/tof-axis) no outro, e o ∆v aparece como um [mapa de calor em cores](porkchop/dv-heatmap). Surgem zonas baratas, muitas vezes como um par de lóbulos, um Tipo I rápido e um Tipo II mais longo: as janelas de lançamento. Fora delas: vermelho, caro, impossível com os foguetes atuais. [Ler os contornos](porkchop/contour-reading) é metade do trabalho de um especialista em dinâmica de voo.",
         "Dois termos técnicos que você verá em todo lugar: [C3](propulsion/c3) é a energia de lançamento que seu foguete precisa para deixar o poço gravitacional da Terra. [V∞](propulsion/v-infinity) (\"v-infinito\") é sua velocidade relativa ao destino no momento em que você chega. Ambos vêm diretamente da matemática do porkchop."
       ]
     },
@@ -110,7 +110,7 @@
       "paths": [
         "/plan"
       ],
-      "text": "Escolha um destino, escolha um ano de lançamento, veja o porkchop. O lobo é onde as transferências de Hohmann se escondem."
+      "text": "Escolha um destino, veja o porkchop e compare-o com os da NASA e do JPL."
     },
     {
       "paths": [

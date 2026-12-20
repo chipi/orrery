@@ -44,5 +44,9 @@
   "milky-way-bar-lucey-2023": "示意图中棒半长范围的较短一端：约 3.5 kpc，来自 APOGEE DR17 与 Gaia eDR3 中约 21 万颗恒星的轨道；棒的末端有延伸至 4.8 kpc 的恒星密度超出区。其他方法最大可得约 5 kpc（Wegg et al. 2015）。",
   "local-volume-distance-papers": "/explore 中本星系板、室女座超星系团和拉尼亚凯亚各层级里的星系群与星系团所依据的已发表距离（红巨星分支顶端、表面亮度涨落和红移距离，每个结构一篇论文），以及定义本星系板并给出其大小（宽约 10 Mpc，McCall 2014）的论文和关于本超星系团的论文。名称和类型来自 NASA/IPAC NED；每个层级的布局均为手绘。",
   "laniakea-tully-2014": "拉尼亚凯亚层级：把超星系团定义为共同流动的吸引盆地，其大小（直径 12,000 km/s，约 160 Mpc）、名称和焦点（巨引源），均来自 Cosmicflows-2 的速度场。层级内的位置为手绘。",
-  "cosmic-web-structure-papers": "/explore 宇宙网层级中各结构所依据的论文：Sloan Great Wall（Gott et al. 2005，中位距离 310 Mpc）、Shapley Concentration（Proust et al. 2006）、Horologium-Reticulum Supercluster（Fleenor et al. 2005）和 Boötes Void（Kirshner et al. 1981）。该层级是手绘的网络拓扑示意图，而不是地图；只从论文中取用了大致距离。其他结构的名称来自 NASA/IPAC NED。"
+  "cosmic-web-structure-papers": "/explore 宇宙网层级中各结构所依据的论文：Sloan Great Wall（Gott et al. 2005，中位距离 310 Mpc）、Shapley Concentration（Proust et al. 2006）、Horologium-Reticulum Supercluster（Fleenor et al. 2005）和 Boötes Void（Kirshner et al. 1981）。该层级是手绘的网络拓扑示意图，而不是地图；只从论文中取用了大致距离。其他结构的名称来自 NASA/IPAC NED。",
+  "izzo-2015-lambert": "Orrery 的一个 Lambert 求解器所遵循的方法：给定两个位置以及它们之间的时间间隔，求出连接这两点的轨道。它用于计算 /plan 中的三维发射窗口、Physics Lab 中的 猪排图与转移公式，以及 /fly 在真实位置之间绘制的滑行段。",
+  "jpl-sbdb-mission-design": "JPL 自己的小行星与彗星 猪排图计算器。对于贝努、谷神星、灶神星和灵神星（Psyche），/plan 的 “参考资料”标签页按发射年份列出该 JPL 工具找到的、发射能量最低和到达速度最低的转移方案，并与 Orrery 在相同日期下的三维解并列对照（两者相差约 1%以内）。其中一行（贝努，2027 年，到达速度最低）未作对照：其日期之间没有与之匹配的直接转移。",
+  "nasa-glenn-mars-handbook": "NASA 公布的 猪排图，涵盖 2026 至 2045 年间每一个地球至火星的发射机会，并给出各发射窗口的最低发射能量（C3）与最低到达速度，适用于 I 型和 II 型转移。/plan 的 “参考资料”标签页将 2026 年和 2028 年的窗口与 Orrery 在相同日期下的三维解并列对照（两者相差在 0.1% 以内），Physics Lab 的 猪排图卡片也对这两个窗口做了标注。2035、2037 和 2039 年的表格未收录在内：其所列日期之间没有与之匹配的直接转移。",
+  "ula-mission-booklets": "各次火星任务发射时所对应的发射能量（C3），数据取自火箭制造商自身的任务手册。/plan 的 “参考资料”标签页将 Orrery 在每次任务发射日期与到达日期下的三维解与之并列对照：共四次已执行的直接转移至火星的任务。"
 }

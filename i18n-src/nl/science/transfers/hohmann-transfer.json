@@ -10,7 +10,7 @@
   "body_paragraphs": [
     "Stel je voor dat je in een cirkelbaan om de Zon zit en een hogere baan wilt bereiken — zeg van Aarde naar Mars. De goedkoopste manier is een Hohmann-transferbaan: een ellips waarvan het perihelium je startbaan raakt en waarvan het aphelium de doelbaan raakt. Twee motorontstekingen brengen je daar. Eén in het perihelium om de baan van de Aarde te verlaten en de ellips op te gaan. Eén in het aphelium om in de doelbaan weer een cirkelbaan te krijgen.",
     "Het is het goedkoopste pad met impulsmanoeuvres, maar ook het langzaamste. Aarde-naar-Mars duurt met een Hohmann-transferbaan ongeveer 259 dagen. Sneller willen? Geef harder gas en vlieg een uitgerekte ellips met een hogere snelheid in het perihelium. De aankomst-V∞ stijgt, de remming bij de bestemming wordt groter en je totale ∆v-kosten lopen steil op.",
-    "Op de porkchop-plot van Orrery op `/plan` zie je dit direct: rond het natuurlijke Hohmann-venster, voor Mars elke 26 maanden, ligt een rustig dal van koele blauwgroene cellen, met steeds duurdere contouren naarmate je naar kortere reistijden gaat."
+    "Op de `/plan`-porkchop van Orrery zie je dit rechtstreeks: een rustig bekken van koele blauwe cellen, voor Mars elke 26 maanden, met de goedkoopste transfers dicht bij de Hohmann-transfer (enkele weken sneller of langzamer, omdat de werkelijke baan van Mars elliptisch en gekanteld is), en steeds duurdere cellen naarmate je naar kortere reistijden toe gaat."
   ],
   "diagram_caption": "Baan van de Aarde (binnen) · baan van Mars (buiten) · Hohmann-transferellips met het perihelium bij de Aarde en het aphelium bij Mars."
 }

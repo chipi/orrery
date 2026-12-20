@@ -5,7 +5,17 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 
 ## Moved here from 0.9.14 (operator, 2026-12-17)
 
-- #672: 3D Lambert porkchops.
+- #672: 3D Lambert porkchops (RFC-043). Done: steps 0–4; step 5 (/plan references, C3 view, exact
+  dates, 180° line, hatch, credit line, Lab card markers and /plan link, MCP `references`, e2e;
+  design round 1 approved by the operator 2026-12-20, critique in `672-design-critique.md`). Open:
+  step 6 (copy sweep, science review, translations of the new strings), step 7 (docs), the gates,
+  the PR. Follow-ups #680 (multi-rev), #681 (moons), #682 (Earth→Moon in 3D).
+- Open question for the operator (from #672 design round 1): Saturn and Jupiter are almost all red
+  on /plan's fixed 3.2–16.2 km/s colour scale (the cheapest Saturn cell is 16.10 km/s), as before
+  3D; scale the colours per destination (the grid format already has `dv_color_range`)? Also: the
+  Pluto chart's cheapest 3D cell sits on the axis edge (12000 d).
+- Fixed on the branch (also on prod): after `/plan?dest=saturn`, choosing Mars in the select
+  snapped back to Saturn.
 - Done (checked 2026-12-20): the mini flight map on /fly linking /fly and the Lab
   (`../2026-12-08-fly-flight-map-next.md`, superseded). Built in 0.9.14 as the CAPCOM wall's flight
   map ([UXD-059](../../uxs/decisions/UXD-059-capcom-wall-led-clock-flight-map-and-numbered-flight-plan.md),

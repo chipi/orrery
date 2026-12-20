@@ -3,7 +3,7 @@
   "seo_title": "Space Science Encyclopedia: Orbits, Rockets, Planets",
   "seo_description": "175 plain-language articles on orbital mechanics, transfers, propulsion, mission phases, exoplanets and life in space, with interactive diagrams.",
   "intro_paragraphs": [
-    "Welcome. This is the part of Orrery where the buttons stop being magic. Every label in the HUD, every coloured contour in the porkchop, every burn marker on the trajectory — this section explains where it comes from. Read it like a comic book: the diagrams do most of the work, and every italicised term is a link you can chase as deep as you want.",
+    "Welcome. This is the part of Orrery where the buttons stop being magic. Every label in the HUD, every coloured cell in the porkchop, every burn marker on the trajectory — this section explains where it comes from. Read it like a comic book: the diagrams do most of the work, and every italicised term is a link you can chase as deep as you want.",
     "We're going to build a rocket together. Not a literal one — Orrery is a simulator — but the same chain of decisions a real flight team makes, in the order they'd make them. By the end you'll know why launch windows happen every 26 months for Mars and every month for the Moon, why a free-return trajectory exists, and why thrust is the cheapest part of a mission and fuel is the entire fight."
   ],
   "chapters": [
@@ -38,7 +38,7 @@
       "paragraphs": [
         "Robert Heinlein wrote it: \"Once you're in orbit, you're halfway to anywhere in the solar system.\" He wasn't kidding. Reaching low Earth orbit costs ~9.4 km/s of ∆v. Going from there to Mars costs another ~3.6 km/s. The hardest part is already behind you.",
         "The cheapest interplanetary route is a [Hohmann transfer](transfers/hohmann-transfer): an ellipse that just barely kisses Earth's orbit at one end and the destination's orbit at the other. Two burns, no wasted fuel. To Mars it takes ~8.5 months. Slow, but optimal.",
-        "Want to go faster? Solve a [Lambert's problem](transfers/lambert-problem) — pick your departure date and your transit time, and Lambert tells you the unique [transfer ellipse](transfers/transfer-ellipse) that connects them. That's exactly what Orrery's [/plan](app:/plan) screen does, ten thousand times in parallel, to draw a porkchop plot.",
+        "Want to go faster? Solve a [Lambert's problem](transfers/lambert-problem) — pick your departure date and your transit time, and Lambert tells you the unique [transfer ellipse](transfers/transfer-ellipse) that connects them. That's what Orrery does for every cell of a porkchop plot: about eleven thousand Lambert problems per chart, solved in 3D when the site is built, so [/plan](app:/plan) opens with the answer.",
         "Need to go even further? Steal speed from a planet. A [gravity assist](transfers/gravity-assist) uses a flyby to change your trajectory at zero fuel cost — Voyager 2 used four of them to reach Neptune. The whole solar system stitches together as [patched conics](transfers/patched-conics): a series of [conic-section](transfers/conic-sections) arcs handed off between gravitational neighbourhoods like batons in a relay race."
       ]
     },
@@ -49,7 +49,7 @@
       "diagram_caption": "A porkchop. Each contour is constant ∆v; the lobe is when nature makes Mars cheap.",
       "paragraphs": [
         "Earth and Mars don't sit still. Earth races around the Sun every 365 days, Mars every 687. Their relative geometry repeats only every ~26 months — and most of those months, the planets are too far apart, on the wrong sides of the Sun, to reach cheaply. Mission design starts with a calendar, not a rocket.",
-        "The [porkchop plot](porkchop/what-is-a-porkchop) is how engineers see this. Departure date along [one axis](porkchop/departure-axis), [flight time](porkchop/tof-axis) along the other, ∆v as a [colour heatmap](porkchop/dv-heatmap). Cheap zones appear as oval lobes — the launch windows. Outside the lobe: red, expensive, impossible-with-current-rockets. [Reading the contours](porkchop/contour-reading) is half the job of a flight dynamicist.",
+        "The [porkchop plot](porkchop/what-is-a-porkchop) is how engineers see this. Departure date along [one axis](porkchop/departure-axis), [flight time](porkchop/tof-axis) along the other, ∆v as a [colour heatmap](porkchop/dv-heatmap). Cheap zones appear as a pair of lobes, a quick Type I and a longer Type II — the launch windows. Outside them: red, expensive, impossible-with-current-rockets. [Reading the contours](porkchop/contour-reading) is half the job of a flight dynamicist.",
         "Two technical terms you'll see everywhere: [C3](propulsion/c3) is the launch energy your rocket needs to leave Earth's gravity well. [V∞](propulsion/v-infinity) (\"v-infinity\") is your speed relative to the destination at the moment you arrive. Both come straight out of the porkchop math."
       ]
     },
@@ -106,7 +106,7 @@
     },
     {
       "paths": ["/plan"],
-      "text": "Pick a destination, pick a launch year, see the porkchop. The lobe is where Hohmann transfers hide."
+      "text": "Pick a destination, see the porkchop, and check it against NASA's and JPL's own."
     },
     {
       "paths": ["/fly"],

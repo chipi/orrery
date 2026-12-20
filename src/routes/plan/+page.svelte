@@ -1489,6 +1489,13 @@
             onUse={useReference}
             onFly={flyReference}
             onShowMars={() => goto(localizeHref(localHref('/plan')))}
+            emptyBody={isGeoDestination
+              ? m.plan_refs_empty_body_moon()
+              : isMoonMissionDestination
+                ? m.plan_refs_empty_body_moons({
+                    host: destinationLabel(chartBody(destinationId)?.id as PlanDestinationId),
+                  })
+                : undefined}
           />
         </div>
       {:else}
@@ -1550,7 +1557,13 @@
               </div>
             </dd>
             {#if boundary.length > 0}
-              <dt>{m.plan_type_ii()} / {m.plan_type_i()}</dt>
+              <dt>
+                {m.plan_type_ii()} / {m.plan_type_i()}<ScienceChip
+                  tab="porkchop"
+                  section="contour-reading"
+                  label={m.chip_label_contour_reading()}
+                />
+              </dt>
               <dd>{m.plan_explainer_ridge()}</dd>
             {/if}
             <dt>

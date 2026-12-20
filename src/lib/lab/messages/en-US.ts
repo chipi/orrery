@@ -1074,7 +1074,7 @@ const messages: Record<string, string> = {
   lab_fig_polar_node: "dashed: where the orbit crosses north",
   lab_fig_polar_title: "From above the North Pole",
   lab_fig_porkchop_at: "Leave {dep}, arrive {arr} ({tof}): C3 {value}, arrival v∞ {vinf}",
-  lab_fig_porkchop_hint: "Solid lines: C3 in km²/s². Dashed: arrival v∞ in km/s. Point at the plot to read any transfer.",
+  lab_fig_porkchop_hint: "Solid lines: C3 in km²/s². Dashed: arrival v∞ in km/s. The dash-dot line at 180° separates Type I (below) from Type II (above). Point at the plot to read any transfer.",
   lab_fig_q: "Dynamic pressure",
   lab_fig_range_axis: "Downrange from the entry interface (km)",
   lab_fig_range_hint: "Slide the target: the computer finds the bank that lands there, and the peak g changes with it.",

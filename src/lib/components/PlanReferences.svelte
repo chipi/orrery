@@ -28,9 +28,12 @@
     onFly: (row: PlanReference) => void;
     /** Shown when no source covers the destination. */
     onShowMars: () => void;
+    /** What the chart is, when no source covers it (the Moon and the moon trips differ). */
+    emptyBody?: string;
   }
 
-  let { groups, dest, locale, pickedKey, onPick, onUse, onFly, onShowMars }: Props = $props();
+  let { groups, dest, locale, pickedKey, onPick, onUse, onFly, onShowMars, emptyBody }: Props =
+    $props();
 
   // Names and citations stay as the sources print them (never translated).
   const CITE: Record<ReferenceGroupId, { text: string; href: string }> = {
@@ -75,7 +78,7 @@
 {#if total === 0}
   <div class="refs-empty" data-testid="plan-refs-empty">
     <p class="refs-empty-title">{m.plan_refs_empty_title({ dest })}</p>
-    <p class="refs-note">{m.plan_refs_empty_body()}</p>
+    <p class="refs-note">{emptyBody ?? m.plan_refs_empty_body()}</p>
     <button type="button" class="refs-action secondary" onclick={onShowMars}>
       {m.plan_refs_empty_cta()}
     </button>

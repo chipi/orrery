@@ -23,7 +23,8 @@ import { flyPathDays, labelToPlanetId } from '../src/lib/fly-mission-apply';
 import type { FlightTimelineEvent } from '../src/types/mission';
 import { readMissionEvents } from './lib/mission-events-file';
 import { dateToSimDay } from '../src/lib/sim-day';
-import { lambertLeg3 } from '../src/lib/physics/transfer/conic-leg';
+import { lambert, propagateConic } from '../src/lib/physics/transfer/lambert';
+import { MU_SUN_AU3_D2 } from '../src/lib/physics/util/constants';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
 
@@ -264,8 +265,9 @@ for (const id of process.argv.slice(2)) {
       // Within one revolution, the real conic between the two encounters (Lambert, in 3D: the
       // plane through the Sun and both bodies' true positions). Resonant legs that loop the Sun
       // more than once keep the estimate.
-      const conic =
-        k === 0 ? lambertLeg3({ x: a.x, y: a.z, z: a.y }, { x: b.x, y: b.z, z: b.y }, dt) : null;
+      const legFrom = { x: a.x, y: a.z, z: a.y };
+      const sol = k === 0 ? lambert(legFrom, { x: b.x, y: b.z, z: b.y }, dt, MU_SUN_AU3_D2) : null;
+      const conic = sol ? propagateConic(legFrom, sol.v1, MU_SUN_AU3_D2) : null;
       if (conic) {
         solved += 1;
         for (let j = 1; j < n; j++) {

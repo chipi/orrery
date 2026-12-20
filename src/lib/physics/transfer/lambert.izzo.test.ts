@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Vec3 } from '../ephemeris/planets';
-import { lambertEndVelocities } from './helio-state';
-import { lambert, propagateConic, solveLambertPrograde } from './lambert';
+import { lambert, propagateConic } from './lambert';
 
 const MU_EARTH = 398600;
 const close = (a: Vec3, b: Vec3, tol: number) => {
@@ -76,35 +75,17 @@ describe('lambert (Izzo 2015)', () => {
     expect(hyperbolic).toBeGreaterThan(20);
   });
 
-  it('agrees with the flat solver on in-plane transfers it can solve', () => {
-    const rand = rng(43);
-    let compared = 0;
-    for (let n = 0; n < 300; n++) {
-      const th1 = 2 * Math.PI * rand();
-      const th2 = 2 * Math.PI * rand();
-      const r1: [number, number] = [Math.cos(th1), Math.sin(th1)];
-      const r2: [number, number] = [1.52 * Math.cos(th2), 1.52 * Math.sin(th2)];
-      const tof = 0.3 + 1.2 * rand();
-      const mu = 4 * Math.PI * Math.PI;
-      const old = solveLambertPrograde(r1, r2, tof, mu);
-      if (!old) continue;
-      const R1 = { x: r1[0], y: r1[1], z: 0 };
-      const R2 = { x: r2[0], y: r2[1], z: 0 };
-      const s = lambert(R1, R2, tof, mu)!;
-      expect(s).not.toBeNull();
-      const differs =
-        Math.abs(len(s.v1) / old.v1 - 1) > 1e-7 || Math.abs(len(s.v2) / old.v2 - 1) > 1e-7;
-      if (differs) {
-        // Decision 2's exception: a larger deviation only where the new answer is shown better.
-        const ov = lambertEndVelocities(r1, r2, old.p, mu)!;
-        const missOld = dist(propagateConic(R1, { x: ov.v1[0], y: ov.v1[1], z: 0 }, mu)(tof), R2);
-        const missNew = dist(propagateConic(R1, s.v1, mu)(tof), R2);
-        expect(missNew).toBeLessThan(1e-9);
-        expect(missNew).toBeLessThan(missOld);
-      }
-      compared++;
+  // RFC-043 §9.2: a 120-day Earth → Ceres transfer starts on the parabola (x ≈ 1), where the
+  // Householder derivatives divide by zero; the solver returned null for 119-121 days.
+  it('converges on a transfer that starts on the parabola', () => {
+    const r1 = { x: 0.8498645091016598, y: -0.5491726552336894, z: 3.692008854358541e-5 };
+    const r2 = { x: 2.7907493282982916, y: -0.900762740320999, z: -0.5425362758851336 };
+    const mu = (4 * Math.PI ** 2) / 365.25 ** 2; // AU³/day²
+    for (const tof of [119, 120, 121]) {
+      const s = lambert(r1, r2, tof, mu)!;
+      expect(s, `${tof} d`).not.toBeNull();
+      expect(dist(propagateConic(r1, s.v1, mu)(tof), r2) / len(r2)).toBeLessThan(1e-9);
     }
-    expect(compared).toBeGreaterThan(200);
   });
 
   it('exactly opposite endpoints: solved in the given pole’s plane, null without one', () => {

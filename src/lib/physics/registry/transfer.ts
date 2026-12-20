@@ -8,13 +8,14 @@ import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
 import { phaseTimeline } from '../transfer/phase-timeline';
-import { lambertLeg3 } from '../transfer/conic-leg';
+import { lambert, propagateConic } from '../transfer/lambert';
 import { solveFreeReturn, type FreeReturnSolve } from '../transfer/free-return';
 import { bodyPosition } from '../ephemeris/bodies';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
 import {
   AU_TO_KM,
   MOON_ORBIT_RADIUS_KM,
+  MU_SUN_AU3_D2,
   MU_SUN_KM3_S2,
   MU_EARTH_KM3_S2,
   MU_MOON_KM3_S2,
@@ -48,8 +49,9 @@ function mars2020Cruise() {
   const t0 = M.launchDay.value;
   const days = M.landingDay.value - t0;
   const r1 = bodyPosition('earth', t0);
-  const leg = lambertLeg3(r1, bodyPosition('mars', t0 + days), days);
-  if (!leg) return undefined;
+  const s = lambert(r1, bodyPosition('mars', t0 + days), days, MU_SUN_AU3_D2);
+  if (!s) return undefined;
+  const leg = propagateConic(r1, s.v1, MU_SUN_AU3_D2);
   const turn = -Math.atan2(r1.y, r1.x);
   const c = Math.cos(turn);
   const sn = Math.sin(turn);

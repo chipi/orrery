@@ -20,6 +20,8 @@ export const AUPYR_TO_KMS = 4.7404;
 // ─── Gravitational parameters (µ = GM) — unit IN THE NAME ────────────────────
 /** Heliocentric µ in Gaussian units (Kepler's third law: 4π² AU³/yr²). */
 export const MU_SUN_AU3_YR2 = 4 * Math.PI ** 2;
+/** The same, in AU³/day² (the arcs' unit: positions in AU, times in days). */
+export const MU_SUN_AU3_D2 = MU_SUN_AU3_YR2 / (365.25 * 365.25);
 /** Heliocentric µ, IAU (km³/s²). */
 export const MU_SUN_KM3_S2 = 1.327_124_400_18e11;
 /** Geocentric µ, EGM96 (m³/s²). */

@@ -3,20 +3,17 @@
  * `src/workers/`) so it can be unit-tested without needing a real
  * Worker context — Vitest's jsdom doesn't ship `self`/Worker globals.
  *
- * The Lambert worker (`src/workers/lambert.worker.ts`) is now a thin
- * shell that wires `self.addEventListener('message', …)` to this
- * function and serialises progress + result over postMessage. The
- * worker tracks the most-recent-request id and feeds that into
- * `shouldCancel` so a new request implicitly cancels any in-flight
- * compute (RFC-003 / ADR-022).
+ * Called by the build (`scripts/precompute-porkchops.ts`) and the Lab /
+ * MCP `porkchop` formula; the browser Lambert worker it once fed was
+ * removed in RFC-043 (nothing imported it).
  *
  * Earth/Mars heliocentric model is the same one used in `/explore` —
  * see `lambert-grid.constants.ts` for the values, derived from
  * `static/data/planets.json` at build time so they stay in sync.
  */
 
-import { solveLambertPrograde } from './lambert';
-import { bodyHelioVelXY, bodyHelioXY, lambertEndVelocities, type HelioBody } from './helio-state';
+import { lambert } from './lambert';
+import { bodyHelioVelXY, bodyHelioXY, type HelioBody } from './helio-state';
 import {
   DESTINATIONS,
   EARTH_ORBIT,
@@ -124,18 +121,22 @@ export function vInfPair(
   // Grid days count from 2026-01-01; the elements are at J2000.
   const t1 = depDay + HELIO_GRID_EPOCH_SIM_DAY;
   const t2 = arrDay + HELIO_GRID_EPOCH_SIM_DAY;
-  const r1 = bodyHelioXY(t1, EARTH_ORBIT);
-  const r2 = bodyHelioXY(t2, destination);
-
-  const result = solveLambertPrograde(r1, r2, (arrDay - depDay) / 365.25, MU_SUN);
-  if (!result) return null;
-  const ends = lambertEndVelocities(r1, r2, result.p, MU_SUN);
-  if (!ends) return null;
+  const [x1, y1] = bodyHelioXY(t1, EARTH_ORBIT);
+  const [x2, y2] = bodyHelioXY(t2, destination);
+  const s = lambert(
+    { x: x1, y: y1, z: 0 },
+    { x: x2, y: y2, z: 0 },
+    (arrDay - depDay) / 365.25,
+    MU_SUN,
+  );
+  // RFC-043 step 1: a cell the old elliptic solver could not solve stays failed until step 4
+  // switches hyperbolic transfers on (decision 14).
+  if (!s || s.a < 0) return null;
   const vE = bodyHelioVelXY(t1, EARTH_ORBIT);
   const vD = bodyHelioVelXY(t2, destination);
   return {
-    dep: Math.hypot(ends.v1[0] - vE[0], ends.v1[1] - vE[1]) * AU_PER_YR_TO_KMS,
-    arr: Math.hypot(ends.v2[0] - vD[0], ends.v2[1] - vD[1]) * AU_PER_YR_TO_KMS,
+    dep: Math.hypot(s.v1.x - vE[0], s.v1.y - vE[1]) * AU_PER_YR_TO_KMS,
+    arr: Math.hypot(s.v2.x - vD[0], s.v2.y - vD[1]) * AU_PER_YR_TO_KMS,
   };
 }
 

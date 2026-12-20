@@ -10,7 +10,7 @@
  *
  * Access is namespaced by domain, e.g.:
  *   import { transfer, ephemeris } from '$lib/physics';
- *   transfer.solveLambert(...);  ephemeris.heliocentric(...);
+ *   transfer.lambert(...);  ephemeris.heliocentric(...);
  * Individual modules remain importable directly (`$lib/physics/transfer/lambert`);
  * this barrel is the canonical public surface both consumers share.
  *

@@ -19,13 +19,9 @@
  * patched-conic here is the honest *upper* bound, and the caption says so.
  */
 
-import { solveLambertPrograde } from '$lib/physics/transfer/lambert';
+import { lambert } from '$lib/physics/transfer/lambert';
 import { DV_FAILED } from '$lib/physics/transfer/lambert-grid';
-import {
-  bodyHelioVelXY,
-  bodyHelioXY,
-  lambertEndVelocities,
-} from '$lib/physics/transfer/helio-state';
+import { bodyHelioVelXY, bodyHelioXY } from '$lib/physics/transfer/helio-state';
 import {
   EARTH_ORBIT,
   HELIO_GRID_EPOCH_SIM_DAY,
@@ -85,13 +81,11 @@ export function interplanetaryMoonDv(
   // Grid days count from 2026-01-01; the elements are at J2000.
   const t1 = depDay + HELIO_GRID_EPOCH_SIM_DAY;
   const t2 = arrDay + HELIO_GRID_EPOCH_SIM_DAY;
-  const r1 = bodyHelioXY(t1, EARTH_ORBIT);
-  const r2 = bodyHelioXY(t2, host);
-
-  const result = solveLambertPrograde(r1, r2, tofYr, MU_SUN);
-  if (!result) return INFEASIBLE;
-  const ends = lambertEndVelocities(r1, r2, result.p, MU_SUN);
-  if (!ends) return INFEASIBLE;
+  const [x1, y1] = bodyHelioXY(t1, EARTH_ORBIT);
+  const [x2, y2] = bodyHelioXY(t2, host);
+  const sol = lambert({ x: x1, y: y1, z: 0 }, { x: x2, y: y2, z: 0 }, tofYr, MU_SUN);
+  // RFC-043 step 1: hyperbolic transfers stay infeasible until step 4 (decision 14).
+  if (!sol || sol.a < 0) return INFEASIBLE;
 
   // VECTOR hyperbolic excesses (B1): the transfer's velocity (Lagrange f/g) minus Earth's and
   // the host's own velocity on their eccentric orbits. A scalar |vDest − v2| collapses on fast
@@ -99,8 +93,8 @@ export function interplanetaryMoonDv(
   // well-drop below; "the planet moves tangentially" misses an eccentric host's radial motion.
   const vE = bodyHelioVelXY(t1, EARTH_ORBIT);
   const vH = bodyHelioVelXY(t2, host);
-  const departure = Math.hypot(ends.v1[0] - vE[0], ends.v1[1] - vE[1]) * AU_PER_YR_TO_KMS;
-  const vInfHost = Math.hypot(ends.v2[0] - vH[0], ends.v2[1] - vH[1]) * AU_PER_YR_TO_KMS;
+  const departure = Math.hypot(sol.v1.x - vE[0], sol.v1.y - vE[1]) * AU_PER_YR_TO_KMS;
+  const vInfHost = Math.hypot(sol.v2.x - vH[0], sol.v2.y - vH[1]) * AU_PER_YR_TO_KMS;
 
   // ── Leg 2: host well → moon-orbit insertion (patched-conic) ──
   const muHost = MU_HOST[moon.host];

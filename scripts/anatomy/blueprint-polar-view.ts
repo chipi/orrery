@@ -7,7 +7,7 @@
  *   npx tsx scripts/anatomy/blueprint-polar-view.ts <mission> <out.png>
  *
  * Geometry, all from sourced facts: the Earth → Jupiter leg is the prograde Lambert conic between
- * the two real positions (site ephemeris, src/lib/physics/transfer/conic-leg.ts). The flyby happened at the
+ * the two real positions (site ephemeris, src/lib/physics/transfer/lambert.ts). The flyby happened at the
  * post-Jupiter orbit's aphelion (Jupiter was 5.4 AU out; the published aphelion is 5.40 AU), so
  * that orbit's major axis is the Sun–Jupiter line, it lies tilted `inclDeg` about that line, has
  * the published perihelion, and heads south first (the first polar pass was over the south pole).
@@ -16,7 +16,8 @@
  */
 import sharp from 'sharp';
 import { heliocentric, julianDay } from '../../src/lib/physics/ephemeris';
-import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg';
+import { lambert, propagateConic } from '../../src/lib/physics/transfer/lambert';
+import { MU_SUN_AU3_D2 } from '../../src/lib/physics/util/constants';
 
 const MISSIONS: Record<
   string,
@@ -64,11 +65,13 @@ const orbit = (E: number): V => {
   const py = b * Math.sin(E);
   return { x: -px * u.x + py * q.x, y: -px * u.y + py * q.y, z: py * q.z };
 };
-const leg = lambertLeg({ x: earth.x, z: earth.y }, { x: jup.x, z: jup.y }, jdJ - jdL, 5e-3);
-if (!leg) throw new Error('no Lambert leg Earth → Jupiter');
+const earth0 = { x: earth.x, y: earth.y, z: 0 };
+const sol = lambert(earth0, { x: jup.x, y: jup.y, z: 0 }, jdJ - jdL, MU_SUN_AU3_D2);
+if (!sol) throw new Error('no Lambert leg Earth → Jupiter');
+const leg = propagateConic(earth0, sol.v1, MU_SUN_AU3_D2);
 const cruise: V[] = Array.from({ length: 301 }, (_, k) => {
   const p = leg(((jdJ - jdL) * k) / 300);
-  return { x: p.x, y: p.z, z: 0 };
+  return { x: p.x, y: p.y, z: 0 };
 });
 const ring: V[] = Array.from({ length: 721 }, (_, k) => orbit((2 * Math.PI * k) / 720));
 const along = (v: V) => v.x * u.x + v.y * u.y;

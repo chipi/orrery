@@ -6,10 +6,9 @@
  * driver on `kind: 'geo'`.
  */
 
-import { solveLambert } from './lambert';
+import { lambert } from './lambert';
 import { DV_FAILED } from './lambert-grid';
 import {
-  AMAX_GEO,
   EPOCH_JD,
   MU_EARTH,
   MU_MOON,
@@ -57,18 +56,22 @@ export function geoTransferDv(depDay: number, tofDay: number): GeoTransfer {
   const r1: [number, number] = [(-r2[0] / r2mag) * R_LEO, (-r2[1] / r2mag) * R_LEO];
 
   const tofSec = tofDay * 86_400;
-  // Low branch covers fast transfers up to the ~5 d minimum-energy ceiling;
-  // beyond it the only feasible 180° transfer is the HIGH branch (slow /
-  // phasing arcs, out to the 14 d TOF axis — ADR-085). Try low first (keeps
-  // every fast cell byte-identical), fall back to high for the slow band.
-  const res =
-    solveLambert(r1, r2, tofSec, MU_EARTH, AMAX_GEO) ??
-    solveLambert(r1, r2, tofSec, MU_EARTH, AMAX_GEO, { highPath: true });
-  if (!res) return INFEASIBLE;
+  // Every transfer here sweeps exactly 180° (departure opposite the Moon), where 3D has no defined
+  // plane: the ecliptic pole gives it (RFC-043 decision 12). One curve covers the fast and the slow
+  // (phasing) transfers out to the 14 d TOF axis (ADR-085).
+  const res = lambert(
+    { x: r1[0], y: r1[1], z: 0 },
+    { x: r2[0], y: r2[1], z: 0 },
+    tofSec,
+    MU_EARTH,
+    { pole: { x: 0, y: 0, z: 1 } },
+  );
+  // RFC-043 step 1: hyperbolic transfers stay infeasible until step 4 (decision 14).
+  if (!res || res.a < 0) return INFEASIBLE;
 
   // TLI — both speeds geocentric. The transfer is ≥99.9% tangential at LEO
   // (perigee of the 180° arc), so the scalar departure ∆v is exact to 2nd order.
-  const tli = Math.abs(res.v1 - V_LEO_CIRC);
+  const tli = Math.abs(Math.hypot(res.v1.x, res.v1.y, res.v1.z) - V_LEO_CIRC);
 
   // LOI — patched-conic at the Moon with a VECTOR v∞ (review fix — a scalar
   // |v2 − vMoon| collapses on fast transfers and inverts the TOF gradient,
@@ -79,7 +82,8 @@ export function geoTransferDv(depDay: number, tofDay: number): GeoTransfer {
   // carry a large radial component the scalar form ignored.
   const p = (2 * R_LEO * r2mag) / (R_LEO + r2mag);
   const vt2 = Math.sqrt(MU_EARTH * p) / r2mag; // tangential (horizontal) speed at the Moon
-  const vr2 = Math.sqrt(Math.max(0, res.v2 * res.v2 - vt2 * vt2)); // radial (climb) speed
+  const v2 = Math.hypot(res.v2.x, res.v2.y, res.v2.z);
+  const vr2 = Math.sqrt(Math.max(0, v2 * v2 - vt2 * vt2)); // radial (climb) speed
   const vMoon = moonSpeedKmS(jdArr);
   const vInf = Math.hypot(vr2, vt2 - vMoon);
   const loi = Math.sqrt(vInf * vInf + (2 * MU_MOON) / R_LLO) - V_LLO_CIRC;

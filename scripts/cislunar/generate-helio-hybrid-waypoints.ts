@@ -40,7 +40,8 @@ import {
 } from '../../src/lib/interplanetary-geometry.ts';
 import type { DestinationId } from '../../src/lib/physics/transfer/lambert-grid.constants.ts';
 import { earthPos, destinationPos } from '../../src/lib/physics/transfer/mission-arc.ts';
-import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg.ts';
+import { lambert, propagateConic } from '../../src/lib/physics/transfer/lambert.ts';
+import { MU_SUN_AU3_D2 } from '../../src/lib/physics/util/constants.ts';
 import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
 import { readMissionEvents } from '../lib/mission-events-file';
 
@@ -117,7 +118,7 @@ const trajectory = buildInterplanetaryTrajectory(analyticProfile, {
 // The builder's cruise is an endpoint-pinned ellipse with a = (r1 + r2) / 2 that
 // ignores the time of flight; on long transfer angles it swung inside Earth's
 // orbit (Mangalyaan to 0.48 AU). Replace it with the conic that flies Earth →
-// target in exactly transit_days (Lambert, src/lib/physics/transfer/conic-leg.ts), sampled
+// target in exactly transit_days (Lambert, src/lib/physics/transfer/lambert.ts), sampled
 // evenly in time; keep the estimate only where no single-revolution conic fits.
 // The conic starts at the injection burn: a craft that waits in Earth orbit
 // first (Mangalyaan, 25 days of perigee raising) rides with Earth until then.
@@ -125,7 +126,15 @@ const arrivalBody = (analyticProfile.arrival_body ?? 'mars') as DestinationId;
 const injectionMet = Math.max(0, flightEvents.find((e) => e.type === 'tli_or_tmi')?.met_days ?? 0);
 const r1 = earthPos(depDaySim + injectionMet);
 const r2 = destinationPos(depDaySim + transitDays, arrivalBody);
-const leg = lambertLeg(r1, r2, transitDays - injectionMet);
+const r13 = { x: r1.x, y: r1.z, z: 0 };
+const sol = lambert(r13, { x: r2.x, y: r2.z, z: 0 }, transitDays - injectionMet, MU_SUN_AU3_D2);
+const orbit = sol && propagateConic(r13, sol.v1, MU_SUN_AU3_D2);
+const leg =
+  orbit &&
+  ((t: number) => {
+    const q = orbit(t);
+    return { x: q.x, z: q.y };
+  });
 const cruise = trajectory.phases.find((ph) => ph.type === 'helio_cruise');
 if (leg && cruise) {
   const n = 128;

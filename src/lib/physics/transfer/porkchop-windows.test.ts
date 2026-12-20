@@ -12,7 +12,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { computePorkchopGrid, DV_FAILED } from './lambert-grid';
-import { solveLambertPrograde, solveLambert } from './lambert';
+import { lambert } from './lambert';
 import { MU_SUN, type DestinationId } from './lambert-grid.constants';
 import { heliocentric, julianDay, type PlanetId } from '../ephemeris';
 
@@ -91,24 +91,25 @@ describe('porkchop windows match the JPL Hohmann phase dates', () => {
   }
 });
 
-describe('solveLambertPrograde — long-way and slow transfers', () => {
+describe('lambert — long-way transfers', () => {
   it('solves a prograde Earth → Venus transfer sweeping more than 180°', () => {
     // Venus 200° ahead of Earth: the short-way chord answer would be retrograde.
-    const r1: [number, number] = [1, 0];
     const ang = (200 * Math.PI) / 180;
-    const r2: [number, number] = [0.723 * Math.cos(ang), 0.723 * Math.sin(ang)];
-    const res = solveLambertPrograde(r1, r2, 180 / 365.25, MU_SUN);
+    const r2 = { x: 0.723 * Math.cos(ang), y: 0.723 * Math.sin(ang), z: 0 };
+    const res = lambert({ x: 1, y: 0, z: 0 }, r2, 180 / 365.25, MU_SUN);
     expect(res).not.toBeNull();
     // A prograde long-way transfer to an inner planet sweeps 200° in 180 d: a is between the two orbits.
     expect(res!.a).toBeGreaterThan(0.723 / 2);
     expect(res!.a).toBeLessThan(1.2);
+    expect(res!.v1.y).toBeGreaterThan(0); // prograde: moving counter-clockwise at r1
   });
 
-  it('matches the plain short-way solve when the transfer is under 180°', () => {
-    const r1: [number, number] = [1, 0];
-    const r2: [number, number] = [0, 1.524];
-    const a = solveLambertPrograde(r1, r2, 200 / 365.25, MU_SUN)!;
-    const b = solveLambert(r1, r2, 200 / 365.25, MU_SUN)!;
-    expect(a.a).toBeCloseTo(b.a, 9);
+  it('the long way and the short way are different transfers', () => {
+    const ang = (200 * Math.PI) / 180;
+    const r2 = { x: 0.723 * Math.cos(ang), y: 0.723 * Math.sin(ang), z: 0 };
+    const pro = lambert({ x: 1, y: 0, z: 0 }, r2, 180 / 365.25, MU_SUN)!;
+    const retro = lambert({ x: 1, y: 0, z: 0 }, r2, 180 / 365.25, MU_SUN, { retrograde: true })!;
+    expect(pro.v1.y).toBeGreaterThan(0);
+    expect(retro.v1.y).toBeLessThan(0);
   });
 });

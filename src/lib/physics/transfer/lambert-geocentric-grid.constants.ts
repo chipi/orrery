@@ -2,7 +2,7 @@
  * Geocentric (Earth-centred) constants + Moon-ephemeris adapters for the
  * Earth→Moon porkchop (ADR-085). The heliocentric porkchop lives in
  * `lambert-grid.constants.ts`; this is its geocentric sibling — same
- * μ-parameterized `solveLambert`, different central body.
+ * μ-parameterized `lambert`, different central body.
  *
  * Units here are **km, seconds, km/s** (the heliocentric path is AU/yr).
  * Both paths keep their units isolated inside their own `computeDv*` and
@@ -28,14 +28,6 @@ export const R_LLO = 1837;
 export const V_LEO_CIRC = Math.sqrt(MU_EARTH / R_LEO);
 /** Circular speed in the low-lunar orbit, km/s (≈ 1.634). */
 export const V_LLO_CIRC = Math.sqrt(MU_MOON / R_LLO);
-
-/**
- * Bisection ceiling on the transfer semi-major axis (km) for `solveLambert`.
- * An Earth–Moon transfer needs a ≈ 1.8–3.5×10⁵ km; 2×10⁶ km clears the whole
- * feasible band with margin. (The heliocentric default is AU-scale — see
- * ADR-085 D5 / the `aMax` param on `solveLambert`.)
- */
-export const AMAX_GEO = 2_000_000;
 
 /**
  * Julian Day at grid epoch (depDay = 0) = **2026-01-01 00:00 UTC**.

@@ -108,6 +108,13 @@ ring around the host in the 2D view); nothing shows the moon leg.
     splits the same way (/plan boards first, /fly after). Not chosen: B (the RFC's order, one
     design round for both, copy last).
 
+20. **Ceres, Vesta and Psyche are captured like a planet (A)** — the advisor found "orbit = the
+    arrival v∞" overstated them by 0.47, 0.33 and 0.15 km/s. GM from NAIF gm_de440 (BODY2000001/04/16:
+    62.629, 17.288, 1.590 km³/s²), radii the longest axis in pck00011 (487.3, 289, 139.5 km), the
+    sphere of influence from their Horizons a. Cheapest Orbit cells now Ceres 12.47 (was 12.93),
+    Vesta 8.58, Psyche 10.50; Landing adds a descent. Bennu stays a rendezvous. Revises decision 7
+    for these three. Not chosen: B (keep v∞, say "within 0.5 km/s").
+
 ## Research (2026-12-21, session scratch `arrivals/`)
 
 - **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source

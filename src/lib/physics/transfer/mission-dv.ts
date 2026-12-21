@@ -7,7 +7,8 @@
  *               (the Earth→Moon chart's TLI, from the same orbit);
  *   capture   — at a planet, into a long ellipse at periapsis: periapsis 1.1 radii, apoapsis a third
  *               of the sphere of influence (/plan's one rule; real missions keep their own orbits);
- *   rendezvous — at a small body, matching its speed: the arrival v∞;
+ *   rendezvous — at Bennu, Phobos or Deimos, matching its speed: the arrival v∞ (Ceres, Vesta and
+ *               Psyche are captured like a planet, decision 20);
  *   moon insertion — at a planet's moon, the best 3D approach into a 100 km orbit (#681);
  *   descent   — from that orbit to an airless surface (a Hohmann fall, then the touchdown speed);
  *   entry-landing — Venus, Mars and Titan: the atmosphere brakes, the lander pays only its last part;
@@ -197,7 +198,7 @@ export function missionDvAll(
   if (!body) return {};
   const v = vInfPair(depDay, depDay + tofDays, body);
   if (!isArrivalPlanet(dest)) {
-    // A small body: its gravity is negligible, so orbiting or landing is matching its speed.
+    // Bennu: its gravity is negligible, so orbiting or landing is matching its speed.
     const rendezvous = (): MissionDv =>
       v
         ? done(

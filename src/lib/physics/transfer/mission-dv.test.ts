@@ -62,7 +62,7 @@ describe('what a mission burns (RFC-044)', () => {
     });
   });
 
-  it('a small body: orbiting or landing is a rendezvous at the arrival speed', () => {
+  it('Bennu: orbiting or landing is a rendezvous at the arrival speed', () => {
     const r = missionDv('bennu', 'ORBIT', 1050, 280);
     expect(r.burns.map((b) => b.kind)).toEqual(['departure', 'rendezvous']);
     expect(r.burns[1].dv).toBeCloseTo(r.vInfArr!, 9);
@@ -139,5 +139,19 @@ describe('what a mission burns (RFC-044)', () => {
     const c3 = missionDv('moon', 'ORBIT', 312, 5).c3!;
     expect(c3).toBeLessThan(0);
     expect(c3).toBeGreaterThan(-3);
+  });
+
+  it('Ceres, Vesta and Psyche are captured like a planet: cheaper than matching their speed', () => {
+    for (const [id, dep, tof, saving] of [
+      ['ceres', 900, 300, 0.3],
+      ['vesta', 900, 300, 0.2],
+      ['psyche', 900, 400, 0.08],
+    ] as const) {
+      const all = missionDvAll(id, dep, tof);
+      if (!all.ORBIT!.feasible) continue;
+      expect(all.ORBIT!.burns[1].kind).toBe('capture');
+      expect(all.ORBIT!.vInfArr! - all.ORBIT!.burns[1].dv).toBeGreaterThan(saving);
+      expect(all.LANDING!.burns.map((b) => b.kind)).toEqual(['departure', 'capture', 'descent']);
+    }
   });
 });

@@ -3708,7 +3708,6 @@
   "fleet_spec_thrust": "推力",
   "fleet_spec_stages": "级数",
   "fleet_spec_payload_leo": "近地轨道运载能力",
-  "fleet_spec_payload_mars": "火星运载能力",
   "fleet_spec_crew": "乘员容量",
   "fleet_spec_duration": "任务时长",
   "fleet_spec_volume": "加压容积",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "显示",
   "plan_refuse_cheapest_title": "本图中最便宜的着陆方案",
   "plan_refuse_entry_body_only": "这次行程将以 {speed} km/s 的速度进入{body}大气层。{year}年的 {craft} 是迄今在{body}唯一实施过的进入任务，速度约为 {ceiling} km/s：在那里，还从未有人尝试过比这更快的速度。",
-  "plan_rocket_mass_stack": "发射时的{mission}：轨道器、着陆器和燃料的总质量。请输入您的着陆器质量。"
+  "plan_rocket_mass_stack": "发射时的{mission}：轨道器、着陆器和燃料的总质量。请输入您的着陆器质量。",
+  "fleet_spec_payload_escape": "有效载荷至 C3 {c3}"
 }

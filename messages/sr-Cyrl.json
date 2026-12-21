@@ -3656,7 +3656,6 @@
   "fleet_spec_thrust": "Потисак",
   "fleet_spec_stages": "Степени",
   "fleet_spec_payload_leo": "Корисни терет у ниску орбиту",
-  "fleet_spec_payload_mars": "Корисни терет ка Марсу",
   "fleet_spec_crew": "Посада",
   "fleet_spec_duration": "Трајање мисије",
   "fleet_spec_volume": "Херметизована запремина",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "Прикажи",
   "plan_refuse_cheapest_title": "Најјефтиније слетање на овом графикону",
   "plan_refuse_entry_body_only": "Ово путовање стигло би до атмосфере небеског тела {body} брзином од {speed} km/s. Летелица {craft} је {year}. године извела једини улазак у атмосферу небеског тела {body}, при брзини од око {ceiling} km/s: ништа брже тамо до сада није покушано.",
-  "plan_rocket_mass_stack": "{mission} при лансирању: орбитер, лендер и гориво заједно. Унесите масу свог лендера."
+  "plan_rocket_mass_stack": "{mission} при лансирању: орбитер, лендер и гориво заједно. Унесите масу свог лендера.",
+  "fleet_spec_payload_escape": "Корисни терет до C3 {c3}"
 }

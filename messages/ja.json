@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "推力",
   "fleet_spec_stages": "段数",
   "fleet_spec_payload_leo": "LEO への打ち上げ能力",
-  "fleet_spec_payload_mars": "火星への打ち上げ能力",
   "fleet_spec_crew": "搭乗人数",
   "fleet_spec_duration": "ミッション期間",
   "fleet_spec_volume": "与圧容積",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "表示",
   "plan_refuse_cheapest_title": "このチャートで最も安価な着陸",
   "plan_refuse_entry_body_only": "この行程では、{body}の大気に毎秒{speed} km/sで到達することになります。{year}年に{craft}が行った突入は、{body}でこれまでに実施された唯一の突入で、速度は約{ceiling} km/sでした。これより速い突入は、そこでは試みられていません。",
-  "plan_rocket_mass_stack": "打ち上げ時の{mission}：周回機、着陸機、燃料を合わせた質量です。着陸機の質量を入力してください。"
+  "plan_rocket_mass_stack": "打ち上げ時の{mission}：周回機、着陸機、燃料を合わせた質量です。着陸機の質量を入力してください。",
+  "fleet_spec_payload_escape": "ペイロード、C3 {c3}"
 }

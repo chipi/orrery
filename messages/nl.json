@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "Stuwkracht",
   "fleet_spec_stages": "Trappen",
   "fleet_spec_payload_leo": "Nuttige lading naar LEO",
-  "fleet_spec_payload_mars": "Nuttige lading naar Mars",
   "fleet_spec_crew": "Bemanning",
   "fleet_spec_duration": "Missieduur",
   "fleet_spec_volume": "Drukvolume",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "Tonen",
   "plan_refuse_cheapest_title": "De goedkoopste landing op deze kaart",
   "plan_refuse_entry_body_only": "Deze reis zou de atmosfeer van {body} bereiken met {speed} km/s. {craft} is de enige die bij {body} een atmosferische entry heeft gevlogen, in {year}, met ongeveer {ceiling} km/s: sneller is daar nooit geprobeerd.",
-  "plan_rocket_mass_stack": "{mission} bij lancering: de orbiter, de lander en brandstof samen. Voer de massa van je lander in."
+  "plan_rocket_mass_stack": "{mission} bij lancering: de orbiter, de lander en brandstof samen. Voer de massa van je lander in.",
+  "fleet_spec_payload_escape": "Lading naar C3 {c3}"
 }

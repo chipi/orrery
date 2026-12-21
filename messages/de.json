@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "Schub",
   "fleet_spec_stages": "Stufen",
   "fleet_spec_payload_leo": "Nutzlast in LEO",
-  "fleet_spec_payload_mars": "Nutzlast zum Mars",
   "fleet_spec_crew": "Besatzung",
   "fleet_spec_duration": "Missionsdauer",
   "fleet_spec_volume": "Druckvolumen",
@@ -4724,5 +4723,6 @@
   "plan_burn_entry_landing": "Durch die Atmosphäre landen",
   "plan_burn_entry_landing_where": "die Atmosphäre und Fallschirme bremsen; die letzten Zündungen des Landers",
   "plan_refuse_entry_body_only": "Dieser Flug würde die Atmosphäre von {body} mit {speed} km/s erreichen. {craft} ist {year} als Einziger in die Atmosphäre von {body} eingetreten, mit etwa {ceiling} km/s: Schneller wurde dort noch nichts erprobt.",
-  "plan_rocket_mass_stack": "{mission} beim Start: Orbiter, Lander und Treibstoff zusammen. Gib die Masse deines Landers ein."
+  "plan_rocket_mass_stack": "{mission} beim Start: Orbiter, Lander und Treibstoff zusammen. Gib die Masse deines Landers ein.",
+  "fleet_spec_payload_escape": "Nutzlast für C3 {c3}"
 }

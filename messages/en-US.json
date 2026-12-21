@@ -3779,7 +3779,7 @@
   "fleet_spec_thrust": "Thrust",
   "fleet_spec_stages": "Stages",
   "fleet_spec_payload_leo": "Payload to LEO",
-  "fleet_spec_payload_mars": "Payload to Mars",
+  "fleet_spec_payload_escape": "Payload to C3 {c3}",
   "fleet_spec_crew": "Crew capacity",
   "fleet_spec_duration": "Mission duration",
   "fleet_spec_volume": "Pressurised volume",

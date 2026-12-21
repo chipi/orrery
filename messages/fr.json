@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "Poussée",
   "fleet_spec_stages": "Étages",
   "fleet_spec_payload_leo": "Charge utile en LEO",
-  "fleet_spec_payload_mars": "Charge utile vers Mars",
   "fleet_spec_crew": "Équipage",
   "fleet_spec_duration": "Durée de mission",
   "fleet_spec_volume": "Volume pressurisé",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "Afficher",
   "plan_refuse_cheapest_title": "L'atterrissage le moins coûteux de ce graphique",
   "plan_refuse_entry_body_only": "Ce trajet atteindrait l'atmosphère de {body} à {speed} km/s. {craft}, en {year}, est la seule entrée atmosphérique réalisée à {body}, à environ {ceiling} km/s : rien de plus rapide n'y a jamais été tenté.",
-  "plan_rocket_mass_stack": "{mission} au lancement : l'orbiteur, l'atterrisseur et le carburant ensemble. Saisissez la masse de votre atterrisseur."
+  "plan_rocket_mass_stack": "{mission} au lancement : l'orbiteur, l'atterrisseur et le carburant ensemble. Saisissez la masse de votre atterrisseur.",
+  "fleet_spec_payload_escape": "Charge utile pour C3 {c3}"
 }

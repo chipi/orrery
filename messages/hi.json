@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "प्रणोद",
   "fleet_spec_stages": "चरण",
   "fleet_spec_payload_leo": "LEO तक पेलोड",
-  "fleet_spec_payload_mars": "मंगल तक पेलोड",
   "fleet_spec_crew": "चालक दल क्षमता",
   "fleet_spec_duration": "मिशन अवधि",
   "fleet_spec_volume": "दाबित आयतन",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "दिखाएँ",
   "plan_refuse_cheapest_title": "इस चार्ट पर सबसे सस्ती लैंडिंग",
   "plan_refuse_entry_body_only": "यह यात्रा {body} के वायुमंडल में {speed} किमी/सेकंड की गति से पहुँचेगी। {year} में {craft} {body} पर लगभग {ceiling} किमी/सेकंड की गति से हुआ एकमात्र प्रवेश है: वहाँ इससे तेज़ गति पर कभी कोई प्रयास नहीं हुआ।",
-  "plan_rocket_mass_stack": "प्रक्षेपण के समय {mission}: ऑर्बिटर, लैंडर और ईंधन मिलाकर। अपने लैंडर का द्रव्यमान लिखें।"
+  "plan_rocket_mass_stack": "प्रक्षेपण के समय {mission}: ऑर्बिटर, लैंडर और ईंधन मिलाकर। अपने लैंडर का द्रव्यमान लिखें।",
+  "fleet_spec_payload_escape": "C3 तक पेलोड {c3}"
 }

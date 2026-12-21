@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "Spinta",
   "fleet_spec_stages": "Stadi",
   "fleet_spec_payload_leo": "Carico utile in LEO",
-  "fleet_spec_payload_mars": "Carico utile verso Marte",
   "fleet_spec_crew": "Equipaggio",
   "fleet_spec_duration": "Durata della missione",
   "fleet_spec_volume": "Volume pressurizzato",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "Mostra",
   "plan_refuse_cheapest_title": "L'atterraggio più economico su questa mappa",
   "plan_refuse_entry_body_only": "Questo viaggio raggiungerebbe l'atmosfera di {body} a {speed} km/s. {craft}, nel {year}, è l'unico ingresso in atmosfera effettuato su {body}, a circa {ceiling} km/s: lì non si è mai tentato nulla di più veloce.",
-  "plan_rocket_mass_stack": "{mission} al lancio: l'orbiter, il lander e il carburante insieme. Inserisci la massa del tuo lander."
+  "plan_rocket_mass_stack": "{mission} al lancio: l'orbiter, il lander e il carburante insieme. Inserisci la massa del tuo lander.",
+  "fleet_spec_payload_escape": "Carico utile verso C3 {c3}"
 }

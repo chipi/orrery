@@ -59,3 +59,10 @@ question at a time.
   the Titan Landing default says it is the whole Cassini–Huygens stack.
 - Route budgets raised for the feature: /plan 50 -> 66 KB (61.2 KB built; 40.0 at the merge base
   bcff8e24803), /lab lazy 87 -> 90 KB (87.x; 86 at the merge base).
+
+8. **/fleet shows the curve's figure (A)** — the advisor's review found rockets.json's
+   `payload_to_mars_kg` disagreeing with the curves; the operator chose one source of truth. It
+   turned out no page displayed that field (no fleet entry carries it), so it leaves rockets.json,
+   the schema and the type, and /fleet gains "Payload to C3 10" from the escape curve (or the
+   published case for a single-point rocket: Atlas V 541 "≥ 3,893 kg" at C3 10.78) for the seven
+   rockets with published escape performance. Not chosen: B (label the maker's quote).

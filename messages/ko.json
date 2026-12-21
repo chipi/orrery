@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "추력",
   "fleet_spec_stages": "단 수",
   "fleet_spec_payload_leo": "LEO 탑재량",
-  "fleet_spec_payload_mars": "화성 탑재량",
   "fleet_spec_crew": "탑승 인원",
   "fleet_spec_duration": "임무 기간",
   "fleet_spec_volume": "여압 용적",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "표시",
   "plan_refuse_cheapest_title": "이 차트에서 가장 저렴한 착륙",
   "plan_refuse_entry_body_only": "이 여정에서는 {body}의 대기에 초속 {speed} km로 진입하게 됩니다. {body}에서 지금까지 이루어진 진입은 {year}년 {craft}의 단 한 번뿐이며, 속도는 약 {ceiling} km/s였습니다. 그보다 빠른 진입은 시도된 적이 없습니다.",
-  "plan_rocket_mass_stack": "발사 시점의 {mission}: 궤도선, 착륙선, 연료를 모두 합한 질량입니다. 착륙선의 질량을 입력하세요."
+  "plan_rocket_mass_stack": "발사 시점의 {mission}: 궤도선, 착륙선, 연료를 모두 합한 질량입니다. 착륙선의 질량을 입력하세요.",
+  "fleet_spec_payload_escape": "C3 {c3} 탑재체"
 }

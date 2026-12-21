@@ -15,8 +15,6 @@
       "status",
       "color",
       "payload_to_leo_kg",
-      "payload_to_mars_kg",
-      "payload_to_mars_definition",
       "isp_s",
       "data_quality",
       "credit",
@@ -61,18 +59,6 @@
       "payload_to_leo_kg": {
         "type": "number",
         "exclusiveMinimum": 0
-      },
-      "payload_to_mars_kg": {
-        "type": "number",
-        "exclusiveMinimum": 0
-      },
-      "payload_to_mars_definition": {
-        "enum": [
-          "tmi",
-          "mars_orbit",
-          "mars_surface"
-        ],
-        "description": "What payload_to_mars_kg actually measures: trans-Mars injection (mass on Mars trajectory), Mars orbit insertion (mass captured into Mars orbit), or Mars surface (mass landed). The same vehicle can have very different numbers depending on which is meant."
       },
       "isp_s": {
         "type": "number",

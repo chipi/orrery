@@ -3652,7 +3652,6 @@
   "fleet_spec_thrust": "Empuje",
   "fleet_spec_stages": "Etapas",
   "fleet_spec_payload_leo": "Carga útil a LEO",
-  "fleet_spec_payload_mars": "Carga útil a Marte",
   "fleet_spec_crew": "Tripulación",
   "fleet_spec_duration": "Duración de la misión",
   "fleet_spec_volume": "Volumen presurizado",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "Mostrar",
   "plan_refuse_cheapest_title": "El aterrizaje más barato de este gráfico",
   "plan_refuse_entry_body_only": "Este viaje llegaría a la atmósfera de {body} a {speed} km/s. {craft}, en {year}, es la única entrada realizada en {body}, a unos {ceiling} km/s: allí nunca se ha probado nada más rápido.",
-  "plan_rocket_mass_stack": "{mission} en el lanzamiento: el orbitador, el módulo de aterrizaje y el combustible juntos. Escribe la masa de tu módulo de aterrizaje."
+  "plan_rocket_mass_stack": "{mission} en el lanzamiento: el orbitador, el módulo de aterrizaje y el combustible juntos. Escribe la masa de tu módulo de aterrizaje.",
+  "fleet_spec_payload_escape": "Carga útil a C3 {c3}"
 }

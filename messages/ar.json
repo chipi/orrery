@@ -3656,7 +3656,6 @@
   "fleet_spec_thrust": "الدفع",
   "fleet_spec_stages": "المراحل",
   "fleet_spec_payload_leo": "الحمولة إلى المدار الأرضي المنخفض",
-  "fleet_spec_payload_mars": "الحمولة إلى المريخ",
   "fleet_spec_crew": "سعة الطاقم",
   "fleet_spec_duration": "مدة المهمة",
   "fleet_spec_volume": "الحجم المضغوط",
@@ -4724,5 +4723,6 @@
   "plan_refuse_show": "عرض",
   "plan_refuse_cheapest_title": "أرخص هبوط على هذا المخطط",
   "plan_refuse_entry_body_only": "ستبلغ هذه الرحلة الغلاف الجوي لـ{body} بسرعة {speed} كم/ث. أما {craft} في عام {year} فهو الدخول الوحيد الذي نُفِّذ عند {body}، بسرعة نحو {ceiling} كم/ث؛ ولم تُجرَّب هناك سرعة أعلى من ذلك.",
-  "plan_rocket_mass_stack": "{mission} عند الإطلاق: المركبة المدارية ومركبة الهبوط والوقود معًا. اكتب كتلة مركبة الهبوط."
+  "plan_rocket_mass_stack": "{mission} عند الإطلاق: المركبة المدارية ومركبة الهبوط والوقود معًا. اكتب كتلة مركبة الهبوط.",
+  "fleet_spec_payload_escape": "الحمولة إلى C3 {c3}"
 }

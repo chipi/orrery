@@ -70,7 +70,7 @@ test.describe('descent EDL HUD (desktop)', () => {
   test('Curiosity descent dossier names the sky-crane EDL system', async ({ page }) => {
     await enterDescent(page, 'curiosity');
     await expect(page.locator('[data-testid="descent-mission"]')).toHaveText('Curiosity');
-    const dossier = page.locator('.descent .dossier');
+    const dossier = page.locator('.descent .act-dossier');
     await expect(dossier).toContainText('Mars');
     await expect(dossier).toContainText('Sky-crane');
     await expect(dossier).toContainText('km/s'); // entry velocity

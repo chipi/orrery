@@ -7,6 +7,7 @@ import {
   type Vec2,
   lambertArc,
 } from '$lib/physics/transfer/mission-arc';
+import { planArrivalSpec, type ArrivalSpec } from '$lib/fly/arrival-spec';
 import {
   type DestinationId,
   type MoonMissionDestId,
@@ -127,6 +128,8 @@ export interface LoadedMission {
    *  (`activeDestination`), and this names the moon the flight is going to. The moon is
    *  drawn from it. */
   targetMoon?: MoonMissionDestId;
+  /** The planet-centred arrival act's numbers (RFC-044 step 6), when the flight has one. */
+  arrival?: ArrivalSpec;
 }
 
 export interface MissionApplyDefaults {
@@ -936,6 +939,7 @@ export function computePlanApply(
   };
   const arcs = buildArcs(timeline, isFlyby, dest);
   const destLabel = dest.charAt(0).toUpperCase() + dest.slice(1);
+  const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon);
   return {
     timeline,
     isFreeReturn: isFlyby,
@@ -954,6 +958,7 @@ export function computePlanApply(
       ...(extras.dest ? { dest: extras.dest } : {}),
       ...(extras.fleet_refs ? { fleet_refs: extras.fleet_refs } : {}),
       ...(extras.targetMoon ? { targetMoon: extras.targetMoon } : {}),
+      ...(arrival ? { arrival } : {}),
       dv_total: defaults.dvFallback,
       dv_used: null,
       dep_label: `Day ${depDay}`,

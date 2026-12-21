@@ -11,6 +11,7 @@
   container, mounts, plays, and disposes, exactly like LaunchScene.
 -->
 <script lang="ts">
+  import '$lib/fly/act-hud.css';
   import { onMount, onDestroy, untrack, type Snippet } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import * as m from '$lib/paraglide/messages';
@@ -449,7 +450,7 @@
 <svelte:window bind:innerHeight={viewH} />
 
 <div
-  class="descent"
+  class="descent fly-act"
   class:hud-hidden={cleanFrame}
   class:beat-clean={shownCaption != null}
   class:external={externalClock}
@@ -461,7 +462,7 @@
   <!-- HUD legibility scrim, as on the launch: the dim mono labels washed out against the bright
        Mars sky and the sunlit ground (operator 2026-11-23). Here always on — a descent ends on a
        bright surface on every body. -->
-  <div class="hud-scrim" aria-hidden="true"></div>
+  <div class="act-hud-scrim" aria-hidden="true"></div>
 
   {#if flashing}
     <div class="flash" style="opacity:{Math.min(1, flashProgress / 0.7)}"></div>
@@ -480,16 +481,16 @@
     </Chip>
   {/if}
 
-  <div class="header">
-    <div class="mission" data-testid="descent-mission">{mission.name}</div>
-    <div class="sub"><span class="live-dot"></span>EDL · {mission.agency}</div>
+  <div class="act-header">
+    <div class="act-mission" data-testid="descent-mission">{mission.name}</div>
+    <div class="act-sub"><span class="act-live-dot"></span>EDL · {mission.agency}</div>
   </div>
 
-  <div class="clock">
-    <span class="met">{formatDescentClock(metT)}</span>
-    <div class="status-row">
+  <div class="act-clock">
+    <span class="act-met">{formatDescentClock(metT)}</span>
+    <div class="act-status-row">
       <span
-        class="status"
+        class="act-status"
         class:hot={retroOn}
         class:land={liveState.altM <= 0}
         data-testid="descent-status">{hudLabel(status)}</span
@@ -545,7 +546,7 @@
   <!-- /fly's landing reads like its launch: the telemetry console on the left (desktop). The
        standalone player keeps its own readouts at the bottom instead. -->
   {#if externalClock}
-    <div class="telemetry">
+    <div class="act-telemetry">
       <DescentTelemetry {profile} {summary} state={liveState} {hasRetro} />
     </div>
   {/if}
@@ -554,8 +555,8 @@
     <ComputerTrace states={summary.states} t={liveState.t} names={profile.entryComputerNames} />
   </div>
 
-  <div class="dossier">
-    <div class="dossier-title">
+  <div class="act-dossier">
+    <div class="act-dossier-title">
       <span
         >{m.fly_descent_dossier_title()}{#if mission.edlSystem === 'Sky-crane'}<ScienceChip
             tab="mission-phases"
@@ -567,7 +568,7 @@
             label={m.chip_label_edl()}
           />{/if}</span
       >
-      {#if profile.source_tier === 'generic'}<span class="rep"
+      {#if profile.source_tier === 'generic'}<span class="act-rep"
           >{m.fly_launch_dossier_representative()}</span
         >{/if}
     </div>
@@ -577,7 +578,7 @@
         <dd>{v}</dd>
       {/each}
     </dl>
-    <div class="plan">
+    <div class="act-plan">
       <FlightPlan {beats} t={clockT} clock={formatDescentClock} short={viewH < SHORT_VIEW_PX} />
     </div>
     <!-- The flight computer: a HUD panel under the flight plan on desktop, its trace under its line (ADR-104);
@@ -708,11 +709,11 @@
     position: absolute;
     inset: 0;
   }
-  .header,
-  .clock,
+  .act-header,
+  .act-clock,
   .lamps,
   .caption,
-  .dossier,
+  .act-dossier,
   .timeline,
   .readouts {
     transition: opacity 0.3s ease;
@@ -720,41 +721,7 @@
   /* Same bands as LaunchScene's scrim: behind the telemetry (left), the dossier (right) and the
      title + clock (top), clear in the middle where the craft is; eased out over 640 px, since a
      steeper shoulder read as a pale column of light on a bright sky. */
-  .hud-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(
-        90deg,
-        rgba(3, 6, 14, 0.82) 0px,
-        rgba(3, 6, 14, 0.7) 200px,
-        rgba(3, 6, 14, 0.44) 330px,
-        rgba(3, 6, 14, 0.18) 450px,
-        rgba(3, 6, 14, 0.05) 560px,
-        transparent 640px
-      ),
-      linear-gradient(
-        270deg,
-        rgba(3, 6, 14, 0.82) 0px,
-        rgba(3, 6, 14, 0.7) 200px,
-        rgba(3, 6, 14, 0.44) 330px,
-        rgba(3, 6, 14, 0.18) 450px,
-        rgba(3, 6, 14, 0.05) 560px,
-        transparent 640px
-      ),
-      linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
-      radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
-    transition: opacity 0.4s linear;
-  }
-  .descent.hud-hidden .hud-scrim {
-    opacity: 0;
-  }
-  .descent.hud-hidden .header,
-  .descent.hud-hidden .clock,
   .descent.hud-hidden .lamps,
-  .descent.hud-hidden .dossier,
   .descent.hud-hidden .timeline,
   .descent.hud-hidden .readouts {
     opacity: 0;
@@ -770,25 +737,8 @@
   .fc-hud {
     transition: opacity 0.3s ease;
   }
-  .telemetry {
-    position: absolute;
-    top: 116px;
-    left: 22px;
-    max-height: calc(100% - 210px);
-    overflow: hidden;
-    transition: opacity 0.3s ease;
-  }
-  .descent.hud-hidden .telemetry {
-    opacity: 0;
-    pointer-events: none;
-  }
   .fc-phone-trace {
     display: none;
-  }
-  @media (hover: none), (pointer: coarse), (max-width: 640px) {
-    .telemetry {
-      display: none;
-    }
   }
   @media (hover: none), (pointer: coarse) {
     .fc-hud {
@@ -838,84 +788,8 @@
       transparent 100%
     );
   }
-  .header {
-    position: absolute;
-    top: 20px;
-    left: 22px;
-    text-shadow:
-      0 0 2px rgba(0, 0, 0, 0.95),
-      0 0 8px rgba(0, 0, 0, 0.75),
-      0 0 18px rgba(0, 0, 0, 0.45);
-  }
-  .mission {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 3px;
-    color: #fff;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-  }
-  .sub {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--color-state);
-    margin-top: 3px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-state);
-    box-shadow: 0 0 8px color-mix(in srgb, var(--color-state) 90%, transparent);
-    animation: live-pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes live-pulse {
-    50% {
-      opacity: 0.3;
-    }
-  }
-  .clock {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    text-shadow:
-      0 0 2px rgba(0, 0, 0, 0.95),
-      0 0 8px rgba(0, 0, 0, 0.75),
-      0 0 18px rgba(0, 0, 0, 0.45);
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-  .met {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    letter-spacing: 4px;
-    color: #eafaff;
-  }
   /* the flight-computer tag rides beside the phase word: the lamps sit at a fixed height below */
-  .status-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 4px 14px;
-  }
   /* 2026 clean phase chip — no panel, just the accent word. */
-  .status {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--color-state);
-  }
-  .status.hot {
-    color: #ffcf6a;
-  }
-  .status.land {
-    color: #6ff0a0;
-  }
   /* Under the lamps, which sit at a fixed height under the clock. */
   .caption {
     position: absolute;
@@ -973,67 +847,8 @@
     }
   }
   /* 2026 clean dossier — no panel, no rail: the text alone, haloed. */
-  .dossier {
-    position: absolute;
-    top: 90px;
-    right: 22px;
-    width: 250px;
-    padding: 2px 14px 2px 0;
-    text-align: right;
-    /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
-       as over space (operator 2026-12-10: readable always, no boxes). */
-    text-shadow:
-      0 0 2px rgba(0, 0, 0, 0.95),
-      0 0 8px rgba(0, 0, 0, 0.75),
-      0 0 18px rgba(0, 0, 0, 0.45);
-  }
   /* Desktop: the flight-computer panel follows the flight plan directly (operator 2026-12-10: no
      gap under the plan); the column stops above the timeline and never runs under it. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
-    .dossier {
-      max-height: calc(100% - 210px);
-      display: flex;
-      flex-direction: column;
-    }
-  }
-  .dossier-title {
-    font-size: var(--size-label);
-    letter-spacing: 2px;
-    color: var(--color-state);
-    margin: 0 0 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .rep {
-    font-size: var(--size-label);
-    letter-spacing: 1px;
-    color: var(--color-state);
-    border: 1px solid color-mix(in srgb, var(--color-state) 40%, transparent);
-    border-radius: 3px;
-    padding: 1px 4px;
-  }
-  .dossier .plan {
-    margin: 16px -14px 0 0;
-    text-align: left;
-  }
-  .dossier dl {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px 10px;
-    margin: 0;
-  }
-  .dossier dt {
-    font-size: var(--size-label);
-    letter-spacing: 1px;
-    color: #a6bad0;
-  }
-  .dossier dd {
-    margin: 0;
-    font-size: 11px;
-    text-align: right;
-    color: #eaf2ff;
-  }
   .timeline {
     position: absolute;
     left: 24px;
@@ -1172,41 +987,11 @@
   /* Phones start with the HUD collapsed, as on the launch: keep its minimal set — mission, clock +
      phase — top left and top right on the launch's own dark backing (LaunchScene). */
   @media (hover: none), (pointer: coarse), (max-width: 640px) {
-    .descent.hud-hidden .header,
-    .descent.hud-hidden .clock {
-      opacity: 1;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(3, 8, 18, 0.62);
-    }
-    .descent.hud-hidden .header {
-      top: 12px;
-      left: 12px;
-      max-width: calc(100% - 172px);
-    }
-    .descent.hud-hidden .mission {
-      font-size: 20px;
-      letter-spacing: 2px;
-    }
-    .descent.hud-hidden .sub {
-      display: none;
-    }
-    .descent.hud-hidden .clock {
-      top: 12px;
-      left: auto;
-      right: 12px;
-      transform: none;
-      align-items: flex-end;
-      max-width: 148px;
-    }
-    .descent.hud-hidden .met {
-      font-size: 22px;
-      letter-spacing: 2px;
-    }
     .descent.hud-hidden .caption {
       top: 64px;
     }
   }
+
   /* Mobile-only compact telemetry strip — shown on touch viewports (where the
      full HUD is decluttered), always visible during descent so mobile keeps the
      key EDL readouts. Not gated by hud-hidden. */

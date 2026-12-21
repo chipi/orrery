@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { planArrivalSpec } from './arrival-spec';
+import { computePlanApply } from '$lib/fly-mission-apply';
+
+describe('planArrivalSpec (RFC-044 step 6a)', () => {
+  it("a Mars Orbit plan flies /plan's capture from the trip's own arrival speed", () => {
+    const s = planArrivalSpec('mars', 'ORBIT', 303, 292)!;
+    expect(s.body).toBe('mars');
+    expect(s.input.kind).toBe('capture');
+    expect(s.input.vInf).toBeCloseTo(2.729, 3);
+    expect(s.input.rp).toBeCloseTo(1.1 * 3396.19, 1);
+  });
+
+  it('none yet for a flyby, a landing, a moon trip or a small body', () => {
+    expect(planArrivalSpec('mars', 'FLYBY', 303, 292)).toBeNull();
+    expect(planArrivalSpec('mars', 'LANDING', 303, 292)).toBeNull();
+    expect(planArrivalSpec('jupiter', 'ORBIT', 1092, 1000, 'europa')).toBeNull();
+    expect(planArrivalSpec('bennu', 'ORBIT', 300, 400)).toBeNull();
+  });
+
+  it('computePlanApply carries it on the mission', () => {
+    const d = {
+      dvFallback: 0,
+      depFallback: 0,
+      depLabelFallback: '',
+      arrLabelFallback: '',
+    } as never;
+    expect(computePlanApply('mars', 'ORBIT', 303, 292, d).missionMeta.arrival?.body).toBe('mars');
+    expect(computePlanApply('mars', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
+  });
+});

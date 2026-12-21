@@ -33,3 +33,9 @@ question at a time.
 5. **Same burns, two pills (A)** — at Bennu, Phobos and Deimos, Orbit and Landing stay separate
    pills with identical charts; the readout says "Landing here costs what orbiting does: its gravity
    is too weak to need a descent burn." Not chosen: B (one "Rendezvous" pill there).
+
+6. **The phone sheet (A)** — a peek state (dates, the chosen rocket's ✓, total ∆v, Fly) keeps the
+   chart in view; open, the burns list with a "?" for the 200 km parking-orbit assumption, C3 and
+   arrival speed, then the rocket check folded into one tappable card (chosen rocket, margin,
+   counts) that opens the full table and the mass field; Fly at the bottom. Not chosen: B (the full
+   table inline, the sheet scrolling).

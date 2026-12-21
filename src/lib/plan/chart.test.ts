@@ -1,13 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import {
-  c3ColourRange,
-  c3Field,
-  chartBody,
-  chartTypeBoundary,
-  exactTransfer,
-  needsHorizons,
-} from './chart';
+import { c3ColourRange, c3Field, chartBody, chartTypeBoundary, needsHorizons } from './chart';
+import { MISSION_KINDS, missionDv } from '$lib/physics/transfer/mission-dv';
 import { loadHorizonsOrbitsFromDisk } from '$lib/physics/ephemeris/horizons-orbits-disk';
 import type { PorkchopGrid } from '$types/porkchop-grid';
 
@@ -29,14 +23,18 @@ describe('/plan chart computations (RFC-043 §6.1)', () => {
           g.dep_range_days[0] + (i / (w - 1)) * (g.dep_range_days[1] - g.dep_range_days[0]);
         const tof =
           g.tof_range_days[0] + (j / (h - 1)) * (g.tof_range_days[1] - g.tof_range_days[0]);
-        expect(exactTransfer(dest, dep, tof).dv, `${dest} ${i},${j}`).toBeCloseTo(g.grid[j][i]!, 3);
+        for (const k of MISSION_KINDS)
+          expect(missionDv(dest, k, dep, tof).total, `${dest} ${k} ${i},${j}`).toBeCloseTo(
+            g.grids[k]![j][i]!,
+            3,
+          );
       }
     }
   });
 
   it('gives NASA’s 2026 Type II launch energy at its dates', () => {
     // 2026-10-31 → 2027-08-19: NASA Glenn C3 9.144 km²/s², arrival v∞ 2.729 km/s.
-    const t = exactTransfer('mars', 303, 292);
+    const t = missionDv('mars', 'ORBIT', 303, 292);
     expect(t.c3).toBeCloseTo(9.147, 2);
     expect(t.vInfArr).toBeCloseTo(2.729, 2);
   });

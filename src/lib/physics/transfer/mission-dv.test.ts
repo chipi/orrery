@@ -4,6 +4,7 @@ import {
   departureBurn,
   descentFromCircular,
   missionDv,
+  missionDvAll,
   planCaptureOrbit,
 } from './mission-dv';
 import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
@@ -84,5 +85,12 @@ describe('what a mission burns (RFC-044)', () => {
     const { rp, ra } = planCaptureOrbit('jupiter');
     expect(rp).toBeCloseTo(1.1 * 71_492, 3);
     expect(ra).toBeCloseTo(sphereOfInfluenceKm('jupiter') / 3, 3);
+  });
+
+  it('a gas giant has no Landing; every type comes from the one transfer', () => {
+    const all = missionDvAll('jupiter', 1092, 1100);
+    expect(Object.keys(all).sort()).toEqual(['FLYBY', 'ORBIT']);
+    expect(missionDv('jupiter', 'LANDING', 1092, 1100).feasible).toBe(false);
+    expect(all.ORBIT!.vInfDep).toBe(all.FLYBY!.vInfDep);
   });
 });

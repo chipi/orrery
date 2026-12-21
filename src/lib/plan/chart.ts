@@ -1,18 +1,11 @@
 /**
- * What /plan computes on top of a baked grid (RFC-043 §6.1): the transfer at exact dates (a
- * reference row, a URL or a Lab link, off the grid), the launch-energy (C3) field for the C3 view,
- * and the 180° Type I / Type II line. All of it comes from the kernel the grids were baked with, so
- * an exact-date readout on a cell's own dates equals the cell.
+ * What /plan computes on top of a baked grid (RFC-043 §6.1): the launch-energy (C3) field for the
+ * C3 view and the 180° Type I / Type II line. A transfer at exact dates (a reference row, a URL or a
+ * Lab link, off the grid) is the kernel's `missionDv`, the formula the grids were baked with, so an
+ * exact-date readout on a cell's own dates equals the cell.
  */
-import { interplanetaryMoonDv } from '$lib/physics/transfer/moon-transfer';
 import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
-import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
-import {
-  computePorkchopFields,
-  transferDv,
-  typeBoundary,
-  vInfPair,
-} from '$lib/physics/transfer/lambert-grid';
+import { computePorkchopFields, typeBoundary } from '$lib/physics/transfer/lambert-grid';
 import {
   DESTINATIONS,
   isMoonMissionDest,
@@ -40,36 +33,6 @@ export function chartBody(dest: PlanDestinationId): DestinationConstants | null 
 export function needsHorizons(dest: PlanDestinationId): boolean {
   const body = chartBody(dest);
   return body !== null && !PLANETS.has(body.id);
-}
-
-export interface ExactTransfer {
-  /** The chart's ∆v at these dates (km/s, before orbit insertion), as a grid cell would hold it. */
-  dv: number | null;
-  /** Launch energy, km²/s², and arrival speed relative to the destination, km/s (heliocentric leg). */
-  c3: number | null;
-  vInfArr: number | null;
-}
-
-/** The transfer on exact dates: departure `depDay` (days from 2026-01-01), `tofDays` in flight. */
-export function exactTransfer(
-  dest: PlanDestinationId,
-  depDay: number,
-  tofDays: number,
-): ExactTransfer {
-  if (dest === 'moon') {
-    const t = geoTransferDv(depDay, tofDays);
-    return { dv: t.feasible ? t.total : null, c3: null, vInfArr: null };
-  }
-  const body = chartBody(dest);
-  if (!body) return { dv: null, c3: null, vInfArr: null };
-  const v = vInfPair(depDay, depDay + tofDays, body);
-  const leg = { c3: v ? v.dep * v.dep : null, vInfArr: v ? v.arr : null };
-  if (isMoonMissionDest(dest)) {
-    const moon = MOONS.find((mn) => mn.id === dest)!;
-    const t = interplanetaryMoonDv(depDay, depDay + tofDays, tofDays / 365.25, body, moon);
-    return { dv: t.feasible ? t.total : null, ...leg };
-  }
-  return { dv: transferDv(depDay, depDay + tofDays, body), ...leg };
 }
 
 /** Launch energy C3 (km²/s²) over the grid's own cells and layout; NaN where no transfer exists.

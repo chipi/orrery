@@ -13,9 +13,7 @@
     dayToLongDate,
     dayToShortDate,
   } from '$lib/porkchop';
-  import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
-  import { interplanetaryMoonDv } from '$lib/physics/transfer/moon-transfer';
-  import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
+  import { missionDv } from '$lib/physics/transfer/mission-dv';
   import { trackFilterChange, trackPlanRun, trackPlanWindowSelect } from '$lib/analytics';
   import { getRockets, getPorkchopGrid } from '$lib/data';
   import { localeFromPage, localHref } from '$lib/locale';
@@ -23,7 +21,6 @@
   import type { Rocket } from '$types/rocket';
   import type { PorkchopGrid, MissionType } from '$types/porkchop-grid';
   import {
-    DESTINATIONS,
     isMoonMissionDest,
     type DestinationId,
     type PlanDestinationId,
@@ -66,7 +63,6 @@
     c3Field,
     chartBody,
     chartTypeBoundary,
-    exactTransfer,
     needsHorizons,
   } from '$lib/plan/chart';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
@@ -172,10 +168,9 @@
   let MISSION_TYPES = $derived(
     activeGrid?.mission_types ?? (['LANDING', 'FLYBY'] as MissionType[]),
   );
-  let DV_ORBIT_INSERTION = $derived(activeGrid?.dv_orbit_insertion ?? {});
   /** Optional per-grid heatmap colour window (geo Moon has a narrow range,
    *  ADR-085). `null` → dvToRGB/dvToCss use their heliocentric defaults. */
-  let DV_COLOR_RANGE = $derived(activeGrid?.dv_color_range ?? null);
+  let DV_COLOR_RANGE = $derived(activeGrid?.dv_color_range[missionType] ?? null);
   // The legend reads the plot's own colour stops over the same window, so they never disagree.
   let dvKey = $derived(dvLegend(DV_COLOR_RANGE?.[0], DV_COLOR_RANGE?.[1]));
   /** True for a geocentric destination (the Moon): different ∆v semantics
@@ -185,7 +180,7 @@
    *  departure + moon-orbit-insertion split (not TLI/LOI), and the axes are the
    *  host planet's heliocentric departure/TOF (integer-scale, like any planet). */
   let isMoonMissionDestination = $derived(isMoonMissionDest(destinationId));
-  let grid: (number | null)[][] | null = $derived(activeGrid?.grid ?? null);
+  let grid: (number | null)[][] | null = $derived(activeGrid?.grids[missionType] ?? null);
   let depDays: number[] = $derived.by(() => {
     if (!activeGrid) return [];
     const [w] = activeGrid.steps;
@@ -339,7 +334,7 @@
       destinationId = 'mars';
     }
     const type = (url.searchParams.get('type') ?? '').toUpperCase();
-    if (type === 'LANDING' || type === 'FLYBY') {
+    if (type === 'ORBIT' || type === 'LANDING' || type === 'FLYBY') {
       missionType = type as MissionType;
     } else {
       missionType = FLYBY_ONLY.includes(destinationId) ? 'FLYBY' : 'LANDING';
@@ -934,9 +929,7 @@
   }
 
   // ─── Selected cell readout ───────────────────────────────────────
-  // dv = raw cell ∆v (heliocentric Lambert) + per-mission-type
-  // orbit-insertion cost (per ADR-026 §Mission-type semantics).
-  // FLYBY adds 0; LANDING adds the destination's dv_orbit_insertion.LANDING.
+  // dv = what the mission burns after the parking orbit for this type (RFC-044), the cell's value.
   type Readout = { dep: string; tof: number; arr: string; dv: number };
   /** The picked dates: exact ones when set, else the selected cell's. */
   let pickedDates = $derived.by(() => {
@@ -944,27 +937,30 @@
     if (!selected || depDays.length === 0) return null;
     return { dep: depDays[selected.i], tof: arrDays[selected.j] };
   });
-  /** Launch energy and arrival speed at the picked dates (the heliocentric leg). */
+  /** The mission at the picked dates: its burns, launch energy and arrival speed (RFC-044). */
   let pickedLeg = $derived(
     pickedDates && chartReady
-      ? exactTransfer(destinationId, pickedDates.dep, pickedDates.tof)
+      ? missionDv(destinationId, missionType, pickedDates.dep, pickedDates.tof)
       : null,
   );
   /** The picked dates have no transfer (a cell or exact dates the solver cannot join). */
   let noTransfer = $derived.by(() => {
-    if (exact) return pickedLeg !== null && pickedLeg.dv === null;
+    if (exact) return pickedLeg !== null && !pickedLeg.feasible;
     return !!selected && !!grid && grid[selected.j][selected.i] === null;
   });
   let readout: Readout | null = $derived.by(() => {
     if (!pickedDates || !grid) return null;
-    const cellDv = exact ? (pickedLeg?.dv ?? null) : grid[selected!.j][selected!.i];
+    const cellDv = exact
+      ? pickedLeg?.feasible
+        ? pickedLeg.total
+        : null
+      : grid[selected!.j][selected!.i];
     if (cellDv === null) return null;
-    const insertionDv = DV_ORBIT_INSERTION[missionType] ?? 0;
     return {
       dep: dayToLongDate(pickedDates.dep),
       tof: pickedDates.tof,
       arr: dayToLongDate(pickedDates.dep + pickedDates.tof),
-      dv: cellDv + insertionDv,
+      dv: cellDv,
     };
   });
 
@@ -979,12 +975,11 @@
     if (!pinned || !grid) return null;
     const cellDv = grid[pinned.j][pinned.i];
     if (cellDv === null) return null;
-    const insertionDv = DV_ORBIT_INSERTION[missionType] ?? 0;
     return {
       dep: dayToLongDate(depDays[pinned.i]),
       tof: arrDays[pinned.j],
       arr: dayToLongDate(depDays[pinned.i] + arrDays[pinned.j]),
-      dv: cellDv + insertionDv,
+      dv: cellDv,
     };
   });
 
@@ -1022,32 +1017,25 @@
   let dvDeficit = $derived(readout && dvBudget ? readout.dv - dvBudget : 0);
   let viable = $derived(readout !== null && dvBudget > 0 && dvDeficit <= 0);
 
-  /** For the geocentric Moon: the TLI/LOI breakdown of the selected cell,
-   *  recomputed from the pure kernel (the grid only stores the total). ADR-085. */
+  /** A burn of the picked mission, km/s (RFC-044): the readout's split. */
+  const burn = (kind: string) => pickedLeg?.burns.find((b) => b.kind === kind)?.dv ?? null;
+  /** For the geocentric Moon: TLI and LOI. ADR-085. */
   let geoSplit = $derived.by(() => {
-    if (!isGeoDestination || !pickedDates) return null;
-    const t = geoTransferDv(pickedDates.dep, pickedDates.tof);
-    return t.feasible ? t : null;
+    if (!isGeoDestination) return null;
+    const tli = burn('departure');
+    const loi = burn('lunar-insertion');
+    return tli !== null && loi !== null ? { tli, loi } : null;
   });
 
-  /** For a planetary-moon mission (ADR-086): the departure + moon-orbit-insertion
-   *  breakdown of the selected cell, recomputed from the multi-leg model (the
-   *  grid stores only the total). depDays[i] = Earth-departure day, arrDays[j] =
-   *  the heliocentric Earth→host TOF (days). */
+  /** For a planetary-moon mission (ADR-086): the departure burn and the moon-orbit insertion, and
+   *  how far out of the moon's plane the arrival comes. */
   let moonSplit = $derived.by(() => {
-    if (!isMoonMissionDestination || !pickedDates) return null;
-    const moon = MOONS.find((mn) => mn.id === destinationId);
-    if (!moon) return null;
-    const depDay = pickedDates.dep;
-    const tofDays = pickedDates.tof;
-    const t = interplanetaryMoonDv(
-      depDay,
-      depDay + tofDays,
-      tofDays / 365.25,
-      DESTINATIONS[moon.host],
-      moon,
-    );
-    return t.feasible ? t : null;
+    if (!isMoonMissionDestination || !pickedLeg?.feasible) return null;
+    const departure = burn('departure');
+    const moi = burn('moon-insertion');
+    return departure !== null && moi !== null
+      ? { departure, moi, outOfPlaneDeg: pickedLeg.outOfPlaneDeg ?? 0 }
+      : null;
   });
 
   /** URL-encode a dep/tof day value. The geocentric Moon grid's rows are ~0.1 d
@@ -1092,9 +1080,9 @@
   }
   function flyReference(row: PlanReference) {
     // Straight to /fly: changing the selection here would queue /plan's own URL update after it.
-    const t = exactTransfer(destinationId, row.depDay, row.tofDays);
-    if (t.dv === null) return;
-    const dv = t.dv + (DV_ORBIT_INSERTION[missionType] ?? 0);
+    const t = missionDv(destinationId, missionType, row.depDay, row.tofDays);
+    if (!t.feasible) return;
+    const dv = t.total;
     const rocketId = userPickedRocket ? selectedRocketId : suggestRocket(rocketList, dv);
     goto(flyHref({ dep: row.depDay, tof: row.tofDays }, rocketId));
   }

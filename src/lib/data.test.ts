@@ -669,21 +669,32 @@ describe('getPorkchopGrid (v0.1.6 / ADR-026 + ADR-028)', () => {
     if (!g) return;
     expect(g.destination).toBe(id);
     expect(g.steps).toEqual([112, 100]);
-    expect(g.grid).toHaveLength(100); // 100 rows (TOF axis)
-    expect(g.grid[0]).toHaveLength(112); // 112 cols (dep axis)
+    for (const k of g.mission_types) {
+      expect(g.grids[k]).toHaveLength(100); // 100 rows (TOF axis)
+      expect(g.grids[k]![0]).toHaveLength(112); // 112 cols (dep axis)
+    }
     // Ranges declared per ADR-026 §Destination scope
     expect(g.dep_range_days).toEqual([0, 1460]);
     expect(g.tof_range_days[1]).toBeGreaterThan(g.tof_range_days[0]);
   });
 
-  it('inner planets + asteroid-belt bodies offer LANDING + FLYBY; giants + Pluto only FLYBY', async () => {
-    for (const id of ['mercury', 'venus', 'mars', 'ceres', 'vesta', 'psyche', 'bennu'] as const) {
+  it('every destination has Orbit and Flyby; all but the gas giants have Landing (RFC-044)', async () => {
+    for (const id of [
+      'mercury',
+      'venus',
+      'mars',
+      'pluto',
+      'ceres',
+      'vesta',
+      'psyche',
+      'bennu',
+    ] as const) {
       const g = await getPorkchopGrid(id);
-      expect(g?.mission_types.sort()).toEqual(['FLYBY', 'LANDING']);
+      expect(g?.mission_types).toEqual(['ORBIT', 'LANDING', 'FLYBY']);
     }
-    for (const id of ['jupiter', 'saturn', 'uranus', 'neptune', 'pluto'] as const) {
+    for (const id of ['jupiter', 'saturn', 'uranus', 'neptune'] as const) {
       const g = await getPorkchopGrid(id);
-      expect(g?.mission_types).toEqual(['FLYBY']);
+      expect(g?.mission_types).toEqual(['ORBIT', 'FLYBY']);
     }
   });
 
@@ -698,10 +709,10 @@ describe('getPorkchopGrid (v0.1.6 / ADR-026 + ADR-028)', () => {
     }
   });
 
-  it('LANDING dv_orbit_insertion is positive where LANDING is offered', async () => {
-    for (const id of ['mercury', 'venus', 'mars', 'ceres', 'vesta', 'psyche', 'bennu'] as const) {
-      const g = await getPorkchopGrid(id);
-      expect(g?.dv_orbit_insertion.LANDING).toBeGreaterThan(0);
+  it('a flyby costs least; an orbit costs more (RFC-044)', async () => {
+    for (const id of ['mercury', 'mars', 'jupiter', 'ceres'] as const) {
+      const g = (await getPorkchopGrid(id))!;
+      expect(g.dv_color_range.ORBIT![0]).toBeGreaterThan(g.dv_color_range.FLYBY![0]);
     }
   });
 });

@@ -33,6 +33,14 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   C6 (observability drill, which path to take down), W8-S2 (real devices on prod), a look at F8
   phase 1 on prod.
 
+## RFC-044 (arrivals), in progress
+
+- Step 1 (kernel `missionDv`) done; step 2 data done (one grid per type, span +6). /plan still
+  offers Landing/Flyby only, the rocket check still reads `delta_v_capability_km_s`, and the
+  explainer calls the colour "launch Δv": the design round (step 3) settles them.
+- When the Lab porkchop moves to `missionDv` (step 5): retire `transferDv` and
+  `computePorkchopGrid` (then used only by tests), so the v∞ sum is not a second cost.
+
 ## Waiting on the operator
 
 - Done 2026-12-20: `LAUNCHES_BOT_TOKEN` renewed by the operator (secret dated
@@ -45,6 +53,10 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   is safe for prod and e2e alike.
 
 ## Watch
+
+- `plan-references.spec.ts` "the credit line names JPL…" failed twice (with its retry) in a
+  four-spec desktop run against the dev server (2026-12-21, after the per-type bake: no
+  "NASA Glenn" link inside 5 s); then passed alone and in its own spec, 6/6. Cause unknown.
 
 - explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
 - `fly-launch.spec.ts:105` (a phone scrubbed back into the launch, mobile 6-of-6 on

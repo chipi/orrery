@@ -132,6 +132,8 @@ const done = (burns: Burn[], extra: Partial<MissionDv>): MissionDv => {
   };
 };
 
+export const MISSION_KINDS: readonly MissionKind[] = ['ORBIT', 'LANDING', 'FLYBY'];
+
 /** The burns of a mission to `dest` of type `kind`, leaving `depDay` (days from 2026-01-01) and
  *  flying `tofDays`. Pluto and the small bodies need the Horizons orbits loaded. */
 export function missionDv(
@@ -140,60 +142,100 @@ export function missionDv(
   depDay: number,
   tofDays: number,
 ): MissionDv {
-  if (dest === 'moon') return earthMoon(kind, depDay, tofDays);
+  return missionDvAll(dest, depDay, tofDays)[kind] ?? INFEASIBLE;
+}
+
+/** Every type a destination allows, from one transfer: a gas giant has no Landing. */
+export function missionDvAll(
+  dest: PlanDestinationId,
+  depDay: number,
+  tofDays: number,
+): Partial<Record<MissionKind, MissionDv>> {
+  if (dest === 'moon') return earthMoon(depDay, tofDays);
   if (isMoonMissionDest(dest))
     return planetMoon(
       MOONS.find((m) => m.id === dest)!,
-      kind,
       depDay,
       tofDays,
     );
-
   const body = DESTINATIONS[dest as DestinationId];
-  if (!body) return INFEASIBLE;
+  if (!body) return {};
   const v = vInfPair(depDay, depDay + tofDays, body);
-  if (!v) return INFEASIBLE;
-  const leg = { c3: v.dep * v.dep, vInfDep: v.dep, vInfArr: v.arr };
-  const burns: Burn[] = [{ kind: 'departure', dv: departureBurn(v.dep) }];
-  if (kind === 'FLYBY') return done(burns, leg);
-
   if (!isArrivalPlanet(dest)) {
     // A small body: its gravity is negligible, so orbiting or landing is matching its speed.
-    burns.push({ kind: 'rendezvous', dv: v.arr });
-    return done(burns, leg);
+    const rendezvous = (): MissionDv =>
+      v
+        ? done(
+            [
+              { kind: 'departure', dv: departureBurn(v.dep) },
+              { kind: 'rendezvous', dv: v.arr },
+            ],
+            legOf(v),
+          )
+        : INFEASIBLE;
+    return { ORBIT: rendezvous(), LANDING: rendezvous(), FLYBY: flyby(v) };
   }
+  const out: Partial<Record<MissionKind, MissionDv>> = { FLYBY: flyby(v) };
   const mu = GM_KM3_S2[dest];
   const R = EQUATORIAL_RADIUS_KM[dest];
-  if (kind === 'LANDING' && dest in ENTRY_LANDING_KMS) {
-    burns.push({ kind: 'entry-landing', dv: ENTRY_LANDING_KMS[dest] });
-    const rEntry = R + ENTRY_ALTITUDE_KM[dest];
-    return done(burns, { ...leg, entrySpeed: Math.sqrt(v.arr * v.arr + (2 * mu) / rEntry) });
-  }
   const { rp, ra } = planCaptureOrbit(dest);
-  burns.push({ kind: 'capture', dv: captureBurn(v.arr, mu, rp, ra) });
-  if (kind === 'LANDING') burns.push({ kind: 'descent', dv: descentFromEllipse(mu, rp, ra, R) });
-  return done(burns, leg);
+  const dep = (vv: { dep: number }): Burn => ({ kind: 'departure', dv: departureBurn(vv.dep) });
+  out.ORBIT = v
+    ? done([dep(v), { kind: 'capture', dv: captureBurn(v.arr, mu, rp, ra) }], legOf(v))
+    : INFEASIBLE;
+  if (GAS_GIANTS.has(dest)) return out;
+  if (!v) out.LANDING = INFEASIBLE;
+  else if (dest in ENTRY_LANDING_KMS) {
+    const rEntry = R + ENTRY_ALTITUDE_KM[dest];
+    out.LANDING = done([dep(v), { kind: 'entry-landing', dv: ENTRY_LANDING_KMS[dest] }], {
+      ...legOf(v),
+      entrySpeed: Math.sqrt(v.arr * v.arr + (2 * mu) / rEntry),
+    });
+  } else
+    out.LANDING = done(
+      [
+        dep(v),
+        { kind: 'capture', dv: captureBurn(v.arr, mu, rp, ra) },
+        { kind: 'descent', dv: descentFromEllipse(mu, rp, ra, R) },
+      ],
+      legOf(v),
+    );
+  return out;
 }
 
-function earthMoon(kind: MissionKind, depDay: number, tofDays: number): MissionDv {
+const GAS_GIANTS = new Set(['jupiter', 'saturn', 'uranus', 'neptune']);
+
+const legOf = (v: { dep: number; arr: number }) => ({
+  c3: v.dep * v.dep,
+  vInfDep: v.dep,
+  vInfArr: v.arr,
+});
+
+function flyby(v: { dep: number; arr: number } | null): MissionDv {
+  return v ? done([{ kind: 'departure', dv: departureBurn(v.dep) }], legOf(v)) : INFEASIBLE;
+}
+
+function earthMoon(depDay: number, tofDays: number): Partial<Record<MissionKind, MissionDv>> {
   const t = geoTransferDv(depDay, tofDays);
-  if (!t.feasible) return INFEASIBLE;
-  const burns: Burn[] = [{ kind: 'departure', dv: t.tli }];
-  if (kind !== 'FLYBY') burns.push({ kind: 'lunar-insertion', dv: t.loi });
-  if (kind === 'LANDING')
-    burns.push({ kind: 'descent', dv: descentFromCircular(MU_MOON, R_LLO, R_LLO - 100) });
-  return done(burns, {});
+  if (!t.feasible) return { ORBIT: INFEASIBLE, LANDING: INFEASIBLE, FLYBY: INFEASIBLE };
+  const tli: Burn = { kind: 'departure', dv: t.tli };
+  const loi: Burn = { kind: 'lunar-insertion', dv: t.loi };
+  const descent: Burn = { kind: 'descent', dv: descentFromCircular(MU_MOON, R_LLO, R_LLO - 100) };
+  return {
+    ORBIT: done([tli, loi], {}),
+    LANDING: done([tli, loi, descent], {}),
+    FLYBY: done([tli], {}),
+  };
 }
 
 function planetMoon(
   moon: MoonParams,
-  kind: MissionKind,
   depDay: number,
   tofDays: number,
-): MissionDv {
+): Partial<Record<MissionKind, MissionDv>> {
   const host = DESTINATIONS[moon.host as DestinationId];
   const t = interplanetaryMoonDv(depDay, depDay + tofDays, tofDays / 365.25, host, moon);
-  if (!t.feasible) return INFEASIBLE;
+  if (!t.feasible) return { ORBIT: INFEASIBLE, LANDING: INFEASIBLE, FLYBY: INFEASIBLE };
   // `departure` here is the departure v∞ (ADR-086's leg 1).
   const leg = {
     c3: t.departure * t.departure,
@@ -201,16 +243,21 @@ function planetMoon(
     vInfArr: t.vInfHost,
     outOfPlaneDeg: t.outOfPlaneDeg,
   };
-  const burns: Burn[] = [{ kind: 'departure', dv: departureBurn(t.departure) }];
-  if (kind === 'FLYBY') return done(burns, leg);
-  if (kind === 'LANDING' && moon.id in ENTRY_LANDING_KMS) {
-    burns.push({ kind: 'entry-landing', dv: ENTRY_LANDING_KMS[moon.id] });
-    return done(burns, leg);
-  }
-  burns.push({ kind: 'moon-insertion', dv: t.moi });
-  if (kind === 'LANDING') {
-    const r = lowOrbitRadiusKm(moon);
-    burns.push({ kind: 'descent', dv: descentFromCircular(moon.muMoon, r, moon.radiusKm) });
-  }
-  return done(burns, leg);
+  const dep: Burn = { kind: 'departure', dv: departureBurn(t.departure) };
+  const moi: Burn = { kind: 'moon-insertion', dv: t.moi };
+  const landing =
+    moon.id in ENTRY_LANDING_KMS
+      ? done([dep, { kind: 'entry-landing', dv: ENTRY_LANDING_KMS[moon.id] }], leg)
+      : done(
+          [
+            dep,
+            moi,
+            {
+              kind: 'descent',
+              dv: descentFromCircular(moon.muMoon, lowOrbitRadiusKm(moon), moon.radiusKm),
+            },
+          ],
+          leg,
+        );
+  return { ORBIT: done([dep, moi], leg), LANDING: landing, FLYBY: done([dep], leg) };
 }

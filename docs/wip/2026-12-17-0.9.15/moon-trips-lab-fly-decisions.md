@@ -73,6 +73,34 @@ ring around the host in the 2D view); nothing shows the moon leg.
     dates, each burn and the total, figure the step chart of Q1. /plan's baked cells, its exact-date
     readout, the Lab card ("Reach Europa" included) and the MCP tool all call it.
 
+14. **A rocket is judged by its payload-versus-C3 curve (A), sourced** (NASA's launch-vehicle
+    performance service for the US rockets, user's guides for the rest), for a payload mass: /plan
+    checks the cell's C3 against what the rocket delivers; the spacecraft's own burns (capture,
+    descent) are shown as spacecraft Δv, not charged to the rocket. The hand-entered
+    `delta_v_capability_km_s` (13 rockets, defined only as "from LEO to upper-stage burnout for
+    trans-Mars injection", no payload mass, no derivation) goes.
+
+## Research (2026-12-21, session scratch `arrivals/`)
+
+- **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source
+  or derivation; /plan's "Δv required" was a sum of v∞, so the two never shared a basis.
+- **Entry and landing:** atmospheric drag removes >99 % of a Mars lander's energy (Grover, Cichy &
+  Desai, NTRS 20080034655, p. 2); MSL's powered flight 85 → 0.75 m/s (Sell et al., NTRS
+  20150007794, abstract). No primary propulsive Δv in m/s found for any Mars lander; ~0.3 km/s for
+  an MSL-class lander is a derivation (390 kg hydrazine, 298 kg used, Isp ~220 s assumed). Venus
+  landers (Venera, Vega) used no propulsion (secondary sources). Arrival v∞ sets entry speed and
+  heat-shield mass, not propellant: shown as entry speed.
+- **Horizons coverage of the 49 missions with an insertion burn:** 26 full, 3 partial (Tianwen-1,
+  Clementine, Artemis II), 20 not (planned: MMX, Psyche, Blue Moon, Artemis 4–5; not carried:
+  Viking 1, Mariner 4 and 9, Magellan, Kaguya, Chang'e 4–6, Apollo 11/13/17, Luna 17/24,
+  Chandrayaan-1, Hayabusa1). Juno's record names JOI 541.7 m/s; Mangalyaan and Akatsuki give
+  first orbits (366 × 80000 km, 400 × 44000 km). Several mission files use the landing date as
+  `arrival_date`; Hera's file and its Horizons header disagree (2026-11-28 vs 11-04).
+- **New prices, first estimate** (cheapest cells): Mars orbit 4.40 (was 5.85), Jupiter orbit 6.83
+  (was 14.64; Juno: C3 ~31 → ~6.3 from LEO + JOI 0.54 ≈ 6.9, the C3 not yet checked), Saturn
+  7.88 (was 16.10), Mercury 12.45 (was 18.33). The "cheapest + 13 km/s" colour span needs a
+  second look on these compressed charts.
+
 ## Open
 
 The visual design round for /fly's arrival act (designs, independent critique, approval round by

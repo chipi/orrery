@@ -75,7 +75,8 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
   const { path, radiusKm } = o;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.004, 50000);
-  const sunDir = new THREE.Vector3(-1, 0.25, 0.35).normalize();
+  // Lit from the periapsis side (+x), a little above the plane: the burn happens over the day side.
+  const sunDir = new THREE.Vector3(0.75, 0.35, -0.55).normalize();
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.06));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -144,6 +145,7 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
   let snap = true;
   let shot: ArrivalShot = 'wide';
   const up = new THREE.Vector3(0, 1, 0);
+  const camDir = new THREE.Vector3(0, 1, 0);
 
   function setState(s: ArrivalSceneState): void {
     const t = Math.min(path.tEnd, Math.max(path.tStart, s.t));
@@ -162,11 +164,22 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
     camTarget.lerp(target, k);
     camDistance += (frame.distance - camDistance) * k;
     snap = false;
-    camera.position.set(
-      camTarget.x + camDistance * Math.cos(ELEVATION) * Math.sin(AZIMUTH),
-      camTarget.y + camDistance * Math.sin(ELEVATION),
-      camTarget.z + camDistance * Math.cos(ELEVATION) * Math.cos(AZIMUTH),
+    // Wide: from a fixed side, so the ellipse reads as one. Close: from above the craft, outward
+    // from the planet and a little behind it, so the planet lies below and the burn ahead.
+    const wideDir = new THREE.Vector3(
+      Math.cos(ELEVATION) * Math.sin(AZIMUTH),
+      Math.sin(ELEVATION),
+      Math.cos(ELEVATION) * Math.cos(AZIMUTH),
     );
+    const closeDir = here
+      .clone()
+      .normalize()
+      .multiplyScalar(0.75)
+      .addScaledVector(up, 0.45)
+      .addScaledVector(dir, -0.5)
+      .normalize();
+    camDir.lerp(shot === 'close' ? closeDir : wideDir, k).normalize();
+    camera.position.copy(camTarget).addScaledVector(camDir, camDistance);
     camera.lookAt(camTarget);
 
     // A constant size on screen: a fraction of the distance to the camera.

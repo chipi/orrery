@@ -42,9 +42,12 @@ export function arrivalFrame(path: ArrivalPath, t: number, radiusKm: number): Ar
   // The wide shots centre the orbit (a capture's ellipse runs from rp to the far side, −x) or the
   // planet (a flyby or an entry), and back off to hold the extent with a margin.
   const cx = path.kind === 'capture' ? (rpR - (extent - rpR)) / 2 : 0;
+  // On the way in the craft is still outside the orbit's frame (the sphere of influence is ~3
+  // times the first orbit at Mars): the shot holds it too, and closes in as it falls.
+  const craftR = t < closeStart ? path.at(t).r / radiusKm : 0;
   return {
     shot: t < closeStart ? 'wide' : 'wide-out',
     target: { x: cx, y: 0 },
-    distance: extent * 1.25,
+    distance: Math.max(extent, craftR + Math.abs(cx)) * 1.25,
   };
 }

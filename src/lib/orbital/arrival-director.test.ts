@@ -32,6 +32,13 @@ describe('arrivalFrame', () => {
     expect(f.target.x).toBeLessThan(0);
   });
 
+  it('the wide shot holds the incoming craft too, closing in as it falls', () => {
+    const early = arrivalFrame(capture, capture.tStart, R).distance;
+    const later = arrivalFrame(capture, capture.tStart / 3, R).distance;
+    expect(early).toBeGreaterThan((sphereOfInfluenceKm('mars') / R) * 1.2);
+    expect(later).toBeLessThan(early);
+  });
+
   it('the close shot follows the craft near the planet', () => {
     const f = arrivalFrame(capture, 0, R);
     expect(f.target.x).toBeCloseTo(1.1, 3);

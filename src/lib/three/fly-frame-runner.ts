@@ -215,6 +215,10 @@ export interface FlyFrameBridge {
   readonly showLaunch: boolean;
   readonly showCoast: boolean;
   readonly showDescent: boolean;
+  /** The planet-centred arrival act is on screen (RFC-044 step 6): the cruise clock holds. */
+  readonly showArrival: boolean;
+  /** The flight ends in the planet-centred arrival act, not the epilogue tableau. */
+  readonly hasArrivalAct: boolean;
   /** An act is ending: draw under it this frame (cruise-cover.ts `createHandoff`). */
   readonly cruiseHandoff: boolean;
   readonly openingActive: boolean;
@@ -713,6 +717,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       !cinematicFreeze &&
       !bridge.showLaunch &&
       !bridge.showDescent &&
+      !bridge.showArrival &&
       !bridge.showCoast &&
       !bridge.earthCoast
     ) {
@@ -1495,7 +1500,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // after the arrival (Lucy past Eurybates, New Horizons at Arrokoth) holds it off while
     // its window is on, and a scrub into one clears it.
     const isOneWayHelioEnd = !bridge.isMoonMission && bridge.retPts.length < 2;
-    if (phaseNow === 'arrived' && isOneWayHelioEnd) {
+    if (phaseNow === 'arrived' && bridge.hasArrivalAct) {
+      // The cruise has reached the destination: the planet-centred act takes over (RFC-044 step
+      // 6), in place of the Sun-centred tableau.
+      if (!bridge.showArrival) dispatchPhase({ type: 'startArrival' });
+    } else if (phaseNow === 'arrived' && isOneWayHelioEnd) {
       if (flyCam.postArrivalActive) {
         bridge.epilogueBlackOpacity = 0;
         bridge.epilogueStartedAt = 0;

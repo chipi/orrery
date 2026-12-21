@@ -1,0 +1,384 @@
+<!--
+  ArrivalScene — /fly's arrival act (RFC-044 step 6): the destination at the centre at true scale,
+  the approach from the sphere of influence, the capture burn at periapsis and one turn of the
+  first orbit, in three shots (orbital/arrival-director). It reads like the descent act (decisions
+  5, 8, 10): the same header, clock, telemetry column, dossier and flight plan (fly/act-hud.css),
+  the cruise's insertion callout and beat caption. Its own renderer and clock, mounted on demand
+  like the descent and winged-return acts; it plays `durationS` and fires `onComplete`.
+-->
+<script lang="ts">
+  import '$lib/fly/act-hud.css';
+  import { onDestroy, onMount } from 'svelte';
+  import * as m from '$lib/paraglide/messages';
+  import { arrivalClock, arrivalPath } from '$lib/physics/transfer/arrival-path';
+  import { resolveOrbitInsertion } from '$lib/physics/transfer/orbit-insertion';
+  import { CLOSE_WINDOW_S } from '$lib/orbital/arrival-director';
+  import { createArrivalScene, type ArrivalScene } from '$lib/three/arrival-scene';
+  import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
+  import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
+  import { hudLabel } from '$lib/orbital/hud-labels';
+  import { destinationLabel } from '$lib/destination-label';
+  import type { ArrivalSpec } from '$lib/fly/arrival-spec';
+  import type { Destination } from '$types/mission';
+  import { base } from '$app/paths';
+  import TelemetryConsole from '$lib/components/TelemetryConsole.svelte';
+  import TelemetryGroup from '$lib/components/TelemetryGroup.svelte';
+  import TelemetryStrip, { stripSeries } from '$lib/components/TelemetryStrip.svelte';
+  import FlightPlan from '$lib/components/FlightPlan.svelte';
+  import InsertionCallout from '$lib/components/InsertionCallout.svelte';
+  import BeatCaption from '$lib/components/BeatCaption.svelte';
+
+  interface Props {
+    spec: ArrivalSpec;
+    missionName: string;
+    /** The act's playing time (s): its warped clock fits the whole arrival in it. */
+    durationS?: number;
+    hudHidden?: boolean;
+    /** The act's progress 0..1, bound by the page for its timeline band. */
+    u?: number;
+    onComplete?: () => void;
+  }
+  let {
+    spec,
+    missionName,
+    durationS = 40,
+    hudHidden = false,
+    u = $bindable(0),
+    onComplete,
+  }: Props = $props();
+
+  // Atmosphere rims (linear RGB) for the bodies that have one; the airless ones draw none.
+  const RIM: Partial<Record<string, [number, number, number]>> = {
+    venus: [0.95, 0.8, 0.5],
+    mars: [0.85, 0.55, 0.4],
+    jupiter: [0.75, 0.7, 0.6],
+    saturn: [0.85, 0.78, 0.6],
+    uranus: [0.55, 0.85, 0.95],
+    neptune: [0.4, 0.55, 1],
+  };
+  const BURN_HALF_S = 300;
+
+  const path = $derived(arrivalPath(spec.input));
+  const clock = $derived(arrivalClock(path, CLOSE_WINDOW_S));
+  const R = $derived(spec.radiusKm);
+  const bodyName = $derived(destinationLabel(spec.body));
+  const insertion = $derived(
+    resolveOrbitInsertion(spec.body.toUpperCase() as Destination, path.dv),
+  );
+
+  let container: HTMLDivElement;
+  let ar: AscentRenderer | undefined;
+  let scene: ArrivalScene | undefined;
+  let loop: AnimateLoop | undefined;
+  let playing = $state(true);
+  let finished = false;
+  let shot = $state<'wide' | 'close' | 'wide-out'>('wide');
+  let painted = $state(false);
+  let gone = false;
+
+  const t = $derived(clock(u));
+  const here = $derived(path.at(t));
+  const altKm = $derived(here.r - R);
+  const sinceSoiDays = $derived((t - path.tStart) / 86400);
+  const burnDone = $derived(
+    path.dv > 0 ? Math.min(1, Math.max(0, (t + BURN_HALF_S) / (2 * BURN_HALF_S))) : 0,
+  );
+  const stage = $derived(t < -BURN_HALF_S ? 'approach' : t <= BURN_HALF_S ? 'burn' : 'captured');
+
+  const fmt = (v: number, d = 0) =>
+    v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+  /** Days and hours since the sphere of influence, the act's clock (D+2 05:12). */
+  function soiClock(s: number): string {
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const mm = Math.floor((s % 3600) / 60);
+    return `D+${d} ${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  }
+  /** Time to or from periapsis (T−13:24 / T+2d 04h). */
+  function periClock(sec: number): string {
+    const sign = sec < 0 ? '−' : '+';
+    const a = Math.abs(sec);
+    if (a < 86400) {
+      const h = Math.floor(a / 3600);
+      const mm = Math.floor((a % 3600) / 60);
+      return `T${sign}${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+    return `T${sign}${Math.floor(a / 86400)}d ${String(Math.floor((a % 86400) / 3600)).padStart(2, '0')}h`;
+  }
+
+  // The telemetry strips over the whole act, sampled on its own clock.
+  const series = $derived.by(() => {
+    const n = 160;
+    const states = Array.from({ length: n + 1 }, (_, i) => {
+      const p = path.at(clock(i / n));
+      return { t: (i / n) * durationS, alt: p.r - R, v: p.speed };
+    });
+    return states;
+  });
+  const altMax = $derived(Math.max(...series.map((s) => s.alt)));
+  const vMax = $derived(Math.max(...series.map((s) => s.v)));
+  const altPts = $derived(stripSeries(series, durationS, (s) => s.alt, altMax));
+  const velPts = $derived(stripSeries(series, durationS, (s) => s.v, vMax));
+  const nowIdx = $derived(Math.round(u * 160));
+
+  const orbitRow = $derived(path.ra ? `${fmt(path.rp - R)} × ${fmt(path.ra)} km` : '—');
+  const dossierRows = $derived<[string, string][]>([
+    [m.fly_arrival_row_body(), bodyName],
+    [m.fly_arrival_row_vinf(), `${path.vPeriIn ? spec.input.vInf.toFixed(2) : '—'} km/s`],
+    [m.fly_arrival_row_burn(), `${path.dv.toFixed(2)} km/s`],
+    [m.fly_arrival_row_orbit(), orbitRow],
+    [m.fly_arrival_row_period(), path.periodS ? `${fmt(path.periodS / 86400, 1)} d` : '—'],
+  ]);
+  const beats = $derived([
+    { label: m.fly_arrival_beat_soi(), t: 0 },
+    { label: m.fly_arrival_beat_burn(), t: -path.tStart },
+    { label: m.fly_arrival_beat_orbit(), t: path.tEnd - path.tStart },
+  ]);
+
+  const caption = $derived(
+    shot === 'wide'
+      ? {
+          label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+          note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
+        }
+      : shot === 'close'
+        ? {
+            label: m.fly_arrival_cap_burn_label(),
+            note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
+          }
+        : {
+            label: m.fly_arrival_cap_orbit_label(),
+            note: m.fly_arrival_cap_orbit({
+              peri: fmt(path.rp - R),
+              apo: fmt(path.ra ?? 0),
+              days: fmt((path.periodS ?? 0) / 86400, 1),
+            }),
+          },
+  );
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    onComplete?.();
+  }
+
+  onMount(() => {
+    const s = createArrivalScene({
+      path,
+      radiusKm: R,
+      textureUrl: `${base}/textures/2k_${spec.body === 'venus' ? 'venus_atmosphere' : spec.body}.jpg`,
+      rim: RIM[spec.body] ?? null,
+      burnHalfS: BURN_HALF_S,
+    });
+    scene = s;
+    ar = createAscentRenderer(container, s);
+    const draw = () => {
+      s.setState({ t: clock(u) });
+      shot = s.shot;
+      ar?.render();
+    };
+    const dbg = import.meta.env.DEV || new URLSearchParams(location.search).get('debug') === '1';
+    const w = window as unknown as Record<string, unknown>;
+    if (dbg) {
+      w.__flyArrivalU = (v: number) => {
+        playing = false;
+        u = Math.max(0, Math.min(1, v));
+        s.snapCamera();
+        draw();
+      };
+    }
+    loop = createAnimateLoop({
+      onFrame: ({ dt }) => {
+        if (playing && !finished) {
+          u = Math.min(1, u + dt / durationS);
+          if (u >= 1) finish();
+        }
+        draw();
+      },
+      reducedMotion: () => false,
+    });
+    void ar
+      .warm()
+      .catch(() => undefined)
+      .finally(() => {
+        if (gone) return;
+        painted = true;
+        loop?.start();
+      });
+    const onResize = () => ar?.resize();
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      delete w.__flyArrivalU;
+    };
+  });
+
+  onDestroy(() => {
+    gone = true;
+    loop?.cleanup();
+    scene?.dispose();
+    ar?.dispose();
+  });
+</script>
+
+<div
+  class="arrival fly-act"
+  class:hud-hidden={hudHidden}
+  class:unpainted={!painted}
+  data-testid="arrival-scene"
+  data-shot={shot}
+>
+  <div class="stage" bind:this={container}></div>
+  <div class="act-hud-scrim" aria-hidden="true"></div>
+
+  <div class="act-header">
+    <div class="act-mission" data-testid="arrival-mission">{missionName}</div>
+    <div class="act-sub">
+      <span class="act-live-dot"></span>{m.fly_arrival_sub({ body: bodyName.toUpperCase() })}
+    </div>
+  </div>
+
+  <div class="act-clock">
+    <span class="act-met" data-testid="arrival-clock">{periClock(t)}</span>
+    <div class="act-status-row">
+      <span class="act-status" class:hot={stage === 'burn'} data-testid="arrival-status"
+        >{stage === 'burn'
+          ? m.hud_capture_burn()
+          : stage === 'captured'
+            ? m.hud_on_orbit()
+            : m.hud_approach()}</span
+      >
+    </div>
+  </div>
+
+  {#if insertion && shot === 'close' && !hudHidden}
+    <InsertionCallout
+      tag={insertion.tag}
+      label={hudLabel(insertion.label)}
+      firing={stage === 'burn'}
+      top={100}
+      status={`${stage === 'burn' ? m.hud_capture_burn() : stage === 'captured' ? m.hud_on_orbit() : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: path.dv.toFixed(2) })}`}
+    />
+  {/if}
+
+  <div class="act-telemetry">
+    <TelemetryConsole title={m.hud_telemetry()} testid="arrival-telemetry">
+      <TelemetryGroup heading={m.fly_hud_trajectory()}>
+        <TelemetryStrip
+          label={m.earth_panel_alt()}
+          pts={altPts}
+          idx={nowIdx}
+          color="var(--color-accent)"
+          value={`${fmt(altKm)} ${m.hud_unit_km()}`}
+        />
+        <TelemetryStrip
+          label={m.hud_velocity()}
+          pts={velPts}
+          idx={nowIdx}
+          color="var(--color-accent-hover)"
+          value={`${here.speed.toFixed(2)} km/s`}
+        />
+      </TelemetryGroup>
+      <TelemetryGroup heading={m.fly_arrival_row_burn()}>
+        <div class="burn">
+          <div class="bar"><div class="fill" style="width:{burnDone * 100}%"></div></div>
+          <span class="bval">{(burnDone * path.dv).toFixed(2)} / {path.dv.toFixed(2)} km/s</span>
+        </div>
+        <div class="row">
+          <span>{m.fly_arrival_since_soi()}</span><b>{fmt(sinceSoiDays, 1)} d</b>
+        </div>
+      </TelemetryGroup>
+    </TelemetryConsole>
+  </div>
+
+  <div class="act-dossier">
+    <div class="act-dossier-title"><span>{m.fly_arrival_dossier_title()}</span></div>
+    <dl>
+      {#each dossierRows as [k, v] (k)}
+        <dt>{k}</dt>
+        <dd>{v}</dd>
+      {/each}
+    </dl>
+    <div class="act-plan">
+      <FlightPlan {beats} t={t - path.tStart} clock={soiClock} />
+    </div>
+    <p class="source">{m.fly_arrival_source()}</p>
+  </div>
+
+  <BeatCaption label={caption.label} note={caption.note} />
+
+  <button class="skip" onclick={finish} data-testid="arrival-skip">{m.fly_return_skip()} →</button>
+</div>
+
+<style>
+  .arrival {
+    position: fixed;
+    inset: 0;
+    background: #03050c;
+    color: #eaf2ff;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    z-index: 200;
+  }
+  .arrival.unpainted {
+    opacity: 0;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+  }
+  .burn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar {
+    flex: 1;
+    height: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff8a3c, #ffd36a);
+  }
+  .bval,
+  .row b {
+    font-size: 11px;
+    font-weight: 400;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--size-label);
+    letter-spacing: 1px;
+    color: #a6bad0;
+  }
+  .source {
+    margin: 12px 0 0;
+    font-size: var(--size-label);
+    line-height: 1.4;
+    color: #8ea3bb;
+  }
+  .skip {
+    position: absolute;
+    right: 22px;
+    bottom: 26px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #f0d8bf;
+    background: rgba(10, 20, 34, 0.85);
+    border: 1px solid rgba(216, 168, 130, 0.5);
+    border-radius: 5px;
+    padding: 8px 14px;
+    cursor: pointer;
+    z-index: 6;
+  }
+  .arrival.hud-hidden .skip {
+    opacity: 0.6;
+  }
+</style>

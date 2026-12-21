@@ -432,6 +432,7 @@
   const showLaunch = $derived(flyAct === 'ascent');
   const showCoast = $derived(flyAct === 'coast');
   const showDescent = $derived(flyAct === 'descent');
+  const showArrival = $derived(flyAct === 'arrival');
   const showRecovery = $derived(flyAct === 'recovery');
   // A load in flight (a ?mission= link before its JSON lands) re-arms the opening when it applies,
   // so the opening on screen until then belongs to the default scenario: a SKIP there was undone
@@ -450,7 +451,7 @@
         launchAvailable,
         earthCoast: !!earthCoast,
         descentAvailable: descentProfile != null || wingedProfile != null,
-        arrivalAvailable: false,
+        arrivalAvailable: mission.arrival != null,
         // The controller only distinguishes earth (→ recovery card) from the
         // surface-route bodies (page does the goto); collapse anything wider
         // (e.g. a gas-giant descentProfile.body) to null.
@@ -1294,6 +1295,7 @@
   };
   const INITIAL_ARCS = buildArcs(INITIAL_TIMELINE, true);
   let arcTimeline: MissionTimeline = $state({ ...INITIAL_TIMELINE });
+  let arrivalU = $state(0);
   let isFreeReturn = $state(true);
   let activeDestination = $state<DestinationId>('mars');
   // Follow-up: secondary-flyby destinationMesh swap. Some missions
@@ -4133,6 +4135,12 @@
       get showCoast() {
         return showCoast;
       },
+      get showArrival() {
+        return showArrival;
+      },
+      get hasArrivalAct() {
+        return mission.arrival != null;
+      },
       get showDescent() {
         return showDescent;
       },
@@ -4409,6 +4417,20 @@
       missionName={mission.name}
       {hudHidden}
       onComplete={() => actExit.run(() => dispatchPhase({ type: 'touchdown' }))}
+    />
+  {/await}
+{:else if showArrival && mission.arrival}
+  {#await import('$lib/components/ArrivalScene.svelte') then { default: ArrivalScene }}
+    <ArrivalScene
+      spec={mission.arrival}
+      missionName={mission.name}
+      {hudHidden}
+      bind:u={arrivalU}
+      onComplete={() =>
+        dispatchPhase({
+          type: 'arrivalComplete',
+          landing: mission.arrival?.input.kind === 'entry',
+        })}
     />
   {/await}
 {:else if showDescent && descentProfile && descentDossier}

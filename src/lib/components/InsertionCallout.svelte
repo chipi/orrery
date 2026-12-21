@@ -11,11 +11,20 @@
     label,
     status,
     firing = false,
+    top = 74,
     after,
-  }: { tag: string; label: string; status: string; firing?: boolean; after?: Snippet } = $props();
+  }: {
+    tag: string;
+    label: string;
+    status: string;
+    firing?: boolean;
+    /** Distance from the top of the viewport (px): an act with a clock there sets it lower. */
+    top?: number;
+    after?: Snippet;
+  } = $props();
 </script>
 
-<div class="oi-callout" class:firing data-testid="oi-callout">
+<div class="oi-callout" class:firing data-testid="oi-callout" style="top:{top}px">
   <div class="oi-tag">{tag}</div>
   <div class="oi-label">{label}</div>
   <div class="oi-status">{status}{@render after?.()}</div>
@@ -24,7 +33,6 @@
 <style>
   .oi-callout {
     position: fixed;
-    top: 74px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 60;

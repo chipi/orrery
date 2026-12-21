@@ -80,6 +80,12 @@ ring around the host in the 2D view); nothing shows the moon leg.
     `delta_v_capability_km_s` (13 rockets, defined only as "from LEO to upper-stage burnout for
     trans-Mars injection", no payload mass, no derivation) goes.
 
+15. **The default payload is a typical real mission's launch mass per destination (A)**, sourced
+    from the mission files, named beside the field, editable by the reader.
+
+16. **The colour span is the cheapest cell + 6 km/s (B)**, replacing +13 on the new prices: 22–29 %
+    of each chart in colour (Mars, Jupiter, Saturn, Venus measured), as today's Mars chart reads.
+
 ## Research (2026-12-21, session scratch `arrivals/`)
 
 - **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source

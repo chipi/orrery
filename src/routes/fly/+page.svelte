@@ -3192,6 +3192,7 @@
   async function planFlightExtras(
     resolved: PlanFlightDestination,
     rocketParam: string | null,
+    massKg: number | null = null,
   ): Promise<PlanFlightExtras> {
     const extras: PlanFlightExtras = { dest: resolved.missionDest };
     if (resolved.kind === 'planet' && resolved.targetMoon) extras.targetMoon = resolved.targetMoon;
@@ -3203,7 +3204,10 @@
     const profile = launcher
       ? await loadLaunchProfile(launcher.id, fetch, base, launcher.name).catch(() => null)
       : null;
-    if (profile) extras.payload = genericPayloadLine(m.fly_payload_generic(), profile.payloadKg);
+    // /plan's payload (its rocket check's mass) names the payload; the ascent still integrates the
+    // profile's own mass until the arrival act (RFC-044 step 6).
+    const payloadKg = massKg ?? profile?.payloadKg ?? null;
+    if (payloadKg !== null) extras.payload = genericPayloadLine(m.fly_payload_generic(), payloadKg);
     return extras;
   }
 
@@ -3242,7 +3246,12 @@
       const tofDays = Number(tofParam);
       const validPlanParams = Number.isFinite(depDay) && Number.isFinite(tofDays) && tofDays > 0;
       if (resolved && validPlanParams) {
-        const extras = await planFlightExtras(resolved, url.searchParams.get('rocket'));
+        const massParam = Number(url.searchParams.get('mass'));
+        const extras = await planFlightExtras(
+          resolved,
+          url.searchParams.get('rocket'),
+          Number.isFinite(massParam) && massParam > 0 ? massParam : null,
+        );
         if (myLoadId !== currentLoadId) return; // newer load superseded us
         if (resolved.kind === 'moon') {
           applyPlanSelectionMoon(depDay, tofDays, extras);

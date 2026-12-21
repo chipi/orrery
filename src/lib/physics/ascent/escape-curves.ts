@@ -109,7 +109,7 @@ export const ESCAPE_CURVES: EscapeCurve[] = [
   {
     rocketId: 'falcon-heavy',
     key: 'falcon-heavy-reused',
-    label: 'Falcon Heavy, reused',
+    label: 'Falcon Heavy, cores recovered',
     kind: 'curve',
     points: [
       [-2, 7000],

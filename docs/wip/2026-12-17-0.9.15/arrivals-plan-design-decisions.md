@@ -46,3 +46,16 @@ question at a time.
    and labelled "secondary source". A destination and type no mission flew (Mercury and Venus
    Landing, Neptune, the moons without their own mission) starts empty with a scale hint, as board
    G. Not chosen: A (check every default against a primary first).
+
+## After the build (2026-12-21)
+
+- The science review (sonnet) corrected the Venus entry record: Venera 8 (1972), about 11.6 km/s,
+  above Pioneer Venus's 11.54 (Girija, arXiv 2308.07005); the Venus ceiling is 11.6 and its grids
+  are re-baked (1,147 landable cells). Decision 18's rule (the fastest entry on record) stands.
+- Wording changed for accuracy: the legend says "Faster than any entry flown" (approved board:
+  "Too fast to land"; the review: no heat shield limit was shown, only the record); Titan says
+  Huygens is the only entry flown there; the giants' disabled Landing says "no solid surface";
+  Bennu/Phobos/Deimos say a descent adds only metres per second; "arrival speed" is "arrival v∞";
+  the Titan Landing default says it is the whole Cassini–Huygens stack.
+- Route budgets raised for the feature: /plan 50 -> 66 KB (61.2 KB built; 40.0 at the merge base
+  bcff8e24803), /lab lazy 87 -> 90 KB (87.x; 86 at the merge base).

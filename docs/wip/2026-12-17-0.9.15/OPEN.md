@@ -48,8 +48,6 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   locales) where NASA's press kit says about 5,800 kg (12,800 lb incl. 6,060 lb propellant; the
   6,065 looks like the propellant figure). Kept for now (decision 7 B: no extra research); a
   correction touches every copy and its translations.
-- New and changed English in /plan not yet translated (step 4): `plan_mission_type_orbit`,
-  `plan_mission_type_disabled_flyby_only`.
 - /fly coerces `?type` to LANDING|FLYBY (`fly/+page.svelte` ~3224): an Orbit plan flies as a
   landing until step 6.
 
@@ -65,6 +63,13 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   is safe for prod and e2e alike.
 
 ## Watch
+
+- `moon-transfer.test.ts`: the Galilean-gradient and every-moon tests run near the 5 s default
+  (they timed out while the machine also ran e2e and a build, 2026-12-21; 19/19 when idle). A slow
+  CI runner may time them out: make them cheaper (fewer cells) rather than raising the timeout.
+- Dev-server e2e failures that pass alone were Vite re-optimising deps mid-run ("Failed to fetch
+  dynamically imported module", a 500 page); on the production build the /plan specs pass (desktop
+  47, mobile 48).
 
 - Full e2e runs against the dev server (2026-12-21, three runs) fail a few tests that then pass
   alone (credit line, Psyche, Saturn, the ?dep deep links: element not found). Step 4's e2e runs on

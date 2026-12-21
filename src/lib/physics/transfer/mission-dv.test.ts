@@ -8,6 +8,7 @@ import {
   missionDvAll,
   hillRadiusKm,
   planCaptureOrbit,
+  planCaptureOrbitSummary,
 } from './mission-dv';
 import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
 import { MOONS } from './moon-transfer.constants';
@@ -97,7 +98,7 @@ describe('what a mission burns (RFC-044)', () => {
     expect(all.ORBIT!.vInfDep).toBe(all.FLYBY!.vInfDep);
   });
 
-  it('a landing entering faster than any flown entry is no landing (Pathfinder, Pioneer Venus, Huygens)', () => {
+  it('a landing entering faster than any flown entry is no landing (Pathfinder, Venera 8, Huygens)', () => {
     // Mars, 2026: a fast Type I arrival enters far above Pathfinder's 7.264 km/s.
     let refused = 0;
     let flown = 0;
@@ -153,5 +154,13 @@ describe('what a mission burns (RFC-044)', () => {
       expect(all.ORBIT!.vInfArr! - all.ORBIT!.burns[1].dv).toBeGreaterThan(saving);
       expect(all.LANDING!.burns.map((b) => b.kind)).toEqual(['departure', 'capture', 'descent']);
     }
+  });
+
+  it('the capture orbit a reader sees: Mars 340 km × 192,000 km, 10.8 days; Jupiter 148 days', () => {
+    const m = planCaptureOrbitSummary('mars');
+    expect(m.periapsisAltKm).toBeCloseTo(339.6, 0);
+    expect(m.apoapsisKm / 1000).toBeCloseTo(192.4, 0);
+    expect(m.periodDays).toBeCloseTo(10.8, 1);
+    expect(planCaptureOrbitSummary('jupiter').periodDays).toBeCloseTo(148.2, 0);
   });
 });

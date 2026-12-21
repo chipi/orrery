@@ -13,9 +13,18 @@
     dayToLongDate,
     dayToShortDate,
   } from '$lib/porkchop';
-  import { missionDv } from '$lib/physics/transfer/mission-dv';
+  import {
+    ENTRY_CEILING_KMS,
+    missionDv,
+    missionDvAll,
+    type MissionDv,
+  } from '$lib/physics/transfer/mission-dv';
+  import { ESCAPE_CURVES, canLift, liftAt } from '$lib/physics/ascent/escape-curves';
+  import { defaultPayload } from '$lib/plan/default-payloads';
+  import PlanBurns from '$lib/components/PlanBurns.svelte';
+  import PlanRocketCheck from '$lib/components/PlanRocketCheck.svelte';
   import { trackFilterChange, trackPlanRun, trackPlanWindowSelect } from '$lib/analytics';
-  import { getRockets, getPorkchopGrid } from '$lib/data';
+  import { getRockets, getPorkchopGrid, getMission } from '$lib/data';
   import { localeFromPage, localHref } from '$lib/locale';
   import { localizeHref } from '$lib/paraglide/runtime';
   import type { Rocket } from '$types/rocket';
@@ -29,9 +38,7 @@
   import { destinationLabel } from '$lib/destination-label';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import { TrajectoryArrowIcon } from '$lib/components/icons';
-  import { pickHero, loadHeroOverrides, heroPositionFor } from '$lib/image-hero';
   import ScienceLayersPanel from '$lib/components/ScienceLayersPanel.svelte';
-  import WhyPopover from '$lib/components/WhyPopover.svelte';
   import VisuallyHiddenH1 from '$lib/components/VisuallyHiddenH1.svelte';
   import {
     type RemoteData,
@@ -220,7 +227,16 @@
   /** The colour window and legend of what is on screen. */
   let colourRange = $derived<[number, number] | null>(c3Range ?? DV_COLOR_RANGE);
   let legend = $derived(dvLegend(colourRange?.[0], colourRange?.[1]));
-  let hasNoTransfer = $derived(!!grid && grid.some((row) => row.some((v) => v === null)));
+  /** Cells a landing cannot use though a transfer exists: it would enter too fast (decision 18). */
+  let tooFast = $derived.by(() => {
+    const fly = activeGrid?.grids.FLYBY;
+    if (missionType !== 'LANDING' || !grid || !fly) return null;
+    const mask = grid.map((row, j) => row.map((v, i) => v === null && fly[j][i] !== null));
+    return mask.some((r) => r.some(Boolean)) ? mask : null;
+  });
+  let hasNoTransfer = $derived(
+    !!grid && grid.some((row, j) => row.some((v, i) => v === null && !tooFast?.[j][i])),
+  );
   const locale = $derived(getLocale() as LocaleCode);
 
   let isOrbitAvailable = $derived(MISSION_TYPES.includes('ORBIT'));
@@ -233,14 +249,88 @@
   const MAG_GRID = 5; // 5×5 cell region
 
   let rocketList: Rocket[] = $state([]);
-  let selectedRocketId = $state<string | null>(null);
-  // Sticky-after-manual-pick. Once the user picks a rocket from the
-  // dropdown the auto-suggester stops overriding it. Reset when the
-  // destination or mission type changes (a different mission has
-  // different ∆v requirements; the prior pick may not even be viable).
+  /** The rocket check's chosen row (an escape-curve key, RFC-044); /fly flies its rocket. */
+  let chosenKey = $state<string | null>(null);
+  // A pick holds while that rocket can still lift the payload; otherwise the rule picks again.
   let userPickedRocket = $state(false);
   // ?rocket= deep-link target, stashed at applyUrl time (rocketList is async).
   let pendingRocketDeepLink = $state<string | null>(null);
+  /** A ?rocket= that is not in the check (the Lab links any launcher): named, never dropped. */
+  let askedOtherRocket = $state<string | null>(null);
+
+  // ─── The rocket check's payload (RFC-044 round 2, decisions 2 and 7) ─────────
+  /** Typed by the reader (or ?mass=); otherwise the destination's default mission. */
+  let typedMass = $state<number | null>(null);
+  let defaultMass = $state<{ kg: number; note: string; vehicle: string } | null>(null);
+  let payloadMass = $derived(typedMass ?? defaultMass?.kg ?? null);
+  $effect(() => {
+    const p = defaultPayload(destinationId, missionType);
+    const locale = localeFromPage(page);
+    let alive = true;
+    if (!p) {
+      defaultMass = null;
+      return;
+    }
+    void getMission(p.missionId, p.missionDest, locale)
+      .then((mi) => {
+        if (!alive) return;
+        const kg = mi?.flight?.launch?.mass_at_tli_kg;
+        if (!mi || !kg) {
+          defaultMass = null;
+          return;
+        }
+        const mission = mi.name ?? p.missionId;
+        const note =
+          p.as === 'stack'
+            ? m.plan_rocket_mass_stack({ mission })
+            : p.secondary
+              ? m.plan_rocket_mass_secondary({ mission })
+              : p.as === 'orbiter'
+                ? m.plan_rocket_mass_orbiter({ mission })
+                : p.as === 'flyby'
+                  ? m.plan_rocket_mass_flyby({ mission })
+                  : m.plan_rocket_mass_default({ mission });
+        defaultMass = { kg, note, vehicle: mi.vehicle ?? '' };
+      })
+      .catch(() => {
+        if (alive) defaultMass = null;
+      });
+    return () => {
+      alive = false;
+    };
+  });
+
+  /** The row /fly would fly: the default mission's own rocket when it is a row that can, else the
+   *  one that can with the smallest margin. Null when none can. */
+  function chooseRocket(c3: number, mass: number, vehicle: string): string | null {
+    const can = ESCAPE_CURVES.filter((c) => canLift(c, c3, mass) === 'can');
+    const own = can.find((c) => c.label.toLowerCase() === vehicle.trim().toLowerCase());
+    if (own) return own.key;
+    const ratio = (key: string) =>
+      liftAt(
+        ESCAPE_CURVES.find((c) => c.key === key)!,
+        c3,
+      )!.kg / mass;
+    return can.map((c) => c.key).sort((a, b) => ratio(a) - ratio(b))[0] ?? null;
+  }
+  $effect(() => {
+    const c3 = pickedLeg?.feasible ? pickedLeg.c3 : null;
+    const mass = payloadMass;
+    if (c3 == null || !mass) return;
+    untrack(() => {
+      const picked = chosenKey ? ESCAPE_CURVES.find((c) => c.key === chosenKey) : null;
+      if (userPickedRocket && picked && canLift(picked, c3, mass) === 'can') return;
+      userPickedRocket = false;
+      chosenKey = chooseRocket(c3, mass, defaultMass?.vehicle ?? '');
+    });
+  });
+  let chosenCurve = $derived(ESCAPE_CURVES.find((c) => c.key === chosenKey) ?? null);
+  /** Rockets with no published escape performance: named under the check. */
+  let otherRockets = $derived(
+    rocketList
+      .filter((r) => !ESCAPE_CURVES.some((c) => c.rocketId === r.id))
+      .map((r) => ({ id: r.id, name: r.name ?? r.id })),
+  );
 
   // Educational primer collapse. Open by default so the porkchop is
   // interpretable on first load; auto-collapses the moment the user
@@ -250,12 +340,12 @@
   // open until the next selection.
   let explainerOpen = $state(true);
   $effect(() => {
-    if (readout) explainerOpen = false;
+    if (readout || refusal) explainerOpen = false;
   });
 
   // Phone: the panel is a bottom sheet over the porkchop (operator 2026-11-23, option A). Closed,
-  // it shows the picked window, the margin or deficit bar and FLY MISSION; its handle opens the
-  // rest. The chart keeps the screen above the closed sheet (--plan-sheet-peek).
+  // it peeks: the picked window, the chosen rocket, the total and FLY (RFC-044 round 2, E2); its
+  // handle opens the rest. The chart keeps the screen above the closed sheet (--plan-sheet-peek).
   let sheetOpen = $state(false);
   let sheetPeek = $state(0);
   let sheetEl: HTMLElement | undefined = $state();
@@ -265,42 +355,6 @@
     const ro = new ResizeObserver(() => (sheetPeek = el.offsetHeight));
     ro.observe(el);
     return () => ro.disconnect();
-  });
-
-  /**
-   * Pick the most-fitting rocket for a given ∆v requirement: the
-   * cheapest viable one (smallest capability that still covers the
-   * mission), falling back to the most-capable rocket if nothing in
-   * the catalogue is viable. Returns null if the list is empty.
-   *
-   * "Cheapest viable" varies naturally with the porkchop cell — a
-   * 5 km/s low-energy transfer picks Falcon Heavy; an 11 km/s direct
-   * picks Starship. So the suggested rocket isn't a constant default,
-   * it tracks the mission the user is configuring.
-   */
-  function suggestRocket(list: Rocket[], dvNeeded: number): string | null {
-    if (list.length === 0) return null;
-    const viable = list.filter((r) => r.delta_v_capability_km_s >= dvNeeded);
-    if (viable.length > 0) {
-      const cheapest = viable.reduce((a, b) =>
-        a.delta_v_capability_km_s < b.delta_v_capability_km_s ? a : b,
-      );
-      return cheapest.id;
-    }
-    const mostCapable = list.reduce((a, b) =>
-      a.delta_v_capability_km_s > b.delta_v_capability_km_s ? a : b,
-    );
-    return mostCapable.id;
-  }
-
-  // Auto-suggest a rocket whenever the ∆v requirement changes — but
-  // only if the user hasn't manually picked one. Manual pick is sticky
-  // until destination / mission type changes.
-  $effect(() => {
-    if (userPickedRocket) return;
-    if (rocketList.length === 0 || !readout) return;
-    const id = suggestRocket(rocketList, readout.dv);
-    if (id && id !== selectedRocketId) selectedRocketId = id;
   });
 
   // ─── Plot geometry ───────────────────────────────────────────────
@@ -362,6 +416,9 @@
     // Deep-link: ?rocket=<rockets.json id> pre-selects a launcher (the Lab's
     // real-rocket stat rows land here, FB3). Sticky like a manual pick; an
     // unknown id is ignored and auto-suggest proceeds as usual.
+    const massParam = Number(url.searchParams.get('mass'));
+    if (url.searchParams.has('mass') && Number.isFinite(massParam) && massParam > 0)
+      typedMass = massParam;
     const rocketParam = (url.searchParams.get('rocket') ?? '').toLowerCase();
     if (rocketParam) {
       pendingRocketDeepLink = rocketParam;
@@ -405,8 +462,13 @@
     }
     // The rocket the user picked stays in the URL, so a reload or a shared link keeps it.
     // Before the rocket list has loaded, an incoming ?rocket= is carried through unchanged.
-    if (userPickedRocket && selectedRocketId) {
-      params.set('rocket', selectedRocketId);
+    if (!urlApplied) {
+      // The first push runs before the URL is read: keep the ?mass it brings, as ?dest and ?type.
+      const urlMass = page.url.searchParams.get('mass');
+      if (urlMass) params.set('mass', urlMass);
+    } else if (typedMass) params.set('mass', String(Math.round(typedMass)));
+    if (userPickedRocket && chosenKey) {
+      params.set('rocket', chosenKey);
     } else if (rocketList.length === 0 && pendingRocketDeepLink) {
       params.set('rocket', pendingRocketDeepLink);
     }
@@ -421,7 +483,8 @@
     //   1. selected (post-grid) → write resolved depDays[i]/arrDays[j]
     //   2. pendingSelectedDeepLink (pre-resolve)  → write its target
     //   3. fallback: copy whatever dep/tof the current URL carries
-    if (view === 'c3') params.set('view', 'c3');
+    if (view === 'c3' || (!urlApplied && page.url.searchParams.get('view') === 'c3'))
+      params.set('view', 'c3');
     if (exact) {
       params.set('dep', planCoord(exact.dep));
       params.set('tof', planCoord(exact.tof));
@@ -499,8 +562,9 @@
     untrack(() => pushFiltersToUrl());
   });
   $effect(() => {
-    void selectedRocketId;
+    void chosenKey;
     void userPickedRocket;
+    void typedMass;
     untrack(() => pushFiltersToUrl());
   });
 
@@ -611,6 +675,33 @@
     ctx.restore();
   }
 
+  /** Too fast to land: an amber cross-hatch over those cells, a pattern unlike the grey one. */
+  function drawTooFast(ctx: CanvasRenderingContext2D, PW: number, PH: number, mask: boolean[][]) {
+    const cw = PW / GRID_W;
+    const ch = PH / GRID_H;
+    ctx.save();
+    ctx.beginPath();
+    mask.forEach((row, j) =>
+      row.forEach((on, i) => {
+        if (on) ctx.rect(ML + i * cw, MT + (GRID_H - 1 - j) * ch, cw + 0.5, ch + 0.5);
+      }),
+    );
+    ctx.clip();
+    ctx.fillStyle = '#0b0a10';
+    ctx.fillRect(ML, MT, PW, PH);
+    ctx.strokeStyle = 'rgba(255, 200, 80, 0.34)';
+    ctx.lineWidth = 1;
+    for (let d = -PH; d < PW; d += 9) {
+      ctx.beginPath();
+      ctx.moveTo(ML + d, MT + PH);
+      ctx.lineTo(ML + d + PH, MT);
+      ctx.moveTo(ML + d, MT);
+      ctx.lineTo(ML + d + PH, MT + PH);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   /** The 180° line, dashed with a dark halo so it reads on blue and on red, and its Type labels. */
   function drawTypeLine(ctx: CanvasRenderingContext2D, PW: number, PH: number) {
     if (boundary.length === 0) return;
@@ -712,7 +803,8 @@
     const PH = cssH - MT - MB;
     if (PW <= 0 || PH <= 0) return;
 
-    if (hasNoTransfer) drawHatch(ctx, PW, PH);
+    if (hasNoTransfer || tooFast) drawHatch(ctx, PW, PH);
+    if (tooFast) drawTooFast(ctx, PW, PH, tooFast);
     if (heatBitmap.current) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
@@ -946,6 +1038,7 @@
   );
   /** The picked dates have no transfer (a cell or exact dates the solver cannot join). */
   let noTransfer = $derived.by(() => {
+    if (pickedLeg?.limit === 'entry-speed') return false;
     if (exact) return pickedLeg !== null && !pickedLeg.feasible;
     return !!selected && !!grid && grid[selected.j][selected.i] === null;
   });
@@ -1012,32 +1105,107 @@
     return `${sign}${Math.abs(rounded).toFixed(fractionDigits)}`;
   }
 
-  // ─── Vehicle selection + Δv budget ───────────────────────────────
-  let selectedRocket = $derived(rocketList.find((r) => r.id === selectedRocketId) ?? null);
-  let dvBudget = $derived(selectedRocket?.delta_v_capability_km_s ?? 0);
-  let dvDeficit = $derived(readout && dvBudget ? readout.dv - dvBudget : 0);
-  let viable = $derived(readout !== null && dvBudget > 0 && dvDeficit <= 0);
+  /** The picked cell or dates can be flown: a transfer exists and, for a landing, it is not too fast. */
+  let flyable = $derived(readout !== null && !!pickedLeg?.feasible);
 
-  /** A burn of the picked mission, km/s (RFC-044): the readout's split. */
-  const burn = (kind: string) => pickedLeg?.burns.find((b) => b.kind === kind)?.dv ?? null;
-  /** For the geocentric Moon: TLI and LOI. ADR-085. */
-  let geoSplit = $derived.by(() => {
-    if (!isGeoDestination) return null;
-    const tli = burn('departure');
-    const loi = burn('lunar-insertion');
-    return tli !== null && loi !== null ? { tli, loi } : null;
+  /** Who flew the fastest atmospheric entry at each body (RFC-044 decision 18). */
+  const ENTRY_RECORD: Record<string, { craft: string; year: number; source: string; only?: true }> =
+    {
+      mars: { craft: 'Mars Pathfinder', year: 1997, source: 'Braun et al., AIAA 97-3663' },
+      venus: {
+        craft: 'Venera 8',
+        year: 1972,
+        source: 'Girija, Planetary Entry Probe Dataset (arXiv 2308.07005)',
+      },
+      titan: { craft: 'Huygens', year: 2005, source: 'ESA, Huygens descent timeline', only: true },
+    };
+  /** A landing on these dates would enter faster than any entry flown (round 2, decision 3). */
+  let refusal = $derived.by(() => {
+    if (!pickedDates || pickedLeg?.limit !== 'entry-speed') return null;
+    const all = missionDvAll(destinationId, pickedDates.dep, pickedDates.tof);
+    const cheapest = cheapestLanding;
+    return {
+      dep: dayToLongDate(pickedDates.dep),
+      arr: dayToLongDate(pickedDates.dep + pickedDates.tof),
+      tof: pickedDates.tof,
+      speed: pickedLeg.entrySpeed ?? 0,
+      ceiling: ENTRY_CEILING_KMS[destinationId] ?? 0,
+      record: ENTRY_RECORD[destinationId],
+      flyby: all.FLYBY?.feasible ? all.FLYBY.total : null,
+      orbit: all.ORBIT?.feasible ? all.ORBIT.total : null,
+      cheapest,
+    };
   });
+  /** The cheapest landing on this chart, its cell and what it burns. */
+  let cheapestLanding = $derived.by(() => {
+    if (missionType !== 'LANDING' || !grid || depDays.length === 0) return null;
+    let best: { i: number; j: number; v: number } | null = null;
+    grid.forEach((row, j) =>
+      row.forEach((v, i) => {
+        if (v !== null && (!best || v < best.v)) best = { i, j, v };
+      }),
+    );
+    if (!best) return null;
+    const b = best as { i: number; j: number; v: number };
+    const leg: MissionDv = missionDv(destinationId, 'LANDING', depDays[b.i], arrDays[b.j]);
+    const orbit = missionDv(destinationId, 'ORBIT', depDays[b.i], arrDays[b.j]);
+    return {
+      i: b.i,
+      j: b.j,
+      date: dayToLongDate(depDays[b.i]),
+      days: Math.round(arrDays[b.j]),
+      dv: b.v,
+      entry: leg.entrySpeed ?? null,
+      belowOrbit: orbit.feasible && b.v < orbit.total,
+    };
+  });
+  function goToCheapestLanding() {
+    const c = cheapestLanding;
+    if (!c) return;
+    exact = null;
+    selected = { i: c.i, j: c.j };
+    drawPlot();
+  }
 
-  /** For a planetary-moon mission (ADR-086): the departure burn and the moon-orbit insertion, and
-   *  how far out of the moon's plane the arrival comes. */
-  let moonSplit = $derived.by(() => {
-    if (!isMoonMissionDestination || !pickedLeg?.feasible) return null;
-    const departure = burn('departure');
-    const moi = burn('moon-insertion');
-    return departure !== null && moi !== null
-      ? { departure, moi, outOfPlaneDeg: pickedLeg.outOfPlaneDeg ?? 0 }
-      : null;
-  });
+  /** How a real mission reached a giant or Pluto: shown with the check (round 2, decision 4). */
+  const STORIES: Record<
+    string,
+    { title: () => string; body: () => string; mission: string; name: string }
+  > = {
+    jupiter: {
+      title: m.plan_story_juno_title,
+      body: m.plan_story_juno_body,
+      mission: 'juno',
+      name: 'Juno',
+    },
+    saturn: {
+      title: m.plan_story_cassini_title,
+      body: m.plan_story_cassini_body,
+      mission: 'cassini',
+      name: 'Cassini',
+    },
+    uranus: {
+      title: m.plan_story_voyager2_title,
+      body: m.plan_story_voyager2_body,
+      mission: 'voyager-2',
+      name: 'Voyager 2',
+    },
+    neptune: {
+      title: m.plan_story_voyager2_title,
+      body: m.plan_story_voyager2_body,
+      mission: 'voyager-2',
+      name: 'Voyager 2',
+    },
+    pluto: {
+      title: m.plan_story_newhorizons_title,
+      body: m.plan_story_newhorizons_body,
+      mission: 'new-horizons',
+      name: 'New Horizons',
+    },
+  };
+  let story = $derived(STORIES[destinationId] ?? null);
+  /** Orbit and Landing are one rendezvous here: the readout says why (round 2, decision 5). */
+  const SAME_BURNS = new Set(['bennu', 'phobos', 'deimos']);
 
   /** URL-encode a dep/tof day value. The geocentric Moon grid's rows are ~0.1 d
    *  apart on the [3, 14] d band, so integer rounding would snap a selected
@@ -1048,19 +1216,25 @@
   }
 
   function flyMission() {
-    if (!viable || !readout || !pickedDates) return;
-    goto(flyHref(pickedDates, selectedRocketId));
+    if (!flyable || !pickedDates) return;
+    goto(flyHref(pickedDates, chosenKey, payloadMass));
   }
 
   /** /fly for these dates, with the destination and mission type so /fly builds the right outbound
    *  arc. Mars stays the default destination if omitted; dep/tof are required for other
    *  destinations (ADR-026 §FLY-button experience). */
-  function flyHref(dates: { dep: number; tof: number }, rocketId: string | null): string {
+  function flyHref(
+    dates: { dep: number; tof: number },
+    rocketKey: string | null,
+    mass: number | null,
+  ): string {
     const params = new URLSearchParams();
     if (destinationId !== 'mars') params.set('dest', destinationId);
     params.set('type', missionType.toLowerCase());
-    // The rocket the Δv budget was checked against (`viable`): /fly flies that launcher.
+    // The rocket the check chose: /fly flies that launcher, named with this payload.
+    const rocketId = ESCAPE_CURVES.find((c) => c.key === rocketKey)?.rocketId;
     if (rocketId) params.set('rocket', rocketId);
+    if (mass) params.set('mass', String(Math.round(mass)));
     params.set('dep', String(Math.round(dates.dep)));
     params.set('tof', String(Math.round(dates.tof)));
     return localHref(`/fly?${params.toString()}`);
@@ -1083,9 +1257,14 @@
     // Straight to /fly: changing the selection here would queue /plan's own URL update after it.
     const t = missionDv(destinationId, missionType, row.depDay, row.tofDays);
     if (!t.feasible) return;
-    const dv = t.total;
-    const rocketId = userPickedRocket ? selectedRocketId : suggestRocket(rocketList, dv);
-    goto(flyHref({ dep: row.depDay, tof: row.tofDays }, rocketId));
+    const mass = payloadMass;
+    const rocketKey =
+      t.c3 != null && mass
+        ? userPickedRocket && chosenCurve && canLift(chosenCurve, t.c3, mass) === 'can'
+          ? chosenKey
+          : chooseRocket(t.c3, mass, defaultMass?.vehicle ?? '')
+        : null;
+    goto(flyHref({ dep: row.depDay, tof: row.tofDays }, rocketKey, mass));
   }
   function nearestCell(dep: number, tof: number): { i: number; j: number } {
     const fi = ((dep - DEP_RANGE[0]) / (DEP_RANGE[1] - DEP_RANGE[0])) * (GRID_W - 1);
@@ -1220,22 +1399,21 @@
       }
     }
     applyUrlFilters(page.url);
-    // Pre-warm fleet hero overrides for the rocket-photo reference shot.
-    void loadHeroOverrides('fleet');
 
     getRockets(localeFromPage(page))
       .then((list) => {
         rocketList = list;
-        if (pendingRocketDeepLink && list.some((r) => r.id === pendingRocketDeepLink)) {
-          selectedRocketId = pendingRocketDeepLink;
+        const asked = pendingRocketDeepLink;
+        pendingRocketDeepLink = null;
+        if (!asked) return;
+        // A row key, or a fleet rocket with a row: chosen. A rocket not in the check: named.
+        const row =
+          ESCAPE_CURVES.find((c) => c.key === asked) ??
+          ESCAPE_CURVES.find((c) => c.rocketId === asked);
+        if (row) {
+          chosenKey = row.key;
           userPickedRocket = true;
-          pendingRocketDeepLink = null;
-          return;
-        }
-        // Initial pick: no porkchop cell selected yet, so use a typical
-        // Mars-class ∆v as the seed (~10 km/s). The $effect that watches
-        // readout will refine this the moment the user clicks any cell.
-        selectedRocketId = suggestRocket(list, 10) ?? list[0]?.id ?? null;
+        } else if (list.some((r) => r.id === asked)) askedOtherRocket = asked;
       })
       .catch(dataLoadFailed);
 
@@ -1335,6 +1513,12 @@
         {#if hasNoTransfer}
           <span class="legend-hatch" aria-hidden="true"></span>
           <span class="legend-text">{m.plan_legend_no_transfer()}</span>
+        {/if}
+        {#if tooFast}
+          <span class="legend-hatch too-fast" aria-hidden="true"></span>
+          <span class="legend-text" data-testid="plan-legend-too-fast"
+            >{m.plan_legend_too_fast()}</span
+          >
         {/if}
       </div>
       <p class="chart-credit" data-testid="plan-credit">
@@ -1445,6 +1629,9 @@
         <span class="sheet-summary">
           <span>{readout.dep} → {readout.arr}</span>
           <span>{m.plan_transit_days({ count: readout.tof.toFixed(0) })}</span>
+          {#if chosenCurve}<span class="sheet-rocket"
+              ><span class="sheet-ok" aria-hidden="true">✓</span> {chosenCurve.label}</span
+            >{/if}
           <span class="sheet-dv">{m.mp_flight_unit_kms({ value: readout.dv.toFixed(2) })}</span>
         </span>
       {:else}
@@ -1575,7 +1762,81 @@
         </details>
         <hr class="panel-divider" aria-hidden="true" />
 
-        {#if !readout}
+        {#if refusal}
+          <div class="readout-grid">
+            <div class="cell">
+              <span class="label">{m.plan_label_departure()}</span>
+              <span class="value">{refusal.dep}</span>
+            </div>
+            <div class="cell">
+              <span class="label">{m.plan_label_arrival()}</span>
+              <span class="value">{refusal.arr}</span>
+            </div>
+            <div class="cell">
+              <span class="label">{m.plan_label_transit()}</span>
+              <span class="value">{m.plan_transit_days({ count: refusal.tof.toFixed(0) })}</span>
+            </div>
+          </div>
+          <div class="refuse" role="note" data-testid="plan-refuse-entry">
+            <span class="refuse-title">{m.plan_refuse_entry_title()}</span>
+            <span class="refuse-body"
+              >{(refusal.record?.only ? m.plan_refuse_entry_body_only : m.plan_refuse_entry_body)({
+                body: destinationLabel(destinationId),
+                speed: formatNumber(refusal.speed, locale, 2),
+                ceiling: formatNumber(refusal.ceiling, locale, 2),
+                craft: refusal.record?.craft ?? '',
+                year: refusal.record?.year ?? '',
+              })}</span
+            >
+            {#if refusal.record}
+              <span class="refuse-source"
+                >{m.plan_refuse_entry_source({ source: refusal.record.source })}</span
+              >
+            {/if}
+          </div>
+          <div class="refuse-same">
+            <span class="refuse-label">{m.plan_refuse_same_dates()}</span>
+            {#if refusal.flyby != null}
+              <div class="refuse-row">
+                <span>{m.plan_mission_type_flyby()}</span>
+                <span class="refuse-dv"
+                  >{m.mp_flight_unit_kms({ value: refusal.flyby.toFixed(2) })}</span
+                >
+                <button type="button" class="refuse-show" onclick={() => setMissionType('FLYBY')}
+                  >{m.plan_refuse_show()}</button
+                >
+              </div>
+            {/if}
+            {#if refusal.orbit != null}
+              <div class="refuse-row">
+                <span>{m.plan_mission_type_orbit()}</span>
+                <span class="refuse-dv"
+                  >{m.mp_flight_unit_kms({ value: refusal.orbit.toFixed(2) })}</span
+                >
+                <button type="button" class="refuse-show" onclick={() => setMissionType('ORBIT')}
+                  >{m.plan_refuse_show()}</button
+                >
+              </div>
+            {/if}
+          </div>
+          {#if refusal.cheapest}
+            <div class="refuse-same">
+              <span class="refuse-label">{m.plan_refuse_cheapest_title()}</span>
+              <p class="refuse-text">
+                {m.plan_refuse_cheapest_body({
+                  date: refusal.cheapest.date,
+                  days: refusal.cheapest.days,
+                  dv: formatNumber(refusal.cheapest.dv, locale, 2),
+                  entry: formatNumber(refusal.cheapest.entry ?? 0, locale, 1),
+                })}{#if refusal.cheapest.belowOrbit}
+                  {` ${m.plan_refuse_air_note()}`}{/if}
+              </p>
+            </div>
+            <Chip kind="action" class="plan-fly" onclick={goToCheapestLanding}>
+              {m.plan_refuse_cta({ date: refusal.cheapest.date })}
+            </Chip>
+          {/if}
+        {:else if !readout}
           <div class="empty">
             {#if noTransfer}
               <p class="empty-hint" data-testid="plan-no-transfer">{m.plan_no_transfer()}</p>
@@ -1615,46 +1876,64 @@
               <span class="label">{m.plan_label_transit()}</span>
               <span class="value">{m.plan_transit_days({ count: readout.tof.toFixed(0) })}</span>
             </div>
-            <div class="cell strong">
-              <span class="label">{m.plan_label_dv_required()}</span>
-              <span class="value">
-                {m.mp_flight_unit_kms({ value: readout.dv.toFixed(2) })}<WhyPopover
-                  title={m.why_dv_required_title()}
-                  body={m.why_dv_required_body()}
-                  tab="propulsion"
-                  section="dv-budget"
-                />
-              </span>
-              {#if isGeoDestination}
-                <span class="label geo-caveat">
-                  {m.plan_dv_from_leo()}{#if geoSplit}
-                    · TLI {geoSplit.tli.toFixed(2)} + LOI {geoSplit.loi.toFixed(2)}{/if}
-                </span>
-              {:else if isMoonMissionDestination}
-                <span class="label geo-caveat">
-                  {m.plan_dv_multileg()}{#if moonSplit}
-                    · {m.plan_moon_split({
-                      dep: moonSplit.departure.toFixed(1),
-                      moi: moonSplit.moi.toFixed(1),
-                    })}
-                    · {m.plan_moon_tilt({
-                      deg: Math.round(moonSplit.outOfPlaneDeg),
-                      moon: destinationLabel(destinationId),
-                    })}{/if}
-                </span>
-              {/if}
-            </div>
           </div>
 
-          {#if pickedLeg?.c3 != null && pickedLeg.vInfArr != null}
-            <p class="readout-leg" dir="ltr" data-testid="plan-readout-c3">
-              {m.plan_readout_c3({
-                c3: formatNumber(pickedLeg.c3, locale, 2),
-                vinf: formatNumber(pickedLeg.vInfArr, locale, 2),
-              })}
-            </p>
+          {#if pickedLeg?.feasible}
+            <PlanBurns
+              mission={pickedLeg}
+              destId={destinationId}
+              destName={destinationLabel(destinationId)}
+              {locale}
+              sameBurns={SAME_BURNS.has(destinationId) && missionType !== 'FLYBY'}
+            />
           {/if}
 
+          {#if pickedLeg?.feasible && pickedLeg.c3 != null}
+            <PlanRocketCheck
+              c3={pickedLeg.c3}
+              {locale}
+              mass={payloadMass}
+              massNote={typedMass || !defaultMass
+                ? typedMass
+                  ? ''
+                  : m.plan_rocket_mass_none()
+                : defaultMass.note}
+              chosen={chosenKey}
+              others={otherRockets}
+              askedOther={askedOtherRocket}
+              onmass={(kg) => {
+                typedMass = kg;
+                pushFiltersToUrl();
+              }}
+              onchoose={(key) => {
+                chosenKey = key;
+                userPickedRocket = true;
+                pushFiltersToUrl();
+              }}
+            />
+          {/if}
+
+          {#if chosenCurve && ROCKET_FLEET_ID[chosenCurve.rocketId]}
+            <a
+              class="rocket-link fleet-link"
+              href={localHref(`/fleet?id=${ROCKET_FLEET_ID[chosenCurve.rocketId]}`)}
+              >{m.plan_view_in_fleet({ label: chosenCurve.label })} →</a
+            >
+          {/if}
+
+          {#if story}
+            <div class="story" data-testid="plan-story">
+              <span class="story-title">{story.title()}</span>
+              <p class="story-body">
+                {story.body()}
+                <a href={localHref(`/fly?mission=${story.mission}`)}
+                  >{m.plan_story_link({ mission: story.name })}</a
+                >
+              </p>
+            </div>
+          {:else if (GRAVITY_ASSIST_CAVEAT_DESTINATIONS as readonly string[]).includes(destinationId)}
+            <p class="gravity-caveat">{m.plan_gravity_assist_caveat()}</p>
+          {/if}
           <!-- Mission Sandbox (C.7): pin a cell, then click another to see
            the deltas. The pin draws as a gold ring on the canvas. -->
           <div class="sandbox" data-testid="plan-sandbox">
@@ -1701,100 +1980,16 @@
             {/if}
           </div>
 
-          <div class="divider"></div>
-
-          <label class="vehicle">
-            <span class="label">{m.plan_label_vehicle()}</span>
-            <select
-              bind:value={selectedRocketId}
-              onchange={() => {
-                userPickedRocket = true;
-              }}
-            >
-              {#each rocketList as r (r.id)}
-                <option value={r.id}>
-                  {r.name ?? r.id} — {m.mp_flight_unit_kms({
-                    value: r.delta_v_capability_km_s.toFixed(1),
-                  })}
-                </option>
-              {/each}
-            </select>
-          </label>
-
-          {#if selectedRocket}
-            <!-- Rocket reference photo (Wikimedia Commons, fetched at build).
-             {#key} forces a re-mount on rocket change so a previous
-             onerror's display:none doesn't persist into the next
-             rocket selection. -->
-            {#key selectedRocket.id}
-              {@const fleetId = ROCKET_FLEET_ID[selectedRocket.id] ?? selectedRocket.id}
-              <figure class="rocket-photo">
-                <img
-                  src={pickHero('fleet', fleetId)}
-                  style:object-position={heroPositionFor(pickHero('fleet', fleetId))}
-                  alt={m.plan_rocket_photo_alt({ name: selectedRocket.name ?? selectedRocket.id })}
-                  loading="lazy"
-                  onerror={(e) => {
-                    const fig = (e.currentTarget as HTMLImageElement).closest('figure');
-                    if (fig) fig.style.display = 'none';
-                  }}
-                  decoding="async"
-                />
-              </figure>
-            {/key}
-
-            {#if selectedRocket.launch_site}
-              <div class="row launch-site">
-                <span class="label">{m.fly_launch_dossier_site()}</span>
-                <span class="value">{selectedRocket.launch_site}</span>
-              </div>
-            {/if}
-
-            {#if ROCKET_FLEET_ID[selectedRocket.id]}
-              <!-- Single in-app link to the fleet detail panel — that's
-               where the agency / spec-sheet / deep-dive links live
-               (tiered intro/core/deep). Every rocket /plan surfaces
-               now has a fleet entry; the prior external-link fallback
-               row was removed once starship / pslv-xl / long-march-3b
-               were backfilled into fleet/launcher/. -->
-              <div class="rocket-links">
-                <a
-                  class="rocket-link fleet-link"
-                  href={localHref(`/fleet?id=${ROCKET_FLEET_ID[selectedRocket.id]}`)}
-                >
-                  {m.plan_view_in_fleet({ label: selectedRocket.name ?? selectedRocket.id })} →
-                </a>
-              </div>
-            {/if}
-
-            <div class="row">
-              <span class="label">{m.plan_label_vehicle_dv()}</span>
-              <span class="value">{m.mp_flight_unit_kms({ value: dvBudget.toFixed(2) })}</span>
-            </div>
-
-            <div class="budget" class:viable class:deficit={!viable}>
-              <div
-                class="budget-fill"
-                style:width="{Math.min(100, (readout.dv / Math.max(dvBudget, readout.dv)) * 100)}%"
-              ></div>
-              <div class="budget-label">
-                {#if viable}
-                  {m.plan_budget_margin({ value: (dvBudget - readout.dv).toFixed(2) })}
-                {:else}
-                  {m.plan_budget_deficit({ value: dvDeficit.toFixed(2) })}
-                {/if}
-              </div>
-            </div>
-          {/if}
-
-          {#if (GRAVITY_ASSIST_CAVEAT_DESTINATIONS as readonly string[]).includes(destinationId)}
-            <p class="gravity-caveat">{m.plan_gravity_assist_caveat()}</p>
-          {/if}
           <!-- The one chip (UXD-014, plan L30/L31): the same action chip and trajectory-arc glyph as
            the mission panel's Fly. Full width in the summary column. -->
-          <Chip kind="action" class="plan-fly" disabled={!viable} onclick={flyMission}>
+          <Chip
+            kind="action"
+            class={chosenCurve ? 'plan-fly' : 'plan-fly secondary'}
+            disabled={!flyable}
+            onclick={flyMission}
+          >
             {#snippet icon()}<TrajectoryArrowIcon />{/snippet}
-            {m.plan_fly_button()}
+            {chosenCurve ? m.plan_fly_on({ rocket: chosenCurve.label }) : m.plan_fly_no_rocket()}
           </Chip>
         {/if}
       {/if}
@@ -2092,12 +2287,6 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
-  .readout-leg {
-    margin: -4px 0 0;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 11px;
-    color: var(--color-text-label);
-  }
   .load-banner {
     position: absolute;
     top: 50%;
@@ -2337,10 +2526,11 @@
     .right-panel.collapsed {
       overflow: hidden;
     }
-    .right-panel.collapsed
-      > :not(.sheet-handle):not(.budget):not(.plan-tabpanel):not(:global(.plan-fly)),
+    .right-panel.collapsed > :not(.sheet-handle):not(.plan-tabpanel):not(:global(.plan-fly)),
     .right-panel.collapsed > :global(.plan-tabs),
-    .right-panel.collapsed .plan-tabpanel > :not(.budget):not(:global(.plan-fly)) {
+    /* :global: the panel's parts are child components (PlanBurns, PlanRocketCheck), outside this
+       page's scope. */
+    .right-panel.collapsed .plan-tabpanel > :global(*:not(.plan-fly)) {
       display: none;
     }
     .plan-tabpanel > :global(*) {
@@ -2403,10 +2593,6 @@
       margin-top: 4px;
     }
     /* The vehicle photo is a strip in the sheet, not a card. */
-    .rocket-photo {
-      aspect-ratio: auto;
-      height: 72px;
-    }
     /* The closed sheet already says how to pick a cell. */
     .touch-hint {
       display: none !important;
@@ -2429,19 +2615,6 @@
     color: rgba(255, 255, 255, 0.5);
     line-height: 1.5;
     margin: 0;
-  }
-
-  .row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    align-items: baseline;
-  }
-  .rocket-links {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin: 2px 0 4px;
   }
   .rocket-link {
     font-family: var(--font-mono, 'Space Mono', monospace);
@@ -2493,11 +2666,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .readout-grid .cell.strong .value {
-    color: var(--color-state);
-    font-weight: 700;
-    font-size: 12px;
   }
   .label {
     font-family: var(--font-mono, 'Space Mono', monospace);
@@ -2593,79 +2761,102 @@
     margin-left: 4px;
   }
 
-  .vehicle {
+  /* Too fast to land: the chart's amber cross-hatch, in the legend (RFC-044 round 2, decision 3). */
+  .legend-hatch.too-fast {
+    border-color: var(--color-gold);
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 200, 80, 0.6) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(-45deg, rgba(255, 200, 80, 0.6) 0 1px, transparent 1px 5px);
+  }
+  /* A refusal: amber means refused, nowhere else on /plan. */
+  .refuse {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
+    padding: 12px 13px;
+    border: 1px solid var(--color-gold);
+    background: rgba(255, 200, 80, 0.06);
   }
-  .vehicle select {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-    color: var(--color-text);
+  .refuse-title,
+  .refuse-label,
+  .story-title {
     font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 11px;
-    cursor: pointer;
+    font-size: var(--size-label);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
   }
-  .vehicle select:focus-visible {
-    outline: 1px solid var(--color-focus);
-    outline-offset: 2px;
+  .refuse-title {
+    color: var(--color-gold);
   }
-
-  .rocket-photo {
+  .refuse-label {
+    color: var(--color-text-label);
+  }
+  .refuse-body,
+  .refuse-text,
+  .story-body {
     margin: 0;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    overflow: hidden;
-    background: rgba(0, 0, 0, 0.4);
-    aspect-ratio: 16 / 9;
-    flex-shrink: 0;
+    font-family: var(--font-reading);
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
   }
-  .rocket-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  .refuse-source {
+    font-family: var(--font-reading);
+    font-size: 11px;
+    color: var(--color-text-dim);
   }
-
-  .budget {
-    position: relative;
-    height: 24px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 4px;
-    overflow: hidden;
-    margin-top: 4px;
+  .refuse-same {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .budget-fill {
-    position: absolute;
-    inset: 0 auto 0 0;
-    background: linear-gradient(
-      to right,
-      var(--color-accent),
-      color-mix(in srgb, var(--color-accent) 53%, transparent)
-    );
-    transition: width 200ms;
+  .refuse-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-block-size: 34px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
   }
-  .budget.deficit .budget-fill {
-    background: linear-gradient(to right, #c1440e, #c1440e88);
+  .refuse-row > :first-child {
+    flex-grow: 1;
   }
-  .budget-label {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    line-height: 24px;
+  .refuse-dv {
+    font-variant-numeric: tabular-nums;
+  }
+  .refuse-show {
+    min-block-size: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--color-chip-edge);
+    background: var(--color-chip-glass);
+    color: var(--color-chip-text);
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: var(--size-label);
     letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    text-transform: uppercase;
+    cursor: pointer;
   }
-
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 11px;
+    border: 1px solid rgba(136, 159, 231, 0.3);
+  }
+  .story-title {
+    color: var(--color-state);
+  }
+  .story-body a {
+    color: var(--color-state);
+  }
+  .sheet-rocket {
+    white-space: nowrap;
+  }
+  .sheet-ok {
+    color: var(--color-ok);
+  }
   .gravity-caveat {
     margin: 10px 0 0;
     padding: 8px 10px;

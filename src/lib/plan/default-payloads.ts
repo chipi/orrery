@@ -17,7 +17,7 @@ export interface DefaultPayload {
   missionDest: string;
   missionId: string;
   /** What the mission was, when it is not the type chosen. */
-  as?: 'orbiter' | 'flyby' | 'lander';
+  as?: 'orbiter' | 'flyby' | 'lander' | 'stack';
   secondary?: true;
 }
 
@@ -105,7 +105,8 @@ const TABLE: Partial<Record<PlanDestinationId, Row>> = {
   // Cassini flew by Titan; Huygens, launched with it, landed.
   titan: {
     ORBIT: m('saturn', 'cassini', { as: 'flyby', secondary: true }),
-    LANDING: m('saturn', 'cassini', { secondary: true }),
+    // The whole Cassini-Huygens stack at launch, said so: not a lander's mass (Huygens ~320 kg).
+    LANDING: m('saturn', 'cassini', { as: 'stack', secondary: true }),
     FLYBY: m('saturn', 'cassini', { secondary: true }),
   },
 };

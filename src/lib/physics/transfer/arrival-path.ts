@@ -36,6 +36,7 @@ export interface ArrivalPoint {
 
 export interface ArrivalPath {
   kind: ArrivalKind;
+  mu: number;
   /** Seconds from periapsis where the act starts (negative) and ends. */
   tStart: number;
   tEnd: number;
@@ -47,8 +48,9 @@ export interface ArrivalPath {
   vPeriOut: number;
   /** The capture burn (km/s), 0 for a flyby or an entry. */
   dv: number;
-  /** The first orbit's period (s), capture only. */
+  /** The first orbit's period (s) and apoapsis radius (km), capture only. */
   periodS?: number;
+  ra?: number;
   /** How far a flyby turns the path (degrees). */
   turnDeg?: number;
   /** Entry: the speed at the interface (km/s). */
@@ -100,6 +102,8 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
     const periodS = 2 * Math.PI * Math.sqrt((sma * sma * sma) / mu);
     return {
       kind,
+      mu,
+      ra,
       tStart,
       tEnd: periodS,
       rp,
@@ -119,6 +123,7 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
   if (kind === 'flyby') {
     return {
       kind,
+      mu,
       tStart,
       tEnd: -tStart,
       rp,
@@ -133,6 +138,7 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
   const re = input.entryRadiusKm!;
   return {
     kind,
+    mu,
     tStart,
     tEnd: -hyperbolaTimeToRadius(mu, a, e, re),
     rp,

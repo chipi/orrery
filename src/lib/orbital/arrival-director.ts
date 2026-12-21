@@ -1,0 +1,50 @@
+/**
+ * The arrival act's shots (RFC-044 step 6, decision 2): wide at true scale with the whole approach
+ * and first orbit in frame, close on periapsis across the burn, wide again for the rest. Pure: the
+ * scene asks it where to look at a time from periapsis; distances are in planet radii, the scene's
+ * unit. A flyby's close shot is its hero at closest approach; an entry closes on the interface.
+ */
+import type { ArrivalPath } from '$lib/physics/transfer/arrival-path';
+
+export type ArrivalShot = 'wide' | 'close' | 'wide-out';
+
+export interface ArrivalFrame {
+  shot: ArrivalShot;
+  /** Where the camera looks, in planet radii in the periapsis frame (x toward periapsis). */
+  target: { x: number; y: number };
+  /** Camera distance from the target (planet radii). */
+  distance: number;
+}
+
+/** The close shot spans this long either side of periapsis (s): the burn and the turn. */
+export const CLOSE_WINDOW_S = 1200;
+
+/** The extent the wide shot must hold: the first orbit, or the approach out to a few times the
+ *  periapsis for a flyby or an entry (planet radii, from the centre). */
+export function wideExtent(path: ArrivalPath, radiusKm: number): number {
+  if (path.kind === 'capture' && path.ra) return path.ra / radiusKm;
+  return Math.max(12, (path.rp / radiusKm) * 12);
+}
+
+export function arrivalFrame(path: ArrivalPath, t: number, radiusKm: number): ArrivalFrame {
+  const extent = wideExtent(path, radiusKm);
+  const rpR = path.rp / radiusKm;
+  const closeEnd = path.kind === 'entry' ? path.tEnd : CLOSE_WINDOW_S;
+  const closeStart = path.kind === 'entry' ? path.tEnd - CLOSE_WINDOW_S : -CLOSE_WINDOW_S;
+  if (t >= closeStart && t <= closeEnd) {
+    const p = path.at(Math.min(t, path.tEnd));
+    return {
+      shot: 'close',
+      target: { x: p.pos.x / radiusKm, y: p.pos.y / radiusKm },
+      distance: Math.max(2.2, rpR * 2.4),
+    };
+  }
+  // The wide shots centre the orbit (a capture's ellipse runs from rp to the far side, −x) or the
+  // planet (a flyby or an entry), and back off to hold the extent with a margin.
+  const cx = path.kind === 'capture' ? (rpR - (extent - rpR)) / 2 : 0;
+  return {
+    shot: t < closeStart ? 'wide' : 'wide-out',
+    target: { x: cx, y: 0 },
+    distance: extent * 1.25,
+  };
+}

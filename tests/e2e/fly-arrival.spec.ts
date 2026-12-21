@@ -12,9 +12,13 @@ const MARS_ORBIT = '/fly?type=orbit&dep=303&tof=292&debug=1';
 
 async function flyIntoArrival(page: Page): Promise<void> {
   await page.goto(MARS_ORBIT);
-  // The cruise plays at 7 days a second by default: 90 brings Mars in a few seconds.
-  await page.locator('button', { hasText: '90×' }).first().click();
-  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 60_000 });
+  // The wall's first arrival pip jumps to the sphere-of-influence crossing, where the act starts
+  // (both projects: the phone has no 90× pill).
+  await page
+    .getByRole('button', { name: /SOI ENTRY/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
   await page.waitForFunction(
     () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
   );

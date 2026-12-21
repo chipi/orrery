@@ -1305,6 +1305,16 @@
       : null,
   );
   let arrivalU = $state(0);
+  // Any way the cruise clock reaches the crossing (playing, a wall pip's jump, a scrub) hands the
+  // flight to the arrival act, from its start.
+  $effect(() => {
+    if (flyAct !== 'cruise' || arrivalStartDay == null || simDay < arrivalStartDay) return;
+    untrack(() => {
+      simDay = arrivalStartDay;
+      arrivalU = 0;
+      dispatchPhase({ type: 'startArrival' });
+    });
+  });
   let isFreeReturn = $state(true);
   let activeDestination = $state<DestinationId>('mars');
   // Follow-up: secondary-flyby destinationMesh swap. Some missions

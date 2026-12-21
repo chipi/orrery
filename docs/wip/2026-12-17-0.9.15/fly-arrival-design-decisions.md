@@ -41,7 +41,7 @@ distance (proposal 1.1 radii). Approved 2026-12-21 (decisions 9, 10).
 | Part | What | Done when |
 |---|---|---|
 | 6.0 | Kernel: `transfer/arrival-path.ts` (approach, capture, flyby, entry; the act's clock); `propagateConic` far-hyperbola fix | done 2026-12-21, 7b0b84cd5cb |
-| 6a | The arrival act for a /plan Orbit flight at a planet: the planet-centred scene (`FlightPhaseScene`, mounted like the descent act), the three shots, the act in the act machine, the ARRIVAL band, the callout, telemetry and captions; `computePlanApply` stops treating ORBIT as LANDING | Mars, Jupiter Orbit fly through; e2e on both projects |
+| 6a | The arrival act for a /plan Orbit flight at a planet: the planet-centred scene (`FlightPhaseScene`, mounted like the descent act), the three shots, the act in the act machine, the ARRIVAL band, the callout, telemetry and captions; `computePlanApply` stops treating ORBIT as LANDING | done 2026-12-22: Mars and Jupiter Orbit fly through; the ARRIVAL band and the wall's rows; production-build e2e on both projects (fly-arrival 8, plan-to-fly and fly-descent 50); /fly 412.61 of 415 KB |
 | 6b | Flybys: the montage in the planet scene, the flight ends leaving the SOI (no free return) | Jupiter flyby flies through |
 | 6c | Moon trips: host frame, then the moon frame | Europa, Titan, Phobos fly through |
 | 6d | Landings: entry from the approach into the catalog mission's descent act at the trip's entry state (decisions 4, 5, 10); airless bodies capture, then the reference descent | Mars, Venus, Titan, Moon, Europa landings fly through |

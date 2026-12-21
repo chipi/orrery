@@ -44,6 +44,10 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   design rounds; `delta_v_capability_km_s` also feeds `lab/ConnRocketStats.svelte`; the moons' µ
   and radii are "fact sheets", not NAIF; `payload_to_mars_kg` becomes a second rocket number when
   the curves land.
+- Europa Clipper's launch mass is 6,065 kg across the repo (mission, fleet, launch profile, 13
+  locales) where NASA's press kit says about 5,800 kg (12,800 lb incl. 6,060 lb propellant; the
+  6,065 looks like the propellant figure). Kept for now (decision 7 B: no extra research); a
+  correction touches every copy and its translations.
 - New and changed English in /plan not yet translated (step 4): `plan_mission_type_orbit`,
   `plan_mission_type_disabled_flyby_only`.
 - /fly coerces `?type` to LANDING|FLYBY (`fly/+page.svelte` ~3224): an Orbit plan flies as a

@@ -104,6 +104,10 @@
         "kind": "edl_or_oi",
         "severity": "info"
       }
-    ]
+    ],
+    "launch": {
+      "mass_at_tli_kg": 6070,
+      "source": "ESA JUICE, 6,070 kg wet (2,420 kg dry), secondary: the repo's mission text, ESA fact sheet not read"
+    }
   }
 }

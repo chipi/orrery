@@ -218,7 +218,9 @@
       ]
     },
     "launch": {
-      "departure": "stage-then-kick"
+      "departure": "stage-then-kick",
+      "mass_at_tli_kg": 1107.9,
+      "source": "NASA Science, MESSENGER mission page: launch mass 2,443 lb (1,107.9 kg), 2004-08-03"
     }
   }
 }

@@ -729,7 +729,9 @@
     },
     "launch": {
       "vehicle_stage": "Delta II Star-48B (third stage)",
-      "departure": "stage-then-kick"
+      "departure": "stage-then-kick",
+      "mass_at_tli_kg": 1217.7,
+      "source": "NASA NSSDCA Dawn (2007-043A): fueled launch mass 1,217.7 kg (425 kg xenon, 45.6 kg hydrazine)"
     }
   }
 }

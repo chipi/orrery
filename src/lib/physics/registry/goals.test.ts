@@ -1,3 +1,4 @@
+import { MISSION_DEST_IDS } from './mission';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { REGISTRY } from './index';
@@ -144,6 +145,7 @@ describe('goal registry · connection href integrity', () => {
     '/moon': (id) => !!id && moon.has(id),
     '/mars': (id) => !!id && mars.has(id),
     '/earth': (id) => !!id && earth.has(id),
+    '/plan': (id) => !!id && (MISSION_DEST_IDS as readonly string[]).includes(id),
   };
   const queryKeyFor: Record<string, string> = {
     '/fly': 'mission',
@@ -152,6 +154,7 @@ describe('goal registry · connection href integrity', () => {
     '/moon': 'site',
     '/mars': 'site',
     '/earth': 'site',
+    '/plan': 'dest',
   };
 
   const allLinks = [...GOALS.values()].flatMap((g) =>

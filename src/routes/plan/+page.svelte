@@ -20,6 +20,7 @@
     type MissionDv,
   } from '$lib/physics/transfer/mission-dv';
   import { ESCAPE_CURVES, canLift, liftAt } from '$lib/physics/ascent/escape-curves';
+  import { rocketName } from '$lib/plan/rocket-name';
   import { defaultPayload } from '$lib/plan/default-payloads';
   import PlanBurns from '$lib/components/PlanBurns.svelte';
   import PlanRocketCheck from '$lib/components/PlanRocketCheck.svelte';
@@ -1629,7 +1630,7 @@
           <span>{readout.dep} → {readout.arr}</span>
           <span>{m.plan_transit_days({ count: readout.tof.toFixed(0) })}</span>
           {#if chosenCurve}<span class="sheet-rocket"
-              ><span class="sheet-ok" aria-hidden="true">✓</span> {chosenCurve.label}</span
+              ><span class="sheet-ok" aria-hidden="true">✓</span> {rocketName(chosenCurve)}</span
             >{/if}
           <span class="sheet-dv">{m.mp_flight_unit_kms({ value: readout.dv.toFixed(2) })}</span>
         </span>
@@ -1916,7 +1917,7 @@
             <a
               class="rocket-link fleet-link"
               href={localHref(`/fleet?id=${ROCKET_FLEET_ID[chosenCurve.rocketId]}`)}
-              >{m.plan_view_in_fleet({ label: chosenCurve.label })} →</a
+              >{m.plan_view_in_fleet({ label: rocketName(chosenCurve) })} →</a
             >
           {/if}
 
@@ -1988,7 +1989,9 @@
             onclick={flyMission}
           >
             {#snippet icon()}<TrajectoryArrowIcon />{/snippet}
-            {chosenCurve ? m.plan_fly_on({ rocket: chosenCurve.label }) : m.plan_fly_no_rocket()}
+            {chosenCurve
+              ? m.plan_fly_on({ rocket: rocketName(chosenCurve) })
+              : m.plan_fly_no_rocket()}
           </Chip>
         {/if}
       {/if}

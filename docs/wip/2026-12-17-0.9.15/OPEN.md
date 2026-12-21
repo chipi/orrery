@@ -35,9 +35,12 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 
 ## RFC-044 (arrivals), in progress
 
-- Step 1 (kernel `missionDv`) done; step 2 data done (one grid per type, span +6). /plan still
-  offers Landing/Flyby only, the rocket check still reads `delta_v_capability_km_s`, and the
-  explainer calls the colour "launch Δv": the design round (step 3) settles them.
+- Steps 1–5 done (5: the Lab's `mission-dv` and `rocket-lift` cards and MCP tools, the "Reach
+  Europa" goal). Next: step 6 (/fly design round, the planet-centred arrival act), step 7 (docs).
+- The rocket names /plan shows were the curves' English labels in every locale until step 5; they
+  now come from the Lab's `lab_f_rocketlift_r_*` messages (`plan/rocket-name.ts`).
+- The dv waterfall drew a false "Short by" row under every cost-only figure (dv-to-orbit, the
+  descent cards); fixed in the shared chart in step 5, not looked at card by card on /lab.
 - Second versions left (advisor 2026-12-21): four lists of which bodies are giants or planets
   (`GAS_GIANTS` mission-dv.ts, `PLANETS` plan/chart.ts, `FLYBY_ONLY` /plan page,
   `HELIO_FLYBY_DESTINATIONS` fly/trajectory-type.ts) — the /plan and /fly ones go with their

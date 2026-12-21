@@ -427,6 +427,71 @@ export const getToMars: Goal = {
 };
 
 /**
+ * "Reach Europa" (RFC-044 decision 2, both verdicts by the operator): the direct trip's cost on
+ * its cheapest date, then two honest failures that explain why Europa Clipper and JUICE fly
+ * gravity-assist tours. The rocket: Falcon Heavy cannot send Clipper's 5,800 kg to the direct
+ * trip's C3 of 79 (SLS Block 1 can; Clipper was first planned on SLS, straight to Jupiter). The
+ * spacecraft: Clipper's whole
+ * tank (2,750 kg of propellant, NASA press kit; Isp 300 s assumed) buys ~1.9 km/s, the Europa
+ * insertion alone needs ~5.4.
+ */
+export const reachEuropa: Goal = {
+  id: 'reach-europa',
+  titleKey: 'lab.goal.reach-europa.title',
+  descriptionKey: 'lab.goal.reach-europa.desc',
+  family: 'spaceflight',
+  tier: 6,
+  prereqs: ['get-to-mars'],
+  path: [
+    {
+      formulaId: 'mission-dv',
+      narrativeKey: 'lab.goal.re.direct',
+      presetInputs: {
+        destination: 'europa',
+        type: 'ORBIT',
+        departIso: '2028-12-28',
+        tofDays: 1000,
+      },
+    },
+    {
+      formulaId: 'rocket-lift',
+      narrativeKey: 'lab.goal.re.falcon',
+      presetInputs: { rocket: 'falcon-heavy', massKg: 5800 },
+      wiresFrom: [{ fromStep: 0, output: 'c3', toInput: 'c3' }],
+    },
+    {
+      formulaId: 'rocket-lift',
+      narrativeKey: 'lab.goal.re.sls',
+      presetInputs: { rocket: 'sls-block-1', massKg: 5800 },
+      wiresFrom: [{ fromStep: 0, output: 'c3', toInput: 'c3' }],
+    },
+    {
+      formulaId: 'tsiolkovsky',
+      narrativeKey: 'lab.goal.re.tank',
+      presetInputs: { ispS: 300, m0Kg: 5800, mfKg: 3050 },
+    },
+    {
+      formulaId: 'delta-v-margin',
+      narrativeKey: 'lab.goal.re.verdict',
+      wiresFrom: [
+        { fromStep: 3, output: 'deltaV', toInput: 'capacityKms' },
+        { fromStep: 0, output: 'arriveKms', toInput: 'requiredKms' },
+      ],
+    },
+  ],
+  connection: {
+    whyKey: 'lab.conn.re.why',
+    rockets: ['falcon-heavy', 'sls-block-1'],
+    hookKey: 'lab.conn.re.hook',
+    links: [
+      { labelKey: 'lab.conn.re.clipper', href: '/fly?mission=europa-clipper', agency: 'NASA' },
+      { labelKey: 'lab.conn.re.juice', href: '/fly?mission=juice', agency: 'ESA' },
+      { labelKey: 'lab.conn.re.plan', href: '/plan?dest=europa' },
+    ],
+  },
+};
+
+/**
  * M5 "land on Mars" — the hardest landing, and the lesson is a FAILURE. Mars has air,
  * but ~1/60 of Earth's: terminal velocity is still hundreds of m/s, and even a huge
  * parachute only reaches tens of m/s. The soft-landing check comes up short → you must
@@ -1395,6 +1460,7 @@ export const GOALS: ReadonlyMap<string, Goal> = new Map<string, Goal>([
   [landingComputer.id, landingComputer],
   [entryComputer.id, entryComputer],
   [apolloRoundTrip.id, apolloRoundTrip],
+  [reachEuropa.id, reachEuropa],
 ]);
 
 /**

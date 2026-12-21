@@ -56,23 +56,31 @@
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
-  const readouts = $derived([
-    { label: t('lab.fig.dv-gain'), value: ltr(qty(scene.available)) },
-    { label: t('lab.fig.dv-cost'), value: ltr(qty(scene.needed)) },
-    { label: t('lab.fig.dv-net'), value: ltr(qty(scene.margin)) },
-  ]);
+  const readouts = $derived(
+    scene.budget
+      ? [
+          { label: t('lab.fig.dv-gain'), value: ltr(qty(scene.available)) },
+          { label: t('lab.fig.dv-cost'), value: ltr(qty(scene.needed)) },
+          { label: t('lab.fig.dv-net'), value: ltr(qty(scene.margin)) },
+        ]
+      : [{ label: t('lab.fig.dv-cost'), value: ltr(qty(scene.needed)) }],
+  );
   const alt = $derived(
     ariaLabelKey
       ? t(ariaLabelKey)
       : [
           t('lab.fig.title-dv'),
           ...figure.segments.map((s) => `${t(s.labelKey)} ${qty(s.dv)}`),
-          `${t('lab.fig.dv-gain')} ${qty(scene.available)}`,
-          `${t('lab.fig.dv-cost')} ${qty(scene.needed)}`,
-          `${t('lab.fig.dv-net')} ${qty(scene.margin)}`,
-          scene.margin < 0
-            ? t('lab.fig.short-by', { value: qty(-scene.margin) })
-            : t('lab.fig.margin-of', { value: qty(scene.margin) }),
+          ...(scene.budget
+            ? [
+                `${t('lab.fig.dv-gain')} ${qty(scene.available)}`,
+                `${t('lab.fig.dv-cost')} ${qty(scene.needed)}`,
+                `${t('lab.fig.dv-net')} ${qty(scene.margin)}`,
+                scene.margin < 0
+                  ? t('lab.fig.short-by', { value: qty(-scene.margin) })
+                  : t('lab.fig.margin-of', { value: qty(scene.margin) }),
+              ]
+            : [`${t('lab.fig.dv-cost')} ${qty(scene.needed)}`]),
           ...(ledger
             ? [
                 `${ledger.title}: ${ledger.burns.map((b) => `${t(b.labelKey)} ${qty(b.dv)}`).join(', ')}`,
@@ -108,11 +116,14 @@
     ctx.restore();
   }
 
-  // Rows, top to bottom: the learner's segments, the margin row, then (with a flown mission) a
+  // Rows, top to bottom: the learner's segments, the margin row (a budget only), then (with a flown mission) a
   // heading row and its burns. Bars run left to right along one km/s (or m/s) axis.
   // Tall enough for a name wrapped onto two 11 px lines (German, Russian names run long).
   const ROW = 32;
-  const rowCount = $derived(figure.segments.length + 1 + (ledger ? 1 + ledger.burns.length : 0));
+  const marginRows = $derived(scene.budget ? 1 : 0);
+  const rowCount = $derived(
+    figure.segments.length + marginRows + (ledger ? 1 + ledger.burns.length : 0),
+  );
 
   function draw(ctx: CanvasRenderingContext2D, sz: SceneSize, progress: number): void {
     const { w, h } = sz;
@@ -138,7 +149,7 @@
     const grow = (b: { from: number; to: number }): number => b.from + (b.to - b.from) * progress;
 
     const nMine = s.bars.length;
-    const learnerBottom = top + (nMine + 1) * rowH;
+    const learnerBottom = top + (nMine + marginRows) * rowH;
     drawXAxis(ctx, left, axisY, plotW, {
       min: 0,
       max: s.axisMax,
@@ -192,7 +203,7 @@
 
     // Available (cool, solid) and needed (warm, dashed): vertical rules through the learner's
     // rows; the margin row between them is a bracket, or hatched and named when short.
-    if (progress >= 1) {
+    if (progress >= 1 && s.budget) {
       const xA = X(s.available);
       const xN = X(s.needed);
       ctx.lineWidth = 1.5;
@@ -234,7 +245,7 @@
 
     // The flown mission: a heading row, then its burns, hollow, on the same axis.
     if (ledger && s.refBars.length > 0) {
-      const yHead = rowMid(nMine + 1);
+      const yHead = rowMid(nMine + marginRows);
       ctx.strokeStyle = r.grid;
       ctx.beginPath();
       ctx.moveTo(8, yHead - rowH / 2 + 0.5);
@@ -247,7 +258,7 @@
       ctx.strokeStyle = r.text;
       ctx.lineWidth = 1.25;
       s.refBars.forEach((b, i) => {
-        const y = rowMid(nMine + 2 + i);
+        const y = rowMid(nMine + marginRows + 1 + i);
         ctx.strokeRect(X(b.from) + 0.5, y - barH / 2 + 0.5, X(grow(b)) - X(b.from) - 1, barH - 1);
         label(t(b.labelKey), y, r.text);
         value(b.to - b.from, X(grow(b)), y);

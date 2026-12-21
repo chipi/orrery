@@ -41,6 +41,10 @@
       {
         "id": "engines-of-the-world",
         "titleKey": "lab.goal.engines.title"
+      },
+      {
+        "id": "reach-europa",
+        "titleKey": "lab.goal.reach-europa.title"
       }
     ]
   },
@@ -691,6 +695,10 @@
       {
         "id": "porkchop",
         "titleKey": "lab.f.porkchop.title"
+      },
+      {
+        "id": "mission-dv",
+        "titleKey": "lab.f.missiondv.title"
       }
     ],
     "goals": [
@@ -701,6 +709,10 @@
       {
         "id": "plan-a-mission",
         "titleKey": "lab.goal.plan-mission.title"
+      },
+      {
+        "id": "reach-europa",
+        "titleKey": "lab.goal.reach-europa.title"
       }
     ]
   },
@@ -735,6 +747,14 @@
       {
         "id": "interplanetary-transfer",
         "titleKey": "lab.f.interplanetary.title"
+      },
+      {
+        "id": "mission-dv",
+        "titleKey": "lab.f.missiondv.title"
+      },
+      {
+        "id": "rocket-lift",
+        "titleKey": "lab.f.rocketlift.title"
       }
     ],
     "goals": [
@@ -765,6 +785,10 @@
       {
         "id": "apollo-round-trip",
         "titleKey": "lab.goal.apollo-roundtrip.title"
+      },
+      {
+        "id": "reach-europa",
+        "titleKey": "lab.goal.reach-europa.title"
       }
     ]
   },
@@ -894,6 +918,10 @@
       {
         "id": "engines-of-the-world",
         "titleKey": "lab.goal.engines.title"
+      },
+      {
+        "id": "reach-europa",
+        "titleKey": "lab.goal.reach-europa.title"
       }
     ]
   },
@@ -972,6 +1000,10 @@
       {
         "id": "engines-of-the-world",
         "titleKey": "lab.goal.engines.title"
+      },
+      {
+        "id": "reach-europa",
+        "titleKey": "lab.goal.reach-europa.title"
       }
     ]
   },
@@ -1150,6 +1182,10 @@
         "titleKey": "lab.f.interplanetary.title"
       },
       {
+        "id": "mission-dv",
+        "titleKey": "lab.f.missiondv.title"
+      },
+      {
         "id": "cislunar-transfer",
         "titleKey": "lab.f.cislunar.title"
       }
@@ -1170,6 +1206,10 @@
       {
         "id": "apollo-round-trip",
         "titleKey": "lab.goal.apollo-roundtrip.title"
+      },
+      {
+        "id": "reach-europa",
+        "titleKey": "lab.goal.reach-europa.title"
       }
     ]
   },

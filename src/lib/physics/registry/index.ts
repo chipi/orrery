@@ -30,6 +30,7 @@ import {
   reachOrbitVerdict,
 } from './orbits';
 import { interplanetaryTransfer, launchWindow, porkchop, cislunarTransfer } from './transfer';
+import { missionDvFormula, rocketLift } from './mission';
 import { ascentToOrbit, ascentGuidance, dvToOrbit } from './ascent';
 import {
   descentBurn,
@@ -100,6 +101,7 @@ export {
   reachOrbitVerdict,
 } from './orbits';
 export { interplanetaryTransfer, launchWindow, porkchop, cislunarTransfer } from './transfer';
+export { missionDvFormula, rocketLift } from './mission';
 export { ascentToOrbit, ascentGuidance, dvToOrbit } from './ascent';
 export {
   descentBurn,
@@ -178,6 +180,8 @@ export const REGISTRY: Registry = new Map<string, FormulaDef>([
   [interplanetaryTransfer.id, interplanetaryTransfer],
   [launchWindow.id, launchWindow],
   [porkchop.id, porkchop],
+  [missionDvFormula.id, missionDvFormula],
+  [rocketLift.id, rocketLift],
   [cislunarTransfer.id, cislunarTransfer],
   [ascentToOrbit.id, ascentToOrbit],
   [ascentGuidance.id, ascentGuidance],

@@ -259,3 +259,23 @@ describe('RFC-043 · the porkchop tool carries its references', () => {
     expect(result.references?.map((r) => r.mission)).toEqual(['Mars 2020']);
   });
 });
+
+describe('RFC-044 · the mission and rocket-lift tools', () => {
+  it('are tools, with the model in the description', () => {
+    const tools = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn });
+    const mission = tools.find((x) => x.name === 'mission-dv')!;
+    expect(mission.description).toContain('200 km Earth parking orbit');
+    expect(tools.find((x) => x.name === 'rocket-lift')!.description).toContain('NTRS 20200001750');
+  });
+
+  it('price a Mars orbit at NASA’s 2026 dates as /plan does', () => {
+    const { result } = callTool(
+      REGISTRY,
+      'mission-dv',
+      { destination: 'mars', type: 'ORBIT', departIso: '2026-10-31', tofDays: 292 },
+      tEn,
+    );
+    expect(result.status.ok).toBe(true);
+    expect(result.values.totalKms.value).toBeCloseTo(4.4, 2);
+  });
+});

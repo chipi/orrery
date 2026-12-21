@@ -26,6 +26,8 @@
     "interplanetary-transfer",
     "launch-window",
     "porkchop",
+    "mission-dv",
+    "rocket-lift",
     "cislunar-transfer",
     "ascent-to-orbit",
     "ascent-guidance",

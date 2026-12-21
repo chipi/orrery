@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
   import * as m from '$lib/paraglide/messages';
+  import { rocketName } from '$lib/plan/rocket-name';
   import { formatNumber } from '$lib/format';
   import type { LocaleCode } from '$lib/locale';
   import {
@@ -180,7 +181,7 @@
             {:else}
               <span class="radio-gap" aria-hidden="true"></span>
             {/if}
-            <span class="row-name">{r.curve.label}</span>
+            <span class="row-name">{rocketName(r.curve)}</span>
             <span class="row-kg"
               >{kg(r)}{#if times(r)}<span class="row-x">{` · ${times(r)}`}</span>{/if}</span
             >
@@ -207,7 +208,7 @@
             {:else}
               <span class="radio-gap" aria-hidden="true"></span>
             {/if}
-            <span class="row-name">{r.curve.label}</span>
+            <span class="row-name">{rocketName(r.curve)}</span>
             <span class="row-kg"
               >{kg(r)}{#if times(r)}<span class="row-x">{` · ${times(r)}`}</span>{/if}</span
             >
@@ -236,7 +237,7 @@
           {#each ended as r (r.curve.key)}
             <div class="row dim ended">
               <span class="radio-gap" aria-hidden="true"></span>
-              <span class="row-name">{r.curve.label}</span>
+              <span class="row-name">{rocketName(r.curve)}</span>
               <span class="row-kg"
                 >{m.plan_rocket_ends_at({ c3: formatNumber(curveEnd(r.curve), locale, 0) })}</span
               >
@@ -259,7 +260,7 @@
     >
     <p class="foot-text">{m.plan_rocket_basis()}</p>
     <ul class="foot-sources">
-      {#each ESCAPE_CURVES as c (c.key)}<li><b>{c.label}</b>: {c.source}</li>{/each}
+      {#each ESCAPE_CURVES as c (c.key)}<li><b>{rocketName(c)}</b>: {c.source}</li>{/each}
     </ul>
     <p class="foot-text">
       {m.plan_rocket_others({ names: others.map((o) => o.name).join(', ') })}

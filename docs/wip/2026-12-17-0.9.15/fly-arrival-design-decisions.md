@@ -1,0 +1,31 @@
+# /fly arrival act: design decisions (RFC-044 step 6)
+
+The operator's decisions for the planet-centred arrival act, one question at a time, 2026-12-21.
+
+## Today (captured 2026-12-21, `2cd43ff0a6c`)
+
+- A /plan planet flight (Mars, Orbit) ends at the planet's centre on the heliocentric map, then
+  the wide Sun-centred "MISSION FLIGHT PATH" tableau: no approach, burn or orbit. ORBIT and
+  LANDING fly alike (`computePlanApply`).
+- A moon trip (Europa) flies Jupiter's arc and ends at Jupiter's centre; the moon is a tinted dot.
+- The Moon plan flight has the Earth–Moon scene and a lunar orbit, but is titled LANDING whatever
+  `?type` says.
+- Real missions: the insertion callout (MOI/JOI…) with the sourced burn at the arc's end; the
+  first orbit exists only in prose in `flight.arrival.source`.
+
+## Decisions
+
+| # | Decision |
+|---|---|
+| 1 | **The act is a cut to a planet-centred scene**, as the descent act is: the planet at true scale, the incoming hyperbola, the burn at periapsis, then the first orbit (or the moon met, or the entry). The flight ends there, not on the Sun-centred tableau; the timeline gets an arrival band. Not a continuous zoom (a new camera and depth system for a 10⁴ scale change), not an inset. |
+| 2 | **Wide, close, wide.** The act opens at true scale with the whole approach and first orbit in frame (the planet small and labelled), closes on periapsis for the burn (the planet large, the plume, the Δv counting up), then pulls back to follow the craft round its first orbit once. Time is warped, fast on the long legs and slow at the burn, so the act plays in ~30–45 s at any planet; the HUD shows the real elapsed days. Scale behind it (2026-12-21, /plan's capture rule, v∞ 4 km/s): the sphere of influence is 170 radii at Mars, 674 at Jupiter, 3,499 at Neptune; edge to periapsis 1.6 d at Mars, 100 d at Jupiter; the first orbit 10.8 d at Mars, 148 d at Jupiter. |
+| 3 | **A moon trip plays host, then moon.** The host-centred frame first (the planet, the moon's orbit, the incoming hyperbola crossing that orbit where the moon is at that moment, the tilt out of the moon's plane labelled: 3.3° at Europa on the Reach Europa dates), then a cut to the moon-centred frame for the insertion burn and one turn of the 100 km orbit. The moon is placed to be there at the meeting, as the cost model assumes; a caption says the timing is arranged. |
+| 4 | **A /plan landing continues into the descent act with the destination's reference lander at the trip's own entry speed.** The approach ends at the entry interface (an airless body: after the capture); the descent act plays the reference lander's hardware and sequence (Curiosity at Mars, Venera 13 at Venus, Huygens at Titan, Chandrayaan-3 at the Moon) from the trip's computed entry state (Mars on NASA's 2026 dates: 5.64 km/s against Curiosity's flown 5.85). A caption names the lander and says the speed is the trip's. Before building on it: check the descent integrator lands each reference lander across the entry speeds /plan allows (below decision 18's ceilings). |
+| 5 | **Landings take their inspiration from the ones /fly already flies** (operator, 2026-12-21: "we already have many landings… aligned with those"). No new lander is invented; each /plan landing plays a flown descent profile and its hardware, and the arrival act matches the descent act's look (director, captions, telemetry). Reference per body: Moon Chandrayaan-3; Mars Curiosity (/plan's default payload); Venus Venera 13; Titan Huygens; Bennu OSIRIS-REx; the airless bodies no lander has reached (Mercury, Io, Europa, Ganymede, Callisto, Enceladus, Triton, Pluto, Ceres, Vesta, Psyche) Chandrayaan-3's powered descent at the body's gravity (NEAR Shoemaker at Eros is the precedent: `LUNAR_POWERED` off the Moon); Phobos and Deimos Hayabusa2's touch-and-go. The caption says which flown lander it is and, where none has landed, that none has. |
+| 6 | **A /plan flyby plays the existing flyby montage in the planet scene, then leaves.** Establish, approach, hero at closest approach, depart (the shots `buildArrivalComposition` already directs), at true scale with the hyperbola, the closest-approach distance and speed, no burn. The flight ends as the craft leaves the sphere of influence on its outgoing asymptote. The free return to Earth (`computePlanApply`: `arr_day = dep + 2·tof`) goes: nothing in the plan prices or computes it. |
+| 7 | **The film stays in the planet-centred frame while the craft is inside that body's sphere of influence**, and returns to the heliocentric view only when its path leaves it. Juno, Cassini and Galileo stay at their planet after insertion (their in-orbit beats, moon passes and the plunge, play from that frame as they already replace the cruise view); Dawn returns to the Sun's view after Vesta and gets a second arrival act at Ceres; Rosetta stays at the comet. |
+| 8 | **The act's HUD matches the descent act's** (decision 5's alignment; recorded without a separate question, open to change): a telemetry panel in `DescentTelemetry`'s form (altitude above the body, speed relative to it, the burn's Δv, time to periapsis, real elapsed days), shot captions in `ShotCaption`'s form, an arrival band on the timeline between cruise and descent, and for /plan flights generated CAPCOM rows (sphere-of-influence entry, periapsis and the burn or closest approach, then orbit reached, entry interface or leaving the sphere). |
+
+## Next
+
+High-fidelity comps of the act (Mars Orbit, Europa Orbit, Mars Landing hand-off, Jupiter Flyby, Juno's JOI), desktop and phone, in /fly's own tokens and real numbers, approved round by round before any code.

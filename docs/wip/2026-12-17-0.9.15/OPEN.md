@@ -50,8 +50,9 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   locales) where NASA's press kit says about 5,800 kg (12,800 lb incl. 6,060 lb propellant; the
   6,065 looks like the propellant figure). Kept for now (decision 7 B: no extra research); a
   correction touches every copy and its translations.
-- /fly coerces `?type` to LANDING|FLYBY (`fly/+page.svelte` ~3224): an Orbit plan flies as a
-  landing until step 6.
+- /fly reads `?type` (ORBIT is a real type since 7e3f18fa805) but flies ORBIT and LANDING
+  alike: one way to the planet's centre, no burn or orbit (`computePlanApply`); the Moon plan
+  flight is titled LANDING whatever the type. Step 6 settles them.
 
 ## Waiting on the operator
 

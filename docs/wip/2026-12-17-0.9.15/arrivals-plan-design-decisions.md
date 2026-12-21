@@ -40,8 +40,9 @@ question at a time.
    counts) that opens the full table and the mass field; Fly at the bottom. Not chosen: B (the full
    table inline, the sheet scrolling).
 
-7. **Every default mass from a primary, or empty (A)** — before the build, each default is checked
-   against a primary document (press kit, agency fact sheet); one that can't be, or a destination
-   and type no mission flew (Mercury and Venus Landing, Neptune, the moons without their own
-   mission), starts empty with a scale hint, as board G. To check: Cassini 5,712, MMX 4,480,
-   JUICE 6,070 kg. Not chosen: B (the repo's figures, labelled secondary).
+7. **Default masses: the sourced figures we have, no extra research (B)** — the operator, after first
+   choosing A: "overcomplicating it heavily". Primary-sourced defaults stay as they are; where only
+   the repo or a secondary source has a figure (Cassini 5,712, MMX 4,480, JUICE 6,070 kg), it is used
+   and labelled "secondary source". A destination and type no mission flew (Mercury and Venus
+   Landing, Neptune, the moons without their own mission) starts empty with a scale hint, as board
+   G. Not chosen: A (check every default against a primary first).

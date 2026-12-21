@@ -9,3 +9,11 @@ question at a time.
 1. **The readout lists each burn (A)** — name, figure, where, and who makes it (the rocket's upper
    stage or the spacecraft), then the total, launch energy C3 and arrival speed. Replaces the single
    "∆v required". Not chosen: B (one figure, the burns behind "why?").
+
+2. **The rocket check is one table (A)** — every rocket with sourced escape performance: what it
+   lifts to the cell's C3, × the payload, ✓ / ✗ / – (unknown, never counted as no). The payload is
+   editable, its default a real mission's launch mass per destination and type (Orbit an orbiter,
+   Landing a lander; empty where none flew). The chosen rocket: the default mission's if it can,
+   else the smallest margin that can; Fly uses it. The vehicle menu, photo, launch site and the
+   8–13 km/s budget bar go; the rocket stays one tap away on /fleet. Not chosen: B (keep the menu
+   and photo, show the chosen rocket's verdict only).

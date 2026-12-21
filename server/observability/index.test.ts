@@ -297,6 +297,18 @@ describe('traces (OTLP)', () => {
 });
 
 describe('errors (GlitchTip via @sentry/node)', () => {
+  it('sends no request sessions: GlitchTip drops them, and the health checks made ~2,800 a day per server', async () => {
+    const gt = await sink();
+    const dsn = gt.url.replace('http://', 'http://publickey@') + '/31';
+    initObservability(base({ sentryDsn: dsn }), () => {});
+    const web = await app(() => '/health');
+    for (let i = 0; i < 5; i++) await web.get('/health');
+    await web.close();
+    await shutdownObservability();
+    expect(gt.hits.filter((h) => h.body.includes('{"type":"sessions"'))).toHaveLength(0);
+    await gt.close();
+  });
+
   it('sends an envelope with the service tag and no request headers or user', async () => {
     const gt = await sink();
     const dsn = gt.url.replace('http://', 'http://publickey@') + '/31';

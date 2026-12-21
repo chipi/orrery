@@ -189,6 +189,10 @@ export function initObservability(
       skipOpenTelemetrySetup: true,
       registerEsmLoaderHooks: false,
       sendDefaultPii: false,
+      // No request sessions: with a release set, the SDK counts every request (the 30 s Docker
+      // health checks above all) and posts a summary a minute, ~2,800 a day per server, which
+      // GlitchTip accepts and drops (it has no release health).
+      integrations: [Sentry.httpIntegration({ trackIncomingRequestsAsSessions: false })],
       beforeSend(event) {
         // No headers, cookies, bodies or user identity ever leave the process.
         if (event.request) {

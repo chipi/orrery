@@ -86,6 +86,13 @@ ring around the host in the 2D view); nothing shows the moon leg.
 16. **The colour span is the cheapest cell + 6 km/s (B)**, replacing +13 on the new prices: 22–29 %
     of each chart in colour (Mars, Jupiter, Saturn, Venus measured), as today's Mars chart reads.
 
+17. **Only rockets with sourced escape performance are in /plan's rocket check (A):** SLS Block 1
+    (NASA numeric table, NTRS 20200001750), Falcon Heavy (NASA LSP printout, one printed point,
+    the rest read from its plot), Atlas V 541 (two flown points), Ariane 6 (one printed escape
+    case), H-IIA, Soyuz-Fregat and Long March 3B (user's-manual plots, read to ±2–3 %; the last two
+    from older issues). Starship, Long March 5, H3, Proton-M, PSLV-XL and LVM3 publish no escape
+    performance found: they stay in /fleet, and /plan says so.
+
 ## Research (2026-12-21, session scratch `arrivals/`)
 
 - **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source

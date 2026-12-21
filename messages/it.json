@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "Il motore si accende in senso contrario al moto: {dv} km/s più lenta, e {body} trattiene la sonda.",
   "fly_arrival_cap_orbit_label": "IN ORBITA",
   "fly_arrival_cap_orbit": "La prima orbita: {peri} × {apo} km, {days} giorni per giro.",
-  "fly_arrival_source": "Percorso: regola di cattura di /plan per le date di questo viaggio, a partire dalle posizioni JPL."
+  "fly_arrival_source": "Percorso: regola di cattura di /plan per le date di questo viaggio, a partire dalle posizioni JPL.",
+  "fly_arrival_beat_closest": "AVVICINAMENTO MASSIMO",
+  "fly_arrival_beat_leave": "ESCE DALLA SOI",
+  "fly_arrival_row_turn": "DEVIATA DA",
+  "fly_arrival_status_departing": "IN PARTENZA",
+  "fly_arrival_cap_flyby_approach": "Nell'attrazione gravitazionale di {body}: la traiettoria si piega verso un passaggio ravvicinato a {alt} km. Nessun motore si accende.",
+  "fly_arrival_cap_flyby_label": "SORVOLO",
+  "fly_arrival_cap_flyby": "Senza motore: la gravità di {body} fa virare la sonda di {deg}° e la scaglia di nuovo nello spazio.",
+  "fly_arrival_cap_leave_label": "LASCIANDO {body}",
+  "fly_arrival_cap_leave": "Fuori dalla gravità di {body} a {v} km/s, la velocità con cui è arrivata, su una nuova traiettoria."
 }

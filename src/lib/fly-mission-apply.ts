@@ -932,18 +932,21 @@ export function computePlanApply(
   const isFlyby = type === 'FLYBY';
   // A flight with an arrival act knows its real arrival: the cruise arc runs to it (RFC-044 step 6).
   const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon);
+  // A flyby with an arrival act ends leaving the planet's sphere (decision 6): no return leg, which
+  // nothing in the plan priced. Other flybys keep the free return until their act lands.
+  const freeReturn = isFlyby && !arrival;
   const flybyOffset = isFlyby || arrival ? tofDays : Math.floor(tofDays * FLYBY_OFFSET_FRACTION);
-  const arrOffset = isFlyby ? tofDays * 2 : tofDays;
+  const arrOffset = freeReturn ? tofDays * 2 : tofDays;
   const timeline: MissionTimeline = {
     dep_day: depDay,
     flyby_day: depDay + flybyOffset,
     arr_day: depDay + arrOffset,
   };
-  const arcs = buildArcs(timeline, isFlyby, dest);
+  const arcs = buildArcs(timeline, freeReturn, dest);
   const destLabel = dest.charAt(0).toUpperCase() + dest.slice(1);
   return {
     timeline,
-    isFreeReturn: isFlyby,
+    isFreeReturn: freeReturn,
     isMoonMission: false,
     activeDestination: dest,
     outPts: arcs.out,

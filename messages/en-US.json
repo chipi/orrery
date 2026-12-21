@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "The engine fires against the motion: {dv} km/s slower, and {body} keeps the spacecraft.",
   "fly_arrival_cap_orbit_label": "IN ORBIT",
   "fly_arrival_cap_orbit": "The first orbit: {peri} × {apo} km, {days} days round.",
-  "fly_arrival_source": "Path: /plan's capture rule on this trip's dates, from JPL positions."
+  "fly_arrival_source": "Path: /plan's capture rule on this trip's dates, from JPL positions.",
+  "fly_arrival_beat_closest": "CLOSEST APPROACH",
+  "fly_arrival_beat_leave": "LEAVES THE SOI",
+  "fly_arrival_row_turn": "TURNED BY",
+  "fly_arrival_status_departing": "DEPARTING",
+  "fly_arrival_cap_flyby_approach": "Inside {body}'s gravity: the path bends toward a {alt} km pass. No engine fires.",
+  "fly_arrival_cap_flyby_label": "FLYBY",
+  "fly_arrival_cap_flyby": "No engine: {body}'s gravity swings the spacecraft round by {deg}° and flings it back out.",
+  "fly_arrival_cap_leave_label": "LEAVING {body}",
+  "fly_arrival_cap_leave": "Out of {body}'s gravity at {v} km/s, the speed it came in at, on a new heading."
 }

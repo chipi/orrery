@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "El motor se enciende en sentido contrario al movimiento: {dv} km/s menos, y {body} retiene la nave.",
   "fly_arrival_cap_orbit_label": "EN ÓRBITA",
   "fly_arrival_cap_orbit": "La primera órbita: {peri} × {apo} km, {days} días por vuelta.",
-  "fly_arrival_source": "Ruta: regla de captura de /plan para las fechas de este viaje, a partir de las posiciones de JPL."
+  "fly_arrival_source": "Ruta: regla de captura de /plan para las fechas de este viaje, a partir de las posiciones de JPL.",
+  "fly_arrival_beat_closest": "MÁXIMA APROXIMACIÓN",
+  "fly_arrival_beat_leave": "SALE DE LA ESFERA DE INFLUENCIA",
+  "fly_arrival_row_turn": "GIRADO POR",
+  "fly_arrival_status_departing": "SALIENDO",
+  "fly_arrival_cap_flyby_approach": "Dentro de la gravedad de {body}: la trayectoria se curva hacia un paso a {alt} km. No se enciende ningún motor.",
+  "fly_arrival_cap_flyby_label": "SOBREVUELO",
+  "fly_arrival_cap_flyby": "Sin motor: la gravedad de {body} hace girar la nave {deg}° y la lanza de vuelta al espacio.",
+  "fly_arrival_cap_leave_label": "SALIENDO DE {body}",
+  "fly_arrival_cap_leave": "Al salir de la gravedad de {body} a {v} km/s, la velocidad a la que llegó, con un nuevo rumbo."
 }

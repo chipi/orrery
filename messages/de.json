@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "Das Triebwerk zündet entgegen der Bewegung: {dv} km/s langsamer, und {body} hält die Raumsonde.",
   "fly_arrival_cap_orbit_label": "IM ORBIT",
   "fly_arrival_cap_orbit": "Die erste Umlaufbahn: {peri} × {apo} km, {days} Tage für einen Umlauf.",
-  "fly_arrival_source": "Pfad: Die Einfangregel von /plan für die Daten dieser Reise, auf Grundlage der JPL-Positionen."
+  "fly_arrival_source": "Pfad: Die Einfangregel von /plan für die Daten dieser Reise, auf Grundlage der JPL-Positionen.",
+  "fly_arrival_beat_closest": "NÄHSTE ANNÄHERUNG",
+  "fly_arrival_beat_leave": "VERLÄSST DIE SOI",
+  "fly_arrival_row_turn": "UMGELENKT VON",
+  "fly_arrival_status_departing": "ABFLUG",
+  "fly_arrival_cap_flyby_approach": "Im Schwerefeld von {body}: Die Bahn krümmt sich hin zu einem Vorbeiflug in {alt} km Höhe. Kein Triebwerk zündet.",
+  "fly_arrival_cap_flyby_label": "VORBEIFLUG",
+  "fly_arrival_cap_flyby": "Ohne Triebwerk: Die Schwerkraft von {body} lenkt die Raumsonde um {deg}° ab und schleudert sie wieder hinaus.",
+  "fly_arrival_cap_leave_label": "VERLASSEN VON {body}",
+  "fly_arrival_cap_leave": "Aus der Schwerkraft von {body} heraus mit {v} km/s, der Geschwindigkeit, mit der sie eintraf, auf neuem Kurs."
 }

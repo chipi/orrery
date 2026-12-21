@@ -2,7 +2,8 @@
  * Which /fly flights get the planet-centred arrival act (RFC-044 step 6), and the numbers it flies:
  * the body, the arrival v∞ from the trip's own dates (`missionDv`), and /plan's capture rule (the
  * same orbit /plan prices). Step 6a: a /plan Orbit flight to a body captured like a planet (the
- * planets, Ceres, Vesta, Psyche). Flybys, moons, landings and real missions follow (6b–6e).
+ * planets, Ceres, Vesta, Psyche); 6b: a /plan Flyby of one. Moons, landings and real missions
+ * follow (6c–6e).
  */
 import { planCaptureOrbit } from '$lib/physics/transfer/capture';
 import { vInfPair } from '$lib/physics/transfer/lambert-grid';
@@ -33,7 +34,7 @@ export function planArrivalSpec(
   tofDays: number,
   targetMoon?: string,
 ): ArrivalSpec | null {
-  if (type !== 'ORBIT' || targetMoon || !isArrivalPlanet(dest)) return null;
+  if (type === 'LANDING' || targetMoon || !isArrivalPlanet(dest)) return null;
   // The arrival speed as missionDv takes it (lambert-grid's vInfPair), without loading the whole
   // mission formula into /fly's first load.
   const body = DESTINATIONS[dest as keyof typeof DESTINATIONS];
@@ -46,8 +47,11 @@ export function planArrivalSpec(
       mu: GM_KM3_S2[dest],
       soiKm: sphereOfInfluenceKm(dest),
       vInf: v.arr,
-      kind: 'capture',
-      ...planCaptureOrbit(dest),
+      // A flyby passes at the capture rule's periapsis (decision 9): /plan's flyby has no distance of
+      // its own, its cost does not depend on one.
+      ...(type === 'FLYBY'
+        ? { kind: 'flyby' as const, rp: planCaptureOrbit(dest).rp }
+        : { kind: 'capture' as const, ...planCaptureOrbit(dest) }),
     },
   };
 }
@@ -58,17 +62,22 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
   const path = arrivalPath(spec.input);
   const body = destinationLabel(spec.body);
   const alt = Math.round(path.rp - spec.radiusKm).toLocaleString();
+  const flyby = path.kind === 'flyby';
   return [
     {
       met: tofDays + path.tStart / 86400,
       label: m.fly_arrival_beat_soi(),
-      note: m.fly_arrival_cap_approach({ body, alt }),
+      note: flyby
+        ? m.fly_arrival_cap_flyby_approach({ body, alt })
+        : m.fly_arrival_cap_approach({ body, alt }),
       type: 'nominal',
     },
     {
       met: tofDays,
-      label: m.fly_arrival_beat_burn(),
-      note: m.fly_arrival_cap_burn({ body, dv: path.dv.toFixed(2) }),
+      label: flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_beat_burn(),
+      note: flyby
+        ? m.fly_arrival_cap_flyby({ body, deg: Math.round(path.turnDeg ?? 0).toLocaleString() })
+        : m.fly_arrival_cap_burn({ body, dv: path.dv.toFixed(2) }),
       type: 'nominal',
     },
   ];

@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "Двигатель работает против движения: скорость снижается на {dv} км/с, и аппарат удерживается гравитацией тела {body}.",
   "fly_arrival_cap_orbit_label": "НА ОРБИТЕ",
   "fly_arrival_cap_orbit": "Первая орбита: {peri} × {apo} км, {days} дн. на полный оборот.",
-  "fly_arrival_source": "Путь: правило захвата /plan на даты этого перелёта по эффемеридам JPL."
+  "fly_arrival_source": "Путь: правило захвата /plan на даты этого перелёта по эффемеридам JPL.",
+  "fly_arrival_beat_closest": "БЛИЖАЙШЕЕ СБЛИЖЕНИЕ",
+  "fly_arrival_beat_leave": "ПОКИДАЕТ СФЕРУ ВЛИЯНИЯ",
+  "fly_arrival_row_turn": "ПОВЁРНУТО НА",
+  "fly_arrival_status_departing": "ОТЛЁТ",
+  "fly_arrival_cap_flyby_approach": "Под действием гравитации {body}: траектория искривляется к сближению на высоте {alt} км. Двигатель не включается.",
+  "fly_arrival_cap_flyby_label": "ПРОЛЁТ",
+  "fly_arrival_cap_flyby": "Без двигателя: гравитация {body} разворачивает аппарат на {deg}° и отбрасывает его обратно.",
+  "fly_arrival_cap_leave_label": "УДАЛЕНИЕ ОТ {body}",
+  "fly_arrival_cap_leave": "Выйдя из гравитационного поля {body} со скоростью {v} км/с — такой же, с какой аппарат в него вошёл, — но уже по новой траектории."
 }

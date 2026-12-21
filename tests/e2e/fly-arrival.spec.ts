@@ -71,3 +71,23 @@ test('the bar carries an ARRIVAL band: scrubbing into it seeks the act, out of i
   await page.mouse.click(bar.x + bar.width * 0.9, bar.y + bar.height / 2);
   await expect(page.locator('[data-testid="arrival-scene"]')).toHaveAttribute('data-shot', 'close');
 });
+
+test('a Jupiter flyby: no burn, the closest approach and the turn, then it leaves (6b)', async ({
+  page,
+}) => {
+  await page.goto('/fly?dest=jupiter&type=flyby&dep=1092&tof=1100&debug=1');
+  await page
+    .getByRole('button', { name: /SOI ENTRY/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.52);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveAttribute('data-shot', 'close');
+  await expect(page.locator('[data-testid="oi-callout"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('157');
+  await seek(page, 0.9);
+  await expect(page.locator('[data-testid="arrival-status"]')).toContainText(/DEPARTING/i);
+});

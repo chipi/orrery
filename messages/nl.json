@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "De motor vuurt tegen de beweging in: {dv} km/s langzamer, en {body} houdt het ruimtevaartuig vast.",
   "fly_arrival_cap_orbit_label": "IN BAAN",
   "fly_arrival_cap_orbit": "De eerste baan: {peri} × {apo} km, {days} dagen per omloop.",
-  "fly_arrival_source": "Pad: vangregel van /plan voor de data van deze reis, op basis van posities van JPL."
+  "fly_arrival_source": "Pad: vangregel van /plan voor de data van deze reis, op basis van posities van JPL.",
+  "fly_arrival_beat_closest": "DICHTSTE NADERING",
+  "fly_arrival_beat_leave": "VERLAAT DE SOI",
+  "fly_arrival_row_turn": "GEDRAAID DOOR",
+  "fly_arrival_status_departing": "VERTREKKEND",
+  "fly_arrival_cap_flyby_approach": "Binnen de zwaartekracht van {body}: het pad buigt af naar een passage op {alt} km. Geen motor ontbrandt.",
+  "fly_arrival_cap_flyby_label": "SCHEERVLUCHT",
+  "fly_arrival_cap_flyby": "Geen motor: de zwaartekracht van {body} zwaait het ruimtevaartuig over {deg}° rond en slingert het weer naar buiten.",
+  "fly_arrival_cap_leave_label": "VERTREK VAN {body}",
+  "fly_arrival_cap_leave": "Uit de zwaartekracht van {body} weg met {v} km/s, de snelheid waarmee het binnenkwam, op een nieuwe koers."
 }

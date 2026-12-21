@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "Мотор ради насупрот кретању: за {dv} km/s спорије, и {body} задржава летелицу.",
   "fly_arrival_cap_orbit_label": "У ОРБИТИ",
   "fly_arrival_cap_orbit": "Прва орбита: {peri} × {apo} km, обилазак траје {days} дана.",
-  "fly_arrival_source": "Путања: правило захвата из /plan примењено на датуме овог путовања, према JPL положајима."
+  "fly_arrival_source": "Путања: правило захвата из /plan примењено на датуме овог путовања, према JPL положајима.",
+  "fly_arrival_beat_closest": "НАЈБЛИЖЕ ПРИБЛИЖАВАЊЕ",
+  "fly_arrival_beat_leave": "НАПУШТА СФЕРУ УТИЦАЈА",
+  "fly_arrival_row_turn": "СКРЕНУТО ЗА",
+  "fly_arrival_status_departing": "ПОЛАЗАК",
+  "fly_arrival_cap_flyby_approach": "Под утицајем гравитације тела {body}: путања се савија ка прелету на висини од {alt} km. Ниједан мотор се не пали.",
+  "fly_arrival_cap_flyby_label": "ПРЕЛЕТ",
+  "fly_arrival_cap_flyby": "Без мотора: гравитација небеског тела {body} заокреће летелицу за {deg}° и одбацује је назад у свемир.",
+  "fly_arrival_cap_leave_label": "НАПУШТАЊЕ: {body}",
+  "fly_arrival_cap_leave": "Излаз из гравитације тела {body} брзином од {v} km/s, истом као при уласку, на новом курсу."
 }

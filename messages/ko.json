@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "엔진이 운동 방향을 거슬러 점화합니다: 속도가 {dv} km/s 줄어들고, 우주선은 {body}의 중력에 붙잡힙니다.",
   "fly_arrival_cap_orbit_label": "궤도상",
   "fly_arrival_cap_orbit": "첫 궤도: 근점 {peri} × 원점 {apo} km, 한 바퀴에 {days}일.",
-  "fly_arrival_source": "경로: 이번 여정의 날짜에 대한 /plan의 포획 규칙이며, JPL 위치 자료를 바탕으로 합니다."
+  "fly_arrival_source": "경로: 이번 여정의 날짜에 대한 /plan의 포획 규칙이며, JPL 위치 자료를 바탕으로 합니다.",
+  "fly_arrival_beat_closest": "최근접 접근",
+  "fly_arrival_beat_leave": "SOI를 벗어남",
+  "fly_arrival_row_turn": "방향 전환",
+  "fly_arrival_status_departing": "출발 중",
+  "fly_arrival_cap_flyby_approach": "{body}의 중력권 안: 경로가 고도 {alt} km 근접 통과를 향해 휘어집니다. 엔진은 점화되지 않습니다.",
+  "fly_arrival_cap_flyby_label": "근접 비행",
+  "fly_arrival_cap_flyby": "엔진 없이: {body}의 중력이 우주선의 진행 방향을 {deg}° 돌려 놓고 다시 밖으로 내던집니다.",
+  "fly_arrival_cap_leave_label": "{body} 이탈 중",
+  "fly_arrival_cap_leave": "{body}의 중력권을 벗어날 때의 속도는 {v} km/s이며, 이는 진입 당시의 속력이고, 새로운 진행 방향을 따릅니다."
 }

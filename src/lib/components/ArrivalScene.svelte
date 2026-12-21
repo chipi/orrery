@@ -129,38 +129,70 @@
       ? v.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 })
       : fmt(v);
   const orbitRow = $derived(path.ra ? `${km(path.rp - R)} × ${km(path.ra)} km` : '—');
-  const dossierRows = $derived<[string, string][]>([
-    [m.fly_arrival_row_body(), bodyName],
-    [m.fly_arrival_row_vinf(), `${path.vPeriIn ? spec.input.vInf.toFixed(2) : '—'} km/s`],
-    [m.fly_arrival_row_burn(), `${path.dv.toFixed(2)} km/s`],
-    [m.fly_arrival_row_orbit(), orbitRow],
-    [m.fly_arrival_row_period(), path.periodS ? `${fmt(path.periodS / 86400, 1)} d` : '—'],
-  ]);
+  const flyby = $derived(path.kind === 'flyby');
+  const turnDeg = $derived(fmt(path.turnDeg ?? 0));
+  const dossierRows = $derived<[string, string][]>(
+    flyby
+      ? [
+          [m.fly_arrival_row_body(), bodyName],
+          [m.fly_arrival_row_vinf(), `${spec.input.vInf.toFixed(2)} km/s`],
+          [m.fly_arrival_beat_closest(), `${km(path.rp - R)} km`],
+          [m.fly_arrival_row_turn(), `${turnDeg}°`],
+        ]
+      : [
+          [m.fly_arrival_row_body(), bodyName],
+          [m.fly_arrival_row_vinf(), `${spec.input.vInf.toFixed(2)} km/s`],
+          [m.fly_arrival_row_burn(), `${path.dv.toFixed(2)} km/s`],
+          [m.fly_arrival_row_orbit(), orbitRow],
+          [m.fly_arrival_row_period(), path.periodS ? `${fmt(path.periodS / 86400, 1)} d` : '—'],
+        ],
+  );
   const beats = $derived([
     { label: m.fly_arrival_beat_soi(), t: 0 },
-    { label: m.fly_arrival_beat_burn(), t: -path.tStart },
-    { label: m.fly_arrival_beat_orbit(), t: path.tEnd - path.tStart },
+    {
+      label: flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_beat_burn(),
+      t: -path.tStart,
+    },
+    {
+      label: flyby ? m.fly_arrival_beat_leave() : m.fly_arrival_beat_orbit(),
+      t: path.tEnd - path.tStart,
+    },
   ]);
 
   const caption = $derived(
-    shot === 'wide'
-      ? {
-          label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-          note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
-        }
-      : shot === 'close'
+    flyby
+      ? shot === 'wide'
         ? {
-            label: m.fly_arrival_cap_burn_label(),
-            note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
+            label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+            note: m.fly_arrival_cap_flyby_approach({ body: bodyName, alt: fmt(path.rp - R) }),
           }
-        : {
-            label: m.fly_arrival_cap_orbit_label(),
-            note: m.fly_arrival_cap_orbit({
-              peri: fmt(path.rp - R),
-              apo: fmt(path.ra ?? 0),
-              days: fmt((path.periodS ?? 0) / 86400, 1),
-            }),
-          },
+        : shot === 'close'
+          ? {
+              label: m.fly_arrival_cap_flyby_label(),
+              note: m.fly_arrival_cap_flyby({ body: bodyName, deg: turnDeg }),
+            }
+          : {
+              label: m.fly_arrival_cap_leave_label({ body: bodyName.toUpperCase() }),
+              note: m.fly_arrival_cap_leave({ body: bodyName, v: spec.input.vInf.toFixed(2) }),
+            }
+      : shot === 'wide'
+        ? {
+            label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+            note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
+          }
+        : shot === 'close'
+          ? {
+              label: m.fly_arrival_cap_burn_label(),
+              note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
+            }
+          : {
+              label: m.fly_arrival_cap_orbit_label(),
+              note: m.fly_arrival_cap_orbit({
+                peri: fmt(path.rp - R),
+                apo: fmt(path.ra ?? 0),
+                days: fmt((path.periodS ?? 0) / 86400, 1),
+              }),
+            },
   );
 
   function finish() {
@@ -252,12 +284,18 @@
   <div class="act-clock">
     <span class="act-met" data-testid="arrival-clock">{periClock(t)}</span>
     <div class="act-status-row">
-      <span class="act-status" class:hot={stage === 'burn'} data-testid="arrival-status"
-        >{stage === 'burn'
-          ? m.hud_capture_burn()
-          : stage === 'captured'
-            ? m.hud_on_orbit()
-            : m.hud_approach()}</span
+      <span class="act-status" class:hot={stage === 'burn' && !flyby} data-testid="arrival-status"
+        >{flyby
+          ? stage === 'burn'
+            ? m.fly_arrival_beat_closest()
+            : stage === 'captured'
+              ? m.fly_arrival_status_departing()
+              : m.hud_approach()
+          : stage === 'burn'
+            ? m.hud_capture_burn()
+            : stage === 'captured'
+              ? m.hud_on_orbit()
+              : m.hud_approach()}</span
       >
     </div>
   </div>
@@ -290,11 +328,15 @@
           value={`${here.speed.toFixed(2)} km/s`}
         />
       </TelemetryGroup>
-      <TelemetryGroup heading={m.fly_arrival_row_burn()}>
-        <div class="burn">
-          <div class="bar"><div class="fill" style="width:{burnDone * 100}%"></div></div>
-          <span class="bval">{(burnDone * path.dv).toFixed(2)} / {path.dv.toFixed(2)} km/s</span>
-        </div>
+      <TelemetryGroup heading={flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_row_burn()}>
+        {#if flyby}
+          <div class="row"><span>{m.fly_arrival_row_turn()}</span><b>{turnDeg}°</b></div>
+        {:else}
+          <div class="burn">
+            <div class="bar"><div class="fill" style="width:{burnDone * 100}%"></div></div>
+            <span class="bval">{(burnDone * path.dv).toFixed(2)} / {path.dv.toFixed(2)} km/s</span>
+          </div>
+        {/if}
         <div class="row">
           <span>{m.fly_arrival_since_soi()}</span><b>{fmt(sinceSoiDays, 1)} d</b>
         </div>

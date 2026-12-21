@@ -334,17 +334,21 @@ describe('computeScenarioApply', () => {
 describe('computePlanApply', () => {
   const PLAN_DEFAULTS = { dvFallback: 12.5 };
 
-  describe('FLYBY (free-return)', () => {
-    it('flyby_day = dep + tof; arr_day = dep + 2·tof (synthesised return leg)', () => {
-      const r = computePlanApply('jupiter', 'FLYBY', 5000, 800, PLAN_DEFAULTS);
-      expect(r.timeline.dep_day).toBe(5000);
-      expect(r.timeline.flyby_day).toBe(5800);
-      expect(r.timeline.arr_day).toBe(6600);
-      expect(r.isFreeReturn).toBe(true);
+  describe('FLYBY', () => {
+    it('a planet flyby flies one way into its arrival act (RFC-044 step 6b): no return leg', () => {
+      const r = computePlanApply('jupiter', 'FLYBY', 1092, 1100, PLAN_DEFAULTS);
+      expect(r.timeline.flyby_day).toBe(2192);
+      expect(r.timeline.arr_day).toBe(2192);
+      expect(r.isFreeReturn).toBe(false);
+      expect(r.retPts).toEqual([]);
+      expect(r.missionMeta.arrival?.input.kind).toBe('flyby');
     });
 
-    it('FLYBY builds both arcs (out + ret)', () => {
-      const r = computePlanApply('mars', 'FLYBY', 9000, 250, PLAN_DEFAULTS);
+    it('a flyby with no arrival act yet keeps the free return (arr_day = dep + 2·tof)', () => {
+      const r = computePlanApply('bennu', 'FLYBY', 900, 250, PLAN_DEFAULTS);
+      expect(r.timeline.flyby_day).toBe(1150);
+      expect(r.timeline.arr_day).toBe(1400);
+      expect(r.isFreeReturn).toBe(true);
       expect(r.outPts.length).toBe(ARC_STEPS + 1);
       expect(r.retPts.length).toBe(ARC_STEPS + 1);
     });

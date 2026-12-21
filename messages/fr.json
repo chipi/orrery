@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "Le moteur s'allume à contre-sens du mouvement : {dv} km/s de moins, et {body} retient la sonde.",
   "fly_arrival_cap_orbit_label": "EN ORBITE",
   "fly_arrival_cap_orbit": "La première orbite : {peri} × {apo} km, {days} jours pour un tour.",
-  "fly_arrival_source": "Chemin : règle de capture de /plan pour les dates de ce trajet, d'après les positions du JPL."
+  "fly_arrival_source": "Chemin : règle de capture de /plan pour les dates de ce trajet, d'après les positions du JPL.",
+  "fly_arrival_beat_closest": "PLUS GRANDE APPROCHE",
+  "fly_arrival_beat_leave": "QUITTE LA SOI",
+  "fly_arrival_row_turn": "DÉVIÉ DE",
+  "fly_arrival_status_departing": "DÉPART",
+  "fly_arrival_cap_flyby_approach": "Dans la gravité de {body} : la trajectoire s'incurve vers un survol à {alt} km. Aucun moteur ne s'allume.",
+  "fly_arrival_cap_flyby_label": "SURVOL",
+  "fly_arrival_cap_flyby": "Sans moteur : la gravité de {body} fait pivoter la sonde de {deg}° et la renvoie dans l'espace.",
+  "fly_arrival_cap_leave_label": "QUITTE {body}",
+  "fly_arrival_cap_leave": "Hors de l'attraction de {body} à {v} km/s, la vitesse à laquelle elle y est arrivée, sur un nouveau cap."
 }

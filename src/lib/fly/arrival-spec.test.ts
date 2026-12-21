@@ -11,8 +11,14 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
     expect(s.input.rp).toBeCloseTo(1.1 * 3396.19, 1);
   });
 
-  it('none yet for a flyby, a landing, a moon trip or a small body', () => {
-    expect(planArrivalSpec('mars', 'FLYBY', 303, 292)).toBeNull();
+  it("a Mars flyby passes at the capture rule's periapsis, with no burn (6b)", () => {
+    const s = planArrivalSpec('mars', 'FLYBY', 303, 292)!;
+    expect(s.input.kind).toBe('flyby');
+    expect(s.input.rp).toBeCloseTo(1.1 * 3396.19, 1);
+    expect(s.input.ra).toBeUndefined();
+  });
+
+  it('none yet for a landing, a moon trip or a small body', () => {
     expect(planArrivalSpec('mars', 'LANDING', 303, 292)).toBeNull();
     expect(planArrivalSpec('jupiter', 'ORBIT', 1092, 1000, 'europa')).toBeNull();
     expect(planArrivalSpec('bennu', 'ORBIT', 300, 400)).toBeNull();

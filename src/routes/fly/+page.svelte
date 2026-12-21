@@ -2498,7 +2498,8 @@
   let coastAscentFrac = $derived(coastAscentFraction(!!earthCoast, coastDurationDays));
   let masterTimeline: JourneyTimeline = $derived(
     makeTimeline(
-      ascentBarS,
+      // No launch act (a plan flight without a rocket): no ascent slice on the bar.
+      launchProfile ? ascentBarS : 0,
       // Earth-orbit missions: the "cruise" act IS the orbit-coast, so its duration
       // is the on-orbit time (days). Interplanetary: the transfer arc.
       earthCoast ? Math.max(0.01, coastDurationDays) : Math.max(1, arcTotalDays),

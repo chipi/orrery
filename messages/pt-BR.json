@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "O motor dispara contra o movimento: {dv} km/s mais lenta, e {body} retém a espaçonave.",
   "fly_arrival_cap_orbit_label": "EM ÓRBITA",
   "fly_arrival_cap_orbit": "A primeira órbita: {peri} × {apo} km, {days} dias para completar a volta.",
-  "fly_arrival_source": "Caminho: regra de captura de /plan para as datas desta viagem, com base nas posições do JPL."
+  "fly_arrival_source": "Caminho: regra de captura de /plan para as datas desta viagem, com base nas posições do JPL.",
+  "fly_arrival_beat_closest": "APROXIMAÇÃO MÁXIMA",
+  "fly_arrival_beat_leave": "DEIXA A SOI",
+  "fly_arrival_row_turn": "DESVIADO POR",
+  "fly_arrival_status_departing": "PARTINDO",
+  "fly_arrival_cap_flyby_approach": "Dentro da gravidade de {body}: a trajetória se curva em direção a uma passagem a {alt} km. Nenhum motor é acionado.",
+  "fly_arrival_cap_flyby_label": "SOBREVOO",
+  "fly_arrival_cap_flyby": "Sem motor: a gravidade de {body} faz a espaçonave girar {deg}° e a lança de volta para fora.",
+  "fly_arrival_cap_leave_label": "SAINDO DE {body}",
+  "fly_arrival_cap_leave": "Fora da gravidade de {body} a {v} km/s, a velocidade com que chegou, numa nova trajetória."
 }

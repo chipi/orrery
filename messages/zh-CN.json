@@ -4809,5 +4809,14 @@
   "fly_arrival_cap_burn": "发动机逆着运动方向点火：速度降低 {dv} km/s，此后由 {body} 的引力捕获航天器。",
   "fly_arrival_cap_orbit_label": "在轨",
   "fly_arrival_cap_orbit": "第一圈轨道：近点 {peri} × 远点 {apo} 公里，绕行一圈需 {days} 天。",
-  "fly_arrival_source": "路径：按 /plan 的捕获规则，取本次行程的日期，依据 JPL 的天体位置计算。"
+  "fly_arrival_source": "路径：按 /plan 的捕获规则，取本次行程的日期，依据 JPL 的天体位置计算。",
+  "fly_arrival_beat_closest": "最近接近",
+  "fly_arrival_beat_leave": "离开引力影响球",
+  "fly_arrival_row_turn": "转向",
+  "fly_arrival_status_departing": "出发中",
+  "fly_arrival_cap_flyby_approach": "在{body}的引力作用下：航迹弯向距离其 {alt} 公里的近距掠过。期间没有发动机点火。",
+  "fly_arrival_cap_flyby_label": "飞掠",
+  "fly_arrival_cap_flyby": "无发动机：{body}的引力使航天器偏转 {deg}°，并将其甩回远方。",
+  "fly_arrival_cap_leave_label": "离开{body}",
+  "fly_arrival_cap_leave": "以 {v} km/s 的速度脱离 {body} 的引力范围，沿新的航向飞离，该速度即其进入时的速度。"
 }

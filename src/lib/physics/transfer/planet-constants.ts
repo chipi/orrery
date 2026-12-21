@@ -8,6 +8,7 @@
  * semi-major axis from JPL's elements (`semiMajorAxisAu`); Pluto's a from its Horizons orbit.
  */
 import { semiMajorAxisAu, type PlanetId } from '../ephemeris/planets';
+import { AU_TO_KM, MU_SUN_KM3_S2 } from '../util/constants';
 
 export type ArrivalPlanet =
   'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto';
@@ -34,9 +35,6 @@ export const EQUATORIAL_RADIUS_KM: Record<ArrivalPlanet, number> = {
   pluto: 1188.3,
 };
 
-/** The Sun's GM (km³/s²), JPL DE440. */
-export const GM_SUN_KM3_S2 = 132_712_440_041.27942;
-const AU_KM = 149_597_870.7;
 /** Pluto's semi-major axis (AU): the mean of the JPL Horizons osculating snapshots for 2023–2029 in
  *  static/data/small-body-orbits.json (39.18, 39.14, 39.83, 39.55); the sphere of influence moves
  *  0.4 % per 1 % of a. */
@@ -45,7 +43,7 @@ const PLUTO_A_AU = 39.43;
 /** Laplace's sphere of influence (km). */
 export function sphereOfInfluenceKm(id: ArrivalPlanet): number {
   const aAu = id === 'pluto' ? PLUTO_A_AU : semiMajorAxisAu(id as PlanetId);
-  return aAu * AU_KM * (GM_KM3_S2[id] / GM_SUN_KM3_S2) ** 0.4;
+  return aAu * AU_TO_KM * (GM_KM3_S2[id] / MU_SUN_KM3_S2) ** 0.4;
 }
 
 export function isArrivalPlanet(id: string): id is ArrivalPlanet {

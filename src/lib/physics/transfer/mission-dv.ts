@@ -25,7 +25,13 @@ import {
 import { geoTransferDv } from './lambert-geocentric';
 import { MU_EARTH, MU_MOON, R_LEO, R_LLO } from './lambert-geocentric-grid.constants';
 import { interplanetaryMoonDv } from './moon-transfer';
-import { MOONS, lowOrbitRadiusKm, type MoonParams } from './moon-transfer.constants';
+import {
+  MOONS,
+  MU_HOST,
+  lowOrbitRadiusKm,
+  moonOrbitRadiusKm,
+  type MoonParams,
+} from './moon-transfer.constants';
 import {
   EQUATORIAL_RADIUS_KM,
   GM_KM3_S2,
@@ -243,13 +249,21 @@ function earthMoon(depDay: number, tofDays: number): Partial<Record<MissionKind,
   const t = geoTransferDv(depDay, tofDays);
   if (!t.feasible) return { ORBIT: INFEASIBLE, LANDING: INFEASIBLE, FLYBY: INFEASIBLE };
   const tli: Burn = { kind: 'departure', dv: t.tli };
+  // Launch energy of the trans-lunar orbit (negative: it stays bound to Earth).
+  const vAfter = t.tli + Math.sqrt(MU_EARTH / R_LEO);
+  const leg = { c3: vAfter * vAfter - (2 * MU_EARTH) / R_LEO };
   const loi: Burn = { kind: 'lunar-insertion', dv: t.loi };
   const descent: Burn = { kind: 'descent', dv: descentFromCircular(MU_MOON, R_LLO, R_LLO - 100) };
   return {
-    ORBIT: done([tli, loi], {}),
-    LANDING: done([tli, loi, descent], {}),
-    FLYBY: done([tli], {}),
+    ORBIT: done([tli, loi], leg),
+    LANDING: done([tli, loi, descent], leg),
+    FLYBY: done([tli], leg),
   };
+}
+
+/** The radius inside which a moon, not its planet, holds an orbit (Hill), km. */
+export function hillRadiusKm(moon: MoonParams): number {
+  return moonOrbitRadiusKm(moon) * Math.cbrt(moon.muMoon / (3 * MU_HOST[moon.host]));
 }
 
 function planetMoon(
@@ -268,6 +282,12 @@ function planetMoon(
     outOfPlaneDeg: t.outOfPlaneDeg,
   };
   const dep: Burn = { kind: 'departure', dv: departureBurn(t.departure) };
+  if (lowOrbitRadiusKm(moon) > hillRadiusKm(moon)) {
+    // Phobos and Deimos hold nothing 100 km up (their Hill spheres are ~17 and ~21 km): arriving
+    // is matching their speed, as at a small body.
+    const rendezvous = done([dep, { kind: 'rendezvous', dv: t.vInfMoon }], leg);
+    return { ORBIT: rendezvous, LANDING: rendezvous, FLYBY: done([dep], leg) };
+  }
   const moi: Burn = { kind: 'moon-insertion', dv: t.moi };
   const landing =
     moon.id in ENTRY_LANDING_KMS

@@ -11,7 +11,7 @@
  * months off — while a hand-set Mars L0 hid it for Mars and broke /fly's Mars instead.
  */
 import { describe, expect, it } from 'vitest';
-import { computePorkchopGrid, DV_FAILED } from './lambert-grid';
+import { computePorkchopFields, DV_FAILED } from './lambert-grid';
 import { lambert } from './lambert';
 import { MU_SUN, type DestinationId } from './lambert-grid.constants';
 import { heliocentric, julianDay, type PlanetId } from '../ephemeris';
@@ -50,21 +50,15 @@ function bestDepartureNear(
   halfWindow: number,
   tof: [number, number],
 ): { day: number; dv: number } {
-  const res = computePorkchopGrid(
-    {
-      id: 0,
-      depRange: [aroundDay - halfWindow, aroundDay + halfWindow],
-      arrRange: tof,
-      steps: [90, 60],
-      destinationId: dest,
-    },
-    () => {},
-    () => false,
-  )!;
+  const f = computePorkchopFields(
+    { depRange: [aroundDay - halfWindow, aroundDay + halfWindow], arrRange: tof, steps: [90, 60] },
+    dest,
+  );
   let best = { day: NaN, dv: Infinity };
-  res.grid.forEach((row) =>
-    row.forEach((dv, i) => {
-      if (dv !== null && dv < best.dv) best = { day: res.depDays[i]!, dv };
+  f.c3.forEach((row, j) =>
+    row.forEach((c3, i) => {
+      const dv = Math.sqrt(c3) + f.vInfArr[j]![i]!;
+      if (dv < best.dv) best = { day: f.depDays[i]!, dv };
     }),
   );
   return best;

@@ -103,6 +103,11 @@ ring around the host in the 2D view); nothing shows the moon leg.
     to land) is for the design round. Not chosen: B (keep the cells, show the ceiling in the readout),
     C (price a braking burn).
 
+19. **/plan first, then the Lab and MCP, then the /fly arrival act (A)** — the advisor's order:
+    the C3 rocket check, the Orbit type, the copy and 13 locales finish /plan; the design round
+    splits the same way (/plan boards first, /fly after). Not chosen: B (the RFC's order, one
+    design round for both, copy last).
+
 ## Research (2026-12-21, session scratch `arrivals/`)
 
 - **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source

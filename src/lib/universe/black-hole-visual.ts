@@ -7,10 +7,12 @@
  * these helpers cover the scalar physics + the shader's tuning inputs.
  */
 
+import { MU_SUN_KM3_S2 } from '$lib/physics/util/constants';
+
 /** Speed of light, km/s. */
 export const C_KM_S = 299792.458;
-/** Gravitational constant × solar mass, in km³/s² (GM☉). */
-export const GM_SUN_KM3_S2 = 1.32712440018e11;
+/** Gravitational constant × solar mass, in km³/s² (GM☉): the kernel's constant. */
+export const GM_SUN_KM3_S2 = MU_SUN_KM3_S2;
 
 /** Schwarzschild radius (km) for a mass in solar masses: rs = 2GM/c². */
 export function schwarzschildRadiusKm(massSolar: number): number {

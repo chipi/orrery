@@ -10,14 +10,12 @@
  */
 
 import { geocentricMoon } from '../ephemeris/moon';
+import { AU_TO_KM, MU_EARTH_KM3_S2, MU_MOON_KM3_S2 } from '../util/constants';
 
-/** km per AU (IAU 2012). Matches `orbital.ts#AU_TO_KM`. */
-export const AU_TO_KM = 149_597_870.7;
-
-/** Earth gravitational parameter, km³/s² (EGM). */
-export const MU_EARTH = 398_600.4418;
-/** Moon gravitational parameter, km³/s² (DE-440). */
-export const MU_MOON = 4902.8;
+export { AU_TO_KM };
+/** Earth and Moon gravitational parameters, km³/s²: the kernel's shared constants. */
+export const MU_EARTH = MU_EARTH_KM3_S2;
+export const MU_MOON = MU_MOON_KM3_S2;
 
 /** LEO parking-orbit radius, km (≈ 200 km altitude above R⊕ 6378 km). */
 export const R_LEO = 6578;

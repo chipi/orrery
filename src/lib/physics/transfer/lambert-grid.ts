@@ -3,9 +3,8 @@
  * `src/workers/`) so it can be unit-tested without needing a real
  * Worker context — Vitest's jsdom doesn't ship `self`/Worker globals.
  *
- * Called by the build (`scripts/precompute-porkchops.ts`) and the Lab /
- * MCP `porkchop` formula; the browser Lambert worker it once fed was
- * removed in RFC-043 (nothing imported it).
+ * The v∞ fields a porkchop is drawn from (the Lab / MCP `porkchop` formula, /plan's C3 view), the
+ * 180° line, and `vInfPair`, the transfer the mission formula (`mission-dv.ts`, RFC-044) prices.
  *
  * Earth/Mars heliocentric model is the same one used in `/explore` —
  * see `lambert-grid.constants.ts` for the values, derived from
@@ -28,89 +27,16 @@ const AU_PER_YR_TO_KMS = 4.7404;
  * their `feasible: false`. The baked grids store such a cell as null (RFC-043). */
 export const DV_FAILED = 28;
 
+/** A porkchop lattice: departure days × times of flight. */
 export interface LambertRequest {
-  id: number;
-  /** Departure day range [start, end] in days from epoch */
+  /** Departure day range [start, end] in days from 2026-01-01 */
   depRange: [number, number];
   /** Time-of-flight range [start, end] in days */
   arrRange: [number, number];
   /** Cell counts [width, height] */
   steps: [number, number];
-  /** Destination planet. Defaults to 'mars' (back-compat with the
-   *  pre-v0.1.6 worker shape). ADR-026 §Lambert worker change. */
+  /** Destination planet; defaults to 'mars'. */
   destinationId?: DestinationId;
-}
-
-export interface LambertProgress {
-  id: number;
-  progress: number;
-}
-
-export interface LambertGrid {
-  id: number;
-  /** 2D grid of ∆v values (km/s, unclamped), indexed [row][col]. row = TOF axis, col = departure
-   *  axis. Null where no transfer exists. */
-  grid: (number | null)[][];
-  /** Departure days (size = steps[0]). */
-  depDays: number[];
-  /** Time-of-flight days (size = steps[1]). */
-  arrDays: number[];
-  /** Cells with no transfer (null in `grid`). */
-  failed: number;
-}
-
-/**
- * Compute the porkchop grid. Returns null if `shouldCancel` returns
- * true at any row boundary — the caller (worker) uses this to drop
- * partial results when a newer request supersedes this one.
- *
- * `onProgress` is invoked every 10 rows (and on the final row) with
- * a fraction in [0, 1]. The caller decides whether to surface those
- * progress values — the worker filters out stale ones via the same
- * id mechanism.
- */
-export function computePorkchopGrid(
-  req: LambertRequest,
-  onProgress: (progress: number) => void,
-  shouldCancel: () => boolean,
-): Omit<LambertGrid, 'id'> | null {
-  const [w, h] = req.steps;
-  const [depStart, depEnd] = req.depRange;
-  const [tofStart, tofEnd] = req.arrRange;
-  const destination = DESTINATIONS[req.destinationId ?? 'mars'];
-
-  const depDays: number[] = new Array(w);
-  const arrDays: number[] = new Array(h);
-  for (let i = 0; i < w; i++) {
-    depDays[i] = depStart + (i / (w - 1)) * (depEnd - depStart);
-  }
-  for (let j = 0; j < h; j++) {
-    arrDays[j] = tofStart + (j / (h - 1)) * (tofEnd - tofStart);
-  }
-
-  const grid: (number | null)[][] = new Array(h);
-  let failed = 0;
-  for (let j = 0; j < h; j++) {
-    if (shouldCancel()) return null;
-
-    grid[j] = new Array(w);
-    const tofDay = arrDays[j];
-
-    for (let i = 0; i < w; i++) {
-      const depDay = depDays[i];
-      const arrDay = depDay + tofDay;
-      const dv = transferDv(depDay, arrDay, destination);
-      if (dv === null) failed++;
-      grid[j][i] = dv;
-    }
-
-    if (j % 10 === 0 || j === h - 1) {
-      onProgress((j + 1) / h);
-    }
-  }
-
-  if (shouldCancel()) return null;
-  return { grid, depDays, arrDays, failed };
 }
 
 /** |v∞| at departure and at arrival (km/s) for an Earth → destination transfer, each the VECTOR
@@ -142,14 +68,6 @@ export function vInfPair(
   };
 }
 
-/** A porkchop cell's ∆v (km/s): departure plus arrival |v∞|, the quantity /plan colours and budgets
- * against the rocket (before the destination's orbit-insertion cost). Null when no transfer exists.
- * The baked grids and /plan's exact-date readout both come from here. */
-export function transferDv(depDay: number, arrDay: number, destination: HelioBody): number | null {
-  const v = vInfPair(depDay, arrDay, destination);
-  return v ? v.dep + v.arr : null;
-}
-
 /** Prograde angle (deg, 0–360) the transfer sweeps around the Sun from Earth at departure to the
  * destination at arrival. Under 180 is a Type I transfer, over 180 a Type II. */
 export function transferAngleDeg(depDay: number, arrDay: number, destination: HelioBody): number {
@@ -176,7 +94,7 @@ export interface PorkchopFields {
 
 /** The departure C3 and arrival v∞ fields a mission-design porkchop contours (the Lab card). */
 export function computePorkchopFields(
-  req: Omit<LambertRequest, 'id'>,
+  req: LambertRequest,
   destinationId: DestinationId = 'mars',
 ): PorkchopFields {
   const [w, h] = req.steps;

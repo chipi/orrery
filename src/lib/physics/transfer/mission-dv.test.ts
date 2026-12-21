@@ -6,9 +6,11 @@ import {
   descentFromCircular,
   missionDv,
   missionDvAll,
+  hillRadiusKm,
   planCaptureOrbit,
 } from './mission-dv';
 import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
+import { MOONS } from './moon-transfer.constants';
 import { loadHorizonsOrbitsFromDisk } from '../ephemeris/horizons-orbits-disk';
 
 beforeAll(() => loadHorizonsOrbitsFromDisk());
@@ -120,5 +122,22 @@ describe('what a mission burns (RFC-044)', () => {
     const ti = missionDvAll('titan', 921, 2133);
     expect(ti.FLYBY!.vInfArr).toBeGreaterThan(0);
     expect(ti.LANDING!.entrySpeed).toBeDefined();
+  });
+
+  it('Phobos and Deimos hold no 100 km orbit: arriving there is a rendezvous', () => {
+    for (const id of ['phobos', 'deimos'] as const) {
+      const moon = MOONS.find((m) => m.id === id)!;
+      expect(hillRadiusKm(moon)).toBeLessThan(30);
+      const all = missionDvAll(id, 303, 300);
+      expect(all.ORBIT!.burns.map((b) => b.kind)).toEqual(['departure', 'rendezvous']);
+      expect(all.ORBIT!.burns[1].dv).toBeCloseTo(all.ORBIT!.vInfArr!, 9);
+    }
+    expect(missionDvAll('europa', 1092, 1100).ORBIT!.burns[1].kind).toBe('moon-insertion');
+  });
+
+  it('the Earth→Moon chart has a launch energy, negative (still bound to Earth)', () => {
+    const c3 = missionDv('moon', 'ORBIT', 312, 5).c3!;
+    expect(c3).toBeLessThan(0);
+    expect(c3).toBeGreaterThan(-3);
   });
 });

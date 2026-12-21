@@ -38,8 +38,14 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 - Step 1 (kernel `missionDv`) done; step 2 data done (one grid per type, span +6). /plan still
   offers Landing/Flyby only, the rocket check still reads `delta_v_capability_km_s`, and the
   explainer calls the colour "launch Δv": the design round (step 3) settles them.
-- When the Lab porkchop moves to `missionDv` (step 5): retire `transferDv` and
-  `computePorkchopGrid` (then used only by tests), so the v∞ sum is not a second cost.
+- Second versions left (advisor 2026-12-21): four lists of which bodies are giants or planets
+  (`GAS_GIANTS` mission-dv.ts, `PLANETS` plan/chart.ts, `FLYBY_ONLY` /plan page,
+  `HELIO_FLYBY_DESTINATIONS` fly/trajectory-type.ts) — the /plan and /fly ones go with their
+  design rounds; `delta_v_capability_km_s` also feeds `lab/ConnRocketStats.svelte`; the moons' µ
+  and radii are "fact sheets", not NAIF; `payload_to_mars_kg` becomes a second rocket number when
+  the curves land.
+- /fly coerces `?type` to LANDING|FLYBY (`fly/+page.svelte` ~3224): an Orbit plan flies as a
+  landing until step 6.
 
 ## Waiting on the operator
 

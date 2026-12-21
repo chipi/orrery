@@ -115,6 +115,11 @@ ring around the host in the 2D view); nothing shows the moon leg.
     Vesta 8.58, Psyche 10.50; Landing adds a descent. Bennu stays a rendezvous. Revises decision 7
     for these three. Not chosen: B (keep v∞, say "within 0.5 km/s").
 
+21. **/plan opens on Orbit for every destination (A)** — after decision 18 the default Mars Landing
+    chart was mostly hatched (1,234 of 11,200 cells landable). Orbit exists everywhere and is
+    nearest NASA's handbook windows. An Orbit pill joins Landing and Flyby (its final look is in the
+    round-2 boards). Not chosen: B (keep Landing, Flyby at the giants).
+
 ## Research (2026-12-21, session scratch `arrivals/`)
 
 - **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source

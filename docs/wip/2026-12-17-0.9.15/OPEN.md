@@ -44,6 +44,8 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   design rounds; `delta_v_capability_km_s` also feeds `lab/ConnRocketStats.svelte`; the moons' µ
   and radii are "fact sheets", not NAIF; `payload_to_mars_kg` becomes a second rocket number when
   the curves land.
+- New and changed English in /plan not yet translated (step 4): `plan_mission_type_orbit`,
+  `plan_mission_type_disabled_flyby_only`.
 - /fly coerces `?type` to LANDING|FLYBY (`fly/+page.svelte` ~3224): an Orbit plan flies as a
   landing until step 6.
 
@@ -59,6 +61,10 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   is safe for prod and e2e alike.
 
 ## Watch
+
+- Full e2e runs against the dev server (2026-12-21, three runs) fail a few tests that then pass
+  alone (credit line, Psyche, Saturn, the ?dep deep links: element not found). Step 4's e2e runs on
+  a production build (`vite preview`), as CI does; a failure there is real.
 
 - `plan-references.spec.ts` "the credit line names JPL…" failed twice (with its retry) in a
   four-spec desktop run against the dev server (2026-12-21, after the per-type bake: no

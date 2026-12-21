@@ -385,4 +385,15 @@ test.describe('/plan — the destination select after a ?dest= link', () => {
     await expect(page).not.toHaveURL(/dest=saturn/);
     await expect(page.locator('.dest-select')).toHaveValue('mars');
   });
+
+  test('a ?type the URL brings survives the first URL write (/plan?type=flyby stayed Landing)', async ({
+    page,
+  }) => {
+    await page.goto('/plan?type=flyby');
+    await expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
+    await expect(page).toHaveURL(/type=flyby/);
+    await page.goto('/plan?dest=jupiter&type=flyby');
+    await expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
+    await expect(page).toHaveURL(/type=flyby/);
+  });
 });

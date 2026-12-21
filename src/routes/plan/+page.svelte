@@ -73,13 +73,12 @@
   // set. Every destination now has a committed porkchop grid at
   // static/data/porkchop/earth-to-<dest>.json — Lambert (landing) shape for the
   // inner planets + main-belt asteroids, V∞-vs-ToF (flyby) shape for the giants
-  // + Pluto. FLYBY_ONLY marks destinations with no LANDING at this fidelity (no
-  // LOI ∆v term); GRAVITY_ASSIST_CAVEAT_DESTINATIONS flags those whose realistic
+  // + Pluto. GRAVITY_ASSIST_CAVEAT_DESTINATIONS flags those whose realistic
   // trajectory needs a gravity assist.
   // The list itself is shared with the body panels' "Plan mission" chip.
   const DESTINATION_IDS = PLAN_DESTINATION_IDS;
-  /** FLYBY-only: gas / ice giants + Pluto (no LANDING at this fidelity). ADR-026 + ADR-028. */
-  const FLYBY_ONLY: DestinationId[] = ['jupiter', 'saturn', 'uranus', 'neptune', 'pluto'];
+  /** Every destination opens on Orbit: it exists everywhere (RFC-044 decision 21). */
+  const DEFAULT_TYPE: MissionType = 'ORBIT';
   const GRAVITY_ASSIST_CAVEAT_DESTINATIONS: DestinationId[] = [
     'jupiter',
     'saturn',
@@ -113,7 +112,7 @@
   const computing = $derived(isLoading(gridRD));
   const loadFailed = $derived(isError(gridRD));
   let destinationId = $state<PlanDestinationId>('mars');
-  let missionType = $state<MissionType>('LANDING');
+  let missionType = $state<MissionType>('ORBIT');
   let loadId = 0;
 
   // Analytics: what people configure on /plan (destination + mission type).
@@ -166,7 +165,8 @@
   let TOF_RANGE = $derived(activeGrid?.tof_range_days ?? [80, 520]);
   let TOF_AXIS_UNIT = $derived(activeGrid?.tof_axis_unit ?? 'days');
   let MISSION_TYPES = $derived(
-    activeGrid?.mission_types ?? (['LANDING', 'FLYBY'] as MissionType[]),
+    // Until the grid loads every type is valid, so a URL's type survives to be checked against it.
+    activeGrid?.mission_types ?? (['ORBIT', 'LANDING', 'FLYBY'] as MissionType[]),
   );
   /** Optional per-grid heatmap colour window (geo Moon has a narrow range,
    *  ADR-085). `null` → dvToRGB/dvToCss use their heliocentric defaults. */
@@ -223,6 +223,7 @@
   let hasNoTransfer = $derived(!!grid && grid.some((row) => row.some((v) => v === null)));
   const locale = $derived(getLocale() as LocaleCode);
 
+  let isOrbitAvailable = $derived(MISSION_TYPES.includes('ORBIT'));
   let isLandingAvailable = $derived(MISSION_TYPES.includes('LANDING'));
   let isFlybyAvailable = $derived(MISSION_TYPES.includes('FLYBY'));
 
@@ -337,7 +338,7 @@
     if (type === 'ORBIT' || type === 'LANDING' || type === 'FLYBY') {
       missionType = type as MissionType;
     } else {
-      missionType = FLYBY_ONLY.includes(destinationId) ? 'FLYBY' : 'LANDING';
+      missionType = DEFAULT_TYPE;
     }
     coerceMissionType();
     // Deep-link: ?dep=<dep_days_from_grid_epoch>&tof=<transit_days>.
@@ -395,10 +396,11 @@
         params.set('dest', urlDest);
       }
     }
-    if (
-      missionType !==
-      ((FLYBY_ONLY as readonly string[]).includes(destinationId) ? 'FLYBY' : 'LANDING')
-    ) {
+    if (!urlApplied) {
+      // The first push runs before the URL is read: keep the ?type it brings, as ?dest above.
+      const urlType = (page.url.searchParams.get('type') ?? '').toLowerCase();
+      if (['orbit', 'landing', 'flyby'].includes(urlType)) params.set('type', urlType);
+    } else if (missionType !== DEFAULT_TYPE) {
       params.set('type', missionType.toLowerCase());
     }
     // The rocket the user picked stays in the URL, so a reload or a shared link keeps it.
@@ -504,8 +506,7 @@
 
   function setDestination(value: PlanDestinationId) {
     destinationId = value;
-    // Reset mission type per the destination's defaults.
-    missionType = (FLYBY_ONLY as readonly string[]).includes(value) ? 'FLYBY' : 'LANDING';
+    missionType = DEFAULT_TYPE;
     // Different destination = different ∆v regime; let the auto-suggester
     // pick a fitting rocket again instead of holding onto the prior pick.
     userPickedRocket = false;
@@ -1280,6 +1281,14 @@
         </select>
       </label>
       <ChipGroup role="radiogroup" label={m.plan_label_mission_type()}>
+        <Chip
+          kind="choice"
+          active={missionType === 'ORBIT' && isOrbitAvailable}
+          disabled={!isOrbitAvailable}
+          onclick={() => setMissionType('ORBIT')}
+        >
+          {m.plan_mission_type_orbit()}
+        </Chip>
         <Chip
           kind="choice"
           active={missionType === 'LANDING' && isLandingAvailable}

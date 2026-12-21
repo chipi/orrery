@@ -1,0 +1,56 @@
+import { test, expect, type Page } from '@playwright/test';
+
+/**
+ * The arrival act (RFC-044 step 6): a /plan Orbit flight's cruise cuts, at the destination, to the
+ * planet-centred act instead of the Sun-centred epilogue; its three shots, the insertion callout
+ * with the capture burn /plan priced, and the act ending on the first orbit. `?debug=1` exposes
+ * the act's seek (`__flyArrivalU`) on a production build. The geometry and the shot rules are
+ * unit-tested (arrival-path, arrival-director); this covers the wiring.
+ */
+
+const MARS_ORBIT = '/fly?type=orbit&dep=303&tof=292&debug=1';
+
+async function flyIntoArrival(page: Page): Promise<void> {
+  await page.goto(MARS_ORBIT);
+  // The cruise plays at 7 days a second by default: 90 brings Mars in a few seconds.
+  await page.locator('button', { hasText: '90×' }).first().click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 60_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+}
+
+const seek = (page: Page, u: number) =>
+  page.evaluate(
+    (v) => (window as unknown as { __flyArrivalU: (u: number) => void }).__flyArrivalU(v),
+    u,
+  );
+
+test('a Mars Orbit plan flight arrives in the planet-centred act, not the epilogue', async ({
+  page,
+}) => {
+  await flyIntoArrival(page);
+  await expect(page.locator('[data-testid="fly-epilogue-caption"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="arrival-mission"]')).toHaveText(/MARS/i);
+  await seek(page, 0.1);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveAttribute('data-shot', 'wide');
+});
+
+test("the burn: the close shot, MOI and /plan's 0.77 km/s capture", async ({ page }) => {
+  await flyIntoArrival(page);
+  await seek(page, 0.52);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveAttribute('data-shot', 'close');
+  const callout = page.locator('[data-testid="oi-callout"]');
+  await expect(callout).toContainText('MOI');
+  await expect(callout).toContainText('0.77');
+});
+
+test('the act ends on the first orbit, still in the planet frame', async ({ page }) => {
+  await flyIntoArrival(page);
+  await seek(page, 0.9);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveAttribute(
+    'data-shot',
+    'wide-out',
+  );
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('10.8');
+});

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  planTypeFromParam,
   computeMissionApply,
   computeScenarioApply,
   computePlanApply,
@@ -387,6 +388,22 @@ describe('computePlanApply', () => {
       expect(r.missionMeta.arr_label).toBe(`Day ${9000 + 250}`);
       expect(r.missionMeta.arrival_days).toBe(250);
     });
+  });
+
+  it("reads /plan's ?type: orbit, landing or flyby; anything else is an orbit, /plan's default", () => {
+    expect(planTypeFromParam('orbit')).toBe('ORBIT');
+    expect(planTypeFromParam('LANDING')).toBe('LANDING');
+    expect(planTypeFromParam('flyby')).toBe('FLYBY');
+    expect(planTypeFromParam(null)).toBe('ORBIT');
+    expect(planTypeFromParam('nonsense')).toBe('ORBIT');
+  });
+
+  it('an Orbit plan is one-way like a landing, named and identified as an orbit (RFC-044)', () => {
+    const r = computePlanApply('mars', 'ORBIT', 9000, 250, PLAN_DEFAULTS);
+    expect(r.isFreeReturn).toBe(false);
+    expect(r.timeline.arr_day).toBe(9250);
+    expect(r.missionMeta.name).toBe('EARTH → MARS · ORBIT');
+    expect(r.appliedId).toBe('plan-mars-ORBIT');
   });
 
   it('appliedId matches the existing test-hook shape plan-<dest>-<type>', () => {

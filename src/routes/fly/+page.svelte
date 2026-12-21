@@ -51,6 +51,8 @@
     landingDay,
     landsMidFilm,
     orbitInsertionDay,
+    planTypeFromParam,
+    type PlanSelectionType,
   } from '$lib/fly-mission-apply';
   import { resolveRocketHandoff } from '$lib/plan/rocket-handoff';
   import {
@@ -3172,7 +3174,7 @@
 
   function applyPlanSelection(
     dest: DestinationId,
-    type: 'LANDING' | 'FLYBY',
+    type: PlanSelectionType,
     depDay: number,
     tofDays: number,
     extras?: PlanFlightExtras,
@@ -3245,15 +3247,14 @@
         if (resolved.kind === 'moon') {
           applyPlanSelectionMoon(depDay, tofDays, extras);
         } else {
-          const type: 'LANDING' | 'FLYBY' = typeParam === 'FLYBY' ? 'FLYBY' : 'LANDING';
-          applyPlanSelection(resolved.dest, type, depDay, tofDays, extras);
+          applyPlanSelection(resolved.dest, planTypeFromParam(typeParam), depDay, tofDays, extras);
         }
         return;
       }
       // A heliocentric body /plan does not list (a hand-written /fly URL): its own arc, no rocket.
       const bare = (destParam || 'mars') as DestinationId;
       if (Object.prototype.hasOwnProperty.call(DESTINATIONS, bare) && validPlanParams) {
-        applyPlanSelection(bare, typeParam === 'FLYBY' ? 'FLYBY' : 'LANDING', depDay, tofDays);
+        applyPlanSelection(bare, planTypeFromParam(typeParam), depDay, tofDays);
         return;
       }
     }

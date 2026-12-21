@@ -858,7 +858,14 @@ export function computeScenarioApply(s: LocalizedScenario): ScenarioApplyResult 
  */
 export const FLYBY_OFFSET_FRACTION = 0.95;
 
-export type PlanSelectionType = 'LANDING' | 'FLYBY';
+export type PlanSelectionType = 'ORBIT' | 'LANDING' | 'FLYBY';
+
+/** /plan's `?type=`: orbit, landing or flyby; anything else is an orbit, /plan's default (RFC-044).
+ *  An orbit flies one way like a landing; its arrival act is RFC-044 step 6. */
+export function planTypeFromParam(param: string | null): PlanSelectionType {
+  const t = (param ?? '').toUpperCase();
+  return t === 'LANDING' || t === 'FLYBY' ? t : 'ORBIT';
+}
 
 export interface PlanApplyDefaults {
   /** Fallback dv (km/s) — used as dv_total (dv_used stays null) since
@@ -879,7 +886,7 @@ export interface PlanFlightExtras {
 
 export interface PlanApplyResult {
   timeline: MissionTimeline;
-  /** FLYBY = free-return; LANDING = one-way. */
+  /** FLYBY = free-return; LANDING and ORBIT = one-way. */
   isFreeReturn: boolean;
   /** Always false — /plan flow is heliocentric only. */
   isMoonMission: false;
@@ -908,8 +915,8 @@ export interface PlanApplyResult {
  *   synthesised arr_day = dep + 2·tof (approximation — the
  *   porkchop solves outbound only). returnArc geometry adjusts to
  *   whatever Earth position arr_day picks out.
- * - LANDING = one-way: flyby_day at FLYBY_OFFSET_FRACTION·tof for
- *   the visual waypoint, arr_day = dep + tof for landing.
+ * - LANDING and ORBIT = one-way: flyby_day at FLYBY_OFFSET_FRACTION·tof for
+ *   the visual waypoint, arr_day = dep + tof for the arrival.
  */
 export function computePlanApply(
   dest: DestinationId,

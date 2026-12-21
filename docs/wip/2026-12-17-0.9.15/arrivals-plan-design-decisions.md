@@ -23,3 +23,9 @@ question at a time.
    the fastest flown (with its source), lists what still works on those dates (Fly by, Orbit, each
    with Show), and makes the nearest working landing the primary button. Amber means refused,
    nowhere else. Not chosen: B (one hatch, the reason only in the panel).
+
+4. **When the rockets fall short (A)** — the rockets whose published figures stop below the cell's
+   C3 fold into one row that opens; a "How <mission> went" box tells the real road (Juno: Atlas V
+   551 at C3 31.1, Earth flyby 2013; Cassini: Venus twice, Earth, Jupiter) with a link to it on /fly.
+   Past every curve, an amber refusal comes first and Fly stays as a secondary "Fly it anyway, no
+   rocket". Not chosen: B (Fly disabled when no rocket can lift it).

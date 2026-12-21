@@ -11,7 +11,7 @@
  */
 
 /** The time regimes on the journey timeline (RFC-034 §4 + §9). */
-export type Phase = 'ascent' | 'cruise' | 'descent';
+export type Phase = 'ascent' | 'cruise' | 'arrival' | 'descent';
 
 /** Journey geometry: how long each act lasts + how the bar is split. */
 export interface JourneyTimeline {
@@ -31,6 +31,9 @@ export interface JourneyTimeline {
    *  ~7-min EDL is dense in real time, so it gets a deliberate tail slice to
    *  stay scrubbable. 0 = the mission doesn't land (orbiter). Default 0. */
   descentScrubberFraction: number;
+  /** Fraction of the scrubber the planet-centred arrival act occupies, between the cruise and the
+   *  descent (RFC-044 step 6). 0 = no arrival act. */
+  arrivalScrubberFraction: number;
   /** When set, the cruise band is even in log(1 + days / this), the pace an L2 cruise plays at
    *  (`l2PlayRateDaysPerS`), so the playhead crosses the band at one speed and the first days get
    *  their share instead of a sliver. Absent = linear in days. */
@@ -64,6 +67,8 @@ export interface ClockPoint {
   /** Seconds since the entry interface (0/absent through ascent + cruise). Only
    *  the 'descent' phase carries a non-zero value. */
   descentT?: number;
+  /** The arrival act's progress 0..1 (the 'arrival' phase only; its own warped clock). */
+  arrivalU?: number;
 }
 
 const DEFAULT_ASCENT_FRACTION = 0.15;
@@ -76,16 +81,20 @@ export function makeTimeline(
   descentDurationS = 0,
   descentScrubberFraction = 0,
   cruisePaceDays?: number,
+  opts: { arrivalScrubberFraction?: number } = {},
 ): JourneyTimeline {
-  const fA = Math.min(0.9, Math.max(0.01, ascentScrubberFraction));
+  // A flight with no launch act (a /plan flight without a rocket) has no ascent slice.
+  const fA = ascentDurationS > 0 ? Math.min(0.9, Math.max(0.01, ascentScrubberFraction)) : 0;
   // The descent tail can't overrun the cruise: cap so ascent + descent ≤ 0.95.
   const fD = descentDurationS > 0 ? Math.min(0.95 - fA, Math.max(0, descentScrubberFraction)) : 0;
+  const fR = Math.min(0.95 - fA - fD, Math.max(0, opts.arrivalScrubberFraction ?? 0));
   return {
     ascentDurationS: Math.max(0, ascentDurationS),
     cruiseDurationDays: Math.max(0, cruiseDurationDays),
     ascentScrubberFraction: fA,
     descentDurationS: Math.max(0, descentDurationS),
     descentScrubberFraction: Math.max(0, fD),
+    arrivalScrubberFraction: Math.max(0, fR),
     ...(cruisePaceDays && cruisePaceDays > 0 ? { cruisePaceDays } : {}),
   };
 }
@@ -95,12 +104,14 @@ export function scrubberToPoint(u: number, tl: JourneyTimeline): ClockPoint {
   const c = Math.min(1, Math.max(0, u));
   const fA = tl.ascentScrubberFraction;
   const fD = tl.descentScrubberFraction;
-  const cruiseEnd = Math.max(fA, 1 - fD); // scrubber pos where cruise ends / descent begins
-  if (c <= fA) {
-    const f = fA > 0 ? c / fA : 1;
+  const fR = tl.arrivalScrubberFraction ?? 0;
+  const descentStart = Math.max(fA, 1 - fD); // scrubber pos where the descent begins
+  const cruiseEnd = Math.max(fA, descentStart - fR); // … and where the cruise ends
+  if (fA > 0 && c <= fA) {
+    const f = c / fA;
     return { phase: 'ascent', ascentT: f * tl.ascentDurationS, cruiseMetDays: 0, descentT: 0 };
   }
-  if (fD <= 0 || c <= cruiseEnd) {
+  if (c <= cruiseEnd || (fR <= 0 && fD <= 0)) {
     const span = cruiseEnd - fA;
     const f = span > 0 ? (c - fA) / span : 1;
     return {
@@ -110,7 +121,16 @@ export function scrubberToPoint(u: number, tl: JourneyTimeline): ClockPoint {
       descentT: 0,
     };
   }
-  const f = (c - cruiseEnd) / fD;
+  if (fR > 0 && (c <= descentStart || fD <= 0)) {
+    return {
+      phase: 'arrival',
+      ascentT: tl.ascentDurationS,
+      cruiseMetDays: tl.cruiseDurationDays,
+      descentT: 0,
+      arrivalU: Math.min(1, (c - cruiseEnd) / fR),
+    };
+  }
+  const f = (c - descentStart) / fD;
   return {
     phase: 'descent',
     ascentT: tl.ascentDurationS,
@@ -123,14 +143,19 @@ export function scrubberToPoint(u: number, tl: JourneyTimeline): ClockPoint {
 export function pointToScrubber(p: ClockPoint, tl: JourneyTimeline): number {
   const fA = tl.ascentScrubberFraction;
   const fD = tl.descentScrubberFraction;
-  const cruiseEnd = Math.max(fA, 1 - fD);
+  const fR = tl.arrivalScrubberFraction ?? 0;
+  const descentStart = Math.max(fA, 1 - fD);
+  const cruiseEnd = Math.max(fA, descentStart - fR);
   if (p.phase === 'ascent') {
     const f = tl.ascentDurationS > 0 ? p.ascentT / tl.ascentDurationS : 1;
     return Math.min(fA, Math.max(0, f * fA));
   }
   if (p.phase === 'descent') {
     const f = tl.descentDurationS > 0 ? (p.descentT ?? 0) / tl.descentDurationS : 1;
-    return Math.min(1, Math.max(cruiseEnd, cruiseEnd + f * fD));
+    return Math.min(1, Math.max(descentStart, descentStart + f * fD));
+  }
+  if (p.phase === 'arrival') {
+    return Math.min(descentStart, cruiseEnd + Math.max(0, Math.min(1, p.arrivalU ?? 0)) * fR);
   }
   const f = cruiseBandShare(p.cruiseMetDays, tl);
   return Math.min(cruiseEnd, Math.max(fA, fA + f * (cruiseEnd - fA)));

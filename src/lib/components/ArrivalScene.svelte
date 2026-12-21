@@ -36,6 +36,8 @@
     hudHidden?: boolean;
     /** The act's progress 0..1, bound by the page for its timeline band. */
     u?: number;
+    /** Bound to /fly's play button, as the descent act's is. */
+    playing?: boolean;
     onComplete?: () => void;
   }
   let {
@@ -44,6 +46,7 @@
     durationS = 40,
     hudHidden = false,
     u = $bindable(0),
+    playing = $bindable(true),
     onComplete,
   }: Props = $props();
 
@@ -70,7 +73,6 @@
   let ar: AscentRenderer | undefined;
   let scene: ArrivalScene | undefined;
   let loop: AnimateLoop | undefined;
-  let playing = $state(true);
   let finished = false;
   let shot = $state<'wide' | 'close' | 'wide-out'>('wide');
   let painted = $state(false);
@@ -196,6 +198,8 @@
     }
     loop = createAnimateLoop({
       onFrame: ({ dt }) => {
+        // A scrub back into the act's band plays it again.
+        if (u < 1) finished = false;
         if (playing && !finished) {
           u = Math.min(1, u + dt / durationS);
           if (u >= 1) finish();
@@ -313,8 +317,6 @@
   </div>
 
   <BeatCaption label={caption.label} note={caption.note} />
-
-  <button class="skip" onclick={finish} data-testid="arrival-skip">{m.fly_return_skip()} →</button>
 </div>
 
 <style>
@@ -369,23 +371,5 @@
     font-size: var(--size-label);
     line-height: 1.4;
     color: #8ea3bb;
-  }
-  .skip {
-    position: absolute;
-    right: 22px;
-    bottom: 26px;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #f0d8bf;
-    background: rgba(10, 20, 34, 0.85);
-    border: 1px solid rgba(216, 168, 130, 0.5);
-    border-radius: 5px;
-    padding: 8px 14px;
-    cursor: pointer;
-    z-index: 6;
-  }
-  .arrival.hud-hidden .skip {
-    opacity: 0.6;
   }
 </style>

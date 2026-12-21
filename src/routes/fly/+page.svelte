@@ -266,6 +266,7 @@
   } from '$lib/physics/descent/descent-physics';
   import {
     makeTimeline,
+    pointToScrubber,
     formatAscentClock,
     formatDescentClock,
     ASCENT_SPEED_MULTIPLIERS,
@@ -2491,9 +2492,21 @@
       descentProfile ? 0.2 : 0,
       // An L2 cruise plays in log time; its band follows, so the bar moves at the play speed.
       earthCoast?.l2 ? L2_PACE_DAYS : undefined,
+      // The planet-centred arrival act's band, between the cruise and any descent (RFC-044 step 6).
+      { arrivalScrubberFraction: mission.arrival ? 0.2 : 0 },
     ),
   );
   let hasLaunchAct = $derived(!!launchProfile);
+  // The bar is banded (ascent, cruise, arrival, descent) once the flight has an act besides the
+  // cruise; a plan flight without a rocket still gets its arrival band.
+  let bandedBar = $derived(hasLaunchAct || mission.arrival != null);
+  // Where the arrival band starts on the bar: the cruise's end.
+  let arrivalBandStart = $derived(
+    pointToScrubber(
+      { phase: 'arrival', ascentT: masterTimeline.ascentDurationS, cruiseMetDays: 0, arrivalU: 0 },
+      masterTimeline,
+    ),
+  );
   // Ascent real-time × pills · descent real-time × pills · cruise day/s pills —
   // swapped at each seam.
   let speedPills = $derived(
@@ -2510,7 +2523,16 @@
   let masterU = $derived(
     masterScrubFraction({
       timeline: masterTimeline,
-      live: showLaunch ? 'ascent' : showDescent ? 'descent' : showCoast ? 'coast' : 'cruise',
+      live: showLaunch
+        ? 'ascent'
+        : showDescent
+          ? 'descent'
+          : showArrival
+            ? 'arrival'
+            : showCoast
+              ? 'coast'
+              : 'cruise',
+      arrivalU,
       launchT: toAscentBar(launchT),
       descentT: toDescentBar(descentT),
       launchDurationS: ascentBarS,
@@ -2522,7 +2544,7 @@
   );
   // The value the scrubber input + fill render: the master fraction once a
   // launch act exists, else the plain cruise progress (unchanged).
-  let scrubValue = $derived(hasLaunchAct ? masterU : Math.max(0, Math.min(1, arcProgress)));
+  let scrubValue = $derived(bandedBar ? masterU : Math.max(0, Math.min(1, arcProgress)));
   // The marker row on the bar (UXD-042): ascent beats, cruise milestones and stages, descent
   // beats, one row. Positions come from the same clock map the bar scrubs with; ticks closer
   // than 10 px on the measured track collapse into the first. The ascent beats are the flight
@@ -2531,7 +2553,7 @@
   let journeyRow = $derived(
     declutterMarkers(
       journeyMarkers({
-        timeline: hasLaunchAct ? masterTimeline : null,
+        timeline: bandedBar ? masterTimeline : null,
         arcTotalDays,
         ascentBeats: launchSummaryFly
           ? withoutOwnBeats(
@@ -2577,7 +2599,7 @@
       missionEvents,
       (metDays) =>
         eventPct(metDays, {
-          timeline: hasLaunchAct ? masterTimeline : null,
+          timeline: bandedBar ? masterTimeline : null,
           arcTotalDays,
           ...(earthCoast
             ? { coast: { insertDays: coastInsertMetS / 86_400, coastDays: coastDurationDays } }
@@ -2692,6 +2714,10 @@
       // Scrubbing into the tail enters the descent act at the scrubbed EDL time.
       dispatchPhase({ type: 'scrubTo', phase: 'descent' });
       descentT = fromDescentBar(target.descentT);
+    } else if (target.phase === 'arrival') {
+      // Scrubbing into the arrival band enters (or seeks) the planet-centred act.
+      dispatchPhase({ type: 'scrubTo', phase: 'arrival' });
+      arrivalU = target.arrivalU;
     } else if (target.phase === 'coast') {
       // Cruise band of a Tier-1 Earth-orbit flight = the orbit-coast act (the
       // reducer maps the cruise band → coast when earthCoast is set).
@@ -4426,6 +4452,7 @@
       missionName={mission.name}
       {hudHidden}
       bind:u={arrivalU}
+      bind:playing={isPlaying}
       onComplete={() =>
         dispatchPhase({
           type: 'arrivalComplete',
@@ -5487,7 +5514,7 @@
   </div>
 
   <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame. -->
-  {#if !(showLaunch || showCoast || showDescent || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
+  {#if !(showLaunch || showCoast || showDescent || showArrival || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
     <a
       class="fly-source"
       href={localHref('/credits#src-data-catalogues')}
@@ -5504,7 +5531,7 @@
     bind:this={scrubberEl}
     class:cinematic-hidden={inCinematicHeldBeat}
     class:way-home-hidden={wayHome || deploying || coastDocking || wingedActive}
-    class:launch-active={showLaunch || showCoast || showDescent}
+    class:launch-active={showLaunch || showCoast || showDescent || showArrival}
     aria-label={m.fly_scrub_label()}
   >
     <!-- Paused, the chip takes the accent: a stopped film says where to press. -->
@@ -5530,13 +5557,25 @@
       <div class="scrub-visual" aria-hidden="true">
         <div class="scrub-fill" style="width: {scrubValue * 100}%"></div>
       </div>
+      {#if bandedBar && masterTimeline.arrivalScrubberFraction > 0}
+        <!-- The planet-centred arrival act's slice of the bar (RFC-044 step 6, decision 8). -->
+        <div
+          class="arrival-band"
+          class:on={showArrival}
+          data-testid="arrival-band"
+          style="left: {arrivalBandStart * 100}%; width: {masterTimeline.arrivalScrubberFraction *
+            100}%"
+        >
+          <span>{m.fly_fd_marker_arrival()}</span>
+        </div>
+      {/if}
       <input
         type="range"
         min="0"
         max="1"
         step="0.001"
         value={scrubValue}
-        oninput={hasLaunchAct ? onMasterScrub : onScrub}
+        oninput={bandedBar ? onMasterScrub : onScrub}
         onpointerdown={onScrubStart}
         onpointerup={onScrubEnd}
         onpointercancel={onScrubEnd}
@@ -7542,6 +7581,29 @@
     pointer-events: none;
     z-index: 1;
     overflow: hidden;
+  }
+  .arrival-band {
+    position: absolute;
+    top: 50%;
+    height: 6px;
+    margin-top: -3px;
+    z-index: 1;
+    pointer-events: none;
+    border-left: 1px solid rgba(255, 190, 74, 0.6);
+    background: rgba(255, 190, 74, 0.14);
+  }
+  .arrival-band.on {
+    background: rgba(255, 190, 74, 0.3);
+  }
+  .arrival-band span {
+    position: absolute;
+    left: 4px;
+    bottom: 9px;
+    font-size: var(--size-label);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffcf8a;
+    white-space: nowrap;
   }
   .scrub-fill {
     height: 100%;

@@ -54,3 +54,16 @@ test('the act ends on the first orbit, still in the planet frame', async ({ page
   );
   await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('10.8');
 });
+
+test('the bar carries an ARRIVAL band: scrubbing into it seeks the act, out of it leaves', async ({
+  page,
+}) => {
+  await flyIntoArrival(page);
+  await expect(page.locator('[data-testid="arrival-band"]')).toBeVisible();
+  const bar = await page.locator('input.scrub').boundingBox();
+  if (!bar) throw new Error('no scrubber');
+  await page.mouse.click(bar.x + bar.width * 0.4, bar.y + bar.height / 2);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveCount(0);
+  await page.mouse.click(bar.x + bar.width * 0.9, bar.y + bar.height / 2);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveAttribute('data-shot', 'close');
+});

@@ -255,3 +255,40 @@ describe('cruise band in log time (an L2 cruise, W14)', () => {
     );
   });
 });
+
+// RFC-044 step 6: the arrival act's band, between the cruise and the descent.
+describe('the arrival band', () => {
+  const tl = makeTimeline(540, 292, 0.15, 0, 0, undefined, { arrivalScrubberFraction: 0.2 });
+
+  it('sits after the cruise: the cruise ends at 0.8, the arrival runs to the end', () => {
+    expect(scrubberToPoint(0.5, tl).phase).toBe('cruise');
+    expect(scrubberToPoint(0.79, tl).phase).toBe('cruise');
+    const p = scrubberToPoint(0.9, tl);
+    expect(p.phase).toBe('arrival');
+    expect(p.arrivalU).toBeCloseTo(0.5, 9);
+    expect(p.cruiseMetDays).toBe(292);
+  });
+
+  it('maps back: arrival progress to the bar and the cruise end to the seam', () => {
+    expect(
+      pointToScrubber({ phase: 'arrival', ascentT: 540, cruiseMetDays: 292, arrivalU: 0.25 }, tl),
+    ).toBeCloseTo(0.85, 9);
+    expect(pointToScrubber({ phase: 'cruise', ascentT: 540, cruiseMetDays: 292 }, tl)).toBeCloseTo(
+      0.8,
+      9,
+    );
+  });
+
+  it('with a descent after it: ascent, cruise, arrival, descent in order', () => {
+    const t = makeTimeline(540, 292, 0.15, 400, 0.2, undefined, { arrivalScrubberFraction: 0.15 });
+    expect(scrubberToPoint(0.7, t).phase).toBe('arrival');
+    expect(scrubberToPoint(0.9, t).phase).toBe('descent');
+  });
+
+  it('a flight with no launch act has no ascent slice: the bar starts in the cruise', () => {
+    const t = makeTimeline(0, 292, 0.15, 0, 0, undefined, { arrivalScrubberFraction: 0.2 });
+    expect(t.ascentScrubberFraction).toBe(0);
+    expect(scrubberToPoint(0, t).phase).toBe('cruise');
+    expect(pointToScrubber({ phase: 'cruise', ascentT: 0, cruiseMetDays: 0 }, t)).toBe(0);
+  });
+});

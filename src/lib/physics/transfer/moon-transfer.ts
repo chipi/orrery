@@ -58,6 +58,9 @@ export interface MoonMissionDv {
   total: number;
   /** Arrival v∞ at the host planet, km/s (diagnostic / honesty checks). */
   vInfHost: number;
+  /** Speed relative to the moon on arrival, km/s: what a flyby passes at, and what an entry
+   *  (Titan) starts from. */
+  vInfMoon: number;
   /** How far the arrival comes in out of the moon's orbital plane, deg (#681). */
   outOfPlaneDeg: number;
   /** False when the heliocentric leg has no feasible Lambert solution. */
@@ -69,6 +72,7 @@ const INFEASIBLE: MoonMissionDv = {
   moi: 0,
   total: DV_FAILED,
   vInfHost: 0,
+  vInfMoon: 0,
   outOfPlaneDeg: 0,
   feasible: false,
 };
@@ -124,5 +128,13 @@ export function interplanetaryMoonDv(
 
   const total = departure + moi;
   if (!isFinite(total)) return INFEASIBLE;
-  return { departure, moi, total, vInfHost, outOfPlaneDeg: arrival.outOfPlaneDeg, feasible: true };
+  return {
+    departure,
+    moi,
+    total,
+    vInfHost,
+    vInfMoon,
+    outOfPlaneDeg: arrival.outOfPlaneDeg,
+    feasible: true,
+  };
 }

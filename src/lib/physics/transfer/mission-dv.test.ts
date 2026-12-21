@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import {
   captureBurn,
   departureBurn,
+  ENTRY_CEILING_KMS,
   descentFromCircular,
   missionDv,
   missionDvAll,
@@ -92,5 +93,32 @@ describe('what a mission burns (RFC-044)', () => {
     expect(Object.keys(all).sort()).toEqual(['FLYBY', 'ORBIT']);
     expect(missionDv('jupiter', 'LANDING', 1092, 1100).feasible).toBe(false);
     expect(all.ORBIT!.vInfDep).toBe(all.FLYBY!.vInfDep);
+  });
+
+  it('a landing entering faster than any flown entry is no landing (Pathfinder, Pioneer Venus, Huygens)', () => {
+    // Mars, 2026: a fast Type I arrival enters far above Pathfinder's 7.264 km/s.
+    let refused = 0;
+    let flown = 0;
+    for (let tof = 80; tof <= 520; tof += 20) {
+      const m = missionDv('mars', 'LANDING', 303, tof);
+      if (m.limit === 'entry-speed') {
+        refused++;
+        expect(m.feasible).toBe(false);
+        expect(m.entrySpeed!).toBeGreaterThan(ENTRY_CEILING_KMS.mars);
+      } else if (m.feasible) {
+        flown++;
+        expect(m.entrySpeed!).toBeLessThanOrEqual(ENTRY_CEILING_KMS.mars);
+      }
+    }
+    expect(refused).toBeGreaterThan(0);
+    expect(flown).toBeGreaterThan(0);
+    // The flyby and the orbit at the same dates stay.
+    expect(missionDv('mars', 'ORBIT', 303, 100).feasible).toBe(true);
+  });
+
+  it('a moon trip carries the speed at the moon; Titan’s landing has an entry speed', () => {
+    const ti = missionDvAll('titan', 921, 2133);
+    expect(ti.FLYBY!.vInfArr).toBeGreaterThan(0);
+    expect(ti.LANDING!.entrySpeed).toBeDefined();
   });
 });

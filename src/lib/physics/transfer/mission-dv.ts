@@ -10,7 +10,8 @@
  *   rendezvous — at a small body, matching its speed: the arrival v∞;
  *   moon insertion — at a planet's moon, the best 3D approach into a 100 km orbit (#681);
  *   descent   — from that orbit to an airless surface (a Hohmann fall, then the touchdown speed);
- *   entry-landing — Venus, Mars and Titan: the atmosphere brakes, the lander pays only its last part.
+ *   entry-landing — Venus, Mars and Titan: the atmosphere brakes, the lander pays only its last part;
+ *               an entry faster than any flown there is no landing (`limit`).
  *
  * A flyby burns nothing at the destination. The transfer is the one 3D Lambert solver (ADR-108).
  */
@@ -64,6 +65,8 @@ export interface MissionDv {
   outOfPlaneDeg?: number;
   /** A landing through an atmosphere: the speed at its edge, km/s (it sizes the heat shield). */
   entrySpeed?: number;
+  /** Why a transfer that exists is still no mission: the entry is faster than any flown. */
+  limit?: 'entry-speed';
 }
 
 const INFEASIBLE: MissionDv = {
@@ -81,8 +84,34 @@ const INFEASIBLE: MissionDv = {
  *  Desai, NTRS 20080034655) — no primary figure was found. Venus and Titan: none (Venera, Vega and
  *  Huygens landed on drag, parachutes and a crush ring or a parachute alone). */
 export const ENTRY_LANDING_KMS: Record<string, number> = { mars: 0.3, venus: 0, titan: 0 };
-/** Entry interface altitude (km) for the entry-speed readout. */
-const ENTRY_ALTITUDE_KM: Record<string, number> = { mars: 125, venus: 200, titan: 1270 };
+/** The fastest atmospheric entry flown at each body (km/s, inertial, at its entry interface): a
+ *  landing that would arrive faster has no flown heat shield and is no landing (RFC-044 Q18).
+ *  Mars: Pathfinder 7.264 km/s at radius 3522.2 km (Braun et al., AIAA 97-3663, NTRS 19980030782).
+ *  Venus: the Pioneer Venus probes, 11.54 km/s at 200 km (NASA NSSDC). Titan: Huygens, about
+ *  6 km/s at the 1270 km interface (ESA, Huygens descent timeline). */
+export const ENTRY_CEILING_KMS: Record<string, number> = { mars: 7.264, venus: 11.54, titan: 6 };
+/** Entry interface radius (km), where each ceiling was measured. */
+const ENTRY_RADIUS_KM: Record<string, number> = {
+  mars: 3522.2,
+  venus: 6051.8 + 200,
+  titan: 2574.7 + 1270,
+};
+
+/** An entry-landing: departure plus the propulsive part, if the entry is no faster than flown. */
+function entryLanding(
+  body: string,
+  dep: Burn,
+  vInf: number,
+  mu: number,
+  leg: Partial<MissionDv>,
+): MissionDv {
+  const entrySpeed = Math.sqrt(vInf * vInf + (2 * mu) / ENTRY_RADIUS_KM[body]);
+  const m = done([dep, { kind: 'entry-landing', dv: ENTRY_LANDING_KMS[body] }], {
+    ...leg,
+    entrySpeed,
+  });
+  return entrySpeed > ENTRY_CEILING_KMS[body] ? { ...m, feasible: false, limit: 'entry-speed' } : m;
+}
 
 /** Departure burn from the parking orbit for a hyperbolic excess `vInf` (km/s). */
 export function departureBurn(vInf: number): number {
@@ -185,13 +214,8 @@ export function missionDvAll(
     : INFEASIBLE;
   if (GAS_GIANTS.has(dest)) return out;
   if (!v) out.LANDING = INFEASIBLE;
-  else if (dest in ENTRY_LANDING_KMS) {
-    const rEntry = R + ENTRY_ALTITUDE_KM[dest];
-    out.LANDING = done([dep(v), { kind: 'entry-landing', dv: ENTRY_LANDING_KMS[dest] }], {
-      ...legOf(v),
-      entrySpeed: Math.sqrt(v.arr * v.arr + (2 * mu) / rEntry),
-    });
-  } else
+  else if (dest in ENTRY_LANDING_KMS) out.LANDING = entryLanding(dest, dep(v), v.arr, mu, legOf(v));
+  else
     out.LANDING = done(
       [
         dep(v),
@@ -240,14 +264,14 @@ function planetMoon(
   const leg = {
     c3: t.departure * t.departure,
     vInfDep: t.departure,
-    vInfArr: t.vInfHost,
+    vInfArr: t.vInfMoon,
     outOfPlaneDeg: t.outOfPlaneDeg,
   };
   const dep: Burn = { kind: 'departure', dv: departureBurn(t.departure) };
   const moi: Burn = { kind: 'moon-insertion', dv: t.moi };
   const landing =
     moon.id in ENTRY_LANDING_KMS
-      ? done([dep, { kind: 'entry-landing', dv: ENTRY_LANDING_KMS[moon.id] }], leg)
+      ? entryLanding(moon.id, dep, t.vInfMoon, moon.muMoon, leg)
       : done(
           [
             dep,

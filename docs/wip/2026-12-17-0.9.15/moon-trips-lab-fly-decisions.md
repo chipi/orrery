@@ -93,6 +93,16 @@ ring around the host in the 2D view); nothing shows the moon leg.
     from older issues). Starship, Long March 5, H3, Proton-M, PSLV-XL and LVM3 publish no escape
     performance found: they stay in /fleet, and /plan says so.
 
+18. **A landing entering faster than any flown entry is no landing (A)** — raised by the advisor's
+    review of steps 1–2 (2026-12-21): priced as departure + a fixed figure, the Mars Landing chart
+    was the Flyby chart + 0.3, and 89 % of its cells (9,941 of 11,200) entered faster than 7.3 km/s.
+    Ceilings, inertial at the entry interface: Mars 7.264 km/s (Pathfinder, Braun et al., AIAA
+    97-3663, NTRS 19980030782), Venus 11.54 (the Pioneer Venus probes, NASA NSSDC), Titan ~6 (Huygens,
+    ESA). After the re-bake: Mars 1,234 landable cells, Venus 1,068, Titan 4,756; cheapest unchanged
+    (3.92, 3.55, 7.34). The cells beyond show as no-transfer; how /plan names the reason (too fast
+    to land) is for the design round. Not chosen: B (keep the cells, show the ceiling in the readout),
+    C (price a braking burn).
+
 ## Research (2026-12-21, session scratch `arrivals/`)
 
 - **Rockets:** `delta_v_capability_km_s` has one definition (`rocket.schema.json:48`) and no source

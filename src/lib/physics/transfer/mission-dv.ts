@@ -293,14 +293,13 @@ function planetMoon(
   const host = DESTINATIONS[moon.host as DestinationId];
   const t = interplanetaryMoonDv(depDay, depDay + tofDays, tofDays / 365.25, host, moon);
   if (!t.feasible) return { ORBIT: INFEASIBLE, LANDING: INFEASIBLE, FLYBY: INFEASIBLE };
-  // `departure` here is the departure v∞ (ADR-086's leg 1).
   const leg = {
-    c3: t.departure * t.departure,
-    vInfDep: t.departure,
+    c3: t.vInfDep * t.vInfDep,
+    vInfDep: t.vInfDep,
     vInfArr: t.vInfMoon,
     outOfPlaneDeg: t.outOfPlaneDeg,
   };
-  const dep: Burn = { kind: 'departure', dv: departureBurn(t.departure) };
+  const dep: Burn = { kind: 'departure', dv: departureBurn(t.vInfDep) };
   if (lowOrbitRadiusKm(moon) > hillRadiusKm(moon)) {
     // Phobos and Deimos hold nothing 100 km up (their Hill spheres are ~17 and ~21 km): arriving
     // is matching their speed, as at a small body.

@@ -265,12 +265,12 @@
   let payloadMass = $derived(typedMass ?? defaultMass?.kg ?? null);
   $effect(() => {
     const p = defaultPayload(destinationId, missionType);
-    const locale = localeFromPage(page);
+    // The locale without reading the page (this effect would re-run on every URL write).
+    const locale = untrack(() => localeFromPage(page));
     let alive = true;
-    if (!p) {
-      defaultMass = null;
-      return;
-    }
+    // Never pick a rocket on the previous destination's mass while this one loads.
+    defaultMass = null;
+    if (!p) return;
     void getMission(p.missionId, p.missionDest, locale)
       .then((mi) => {
         if (!alive) return;
@@ -316,6 +316,7 @@
   $effect(() => {
     const c3 = pickedLeg?.feasible ? pickedLeg.c3 : null;
     const mass = payloadMass;
+    void chosenKey;
     if (c3 == null || !mass) return;
     untrack(() => {
       const picked = chosenKey ? ESCAPE_CURVES.find((c) => c.key === chosenKey) : null;
@@ -1204,8 +1205,6 @@
     },
   };
   let story = $derived(STORIES[destinationId] ?? null);
-  /** Orbit and Landing are one rendezvous here: the readout says why (round 2, decision 5). */
-  const SAME_BURNS = new Set(['bennu', 'phobos', 'deimos']);
 
   /** URL-encode a dep/tof day value. The geocentric Moon grid's rows are ~0.1 d
    *  apart on the [3, 14] d band, so integer rounding would snap a selected
@@ -1884,7 +1883,7 @@
               destId={destinationId}
               destName={destinationLabel(destinationId)}
               {locale}
-              sameBurns={SAME_BURNS.has(destinationId) && missionType !== 'FLYBY'}
+              sameBurns={pickedLeg.burns.some((b) => b.kind === 'rendezvous')}
             />
           {/if}
 

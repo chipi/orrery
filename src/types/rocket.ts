@@ -15,7 +15,6 @@ export interface Rocket {
   payload_to_leo_kg: number;
   payload_to_mars_kg: number;
   payload_to_mars_definition: PayloadDefinition;
-  delta_v_capability_km_s: number;
   isp_s: number;
   data_quality: DataQuality;
   credit: string;

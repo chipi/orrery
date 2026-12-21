@@ -432,7 +432,7 @@ describe('getRockets', () => {
     const falcon = list.find((r) => r.id === 'falcon-heavy');
     expect(falcon).toBeDefined();
     // Base data
-    expect(falcon!.delta_v_capability_km_s).toBeCloseTo(9.4, 2);
+    expect(falcon!.payload_to_leo_kg).toBeGreaterThan(0);
     expect(falcon!.agency).toBe('SpaceX');
     // Overlay-merged fields
     expect(falcon!.name).toBe('Falcon Heavy');

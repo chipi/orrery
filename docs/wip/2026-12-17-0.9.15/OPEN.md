@@ -38,10 +38,13 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 - Step 1 (kernel `missionDv`) done; step 2 data done (one grid per type, span +6). /plan still
   offers Landing/Flyby only, the rocket check still reads `delta_v_capability_km_s`, and the
   explainer calls the colour "launch Δv": the design round (step 3) settles them.
+- The rocket's Mars payload on /fleet (`payload_to_mars_kg`) differs from /plan's curves for six
+  rockets (e.g. Long March 3B 1,400 vs 2,600 at C3 10): waiting on the operator (derive from the
+  curve at a stated C3, or label as the maker's quote).
 - Second versions left (advisor 2026-12-21): four lists of which bodies are giants or planets
   (`GAS_GIANTS` mission-dv.ts, `PLANETS` plan/chart.ts, `FLYBY_ONLY` /plan page,
   `HELIO_FLYBY_DESTINATIONS` fly/trajectory-type.ts) — the /plan and /fly ones go with their
-  design rounds; `delta_v_capability_km_s` also feeds `lab/ConnRocketStats.svelte`; the moons' µ
+  design rounds; the moons' µ
   and radii are "fact sheets", not NAIF; `payload_to_mars_kg` becomes a second rocket number when
   the curves land.
 - Europa Clipper's launch mass is 6,065 kg across the repo (mission, fleet, launch profile, 13
@@ -64,9 +67,6 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 
 ## Watch
 
-- `moon-transfer.test.ts`: the Galilean-gradient and every-moon tests run near the 5 s default
-  (they timed out while the machine also ran e2e and a build, 2026-12-21; 19/19 when idle). A slow
-  CI runner may time them out: make them cheaper (fewer cells) rather than raising the timeout.
 - Dev-server e2e failures that pass alone were Vite re-optimising deps mid-run ("Failed to fetch
   dynamically imported module", a 500 page); on the production build the /plan specs pass (desktop
   47, mobile 48).

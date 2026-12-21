@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { interplanetaryMoonDv } from './moon-transfer';
+import { missionDv } from './mission-dv';
 import { MOONS, moonOrbitRadiusKm, type MoonParams } from './moon-transfer.constants';
 import { DESTINATIONS } from '$lib/physics/transfer/lambert-grid.constants';
 
@@ -37,12 +38,12 @@ function minTotal(m: MoonParams) {
   return minTotalMemo.get(m.id)!;
 }
 
-/** Min-total cell over the host's dep/tof grid (the one the porkchop shades cheapest). */
+/** The cheapest Orbit cell over a coarse lattice of the host's dep/tof grid, priced by the one
+ *  mission formula (`missionDv`, RFC-044), with the moon leg's own numbers at that cell. 13 × 13
+ *  cells: the moon leg costs ~1 ms a cell, and a loaded CI runner must stay under the 5 s default. */
 function minTotalOf(m: MoonParams) {
   const host = DESTINATIONS[m.host as keyof typeof DESTINATIONS];
-  // Host TOF bands mirror the precompute DestinationSpec ranges. Beyond a host's
-  // Hohmann TOF the heliocentric leg (low-branch only, like the existing planet
-  // grids) is infeasible, so the feasible band is the fast side of each range.
+  // Host TOF bands mirror the precompute DestinationSpec ranges.
   const [tofStart, tofEnd] =
     m.host === 'mars'
       ? [80, 520]
@@ -51,14 +52,16 @@ function minTotalOf(m: MoonParams) {
         : m.host === 'saturn'
           ? [800, 3000]
           : [10000, 20000]; // neptune
-  let best = { total: Infinity, departure: 0, moi: 0, vInfHost: 0, outOfPlaneDeg: 0 };
-  for (let dep = 0; dep <= 365; dep += 15) {
-    for (let tofDays = tofStart; tofDays <= tofEnd; tofDays += (tofEnd - tofStart) / 25) {
-      const r = interplanetaryMoonDv(dep, dep + tofDays, tofDays / 365.25, host, m);
-      if (r.feasible && r.total < best.total) best = r;
+  let best = { total: Infinity, dep: 0, tof: 0 };
+  for (let dep = 0; dep <= 360; dep += 30) {
+    for (let k = 0; k <= 12; k++) {
+      const tof = tofStart + (k / 12) * (tofEnd - tofStart);
+      const r = missionDv(m.id as never, 'ORBIT', dep, tof);
+      if (r.feasible && r.total < best.total) best = { total: r.total, dep, tof };
     }
   }
-  return best;
+  const leg = interplanetaryMoonDv(best.dep, best.dep + best.tof, best.tof / 365.25, host, m);
+  return { ...leg, total: best.total };
 }
 
 describe('moonOrbitRadiusKm — Kepler derivation matches JPL (≤0.1%)', () => {
@@ -72,12 +75,12 @@ describe('moonOrbitRadiusKm — Kepler derivation matches JPL (≤0.1%)', () => 
 });
 
 describe('interplanetaryMoonDv — honesty bar (ADR-086)', () => {
-  it('Europa direct capture is expensive but physical (~12–16 km/s total)', () => {
-    // Direct Europa EOI is ~5 km/s on top of the Jupiter departure — the honest
-    // upper bound that makes real missions use gravity-assist tours instead.
+  it('Europa direct capture is expensive but physical (~11–15 km/s of burns)', () => {
+    // Direct Europa EOI is ~5 km/s on top of the departure burn (the chart's 11.79 at its
+    // cheapest) — the honest upper bound that makes real missions use gravity-assist tours.
     const best = minTotal(moon('europa'));
-    expect(best.total).toBeGreaterThan(12);
-    expect(best.total).toBeLessThan(16);
+    expect(best.total).toBeGreaterThan(11);
+    expect(best.total).toBeLessThan(15);
     expect(best.moi).toBeGreaterThan(4); // EOI in the brutal 4–6 km/s band
     expect(best.moi).toBeLessThan(7);
   });
@@ -105,11 +108,11 @@ describe('interplanetaryMoonDv — honesty bar (ADR-086)', () => {
     expect(phobos).toBeGreaterThan(3); // still a real Mars-transfer + rendezvous
   });
 
-  it('every moon yields a feasible minimum cell with a positive departure + MOI split', () => {
+  it('every moon yields a feasible minimum cell with a positive departure v∞ and MOI', () => {
     for (const m of MOONS) {
       const best = minTotal(m);
       expect(best.total, `${m.id} feasible`).toBeLessThan(Infinity);
-      expect(best.departure, `${m.id} departure > 0`).toBeGreaterThan(0);
+      expect(best.vInfDep, `${m.id} departure v∞ > 0`).toBeGreaterThan(0);
       expect(best.moi, `${m.id} MOI ≥ 0`).toBeGreaterThanOrEqual(0);
     }
   });

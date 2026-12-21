@@ -1,12 +1,11 @@
 /**
- * Earth→(planetary moon) multi-leg transfer ∆v (ADR-086). A mission to a moon
- * of a giant planet (or Mars) is a patched-conic chain, and this returns the
- * two impulses the /plan porkchop shades a cell by:
+ * Earth→(planetary moon) multi-leg transfer (ADR-086). A mission to a moon of a giant planet (or
+ * Mars) is a patched-conic chain; this returns its two legs, and `missionDv` (mission-dv.ts,
+ * RFC-044) prices them (the departure burn from the parking orbit, then the moon's burns):
  *
- *   • **departure** — the heliocentric Earth→host-planet transfer's departure
- *     ∆v (µ_Sun), identical to the existing interplanetary porkchop's departure
- *     term. The spacecraft is NOT captured at the host — its hyperbolic arrival
- *     v∞ is carried straight into the moon leg (no separate host-capture burn).
+ *   • **vInfDep** — the heliocentric Earth→host transfer's departure v∞ (µ_Sun). The spacecraft is
+ *     NOT captured at the host — its hyperbolic arrival v∞ is carried straight into the moon leg
+ *     (no separate host-capture burn).
  *   • **moi** — the moon-orbit insertion. Fall down the host's gravity well from
  *     the interplanetary arrival v∞ to the moon's orbital radius, meet the moon on
  *     the best 3D approach (#681: the arrival v∞'s direction against the moon's
@@ -24,7 +23,6 @@ import { lambert } from '$lib/physics/transfer/lambert';
 import { bestMoonArrival } from '$lib/physics/transfer/moon-arrival';
 import { moonOrbitPole } from '$lib/physics/ephemeris/moon-planes';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
-import { DV_FAILED } from '$lib/physics/transfer/lambert-grid';
 import { bodyHelio, bodyHelioVel } from '$lib/physics/transfer/helio-state';
 import {
   EARTH_ORBIT,
@@ -50,12 +48,10 @@ export interface HostElements {
 }
 
 export interface MoonMissionDv {
-  /** Heliocentric Earth→host departure ∆v, km/s. */
-  departure: number;
+  /** Heliocentric Earth→host departure v∞, km/s (the departure burn is mission-dv.ts's). */
+  vInfDep: number;
   /** Moon-orbit insertion ∆v, km/s. */
   moi: number;
-  /** departure + moi — the value the porkchop cell is shaded by, km/s. */
-  total: number;
   /** Arrival v∞ at the host planet, km/s (diagnostic / honesty checks). */
   vInfHost: number;
   /** Speed relative to the moon on arrival, km/s: what a flyby passes at, and what an entry
@@ -68,9 +64,8 @@ export interface MoonMissionDv {
 }
 
 const INFEASIBLE: MoonMissionDv = {
-  departure: DV_FAILED,
+  vInfDep: 0,
   moi: 0,
-  total: DV_FAILED,
   vInfHost: 0,
   vInfMoon: 0,
   outOfPlaneDeg: 0,
@@ -102,8 +97,7 @@ export function interplanetaryMoonDv(
   // well-drop below; "the planet moves tangentially" misses an eccentric host's radial motion.
   const vE = bodyHelioVel(t1, EARTH_ORBIT);
   const vH = bodyHelioVel(t2, host);
-  const departure =
-    Math.hypot(sol.v1.x - vE.x, sol.v1.y - vE.y, sol.v1.z - vE.z) * AU_PER_YR_TO_KMS;
+  const vInfDep = Math.hypot(sol.v1.x - vE.x, sol.v1.y - vE.y, sol.v1.z - vE.z) * AU_PER_YR_TO_KMS;
   const vInfVec = {
     x: (sol.v2.x - vH.x) * AU_PER_YR_TO_KMS,
     y: (sol.v2.y - vH.y) * AU_PER_YR_TO_KMS,
@@ -126,12 +120,10 @@ export function interplanetaryMoonDv(
   const moi =
     Math.sqrt(vInfMoon * vInfMoon + (2 * moon.muMoon) / rLo) - Math.sqrt(moon.muMoon / rLo);
 
-  const total = departure + moi;
-  if (!isFinite(total)) return INFEASIBLE;
+  if (!isFinite(vInfDep + moi)) return INFEASIBLE;
   return {
-    departure,
+    vInfDep,
     moi,
-    total,
     vInfHost,
     vInfMoon,
     outOfPlaneDeg: arrival.outOfPlaneDeg,

@@ -163,32 +163,61 @@
     <div class="rows" role="radiogroup" aria-label={m.plan_rocket_title()}>
       {#each listed as r (r.curve.key)}
         {@const can = r.verdict === 'can'}
-        <label
-          class="row"
-          class:chosen={chosen === r.curve.key}
-          class:dim={!can}
-          data-rocket={r.curve.key}
-        >
-          {#if can}
-            <input
-              type="radio"
-              name="plan-rocket"
-              checked={chosen === r.curve.key}
-              onchange={() => onchoose(r.curve.key)}
-            />
-          {:else}
-            <span class="radio-gap" aria-hidden="true"></span>
-          {/if}
-          <span class="row-name">{r.curve.label}</span>
-          <span class="row-kg"
-            >{kg(r)}{#if times(r)}<span class="row-x">{` · ${times(r)}`}</span>{/if}</span
+        {#if can}
+          <label
+            class="row"
+            class:chosen={chosen === r.curve.key}
+            class:dim={!can}
+            data-rocket={r.curve.key}
           >
-          <span class="row-mark {r.verdict}" aria-hidden="true"
-            >{r.verdict === 'can' ? '✓' : r.verdict === 'cannot' ? '✗' : '–'}</span
+            {#if can}
+              <input
+                type="radio"
+                name="plan-rocket"
+                checked={chosen === r.curve.key}
+                onchange={() => onchoose(r.curve.key)}
+              />
+            {:else}
+              <span class="radio-gap" aria-hidden="true"></span>
+            {/if}
+            <span class="row-name">{r.curve.label}</span>
+            <span class="row-kg"
+              >{kg(r)}{#if times(r)}<span class="row-x">{` · ${times(r)}`}</span>{/if}</span
+            >
+            <span class="row-mark {r.verdict}" aria-hidden="true"
+              >{r.verdict === 'can' ? '✓' : r.verdict === 'cannot' ? '✗' : '–'}</span
+            >
+            <span class="sr-only">{verdictText(r.verdict)}</span>
+            {#if second(r)}<span class="row-second">{second(r)}</span>{/if}
+          </label>
+        {:else}
+          <div
+            class="row"
+            class:chosen={chosen === r.curve.key}
+            class:dim={!can}
+            data-rocket={r.curve.key}
           >
-          <span class="sr-only">{verdictText(r.verdict)}</span>
-          {#if second(r)}<span class="row-second">{second(r)}</span>{/if}
-        </label>
+            {#if can}
+              <input
+                type="radio"
+                name="plan-rocket"
+                checked={chosen === r.curve.key}
+                onchange={() => onchoose(r.curve.key)}
+              />
+            {:else}
+              <span class="radio-gap" aria-hidden="true"></span>
+            {/if}
+            <span class="row-name">{r.curve.label}</span>
+            <span class="row-kg"
+              >{kg(r)}{#if times(r)}<span class="row-x">{` · ${times(r)}`}</span>{/if}</span
+            >
+            <span class="row-mark {r.verdict}" aria-hidden="true"
+              >{r.verdict === 'can' ? '✓' : r.verdict === 'cannot' ? '✗' : '–'}</span
+            >
+            <span class="sr-only">{verdictText(r.verdict)}</span>
+            {#if second(r)}<span class="row-second">{second(r)}</span>{/if}
+          </div>
+        {/if}
       {/each}
       {#if ended.length}
         <button

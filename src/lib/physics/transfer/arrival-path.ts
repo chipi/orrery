@@ -8,7 +8,7 @@
  */
 import type { Vec3 } from '../ephemeris/planets';
 import { propagateConic } from './lambert';
-import { captureBurn } from './mission-dv';
+import { captureBurn } from './capture';
 
 export type ArrivalKind = 'capture' | 'flyby' | 'entry';
 

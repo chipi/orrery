@@ -4,7 +4,9 @@
  * same orbit /plan prices). Step 6a: a /plan Orbit flight to a body captured like a planet (the
  * planets, Ceres, Vesta, Psyche). Flybys, moons, landings and real missions follow (6b–6e).
  */
-import { missionDv, planCaptureOrbit } from '$lib/physics/transfer/mission-dv';
+import { planCaptureOrbit } from '$lib/physics/transfer/capture';
+import { vInfPair } from '$lib/physics/transfer/lambert-grid';
+import { DESTINATIONS } from '$lib/physics/transfer/lambert-grid.constants';
 import {
   EQUATORIAL_RADIUS_KM,
   GM_KM3_S2,
@@ -32,15 +34,18 @@ export function planArrivalSpec(
   targetMoon?: string,
 ): ArrivalSpec | null {
   if (type !== 'ORBIT' || targetMoon || !isArrivalPlanet(dest)) return null;
-  const m = missionDv(dest, 'ORBIT', depDay, tofDays);
-  if (!m.feasible || m.vInfArr == null) return null;
+  // The arrival speed as missionDv takes it (lambert-grid's vInfPair), without loading the whole
+  // mission formula into /fly's first load.
+  const body = DESTINATIONS[dest as keyof typeof DESTINATIONS];
+  const v = body ? vInfPair(depDay, depDay + tofDays, body) : null;
+  if (!v) return null;
   return {
     body: dest,
     radiusKm: EQUATORIAL_RADIUS_KM[dest],
     input: {
       mu: GM_KM3_S2[dest],
       soiKm: sphereOfInfluenceKm(dest),
-      vInf: m.vInfArr,
+      vInf: v.arr,
       kind: 'capture',
       ...planCaptureOrbit(dest),
     },

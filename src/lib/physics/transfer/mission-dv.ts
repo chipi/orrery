@@ -17,6 +17,7 @@
  * A flyby burns nothing at the destination. The transfer is the one 3D Lambert solver (ADR-108).
  */
 import { vInfPair } from './lambert-grid';
+import { captureBurn, planCaptureOrbit } from './capture';
 import {
   DESTINATIONS,
   isMoonMissionDest,
@@ -37,7 +38,6 @@ import {
   EQUATORIAL_RADIUS_KM,
   GM_KM3_S2,
   isArrivalPlanet,
-  sphereOfInfluenceKm,
   type ArrivalPlanet,
 } from './planet-constants';
 
@@ -127,17 +127,7 @@ export function departureBurn(vInf: number): number {
   return Math.sqrt(vInf * vInf + (2 * MU_EARTH) / R_LEO) - Math.sqrt(MU_EARTH / R_LEO);
 }
 
-/** Capture at periapsis `rp` from `vInf` into an ellipse of apoapsis `ra` (km, km/s). */
-export function captureBurn(vInf: number, mu: number, rp: number, ra: number): number {
-  const a = (rp + ra) / 2;
-  return Math.sqrt(vInf * vInf + (2 * mu) / rp) - Math.sqrt(mu * (2 / rp - 1 / a));
-}
-
-/** /plan's capture ellipse at a planet: periapsis 1.1 radii, apoapsis a third of the sphere of
- *  influence (km). */
-export function planCaptureOrbit(id: ArrivalPlanet): { rp: number; ra: number } {
-  return { rp: 1.1 * EQUATORIAL_RADIUS_KM[id], ra: sphereOfInfluenceKm(id) / 3 };
-}
+export { captureBurn, planCaptureOrbit };
 
 /** /plan's capture orbit as a reader sees it: the lowest point above the surface, the farthest from
  *  the centre (km) and the period (days). */

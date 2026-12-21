@@ -39,3 +39,9 @@ question at a time.
    arrival speed, then the rocket check folded into one tappable card (chosen rocket, margin,
    counts) that opens the full table and the mass field; Fly at the bottom. Not chosen: B (the full
    table inline, the sheet scrolling).
+
+7. **Every default mass from a primary, or empty (A)** — before the build, each default is checked
+   against a primary document (press kit, agency fact sheet); one that can't be, or a destination
+   and type no mission flew (Mercury and Venus Landing, Neptune, the moons without their own
+   mission), starts empty with a scale hint, as board G. To check: Cassini 5,712, MMX 4,480,
+   JUICE 6,070 kg. Not chosen: B (the repo's figures, labelled secondary).

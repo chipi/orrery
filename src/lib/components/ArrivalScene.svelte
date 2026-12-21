@@ -121,7 +121,12 @@
   const velPts = $derived(stripSeries(series, durationS, (s) => s.v, vMax));
   const nowIdx = $derived(Math.round(u * 160));
 
-  const orbitRow = $derived(path.ra ? `${fmt(path.rp - R)} × ${fmt(path.ra)} km` : '—');
+  /** A distance in km, compact past a million (16.1M): the dossier column is 250 px wide. */
+  const km = (v: number) =>
+    v >= 1e6
+      ? v.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 })
+      : fmt(v);
+  const orbitRow = $derived(path.ra ? `${km(path.rp - R)} × ${km(path.ra)} km` : '—');
   const dossierRows = $derived<[string, string][]>([
     [m.fly_arrival_row_body(), bodyName],
     [m.fly_arrival_row_vinf(), `${path.vPeriIn ? spec.input.vInf.toFixed(2) : '—'} km/s`],
@@ -172,6 +177,8 @@
     });
     scene = s;
     ar = createAscentRenderer(container, s);
+    // The scene's camera starts at 16:9: fit it to the stage before the first frame.
+    ar.resize();
     const draw = () => {
       s.setState({ t: clock(u) });
       shot = s.shot;
@@ -251,7 +258,7 @@
     </div>
   </div>
 
-  {#if insertion && shot === 'close' && !hudHidden}
+  {#if insertion && shot === 'close'}
     <InsertionCallout
       tag={insertion.tag}
       label={hudLabel(insertion.label)}

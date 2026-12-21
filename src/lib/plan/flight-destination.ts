@@ -4,7 +4,7 @@ import {
   type DestinationId,
   type MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
-import { MOONS } from '$lib/moon-transfer.constants';
+import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
 import { isPlanDestination } from './destinations';
 
 /**

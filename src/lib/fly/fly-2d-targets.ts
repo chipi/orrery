@@ -2,7 +2,7 @@ import type {
   DestinationId,
   MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
-import { MOONS } from '$lib/moon-transfer.constants';
+import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
 
 /**
  * What the 2D canvas draws besides Earth, the origin (G-12a): the active destination; for a

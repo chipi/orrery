@@ -11427,5 +11427,5 @@
       41.2834
     ]
   ],
-  "credit": "Computed at build time via the multi-leg patched-conic model (src/lib/moon-transfer.ts, ADR-086): the Earth→saturn leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg assuming arrival along titan's orbit (#681). Earth→saturn→titan: 0 of 11200 cells have no transfer. ∆v = heliocentric Earth→saturn departure + titan-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate — the honest direct-capture upper bound; real missions use gravity-assist tours to reduce the moon leg."
+  "credit": "Computed at build time via the multi-leg patched-conic model (src/lib/physics/transfer/moon-transfer.ts, ADR-086): the Earth→saturn leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg the best 3D approach to titan, timed to meet it (#681). Earth→saturn→titan: 0 of 11200 cells have no transfer. ∆v = heliocentric Earth→saturn departure + titan-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate, a direct capture; real missions use gravity-assist tours to reduce the moon leg."
 }

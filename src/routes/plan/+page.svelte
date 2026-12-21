@@ -14,8 +14,8 @@
     dayToShortDate,
   } from '$lib/porkchop';
   import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
-  import { interplanetaryMoonDv } from '$lib/moon-transfer';
-  import { MOONS } from '$lib/moon-transfer.constants';
+  import { interplanetaryMoonDv } from '$lib/physics/transfer/moon-transfer';
+  import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
   import { trackFilterChange, trackPlanRun, trackPlanWindowSelect } from '$lib/analytics';
   import { getRockets, getPorkchopGrid } from '$lib/data';
   import { localeFromPage, localHref } from '$lib/locale';

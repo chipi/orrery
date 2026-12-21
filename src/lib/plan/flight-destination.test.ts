@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DESTINATIONS, MOON_MISSION_DEST_IDS } from '$lib/physics/transfer/lambert-grid.constants';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
-import { MOONS } from '$lib/moon-transfer.constants';
+import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
 import { PLAN_DESTINATION_IDS } from './destinations';
 import {
   genericPayloadLine,

@@ -13,27 +13,28 @@
  * "where the moon is" and this table can't silently drift from the renderer.
  * (Spike check: every derived radius matches the JPL value to ≤0.05%.)
  *
- * µ values (km³/s²): host planets + moons, JPL/NASA reference. Moon mean radii
+ * µ values (km³/s²): hosts from the planet table (JPL DE440), moons JPL/NASA reference. Moon mean radii
  * (km): NASA fact sheets. Low-orbit altitude: 100 km above the mean radius.
  */
+import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from './planet-constants';
 
-/** Host-planet gravitational parameters (km³/s²). */
-export const MU_HOST = {
-  mars: 42_828.4,
-  jupiter: 126_686_534,
-  saturn: 37_931_207,
-  neptune: 6_835_100,
-} as const;
+export type HostId = 'mars' | 'jupiter' | 'saturn' | 'neptune';
 
-export type HostId = keyof typeof MU_HOST;
+/** Host-planet gravitational parameters (km³/s²): the planet table (`planet-constants.ts`). */
+export const MU_HOST: Record<HostId, number> = {
+  mars: GM_KM3_S2.mars,
+  jupiter: GM_KM3_S2.jupiter,
+  saturn: GM_KM3_S2.saturn,
+  neptune: GM_KM3_S2.neptune,
+};
 
-/** Host equatorial radii (km), IAU WGCCRE 2015 (Archinal et al. 2018, as in NAIF pck00011): the
- *  lowest periapsis an approach to a moon can use (#681). */
+/** Host equatorial radii (km), the planet table: the lowest periapsis an approach to a moon can use
+ *  (#681). */
 export const R_HOST: Record<HostId, number> = {
-  mars: 3396.19,
-  jupiter: 71_492,
-  saturn: 60_268,
-  neptune: 24_764,
+  mars: EQUATORIAL_RADIUS_KM.mars,
+  jupiter: EQUATORIAL_RADIUS_KM.jupiter,
+  saturn: EQUATORIAL_RADIUS_KM.saturn,
+  neptune: EQUATORIAL_RADIUS_KM.neptune,
 };
 
 export interface MoonParams {

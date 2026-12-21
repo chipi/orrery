@@ -1,0 +1,88 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import {
+  captureBurn,
+  departureBurn,
+  descentFromCircular,
+  missionDv,
+  planCaptureOrbit,
+} from './mission-dv';
+import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
+import { loadHorizonsOrbitsFromDisk } from '../ephemeris/horizons-orbits-disk';
+
+beforeAll(() => loadHorizonsOrbitsFromDisk());
+
+describe('what a mission burns (RFC-044)', () => {
+  it('Juno: the capture burn into its flown first orbit is within 5 % below the flown JOI', () => {
+    // JPL Horizons (-61, centre @599): on 2016-06-20 Juno was 1.189e7 km out at 7.082 km/s, so its
+    // arrival v∞ was 5.371 km/s; its first orbit from Horizons is 75,408 km × 8.095e6 km (53.3 d).
+    // Flown JOI: 541.7 m/s (Horizons record). The impulsive burn omits the 35-minute burn's
+    // gravity loss, so it comes out lower.
+    const dv = captureBurn(5.371, GM_KM3_S2.jupiter, 75_408, 8.095e6) * 1000;
+    expect(dv).toBeLessThan(541.7);
+    expect(dv).toBeGreaterThan(541.7 * 0.95);
+  });
+
+  it('the departure burn from the 200 km parking orbit: escape alone costs 3.2 km/s', () => {
+    expect(departureBurn(0)).toBeCloseTo(3.22, 2);
+    expect(departureBurn(2.9)).toBeGreaterThan(departureBurn(0));
+  });
+
+  it('the spheres of influence come out as published (Mars ~0.58, Jupiter ~48 million km)', () => {
+    expect(sphereOfInfluenceKm('mars') / 1e6).toBeCloseTo(0.58, 1);
+    expect(sphereOfInfluenceKm('jupiter') / 1e6).toBeCloseTo(48.2, 0);
+  });
+
+  it('a flyby pays only the departure; an orbit adds the capture; an airless landing adds a descent', () => {
+    const dep = 300;
+    const tof = 95; // Mercury, inside its chart
+    const fly = missionDv('mercury', 'FLYBY', dep, tof);
+    const orb = missionDv('mercury', 'ORBIT', dep, tof);
+    const land = missionDv('mercury', 'LANDING', dep, tof);
+    expect(fly.burns.map((b) => b.kind)).toEqual(['departure']);
+    expect(orb.burns.map((b) => b.kind)).toEqual(['departure', 'capture']);
+    expect(land.burns.map((b) => b.kind)).toEqual(['departure', 'capture', 'descent']);
+    expect(orb.total).toBeGreaterThan(fly.total);
+    expect(land.total).toBeGreaterThan(orb.total);
+    expect(fly.total).toBeCloseTo(departureBurn(fly.vInfDep!), 9);
+  });
+
+  it('Mars and Venus landings go straight in through the air: departure plus the entry-landing figure', () => {
+    const land = missionDv('mars', 'LANDING', 303, 292);
+    expect(land.burns.map((b) => b.kind)).toEqual(['departure', 'entry-landing']);
+    expect(land.burns[1].dv).toBe(0.3);
+    expect(land.entrySpeed!).toBeGreaterThan(5);
+    expect(land.entrySpeed!).toBeLessThan(6.5); // Phoenix 5.6, MSL 5.9 km/s (Edquist et al. 2010)
+    expect(missionDv('venus', 'LANDING', 300, 150).burns[1]).toEqual({
+      kind: 'entry-landing',
+      dv: 0,
+    });
+  });
+
+  it('a small body: orbiting or landing is a rendezvous at the arrival speed', () => {
+    const r = missionDv('bennu', 'ORBIT', 1050, 280);
+    expect(r.burns.map((b) => b.kind)).toEqual(['departure', 'rendezvous']);
+    expect(r.burns[1].dv).toBeCloseTo(r.vInfArr!, 9);
+  });
+
+  it('a planet’s moon: departure plus the 3D moon insertion; Titan lands on its air', () => {
+    const eu = missionDv('europa', 'ORBIT', 1092, 1100);
+    expect(eu.burns.map((b) => b.kind)).toEqual(['departure', 'moon-insertion']);
+    expect(eu.outOfPlaneDeg).toBeGreaterThanOrEqual(0);
+    const ti = missionDv('titan', 'LANDING', 921, 2133);
+    expect(ti.burns.map((b) => b.kind)).toEqual(['departure', 'entry-landing']);
+  });
+
+  it('the Moon: TLI, LOI into the 100 km orbit, then a descent of about 1.7 km/s', () => {
+    const land = missionDv('moon', 'LANDING', 312, 5);
+    expect(land.burns.map((b) => b.kind)).toEqual(['departure', 'lunar-insertion', 'descent']);
+    expect(land.burns[2].dv).toBeGreaterThan(1.6);
+    expect(land.burns[2].dv).toBeLessThan(1.8);
+    expect(descentFromCircular(4902.8, 1837, 1737)).toBeCloseTo(land.burns[2].dv, 9);
+  });
+
+  it('/plan’s capture ellipse: periapsis 1.1 radii, apoapsis a third of the sphere of influence', () => {
+    const { rp, ra } = planCaptureOrbit('jupiter');
+    expect(rp).toBeCloseTo(1.1 * 71_492, 3);
+    expect(ra).toBeCloseTo(sphereOfInfluenceKm('jupiter') / 3, 3);
+  });
+});

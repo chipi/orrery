@@ -2174,7 +2174,7 @@
       32.6966,
       30.1339,
       27.6372,
-      25.2789,
+      25.2788,
       24.2078,
       23.3177,
       21.4314,
@@ -2781,7 +2781,7 @@
       23.3472,
       26.2283,
       29.4504,
-      32.9227,
+      32.9226,
       36.5836,
       40.3792,
       44.2534,
@@ -4857,7 +4857,7 @@
       18.6039,
       25.1576,
       19.0061,
-      18.3705,
+      18.3704,
       19.7275,
       21.8947,
       24.5548,
@@ -4937,7 +4937,7 @@
       31.6618,
       28.5725,
       25.652,
-      22.9517,
+      22.9516,
       20.5906,
       18.9756,
       23.2939,
@@ -6229,7 +6229,7 @@
       18.4837,
       20.4323,
       22.9501,
-      25.8327,
+      25.8326,
       28.9666,
       32.2793,
       35.7167,
@@ -10600,7 +10600,7 @@
       44.8635,
       48.199,
       51.4639,
-      54.6278,
+      54.6277,
       57.6634,
       59.2834,
       55.5322,
@@ -11427,5 +11427,5 @@
       45.4121
     ]
   ],
-  "credit": "Computed at build time via the multi-leg patched-conic model (src/lib/moon-transfer.ts, ADR-086): the Earth→saturn leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg assuming arrival along enceladus's orbit (#681). Earth→saturn→enceladus: 0 of 11200 cells have no transfer. ∆v = heliocentric Earth→saturn departure + enceladus-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate — the honest direct-capture upper bound; real missions use gravity-assist tours to reduce the moon leg."
+  "credit": "Computed at build time via the multi-leg patched-conic model (src/lib/physics/transfer/moon-transfer.ts, ADR-086): the Earth→saturn leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg the best 3D approach to enceladus, timed to meet it (#681). Earth→saturn→enceladus: 0 of 11200 cells have no transfer. ∆v = heliocentric Earth→saturn departure + enceladus-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate, a direct capture; real missions use gravity-assist tours to reduce the moon leg."
 }

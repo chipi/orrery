@@ -25,8 +25,8 @@ import {
 } from '../src/lib/physics/transfer/lambert-grid.constants';
 import type { MissionType } from '../src/types/porkchop-grid';
 import { geoTransferDv } from '../src/lib/physics/transfer/lambert-geocentric';
-import { interplanetaryMoonDv } from '../src/lib/moon-transfer';
-import { MOONS } from '../src/lib/moon-transfer.constants';
+import { interplanetaryMoonDv } from '../src/lib/physics/transfer/moon-transfer';
+import { MOONS } from '../src/lib/physics/transfer/moon-transfer.constants';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
 
 loadHorizonsOrbitsFromDisk();
@@ -311,7 +311,7 @@ function precomputeMoonMission(moon: (typeof MOONS)[number]): string {
     model: '3d',
     solver: 'izzo',
     grid,
-    credit: `Computed at build time via the multi-leg patched-conic model (src/lib/moon-transfer.ts, ADR-086): the Earth→${moon.host} leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg assuming arrival along ${moon.id}'s orbit (#681). Earth→${moon.host}→${moon.id}: ${failed} of ${cells} cells have no transfer. ∆v = heliocentric Earth→${moon.host} departure + ${moon.id}-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate — the honest direct-capture upper bound; real missions use gravity-assist tours to reduce the moon leg.`,
+    credit: `Computed at build time via the multi-leg patched-conic model (src/lib/physics/transfer/moon-transfer.ts, ADR-086): the Earth→${moon.host} leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg the best 3D approach to ${moon.id}, timed to meet it (#681). Earth→${moon.host}→${moon.id}: ${failed} of ${cells} cells have no transfer. ∆v = heliocentric Earth→${moon.host} departure + ${moon.id}-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate, a direct capture; real missions use gravity-assist tours to reduce the moon leg.`,
   };
   return JSON.stringify(out, null, 2) + '\n';
 }

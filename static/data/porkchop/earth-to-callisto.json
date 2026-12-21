@@ -5205,7 +5205,7 @@
       26.9765,
       24.3127,
       21.7826,
-      19.3934,
+      19.3933,
       17.1912,
       15.3151,
       14.3683,
@@ -5696,7 +5696,7 @@
       15.2694,
       13.6738,
       13.5769,
-      12.5749,
+      12.5748,
       13.5474,
       15.3747,
       17.7617,
@@ -11427,5 +11427,5 @@
       20.2854
     ]
   ],
-  "credit": "Computed at build time via the multi-leg patched-conic model (src/lib/moon-transfer.ts, ADR-086): the Earth→jupiter leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg assuming arrival along callisto's orbit (#681). Earth→jupiter→callisto: 0 of 11200 cells have no transfer. ∆v = heliocentric Earth→jupiter departure + callisto-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate — the honest direct-capture upper bound; real missions use gravity-assist tours to reduce the moon leg."
+  "credit": "Computed at build time via the multi-leg patched-conic model (src/lib/physics/transfer/moon-transfer.ts, ADR-086): the Earth→jupiter leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg the best 3D approach to callisto, timed to meet it (#681). Earth→jupiter→callisto: 0 of 11200 cells have no transfer. ∆v = heliocentric Earth→jupiter departure + callisto-orbit insertion (arrival v∞ carried down the host well, µ_host then µ_moon; moon radius from its sidereal period via Kepler). Two-body teaching estimate, a direct capture; real missions use gravity-assist tours to reduce the moon leg."
 }

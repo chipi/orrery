@@ -17,6 +17,7 @@ const base: FlightPhaseInputs = {
   launchAvailable: true,
   earthCoast: false,
   descentAvailable: true,
+  arrivalAvailable: false,
   descentBody: null,
   deepLink: { launch: false, descent: false, missionMatches: false },
 };
@@ -152,6 +153,7 @@ describe('deriveFlightPhaseState — the read-only view', () => {
       descent: 'showDescent',
       recovery: 'showRecovery',
       cruise: 'showCruise',
+      arrival: 'showArrival',
     };
     for (const act of Object.keys(map) as FlyAct[]) {
       const s = deriveFlightPhaseState(act, inputs());
@@ -162,6 +164,7 @@ describe('deriveFlightPhaseState — the read-only view', () => {
         s.showDescent,
         s.showRecovery,
         s.showCruise,
+        s.showArrival,
       ];
       expect(flags.filter(Boolean).length).toBe(1);
       expect(s[map[act]]).toBe(true);
@@ -216,5 +219,51 @@ describe('createFlightPhaseController — the full flight of an earth-orbit caps
     expect(c.state.viewMode).toBe('heliocentric');
     c.setInputs(inputs({ isMoonMission: true }));
     expect(c.state.viewMode).toBe('cislunar');
+  });
+});
+
+// RFC-044 step 6: the planet-centred arrival act, between the cruise and the descent.
+describe('reduceFlyAct — the arrival act', () => {
+  it('startArrival → arrival from the cruise when the flight has an arrival', () => {
+    expect(
+      reduceFlyAct('cruise', inputs({ arrivalAvailable: true }), { type: 'startArrival' }),
+    ).toBe('arrival');
+  });
+
+  it('startArrival is a no-op without one (a real mission not yet covered)', () => {
+    expect(
+      reduceFlyAct('cruise', inputs({ arrivalAvailable: false }), { type: 'startArrival' }),
+    ).toBe('cruise');
+  });
+
+  it('arrivalComplete hands a lander to the descent act', () => {
+    expect(
+      reduceFlyAct('arrival', inputs({ arrivalAvailable: true, descentAvailable: true }), {
+        type: 'arrivalComplete',
+        landing: true,
+      }),
+    ).toBe('descent');
+  });
+
+  it('arrivalComplete keeps an orbiter or a flyby on the act (its closing frame)', () => {
+    expect(
+      reduceFlyAct('arrival', inputs({ arrivalAvailable: true }), {
+        type: 'arrivalComplete',
+        landing: false,
+      }),
+    ).toBe('arrival');
+  });
+
+  it('a scrub into the arrival band shows the act; its state flags and segment follow', () => {
+    expect(
+      reduceFlyAct('cruise', inputs({ arrivalAvailable: true }), {
+        type: 'scrubTo',
+        phase: 'arrival',
+      }),
+    ).toBe('arrival');
+    const s = deriveFlightPhaseState('arrival', inputs({ arrivalAvailable: true }));
+    expect(s.showArrival).toBe(true);
+    expect(s.showCruise).toBe(false);
+    expect(s.segment).toBe('cruise');
   });
 });

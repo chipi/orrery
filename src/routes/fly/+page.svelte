@@ -448,6 +448,7 @@
         launchAvailable,
         earthCoast: !!earthCoast,
         descentAvailable: descentProfile != null || wingedProfile != null,
+        arrivalAvailable: false,
         // The controller only distinguishes earth (→ recovery card) from the
         // surface-route bodies (page does the goto); collapse anything wider
         // (e.g. a gas-giant descentProfile.body) to null.

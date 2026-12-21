@@ -7,7 +7,7 @@ import {
   type Vec2,
   lambertArc,
 } from '$lib/physics/transfer/mission-arc';
-import { planArrivalSpec, type ArrivalSpec } from '$lib/fly/arrival-spec';
+import { planArrivalEvents, planArrivalSpec, type ArrivalSpec } from '$lib/fly/arrival-spec';
 import {
   type DestinationId,
   type MoonMissionDestId,
@@ -930,7 +930,9 @@ export function computePlanApply(
   extras: PlanFlightExtras = {},
 ): PlanApplyResult {
   const isFlyby = type === 'FLYBY';
-  const flybyOffset = isFlyby ? tofDays : Math.floor(tofDays * FLYBY_OFFSET_FRACTION);
+  // A flight with an arrival act knows its real arrival: the cruise arc runs to it (RFC-044 step 6).
+  const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon);
+  const flybyOffset = isFlyby || arrival ? tofDays : Math.floor(tofDays * FLYBY_OFFSET_FRACTION);
   const arrOffset = isFlyby ? tofDays * 2 : tofDays;
   const timeline: MissionTimeline = {
     dep_day: depDay,
@@ -939,7 +941,6 @@ export function computePlanApply(
   };
   const arcs = buildArcs(timeline, isFlyby, dest);
   const destLabel = dest.charAt(0).toUpperCase() + dest.slice(1);
-  const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon);
   return {
     timeline,
     isFreeReturn: isFlyby,
@@ -967,7 +968,7 @@ export function computePlanApply(
       timeline,
       isFromData: true,
     },
-    missionEvents: [],
+    missionEvents: arrival ? planArrivalEvents(arrival, tofDays) : [],
     appliedId: `plan-${extras.targetMoon ?? dest}-${type}`,
   };
 }

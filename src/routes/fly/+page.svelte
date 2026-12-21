@@ -213,6 +213,7 @@
   import * as m from '$lib/paraglide/messages';
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
+  import { arrivalPath } from '$lib/physics/transfer/arrival-path';
   import Chip from '$lib/components/Chip.svelte';
   import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
@@ -1296,6 +1297,13 @@
   };
   const INITIAL_ARCS = buildArcs(INITIAL_TIMELINE, true);
   let arcTimeline: MissionTimeline = $state({ ...INITIAL_TIMELINE });
+  // The act starts where the craft crosses the destination's sphere of influence; its periapsis is
+  // the cruise's arrival day (RFC-044 step 6).
+  const arrivalStartDay = $derived(
+    mission.arrival
+      ? arcTimeline.arr_day + arrivalPath(mission.arrival.input).tStart / 86400
+      : null,
+  );
   let arrivalU = $state(0);
   let isFreeReturn = $state(true);
   let activeDestination = $state<DestinationId>('mars');
@@ -4166,6 +4174,9 @@
       },
       get hasArrivalAct() {
         return mission.arrival != null;
+      },
+      get arrivalStartDay() {
+        return arrivalStartDay;
       },
       get showDescent() {
         return showDescent;
@@ -7595,9 +7606,10 @@
   .arrival-band.on {
     background: rgba(255, 190, 74, 0.3);
   }
+  /* Right-aligned: the band's start carries the wall's pips and their numbers. */
   .arrival-band span {
     position: absolute;
-    left: 4px;
+    right: 4px;
     bottom: 9px;
     font-size: var(--size-label);
     letter-spacing: 2px;

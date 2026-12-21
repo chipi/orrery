@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planArrivalSpec } from './arrival-spec';
+import { planArrivalEvents, planArrivalSpec } from './arrival-spec';
 import { computePlanApply } from '$lib/fly-mission-apply';
 
 describe('planArrivalSpec (RFC-044 step 6a)', () => {
@@ -27,5 +27,13 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
     } as never;
     expect(computePlanApply('mars', 'ORBIT', 303, 292, d).missionMeta.arrival?.body).toBe('mars');
     expect(computePlanApply('mars', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
+  });
+});
+
+describe('planArrivalEvents', () => {
+  it('the wall lists the SOI entry 2.35 d before periapsis and the burn at the flight time', () => {
+    const ev = planArrivalEvents(planArrivalSpec('mars', 'ORBIT', 303, 292)!, 292);
+    expect(ev.map((e) => e.met)).toEqual([expect.closeTo(292 - 2.355, 2), 292]);
+    expect(ev[1].note).toContain('0.77');
   });
 });

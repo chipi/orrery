@@ -219,6 +219,8 @@ export interface FlyFrameBridge {
   readonly showArrival: boolean;
   /** The flight ends in the planet-centred arrival act, not the epilogue tableau. */
   readonly hasArrivalAct: boolean;
+  /** The sim day the craft crosses the destination's sphere of influence (the act's start), or null. */
+  readonly arrivalStartDay: number | null;
   /** An act is ending: draw under it this frame (cruise-cover.ts `createHandoff`). */
   readonly cruiseHandoff: boolean;
   readonly openingActive: boolean;
@@ -763,7 +765,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // At arrival, a landing mission enters the descent act instead of
       // looping the cruise — closing the flight circle (RFC-034 §9).
       const due = bridge.descentProfile ? bridge.descentDue : null;
-      if (due) {
+      const arrivalAt = bridge.arrivalStartDay;
+      if (arrivalAt != null && bridge.simDay >= arrivalAt && !bridge.showArrival) {
+        // The craft crosses the sphere of influence: the planet-centred act takes over.
+        bridge.simDay = arrivalAt;
+        dispatchPhase({ type: 'startArrival' });
+      } else if (due) {
         if (due === 'splashdown') {
           bridge.simDay = bridge.arcTimeline.arr_day;
           bridge.enterSplashdown();

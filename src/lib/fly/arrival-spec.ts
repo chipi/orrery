@@ -12,7 +12,10 @@ import {
   sphereOfInfluenceKm,
   type ArrivalPlanet,
 } from '$lib/physics/transfer/planet-constants';
-import type { ArrivalInput } from '$lib/physics/transfer/arrival-path';
+import { arrivalPath, type ArrivalInput } from '$lib/physics/transfer/arrival-path';
+import * as m from '$lib/paraglide/messages';
+import { destinationLabel } from '$lib/destination-label';
+import type { MissionEvent } from '$types/mission';
 import type { PlanSelectionType } from '$lib/fly-mission-apply';
 
 export interface ArrivalSpec {
@@ -42,4 +45,26 @@ export function planArrivalSpec(
       ...planCaptureOrbit(dest),
     },
   };
+}
+
+/** The CAPCOM wall's rows for a /plan flight's arrival (decision 8): the sphere-of-influence entry
+ *  and the burn at periapsis, at the act's own times (MET days; periapsis at the flight time). */
+export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEvent[] {
+  const path = arrivalPath(spec.input);
+  const body = destinationLabel(spec.body);
+  const alt = Math.round(path.rp - spec.radiusKm).toLocaleString();
+  return [
+    {
+      met: tofDays + path.tStart / 86400,
+      label: m.fly_arrival_beat_soi(),
+      note: m.fly_arrival_cap_approach({ body, alt }),
+      type: 'nominal',
+    },
+    {
+      met: tofDays,
+      label: m.fly_arrival_beat_burn(),
+      note: m.fly_arrival_cap_burn({ body, dv: path.dv.toFixed(2) }),
+      type: 'nominal',
+    },
+  ];
 }

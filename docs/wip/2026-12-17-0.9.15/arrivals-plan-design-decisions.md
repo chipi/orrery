@@ -17,3 +17,9 @@ question at a time.
    else the smallest margin that can; Fly uses it. The vehicle menu, photo, launch site and the
    8–13 km/s budget bar go; the rocket stays one tap away on /fleet. Not chosen: B (keep the menu
    and photo, show the chosen rocket's verdict only).
+
+3. **Too fast to land has its own hatch and readout (A)** — an amber cross-hatch and legend entry,
+   distinct in pattern from the grey "no transfer" hatch. A picked cell says the entry speed against
+   the fastest flown (with its source), lists what still works on those dates (Fly by, Orbit, each
+   with Show), and makes the nearest working landing the primary button. Amber means refused,
+   nowhere else. Not chosen: B (one hatch, the reason only in the panel).

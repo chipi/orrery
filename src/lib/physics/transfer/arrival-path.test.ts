@@ -78,3 +78,37 @@ describe('arrivalClock', () => {
     expect(c(0.65)).toBeCloseTo(-2200, 6);
   });
 });
+
+describe('a moon trip in two legs (RFC-044 step 6c)', () => {
+  it("Europa's insertion is the kernel's MOI: a capture into the circular 100 km orbit", async () => {
+    const { interplanetaryMoonDv } = await import('./moon-transfer');
+    const { MOONS, lowOrbitRadiusKm } = await import('./moon-transfer.constants');
+    const { DESTINATIONS } = await import('./lambert-grid.constants');
+    const europa = MOONS.find((m) => m.id === 'europa')!;
+    const k = interplanetaryMoonDv(1091.71, 2091.71, 1000 / 365.25, DESTINATIONS.jupiter, europa);
+    const rLo = lowOrbitRadiusKm(europa);
+    const p = arrivalPath({
+      mu: europa.muMoon,
+      soiKm: 9700,
+      vInf: k.vInfMoon!,
+      kind: 'capture',
+      rp: rLo,
+      ra: rLo,
+    });
+    expect(p.dv).toBeCloseTo(k.moi!, 9);
+  });
+
+  it('the host leg ends at the moon orbit, at the speed the energy gives there', () => {
+    const mu = GM_KM3_S2.jupiter;
+    const p = arrivalPath({
+      mu,
+      soiKm: sphereOfInfluenceKm('jupiter'),
+      vInf: 6.51,
+      kind: 'meet',
+      rp: 671100,
+    });
+    expect(p.tEnd).toBe(0);
+    expect(p.at(0).r).toBeCloseTo(671100, 0);
+    expect(p.at(0).speed).toBeCloseTo(Math.sqrt(6.51 ** 2 + (2 * mu) / 671100), 9);
+  });
+});

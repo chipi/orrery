@@ -10,7 +10,7 @@ import type { Vec3 } from '../ephemeris/planets';
 import { propagateConic } from './lambert';
 import { captureBurn } from './capture';
 
-export type ArrivalKind = 'capture' | 'flyby' | 'entry';
+export type ArrivalKind = 'capture' | 'flyby' | 'entry' | 'meet';
 
 export interface ArrivalInput {
   mu: number;
@@ -18,7 +18,8 @@ export interface ArrivalInput {
   soiKm: number;
   vInf: number;
   kind: ArrivalKind;
-  /** capture, flyby: the periapsis radius (km). */
+  /** capture, flyby: the periapsis radius (km). meet: the radius of the moon's orbit, where the
+   *  host leg of a moon trip ends (drawn as the tangential meeting; the speed there is exact). */
   rp?: number;
   /** capture: the first orbit's apoapsis radius (km). */
   ra?: number;
@@ -132,6 +133,20 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
       vPeriOut: vPeriIn,
       dv: 0,
       turnDeg: (2 * Math.asin(1 / e) * 180) / Math.PI,
+      at: onHyperbola,
+    };
+  }
+  if (kind === 'meet') {
+    return {
+      kind,
+      mu,
+      tStart,
+      tEnd: 0,
+      rp,
+      eccentricity: e,
+      vPeriIn,
+      vPeriOut: vPeriIn,
+      dv: 0,
       at: onHyperbola,
     };
   }

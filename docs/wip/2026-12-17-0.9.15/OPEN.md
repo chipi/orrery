@@ -41,6 +41,8 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   now come from the Lab's `lab_f_rocketlift_r_*` messages (`plan/rocket-name.ts`).
 - The dv waterfall drew a false "Short by" row under every cost-only figure (dv-to-orbit, the
   descent cards); fixed in the shared chart in step 5, not looked at card by card on /lab.
+- hi: `chip_label_apsides_perihelion` uses दृष्टिकोण (viewpoint) for "approach"; the arrival act's
+  string was fixed to निकटतम पहुँच (2026-12-22 grade), this one not yet.
 - Second versions left: the launch act (LaunchScene, LaunchTelemetry) keeps its own copy of the
   console, header and clock styles that the descent and arrival acts now share (`fly/act-hud.css`,
   TelemetryConsole, TelemetryGroup); moving it is its own change, checked pixel for pixel.

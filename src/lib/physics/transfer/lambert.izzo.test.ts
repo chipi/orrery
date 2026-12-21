@@ -105,3 +105,25 @@ describe('lambert (Izzo 2015)', () => {
     expect(lambert({ x: 0, y: 0, z: 0 }, r, 1, 1)).toBeNull();
   });
 });
+
+describe('propagateConic far out on a hyperbola', () => {
+  it("reaches Jupiter's sphere of influence, 80 days from periapsis, on both sides", () => {
+    // v∞ 5.708 km/s, periapsis 1.1 Jupiter radii: the first guess used to overflow the Stumpff
+    // functions here and return ~6e28 km.
+    const mu = 126686531.9;
+    const rp = 1.1 * 71492;
+    const vInf = 5.708;
+    const vp = Math.sqrt(vInf ** 2 + (2 * mu) / rp);
+    const f = propagateConic({ x: rp, y: 0, z: 0 }, { x: 0, y: vp, z: 0 }, mu);
+    const t = 79.6 * 86400;
+    const r = (tt: number) => len(f(tt));
+    expect(r(t)).toBeGreaterThan(4.8e7);
+    expect(r(t)).toBeLessThan(4.85e7);
+    expect(r(-t)).toBeCloseTo(r(t), 0);
+    // vis-viva holds at the far point
+    const a = f(t + 1);
+    const b = f(t - 1);
+    const v = len({ x: (a.x - b.x) / 2, y: (a.y - b.y) / 2, z: (a.z - b.z) / 2 });
+    expect(v).toBeCloseTo(Math.sqrt(vInf ** 2 + (2 * mu) / r(t)), 4);
+  });
+});

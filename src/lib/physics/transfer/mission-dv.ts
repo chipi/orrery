@@ -100,7 +100,7 @@ export const ENTRY_LANDING_KMS: Record<string, number> = { mars: 0.3, venus: 0, 
  *  6 km/s at the 1270 km interface (ESA, Huygens descent timeline). */
 export const ENTRY_CEILING_KMS: Record<string, number> = { mars: 7.264, venus: 11.6, titan: 6 };
 /** Entry interface radius (km), where each ceiling was measured. */
-const ENTRY_RADIUS_KM: Record<string, number> = {
+export const ENTRY_RADIUS_KM: Record<string, number> = {
   mars: 3522.2,
   venus: 6051.8 + 200,
   titan: 2574.7 + 1270,

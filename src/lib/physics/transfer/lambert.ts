@@ -227,7 +227,11 @@ export function propagateConic(r1: Vec3, v1: Vec3, mu: number): (t: number) => V
     if (t === 0) return { ...r1 };
     const sg = Math.sign(t);
     let lo = 0;
-    let hi = sg * Math.max(1e-12, (sqrtMu * Math.abs(t)) / R1);
+    // On a hyperbola (α < 0) the Stumpff functions grow as cosh √(−αχ²): a first guess past
+    // −αχ² ≈ 600 overflows them and the bracket closes on garbage (a Jupiter approach from its
+    // sphere of influence, 80 days out). Start below that; the doubling finds the bracket.
+    const cap = alpha < 0 ? Math.sqrt(600 / -alpha) : Infinity;
+    let hi = sg * Math.max(1e-12, Math.min(cap, (sqrtMu * Math.abs(t)) / R1));
     for (let k = 0; k < 200 && sg * (kepler(hi)[0] - t) < 0; k++) {
       lo = hi;
       hi *= 2;

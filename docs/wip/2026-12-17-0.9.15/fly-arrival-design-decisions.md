@@ -25,6 +25,8 @@ The operator's decisions for the planet-centred arrival act, one question at a t
 | 6 | **A /plan flyby plays the existing flyby montage in the planet scene, then leaves.** Establish, approach, hero at closest approach, depart (the shots `buildArrivalComposition` already directs), at true scale with the hyperbola, the closest-approach distance and speed, no burn. The flight ends as the craft leaves the sphere of influence on its outgoing asymptote. The free return to Earth (`computePlanApply`: `arr_day = dep + 2·tof`) goes: nothing in the plan prices or computes it. |
 | 7 | **The film stays in the planet-centred frame while the craft is inside that body's sphere of influence**, and returns to the heliocentric view only when its path leaves it. Juno, Cassini and Galileo stay at their planet after insertion (their in-orbit beats, moon passes and the plunge, play from that frame as they already replace the cruise view); Dawn returns to the Sun's view after Vesta and gets a second arrival act at Ceres; Rosetta stays at the comet. |
 | 8 | **The act's HUD matches the descent act's** (decision 5's alignment; recorded without a separate question, open to change): a telemetry panel in `DescentTelemetry`'s form (altitude above the body, speed relative to it, the burn's Δv, time to periapsis, real elapsed days), shot captions in `ShotCaption`'s form, an arrival band on the timeline between cruise and descent, and for /plan flights generated CAPCOM rows (sphere-of-influence entry, periapsis and the burn or closest approach, then orbit reached, entry interface or leaving the sphere). |
+| 9 | **Round 3 approved** (operator, 2026-12-21: "looks good"), with the flyby's closest approach at 1.1 planet radii (the capture rule's periapsis), said in the telemetry note. |
+| 10 | **Landings align with the catalog missions' landings** (operator: "align with landing we have for specific missions from catalog"): a /plan landing plays the reference mission's descent act exactly as that mission's own film does (look, sequence, HUD); board D's separate hand-off panel goes, the descent act's own captions carry the handover. The entry state stays the trip's (decision 4), read as not overridden. |
 
 ## Round 3 comps
 
@@ -32,4 +34,4 @@ Canvas: https://claude.ai/artifact/7rd4uZKeb8EehzXtLQRMKh, page "Round 3 · /fly
 True-scale paths from the kernel on the boards' dates (Mars Orbit and Landing at NASA's 2026 dates;
 Europa at the Reach Europa dates; Jupiter Flyby at its cheapest cell, day 1091.7 + 1,100 d); Juno's
 first orbit and JOI are its sourced figures. Open question on board E: the flyby's closest-approach
-distance (proposal 1.1 radii). Waiting for the operator's review before any code.
+distance (proposal 1.1 radii). Approved 2026-12-21 (decisions 9, 10).

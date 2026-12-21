@@ -29,3 +29,7 @@ question at a time.
    551 at C3 31.1, Earth flyby 2013; Cassini: Venus twice, Earth, Jupiter) with a link to it on /fly.
    Past every curve, an amber refusal comes first and Fly stays as a secondary "Fly it anyway, no
    rocket". Not chosen: B (Fly disabled when no rocket can lift it).
+
+5. **Same burns, two pills (A)** — at Bennu, Phobos and Deimos, Orbit and Landing stay separate
+   pills with identical charts; the readout says "Landing here costs what orbiting does: its gravity
+   is too weak to need a descent burn." Not chosen: B (one "Rendezvous" pill there).

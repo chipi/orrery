@@ -35,3 +35,15 @@ True-scale paths from the kernel on the boards' dates (Mars Orbit and Landing at
 Europa at the Reach Europa dates; Jupiter Flyby at its cheapest cell, day 1091.7 + 1,100 d); Juno's
 first orbit and JOI are its sourced figures. Open question on board E: the flyby's closest-approach
 distance (proposal 1.1 radii). Approved 2026-12-21 (decisions 9, 10).
+
+## Build order (step 6)
+
+| Part | What | Done when |
+|---|---|---|
+| 6.0 | Kernel: `transfer/arrival-path.ts` (approach, capture, flyby, entry; the act's clock); `propagateConic` far-hyperbola fix | done 2026-12-21, 7b0b84cd5cb |
+| 6a | The arrival act for a /plan Orbit flight at a planet: the planet-centred scene (`FlightPhaseScene`, mounted like the descent act), the three shots, the act in the act machine, the ARRIVAL band, the callout, telemetry and captions; `computePlanApply` stops treating ORBIT as LANDING | Mars, Jupiter Orbit fly through; e2e on both projects |
+| 6b | Flybys: the montage in the planet scene, the flight ends leaving the SOI (no free return) | Jupiter flyby flies through |
+| 6c | Moon trips: host frame, then the moon frame | Europa, Titan, Phobos fly through |
+| 6d | Landings: entry from the approach into the catalog mission's descent act at the trip's entry state (decisions 4, 5, 10); airless bodies capture, then the reference descent | Mars, Venus, Titan, Moon, Europa landings fly through |
+| 6e | Real missions: planet-centred JPL Horizons vectors (new fetch, `CENTER` the body), the published first orbit otherwise; stay while inside the SOI (decision 7) | Juno, Cassini, MAVEN, Dawn fly through |
+| 6f | Copy in 13 locales, science review, docs | gates green |

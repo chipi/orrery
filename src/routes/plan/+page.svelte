@@ -1859,17 +1859,25 @@
     color: var(--color-text-label);
     font-weight: 700;
   }
+  /* Sized with the chips beside it, as the /fleet and /missions toolbar select (BrowseToolbar). */
   .dest-select {
-    min-height: 44px;
-    padding: 6px 10px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--color-text);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    min-block-size: 30px;
+    padding: 0 12px;
+    background: var(--color-chip-glass);
+    color: var(--color-chip-text);
+    border: 1px solid var(--color-chip-edge);
     border-radius: 4px;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: var(--size-label);
+    font-weight: 700;
     letter-spacing: 1px;
+    text-transform: uppercase;
     cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .dest-select {
+      min-block-size: 44px;
+    }
   }
   .dest-select:focus-visible {
     outline: 2px solid var(--color-focus);

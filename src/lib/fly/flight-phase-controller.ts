@@ -42,6 +42,8 @@ export interface FlightPhaseInputs {
   earthCoast: boolean;
   /** The mission's descent profile has finished loading (async). */
   descentAvailable: boolean;
+  /** The flight has an arrival act mid-film: when it ends, the cruise plays on (decision 16). */
+  arrivalFliesOn?: boolean;
   /** The flight has a planet-centred arrival act (RFC-044 step 6). */
   arrivalAvailable: boolean;
   /** The descent target body, for the touchdown branch. */
@@ -148,7 +150,8 @@ export function reduceFlyAct(
       return inputs.arrivalAvailable ? 'arrival' : act;
     case 'arrivalComplete':
       // A lander goes on to its descent; an orbiter or a flyby ends on the act's closing frame.
-      return event.landing && inputs.descentAvailable ? 'descent' : act;
+      if (event.landing && inputs.descentAvailable) return 'descent';
+      return inputs.arrivalFliesOn ? 'cruise' : act;
     case 'touchdown':
       // earth rests on the recovery card; moon/mars/venus navigate to a surface
       // route (the page does the goto — the controller just stops driving descent).

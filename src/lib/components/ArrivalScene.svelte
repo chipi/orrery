@@ -354,21 +354,29 @@
                           body: bodyName,
                         }),
                       }
-                  : {
-                      label: m.fly_arrival_cap_orbit_label(),
-                      note:
-                        (path.periodS ?? 0) < 86400
-                          ? m.fly_arrival_cap_orbit_h({
-                              peri: fmt(path.rp - R),
-                              apo: fmt((path.ra ?? 0) - R),
-                              hours: fmt((path.periodS ?? 0) / 3600, 1),
-                            })
-                          : m.fly_arrival_cap_orbit({
-                              peri: fmt(path.rp - R),
-                              apo: fmt((path.ra ?? 0) - R),
-                              days: fmt((path.periodS ?? 0) / 86400, 1),
-                            }),
-                    },
+                  : spec.releases
+                    ? {
+                        label: m.fly_arrival_cap_release_label({ name: spec.releases.name }),
+                        note: m.fly_arrival_cap_release({
+                          name: spec.releases.name,
+                          mission: missionName,
+                        }),
+                      }
+                    : {
+                        label: m.fly_arrival_cap_orbit_label(),
+                        note:
+                          (path.periodS ?? 0) < 86400
+                            ? m.fly_arrival_cap_orbit_h({
+                                peri: fmt(path.rp - R),
+                                apo: fmt((path.ra ?? 0) - R),
+                                hours: fmt((path.periodS ?? 0) / 3600, 1),
+                              })
+                            : m.fly_arrival_cap_orbit({
+                                peri: fmt(path.rp - R),
+                                apo: fmt((path.ra ?? 0) - R),
+                                days: fmt((path.periodS ?? 0) / 86400, 1),
+                              }),
+                      },
   );
 
   function finish() {

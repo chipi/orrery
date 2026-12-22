@@ -123,3 +123,14 @@ describe('a rendezvous at a small body (6d)', () => {
     expect(p.at(p.tStart).r).toBeCloseTo(500, 0);
   });
 });
+
+describe('arrivalUAt', () => {
+  it('inverts the act clock: periapsis, the start and the end', async () => {
+    const { arrivalClock, arrivalUAt } = await import('./arrival-path');
+    const path = { tStart: -7_000_000, tEnd: 4_600_000 };
+    const clock = arrivalClock(path);
+    for (const u of [0, 0.2, 0.4, 0.5, 0.65, 0.9, 1])
+      expect(clock(arrivalUAt(path, clock(u)))).toBeCloseTo(clock(u), 0);
+    expect(clock(arrivalUAt(path, 0))).toBeCloseTo(0, 0);
+  });
+});

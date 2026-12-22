@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "ТОРМОЖЕНИЕ ДЛЯ ЗАХВАТА",
   "fly_arrival_cap_burn": "Двигатель работает против движения: скорость снижается на {dv} км/с, и аппарат удерживается гравитацией тела {body}.",
   "fly_arrival_cap_orbit_label": "НА ОРБИТЕ",
+  "fly_arrival_cap_release_label": "ДАЛЕЕ · {name}",
+  "fly_arrival_cap_release": "Аппарат {name} отделился от аппарата {mission} до прибытия и летит в атмосферу по собственной траектории; далее — его вход в атмосферу.",
   "fly_arrival_cap_orbit": "Первая орбита: {peri} × {apo} км, {days} дн. на полный оборот.",
   "fly_arrival_source": "Путь: правило захвата /plan на даты этого перелёта по эффемеридам JPL.",
   "fly_arrival_source_horizons": "Траектория: прибытие аппарата {mission} по данным JPL Horizons, построено в виде конических сечений.",

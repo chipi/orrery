@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "CAPTURE BURN",
   "fly_arrival_cap_burn": "The engine fires against the motion: {dv} km/s slower, and {body} keeps the spacecraft.",
   "fly_arrival_cap_orbit_label": "IN ORBIT",
+  "fly_arrival_cap_release_label": "NEXT · {name}",
+  "fly_arrival_cap_release": "{name} separated from {mission} before arrival and flies its own path into the atmosphere; its entry comes next.",
   "fly_arrival_cap_orbit": "The first orbit: {peri} × {apo} km, {days} days round.",
   "fly_arrival_source": "Path: /plan's capture rule on this trip's dates, from JPL positions.",
   "fly_arrival_source_horizons": "Path: {mission}'s arrival in JPL Horizons, drawn as conics.",

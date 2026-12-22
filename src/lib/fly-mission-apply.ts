@@ -20,7 +20,6 @@ import {
 } from '$lib/physics/transfer/lambert-grid.constants';
 import { moonFlightName } from '$lib/plan/flight-destination';
 import { catalogArrivalSpec } from '$lib/fly/catalog-arrivals';
-import { hasDescentProfile } from '$lib/physics/descent/descent-profile-registry';
 import { ARC_STEPS, moonHelioPos, moonHelioArc, buildArcs } from '$lib/fly-moon-arc';
 import {
   buildSplineFromTrajectoryWaypoints,
@@ -406,6 +405,11 @@ const FLY_TARGET: Record<string, DestinationId> = {
  *  (~0.03 AU at Saturn) a measured pass is kept where it was flown. */
 const SNAP_MAX_AU = 0.03;
 
+// Galileo's probe entered Jupiter before JOI, and Io's pass shaped its arrival: 6e part 3c.
+const INSERTION_WITH_LANDER = new Set(['galileo']);
+/** A probe an orbiter released before its insertion, whose descent act follows the arrival act. */
+const RELEASED_AT_ARRIVAL: Readonly<Record<string, string>> = { 'mars-express': 'Beagle 2' };
+
 const FLY_PATH_TO_LAST_FLYBY = new Set([
   'cassini',
   'dawn',
@@ -727,12 +731,16 @@ export function computeMissionApply(
     }
   }
 
-  // An orbiter whose film ends at its insertion flies the arrival act from Horizons' conics (6e).
-  // A film that flies on (FLY_PATH_TO_LAST_FLYBY) or carries a lander (Mars Express' Beagle 2) is
-  // 6e part 3.
+  // A catalog orbiter flies the arrival act from Horizons' conics (6e); a film that flies on after
+  // its first orbit gets it mid-film (decision 16); a probe released before arrival (Beagle 2)
+  // descends after it.
   const arrival =
-    !isReturnTrip && !FLY_PATH_TO_LAST_FLYBY.has(m.id) && !hasDescentProfile(m.id)
-      ? catalogArrivalSpec(m.id, m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined)
+    !isReturnTrip && !INSERTION_WITH_LANDER.has(m.id)
+      ? catalogArrivalSpec(
+          m.id,
+          m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined,
+          RELEASED_AT_ARRIVAL[m.id],
+        )
       : null;
   return {
     timeline,

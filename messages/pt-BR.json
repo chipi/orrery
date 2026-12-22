@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "QUEIMA DE CAPTURA",
   "fly_arrival_cap_burn": "O motor dispara contra o movimento: {dv} km/s mais lenta, e {body} retém a espaçonave.",
   "fly_arrival_cap_orbit_label": "EM ÓRBITA",
+  "fly_arrival_cap_release_label": "PRÓXIMO · {name}",
+  "fly_arrival_cap_release": "{name} se separou de {mission} antes da chegada e segue sua própria trajetória até a atmosfera; sua entrada vem em seguida.",
   "fly_arrival_cap_orbit": "A primeira órbita: {peri} × {apo} km, {days} dias para completar a volta.",
   "fly_arrival_source": "Caminho: regra de captura de /plan para as datas desta viagem, com base nas posições do JPL.",
   "fly_arrival_source_horizons": "Trajetória: chegada de {mission} no JPL Horizons, desenhada como cônicas.",

@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "捕獲噴射",
   "fly_arrival_cap_burn": "エンジンが運動に逆らって噴射され、速度が {dv} km/s 減少し、宇宙機は {body} に捕獲されます。",
   "fly_arrival_cap_orbit_label": "軌道上",
+  "fly_arrival_cap_release_label": "次 · {name}",
+  "fly_arrival_cap_release": "{name}は到着前に{mission}から分離し、独自の軌道で大気圏へ向かいます。その大気圏突入が次の段階です。",
   "fly_arrival_cap_orbit": "最初の軌道：近点 {peri} × 遠点 {apo} km、一周 {days} 日。",
   "fly_arrival_source": "経路：今回の旅程の日付に対する /plan の捕獲規則。JPL の位置情報に基づく。",
   "fly_arrival_source_horizons": "経路：{mission}の到着を、JPL Horizonsの軌道要素に基づき円錐曲線として描いています。",

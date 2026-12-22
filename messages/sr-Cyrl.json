@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "КОЧЕЊЕ ЗА ЗАХВАТ",
   "fly_arrival_cap_burn": "Мотор ради насупрот кретању: за {dv} km/s спорије, и {body} задржава летелицу.",
   "fly_arrival_cap_orbit_label": "У ОРБИТИ",
+  "fly_arrival_cap_release_label": "СЛЕДЕЋЕ · {name}",
+  "fly_arrival_cap_release": "Објекат {name} се пре доласка одвојио од летелице {mission} и лети сопственом путањом ка атмосфери; његов улазак у атмосферу следи.",
   "fly_arrival_cap_orbit": "Прва орбита: {peri} × {apo} km, обилазак траје {days} дана.",
   "fly_arrival_source": "Путања: правило захвата из /plan примењено на датуме овог путовања, према JPL положајима.",
   "fly_arrival_source_horizons": "Путања: долазак мисије {mission} у систему JPL Horizons, приказан као конусни пресеци.",

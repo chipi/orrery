@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "VANGSTBRANDING",
   "fly_arrival_cap_burn": "De motor vuurt tegen de beweging in: {dv} km/s langzamer, en {body} houdt het ruimtevaartuig vast.",
   "fly_arrival_cap_orbit_label": "IN BAAN",
+  "fly_arrival_cap_release_label": "VOLGENDE · {name}",
+  "fly_arrival_cap_release": "{name} scheidt vóór de aankomst van {mission} af en volgt zijn eigen baan de atmosfeer in; de intrede volgt hierna.",
   "fly_arrival_cap_orbit": "De eerste baan: {peri} × {apo} km, {days} dagen per omloop.",
   "fly_arrival_source": "Pad: vangregel van /plan voor de data van deze reis, op basis van posities van JPL.",
   "fly_arrival_source_horizons": "Traject: de aankomst van {mission} in JPL Horizons, weergegeven als kegelsneden.",

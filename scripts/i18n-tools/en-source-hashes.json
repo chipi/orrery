@@ -5766,6 +5766,8 @@
     "fly_arrival_cap_powered_next": "00959fd316",
     "fly_arrival_cap_rdv": "e53f42cb8b",
     "fly_arrival_cap_rdv_approach": "b11e321147",
+    "fly_arrival_cap_release": "0e44c67715",
+    "fly_arrival_cap_release_label": "f19c3e17fb",
     "fly_arrival_cap_station": "0a99bad1c8",
     "fly_arrival_cap_touch_flown": "f35b764196",
     "fly_arrival_cap_touch_next": "ca13917d33",

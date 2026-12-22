@@ -198,3 +198,49 @@ test("a catalog orbiter: MAVEN's arrival from JPL Horizons' conics, the burn as 
   await expect(dossier).toContainText('1.22 km/s');
   await expect(page.locator('.fly-act .source')).toContainText('JPL Horizons');
 });
+
+test('Juno: the arrival band mid-bar; after the first orbit the film flies on (6e, decision 16)', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto('/fly?mission=juno&debug=1');
+  const band = page.locator('[data-testid="arrival-band"]');
+  await expect(band).toBeVisible({ timeout: 30_000 });
+  const b = (await band.boundingBox())!;
+  const bar = (await page.locator('input.scrub').boundingBox())!;
+  // mid-bar: cruise on both sides
+  expect(b.x).toBeGreaterThan(bar.x + bar.width * 0.2);
+  expect(b.x + b.width).toBeLessThan(bar.x + bar.width * 0.8);
+  // JOI's pip sits inside the band: it opens the act at that moment
+  await page
+    .getByRole('button', { name: /JUPITER ORBIT INSERTION/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator('.fly-act .act-dossier')).toContainText('53.5 d');
+  // past the band: the cruise, not the act
+  await page.mouse.click(b.x + b.width + bar.width * 0.05, bar.y + bar.height / 2);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveCount(0, { timeout: 20_000 });
+});
+
+test("Mars Express: the orbiter's arrival act, then Beagle 2's descent (6e)", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/fly?mission=mars-express&debug=1');
+  const band = page.locator('[data-testid="arrival-band"]');
+  await expect(band).toBeVisible({ timeout: 30_000 });
+  const b = (await band.boundingBox())!;
+  const bar = (await page.locator('input.scrub').boundingBox())!;
+  await page.mouse.click(b.x + b.width * 0.5, bar.y + bar.height / 2);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.97);
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('Beagle 2');
+  await page
+    .getByRole('button', { name: /^Play$/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator('.descent .act-dossier')).toContainText('Mars');
+});

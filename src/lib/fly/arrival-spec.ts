@@ -48,6 +48,9 @@ export interface ArrivalSpec {
   /** A catalog mission's arrival (6e, decision 13): conics fit to JPL Horizons, periapsis on the
    *  sim day Horizons gives (a /plan flight's is its arrival day), the burn as flown where sourced. */
   catalog?: { periapsisDay: number; flownDvKms?: number; predicted?: boolean };
+  /** A probe the orbiter carried and released before arrival (Mars Express' Beagle 2): its own
+   *  descent act follows this one. A spacecraft name, the same in every language. */
+  releases?: { name: string };
 }
 
 export interface ReferenceLander {

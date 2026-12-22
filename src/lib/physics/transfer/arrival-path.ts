@@ -222,3 +222,21 @@ export function arrivalClock(
     return lerp(w1, tEnd, (u - s2) / (1 - s2));
   };
 }
+
+/** Inverse of {@link arrivalClock}: the playback fraction at `t` seconds from periapsis (the clock
+ *  is monotonic, so bisection). A wall event inside the act (JOI) opens the act there. */
+export function arrivalUAt(
+  path: Pick<ArrivalPath, 'tStart' | 'tEnd'>,
+  t: number,
+  windowS = 1200,
+): number {
+  const clock = arrivalClock(path, windowS);
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (clock(mid) < t) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}

@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "MANŒUVRE DE CAPTURE",
   "fly_arrival_cap_burn": "Le moteur s'allume à contre-sens du mouvement : {dv} km/s de moins, et {body} retient la sonde.",
   "fly_arrival_cap_orbit_label": "EN ORBITE",
+  "fly_arrival_cap_release_label": "SUIVANT · {name}",
+  "fly_arrival_cap_release": "{name} se sépare de {mission} avant l'arrivée et suit sa propre trajectoire vers l'atmosphère ; son entrée atmosphérique suit.",
   "fly_arrival_cap_orbit": "La première orbite : {peri} × {apo} km, {days} jours pour un tour.",
   "fly_arrival_source": "Chemin : règle de capture de /plan pour les dates de ce trajet, d'après les positions du JPL.",
   "fly_arrival_source_horizons": "Trajectoire : arrivée de {mission} dans JPL Horizons, tracée sous forme de coniques.",

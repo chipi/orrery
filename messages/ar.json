@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "حرق الالتقاط",
   "fly_arrival_cap_burn": "يُطلق المحرك دفعه عكس الحركة: أبطأ بمقدار {dv} كم/ث، وتُبقي {body} المركبة الفضائية في مدارها.",
   "fly_arrival_cap_orbit_label": "في المدار",
+  "fly_arrival_cap_release_label": "التالي · {name}",
+  "fly_arrival_cap_release": "انفصل {name} عن {mission} قبل الوصول، ويسلك مساره الخاص نحو الغلاف الجوي؛ ويأتي دخوله بعد ذلك.",
   "fly_arrival_cap_orbit": "المدار الأول: ‏{peri} × {apo} كم، ‏{days} أيام لإتمام دورة كاملة.",
   "fly_arrival_source": "المسار: قاعدة الالتقاط في /plan لتواريخ هذه الرحلة، استنادًا إلى مواقع JPL.",
   "fly_arrival_source_horizons": "المسار: وصول {mission} كما هو مُدرج في JPL Horizons، مرسوم بوصفه قطوعاً مخروطية.",

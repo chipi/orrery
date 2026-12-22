@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "포획 연소",
   "fly_arrival_cap_burn": "엔진이 운동 방향을 거슬러 점화합니다: 속도가 {dv} km/s 줄어들고, 우주선은 {body}의 중력에 붙잡힙니다.",
   "fly_arrival_cap_orbit_label": "궤도상",
+  "fly_arrival_cap_release_label": "다음 · {name}",
+  "fly_arrival_cap_release": "{name}은(는) 도착 전에 {mission}에서 분리되어 자체 궤적으로 대기권을 향하며, 이어서 대기권에 진입합니다.",
   "fly_arrival_cap_orbit": "첫 궤도: 근점 {peri} × 원점 {apo} km, 한 바퀴에 {days}일.",
   "fly_arrival_source": "경로: 이번 여정의 날짜에 대한 /plan의 포획 규칙이며, JPL 위치 자료를 바탕으로 합니다.",
   "fly_arrival_source_horizons": "경로: JPL Horizons에 기록된 {mission}의 도착, 원뿔곡선으로 그림.",

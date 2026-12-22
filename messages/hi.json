@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "कैप्चर बर्न",
   "fly_arrival_cap_burn": "इंजन गति के विपरीत चलता है: {dv} किमी/से धीमा, और {body} यान को अपनी कक्षा में थामे रखता है।",
   "fly_arrival_cap_orbit_label": "कक्षा में",
+  "fly_arrival_cap_release_label": "अगला · {name}",
+  "fly_arrival_cap_release": "{name} आगमन से पहले {mission} से अलग हो गया और वायुमंडल में अपने स्वतंत्र पथ पर उड़ रहा है; इसके बाद इसका प्रवेश होगा।",
   "fly_arrival_cap_orbit": "पहली कक्षा: {peri} × {apo} किमी, {days} दिनों में एक चक्कर।",
   "fly_arrival_source": "पथ: इस यात्रा की तिथियों पर /plan का कैप्चर नियम, JPL की स्थितियों के आधार पर।",
   "fly_arrival_source_horizons": "पथ: JPL Horizons में {mission} का आगमन, शांकव वक्रों के रूप में दर्शाया गया।",

@@ -33,7 +33,11 @@ export function catalogArrivalsLoaded(): boolean {
 const SIM_EPOCH_MS = Date.UTC(2000, 0, 1);
 
 /** The act for a catalog mission with Horizons conics; none when the data did not load. */
-export function catalogArrivalSpec(id: string, flownDvKms?: number): ArrivalSpec | null {
+export function catalogArrivalSpec(
+  id: string,
+  flownDvKms?: number,
+  releases?: string,
+): ArrivalSpec | null {
   const c = table?.[id];
   if (!c) return null;
   return {
@@ -47,6 +51,7 @@ export function catalogArrivalSpec(id: string, flownDvKms?: number): ArrivalSpec
       rp: c.rpKm,
       ra: c.raKm,
     },
+    ...(releases ? { releases: { name: releases } } : {}),
     catalog: {
       periapsisDay: (Date.parse(c.periapsisUtc) - SIM_EPOCH_MS) / 86_400_000,
       // A planned arrival's Δv is a plan, not a flight: the conics' own.

@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "捕获点火",
   "fly_arrival_cap_burn": "发动机逆着运动方向点火：速度降低 {dv} km/s，此后由 {body} 的引力捕获航天器。",
   "fly_arrival_cap_orbit_label": "在轨",
+  "fly_arrival_cap_release_label": "下一个 · {name}",
+  "fly_arrival_cap_release": "{name}在抵达前与{mission}分离，并沿自己的轨迹进入大气层；接下来将是它的再入。",
   "fly_arrival_cap_orbit": "第一圈轨道：近点 {peri} × 远点 {apo} 公里，绕行一圈需 {days} 天。",
   "fly_arrival_source": "路径：按 /plan 的捕获规则，取本次行程的日期，依据 JPL 的天体位置计算。",
   "fly_arrival_source_horizons": "轨迹：{mission} 的抵达，在 JPL Horizons 中以圆锥曲线绘制。",

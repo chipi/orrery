@@ -4808,6 +4808,8 @@
   "fly_arrival_cap_burn_label": "ACCENSIONE DI CATTURA",
   "fly_arrival_cap_burn": "Il motore si accende in senso contrario al moto: {dv} km/s più lenta, e {body} trattiene la sonda.",
   "fly_arrival_cap_orbit_label": "IN ORBITA",
+  "fly_arrival_cap_release_label": "PROSSIMO · {name}",
+  "fly_arrival_cap_release": "{name} si separa da {mission} prima dell'arrivo e percorre una traiettoria propria verso l'atmosfera; seguirà il suo ingresso in atmosfera.",
   "fly_arrival_cap_orbit": "La prima orbita: {peri} × {apo} km, {days} giorni per giro.",
   "fly_arrival_source": "Percorso: regola di cattura di /plan per le date di questo viaggio, a partire dalle posizioni JPL.",
   "fly_arrival_source_horizons": "Percorso: arrivo di {mission} in JPL Horizons, tracciato come coniche.",

@@ -214,7 +214,7 @@
   import * as m from '$lib/paraglide/messages';
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
-  import { arrivalPath } from '$lib/physics/transfer/arrival-path';
+  import { arrivalPath, arrivalUAt } from '$lib/physics/transfer/arrival-path';
   import { poweredDescentStartMs } from '$lib/fly/arrival-spec';
   import Chip from '$lib/components/Chip.svelte';
   import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
@@ -458,6 +458,7 @@
         earthCoast: !!earthCoast,
         descentAvailable: descentProfile != null || wingedProfile != null,
         arrivalAvailable: mission.arrival != null,
+        arrivalFliesOn,
         // The controller only distinguishes earth (→ recovery card) from the
         // surface-route bodies (page does the goto); collapse anything wider
         // (e.g. a gas-giant descentProfile.body) to null.
@@ -1305,19 +1306,29 @@
   let arcTimeline: MissionTimeline = $state({ ...INITIAL_TIMELINE });
   // The act starts where the craft crosses the destination's sphere of influence; its periapsis is
   // the cruise's arrival day (RFC-044 step 6).
-  const arrivalStartDay = $derived(
-    mission.arrival
-      ? (mission.arrival.catalog?.periapsisDay ?? arcTimeline.arr_day) +
-          arrivalPath(mission.arrival.input).tStart / 86400
-      : null,
+  const arrivalSpan = $derived.by(() => {
+    if (!mission.arrival) return null;
+    const p = arrivalPath(mission.arrival.input);
+    const start = (mission.arrival.catalog?.periapsisDay ?? arcTimeline.arr_day) + p.tStart / 86400;
+    return { start, end: start + (p.tEnd - p.tStart) / 86400 };
+  });
+  const arrivalStartDay = $derived(arrivalSpan?.start ?? null);
+  // A catalog film that flies on after its first orbit (Juno, Cassini): the act sits mid-film
+  // (decision 16) and the cruise resumes where it ends.
+  const arrivalFliesOn = $derived(
+    arrivalSpan != null &&
+      mission.arrival?.catalog != null &&
+      arrivalSpan.end < arcTimeline.arr_day,
   );
   let arrivalU = $state(0);
   // Any way the cruise clock reaches the crossing (playing, a wall pip's jump, a scrub) hands the
-  // flight to the arrival act, from its start.
+  // flight to the arrival act, from its start; past the act's end the film flies on.
   $effect(() => {
-    if (flyAct !== 'cruise' || arrivalStartDay == null || simDay < arrivalStartDay) return;
+    if (flyAct !== 'cruise' || !arrivalSpan || simDay < arrivalSpan.start) return;
+    if (arrivalFliesOn && simDay >= arrivalSpan.end) return;
+    const start = arrivalSpan.start;
     untrack(() => {
-      simDay = arrivalStartDay;
+      simDay = start;
       arrivalU = 0;
       dispatchPhase({ type: 'startArrival' });
     });
@@ -2520,7 +2531,17 @@
       // An L2 cruise plays in log time; its band follows, so the bar moves at the play speed.
       earthCoast?.l2 ? L2_PACE_DAYS : undefined,
       // The planet-centred arrival act's band, between the cruise and any descent (RFC-044 step 6).
-      { arrivalScrubberFraction: mission.arrival ? 0.2 : 0 },
+      {
+        arrivalScrubberFraction: mission.arrival ? 0.2 : 0,
+        ...(arrivalFliesOn && arrivalSpan
+          ? {
+              arrivalWithinCruise: {
+                startDays: arrivalSpan.start - arcTimeline.dep_day,
+                endDays: arrivalSpan.end - arcTimeline.dep_day,
+              },
+            }
+          : {}),
+      },
     ),
   );
   let hasLaunchAct = $derived(!!launchProfile);
@@ -2665,6 +2686,15 @@
   $effect(() => () => clearTimeout(noteCaptionTimer));
   function seekPip(pip: EventPip<MissionEvent>) {
     const metDays = Math.max(0, pip.events[0].met);
+    // An event the arrival act plays (JOI) opens the act at that moment of its own clock.
+    const day = arcTimeline.dep_day + metDays;
+    if (mission.arrival && arrivalSpan && day >= arrivalSpan.start && day < arrivalSpan.end) {
+      const p = arrivalPath(mission.arrival.input);
+      const peri = mission.arrival.catalog?.periapsisDay ?? arcTimeline.arr_day;
+      isPlaying = false;
+      applyScrubTarget({ phase: 'arrival', arrivalU: arrivalUAt(p, (day - peri) * 86_400) });
+      return;
+    }
     // A seek lands on the note, so the film never passes it: a click on a note shows its caption.
     const note = pip.events.find((e) => e.kind === 'note');
     if (note) showNoteCaption(note);
@@ -4202,10 +4232,14 @@
         return showArrival;
       },
       get hasArrivalAct() {
-        return mission.arrival != null;
+        // A film that flies on ends on its own epilogue, years after its act.
+        return mission.arrival != null && !arrivalFliesOn;
       },
       get arrivalStartDay() {
         return arrivalStartDay;
+      },
+      get arrivalEndDay() {
+        return arrivalFliesOn && arrivalSpan ? arrivalSpan.end : null;
       },
       get showDescent() {
         return showDescent;
@@ -4522,7 +4556,14 @@
           descentProfile = ref.body === body ? ref : { ...ref, body, landingSiteEstimated: true };
           landing = true;
         }
+        if (!landing && mission.arrival?.releases && ref) {
+          // The probe the orbiter carried (Beagle 2) enters next, on its own profile.
+          descentProfile = ref;
+          landing = true;
+        }
         if (landing) descentT = 0;
+        // A film that flies on picks the cruise up where the act ends (decision 16).
+        if (!landing && arrivalFliesOn && arrivalSpan) simDay = arrivalSpan.end;
         dispatchPhase({ type: 'arrivalComplete', landing });
       }}
     />

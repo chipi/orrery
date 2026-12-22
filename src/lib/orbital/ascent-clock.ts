@@ -34,6 +34,10 @@ export interface JourneyTimeline {
   /** Fraction of the scrubber the planet-centred arrival act occupies, between the cruise and the
    *  descent (RFC-044 step 6). 0 = no arrival act. */
   arrivalScrubberFraction: number;
+  /** A mid-film arrival act (RFC-044 decision 16): the cruise days it plays, from the sphere of
+   *  influence to the end of its first orbit. The cruise band skips them and the arrival band sits
+   *  in the gap; the cruise plays on after it. Absent, the act follows the cruise. */
+  arrivalWithinCruise?: { startDays: number; endDays: number };
   /** When set, the cruise band is even in log(1 + days / this), the pace an L2 cruise plays at
    *  (`l2PlayRateDaysPerS`), so the playhead crosses the band at one speed and the first days get
    *  their share instead of a sliver. Absent = linear in days. */
@@ -81,7 +85,10 @@ export function makeTimeline(
   descentDurationS = 0,
   descentScrubberFraction = 0,
   cruisePaceDays?: number,
-  opts: { arrivalScrubberFraction?: number } = {},
+  opts: {
+    arrivalScrubberFraction?: number;
+    arrivalWithinCruise?: { startDays: number; endDays: number };
+  } = {},
 ): JourneyTimeline {
   // A flight with no launch act (a /plan flight without a rocket) has no ascent slice.
   const fA = ascentDurationS > 0 ? Math.min(0.9, Math.max(0.01, ascentScrubberFraction)) : 0;
@@ -95,12 +102,79 @@ export function makeTimeline(
     descentDurationS: Math.max(0, descentDurationS),
     descentScrubberFraction: Math.max(0, fD),
     arrivalScrubberFraction: Math.max(0, fR),
+    // Only an act that ends before the cruise does sits inside it.
+    ...(fR > 0 &&
+    opts.arrivalWithinCruise &&
+    opts.arrivalWithinCruise.endDays < cruiseDurationDays &&
+    opts.arrivalWithinCruise.startDays < opts.arrivalWithinCruise.endDays
+      ? { arrivalWithinCruise: opts.arrivalWithinCruise }
+      : {}),
     ...(cruisePaceDays && cruisePaceDays > 0 ? { cruisePaceDays } : {}),
+  };
+}
+
+/** A mid-film act's layout on the bar: the cruise days without the act's span (`X`), the band's
+ *  start (`bStart`) and the cruise band's width without it (`span`). */
+function midFilm(tl: JourneyTimeline) {
+  const g = tl.arrivalWithinCruise;
+  if (!g) return null;
+  const fA = tl.ascentScrubberFraction;
+  const fR = tl.arrivalScrubberFraction;
+  const descentStart = Math.max(fA, 1 - tl.descentScrubberFraction);
+  const skipped = g.endDays - g.startDays;
+  const rest: JourneyTimeline = { ...tl, cruiseDurationDays: tl.cruiseDurationDays - skipped };
+  const span = descentStart - fA - fR;
+  return {
+    g,
+    skipped,
+    rest,
+    span,
+    descentStart,
+    bStart: fA + cruiseBandShare(g.startDays, rest) * span,
   };
 }
 
 /** Map a scrubber position u∈[0,1] to a resolved journey instant. */
 export function scrubberToPoint(u: number, tl: JourneyTimeline): ClockPoint {
+  const mid = midFilm(tl);
+  if (mid) {
+    const c = Math.min(1, Math.max(0, u));
+    const fA = tl.ascentScrubberFraction;
+    const fR = tl.arrivalScrubberFraction;
+    const at = { ascentT: tl.ascentDurationS, descentT: 0 };
+    if (fA > 0 && c <= fA)
+      return {
+        phase: 'ascent',
+        ascentT: (c / fA) * tl.ascentDurationS,
+        cruiseMetDays: 0,
+        descentT: 0,
+      };
+    if (c < mid.bStart)
+      return {
+        phase: 'cruise',
+        ...at,
+        cruiseMetDays: cruiseBandDays((c - fA) / mid.span, mid.rest),
+      };
+    // The band's far edge is the cruise resuming, where the act hands back.
+    if (c < mid.bStart + fR)
+      return {
+        phase: 'arrival',
+        ...at,
+        cruiseMetDays: mid.g.startDays,
+        arrivalU: Math.min(1, (c - mid.bStart) / fR),
+      };
+    if (c <= mid.descentStart || tl.descentScrubberFraction <= 0) {
+      const x = cruiseBandDays((c - fA - fR) / mid.span, mid.rest);
+      return { phase: 'cruise', ...at, cruiseMetDays: x + mid.skipped };
+    }
+    const f = (c - mid.descentStart) / tl.descentScrubberFraction;
+    return {
+      phase: 'descent',
+      ascentT: tl.ascentDurationS,
+      cruiseMetDays: tl.cruiseDurationDays,
+      descentT: f * tl.descentDurationS,
+    };
+  }
   const c = Math.min(1, Math.max(0, u));
   const fA = tl.ascentScrubberFraction;
   const fD = tl.descentScrubberFraction;
@@ -141,6 +215,20 @@ export function scrubberToPoint(u: number, tl: JourneyTimeline): ClockPoint {
 
 /** Inverse of {@link scrubberToPoint}: a resolved instant back to u∈[0,1]. */
 export function pointToScrubber(p: ClockPoint, tl: JourneyTimeline): number {
+  const mid = midFilm(tl);
+  if (mid && p.phase !== 'ascent' && p.phase !== 'descent') {
+    const fA = tl.ascentScrubberFraction;
+    const fR = tl.arrivalScrubberFraction;
+    if (p.phase === 'arrival') return mid.bStart + Math.max(0, Math.min(1, p.arrivalU ?? 0)) * fR;
+    const d = p.cruiseMetDays;
+    if (d <= mid.g.startDays) return Math.max(fA, fA + cruiseBandShare(d, mid.rest) * mid.span);
+    // A day inside the act's span (an event the act plays, JOI) sits across the band in order.
+    if (d < mid.g.endDays) return mid.bStart + ((d - mid.g.startDays) / mid.skipped) * fR;
+    return Math.min(
+      mid.descentStart,
+      Math.max(mid.bStart + fR, fA + fR + cruiseBandShare(d - mid.skipped, mid.rest) * mid.span),
+    );
+  }
   const fA = tl.ascentScrubberFraction;
   const fD = tl.descentScrubberFraction;
   const fR = tl.arrivalScrubberFraction ?? 0;

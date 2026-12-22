@@ -254,6 +254,15 @@ describe('reduceFlyAct — the arrival act', () => {
     ).toBe('arrival');
   });
 
+  it('arrivalComplete returns a film that flies on to the cruise (Juno, decision 16)', () => {
+    expect(
+      reduceFlyAct('arrival', inputs({ arrivalAvailable: true, arrivalFliesOn: true }), {
+        type: 'arrivalComplete',
+        landing: false,
+      }),
+    ).toBe('cruise');
+  });
+
   it('a scrub into the arrival band shows the act; its state flags and segment follow', () => {
     expect(
       reduceFlyAct('cruise', inputs({ arrivalAvailable: true }), {

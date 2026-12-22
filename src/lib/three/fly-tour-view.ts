@@ -130,6 +130,27 @@ export function createTourView(o: TourViewOptions) {
     /** The sim days the tour spans. */
     startDay: t0Day,
     endDay: t0Day + tEnd / 86_400,
+    /** The HUD's numbers at the sim day: the orbit the craft is on (1 = the first after the
+     *  insertion) of how many, its period (days), altitude (km) and speed (km/s) relative to the
+     *  planet, and the days to the next periapsis (null after the last). */
+    stateAt(simDay: number) {
+      const t = Math.min(tEnd, Math.max(0, (simDay - t0Day) * 86_400));
+      const p = tourPosition(s, t);
+      const q = tourPosition(s, Math.min(tEnd, t + 60));
+      const speed = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) / 60;
+      let k = 0;
+      while (k + 1 < peris.length && s[peris[k + 1]][0] * 60 <= t) k++;
+      const next = k + 1 < peris.length ? s[peris[k + 1]][0] * 60 : null;
+      const end = next ?? s[s.length - 1][0] * 60;
+      return {
+        orbit: k + 1,
+        orbits: peris.length,
+        periodDays: (end - s[peris[k]][0] * 60) / 86_400,
+        altKm: Math.hypot(...p) - R,
+        speedKms: speed,
+        toPeriapsisDays: next == null ? null : (next - t) / 86_400,
+      };
+    },
     /** Draw the tour at the sim day: the craft, its orbit, the frame. */
     render(renderer: THREE.WebGLRenderer, aspect: number, simDay: number) {
       const t = Math.min(tEnd, Math.max(0, (simDay - t0Day) * 86_400));

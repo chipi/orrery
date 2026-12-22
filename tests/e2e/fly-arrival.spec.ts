@@ -311,6 +311,7 @@ test("Dawn: two acts flown from Horizons' positions, Vesta mid-film and Ceres at
 
 test("Juno after its act: the planet-centred tour from JPL Horizons, the cruise's markers gone (6g)", async ({
   page,
+  isMobile,
 }) => {
   test.setTimeout(90_000);
   const tour = page.waitForResponse((r) => r.url().includes('fly-tours/juno.json') && r.ok());
@@ -331,4 +332,7 @@ test("Juno after its act: the planet-centred tour from JPL Horizons, the cruise'
   );
   await expect(page.locator('[data-testid="arrival-scene"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="fd-phase-markers-overlay"]')).toHaveCount(0);
+  // the HUD says so: IN ORBIT, and on desktop the orbit it is on
+  await expect(page.getByText('IN ORBIT', { exact: true }).first()).toBeVisible();
+  if (!isMobile) await expect(page.locator('[data-testid="tour-orbit"]')).toContainText(' of ');
 });

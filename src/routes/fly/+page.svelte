@@ -2001,14 +2001,29 @@
   // pill. ESC + backdrop close. Lives in the regime-panel z-stack at
   // zIndex=28 so the cinematic stays uninterrupted underneath.
   let phasePanelOpen = $state(false);
+  // The tour is on screen: after the act, before the film's end (the frame runner's own test).
+  const tourNow = $derived(
+    tourView != null &&
+      !showArrival &&
+      arrivalSpan != null &&
+      simDay >= arrivalSpan.end &&
+      simDay <= tourView.endDay,
+  );
+  const tourState = $derived(tourNow && tourView ? tourView.stateAt(simDay) : null);
+  const fmtKm = (km: number) =>
+    km >= 1e6
+      ? m.fly_hud_mkm({ value: (km / 1e6).toFixed(2) })
+      : m.fly_tour_km({ value: Math.round(km).toLocaleString() });
   let phaseLabel = $derived(
-    phase === 'pre-launch'
-      ? m.fly_phase_pre_launch()
-      : phase === 'outbound'
-        ? m.fly_phase_outbound()
-        : phase === 'return'
-          ? m.fly_phase_return()
-          : m.fly_phase_arrived(),
+    tourNow
+      ? m.fly_phase_in_orbit()
+      : phase === 'pre-launch'
+        ? m.fly_phase_pre_launch()
+        : phase === 'outbound'
+          ? m.fly_phase_outbound()
+          : phase === 'return'
+            ? m.fly_phase_return()
+            : m.fly_phase_arrived(),
   );
 
   // GH #107 — science chip on the HUD phase pill.
@@ -4997,7 +5012,11 @@
       </span>
       <span class="mh-row">
         <span>{m.fly_hud_met_value({ day: Math.round(met).toString() })}</span>
-        <span>{m.fly_hud_kms({ value: (cisRange?.speedKms ?? heliocentricKms).toFixed(2) })}</span>
+        <span
+          >{m.fly_hud_kms({
+            value: (tourState?.speedKms ?? cisRange?.speedKms ?? heliocentricKms).toFixed(2),
+          })}</span
+        >
         <span
           >{m.fly_hud_mkm({
             value: distFromEarthMkm < 1 ? distFromEarthMkm.toFixed(2) : distFromEarthMkm.toFixed(0),
@@ -5517,16 +5536,20 @@
 
     <!-- Navigation HUD (left stack, below identity) -->
     <aside class="hud hud-navigation" aria-label={m.fly_panel_navigation()}>
-      <div class="hud-row">
-        <span class="hud-key"
-          >{m.fly_hud_velocity()}<ScienceChip
-            tab="orbits"
-            section="vis-viva"
-            label={m.chip_label_vis_viva()}
-          /></span
-        >
-        <span class="hud-val">{m.fly_hud_kms({ value: heliocentricKms.toFixed(2) })}</span>
-      </div>
+      <!-- In orbit the Sun-centred speed and the distance to the planet (its altitude) give way to
+           the tour's rows. -->
+      {#if !tourState}
+        <div class="hud-row">
+          <span class="hud-key"
+            >{m.fly_hud_velocity()}<ScienceChip
+              tab="orbits"
+              section="vis-viva"
+              label={m.chip_label_vis_viva()}
+            /></span
+          >
+          <span class="hud-val">{m.fly_hud_kms({ value: heliocentricKms.toFixed(2) })}</span>
+        </div>
+      {/if}
       <div class="hud-row">
         <span class="hud-key"
           >{m.fly_hud_dist_earth()}<ScienceChip
@@ -5545,7 +5568,45 @@
           >
         </span>
       </div>
-      {#if distFromTargetMkm !== null}
+      {#if tourState && mission.arrival}
+        <!-- In orbit (RFC-044 step 6g): the craft's orbit round the planet, from JPL Horizons. -->
+        <div class="hud-row" data-testid="tour-orbit">
+          <span class="hud-key">{m.fly_tour_orbit()}</span>
+          <span class="hud-val"
+            >{m.fly_tour_orbit_value({
+              n: String(tourState.orbit),
+              total: String(tourState.orbits),
+            })}</span
+          >
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">{m.fly_arrival_row_period()}</span>
+          <span class="hud-val">{m.fly_tour_days({ value: tourState.periodDays.toFixed(1) })}</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">{m.fly_tour_altitude()}</span>
+          <span class="hud-val">{fmtKm(tourState.altKm)}</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">{m.fly_tour_speed()}</span>
+          <span class="hud-val"
+            >{m.fly_hud_kms({ value: tourState.speedKms.toFixed(2) })}<span class="hud-val-sub"
+              >&nbsp;·&nbsp;{m.fly_tour_speed_rel({
+                body: destinationLabel(mission.arrival.body),
+              })}</span
+            ></span
+          >
+        </div>
+        {#if tourState.toPeriapsisDays != null}
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_tour_next_periapsis()}</span>
+            <span class="hud-val"
+              >{m.fly_tour_days({ value: tourState.toPeriapsisDays.toFixed(1) })}</span
+            >
+          </div>
+        {/if}
+      {/if}
+      {#if distFromTargetMkm !== null && !tourState}
         <div class="hud-row">
           <span class="hud-key">{m.hud_from_target()}</span>
           <span class="hud-val"
@@ -5652,34 +5713,39 @@
       </aside>
     {/if}
 
-    <!-- Systems HUD (bottom-right) -->
-    <aside class="hud hud-systems" aria-label={m.fly_panel_systems()}>
-      {#if mission.dv_used != null && dvRemaining != null}
-        <div class="hud-row">
-          <span class="hud-key">{m.fly_hud_dv_used()}</span>
-          <span class="hud-val">{m.fly_hud_kms({ value: mission.dv_used.toFixed(2) })}</span>
-        </div>
-        <div class="hud-row">
-          <span class="hud-key">{m.fly_hud_dv_remaining()}</span>
-          <span class="hud-val accent">{m.fly_hud_kms({ value: dvRemaining.toFixed(2) })}</span>
-        </div>
-        <div class="dv-bar" aria-hidden="true">
-          <div
-            class="dv-fill"
-            style:width="{Math.min(
-              100,
-              (mission.dv_used / Math.max(0.01, mission.dv_total)) * 100,
-            )}%"
-          ></div>
-        </div>
-      {/if}
-      <div class="hud-row">
-        <span class="hud-key">{m.fly_hud_eta()}</span>
-        <span class="hud-val"
-          >{m.fly_hud_eta_value({ day: Math.round(hudEtaDays).toString() })}</span
-        >
-      </div>
-    </aside>
+    <!-- Systems HUD (bottom-right); in orbit with no Δv record it has nothing left to show. -->
+    {#if !tourState || (mission.dv_used != null && dvRemaining != null)}
+      <aside class="hud hud-systems" aria-label={m.fly_panel_systems()}>
+        {#if mission.dv_used != null && dvRemaining != null}
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_hud_dv_used()}</span>
+            <span class="hud-val">{m.fly_hud_kms({ value: mission.dv_used.toFixed(2) })}</span>
+          </div>
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_hud_dv_remaining()}</span>
+            <span class="hud-val accent">{m.fly_hud_kms({ value: dvRemaining.toFixed(2) })}</span>
+          </div>
+          <div class="dv-bar" aria-hidden="true">
+            <div
+              class="dv-fill"
+              style:width="{Math.min(
+                100,
+                (mission.dv_used / Math.max(0.01, mission.dv_total)) * 100,
+              )}%"
+            ></div>
+          </div>
+        {/if}
+        <!-- The arrival's ETA is past once the craft is in orbit (the tour). -->
+        {#if !tourState}
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_hud_eta()}</span>
+            <span class="hud-val"
+              >{m.fly_hud_eta_value({ day: Math.round(hudEtaDays).toString() })}</span
+            >
+          </div>
+        {/if}
+      </aside>
+    {/if}
 
     <!-- Live spacecraft state card — Phase J.4 fly-hover. Lens +
          'hover' layer gated. Sits as the bottom-most left-rail panel

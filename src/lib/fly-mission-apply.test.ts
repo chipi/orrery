@@ -5,6 +5,7 @@ import {
   computeScenarioApply,
   computePlanApply,
   computePlanApplyMoon,
+  planLander,
   FLYBY_OFFSET_FRACTION,
   flyDestinationOf,
   flyHudTargetAt,
@@ -476,6 +477,7 @@ describe('computePlanApply', () => {
 describe('computePlanApplyMoon with a rocket handoff', () => {
   it('carries the vehicle, payload and a MOON dest (so the injection burn is TLI)', () => {
     const r = computePlanApplyMoon(
+      'LANDING',
       9000,
       4,
       { dvFallback: 12.5 },
@@ -489,6 +491,36 @@ describe('computePlanApplyMoon with a rocket handoff', () => {
     expect(r.missionMeta.vehicle).toBe('SLS Block 1');
     expect(r.missionMeta.dest).toBe('MOON');
     expect(r.missionMeta.fleet_refs).toEqual([{ id: 'sls-block-1', role: 'launcher' }]);
+  });
+});
+
+describe('computePlanApplyMoon follows ?type (RFC-044 step 6d)', () => {
+  it("ORBIT: /plan's 100 km lunar orbit, titled ORBIT, no lander", () => {
+    const r = computePlanApplyMoon('ORBIT', 9000, 4, { dvFallback: 0 });
+    expect(r.missionMeta.name).toBe('EARTH → MOON · ORBIT');
+    expect(r.missionMeta.lunarLander).toBeUndefined();
+    const orbit = r.cislunarTrajectory.phases.find((p) => p.type === 'lunar_orbit');
+    expect(orbit).toBeDefined();
+    expect(r.appliedId).toBe('plan-moon-ORBIT');
+  });
+
+  it('FLYBY: the free return TLI alone gives, past the Moon at the TOF and home at twice it', () => {
+    const r = computePlanApplyMoon('FLYBY', 9000, 4, { dvFallback: 0 });
+    expect(r.missionMeta.name).toBe('EARTH → MOON · FLYBY');
+    expect(r.isFreeReturn).toBe(true);
+    expect(r.timeline.arr_day).toBe(9008);
+    const pass = r.cislunarTrajectory.phases.find((p) => p.type === 'lunar_flyby')!;
+    expect(pass.start_met_days).toBeLessThan(4);
+    expect(pass.end_met_days).toBeGreaterThan(4);
+    expect(r.cislunarTrajectory.phases.at(-1)?.type).toBe('tei_coast');
+    expect(r.cislunarTrajectory.phases.find((p) => p.type === 'lunar_orbit')).toBeUndefined();
+  });
+
+  it("LANDING: orbit, then Chandrayaan-3's descent, as its own film lands", () => {
+    const r = computePlanApplyMoon('LANDING', 9000, 4, { dvFallback: 0 });
+    expect(r.missionMeta.name).toBe('EARTH → MOON · LANDING');
+    expect(r.missionMeta.lunarLander?.missionId).toBe('chandrayaan3');
+    expect(planLander(r.missionMeta)?.name).toBe('Chandrayaan-3');
   });
 });
 

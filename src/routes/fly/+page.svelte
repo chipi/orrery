@@ -49,6 +49,7 @@
     flyDestinationOf,
     flyHudTargetAt,
     landingDay,
+    planLander,
     landsMidFilm,
     orbitInsertionDay,
     planTypeFromParam,
@@ -830,7 +831,7 @@
   let splashdownActive = $state(false);
   $effect(() => {
     // A /plan landing flies its reference lander's descent (RFC-044 step 6d, decision 10).
-    const id = mission.id ?? mission.arrival?.lander?.missionId;
+    const id = mission.id ?? planLander(mission)?.missionId;
     splashdownActive = false;
     if (!hasDescentProfile(id)) {
       missionDescentProfile = null;
@@ -839,7 +840,7 @@
     }
     void loadDescentProfile(id, fetch, base)
       .then((p) => {
-        if ((mission.id ?? mission.arrival?.lander?.missionId) === id) {
+        if ((mission.id ?? planLander(mission)?.missionId) === id) {
           missionDescentProfile = p;
           // A return leg already flying (?leg=return) keeps the descent act on the capsule.
           if (!untrack(() => splashdownActive)) descentProfile = p;
@@ -1079,7 +1080,7 @@
       ? {
           name: mission.name,
           // A /plan landing names the catalog lander it flies.
-          agency: mission.arrival?.lander?.name ?? mission.agency ?? mission.agency_full ?? '',
+          agency: planLander(mission)?.name ?? mission.agency ?? mission.agency_full ?? '',
           body: descentProfile.body,
           siteId: descentProfile.siteId,
           // An estimated landing point (no source gives it) is not printed as if it were known.
@@ -3236,8 +3237,13 @@
     applyPlanSelectionToPage(flyApplyCtx, dest, type, depDay, tofDays, extras);
   }
 
-  function applyPlanSelectionMoon(depDay: number, tofDays: number, extras?: PlanFlightExtras) {
-    applyPlanSelectionMoonToPage(flyApplyCtx, depDay, tofDays, extras);
+  function applyPlanSelectionMoon(
+    type: PlanSelectionType,
+    depDay: number,
+    tofDays: number,
+    extras?: PlanFlightExtras,
+  ) {
+    applyPlanSelectionMoonToPage(flyApplyCtx, type, depDay, tofDays, extras);
   }
 
   /** What /plan hands /fly besides the arc (UXD-042): the destination enum, the moon a
@@ -3308,7 +3314,7 @@
         );
         if (myLoadId !== currentLoadId) return; // newer load superseded us
         if (resolved.kind === 'moon') {
-          applyPlanSelectionMoon(depDay, tofDays, extras);
+          applyPlanSelectionMoon(planTypeFromParam(typeParam), depDay, tofDays, extras);
         } else {
           applyPlanSelection(resolved.dest, planTypeFromParam(typeParam), depDay, tofDays, extras);
         }

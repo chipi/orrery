@@ -41,6 +41,10 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   now come from the Lab's `lab_f_rocketlift_r_*` messages (`plan/rocket-name.ts`).
 - The dv waterfall drew a false "Short by" row under every cost-only figure (dv-to-orbit, the
   descent cards); fixed in the shared chart in step 5, not looked at card by card on /lab.
+- /fly Moon plan flights (no craft model): mid-transit the chase camera sits on the cislunar
+  craft glyph (`fly-cislunar-overlays.ts`, the red sprite), which fills the view as a pixelated red
+  disc. Seen 2026-12-22 on ORBIT and FLYBY under SwiftShader; not checked against the branch point
+  or on a GPU. The catalog Moon missions carry models.
 - /fly arrival at Bennu: at true scale with the 20 km station (Hayabusa2's at Ryugu), Bennu (245 m)
   is a speck in the wide shots; OSIRIS-REx's own 1.75 km orbit would frame it better (a per-body
   station is a design call).
@@ -61,9 +65,6 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   locales) where NASA's press kit says about 5,800 kg (12,800 lb incl. 6,060 lb propellant; the
   6,065 looks like the propellant figure). Kept for now (decision 7 B: no extra research); a
   correction touches every copy and its translations.
-- /fly reads `?type` (ORBIT is a real type since 7e3f18fa805) but flies ORBIT and LANDING
-  alike: one way to the planet's centre, no burn or orbit (`computePlanApply`); the Moon plan
-  flight is titled LANDING whatever the type. Step 6 settles them.
 
 ## Waiting on the operator
 

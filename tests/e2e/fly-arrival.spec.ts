@@ -161,3 +161,21 @@ test("Phobos: Mars's leg, a rendezvous, then Hayabusa2's touch-and-go at Phobos 
   await expect(page.locator('.descent .act-sub')).toContainText('Hayabusa2');
   await expect(page.locator('.descent .act-dossier')).toContainText('Phobos');
 });
+
+test("the Moon: ?type is the flight's (a flyby the free return), a landing Chandrayaan-3's descent", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto('/fly?dest=moon&type=orbit&dep=9000&tof=4');
+  await expect.poll(() => page.evaluate(() => window.__flyMissionId?.())).toBe('plan-moon-ORBIT');
+  await page.goto('/fly?dest=moon&type=flyby&dep=9000&tof=4');
+  await expect.poll(() => page.evaluate(() => window.__flyMissionId?.())).toBe('plan-moon-FLYBY');
+  await expect(page.locator('body')).toContainText(/free-return/i);
+  await page.goto('/fly?dest=moon&type=landing&dep=9000&tof=4');
+  await expect.poll(() => page.evaluate(() => window.__flyMissionId?.())).toBe('plan-moon-LANDING');
+  const play = page.getByRole('button', { name: /^Play$/ }).first();
+  if (await play.isVisible().catch(() => false)) await play.click();
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 60_000 });
+  await expect(page.locator('.descent .act-sub')).toContainText('Chandrayaan-3');
+  await expect(page.locator('.descent .act-dossier')).toContainText('Moon');
+});

@@ -108,6 +108,8 @@ describe('interplanetaryMoonDv — honesty bar (ADR-086)', () => {
     expect(phobos).toBeGreaterThan(3); // still a real Mars-transfer + rendezvous
   });
 
+  // A grid search per moon (nine of them): measured 855 ms alone, 5.2 s under the full suite's
+  // parallel load (2026-12-22), past the 5 s default.
   it('every moon yields a feasible minimum cell with a positive departure v∞ and MOI', () => {
     for (const m of MOONS) {
       const best = minTotal(m);
@@ -115,7 +117,7 @@ describe('interplanetaryMoonDv — honesty bar (ADR-086)', () => {
       expect(best.vInfDep, `${m.id} departure v∞ > 0`).toBeGreaterThan(0);
       expect(best.moi, `${m.id} MOI ≥ 0`).toBeGreaterThanOrEqual(0);
     }
-  });
+  }, 20_000);
 });
 
 describe('interplanetaryMoonDv — vector v∞ regression guard (B1)', () => {

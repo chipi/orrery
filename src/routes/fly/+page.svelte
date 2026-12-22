@@ -317,6 +317,9 @@
   import { dataLoadFailed } from '$lib/data/core';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { ensureFlyArrivals } from '$lib/data/fly-arrivals';
+  import { catalogTour } from '$lib/fly/catalog-arrivals';
+  import { bodyTextureName } from '$lib/three/body-texture-name';
+  import { EQUATORIAL_RADIUS_KM } from '$lib/physics/transfer/planet-constants';
   import { flyTrajectoryPath } from '$lib/data/interstellar';
 
   const FLEET_ROLE_LABEL: Record<string, () => string> = {
@@ -1328,6 +1331,33 @@
     ),
   );
   const activeArrival = $derived(arrivalActs[actIndex]);
+  // Juno, Cassini, Galileo: the planet-centred tour after the act (RFC-044 step 6g), loaded with
+  // the film.
+  let tourView = $state.raw<import('$lib/three/fly-tour-view').TourView | null>(null);
+  $effect(() => {
+    const tour = catalogTour(mission.id);
+    const body = mission.arrival?.body;
+    tourView = null;
+    if (!tour || !body) return;
+    const id = mission.id;
+    void Promise.all([
+      import('$lib/three/fly-tour-view'),
+      fetch(`${base}/data/${tour.path}`).then((r) => {
+        if (!r.ok) throw new Error(`${tour.path}: ${r.status}`);
+        return r.json();
+      }),
+    ])
+      .then(([mod, data]) => {
+        if (mission.id !== id) return;
+        tourView = mod.createTourView({
+          data,
+          radiusKm: EQUATORIAL_RADIUS_KM[body],
+          textureUrl: `${base}/textures/2k_${bodyTextureName(body)}.jpg`,
+          rings: tour.rings,
+        });
+      })
+      .catch(dataLoadFailed);
+  });
   // Dawn's acts fly their positions as flown (decision 18), fetched with the act.
   const arrivalSpecReady = (spec: ArrivalSpec): Promise<ArrivalSpec> =>
     spec.spiral && !spec.spiral.data
@@ -4269,6 +4299,12 @@
       },
       get arrivalStartDay() {
         return arrivalStartDay;
+      },
+      get tourView() {
+        return tourView;
+      },
+      get tourFromDay() {
+        return arrivalSpan?.end ?? Infinity;
       },
       get arrivalEndDay() {
         return arrivalFliesOn && arrivalSpan ? arrivalSpan.end : null;

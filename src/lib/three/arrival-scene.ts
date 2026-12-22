@@ -41,6 +41,15 @@ const AMBER = 0xf5b44a;
 // The camera sits above the orbit plane and off its axis, so the ellipse reads as an ellipse.
 const ELEVATION = (24 * Math.PI) / 180;
 const AZIMUTH = (-62 * Math.PI) / 180;
+/** The wide shots' direction from their target (the act's; the in-orbit tour looks down steeper,
+ *  `elevation` in radians, so years of orbits read as orbits, not slivers). */
+export function wideDirection(elevation = ELEVATION): THREE.Vector3 {
+  return new THREE.Vector3(
+    Math.cos(elevation) * Math.sin(AZIMUTH),
+    Math.sin(elevation),
+    Math.cos(elevation) * Math.cos(AZIMUTH),
+  );
+}
 
 function toScene(p: { x: number; y: number }, radiusKm: number): THREE.Vector3 {
   return new THREE.Vector3(p.x / radiusKm, 0, -p.y / radiusKm);
@@ -58,7 +67,7 @@ function sampleTimes(t0: number, t1: number, n: number): number[] {
   return Array.from({ length: n + 1 }, (_, i) => inv(a + ((b - a) * i) / n));
 }
 
-function line(points: THREE.Vector3[], color: number, dashed: boolean): THREE.Line {
+export function line(points: THREE.Vector3[], color: number, dashed: boolean): THREE.Line {
   const geo = new THREE.BufferGeometry().setFromPoints(points);
   const mat = dashed
     ? new THREE.LineDashedMaterial({
@@ -74,10 +83,13 @@ function line(points: THREE.Vector3[], color: number, dashed: boolean): THREE.Li
   return l;
 }
 
-export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
-  const { path, radiusKm } = o;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.004, 50000);
+/** The body at true scale (radius 1, scene units are its radii), its texture and atmosphere rim,
+ *  and the Sun's light; returns the Sun's direction. The arrival act's and the tour's. */
+export function addBody(
+  scene: THREE.Scene,
+  textureUrl: string,
+  rim: [number, number, number] | null,
+): THREE.Vector3 {
   // Lit from above, between the periapsis side (+x, the close shot's) and the wide shots' camera
   // (−x, +z): both see a lit planet, the burn over the day side.
   const sunDir = new THREE.Vector3(0.35, 0.55, 0.75).normalize();
@@ -87,25 +99,42 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
   sun.position.copy(sunDir).multiplyScalar(100);
   scene.add(sun);
 
-  const tex = new THREE.TextureLoader().load(o.textureUrl);
+  const tex = new THREE.TextureLoader().load(textureUrl);
   tex.colorSpace = THREE.SRGBColorSpace;
   const planet = new THREE.Mesh(
     new THREE.SphereGeometry(1, 96, 64),
     new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0 }),
   );
   scene.add(planet);
-  if (o.rim) {
+  if (rim) {
     scene.add(
       buildAtmosphereGlow({
         radius: 1,
         thickness: 0.025,
         sunDir,
-        low: o.rim,
+        low: rim,
         strength: 0.8,
         haze: 0.4,
       }),
     );
   }
+
+  return sunDir;
+}
+
+/** The craft: a cone at a constant size on screen (the caller scales it). */
+export function craftMarker(): THREE.Mesh {
+  return new THREE.Mesh(
+    new THREE.ConeGeometry(0.5, 1.4, 12),
+    new THREE.MeshBasicMaterial({ color: 0xe6e9f2 }),
+  );
+}
+
+export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
+  const { path, radiusKm } = o;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.004, 50000);
+  addBody(scene, o.textureUrl, o.rim ?? null);
 
   // The approach: dashed, from the sphere of influence to periapsis (or the entry interface).
   const tIn = path.kind === 'entry' ? path.tEnd : 0;
@@ -153,10 +182,7 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
     scene.add(moonMesh);
   }
 
-  const craft = new THREE.Mesh(
-    new THREE.ConeGeometry(0.5, 1.4, 12),
-    new THREE.MeshBasicMaterial({ color: 0xe6e9f2 }),
-  );
+  const craft = craftMarker();
   scene.add(craft);
   const plume = new THREE.Mesh(
     new THREE.ConeGeometry(0.35, 3.2, 16, 1, true),
@@ -197,11 +223,7 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
     snap = false;
     // Wide: from a fixed side, so the ellipse reads as one. Close: from above the craft, outward
     // from the planet and a little behind it, so the planet lies below and the burn ahead.
-    const wideDir = new THREE.Vector3(
-      Math.cos(ELEVATION) * Math.sin(AZIMUTH),
-      Math.sin(ELEVATION),
-      Math.cos(ELEVATION) * Math.cos(AZIMUTH),
-    );
+    const wideDir = wideDirection();
     const closeDir = here
       .clone()
       .normalize()
@@ -257,10 +279,12 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
         const m = obj as THREE.Mesh;
         m.geometry?.dispose();
         const mat = m.material as THREE.Material | THREE.Material[] | undefined;
-        if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
-        else mat?.dispose();
+        // Each material with its map (the body's and the moon's textures).
+        for (const x of Array.isArray(mat) ? mat : mat ? [mat] : []) {
+          (x as THREE.MeshStandardMaterial).map?.dispose();
+          x.dispose();
+        }
       });
-      tex.dispose();
     },
   };
 }

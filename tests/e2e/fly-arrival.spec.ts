@@ -308,3 +308,27 @@ test("Dawn: two acts flown from Horizons' positions, Vesta mid-film and Ceres at
     await expect(page.locator('.fly-act .source')).toContainText('as flown');
   }
 });
+
+test("Juno after its act: the planet-centred tour from JPL Horizons, the cruise's markers gone (6g)", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const tour = page.waitForResponse((r) => r.url().includes('fly-tours/juno.json') && r.ok());
+  await page.goto('/fly?mission=juno&debug=1');
+  await tour;
+  const band = page.locator('[data-testid="arrival-band"]');
+  await expect(band).toBeVisible({ timeout: 30_000 });
+  const b = (await band.boundingBox())!;
+  const bar = (await page.locator('input.scrub').boundingBox())!;
+  // past the band: the tour, years into the orbit
+  await page.locator('input.scrub').evaluate(
+    (el, v) => {
+      const input = el as HTMLInputElement;
+      input.value = String(v);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+    (b.x + b.width - bar.x) / bar.width + 0.15,
+  );
+  await expect(page.locator('[data-testid="arrival-scene"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="fd-phase-markers-overlay"]')).toHaveCount(0);
+});

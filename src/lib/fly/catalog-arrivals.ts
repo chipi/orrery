@@ -128,3 +128,15 @@ export function catalogArrivalSpec(
     },
   };
 }
+
+/** The films that stay at their planet after the act (RFC-044 step 6g, decision 19): the tour's
+ *  data file and whether the planet has rings. */
+const TOURS: Readonly<Record<string, { path: string; rings: boolean }>> = {
+  juno: { path: 'fly-tours/juno.json', rings: false },
+  cassini: { path: 'fly-tours/cassini.json', rings: true },
+  galileo: { path: 'fly-tours/galileo.json', rings: false },
+};
+
+export function catalogTour(id: string | undefined): { path: string; rings: boolean } | null {
+  return (id && TOURS[id]) || null;
+}

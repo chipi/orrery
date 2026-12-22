@@ -223,6 +223,10 @@ export interface FlyFrameBridge {
   readonly arrivalStartDay: number | null;
   /** Where a mid-film arrival act ends and the cruise flies on (decision 16); null otherwise. */
   readonly arrivalEndDay: number | null;
+  /** The in-orbit tour after the arrival act (Juno, Cassini, Galileo; RFC-044 6g), once loaded, and
+   *  the day it takes over from (the act's end). */
+  readonly tourView: import('./fly-tour-view').TourView | null;
+  readonly tourFromDay: number;
   /** An act is ending: draw under it this frame (cruise-cover.ts `createHandoff`). */
   readonly cruiseHandoff: boolean;
   readonly openingActive: boolean;
@@ -428,6 +432,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let narrowView: ReturnType<typeof createNarrowAngleView> | null = null;
   let balloonView: ReturnType<typeof createBalloonView> | null = null;
   let passView: ReturnType<typeof createMoonPassView> | null = null;
+  /** The planet-centred tour is on screen (RFC-044 6g): after the act, before the film's end. */
+  const inTour = () =>
+    bridge.tourView != null &&
+    !bridge.showArrival &&
+    bridge.simDay >= bridge.tourFromDay &&
+    bridge.simDay <= bridge.tourView.endDay;
   let cometTail: ReturnType<typeof createCometTail> | null = null;
   let impactFlashes: ReturnType<typeof createImpactFlashes> | null = null;
   let releaseDrift: ReturnType<typeof createReleaseDrift> | null = null;
@@ -2429,6 +2439,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           beats: flightBeats(bridge.mission.id ?? ''),
           metS,
         });
+      } else if (inTour()) {
+        // Juno, Cassini, Galileo after their arrival act: the planet-centred tour (RFC-044 6g).
+        bridge.tourView!.render(renderer, camera.aspect, bridge.simDay);
       } else if (narrowFov != null) {
         // The craft's narrow-angle camera (Voyager 1's Pale Blue Dot): its own layer, no bloom
         // to smear the dot.
@@ -2516,9 +2529,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       });
       // A flyby or the craft-led cruise holds a close frame: the arc's phase markers (launch,
       // separation) are clutter there and sat cut at the screen edge on a phone (review call 7).
+      // The planet-centred tour draws its own scene: the cruise's markers would float over it.
       const closeFrame =
-        bridge.viewMode === 'heliocentric' &&
-        ((flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) || flyCam.cruiseShot !== null);
+        inTour() ||
+        (bridge.viewMode === 'heliocentric' &&
+          ((flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) ||
+            flyCam.cruiseShot !== null));
       // In the Earth–Moon view a marker never sits over the craft, and none show in the crew's
       // own view (Earthrise).
       let craftPx: { x: number; y: number } | null = null;
@@ -2565,10 +2581,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       });
       // A beat drawn in its own scene (the balloon, a moon or small body, a plunge) shows none of
       // the cruise's markers: they would sit over a picture they do not belong to.
-      const ownScene = ['balloon', 'moon_pass', 'plunge'].includes(
-        frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day)?.sight ??
-          '',
-      );
+      const ownScene =
+        ['balloon', 'moon_pass', 'plunge'].includes(
+          frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day)?.sight ??
+            '',
+        ) || inTour();
       if (msScreens && ownScene) bridge.milestoneScreens = [];
       else if (msScreens)
         bridge.milestoneScreens = focusMilestones(msScreens, {

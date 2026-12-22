@@ -137,3 +137,27 @@ test("a Mars landing ends at the entry interface and flies Curiosity's descent a
   await expect(page.locator('.descent .act-sub')).toContainText('Curiosity');
   await expect(page.locator('.descent .act-dossier')).toContainText('5.64 km/s');
 });
+
+test("Phobos: Mars's leg, a rendezvous, then Hayabusa2's touch-and-go at Phobos (6d)", async ({
+  page,
+}) => {
+  await page.goto('/fly?dest=phobos&type=landing&dep=303&tof=307&debug=1');
+  await page
+    .getByRole('button', { name: /SOI ENTRY/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.97);
+  await expect(page.locator('[data-testid="arrival-status"]')).toContainText(/STATION-KEEPING/i);
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('Hayabusa2');
+  await page
+    .getByRole('button', { name: /^Play$/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator('.descent .act-sub')).toContainText('Hayabusa2');
+  await expect(page.locator('.descent .act-dossier')).toContainText('Phobos');
+});

@@ -112,3 +112,14 @@ describe('a moon trip in two legs (RFC-044 step 6c)', () => {
     expect(p.at(0).speed).toBeCloseTo(Math.sqrt(6.51 ** 2 + (2 * mu) / 671100), 9);
   });
 });
+
+describe('a rendezvous at a small body (6d)', () => {
+  it('Bennu: the burn is the whole arrival speed (its gravity barely pulls), then the craft holds', () => {
+    const mu = 4.892e-9;
+    const p = arrivalPath({ mu, soiKm: 500, vInf: 1.5, kind: 'rendezvous', rp: 2.5 });
+    expect(p.dv).toBeCloseTo(1.5, 6);
+    expect(p.at(p.tEnd).speed).toBe(0);
+    expect(p.at(p.tEnd).r).toBe(2.5);
+    expect(p.at(p.tStart).r).toBeCloseTo(500, 0);
+  });
+});

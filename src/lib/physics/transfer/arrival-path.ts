@@ -10,7 +10,7 @@ import type { Vec3 } from '../ephemeris/planets';
 import { propagateConic } from './lambert';
 import { captureBurn } from './capture';
 
-export type ArrivalKind = 'capture' | 'flyby' | 'entry' | 'meet';
+export type ArrivalKind = 'capture' | 'flyby' | 'entry' | 'meet' | 'rendezvous';
 
 export interface ArrivalInput {
   mu: number;
@@ -18,7 +18,9 @@ export interface ArrivalInput {
   soiKm: number;
   vInf: number;
   kind: ArrivalKind;
-  /** capture, flyby: the periapsis radius (km). meet: the radius of the moon's orbit, where the
+  /** rendezvous: the station distance from the body's centre (km), where the burn matches its
+   *  speed and the craft then holds (a small body's gravity is too weak for a capture).
+   *  capture, flyby: the periapsis radius (km). meet: the radius of the moon's orbit, where the
    *  host leg of a moon trip ends (drawn as the tangential meeting; the speed there is exact). */
   rp?: number;
   /** capture: the first orbit's apoapsis radius (km). */
@@ -134,6 +136,27 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
       dv: 0,
       turnDeg: (2 * Math.asin(1 / e) * 180) / Math.PI,
       at: onHyperbola,
+    };
+  }
+  if (kind === 'rendezvous') {
+    // The burn at the station point takes the whole speed there (≈ v∞: the body barely pulls); the
+    // craft then holds beside the body, a few hours of the act.
+    const station = approach(0);
+    const holdS = 6 * 3600;
+    return {
+      kind,
+      mu,
+      tStart,
+      tEnd: holdS,
+      rp,
+      eccentricity: e,
+      vPeriIn,
+      vPeriOut: 0,
+      dv: vPeriIn,
+      at: (t) => {
+        if (t < 0) return onHyperbola(t);
+        return { pos: station, r: rp, speed: 0 };
+      },
     };
   }
   if (kind === 'meet') {

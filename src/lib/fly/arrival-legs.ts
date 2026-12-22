@@ -11,7 +11,9 @@ import { MOONS, lowOrbitRadiusKm, MU_HOST } from '$lib/physics/transfer/moon-tra
 import { DESTINATIONS, type PlanDestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 import { CLOSE_WINDOW_S } from '$lib/orbital/arrival-director';
 import { ENTRY_RADIUS_KM } from '$lib/physics/transfer/capture';
-import type { ArrivalSpec } from './arrival-spec';
+import { R_BODY_M } from '$lib/physics/descent/descent-physics-constants';
+import { rendezvousInput, type ArrivalSpec } from './arrival-spec';
+import type { DescentBody } from '$lib/physics/descent/descent-physics';
 
 export interface ArrivalLeg {
   body: PlanDestinationId;
@@ -58,24 +60,27 @@ export function arrivalLegs(spec: ArrivalSpec): ArrivalLeg[] {
   const soiMoon = aMoon * Math.pow(moon.muMoon / MU_HOST[moon.host], 0.4);
   // A landing (Titan) falls to its entry interface at the reference lander's angle; an orbit is
   // the insertion into the 100 km orbit.
+  const small = moon.id === 'phobos' || moon.id === 'deimos';
   const second = arrivalPath(
-    spec.lander?.kind === 'entry'
-      ? {
-          mu: moon.muMoon,
-          soiKm: soiMoon,
-          vInf: k.vInfMoon,
-          kind: 'entry',
-          entryRadiusKm: ENTRY_RADIUS_KM[moon.id],
-          entryAngleDeg: spec.lander.entryAngleDeg,
-        }
-      : { mu: moon.muMoon, soiKm: soiMoon, vInf: k.vInfMoon, kind: 'capture', rp: rLo, ra: rLo },
+    small
+      ? rendezvousInput(moon.id as DescentBody, k.vInfMoon)
+      : spec.lander?.kind === 'entry'
+        ? {
+            mu: moon.muMoon,
+            soiKm: soiMoon,
+            vInf: k.vInfMoon,
+            kind: 'entry',
+            entryRadiusKm: ENTRY_RADIUS_KM[moon.id],
+            entryAngleDeg: spec.lander.entryAngleDeg,
+          }
+        : { mu: moon.muMoon, soiKm: soiMoon, vInf: k.vInfMoon, kind: 'capture', rp: rLo, ra: rLo },
   );
   host.meets = { id: moon.id as PlanDestinationId, orbitRadiusKm: aMoon };
   return [
     host,
     {
       body: moon.id as PlanDestinationId,
-      radiusKm: moon.radiusKm,
+      radiusKm: small ? R_BODY_M[moon.id as DescentBody] / 1000 : moon.radiusKm,
       path: second,
       clock: arrivalClock(second, CLOSE_WINDOW_S),
       share: 1 - HOST_LEG_SHARE,

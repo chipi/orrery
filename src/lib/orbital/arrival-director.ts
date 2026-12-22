@@ -24,6 +24,8 @@ export const CLOSE_WINDOW_S = 1200;
 export function wideExtent(path: ArrivalPath, radiusKm: number): number {
   // A low circular orbit (a moon's 100 km) is framed with the body whole inside it.
   if (path.kind === 'capture' && path.ra) return Math.max(path.ra / radiusKm, 3);
+  // A rendezvous holds a few station distances round the small body.
+  if (path.kind === 'rendezvous') return Math.max(3, (path.rp / radiusKm) * 3);
   // A moon trip's host leg frames the moon's orbit with room round it.
   if (path.kind === 'meet') return (path.rp / radiusKm) * 1.4;
   return Math.max(12, (path.rp / radiusKm) * 12);

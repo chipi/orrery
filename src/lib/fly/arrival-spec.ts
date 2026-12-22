@@ -26,6 +26,7 @@ import type { MissionEvent } from '$types/mission';
 import type { DescentBody } from '$lib/physics/descent/descent-physics';
 import { MU_BODY_M3_S2, R_BODY_M } from '$lib/physics/descent/descent-physics-constants';
 import type { PlanSelectionType } from '$lib/fly-mission-apply';
+import { horizonsOrbitsLoaded } from '$lib/physics/ephemeris/horizons-orbits';
 import {
   MOONS,
   lowOrbitRadiusKm,
@@ -50,7 +51,7 @@ export interface ReferenceLander {
   missionId: string;
   /** 'entry': through an atmosphere (the act ends at the interface); 'powered': an airless landing
    *  on Chandrayaan-3's engines (the act ends in orbit; decision 11). */
-  kind: 'entry' | 'powered';
+  kind: 'entry' | 'powered' | 'touch';
   /** A powered landing the lander cannot make here, and why (the integrator's verdict). */
   noLanding?: 'thrust' | 'propellant';
   /** The lander's name: a spacecraft name, the same in every language. */
@@ -81,6 +82,21 @@ export const REFERENCE_LANDERS: Readonly<Record<'mars' | 'venus' | 'titan', Refe
   titan: { missionId: 'huygens', kind: 'entry', name: 'Huygens', entryAngleDeg: 65, flownKms: 6 },
 };
 
+/** Pluto and the small bodies sit on JPL Horizons orbits, fetched data: when /fly's load of them
+ *  failed, there is no arrival speed to compute, so no act (the cruise ends as before). */
+const ANALYTIC_PLANETS = new Set([
+  'mercury',
+  'venus',
+  'mars',
+  'jupiter',
+  'saturn',
+  'uranus',
+  'neptune',
+]);
+function orbitKnown(dest: string): boolean {
+  return horizonsOrbitsLoaded() || ANALYTIC_PLANETS.has(dest);
+}
+
 export function planArrivalSpec(
   dest: string,
   type: PlanSelectionType,
@@ -88,7 +104,19 @@ export function planArrivalSpec(
   tofDays: number,
   targetMoon?: string,
 ): ArrivalSpec | null {
+  if (!orbitKnown(dest)) return null;
   if (targetMoon) return moonTripSpec(targetMoon, type, depDay, tofDays);
+  if (dest === 'bennu') {
+    if (type === 'FLYBY') return null;
+    const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS.bennu);
+    if (!v) return null;
+    return {
+      body: 'bennu' as ArrivalPlanet,
+      radiusKm: R_BODY_M.bennu / 1000,
+      input: rendezvousInput('bennu', v.arr),
+      ...(type === 'LANDING' ? { lander: touchLander('bennu') } : {}),
+    };
+  }
   if (type === 'LANDING') {
     if (dest === 'mars' || dest === 'venus') return entrySpec(dest, depDay, tofDays);
     // An airless planet or dwarf planet: captured as for an orbit, then Chandrayaan-3's descent.
@@ -118,7 +146,7 @@ export function planArrivalSpec(
 }
 
 /** A moon trip's host leg: down the host's well to the moon's orbit. Phobos and Deimos hold no
- *  orbit 100 km up (their Hill spheres are ~17 and ~21 km): theirs is a rendezvous, in 6d. */
+ *  orbit 100 km up (their Hill spheres are ~17 and ~21 km): their leg is a rendezvous. */
 function moonTripSpec(
   id: string,
   type: PlanSelectionType,
@@ -126,7 +154,7 @@ function moonTripSpec(
   tofDays: number,
 ): ArrivalSpec | null {
   const moon = MOONS.find((x) => x.id === id);
-  if (!moon || moon.id === 'phobos' || moon.id === 'deimos') return null;
+  if (!moon) return null;
   // Titan's landing goes through its air (Huygens); the airless moons' on Chandrayaan-3's engines.
   if (type === 'FLYBY') return null;
   const host = moon.host as ArrivalPlanet;
@@ -144,13 +172,51 @@ function moonTripSpec(
     },
     moon: { id: moon.id as MoonMissionDestId, depDay, tofDays },
     ...(type === 'LANDING'
-      ? { lander: moon.id === 'titan' ? REFERENCE_LANDERS.titan : poweredLander(moon.id) }
+      ? {
+          lander:
+            moon.id === 'titan'
+              ? REFERENCE_LANDERS.titan
+              : moon.id === 'phobos' || moon.id === 'deimos'
+                ? touchLander(moon.id)
+                : poweredLander(moon.id),
+        }
       : {}),
   };
 }
 
 /** Where Chandrayaan-3, as built, cannot land from a 100 × 30 km orbit (decision 11), and why: the
  *  descent integrator's verdict, which a test re-runs. Every other airless body it lands on. */
+/** A rendezvous holds 20 km above a small body's surface, Hayabusa2's home position at Ryugu. */
+export const STATION_ALT_KM = 20;
+
+/** A small body's touch-and-go (decision 5): OSIRIS-REx's at Bennu as flown; Hayabusa2's (it touched
+ *  Ryugu) at Phobos and Deimos, at their gravity. */
+export function touchLander(body: string): ReferenceLander {
+  return body === 'bennu'
+    ? {
+        missionId: 'osiris-rex',
+        kind: 'touch',
+        name: 'OSIRIS-REx',
+        entryAngleDeg: 90,
+        flownKms: 0.0001,
+      }
+    : {
+        missionId: 'hayabusa2',
+        kind: 'touch',
+        name: 'Hayabusa2',
+        entryAngleDeg: 90,
+        flownKms: 0.000034,
+      };
+}
+
+/** The rendezvous at a small body: from 50 station distances out to the station, matching its
+ *  speed there (the burn /plan prices as "Match {body}'s speed"). */
+export function rendezvousInput(body: DescentBody, vInf: number): ArrivalInput {
+  const R = R_BODY_M[body] / 1000;
+  const rp = R + STATION_ALT_KM;
+  return { mu: MU_BODY_M3_S2[body] / 1e9, soiKm: rp * 50, vInf, kind: 'rendezvous', rp };
+}
+
 export const POWERED_NO_LANDING: Readonly<Record<string, 'thrust' | 'propellant'>> = {
   mercury: 'thrust',
   ganymede: 'propellant',
@@ -247,6 +313,26 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
           lander: spec.lander.name,
           v: (path.entrySpeed ?? 0).toFixed(2),
           flown: spec.lander.flownKms.toFixed(2),
+        }),
+        type: 'nominal',
+      },
+    ];
+  }
+  if (path.kind === 'rendezvous') {
+    return [
+      {
+        met: tofDays + path.tStart / 86400,
+        label: m.hud_approach(),
+        note: m.fly_arrival_cap_rdv_approach({ body }),
+        type: 'nominal',
+      },
+      {
+        met: tofDays,
+        label: m.fly_arrival_row_rdv(),
+        note: m.fly_arrival_cap_rdv({
+          body,
+          dv: path.dv.toFixed(2),
+          dist: Math.round(path.rp - spec.radiusKm).toLocaleString(),
         }),
         type: 'nominal',
       },

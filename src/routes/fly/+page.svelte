@@ -4503,6 +4503,11 @@
           };
           landing = true;
         }
+        if (!landing && lander?.kind === 'touch' && ref && body) {
+          // A touch-and-go (decision 5): OSIRIS-REx at Bennu as flown; Hayabusa2 at Phobos or Deimos.
+          descentProfile = ref.body === body ? ref : { ...ref, body, landingSiteEstimated: true };
+          landing = true;
+        }
         if (landing) descentT = 0;
         dispatchPhase({ type: 'arrivalComplete', landing });
       }}

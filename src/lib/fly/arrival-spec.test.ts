@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planArrivalEvents, planArrivalSpec } from './arrival-spec';
 import { computePlanApply } from '$lib/fly-mission-apply';
 
@@ -18,8 +18,8 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
     expect(s.input.ra).toBeUndefined();
   });
 
-  it('none yet for a small body', () => {
-    expect(planArrivalSpec('bennu', 'ORBIT', 300, 400)).toBeNull();
+  it('a small-body flyby has no act yet (it keeps the free return)', () => {
+    expect(planArrivalSpec('bennu', 'FLYBY', 300, 400)).toBeNull();
   });
 
   it('computePlanApply carries it on the mission', () => {
@@ -30,7 +30,7 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
       arrLabelFallback: '',
     } as never;
     expect(computePlanApply('mars', 'ORBIT', 303, 292, d).missionMeta.arrival?.body).toBe('mars');
-    expect(computePlanApply('bennu', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
+    expect(computePlanApply('mars', 'LANDING', 303, 150, d).missionMeta.arrival).toBeUndefined();
   });
 });
 
@@ -52,8 +52,28 @@ describe('a moon trip (6c)', () => {
     expect(s.moon).toEqual({ id: 'europa', depDay: 1092, tofDays: 1000 });
   });
 
-  it('Phobos and Deimos wait (a rendezvous)', () => {
-    expect(planArrivalSpec('mars', 'ORBIT', 303, 292, 'phobos')).toBeNull();
+  it("Phobos: Mars's leg, then a rendezvous 20 km above it; a landing is Hayabusa2's touch-and-go", async () => {
+    const { arrivalLegs } = await import('./arrival-legs');
+    const o = planArrivalSpec('mars', 'ORBIT', 303, 292, 'phobos')!;
+    const legs = arrivalLegs(o);
+    expect(legs[1].path.kind).toBe('rendezvous');
+    expect(legs[1].path.rp - legs[1].radiusKm).toBeCloseTo(20, 6);
+    expect(planArrivalSpec('mars', 'LANDING', 303, 292, 'phobos')!.lander?.missionId).toBe(
+      'hayabusa2',
+    );
+  });
+
+  it("Bennu: a rendezvous whose burn is /plan's 'match its speed'; a landing is OSIRIS-REx's", async () => {
+    const { arrivalPath } = await import('$lib/physics/transfer/arrival-path');
+    const { missionDv } = await import('$lib/physics/transfer/mission-dv');
+    const s = planArrivalSpec('bennu', 'ORBIT', 300, 400);
+    if (s) {
+      const priced = missionDv('bennu', 'ORBIT', 300, 400).burns.find(
+        (b) => b.kind === 'rendezvous',
+      )!;
+      expect(arrivalPath(s.input).dv).toBeCloseTo(priced.dv, 4);
+      expect(planArrivalSpec('bennu', 'LANDING', 300, 400)!.lander?.missionId).toBe('osiris-rex');
+    }
   });
 });
 
@@ -139,5 +159,18 @@ describe('airless landings on Chandrayaan-3 as built (6d, decision 11)', () => {
     expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'ganymede')?.lander?.noLanding).toBe(
       'propellant',
     );
+  });
+});
+
+describe('when /fly could not load the JPL Horizons orbits', () => {
+  it('a body on them gets no act instead of throwing; the planets still do', async () => {
+    const ho = await import('$lib/physics/ephemeris/horizons-orbits');
+    const spy = vi.spyOn(ho, 'horizonsOrbitsLoaded').mockReturnValue(false);
+    try {
+      expect(planArrivalSpec('bennu', 'ORBIT', 1368, 367)).toBeNull();
+      expect(planArrivalSpec('mars', 'ORBIT', 303, 292)?.body).toBe('mars');
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

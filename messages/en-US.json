@@ -4836,5 +4836,13 @@
   "fly_arrival_cap_powered_next": "Next, {lander}'s descent as it landed on the Moon, flown at {body}'s gravity from a 100 × 30 km orbit.",
   "fly_arrival_cap_no_landing_label": "NO LANDING",
   "fly_arrival_cap_no_landing_thrust": "{lander}'s engines cannot hold it up in {body}'s gravity, and no lander has landed here.",
-  "fly_arrival_cap_no_landing_propellant": "{lander} carries too little propellant to slow from {body}'s orbit to its surface, and no lander has landed here."
+  "fly_arrival_cap_no_landing_propellant": "{lander} carries too little propellant to slow from {body}'s orbit to its surface, and no lander has landed here.",
+  "fly_arrival_row_rdv": "MATCH SPEED",
+  "fly_arrival_row_station": "STATION",
+  "fly_arrival_status_station": "STATION-KEEPING",
+  "fly_arrival_cap_rdv_approach": "Toward {body}: its gravity is too weak to bend the path, so the engine will match its speed.",
+  "fly_arrival_cap_rdv": "The engine fires against the motion: {dv} km/s, and the spacecraft comes to rest {dist} km from {body}.",
+  "fly_arrival_cap_station": "Holding {dist} km from {body}'s surface, as Hayabusa2 held at Ryugu.",
+  "fly_arrival_cap_touch_flown": "Next, {lander}'s touch-and-go at {body}, as flown.",
+  "fly_arrival_cap_touch_next": "Next, {lander}'s touch-and-go as it touched Ryugu, flown at {body}'s gravity. No lander has landed here."
 }

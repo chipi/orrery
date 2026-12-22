@@ -41,6 +41,9 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   now come from the Lab's `lab_f_rocketlift_r_*` messages (`plan/rocket-name.ts`).
 - The dv waterfall drew a false "Short by" row under every cost-only figure (dv-to-orbit, the
   descent cards); fixed in the shared chart in step 5, not looked at card by card on /lab.
+- /fly arrival at Bennu: at true scale with the 20 km station (Hayabusa2's at Ryugu), Bennu (245 m)
+  is a speck in the wide shots; OSIRIS-REx's own 1.75 km orbit would frame it better (a per-body
+  station is a design call).
 - ru: the arrival act's strings put a nominative body name where Russian needs the genitive
   (`fly_arrival_cap_approach` "гравитации {body}" and others from 6a); the moon-trip strings were
   rewritten with "планеты {host}" / "спутника {moon}" (2026-12-22 grade), the 6a ones not yet.

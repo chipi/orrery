@@ -162,6 +162,8 @@
   const turnDeg = $derived(fmt(path.turnDeg ?? 0));
   const tiltDeg = $derived(fmt(burnLeg.outOfPlaneDeg ?? 0, 1));
   const bp = $derived(burnLeg.path);
+  // A catalog orbiter's burn as flown, where sourced; the conics' impulsive Δv otherwise.
+  const dvShown = $derived(spec.catalog?.flownDvKms ?? bp.dv);
   const bR = $derived(burnLeg.radiusKm);
   const dossierRows = $derived<[string, string][]>(
     rdv
@@ -196,11 +198,8 @@
               [m.fly_arrival_row_body(), destinationLabel(burnLeg.body)],
               [m.fly_arrival_row_vinf(), `${vInfOf(bp).toFixed(2)} km/s`],
               ...(moonTrip ? [[m.fly_arrival_row_tilt(), `${tiltDeg}°`] as [string, string]] : []),
-              [m.fly_arrival_row_burn(), `${bp.dv.toFixed(2)} km/s`],
-              [
-                m.fly_arrival_row_orbit(),
-                bp.ra ? `${km(bp.rp - bR)} × ${km(bp.ra - (moonTrip ? bR : 0))} km` : '—',
-              ],
+              [m.fly_arrival_row_burn(), `${dvShown.toFixed(2)} km/s`],
+              [m.fly_arrival_row_orbit(), bp.ra ? `${km(bp.rp - bR)} × ${km(bp.ra - bR)} km` : '—'],
               [
                 m.fly_arrival_row_period(),
                 bp.periodS
@@ -331,7 +330,7 @@
               : shot === 'close'
                 ? {
                     label: m.fly_arrival_cap_burn_label(),
-                    note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
+                    note: m.fly_arrival_cap_burn({ body: bodyName, dv: dvShown.toFixed(2) }),
                   }
                 : lander?.kind === 'powered'
                   ? lander.noLanding
@@ -361,12 +360,12 @@
                         (path.periodS ?? 0) < 86400
                           ? m.fly_arrival_cap_orbit_h({
                               peri: fmt(path.rp - R),
-                              apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
+                              apo: fmt((path.ra ?? 0) - R),
                               hours: fmt((path.periodS ?? 0) / 3600, 1),
                             })
                           : m.fly_arrival_cap_orbit({
                               peri: fmt(path.rp - R),
-                              apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
+                              apo: fmt((path.ra ?? 0) - R),
                               days: fmt((path.periodS ?? 0) / 86400, 1),
                             }),
                     },
@@ -521,7 +520,7 @@
       label={hudLabel(insertion.label)}
       firing={stage === 'burn'}
       top={100}
-      status={`${stage === 'burn' ? (rdv ? m.fly_arrival_row_rdv() : m.hud_capture_burn()) : stage === 'captured' ? (rdv ? m.fly_arrival_status_station() : m.hud_on_orbit()) : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: bp.dv.toFixed(2) })}`}
+      status={`${stage === 'burn' ? (rdv ? m.fly_arrival_row_rdv() : m.hud_capture_burn()) : stage === 'captured' ? (rdv ? m.fly_arrival_status_station() : m.hud_on_orbit()) : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: (rdv ? bp.dv : dvShown).toFixed(2) })}`}
     />
   {/if}
 
@@ -561,7 +560,7 @@
         {:else}
           <div class="burn">
             <div class="bar"><div class="fill" style="width:{burnDone * 100}%"></div></div>
-            <span class="bval">{(burnDone * bp.dv).toFixed(2)} / {bp.dv.toFixed(2)} km/s</span>
+            <span class="bval">{(burnDone * dvShown).toFixed(2)} / {dvShown.toFixed(2)} km/s</span>
           </div>
         {/if}
         <div class="row">
@@ -582,7 +581,19 @@
     <div class="act-plan">
       <FlightPlan {beats} t={active.sinceStartS} clock={soiClock} />
     </div>
-    <p class="source">{m.fly_arrival_source()}</p>
+    <p class="source">
+      {spec.catalog
+        ? spec.catalog.predicted
+          ? m.fly_arrival_source_planned({ mission: missionName })
+          : m.fly_arrival_source_horizons({ mission: missionName })
+        : m.fly_arrival_source()}
+      {#if spec.catalog?.flownDvKms}
+        {m.fly_arrival_source_flown_dv({
+          dv: spec.catalog.flownDvKms.toFixed(2),
+          impulsive: bp.dv.toFixed(2),
+        })}
+      {/if}
+    </p>
   </div>
 
   <BeatCaption label={caption.label} note={caption.note} />

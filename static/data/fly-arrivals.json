@@ -119,20 +119,6 @@
    "incDeg": 89.81,
    "orbitUtc": "2016-07-06T03:00Z"
   },
-  "europa-clipper": {
-   "body": "jupiter",
-   "horizons": "-159",
-   "horizonsSource": "Europa_Clipper_merged",
-   "predicted": true,
-   "periapsisUtc": "2030-04-11T07:59Z",
-   "vInfKms": 5.9049,
-   "hyperbolaUtc": "2030-04-07T00:00Z",
-   "rpKm": 801775,
-   "raKm": 18853600,
-   "periodS": 17198600,
-   "incDeg": 3.273,
-   "orbitUtc": "2030-04-12T07:59Z"
-  },
   "cassini": {
    "body": "saturn",
    "horizons": "-82",

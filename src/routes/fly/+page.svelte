@@ -312,6 +312,7 @@
   import defaultScenarioOverlay from '$i18nSrc/en-US/scenarios/orrery-1.json';
   import { dataLoadFailed } from '$lib/data/core';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
+  import { ensureFlyArrivals } from '$lib/data/fly-arrivals';
   import { flyTrajectoryPath } from '$lib/data/interstellar';
 
   const FLEET_ROLE_LABEL: Record<string, () => string> = {
@@ -1306,7 +1307,8 @@
   // the cruise's arrival day (RFC-044 step 6).
   const arrivalStartDay = $derived(
     mission.arrival
-      ? arcTimeline.arr_day + arrivalPath(mission.arrival.input).tStart / 86400
+      ? (mission.arrival.catalog?.periapsisDay ?? arcTimeline.arr_day) +
+          arrivalPath(mission.arrival.input).tStart / 86400
       : null,
   );
   let arrivalU = $state(0);
@@ -2385,8 +2387,9 @@
   // JOI…). Shown as a callout in the arrival window for missions that go into
   // orbit (an authored orbit_insertion_dv) rather than land.
   let orbitInsertion = $derived(
-    descentProfile
-      ? null // landers descend; they don't capture into orbit
+    // Landers descend, they don't capture into orbit; an arrival act shows the burn itself.
+    descentProfile || mission.arrival
+      ? null
       : resolveOrbitInsertion(mission.dest, mission.flight?.arrival?.orbit_insertion_dv_km_s),
   );
   /** A few-day cislunar flight gets a one-day insertion window, not the cruise's five. */
@@ -3292,7 +3295,12 @@
     const tofParam = url.searchParams.get('tof');
     const myLoadId = ++currentLoadId;
     // Small-body targets and Pluto sit on JPL Horizons orbits: fetched data, needed before any apply.
-    await ensureHorizonsOrbits().catch(dataLoadFailed);
+    // The catalog orbiters' arrival conics (6e): without them a film ends as before, so a failed
+    // fetch is reported, not fatal.
+    await Promise.all([
+      ensureHorizonsOrbits().catch(dataLoadFailed),
+      ensureFlyArrivals().catch(dataLoadFailed),
+    ]);
 
     // /plan-driven entry: dep + tof set (no mission). dest is
     // optional — /plan omits it when the user picked the default

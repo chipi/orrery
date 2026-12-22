@@ -179,3 +179,22 @@ test("the Moon: ?type is the flight's (a flyby the free return), a landing Chand
   await expect(page.locator('.descent .act-sub')).toContainText('Chandrayaan-3');
   await expect(page.locator('.descent .act-dossier')).toContainText('Moon');
 });
+
+test("a catalog orbiter: MAVEN's arrival from JPL Horizons' conics, the burn as flown (6e)", async ({
+  page,
+}) => {
+  await page.goto('/fly?mission=maven&debug=1');
+  const band = page.locator('[data-testid="arrival-band"]');
+  await expect(band).toBeVisible({ timeout: 30_000 });
+  const b = await band.boundingBox();
+  const bar = await page.locator('input.scrub').boundingBox();
+  if (!b || !bar) throw new Error('no band');
+  await page.mouse.click(b.x + b.width * 0.6, bar.y + bar.height / 2);
+  const act = page.locator('[data-testid="arrival-scene"]');
+  await expect(act).toBeAttached({ timeout: 20_000 });
+  const dossier = page.locator('.fly-act .act-dossier');
+  // Horizons' first orbit, as altitudes (published: about 380 x 44,600 km, 35 h)
+  await expect(dossier).toContainText('375 × 44,500 km');
+  await expect(dossier).toContainText('1.22 km/s');
+  await expect(page.locator('.fly-act .source')).toContainText('JPL Horizons');
+});

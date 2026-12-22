@@ -19,6 +19,8 @@ import {
   type MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
 import { moonFlightName } from '$lib/plan/flight-destination';
+import { catalogArrivalSpec } from '$lib/fly/catalog-arrivals';
+import { hasDescentProfile } from '$lib/physics/descent/descent-profile-registry';
 import { ARC_STEPS, moonHelioPos, moonHelioArc, buildArcs } from '$lib/fly-moon-arc';
 import {
   buildSplineFromTrajectoryWaypoints,
@@ -725,6 +727,13 @@ export function computeMissionApply(
     }
   }
 
+  // An orbiter whose film ends at its insertion flies the arrival act from Horizons' conics (6e).
+  // A film that flies on (FLY_PATH_TO_LAST_FLYBY) or carries a lander (Mars Express' Beagle 2) is
+  // 6e part 3.
+  const arrival =
+    !isReturnTrip && !FLY_PATH_TO_LAST_FLYBY.has(m.id) && !hasDescentProfile(m.id)
+      ? catalogArrivalSpec(m.id, m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined)
+      : null;
   return {
     timeline,
     isFreeReturn: false,
@@ -739,6 +748,7 @@ export function computeMissionApply(
       ...buildMissionMeta(m, timeline, defaults),
       arcTimed,
       sunTarget: !isMoonMission && flyDestinationOf(m) === null,
+      ...(arrival ? { arrival } : {}),
     },
     // Moon missions are 4-12 days vs Mars's 200+. Default 0.4 ×
     // gives a typical lunar phase ~1.5–2 s of playback so the

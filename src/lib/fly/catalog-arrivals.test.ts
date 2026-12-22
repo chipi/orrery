@@ -1,0 +1,55 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { catalogArrivalSpec, setCatalogArrivals } from './catalog-arrivals';
+import { arrivalPath } from '$lib/physics/transfer/arrival-path';
+
+const data = JSON.parse(readFileSync('static/data/fly-arrivals.json', 'utf8'));
+
+beforeAll(() => setCatalogArrivals(data));
+
+describe('catalog arrival acts from JPL Horizons (RFC-044 step 6e, decision 13)', () => {
+  it("MAVEN: the kernel flies Horizons' conics, periapsis on Horizons' time", () => {
+    const s = catalogArrivalSpec('maven', 1.22)!;
+    expect(s.body).toBe('mars');
+    const p = arrivalPath(s.input);
+    expect(p.periodS! / 3600).toBeCloseTo(35, 0);
+    expect(s.catalog?.flownDvKms).toBe(1.22);
+    // 2014-09-22T01:59Z
+    expect(s.catalog?.periapsisDay).toBeCloseTo(5378.08, 2);
+  });
+
+  it("every insertion's impulsive Δv is at or below the flown one (the finite burn's loss)", () => {
+    const flown: Record<string, number> = {
+      messenger: 0.9,
+      akatsuki: 0.244,
+      maven: 1.22,
+      mangalyaan: 1.1,
+      'hope-probe': 1.05,
+      juno: 0.542,
+      cassini: 0.626,
+      'mars-express': 0.81,
+    };
+    for (const [id, dv] of Object.entries(flown)) {
+      const imp = arrivalPath(catalogArrivalSpec(id)!.input).dv;
+      expect(imp, id).toBeLessThanOrEqual(dv * 1.02);
+      expect(imp, id).toBeGreaterThan(dv * 0.75);
+    }
+  });
+
+  it("a planned arrival shows the conics' Δv, not the plan's as if flown", () => {
+    setCatalogArrivals({
+      arrivals: { ...data.arrivals, planned: { ...data.arrivals.maven, predicted: true } },
+    });
+    expect(catalogArrivalSpec('planned', 1.22)?.catalog?.flownDvKms).toBeUndefined();
+    expect(catalogArrivalSpec('planned', 1.22)?.catalog?.predicted).toBe(true);
+    setCatalogArrivals(data);
+  });
+
+  it("no act where a moon flyby shapes the arrival (Europa Clipper's Ganymede pass)", () => {
+    expect(catalogArrivalSpec('europa-clipper')).toBeNull();
+  });
+
+  it('no act for a mission Horizons does not cover at its insertion', () => {
+    expect(catalogArrivalSpec('viking1')).toBeNull();
+  });
+});

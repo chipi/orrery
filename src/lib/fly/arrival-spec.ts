@@ -45,6 +45,9 @@ export interface ArrivalSpec {
   /** A landing through an atmosphere (6d): the act ends at the entry interface, and the descent
    *  act flies this catalog mission's descent at the trip's entry speed (decisions 4, 5, 10). */
   lander?: ReferenceLander;
+  /** A catalog mission's arrival (6e, decision 13): conics fit to JPL Horizons, periapsis on the
+   *  sim day Horizons gives (a /plan flight's is its arrival day), the burn as flown where sourced. */
+  catalog?: { periapsisDay: number; flownDvKms?: number; predicted?: boolean };
 }
 
 export interface ReferenceLander {

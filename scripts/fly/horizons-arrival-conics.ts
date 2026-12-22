@@ -10,6 +10,9 @@
  * Raw Horizons replies: scripts/data/horizons/raw/arrival/<id>.txt.
  * Not in Horizons at their insertion (2026-12-22): Magellan, Mariner 9, Viking 1 and 2, Tianwen-1,
  * MMX, JUICE. BepiColombo and Dawn arrive bound, with no hyperbola (decision 14: a rendezvous).
+ * Not two-body: Europa Clipper's planned JOI follows a Ganymede flyby that sheds speed (the conics
+ * would need 1.32 km/s, the plan burns 0.76). Galileo passed Io four hours before its JOI: part 3
+ * checks it before its act.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
@@ -36,7 +39,6 @@ const ARRIVALS: { id: string; target: string; body: ArrivalPlanet; center: strin
     { id: 'hope-probe', target: '-62', body: 'mars', center: '499', day: '2021-02-09' },
     { id: 'galileo', target: '-77', body: 'jupiter', center: '599', day: '1995-12-07' },
     { id: 'juno', target: '-61', body: 'jupiter', center: '599', day: '2016-07-05' },
-    { id: 'europa-clipper', target: '-159', body: 'jupiter', center: '599', day: '2030-04-11' },
     { id: 'cassini', target: '-82', body: 'saturn', center: '699', day: '2004-07-01' },
   ];
 

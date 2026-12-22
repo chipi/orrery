@@ -137,7 +137,17 @@
 
   // Rocky rubble-pile small bodies (no bespoke map yet) borrow Phobos — a real
   // asteroid-like rocky surface — as an honest stand-in rather than a blank sphere.
-  const ROCKY_BODIES = new Set(['itokawa', 'ryugu', 'bennu', 'eros', 'comet_67p']);
+  const ROCKY_BODIES = new Set([
+    'itokawa',
+    'ryugu',
+    'bennu',
+    'eros',
+    'comet_67p',
+    // no map in the texture pack yet
+    'ceres',
+    'vesta',
+    'psyche',
+  ]);
   // Earth's map is the day map (there is no 2k_earth.jpg): every Earth re-entry 404'd.
   const bodyTexName = $derived(
     mission.body === 'venus'
@@ -162,6 +172,18 @@
     ryugu: m.lab_body_ryugu,
     bennu: m.lab_body_bennu,
     eros: m.lab_body_eros,
+    io: m.lab_body_io,
+    europa: m.lab_body_europa,
+    ganymede: m.lab_body_ganymede,
+    callisto: m.lab_body_callisto,
+    enceladus: m.lab_body_enceladus,
+    triton: m.lab_body_triton,
+    pluto: m.lab_body_pluto,
+    ceres: m.lab_body_ceres,
+    vesta: m.lab_body_vesta,
+    psyche: m.lab_body_psyche,
+    phobos: m.lab_body_phobos,
+    deimos: m.lab_body_deimos,
   };
   const dossierRows: [string, string][] = $derived([
     [m.hud_body(), BODY_NAME[mission.body]?.() ?? BODY_LABEL[mission.body] ?? mission.body],

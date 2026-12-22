@@ -81,7 +81,20 @@ export type DescentBody =
   | 'itokawa'
   | 'ryugu'
   | 'bennu'
-  | 'eros';
+  | 'eros'
+  // The airless bodies a /plan landing reaches (RFC-044 step 6d): flown on /fly, not in a Lab goal.
+  | 'io'
+  | 'europa'
+  | 'ganymede'
+  | 'callisto'
+  | 'enceladus'
+  | 'triton'
+  | 'pluto'
+  | 'ceres'
+  | 'vesta'
+  | 'psyche'
+  | 'phobos'
+  | 'deimos';
 
 /**
  * The physical behaviour of one EDL phase. Determines defaults for the

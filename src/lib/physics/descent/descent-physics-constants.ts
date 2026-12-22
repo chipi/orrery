@@ -20,6 +20,37 @@
  */
 
 import type { DescentBody } from './descent-physics';
+import { MOONS } from '../transfer/moon-transfer.constants';
+import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from '../transfer/planet-constants';
+
+/** The airless bodies a /plan landing reaches (RFC-044 step 6d): their gravity and size from the
+ *  kernel's own tables (the moons' and NAIF's), not a second copy. */
+const PLAN_AIRLESS = [
+  'io',
+  'europa',
+  'ganymede',
+  'callisto',
+  'enceladus',
+  'triton',
+  'phobos',
+  'deimos',
+  'pluto',
+  'ceres',
+  'vesta',
+  'psyche',
+] as const;
+type PlanAirless = (typeof PLAN_AIRLESS)[number];
+const moonOf = (id: PlanAirless) => MOONS.find((m) => m.id === id);
+const planAirless = <T>(f: (id: PlanAirless) => T) =>
+  Object.fromEntries(PLAN_AIRLESS.map((id) => [id, f(id)])) as Record<PlanAirless, T>;
+const PLAN_AIRLESS_MU = planAirless(
+  (id) => (moonOf(id)?.muMoon ?? GM_KM3_S2[id as 'pluto' | 'ceres' | 'vesta' | 'psyche']) * 1e9,
+);
+const PLAN_AIRLESS_R = planAirless(
+  (id) =>
+    (moonOf(id)?.radiusKm ?? EQUATORIAL_RADIUS_KM[id as 'pluto' | 'ceres' | 'vesta' | 'psyche']) *
+    1000,
+);
 
 /** Standard gravity (m·s⁻²) — the g₀ in Isp·g₀, and the unit for felt-g decel. */
 export const G0 = 9.80665;
@@ -41,6 +72,7 @@ export const MU_BODY_M3_S2: Record<DescentBody, number> = {
   ryugu: 29.8, // GM 29.8±0.3 measured directly (Hayabusa2 orbit determination), not G×M(est)
   bennu: 4.892, // M≈7.33e10 kg
   eros: 4.463e5, // 433 Eros, M≈6.687e15 kg
+  ...PLAN_AIRLESS_MU,
 };
 
 /** Body mean (volumetric) radius (m). */
@@ -57,6 +89,7 @@ export const R_BODY_M: Record<DescentBody, number> = {
   ryugu: 448,
   bennu: 245,
   eros: 8_420, // equivalent radius from volume (34×11×11 km)
+  ...PLAN_AIRLESS_R,
 };
 
 /** Sea-level (datum/surface) atmospheric density (kg·m⁻³). Moon = vacuum. */
@@ -73,6 +106,7 @@ export const SURFACE_DENSITY_KGM3: Record<DescentBody, number> = {
   ryugu: 0,
   bennu: 0,
   eros: 0,
+  ...planAirless(() => 0), // airless
 };
 
 /** Atmospheric scale height (m) for the single-exponential ρ(h)=ρ₀·exp(−h/H). */
@@ -89,6 +123,7 @@ export const ATM_SCALE_HEIGHT_M: Record<DescentBody, number> = {
   ryugu: 1,
   bennu: 1,
   eros: 1,
+  ...planAirless(() => 1), // unused (density 0)
 };
 
 /** Representative near-surface speed of sound (m·s⁻¹) for the Mach readout.
@@ -106,6 +141,7 @@ export const SOUND_SPEED_MS: Record<DescentBody, number> = {
   ryugu: 0,
   bennu: 0,
   eros: 0,
+  ...planAirless(() => 0),
 };
 
 /** Human labels for the destination bodies (HUD dossier). */
@@ -122,4 +158,16 @@ export const BODY_LABEL: Record<DescentBody, string> = {
   ryugu: 'Ryugu',
   bennu: 'Bennu',
   eros: 'Eros',
+  io: 'Io',
+  europa: 'Europa',
+  ganymede: 'Ganymede',
+  callisto: 'Callisto',
+  enceladus: 'Enceladus',
+  triton: 'Triton',
+  pluto: 'Pluto',
+  ceres: 'Ceres',
+  vesta: 'Vesta',
+  psyche: 'Psyche',
+  phobos: 'Phobos',
+  deimos: 'Deimos',
 };

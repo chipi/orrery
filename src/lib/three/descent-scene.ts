@@ -77,6 +77,18 @@ const R_BODY_KM: Record<DescentBody, number> = {
   ryugu: 0.448,
   bennu: 0.245,
   eros: 8.42,
+  io: R_BODY_M.io / 1000,
+  europa: R_BODY_M.europa / 1000,
+  ganymede: R_BODY_M.ganymede / 1000,
+  callisto: R_BODY_M.callisto / 1000,
+  enceladus: R_BODY_M.enceladus / 1000,
+  triton: R_BODY_M.triton / 1000,
+  pluto: R_BODY_M.pluto / 1000,
+  ceres: R_BODY_M.ceres / 1000,
+  vesta: R_BODY_M.vesta / 1000,
+  psyche: R_BODY_M.psyche / 1000,
+  phobos: R_BODY_M.phobos / 1000,
+  deimos: R_BODY_M.deimos / 1000,
 };
 
 /** Per-body sky/atmosphere grading — inverse of the ascent "blue → black". */
@@ -88,6 +100,12 @@ interface SkyConfig {
   rim?: { color: number; opacity: number };
 }
 const JUPITER_DEEP = new THREE.Color('#2a1608');
+const AIRLESS_SKY: SkyConfig = {
+  high: new THREE.Color('#03040a'),
+  low: new THREE.Color('#05060c'),
+  stars: true,
+  fadeKm: 5,
+};
 const SKY: Record<DescentBody, SkyConfig> = {
   moon: {
     high: new THREE.Color('#03040a'),
@@ -171,6 +189,19 @@ const SKY: Record<DescentBody, SkyConfig> = {
     stars: true,
     fadeKm: 2,
   },
+  // The airless bodies a /plan landing reaches: black sky to the horizon, as the Moon's.
+  io: AIRLESS_SKY,
+  europa: AIRLESS_SKY,
+  ganymede: AIRLESS_SKY,
+  callisto: AIRLESS_SKY,
+  enceladus: AIRLESS_SKY,
+  triton: AIRLESS_SKY,
+  pluto: AIRLESS_SKY,
+  ceres: AIRLESS_SKY,
+  vesta: AIRLESS_SKY,
+  psyche: AIRLESS_SKY,
+  phobos: AIRLESS_SKY,
+  deimos: AIRLESS_SKY,
 };
 
 /** Rendered lander length (km, world units) — exaggerated so it reads against

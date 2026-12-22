@@ -214,6 +214,7 @@
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
   import { arrivalPath } from '$lib/physics/transfer/arrival-path';
+  import { poweredDescentStartMs } from '$lib/fly/arrival-spec';
   import Chip from '$lib/components/Chip.svelte';
   import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
@@ -264,6 +265,7 @@
     integrateDescent,
     type DescentProfile,
     type EDLPhaseKind,
+    type DescentBody,
   } from '$lib/physics/descent/descent-physics';
   import {
     makeTimeline,
@@ -4480,14 +4482,28 @@
       onComplete={(entrySpeedKms) => {
         // A landing: the reference lander's descent at the trip's own entry speed (decision 4).
         const ref = missionDescentProfile;
-        const landing = mission.arrival?.lander != null && ref != null && entrySpeedKms != null;
-        if (landing) {
+        const lander = mission.arrival?.lander;
+        const body = (mission.arrival?.moon?.id ?? mission.arrival?.body) as
+          DescentBody | undefined;
+        let landing = false;
+        if (lander?.kind === 'entry' && ref && entrySpeedKms != null) {
           descentProfile = {
             ...ref,
             entryState: { ...ref.entryState, velocityMs: entrySpeedKms * 1000 },
           };
-          descentT = 0;
+          landing = true;
+        } else if (lander?.kind === 'powered' && !lander.noLanding && ref && body) {
+          // Chandrayaan-3's descent at this body (decision 11): its gravity, its orbital speed; no
+          // known site, so the coordinates are not printed.
+          descentProfile = {
+            ...ref,
+            body,
+            landingSiteEstimated: true,
+            entryState: { ...ref.entryState, velocityMs: poweredDescentStartMs(body) },
+          };
+          landing = true;
         }
+        if (landing) descentT = 0;
         dispatchPhase({ type: 'arrivalComplete', landing });
       }}
     />

@@ -356,7 +356,7 @@ describe('computePlanApply', () => {
 
   describe('LANDING (one-way)', () => {
     it('flyby_day = dep + floor(0.95·tof); arr_day = dep + tof (a landing with no arrival act)', () => {
-      const r = computePlanApply('mercury', 'LANDING', 9000, 250, PLAN_DEFAULTS);
+      const r = computePlanApply('bennu', 'LANDING', 9000, 250, PLAN_DEFAULTS);
       const expectedFlyby = 9000 + Math.floor(250 * FLYBY_OFFSET_FRACTION);
       expect(r.timeline.flyby_day).toBe(expectedFlyby);
       expect(r.timeline.arr_day).toBe(9250);
@@ -427,7 +427,7 @@ describe('computePlanApply', () => {
   });
 
   it('missionEvents [] without an arrival act (the act brings its own rows)', () => {
-    expect(computePlanApply('mercury', 'LANDING', 9000, 250, PLAN_DEFAULTS).missionEvents).toEqual(
+    expect(computePlanApply('bennu', 'LANDING', 9000, 250, PLAN_DEFAULTS).missionEvents).toEqual(
       [],
     );
   });

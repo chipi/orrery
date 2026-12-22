@@ -282,21 +282,40 @@
                   label: m.fly_arrival_cap_burn_label(),
                   note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
                 }
-              : {
-                  label: m.fly_arrival_cap_orbit_label(),
-                  note:
-                    (path.periodS ?? 0) < 86400
-                      ? m.fly_arrival_cap_orbit_h({
-                          peri: fmt(path.rp - R),
-                          apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
-                          hours: fmt((path.periodS ?? 0) / 3600, 1),
-                        })
-                      : m.fly_arrival_cap_orbit({
-                          peri: fmt(path.rp - R),
-                          apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
-                          days: fmt((path.periodS ?? 0) / 86400, 1),
-                        }),
-                },
+              : lander?.kind === 'powered'
+                ? lander.noLanding
+                  ? {
+                      label: m.fly_arrival_cap_no_landing_label(),
+                      note:
+                        lander.noLanding === 'thrust'
+                          ? m.fly_arrival_cap_no_landing_thrust({
+                              lander: lander.name,
+                              body: bodyName,
+                            })
+                          : m.fly_arrival_cap_no_landing_propellant({
+                              lander: lander.name,
+                              body: bodyName,
+                            }),
+                    }
+                  : {
+                      label: m.fly_arrival_cap_powered_label(),
+                      note: m.fly_arrival_cap_powered_next({ lander: lander.name, body: bodyName }),
+                    }
+                : {
+                    label: m.fly_arrival_cap_orbit_label(),
+                    note:
+                      (path.periodS ?? 0) < 86400
+                        ? m.fly_arrival_cap_orbit_h({
+                            peri: fmt(path.rp - R),
+                            apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
+                            hours: fmt((path.periodS ?? 0) / 3600, 1),
+                          })
+                        : m.fly_arrival_cap_orbit({
+                            peri: fmt(path.rp - R),
+                            apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
+                            days: fmt((path.periodS ?? 0) / 86400, 1),
+                          }),
+                  },
   );
 
   function finish() {

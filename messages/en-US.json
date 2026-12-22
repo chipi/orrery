@@ -4831,5 +4831,10 @@
   "fly_arrival_row_lander": "LANDER",
   "fly_arrival_cap_entry_label": "ENTRY",
   "fly_arrival_cap_entry_approach": "Inside {body}'s gravity, falling toward its atmosphere at a {deg}° angle, as {lander} flew in.",
-  "fly_arrival_cap_entry": "{body}'s atmosphere starts {alt} km up. {lander}'s descent takes over here at this trip's {v} km/s ({lander} flew in at {flown})."
+  "fly_arrival_cap_entry": "{body}'s atmosphere starts {alt} km up. {lander}'s descent takes over here at this trip's {v} km/s ({lander} flew in at {flown}).",
+  "fly_arrival_cap_powered_label": "NO LANDER HAS LANDED HERE",
+  "fly_arrival_cap_powered_next": "Next, {lander}'s descent as it landed on the Moon, flown at {body}'s gravity from a 100 × 30 km orbit.",
+  "fly_arrival_cap_no_landing_label": "NO LANDING",
+  "fly_arrival_cap_no_landing_thrust": "{lander}'s engines cannot hold it up in {body}'s gravity, and no lander has landed here.",
+  "fly_arrival_cap_no_landing_propellant": "{lander} carries too little propellant to slow from {body}'s orbit to its surface, and no lander has landed here."
 }

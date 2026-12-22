@@ -59,7 +59,7 @@ export function arrivalLegs(spec: ArrivalSpec): ArrivalLeg[] {
   // A landing (Titan) falls to its entry interface at the reference lander's angle; an orbit is
   // the insertion into the 100 km orbit.
   const second = arrivalPath(
-    spec.lander
+    spec.lander?.kind === 'entry'
       ? {
           mu: moon.muMoon,
           soiKm: soiMoon,

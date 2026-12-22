@@ -30,7 +30,7 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
       arrLabelFallback: '',
     } as never;
     expect(computePlanApply('mars', 'ORBIT', 303, 292, d).missionMeta.arrival?.body).toBe('mars');
-    expect(computePlanApply('mercury', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
+    expect(computePlanApply('bennu', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
   });
 });
 
@@ -52,9 +52,8 @@ describe('a moon trip (6c)', () => {
     expect(s.moon).toEqual({ id: 'europa', depDay: 1092, tofDays: 1000 });
   });
 
-  it('Phobos and Deimos wait (a rendezvous); an airless moon landing too', () => {
+  it('Phobos and Deimos wait (a rendezvous)', () => {
     expect(planArrivalSpec('mars', 'ORBIT', 303, 292, 'phobos')).toBeNull();
-    expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'europa')).toBeNull();
   });
 });
 
@@ -91,6 +90,54 @@ describe('landings through an atmosphere (6d)', () => {
     const s = planArrivalSpec('saturn', 'LANDING', 1100, 2400, 'titan');
     expect(s?.moon?.id).toBe('titan');
     expect(s?.lander?.missionId).toBe('huygens');
-    expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'europa')).toBeNull();
+  });
+});
+
+describe('airless landings on Chandrayaan-3 as built (6d, decision 11)', () => {
+  it("the no-landing table is the descent integrator's verdict at every airless body", async () => {
+    const fs = await import('node:fs');
+    const { expandDescentProfile } = await import('$lib/physics/descent/descent-profile-registry');
+    const { integrateDescent } = await import('$lib/physics/descent/descent-physics');
+    const { POWERED_NO_LANDING, poweredDescentStartMs } = await import('./arrival-spec');
+    const raw = JSON.parse(
+      fs.readFileSync('static/data/descent-profiles/chandrayaan3.json', 'utf8'),
+    );
+    const bodies = [
+      'mercury',
+      'io',
+      'europa',
+      'ganymede',
+      'callisto',
+      'enceladus',
+      'triton',
+      'pluto',
+      'ceres',
+      'vesta',
+      'psyche',
+    ] as const;
+    for (const body of bodies) {
+      const s = integrateDescent(
+        expandDescentProfile({
+          ...raw,
+          body,
+          entryState: { ...raw.entryState, velocityMs: poweredDescentStartMs(body) },
+        }),
+      );
+      expect(s.touchdownSuccess, body).toBe(!(body in POWERED_NO_LANDING));
+    }
+  });
+
+  it('Europa: a moon trip ending in orbit, then Chandrayaan-3; Mercury: captured, no landing', () => {
+    const eu = planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'europa')!;
+    expect(eu.lander?.kind).toBe('powered');
+    expect(eu.lander?.noLanding).toBeUndefined();
+    const me = planArrivalSpec('mercury', 'LANDING', 300, 150);
+    if (me) {
+      expect(me.input.kind).toBe('capture');
+      expect(me.lander?.noLanding).toBe('thrust');
+    }
+    expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'ganymede')?.lander?.noLanding).toBe(
+      'propellant',
+    );
   });
 });

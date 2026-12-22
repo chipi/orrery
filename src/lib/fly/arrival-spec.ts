@@ -23,6 +23,8 @@ import { arrivalPath, type ArrivalInput } from '$lib/physics/transfer/arrival-pa
 import * as m from '$lib/paraglide/messages';
 import { destinationLabel } from '$lib/destination-label';
 import type { MissionEvent } from '$types/mission';
+import type { DescentBody } from '$lib/physics/descent/descent-physics';
+import { MU_BODY_M3_S2, R_BODY_M } from '$lib/physics/descent/descent-physics-constants';
 import type { PlanSelectionType } from '$lib/fly-mission-apply';
 import {
   MOONS,
@@ -46,6 +48,11 @@ export interface ArrivalSpec {
 
 export interface ReferenceLander {
   missionId: string;
+  /** 'entry': through an atmosphere (the act ends at the interface); 'powered': an airless landing
+   *  on Chandrayaan-3's engines (the act ends in orbit; decision 11). */
+  kind: 'entry' | 'powered';
+  /** A powered landing the lander cannot make here, and why (the integrator's verdict). */
+  noLanding?: 'thrust' | 'propellant';
   /** The lander's name: a spacecraft name, the same in every language. */
   name: string;
   /** Its flown entry angle below the horizon (deg), from its descent profile. */
@@ -57,9 +64,21 @@ export interface ReferenceLander {
 /** The catalog landing each atmospheric body's /plan landing flies (decision 5): Curiosity is
  *  /plan's default Mars payload. The angles and speeds are the profiles' own (a test holds them). */
 export const REFERENCE_LANDERS: Readonly<Record<'mars' | 'venus' | 'titan', ReferenceLander>> = {
-  mars: { missionId: 'curiosity', name: 'Curiosity', entryAngleDeg: 15.474, flownKms: 5.8454 },
-  venus: { missionId: 'venera-13', name: 'Venera 13', entryAngleDeg: 19.5, flownKms: 11.2 },
-  titan: { missionId: 'huygens', name: 'Huygens', entryAngleDeg: 65, flownKms: 6 },
+  mars: {
+    missionId: 'curiosity',
+    kind: 'entry',
+    name: 'Curiosity',
+    entryAngleDeg: 15.474,
+    flownKms: 5.8454,
+  },
+  venus: {
+    missionId: 'venera-13',
+    kind: 'entry',
+    name: 'Venera 13',
+    entryAngleDeg: 19.5,
+    flownKms: 11.2,
+  },
+  titan: { missionId: 'huygens', kind: 'entry', name: 'Huygens', entryAngleDeg: 65, flownKms: 6 },
 };
 
 export function planArrivalSpec(
@@ -70,7 +89,12 @@ export function planArrivalSpec(
   targetMoon?: string,
 ): ArrivalSpec | null {
   if (targetMoon) return moonTripSpec(targetMoon, type, depDay, tofDays);
-  if (type === 'LANDING') return entrySpec(dest, depDay, tofDays);
+  if (type === 'LANDING') {
+    if (dest === 'mars' || dest === 'venus') return entrySpec(dest, depDay, tofDays);
+    // An airless planet or dwarf planet: captured as for an orbit, then Chandrayaan-3's descent.
+    const orbit = planArrivalSpec(dest, 'ORBIT', depDay, tofDays);
+    return orbit ? { ...orbit, lander: poweredLander(dest) } : null;
+  }
   if (!isArrivalPlanet(dest)) return null;
   // The arrival speed as missionDv takes it (lambert-grid's vInfPair), without loading the whole
   // mission formula into /fly's first load.
@@ -103,8 +127,8 @@ function moonTripSpec(
 ): ArrivalSpec | null {
   const moon = MOONS.find((x) => x.id === id);
   if (!moon || moon.id === 'phobos' || moon.id === 'deimos') return null;
-  // Titan's landing goes through its air (Huygens); the airless moons' landings come later in 6d.
-  if (type === 'FLYBY' || (type === 'LANDING' && moon.id !== 'titan')) return null;
+  // Titan's landing goes through its air (Huygens); the airless moons' on Chandrayaan-3's engines.
+  if (type === 'FLYBY') return null;
   const host = moon.host as ArrivalPlanet;
   const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS[host]);
   if (!v || !isFinite(lowOrbitRadiusKm(moon))) return null;
@@ -119,7 +143,38 @@ function moonTripSpec(
       rp: moonOrbitRadiusKm(moon),
     },
     moon: { id: moon.id as MoonMissionDestId, depDay, tofDays },
-    ...(type === 'LANDING' ? { lander: REFERENCE_LANDERS.titan } : {}),
+    ...(type === 'LANDING'
+      ? { lander: moon.id === 'titan' ? REFERENCE_LANDERS.titan : poweredLander(moon.id) }
+      : {}),
+  };
+}
+
+/** Where Chandrayaan-3, as built, cannot land from a 100 × 30 km orbit (decision 11), and why: the
+ *  descent integrator's verdict, which a test re-runs. Every other airless body it lands on. */
+export const POWERED_NO_LANDING: Readonly<Record<string, 'thrust' | 'propellant'>> = {
+  mercury: 'thrust',
+  ganymede: 'propellant',
+};
+
+/** Where an airless landing's descent starts at `body`: the 30 km low point of a 100 × 30 km orbit,
+ *  as Chandrayaan-3's did at the Moon, at that body's speed there (m/s). */
+export function poweredDescentStartMs(body: DescentBody): number {
+  const mu = MU_BODY_M3_S2[body];
+  const R = R_BODY_M[body];
+  const rp = R + 30_000;
+  const a = (rp + R + 100_000) / 2;
+  return Math.sqrt(mu * (2 / rp - 1 / a));
+}
+
+/** The airless landing's lander: Chandrayaan-3, the catalog's robotic Moon landing (decision 5). */
+export function poweredLander(body: string): ReferenceLander {
+  return {
+    missionId: 'chandrayaan3',
+    kind: 'powered',
+    name: 'Chandrayaan-3',
+    entryAngleDeg: 1.9,
+    flownKms: 1.683,
+    ...(POWERED_NO_LANDING[body] ? { noLanding: POWERED_NO_LANDING[body] } : {}),
   };
 }
 
@@ -171,7 +226,7 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
       },
     ];
   }
-  if (spec.lander && !spec.moon) {
+  if (spec.lander?.kind === 'entry' && !spec.moon) {
     return [
       {
         met: tofDays + path.tStart / 86400,

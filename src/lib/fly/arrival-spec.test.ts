@@ -18,8 +18,7 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
     expect(s.input.ra).toBeUndefined();
   });
 
-  it('none yet for a landing, a moon trip or a small body', () => {
-    expect(planArrivalSpec('mars', 'LANDING', 303, 292)).toBeNull();
+  it('none yet for a small body', () => {
     expect(planArrivalSpec('bennu', 'ORBIT', 300, 400)).toBeNull();
   });
 
@@ -31,7 +30,7 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
       arrLabelFallback: '',
     } as never;
     expect(computePlanApply('mars', 'ORBIT', 303, 292, d).missionMeta.arrival?.body).toBe('mars');
-    expect(computePlanApply('mars', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
+    expect(computePlanApply('mercury', 'LANDING', 303, 292, d).missionMeta.arrival).toBeUndefined();
   });
 });
 
@@ -53,8 +52,45 @@ describe('a moon trip (6c)', () => {
     expect(s.moon).toEqual({ id: 'europa', depDay: 1092, tofDays: 1000 });
   });
 
-  it('Phobos and Deimos wait for 6d (a rendezvous); a moon landing too', () => {
+  it('Phobos and Deimos wait (a rendezvous); an airless moon landing too', () => {
     expect(planArrivalSpec('mars', 'ORBIT', 303, 292, 'phobos')).toBeNull();
+    expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'europa')).toBeNull();
+  });
+});
+
+describe('landings through an atmosphere (6d)', () => {
+  it('the reference landers carry their own profiles’ entry angle and speed', async () => {
+    const fs = await import('node:fs');
+    const { REFERENCE_LANDERS } = await import('./arrival-spec');
+    for (const l of Object.values(REFERENCE_LANDERS)) {
+      const raw = JSON.parse(
+        fs.readFileSync(`static/data/descent-profiles/${l.missionId}.json`, 'utf8'),
+      );
+      expect(raw.entryState.flightPathAngleDeg).toBe(l.entryAngleDeg);
+      expect(raw.entryState.velocityMs / 1000).toBeCloseTo(l.flownKms, 4);
+    }
+  });
+
+  it("a Mars landing on NASA's 2026 dates ends at the entry interface, Curiosity's angle, 5.64 km/s", async () => {
+    const { arrivalPath } = await import('$lib/physics/transfer/arrival-path');
+    const s = planArrivalSpec('mars', 'LANDING', 303, 292)!;
+    expect(s.input.kind).toBe('entry');
+    expect(s.lander?.missionId).toBe('curiosity');
+    expect(arrivalPath(s.input).entrySpeed).toBeCloseTo(5.64, 2);
+  });
+
+  it('no landing faster than any entry flown (/plan refuses those cells too)', async () => {
+    const { missionDv } = await import('$lib/physics/transfer/mission-dv');
+    // a fast short transfer: /plan's own refusal and the act's agree
+    const fast = missionDv('mars', 'LANDING', 303, 150);
+    expect(fast.limit).toBe('entry-speed');
+    expect(planArrivalSpec('mars', 'LANDING', 303, 150)).toBeNull();
+  });
+
+  it("Titan: Saturn's leg, then Huygens' entry", () => {
+    const s = planArrivalSpec('saturn', 'LANDING', 1100, 2400, 'titan');
+    expect(s?.moon?.id).toBe('titan');
+    expect(s?.lander?.missionId).toBe('huygens');
     expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'europa')).toBeNull();
   });
 });

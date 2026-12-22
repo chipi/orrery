@@ -4824,5 +4824,12 @@
   "fly_arrival_moon_oi": "{body} ORBIT INSERTION",
   "fly_arrival_cap_moon_approach": "Down {host}'s gravity well toward {moon}'s orbit, {deg}° out of its plane.",
   "fly_arrival_cap_moon_meet": "{moon} is placed to be there when the spacecraft arrives, as the cost model assumes.",
-  "fly_arrival_cap_orbit_h": "The first orbit: {peri} × {apo} km, {hours} hours round."
+  "fly_arrival_cap_orbit_h": "The first orbit: {peri} × {apo} km, {hours} hours round.",
+  "fly_arrival_beat_entry": "ENTRY INTERFACE",
+  "fly_arrival_row_entry": "ENTRY SPEED",
+  "fly_arrival_row_fastest": "FASTEST FLOWN",
+  "fly_arrival_row_lander": "LANDER",
+  "fly_arrival_cap_entry_label": "ENTRY",
+  "fly_arrival_cap_entry_approach": "Inside {body}'s gravity, falling toward its atmosphere at a {deg}° angle, as {lander} flew in.",
+  "fly_arrival_cap_entry": "{body}'s atmosphere starts {alt} km up. {lander}'s descent takes over here at this trip's {v} km/s ({lander} flew in at {flown})."
 }

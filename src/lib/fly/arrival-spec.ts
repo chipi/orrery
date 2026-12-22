@@ -5,7 +5,11 @@
  * planets, Ceres, Vesta, Psyche); 6b: a /plan Flyby of one. Moons, landings and real missions
  * follow (6c–6e).
  */
-import { planCaptureOrbit } from '$lib/physics/transfer/capture';
+import {
+  ENTRY_CEILING_KMS,
+  ENTRY_RADIUS_KM,
+  planCaptureOrbit,
+} from '$lib/physics/transfer/capture';
 import { vInfPair } from '$lib/physics/transfer/lambert-grid';
 import { DESTINATIONS } from '$lib/physics/transfer/lambert-grid.constants';
 import {
@@ -35,7 +39,28 @@ export interface ArrivalSpec {
   /** A moon trip (6c): the host leg above ends at the moon's orbit; the moon leg (its moon-relative
    *  speed from the kernel's 3D arrival) is computed by the act, on demand. */
   moon?: { id: MoonMissionDestId; depDay: number; tofDays: number };
+  /** A landing through an atmosphere (6d): the act ends at the entry interface, and the descent
+   *  act flies this catalog mission's descent at the trip's entry speed (decisions 4, 5, 10). */
+  lander?: ReferenceLander;
 }
+
+export interface ReferenceLander {
+  missionId: string;
+  /** The lander's name: a spacecraft name, the same in every language. */
+  name: string;
+  /** Its flown entry angle below the horizon (deg), from its descent profile. */
+  entryAngleDeg: number;
+  /** Its flown entry speed (km/s), from the same profile. */
+  flownKms: number;
+}
+
+/** The catalog landing each atmospheric body's /plan landing flies (decision 5): Curiosity is
+ *  /plan's default Mars payload. The angles and speeds are the profiles' own (a test holds them). */
+export const REFERENCE_LANDERS: Readonly<Record<'mars' | 'venus' | 'titan', ReferenceLander>> = {
+  mars: { missionId: 'curiosity', name: 'Curiosity', entryAngleDeg: 15.474, flownKms: 5.8454 },
+  venus: { missionId: 'venera-13', name: 'Venera 13', entryAngleDeg: 19.5, flownKms: 11.2 },
+  titan: { missionId: 'huygens', name: 'Huygens', entryAngleDeg: 65, flownKms: 6 },
+};
 
 export function planArrivalSpec(
   dest: string,
@@ -44,8 +69,9 @@ export function planArrivalSpec(
   tofDays: number,
   targetMoon?: string,
 ): ArrivalSpec | null {
-  if (targetMoon) return type === 'ORBIT' ? moonTripSpec(targetMoon, depDay, tofDays) : null;
-  if (type === 'LANDING' || !isArrivalPlanet(dest)) return null;
+  if (targetMoon) return moonTripSpec(targetMoon, type, depDay, tofDays);
+  if (type === 'LANDING') return entrySpec(dest, depDay, tofDays);
+  if (!isArrivalPlanet(dest)) return null;
   // The arrival speed as missionDv takes it (lambert-grid's vInfPair), without loading the whole
   // mission formula into /fly's first load.
   const body = DESTINATIONS[dest as keyof typeof DESTINATIONS];
@@ -69,9 +95,16 @@ export function planArrivalSpec(
 
 /** A moon trip's host leg: down the host's well to the moon's orbit. Phobos and Deimos hold no
  *  orbit 100 km up (their Hill spheres are ~17 and ~21 km): theirs is a rendezvous, in 6d. */
-function moonTripSpec(id: string, depDay: number, tofDays: number): ArrivalSpec | null {
+function moonTripSpec(
+  id: string,
+  type: PlanSelectionType,
+  depDay: number,
+  tofDays: number,
+): ArrivalSpec | null {
   const moon = MOONS.find((x) => x.id === id);
   if (!moon || moon.id === 'phobos' || moon.id === 'deimos') return null;
+  // Titan's landing goes through its air (Huygens); the airless moons' landings come later in 6d.
+  if (type === 'FLYBY' || (type === 'LANDING' && moon.id !== 'titan')) return null;
   const host = moon.host as ArrivalPlanet;
   const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS[host]);
   if (!v || !isFinite(lowOrbitRadiusKm(moon))) return null;
@@ -86,6 +119,32 @@ function moonTripSpec(id: string, depDay: number, tofDays: number): ArrivalSpec 
       rp: moonOrbitRadiusKm(moon),
     },
     moon: { id: moon.id as MoonMissionDestId, depDay, tofDays },
+    ...(type === 'LANDING' ? { lander: REFERENCE_LANDERS.titan } : {}),
+  };
+}
+
+/** A landing through Mars's or Venus's air: down to the entry interface at the reference lander's
+ *  angle; none when the trip would enter faster than any entry flown there (/plan refuses those). */
+function entrySpec(dest: string, depDay: number, tofDays: number): ArrivalSpec | null {
+  if (dest !== 'mars' && dest !== 'venus') return null;
+  const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS[dest]);
+  if (!v) return null;
+  const mu = GM_KM3_S2[dest];
+  const re = ENTRY_RADIUS_KM[dest];
+  if (Math.sqrt(v.arr * v.arr + (2 * mu) / re) > ENTRY_CEILING_KMS[dest]) return null;
+  const lander = REFERENCE_LANDERS[dest];
+  return {
+    body: dest,
+    radiusKm: EQUATORIAL_RADIUS_KM[dest],
+    input: {
+      mu,
+      soiKm: sphereOfInfluenceKm(dest),
+      vInf: v.arr,
+      kind: 'entry',
+      entryRadiusKm: re,
+      entryAngleDeg: lander.entryAngleDeg,
+    },
+    lander,
   };
 }
 
@@ -108,6 +167,32 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
         met: tofDays,
         label: m.fly_arrival_beat_meet({ body: moon.toUpperCase() }),
         note: m.fly_arrival_cap_moon_meet({ moon }),
+        type: 'nominal',
+      },
+    ];
+  }
+  if (spec.lander && !spec.moon) {
+    return [
+      {
+        met: tofDays + path.tStart / 86400,
+        label: m.fly_arrival_beat_soi(),
+        note: m.fly_arrival_cap_entry_approach({
+          body,
+          deg: spec.lander.entryAngleDeg.toFixed(1),
+          lander: spec.lander.name,
+        }),
+        type: 'nominal',
+      },
+      {
+        met: tofDays + path.tEnd / 86400,
+        label: m.fly_arrival_beat_entry(),
+        note: m.fly_arrival_cap_entry({
+          body,
+          alt: Math.round(spec.input.entryRadiusKm! - spec.radiusKm).toLocaleString(),
+          lander: spec.lander.name,
+          v: (path.entrySpeed ?? 0).toFixed(2),
+          flown: spec.lander.flownKms.toFixed(2),
+        }),
         type: 'nominal',
       },
     ];

@@ -827,7 +827,8 @@
   let splashdownProfile = $state<DescentProfile | null>(null);
   let splashdownActive = $state(false);
   $effect(() => {
-    const id = mission.id;
+    // A /plan landing flies its reference lander's descent (RFC-044 step 6d, decision 10).
+    const id = mission.id ?? mission.arrival?.lander?.missionId;
     splashdownActive = false;
     if (!hasDescentProfile(id)) {
       missionDescentProfile = null;
@@ -836,7 +837,7 @@
     }
     void loadDescentProfile(id, fetch, base)
       .then((p) => {
-        if (mission.id === id) {
+        if ((mission.id ?? mission.arrival?.lander?.missionId) === id) {
           missionDescentProfile = p;
           // A return leg already flying (?leg=return) keeps the descent act on the capsule.
           if (!untrack(() => splashdownActive)) descentProfile = p;
@@ -1075,7 +1076,8 @@
     descentProfile
       ? {
           name: mission.name,
-          agency: mission.agency ?? mission.agency_full ?? '',
+          // A /plan landing names the catalog lander it flies.
+          agency: mission.arrival?.lander?.name ?? mission.agency ?? mission.agency_full ?? '',
           body: descentProfile.body,
           siteId: descentProfile.siteId,
           // An estimated landing point (no source gives it) is not printed as if it were known.
@@ -4475,11 +4477,19 @@
       {hudHidden}
       bind:u={arrivalU}
       bind:playing={isPlaying}
-      onComplete={() =>
-        dispatchPhase({
-          type: 'arrivalComplete',
-          landing: mission.arrival?.input.kind === 'entry',
-        })}
+      onComplete={(entrySpeedKms) => {
+        // A landing: the reference lander's descent at the trip's own entry speed (decision 4).
+        const ref = missionDescentProfile;
+        const landing = mission.arrival?.lander != null && ref != null && entrySpeedKms != null;
+        if (landing) {
+          descentProfile = {
+            ...ref,
+            entryState: { ...ref.entryState, velocityMs: entrySpeedKms * 1000 },
+          };
+          descentT = 0;
+        }
+        dispatchPhase({ type: 'arrivalComplete', landing });
+      }}
     />
   {/await}
 {:else if showDescent && descentProfile && descentDossier}

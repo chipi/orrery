@@ -10,6 +10,7 @@ import { interplanetaryMoonDv } from '$lib/physics/transfer/moon-transfer';
 import { MOONS, lowOrbitRadiusKm, MU_HOST } from '$lib/physics/transfer/moon-transfer.constants';
 import { DESTINATIONS, type PlanDestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 import { CLOSE_WINDOW_S } from '$lib/orbital/arrival-director';
+import { ENTRY_RADIUS_KM } from '$lib/physics/transfer/capture';
 import type { ArrivalSpec } from './arrival-spec';
 
 export interface ArrivalLeg {
@@ -55,14 +56,20 @@ export function arrivalLegs(spec: ArrivalSpec): ArrivalLeg[] {
   // The moon's sphere of influence in the host's field (Laplace): where its leg begins.
   const aMoon = spec.input.rp!;
   const soiMoon = aMoon * Math.pow(moon.muMoon / MU_HOST[moon.host], 0.4);
-  const second = arrivalPath({
-    mu: moon.muMoon,
-    soiKm: soiMoon,
-    vInf: k.vInfMoon,
-    kind: 'capture',
-    rp: rLo,
-    ra: rLo,
-  });
+  // A landing (Titan) falls to its entry interface at the reference lander's angle; an orbit is
+  // the insertion into the 100 km orbit.
+  const second = arrivalPath(
+    spec.lander
+      ? {
+          mu: moon.muMoon,
+          soiKm: soiMoon,
+          vInf: k.vInfMoon,
+          kind: 'entry',
+          entryRadiusKm: ENTRY_RADIUS_KM[moon.id],
+          entryAngleDeg: spec.lander.entryAngleDeg,
+        }
+      : { mu: moon.muMoon, soiKm: soiMoon, vInf: k.vInfMoon, kind: 'capture', rp: rLo, ra: rLo },
+  );
   host.meets = { id: moon.id as PlanDestinationId, orbitRadiusKm: aMoon };
   return [
     host,

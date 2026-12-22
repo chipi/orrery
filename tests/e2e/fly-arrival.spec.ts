@@ -113,3 +113,27 @@ test("Europa: Jupiter's frame, then Europa's, with the 5.42 km/s insertion /plan
   await expect(callout).toContainText('EOI');
   await expect(callout).toContainText('5.42');
 });
+
+test("a Mars landing ends at the entry interface and flies Curiosity's descent at the trip's speed (6d)", async ({
+  page,
+}) => {
+  await page.goto('/fly?type=landing&dep=303&tof=292&debug=1');
+  await page
+    .getByRole('button', { name: /SOI ENTRY/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.97);
+  await expect(page.locator('[data-testid="arrival-status"]')).toContainText(/ENTRY INTERFACE/i);
+  await expect(page.locator('[data-testid="oi-callout"]')).toHaveCount(0);
+  await page
+    .getByRole('button', { name: /^Play$/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator('.descent .act-sub')).toContainText('Curiosity');
+  await expect(page.locator('.descent .act-dossier')).toContainText('5.64 km/s');
+});

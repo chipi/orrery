@@ -17,7 +17,7 @@
  * A flyby burns nothing at the destination. The transfer is the one 3D Lambert solver (ADR-108).
  */
 import { vInfPair } from './lambert-grid';
-import { captureBurn, planCaptureOrbit } from './capture';
+import { captureBurn, ENTRY_CEILING_KMS, ENTRY_RADIUS_KM, planCaptureOrbit } from './capture';
 import {
   DESTINATIONS,
   isMoonMissionDest,
@@ -91,20 +91,7 @@ const INFEASIBLE: MissionDv = {
  *  Desai, NTRS 20080034655) — no primary figure was found. Venus and Titan: none (Venera, Vega and
  *  Huygens landed on drag, parachutes and a crush ring or a parachute alone). */
 export const ENTRY_LANDING_KMS: Record<string, number> = { mars: 0.3, venus: 0, titan: 0 };
-/** The fastest atmospheric entry flown at each body (km/s, inertial, at its entry interface): a
- *  landing that would arrive faster has no flown heat shield and is no landing (RFC-044 Q18).
- *  Mars: Pathfinder 7.264 km/s at radius 3522.2 km (Braun et al., AIAA 97-3663, NTRS 19980030782).
- *  Venus: Venera 8 (1972), about 11.6 km/s, above the Pioneer Venus probes' 11.54 at 200 km (A.
- *  Girija, Planetary Entry Probe Dataset, arXiv 2308.07005, Fig. 6; the Soviet figures carry about
- *  ±0.1 km/s; the science review, 2026-12-21). Titan: Huygens, about
- *  6 km/s at the 1270 km interface (ESA, Huygens descent timeline). */
-export const ENTRY_CEILING_KMS: Record<string, number> = { mars: 7.264, venus: 11.6, titan: 6 };
-/** Entry interface radius (km), where each ceiling was measured. */
-export const ENTRY_RADIUS_KM: Record<string, number> = {
-  mars: 3522.2,
-  venus: 6051.8 + 200,
-  titan: 2574.7 + 1270,
-};
+export { ENTRY_CEILING_KMS, ENTRY_RADIUS_KM };
 
 /** An entry-landing: departure plus the propulsive part, if the entry is no faster than flown. */
 function entryLanding(

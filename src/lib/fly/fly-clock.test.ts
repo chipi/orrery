@@ -268,6 +268,7 @@ describe('the arrival band on the master bar (RFC-044 step 6)', () => {
     expect(masterScrubTarget(0.9, tl, false)).toEqual({
       phase: 'arrival',
       arrivalU: expect.closeTo(0.5, 9),
+      act: 0,
     });
     expect(masterScrubTarget(0.4, tl, false).phase).toBe('cruise');
     const u = masterScrubFraction({

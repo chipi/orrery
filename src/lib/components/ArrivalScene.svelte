@@ -10,6 +10,7 @@
   import '$lib/fly/act-hud.css';
   import { onDestroy, onMount } from 'svelte';
   import * as m from '$lib/paraglide/messages';
+  import { bodyTextureName } from '$lib/three/body-texture-name';
   import type { ArrivalPath } from '$lib/physics/transfer/arrival-path';
   import { arrivalLegs, legAt } from '$lib/fly/arrival-legs';
   import { ENTRY_CEILING_KMS } from '$lib/physics/transfer/capture';
@@ -159,6 +160,9 @@
   const flyby = $derived(path.kind === 'flyby');
   const entry = $derived(burnLeg.path.kind === 'entry');
   const rdv = $derived(burnLeg.path.kind === 'rendezvous');
+  const spiral = $derived(burnLeg.path.kind === 'spiral');
+  const periodText = (s: number) =>
+    s < 86400 ? `${fmt(s / 3600, 1)} h` : `${fmt(s / 86400, 1)} d`;
   const stationKm = $derived(fmt(burnLeg.path.rp - burnLeg.radiusKm));
   const lander = $derived(spec.lander);
   const turnDeg = $derived(fmt(path.turnDeg ?? 0));
@@ -171,256 +175,295 @@
   const dvShown = $derived(spec.catalog?.flownDvKms ?? bp.dv);
   const bR = $derived(burnLeg.radiusKm);
   const dossierRows = $derived<[string, string][]>(
-    rdv
+    spiral
       ? [
           [m.fly_arrival_row_body(), destinationLabel(burnLeg.body)],
-          [m.fly_arrival_row_vinf(), `${vInfOf(bp).toFixed(2)} km/s`],
-          ...(moonTrip ? [[m.fly_arrival_row_tilt(), `${tiltDeg}°`] as [string, string]] : []),
-          [m.fly_arrival_row_rdv(), `${bp.dv.toFixed(2)} km/s`],
-          [m.fly_arrival_row_station(), `${stationKm} km`],
-          ...(lander ? [[m.fly_arrival_row_lander(), lander.name] as [string, string]] : []),
+          [m.fly_arrival_row_captured(), `${km(spec.spiral?.captureKm ?? 0)} km`],
+          [m.fly_arrival_row_orbit(), `${km(bp.rp - bR)} km`],
+          [m.fly_arrival_row_period(), periodText(bp.periodS ?? 0)],
         ]
-      : entry && lander
+      : rdv
         ? [
             [m.fly_arrival_row_body(), destinationLabel(burnLeg.body)],
             [m.fly_arrival_row_vinf(), `${vInfOf(bp).toFixed(2)} km/s`],
             ...(moonTrip ? [[m.fly_arrival_row_tilt(), `${tiltDeg}°`] as [string, string]] : []),
-            [m.fly_arrival_row_entry(), `${(bp.entrySpeed ?? 0).toFixed(2)} km/s`],
-            [
-              m.fly_arrival_row_fastest(),
-              `${(ENTRY_CEILING_KMS[burnLeg.body] ?? 0).toFixed(2)} km/s`,
-            ],
-            [m.fly_arrival_row_lander(), lander.name],
+            [m.fly_arrival_row_rdv(), `${bp.dv.toFixed(2)} km/s`],
+            [m.fly_arrival_row_station(), `${stationKm} km`],
+            ...(lander ? [[m.fly_arrival_row_lander(), lander.name] as [string, string]] : []),
           ]
-        : flyby
+        : entry && lander
           ? [
-              [m.fly_arrival_row_body(), bodyName],
-              [m.fly_arrival_row_vinf(), `${vInfOf(path).toFixed(2)} km/s`],
-              [m.fly_arrival_beat_closest(), `${km(path.rp - R)} km`],
-              [m.fly_arrival_row_turn(), `${turnDeg}°`],
-            ]
-          : [
               [m.fly_arrival_row_body(), destinationLabel(burnLeg.body)],
-              [m.fly_arrival_row_vinf(), `${vInfOf(legs[0].path).toFixed(2)} km/s`],
+              [m.fly_arrival_row_vinf(), `${vInfOf(bp).toFixed(2)} km/s`],
               ...(moonTrip ? [[m.fly_arrival_row_tilt(), `${tiltDeg}°`] as [string, string]] : []),
-              ...(spec.assist
-                ? [
-                    [
-                      m.fly_arrival_row_after_pass({ moon: passMoon.toUpperCase() }),
-                      `${vInfOf(bp).toFixed(2)} km/s`,
-                    ] as [string, string],
-                  ]
-                : []),
-              [m.fly_arrival_row_burn(), `${dvShown.toFixed(2)} km/s`],
-              [m.fly_arrival_row_orbit(), bp.ra ? `${km(bp.rp - bR)} × ${km(bp.ra - bR)} km` : '—'],
+              [m.fly_arrival_row_entry(), `${(bp.entrySpeed ?? 0).toFixed(2)} km/s`],
               [
-                m.fly_arrival_row_period(),
-                bp.periodS
-                  ? bp.periodS < 86400
-                    ? `${fmt(bp.periodS / 3600, 1)} h`
-                    : `${fmt(bp.periodS / 86400, 1)} d`
-                  : '—',
+                m.fly_arrival_row_fastest(),
+                `${(ENTRY_CEILING_KMS[burnLeg.body] ?? 0).toFixed(2)} km/s`,
               ],
-            ],
+              [m.fly_arrival_row_lander(), lander.name],
+            ]
+          : flyby
+            ? [
+                [m.fly_arrival_row_body(), bodyName],
+                [m.fly_arrival_row_vinf(), `${vInfOf(path).toFixed(2)} km/s`],
+                [m.fly_arrival_beat_closest(), `${km(path.rp - R)} km`],
+                [m.fly_arrival_row_turn(), `${turnDeg}°`],
+              ]
+            : [
+                [m.fly_arrival_row_body(), destinationLabel(burnLeg.body)],
+                [m.fly_arrival_row_vinf(), `${vInfOf(legs[0].path).toFixed(2)} km/s`],
+                ...(moonTrip
+                  ? [[m.fly_arrival_row_tilt(), `${tiltDeg}°`] as [string, string]]
+                  : []),
+                ...(spec.assist
+                  ? [
+                      [
+                        m.fly_arrival_row_after_pass({ moon: passMoon.toUpperCase() }),
+                        `${vInfOf(bp).toFixed(2)} km/s`,
+                      ] as [string, string],
+                    ]
+                  : []),
+                [m.fly_arrival_row_burn(), `${dvShown.toFixed(2)} km/s`],
+                [
+                  m.fly_arrival_row_orbit(),
+                  bp.ra ? `${km(bp.rp - bR)} × ${km(bp.ra - bR)} km` : '—',
+                ],
+                [
+                  m.fly_arrival_row_period(),
+                  bp.periodS
+                    ? bp.periodS < 86400
+                      ? `${fmt(bp.periodS / 3600, 1)} h`
+                      : `${fmt(bp.periodS / 86400, 1)} d`
+                    : '—',
+                ],
+              ],
   );
   const beats = $derived(
-    spec.assist
+    spiral
       ? [
-          { label: m.fly_arrival_beat_soi(), t: 0 },
-          {
-            label: m.fly_arrival_cap_pass_label({ moon: passMoon.toUpperCase() }),
-            t: burnLeg.startS,
-          },
-          { label: m.fly_arrival_beat_burn(), t: burnLeg.startS - bp.tStart },
-          { label: m.fly_arrival_beat_orbit(), t: burnLeg.startS + bp.tEnd - bp.tStart },
+          { label: m.fly_arrival_beat_capture(), t: 0 },
+          { label: m.fly_arrival_cap_science_label(), t: -bp.tStart },
+          { label: m.fly_arrival_beat_orbit(), t: bp.tEnd - bp.tStart },
         ]
-      : moonTrip
+      : spec.assist
         ? [
             { label: m.fly_arrival_beat_soi(), t: 0 },
             {
-              label: m.fly_arrival_beat_meet({
-                body: destinationLabel(burnLeg.body).toUpperCase(),
-              }),
+              label: m.fly_arrival_cap_pass_label({ moon: passMoon.toUpperCase() }),
               t: burnLeg.startS,
             },
-            ...(rdv
-              ? [{ label: m.fly_arrival_row_rdv(), t: burnLeg.startS - bp.tStart }]
-              : entry
-                ? [{ label: m.fly_arrival_beat_entry(), t: burnLeg.startS + bp.tEnd - bp.tStart }]
-                : [
-                    { label: m.fly_arrival_beat_burn(), t: burnLeg.startS - bp.tStart },
-                    { label: m.fly_arrival_beat_orbit(), t: burnLeg.startS + bp.tEnd - bp.tStart },
-                  ]),
+            { label: m.fly_arrival_beat_burn(), t: burnLeg.startS - bp.tStart },
+            { label: m.fly_arrival_beat_orbit(), t: burnLeg.startS + bp.tEnd - bp.tStart },
           ]
-        : rdv
+        : moonTrip
           ? [
-              { label: m.hud_approach(), t: 0 },
-              { label: m.fly_arrival_row_rdv(), t: -path.tStart },
-              { label: m.fly_arrival_status_station(), t: path.tEnd - path.tStart },
+              { label: m.fly_arrival_beat_soi(), t: 0 },
+              {
+                label: m.fly_arrival_beat_meet({
+                  body: destinationLabel(burnLeg.body).toUpperCase(),
+                }),
+                t: burnLeg.startS,
+              },
+              ...(rdv
+                ? [{ label: m.fly_arrival_row_rdv(), t: burnLeg.startS - bp.tStart }]
+                : entry
+                  ? [{ label: m.fly_arrival_beat_entry(), t: burnLeg.startS + bp.tEnd - bp.tStart }]
+                  : [
+                      { label: m.fly_arrival_beat_burn(), t: burnLeg.startS - bp.tStart },
+                      {
+                        label: m.fly_arrival_beat_orbit(),
+                        t: burnLeg.startS + bp.tEnd - bp.tStart,
+                      },
+                    ]),
             ]
-          : entry
+          : rdv
             ? [
-                { label: m.fly_arrival_beat_soi(), t: 0 },
-                { label: m.fly_arrival_beat_entry(), t: path.tEnd - path.tStart },
+                { label: m.hud_approach(), t: 0 },
+                { label: m.fly_arrival_row_rdv(), t: -path.tStart },
+                { label: m.fly_arrival_status_station(), t: path.tEnd - path.tStart },
               ]
-            : [
-                { label: m.fly_arrival_beat_soi(), t: 0 },
-                {
-                  label: flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_beat_burn(),
-                  t: -path.tStart,
-                },
-                {
-                  label: flyby ? m.fly_arrival_beat_leave() : m.fly_arrival_beat_orbit(),
-                  t: path.tEnd - path.tStart,
-                },
-              ],
+            : entry
+              ? [
+                  { label: m.fly_arrival_beat_soi(), t: 0 },
+                  { label: m.fly_arrival_beat_entry(), t: path.tEnd - path.tStart },
+                ]
+              : [
+                  { label: m.fly_arrival_beat_soi(), t: 0 },
+                  {
+                    label: flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_beat_burn(),
+                    t: -path.tStart,
+                  },
+                  {
+                    label: flyby ? m.fly_arrival_beat_leave() : m.fly_arrival_beat_orbit(),
+                    t: path.tEnd - path.tStart,
+                  },
+                ],
   );
 
   const caption = $derived(
-    path.kind === 'rendezvous'
-      ? shot === 'wide'
+    path.kind === 'spiral'
+      ? t < 0
         ? {
-            label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-            note: m.fly_arrival_cap_rdv_approach({ body: bodyName }),
+            label: m.fly_arrival_cap_spiral_label({ body: bodyName.toUpperCase() }),
+            note: m.fly_arrival_cap_spiral({
+              mission: missionName,
+              body: bodyName,
+              km: fmt(spec.spiral?.captureKm ?? 0),
+            }),
           }
-        : shot === 'close'
+        : {
+            label: m.fly_arrival_cap_science_label(),
+            note: m.fly_arrival_cap_science({
+              alt: fmt(path.rp - R),
+              body: bodyName,
+              period: periodText(path.periodS ?? 0),
+            }),
+          }
+      : path.kind === 'rendezvous'
+        ? shot === 'wide'
           ? {
-              label: m.fly_arrival_row_rdv(),
-              note: m.fly_arrival_cap_rdv({
-                body: bodyName,
-                dv: path.dv.toFixed(2),
-                dist: stationKm,
-              }),
+              label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+              note: m.fly_arrival_cap_rdv_approach({ body: bodyName }),
             }
-          : lander?.kind === 'touch'
+          : shot === 'close'
             ? {
-                label: m.fly_arrival_status_station(),
-                note:
-                  lander.missionId === 'osiris-rex'
-                    ? m.fly_arrival_cap_touch_flown({ lander: lander.name, body: bodyName })
-                    : m.fly_arrival_cap_touch_next({ lander: lander.name, body: bodyName }),
+                label: m.fly_arrival_row_rdv(),
+                note: m.fly_arrival_cap_rdv({
+                  body: bodyName,
+                  dv: path.dv.toFixed(2),
+                  dist: stationKm,
+                }),
+              }
+            : lander?.kind === 'touch'
+              ? {
+                  label: m.fly_arrival_status_station(),
+                  note:
+                    lander.missionId === 'osiris-rex'
+                      ? m.fly_arrival_cap_touch_flown({ lander: lander.name, body: bodyName })
+                      : m.fly_arrival_cap_touch_next({ lander: lander.name, body: bodyName }),
+                }
+              : {
+                  label: m.fly_arrival_status_station(),
+                  note: m.fly_arrival_cap_station({ body: bodyName, dist: stationKm }),
+                }
+        : path.kind === 'entry' && lander
+          ? shot === 'close'
+            ? {
+                label: m.fly_arrival_cap_entry_label(),
+                note: m.fly_arrival_cap_entry({
+                  body: bodyName,
+                  alt: fmt(spec.lander ? path.at(path.tEnd).r - R : 0),
+                  lander: lander.name,
+                  v: (path.entrySpeed ?? 0).toFixed(2),
+                  flown: lander.flownKms.toFixed(2),
+                }),
               }
             : {
-                label: m.fly_arrival_status_station(),
-                note: m.fly_arrival_cap_station({ body: bodyName, dist: stationKm }),
+                label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+                note: m.fly_arrival_cap_entry_approach({
+                  body: bodyName,
+                  deg: lander.entryAngleDeg.toFixed(1),
+                  lander: lander.name,
+                }),
               }
-      : path.kind === 'entry' && lander
-        ? shot === 'close'
-          ? {
-              label: m.fly_arrival_cap_entry_label(),
-              note: m.fly_arrival_cap_entry({
-                body: bodyName,
-                alt: fmt(spec.lander ? path.at(path.tEnd).r - R : 0),
-                lander: lander.name,
-                v: (path.entrySpeed ?? 0).toFixed(2),
-                flown: lander.flownKms.toFixed(2),
-              }),
-            }
-          : {
-              label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-              note: m.fly_arrival_cap_entry_approach({
-                body: bodyName,
-                deg: lander.entryAngleDeg.toFixed(1),
-                lander: lander.name,
-              }),
-            }
-        : path.kind === 'meet' && spec.assist
-          ? {
-              label: m.fly_arrival_cap_pass_label({ moon: passMoon.toUpperCase() }),
-              note: m.fly_arrival_cap_pass({
-                mission: missionName,
-                alt: fmt(spec.assist.altKm),
-                moon: passMoon,
-                from: vInfOf(legs[0].path).toFixed(2),
-                to: vInfOf(bp).toFixed(2),
-              }),
-            }
-          : path.kind === 'meet'
+          : path.kind === 'meet' && spec.assist
             ? {
-                label: m.fly_arrival_cap_approach_label({ body: hostName.toUpperCase() }),
-                note: `${m.fly_arrival_cap_moon_approach({ host: hostName, moon: destinationLabel(burnLeg.body), deg: tiltDeg })} ${m.fly_arrival_cap_moon_meet({ moon: destinationLabel(burnLeg.body) })}`,
+                label: m.fly_arrival_cap_pass_label({ moon: passMoon.toUpperCase() }),
+                note: m.fly_arrival_cap_pass({
+                  mission: missionName,
+                  alt: fmt(spec.assist.altKm),
+                  moon: passMoon,
+                  from: vInfOf(legs[0].path).toFixed(2),
+                  to: vInfOf(bp).toFixed(2),
+                }),
               }
-            : flyby
-              ? shot === 'wide'
-                ? {
-                    label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-                    note: m.fly_arrival_cap_flyby_approach({
-                      body: bodyName,
-                      alt: fmt(path.rp - R),
-                    }),
-                  }
-                : shot === 'close'
+            : path.kind === 'meet'
+              ? {
+                  label: m.fly_arrival_cap_approach_label({ body: hostName.toUpperCase() }),
+                  note: `${m.fly_arrival_cap_moon_approach({ host: hostName, moon: destinationLabel(burnLeg.body), deg: tiltDeg })} ${m.fly_arrival_cap_moon_meet({ moon: destinationLabel(burnLeg.body) })}`,
+                }
+              : flyby
+                ? shot === 'wide'
                   ? {
-                      label: m.fly_arrival_cap_flyby_label(),
-                      note: m.fly_arrival_cap_flyby({ body: bodyName, deg: turnDeg }),
-                    }
-                  : {
-                      label: m.fly_arrival_cap_leave_label({ body: bodyName.toUpperCase() }),
-                      note: m.fly_arrival_cap_leave({
+                      label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+                      note: m.fly_arrival_cap_flyby_approach({
                         body: bodyName,
-                        v: spec.input.vInf.toFixed(2),
+                        alt: fmt(path.rp - R),
                       }),
                     }
-              : shot === 'wide'
-                ? {
-                    label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-                    note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
-                  }
-                : shot === 'close'
+                  : shot === 'close'
+                    ? {
+                        label: m.fly_arrival_cap_flyby_label(),
+                        note: m.fly_arrival_cap_flyby({ body: bodyName, deg: turnDeg }),
+                      }
+                    : {
+                        label: m.fly_arrival_cap_leave_label({ body: bodyName.toUpperCase() }),
+                        note: m.fly_arrival_cap_leave({
+                          body: bodyName,
+                          v: spec.input.vInf.toFixed(2),
+                        }),
+                      }
+                : shot === 'wide'
                   ? {
-                      label: m.fly_arrival_cap_burn_label(),
-                      note: m.fly_arrival_cap_burn({ body: bodyName, dv: dvShown.toFixed(2) }),
+                      label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+                      note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
                     }
-                  : lander?.kind === 'powered'
-                    ? lander.noLanding
-                      ? {
-                          label: m.fly_arrival_cap_no_landing_label(),
-                          note:
-                            lander.noLanding === 'thrust'
-                              ? m.fly_arrival_cap_no_landing_thrust({
-                                  lander: lander.name,
-                                  body: bodyName,
+                  : shot === 'close'
+                    ? {
+                        label: m.fly_arrival_cap_burn_label(),
+                        note: m.fly_arrival_cap_burn({ body: bodyName, dv: dvShown.toFixed(2) }),
+                      }
+                    : lander?.kind === 'powered'
+                      ? lander.noLanding
+                        ? {
+                            label: m.fly_arrival_cap_no_landing_label(),
+                            note:
+                              lander.noLanding === 'thrust'
+                                ? m.fly_arrival_cap_no_landing_thrust({
+                                    lander: lander.name,
+                                    body: bodyName,
+                                  })
+                                : m.fly_arrival_cap_no_landing_propellant({
+                                    lander: lander.name,
+                                    body: bodyName,
+                                  }),
+                          }
+                        : {
+                            label: m.fly_arrival_cap_powered_label(),
+                            note: m.fly_arrival_cap_powered_next({
+                              lander: lander.name,
+                              body: bodyName,
+                            }),
+                          }
+                      : spec.releases
+                        ? {
+                            label: m.fly_arrival_cap_release_label({ name: spec.releases.name }),
+                            note: spec.releases.enteredBeforeBurn
+                              ? m.fly_arrival_cap_release_before({
+                                  name: spec.releases.name,
+                                  mission: missionName,
                                 })
-                              : m.fly_arrival_cap_no_landing_propellant({
-                                  lander: lander.name,
-                                  body: bodyName,
+                              : m.fly_arrival_cap_release({
+                                  name: spec.releases.name,
+                                  mission: missionName,
                                 }),
-                        }
-                      : {
-                          label: m.fly_arrival_cap_powered_label(),
-                          note: m.fly_arrival_cap_powered_next({
-                            lander: lander.name,
-                            body: bodyName,
-                          }),
-                        }
-                    : spec.releases
-                      ? {
-                          label: m.fly_arrival_cap_release_label({ name: spec.releases.name }),
-                          note: spec.releases.enteredBeforeBurn
-                            ? m.fly_arrival_cap_release_before({
-                                name: spec.releases.name,
-                                mission: missionName,
-                              })
-                            : m.fly_arrival_cap_release({
-                                name: spec.releases.name,
-                                mission: missionName,
-                              }),
-                        }
-                      : {
-                          label: m.fly_arrival_cap_orbit_label(),
-                          note:
-                            (path.periodS ?? 0) < 86400
-                              ? m.fly_arrival_cap_orbit_h({
-                                  peri: fmt(path.rp - R),
-                                  apo: fmt((path.ra ?? 0) - R),
-                                  hours: fmt((path.periodS ?? 0) / 3600, 1),
-                                })
-                              : m.fly_arrival_cap_orbit({
-                                  peri: fmt(path.rp - R),
-                                  apo: fmt((path.ra ?? 0) - R),
-                                  days: fmt((path.periodS ?? 0) / 86400, 1),
-                                }),
-                        },
+                          }
+                        : {
+                            label: m.fly_arrival_cap_orbit_label(),
+                            note:
+                              (path.periodS ?? 0) < 86400
+                                ? m.fly_arrival_cap_orbit_h({
+                                    peri: fmt(path.rp - R),
+                                    apo: fmt((path.ra ?? 0) - R),
+                                    hours: fmt((path.periodS ?? 0) / 3600, 1),
+                                  })
+                                : m.fly_arrival_cap_orbit({
+                                    peri: fmt(path.rp - R),
+                                    apo: fmt((path.ra ?? 0) - R),
+                                    days: fmt((path.periodS ?? 0) / 86400, 1),
+                                  }),
+                          },
   );
 
   function finish() {
@@ -429,9 +472,7 @@
     onComplete?.(burnLeg.path.entrySpeed);
   }
 
-  // Bennu has no map in the texture pack: the rocky stand-in the descent act uses too.
-  const textureOf = (id: string) =>
-    `${base}/textures/2k_${id === 'venus' ? 'venus_atmosphere' : id === 'bennu' ? 'phobos' : id}.jpg`;
+  const textureOf = (id: string) => `${base}/textures/2k_${bodyTextureName(id)}.jpg`;
 
   onMount(() => {
     scenes = legs.map((leg) =>
@@ -541,27 +582,31 @@
     <span class="act-met" data-testid="arrival-clock">{periClock(t)}</span>
     <div class="act-status-row">
       <span class="act-status" class:hot={stage === 'burn' && !flyby} data-testid="arrival-status"
-        >{rdv && onBurnLeg
-          ? stage === 'burn'
-            ? m.fly_arrival_row_rdv()
-            : stage === 'captured'
-              ? m.fly_arrival_status_station()
-              : m.hud_approach()
-          : entry && onBurnLeg
-            ? shot === 'close'
-              ? m.fly_arrival_beat_entry()
-              : m.hud_approach()
-            : flyby
-              ? stage === 'burn'
-                ? m.fly_arrival_beat_closest()
-                : stage === 'captured'
-                  ? m.fly_arrival_status_departing()
-                  : m.hud_approach()
-              : stage === 'burn'
-                ? m.hud_capture_burn()
-                : stage === 'captured'
-                  ? m.hud_on_orbit()
-                  : m.hud_approach()}</span
+        >{spiral
+          ? t < 0
+            ? m.fly_arrival_status_spiral()
+            : m.hud_on_orbit()
+          : rdv && onBurnLeg
+            ? stage === 'burn'
+              ? m.fly_arrival_row_rdv()
+              : stage === 'captured'
+                ? m.fly_arrival_status_station()
+                : m.hud_approach()
+            : entry && onBurnLeg
+              ? shot === 'close'
+                ? m.fly_arrival_beat_entry()
+                : m.hud_approach()
+              : flyby
+                ? stage === 'burn'
+                  ? m.fly_arrival_beat_closest()
+                  : stage === 'captured'
+                    ? m.fly_arrival_status_departing()
+                    : m.hud_approach()
+                : stage === 'burn'
+                  ? m.hud_capture_burn()
+                  : stage === 'captured'
+                    ? m.hud_on_orbit()
+                    : m.hud_approach()}</span
       >
     </div>
   </div>
@@ -595,15 +640,21 @@
         />
       </TelemetryGroup>
       <TelemetryGroup
-        heading={flyby
-          ? m.fly_arrival_beat_closest()
-          : entry
-            ? m.fly_arrival_cap_entry_label()
-            : rdv
-              ? m.fly_arrival_row_rdv()
-              : m.fly_arrival_row_burn()}
+        heading={spiral
+          ? m.fly_arrival_status_spiral()
+          : flyby
+            ? m.fly_arrival_beat_closest()
+            : entry
+              ? m.fly_arrival_cap_entry_label()
+              : rdv
+                ? m.fly_arrival_row_rdv()
+                : m.fly_arrival_row_burn()}
       >
-        {#if flyby}
+        {#if spiral}
+          <div class="row">
+            <span>{m.fly_arrival_row_captured()}</span><b>{km(spec.spiral?.captureKm ?? 0)} km</b>
+          </div>
+        {:else if flyby}
           <div class="row"><span>{m.fly_arrival_row_turn()}</span><b>{turnDeg}°</b></div>
         {:else if entry}
           <div class="row">
@@ -616,7 +667,9 @@
           </div>
         {/if}
         <div class="row">
-          <span>{m.fly_arrival_since_soi()}</span><b>{fmt(sinceSoiDays, 1)} d</b>
+          <span>{spiral ? m.fly_arrival_since_capture() : m.fly_arrival_since_soi()}</span><b
+            >{fmt(sinceSoiDays, 1)} d</b
+          >
         </div>
       </TelemetryGroup>
     </TelemetryConsole>
@@ -634,11 +687,13 @@
       <FlightPlan {beats} t={active.sinceStartS} clock={soiClock} />
     </div>
     <p class="source">
-      {spec.catalog
-        ? spec.catalog.predicted
-          ? m.fly_arrival_source_planned({ mission: missionName })
-          : m.fly_arrival_source_horizons({ mission: missionName })
-        : m.fly_arrival_source()}
+      {spec.spiral
+        ? m.fly_arrival_source_flown({ mission: missionName })
+        : spec.catalog
+          ? spec.catalog.predicted
+            ? m.fly_arrival_source_planned({ mission: missionName })
+            : m.fly_arrival_source_horizons({ mission: missionName })
+          : m.fly_arrival_source()}
       {#if spec.catalog?.flownDvKms}
         {m.fly_arrival_source_flown_dv({
           dv: spec.catalog.flownDvKms.toFixed(2),

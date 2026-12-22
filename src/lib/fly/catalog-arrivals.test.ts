@@ -74,3 +74,26 @@ describe("Galileo: two conics with Io's pass between (decision 17)", () => {
     expect(span.end).toBeGreaterThan(s.catalog!.periapsisDay + 190);
   });
 });
+
+describe("Dawn: two acts flown from Horizons' positions (decision 18)", () => {
+  it('Vesta, then Ceres; each from capture to one turn of its first science orbit', async () => {
+    const { catalogArrivalSpecs } = await import('./catalog-arrivals');
+    const { spiralPath } = await import('./spiral-path');
+    setCatalogArrivals(data);
+    const [vesta, ceres] = catalogArrivalSpecs('dawn');
+    expect([vesta.body, ceres.body]).toEqual(['vesta', 'ceres']);
+    for (const s of [vesta, ceres]) {
+      const sp = s.spiral!;
+      const raw = JSON.parse(readFileSync(`static/data/${sp.path}`, 'utf8'));
+      const i = Math.round(((sp.scienceDay - sp.captureDay) * 86400) / raw.stepS);
+      const p = spiralPath(raw, s.input.mu, i, sp.scienceRadiusKm, sp.periodS);
+      expect(p.at(p.tStart).r / sp.captureKm).toBeCloseTo(1, 2);
+      // on the science orbit the speed is the circular speed there (finite difference of Horizons)
+      expect(p.at(p.tEnd / 2).speed / Math.sqrt(s.input.mu / sp.scienceRadiusKm)).toBeCloseTo(1, 1);
+      expect(arrivalActDays(s, 0)).toEqual({ start: sp.captureDay, end: sp.endDay });
+    }
+    // Vesta's survey orbit about 69 h, Ceres' RC3 about 15 days (NASA)
+    expect(vesta.spiral!.periodS / 3600).toBeCloseTo(69, 0);
+    expect(ceres.spiral!.periodS / 86400).toBeCloseTo(15.2, 1);
+  });
+});

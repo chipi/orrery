@@ -150,5 +150,29 @@
    "incDeg": 17.26,
    "orbitUtc": "2004-07-02T03:00Z"
   }
+ },
+ "spirals": {
+  "dawn": [
+   {
+    "body": "vesta",
+    "path": "fly-arrival-paths/dawn-vesta.json",
+    "captureUtc": "2011-07-16T06:00Z",
+    "captureKm": 16181,
+    "scienceUtc": "2011-08-01T16:00Z",
+    "scienceRadiusKm": 3001,
+    "periodS": 248417,
+    "endUtc": "2011-08-10T00:00Z"
+   },
+   {
+    "body": "ceres",
+    "path": "fly-arrival-paths/dawn-ceres.json",
+    "captureUtc": "2015-03-06T15:00Z",
+    "captureKm": 61321,
+    "scienceUtc": "2015-04-21T12:00Z",
+    "scienceRadiusKm": 13974,
+    "periodS": 1311576,
+    "endUtc": "2015-05-10T00:00Z"
+   }
+  ]
  }
 }

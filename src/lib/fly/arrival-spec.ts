@@ -55,6 +55,18 @@ export interface ArrivalSpec {
    *  act's first leg (`input`) ends at the moon's orbit; this second leg leaves it on the new
    *  hyperbola into the burn. `day`: the pass's sim day. */
   assist?: { moon: string; day: number; altKm: number; input: ArrivalInput };
+  /** An arrival on an ion engine (decision 18: Dawn): no conic, the flown positions (fetched with
+   *  the act, `data`), from capture to one turn of the first science orbit. */
+  spiral?: {
+    path: string;
+    captureDay: number;
+    scienceDay: number;
+    endDay: number;
+    captureKm: number;
+    scienceRadiusKm: number;
+    periodS: number;
+    data?: import('./spiral-path').SpiralData;
+  };
 }
 
 export interface ReferenceLander {
@@ -376,6 +388,7 @@ export const ASSIST_LEG_SHARE = 0.4;
  *  end): one conic's periapsis on Horizons' time or the flight's arrival day; with a moon pass, the
  *  pass joins the two legs. */
 export function arrivalActDays(spec: ArrivalSpec, arrDay: number): { start: number; end: number } {
+  if (spec.spiral) return { start: spec.spiral.captureDay, end: spec.spiral.endDay };
   const p = arrivalPath(spec.input);
   if (spec.assist) {
     const p2 = arrivalPath(spec.assist.input);
@@ -391,6 +404,10 @@ export function arrivalActDays(spec: ArrivalSpec, arrDay: number): { start: numb
 /** The act's playback fraction at a sim day inside it: a wall event the act plays (JOI) opens it
  *  there. */
 export function arrivalUAtDay(spec: ArrivalSpec, day: number, arrDay: number): number {
+  if (spec.spiral) {
+    const { captureDay, endDay } = spec.spiral;
+    return Math.min(1, Math.max(0, (day - captureDay) / (endDay - captureDay)));
+  }
   const p = arrivalPath(spec.input);
   if (spec.assist) {
     if (day < spec.assist.day)

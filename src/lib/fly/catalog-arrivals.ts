@@ -23,10 +23,57 @@ export interface CatalogArrival {
   assist?: { moon: string; utc: string; altKm: number; vInfKms: number };
 }
 
-let table: Record<string, CatalogArrival> | null = null;
+/** An arrival on an ion engine (Dawn, decision 18): the flown positions' summary. */
+export interface CatalogSpiral {
+  body: ArrivalPlanet;
+  path: string;
+  captureUtc: string;
+  captureKm: number;
+  scienceUtc: string;
+  scienceRadiusKm: number;
+  periodS: number;
+  endUtc: string;
+}
 
-export function setCatalogArrivals(json: { arrivals: Record<string, CatalogArrival> }): void {
+let table: Record<string, CatalogArrival> | null = null;
+let spirals: Record<string, CatalogSpiral[]> = {};
+
+export function setCatalogArrivals(json: {
+  arrivals: Record<string, CatalogArrival>;
+  spirals?: Record<string, CatalogSpiral[]>;
+}): void {
   table = json.arrivals;
+  spirals = json.spirals ?? {};
+}
+
+/** A mission's arrival acts in order: Dawn's two spirals, or one act from the conics. */
+export function catalogArrivalSpecs(
+  id: string,
+  flownDvKms?: number,
+  releases?: { name: string; enteredBeforeBurn?: boolean },
+): ArrivalSpec[] {
+  const sp = spirals[id];
+  if (sp)
+    return sp.map((x) => {
+      const captureDay = simDayOf(x.captureUtc);
+      return {
+        body: x.body,
+        radiusKm: EQUATORIAL_RADIUS_KM[x.body],
+        input: { mu: GM_KM3_S2[x.body], soiKm: x.captureKm, vInf: 0, kind: 'spiral' },
+        spiral: {
+          path: x.path,
+          captureDay,
+          scienceDay: simDayOf(x.scienceUtc),
+          endDay: simDayOf(x.endUtc),
+          captureKm: x.captureKm,
+          scienceRadiusKm: x.scienceRadiusKm,
+          periodS: x.periodS,
+        },
+        catalog: { periapsisDay: captureDay },
+      };
+    });
+  const one = catalogArrivalSpec(id, flownDvKms, releases);
+  return one ? [one] : [];
 }
 
 export function catalogArrivalsLoaded(): boolean {

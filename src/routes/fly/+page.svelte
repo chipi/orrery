@@ -214,7 +214,12 @@
   import * as m from '$lib/paraglide/messages';
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
-  import { arrivalActDays, arrivalUAtDay, poweredDescentStartMs } from '$lib/fly/arrival-spec';
+  import {
+    arrivalActDays,
+    arrivalUAtDay,
+    poweredDescentStartMs,
+    type ArrivalSpec,
+  } from '$lib/fly/arrival-spec';
   import Chip from '$lib/components/Chip.svelte';
   import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
@@ -1310,16 +1315,30 @@
   let arcTimeline: MissionTimeline = $state({ ...INITIAL_TIMELINE });
   // The act starts where the craft crosses the destination's sphere of influence; its periapsis is
   // the cruise's arrival day (RFC-044 step 6).
-  const arrivalSpan = $derived(
-    mission.arrival ? arrivalActDays(mission.arrival, arcTimeline.arr_day) : null,
+  // A film's arrival acts in order (Dawn has two) and the one the clock is at: the latest to start
+  // by now. A scrub into a band sets the clock to that act's start, so the act follows.
+  const arrivalActs = $derived(
+    mission.arrival ? [mission.arrival, ...(mission.laterArrivals ?? [])] : [],
   );
+  const actSpans = $derived(arrivalActs.map((a) => arrivalActDays(a, arcTimeline.arr_day)));
+  const actIndex = $derived(
+    Math.max(
+      0,
+      actSpans.findLastIndex((s) => s.start <= simDay + 1e-9),
+    ),
+  );
+  const activeArrival = $derived(arrivalActs[actIndex]);
+  // Dawn's acts fly their positions as flown (decision 18), fetched with the act.
+  const arrivalSpecReady = (spec: ArrivalSpec): Promise<ArrivalSpec> =>
+    spec.spiral && !spec.spiral.data
+      ? import('$lib/fly/spiral-path').then((sp) => sp.withSpiralData(spec, fetch, base))
+      : Promise.resolve(spec);
+  const arrivalSpan = $derived(actSpans[actIndex] ?? null);
   const arrivalStartDay = $derived(arrivalSpan?.start ?? null);
   // A catalog film that flies on after its first orbit (Juno, Cassini): the act sits mid-film
   // (decision 16) and the cruise resumes where it ends.
   const arrivalFliesOn = $derived(
-    arrivalSpan != null &&
-      mission.arrival?.catalog != null &&
-      arrivalSpan.end < arcTimeline.arr_day,
+    arrivalSpan != null && activeArrival?.catalog != null && arrivalSpan.end < arcTimeline.arr_day,
   );
   let arrivalU = $state(0);
   // Any way the cruise clock reaches the crossing (playing, a wall pip's jump, a scrub) hands the
@@ -2534,14 +2553,10 @@
       // The planet-centred arrival act's band, between the cruise and any descent (RFC-044 step 6).
       {
         arrivalScrubberFraction: mission.arrival ? 0.2 : 0,
-        ...(arrivalFliesOn && arrivalSpan
-          ? {
-              arrivalWithinCruise: {
-                startDays: arrivalSpan.start - arcTimeline.dep_day,
-                endDays: arrivalSpan.end - arcTimeline.dep_day,
-              },
-            }
-          : {}),
+        arrivalActs: actSpans.map((s) => ({
+          startDays: s.start - arcTimeline.dep_day,
+          endDays: s.end - arcTimeline.dep_day,
+        })),
       },
     ),
   );
@@ -2550,10 +2565,19 @@
   // cruise; a plan flight without a rocket still gets its arrival band.
   let bandedBar = $derived(hasLaunchAct || mission.arrival != null);
   // Where the arrival band starts on the bar: the cruise's end.
-  let arrivalBandStart = $derived(
-    pointToScrubber(
-      { phase: 'arrival', ascentT: masterTimeline.ascentDurationS, cruiseMetDays: 0, arrivalU: 0 },
-      masterTimeline,
+  // Where each arrival act's band starts on the bar.
+  let arrivalBandStarts = $derived(
+    arrivalActs.map((_, k) =>
+      pointToScrubber(
+        {
+          phase: 'arrival',
+          ascentT: masterTimeline.ascentDurationS,
+          cruiseMetDays: 0,
+          arrivalU: 0,
+          arrivalAct: k,
+        },
+        masterTimeline,
+      ),
     ),
   );
   // Ascent real-time × pills · descent real-time × pills · cruise day/s pills —
@@ -2582,6 +2606,7 @@
               ? 'coast'
               : 'cruise',
       arrivalU,
+      arrivalAct: actIndex,
       launchT: toAscentBar(launchT),
       descentT: toDescentBar(descentT),
       launchDurationS: ascentBarS,
@@ -2689,11 +2714,13 @@
     const metDays = Math.max(0, pip.events[0].met);
     // An event the arrival act plays (JOI) opens the act at that moment of its own clock.
     const day = arcTimeline.dep_day + metDays;
-    if (mission.arrival && arrivalSpan && day >= arrivalSpan.start && day < arrivalSpan.end) {
+    const k = actSpans.findIndex((s) => day >= s.start && day < s.end);
+    if (k >= 0) {
       isPlaying = false;
       applyScrubTarget({
         phase: 'arrival',
-        arrivalU: arrivalUAtDay(mission.arrival, day, arcTimeline.arr_day),
+        arrivalU: arrivalUAtDay(arrivalActs[k], day, arcTimeline.arr_day),
+        act: k,
       });
       return;
     }
@@ -2775,6 +2802,9 @@
       descentT = fromDescentBar(target.descentT);
     } else if (target.phase === 'arrival') {
       // Scrubbing into the arrival band enters (or seeks) the planet-centred act.
+      // The act's own start on the clock picks which act plays (Dawn's Vesta or Ceres).
+      const s = actSpans[target.act];
+      if (s) simDay = s.start;
       dispatchPhase({ type: 'scrubTo', phase: 'arrival' });
       arrivalU = target.arrivalU;
     } else if (target.phase === 'coast') {
@@ -4521,10 +4551,10 @@
       onComplete={() => actExit.run(() => dispatchPhase({ type: 'touchdown' }))}
     />
   {/await}
-{:else if showArrival && mission.arrival}
-  {#await import('$lib/components/ArrivalScene.svelte') then { default: ArrivalScene }}
+{:else if showArrival && activeArrival}
+  {#await Promise.all( [import('$lib/components/ArrivalScene.svelte'), arrivalSpecReady(activeArrival)] ) then [{ default: ArrivalScene }, spec]}
     <ArrivalScene
-      spec={mission.arrival}
+      {spec}
       missionName={mission.name}
       {hudHidden}
       bind:u={arrivalU}
@@ -4532,9 +4562,8 @@
       onComplete={(entrySpeedKms) => {
         // A landing: the reference lander's descent at the trip's own entry speed (decision 4).
         const ref = missionDescentProfile;
-        const lander = mission.arrival?.lander;
-        const body = (mission.arrival?.moon?.id ?? mission.arrival?.body) as
-          DescentBody | undefined;
+        const lander = activeArrival?.lander;
+        const body = (activeArrival?.moon?.id ?? activeArrival?.body) as DescentBody | undefined;
         let landing = false;
         if (lander?.kind === 'entry' && ref && entrySpeedKms != null) {
           descentProfile = {
@@ -4558,7 +4587,7 @@
           descentProfile = ref.body === body ? ref : { ...ref, body, landingSiteEstimated: true };
           landing = true;
         }
-        if (!landing && mission.arrival?.releases && ref) {
+        if (!landing && activeArrival?.releases && ref) {
           // The probe the orbiter carried (Beagle 2) enters next, on its own profile.
           descentProfile = ref;
           landing = true;
@@ -5668,16 +5697,18 @@
         <div class="scrub-fill" style="width: {scrubValue * 100}%"></div>
       </div>
       {#if bandedBar && masterTimeline.arrivalScrubberFraction > 0}
-        <!-- The planet-centred arrival act's slice of the bar (RFC-044 step 6, decision 8). -->
-        <div
-          class="arrival-band"
-          class:on={showArrival}
-          data-testid="arrival-band"
-          style="left: {arrivalBandStart * 100}%; width: {masterTimeline.arrivalScrubberFraction *
-            100}%"
-        >
-          <span>{m.fly_fd_marker_arrival()}</span>
-        </div>
+        <!-- The planet-centred arrival acts' slices of the bar (RFC-044 step 6, decisions 8, 16). -->
+        {#each arrivalBandStarts as start, k (k)}
+          <div
+            class="arrival-band"
+            class:on={showArrival && actIndex === k}
+            class:many={arrivalBandStarts.length > 1}
+            data-testid="arrival-band"
+            style="left: {start * 100}%; width: {masterTimeline.arrivalScrubberFraction * 100}%"
+          >
+            <span>{m.fly_fd_marker_arrival()}</span>
+          </div>
+        {/each}
       {/if}
       <input
         type="range"
@@ -7715,6 +7746,15 @@
     text-transform: uppercase;
     color: #ffcf8a;
     white-space: nowrap;
+  }
+  /* A phone's bar is too short for two labels (Dawn's Vesta and Ceres): the playing act's only. */
+  @media (max-width: 640px) {
+    .arrival-band.many span {
+      display: none;
+    }
+    .arrival-band.many.on span {
+      display: inline;
+    }
   }
   .scrub-fill {
     height: 100%;

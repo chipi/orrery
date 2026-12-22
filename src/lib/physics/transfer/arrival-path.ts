@@ -10,7 +10,7 @@ import type { Vec3 } from '../ephemeris/planets';
 import { propagateConic } from './lambert';
 import { captureBurn } from './capture';
 
-export type ArrivalKind = 'capture' | 'flyby' | 'entry' | 'meet' | 'rendezvous';
+export type ArrivalKind = 'capture' | 'flyby' | 'entry' | 'meet' | 'rendezvous' | 'spiral';
 
 export interface ArrivalInput {
   mu: number;
@@ -80,6 +80,8 @@ export function periapsisForEntry(mu: number, vInf: number, re: number, angleDeg
 
 export function arrivalPath(input: ArrivalInput): ArrivalPath {
   const { mu, soiKm, vInf, kind } = input;
+  // A spiral (Dawn on its ion engine) is no conic: its path is the flown positions (spiral-path.ts).
+  if (kind === 'spiral') throw new Error('a spiral arrival is drawn from its samples');
   const rp =
     kind === 'entry'
       ? periapsisForEntry(mu, vInf, input.entryRadiusKm!, input.entryAngleDeg!)

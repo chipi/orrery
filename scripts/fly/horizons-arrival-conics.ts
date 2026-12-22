@@ -142,6 +142,8 @@ writeFileSync(
       _doc: "Each catalog orbiter's arrival conics for /fly's arrival act (RFC-044 step 6e): JPL Horizons' osculating elements centred on the planet (body equator), the incoming hyperbola read inside a quarter of the sphere of influence (v∞) and the first orbit half a period after periapsis, at most a day (rp, ra, period, inclination). The insertion burn is drawn at periapsis: the impulsive Δv between the two conics is below the flown one by the finite burn's gravity loss. 'predicted': past the last tracking, Horizons' planned trajectory. Built by scripts/fly/horizons-arrival-conics.ts.",
       source: 'JPL Horizons (https://ssd.jpl.nasa.gov/horizons/), fetched 2026-12-22',
       arrivals,
+      // Dawn's spirals (scripts/fly/horizons-arrival-spirals.ts) live in the same file: kept.
+      ...(existsSync(OUT) ? { spirals: JSON.parse(readFileSync(OUT, 'utf8')).spirals } : {}),
     },
     null,
     1,

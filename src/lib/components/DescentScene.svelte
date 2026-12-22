@@ -15,6 +15,7 @@
   import { onMount, onDestroy, untrack, type Snippet } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import * as m from '$lib/paraglide/messages';
+  import { bodyTextureName } from '$lib/three/body-texture-name';
   import Chip from '$lib/components/Chip.svelte';
   import { hudLabel } from '$lib/orbital/hud-labels';
   import { advanceLandedHold, LANDED_HOLD_S } from '$lib/fly/landed-hold';
@@ -135,29 +136,7 @@
   const duration = $derived(summary.totalDurationS);
   const beats = $derived(buildDescentBeats(summary));
 
-  // Rocky rubble-pile small bodies (no bespoke map yet) borrow Phobos — a real
-  // asteroid-like rocky surface — as an honest stand-in rather than a blank sphere.
-  const ROCKY_BODIES = new Set([
-    'itokawa',
-    'ryugu',
-    'bennu',
-    'eros',
-    'comet_67p',
-    // no map in the texture pack yet
-    'ceres',
-    'vesta',
-    'psyche',
-  ]);
-  // Earth's map is the day map (there is no 2k_earth.jpg): every Earth re-entry 404'd.
-  const bodyTexName = $derived(
-    mission.body === 'venus'
-      ? 'venus_atmosphere'
-      : mission.body === 'earth'
-        ? 'earth_daymap'
-        : ROCKY_BODIES.has(mission.body)
-          ? 'phobos'
-          : mission.body,
-  );
+  const bodyTexName = $derived(bodyTextureName(mission.body));
 
   const BODY_NAME: Record<DescentBody, () => string> = {
     moon: m.lab_body_moon,

@@ -297,7 +297,7 @@ describe('a mid-film arrival act (RFC-044 decision 16)', () => {
   // Juno-like: 3,000 cruise days, the act over days 1,700-1,836, a 0.15 launch slice and a 0.2 band.
   const tl = makeTimeline(600, 3000, 0.15, 0, 0, undefined, {
     arrivalScrubberFraction: 0.2,
-    arrivalWithinCruise: { startDays: 1700, endDays: 1836 },
+    arrivalActs: [{ startDays: 1700, endDays: 1836 }],
   });
 
   it('the cruise skips the act: before the band the days run to its start, after it from its end', () => {
@@ -346,9 +346,47 @@ describe('a mid-film arrival act (RFC-044 decision 16)', () => {
   it('an act that ends the film keeps the tail layout', () => {
     const end = makeTimeline(600, 300, 0.15, 0, 0, undefined, {
       arrivalScrubberFraction: 0.2,
-      arrivalWithinCruise: { startDays: 298, endDays: 340 },
+      arrivalActs: [{ startDays: 298, endDays: 340 }],
     });
-    expect(end.arrivalWithinCruise).toBeUndefined();
+    expect(scrubberToPoint(1, end).phase).toBe('arrival');
     expect(scrubberToPoint(0.9, end).phase).toBe('arrival');
+  });
+});
+
+describe('two arrival acts in one film (Dawn: Vesta mid-film, Ceres at the end; decision 18)', () => {
+  const tl = makeTimeline(600, 2700, 0.15, 0, 0, undefined, {
+    arrivalScrubberFraction: 0.2,
+    arrivalActs: [
+      { startDays: 1380, endDays: 1400 },
+      { startDays: 2690, endDays: 2760 },
+    ],
+  });
+
+  it('two bands in order, the cruise between them, the second at the end', () => {
+    const v = pointToScrubber(
+      { phase: 'arrival', ascentT: 600, cruiseMetDays: 0, arrivalU: 0, arrivalAct: 0 },
+      tl,
+    );
+    const c = pointToScrubber(
+      { phase: 'arrival', ascentT: 600, cruiseMetDays: 0, arrivalU: 0, arrivalAct: 1 },
+      tl,
+    );
+    expect(v).toBeGreaterThan(0.15);
+    expect(c).toBeGreaterThan(v + 0.2);
+    expect(c + 0.2).toBeCloseTo(1, 9);
+    expect(scrubberToPoint(v + 0.1, tl)).toMatchObject({ phase: 'arrival', arrivalAct: 0 });
+    expect(scrubberToPoint(c + 0.1, tl)).toMatchObject({ phase: 'arrival', arrivalAct: 1 });
+    expect(scrubberToPoint(1, tl)).toMatchObject({ phase: 'arrival', arrivalAct: 1 });
+    const between = scrubberToPoint((v + 0.2 + c) / 2, tl);
+    expect(between.phase).toBe('cruise');
+    expect(between.cruiseMetDays).toBeGreaterThan(1400);
+    expect(between.cruiseMetDays).toBeLessThan(2690);
+  });
+
+  it('round-trips the cruise days outside both acts', () => {
+    for (const d of [0, 900, 1380, 1400, 2000, 2690]) {
+      const u = pointToScrubber({ phase: 'cruise', ascentT: 600, cruiseMetDays: d }, tl);
+      expect(scrubberToPoint(u, tl).cruiseMetDays, String(d)).toBeCloseTo(d, 6);
+    }
   });
 });

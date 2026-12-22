@@ -13,6 +13,7 @@ import { CLOSE_WINDOW_S } from '$lib/orbital/arrival-director';
 import { ENTRY_RADIUS_KM } from '$lib/physics/transfer/capture';
 import { R_BODY_M } from '$lib/physics/descent/descent-physics-constants';
 import { ASSIST_LEG_SHARE, rendezvousInput, type ArrivalSpec } from './arrival-spec';
+import { spiralPath } from './spiral-path';
 import type { DescentBody } from '$lib/physics/descent/descent-physics';
 
 export interface ArrivalLeg {
@@ -35,6 +36,22 @@ export interface ArrivalLeg {
 export const HOST_LEG_SHARE = 0.4;
 
 export function arrivalLegs(spec: ArrivalSpec): ArrivalLeg[] {
+  if (spec.spiral?.data) {
+    // Dawn (decision 18): the flown positions, played at an even pace (no burn to slow for).
+    const sp = spec.spiral;
+    const scienceIndex = Math.round(((sp.scienceDay - sp.captureDay) * 86400) / sp.data!.stepS);
+    const path = spiralPath(sp.data!, spec.input.mu, scienceIndex, sp.scienceRadiusKm, sp.periodS);
+    return [
+      {
+        body: spec.body,
+        radiusKm: spec.radiusKm,
+        path,
+        clock: (u) => path.tStart + Math.min(1, Math.max(0, u)) * (path.tEnd - path.tStart),
+        share: 1,
+        startS: 0,
+      },
+    ];
+  }
   const first = arrivalPath(spec.input);
   const host: ArrivalLeg = {
     body: spec.body,

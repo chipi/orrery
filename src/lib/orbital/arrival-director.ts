@@ -28,15 +28,20 @@ export function wideExtent(path: ArrivalPath, radiusKm: number): number {
   if (path.kind === 'rendezvous') return Math.max(3, (path.rp / radiusKm) * 3);
   // A moon trip's host leg frames the moon's orbit with room round it.
   if (path.kind === 'meet') return (path.rp / radiusKm) * 1.4;
+  // An ion spiral frames its science orbit; the shot holds the craft further out on the way in.
+  if (path.kind === 'spiral') return Math.max(3, (path.rp / radiusKm) * 1.4);
   return Math.max(12, (path.rp / radiusKm) * 12);
 }
 
 export function arrivalFrame(path: ArrivalPath, t: number, radiusKm: number): ArrivalFrame {
   const extent = wideExtent(path, radiusKm);
-  // A moon trip's host leg stays wide: the moon frame that follows is its close shot.
-  if (path.kind === 'meet') {
+  // A moon trip's host leg stays wide (the moon frame that follows is its close shot), and so
+  // does an ion spiral: no burn to close in on.
+  if (path.kind === 'meet' || path.kind === 'spiral') {
     const craftR = path.at(t).r / radiusKm;
-    return { shot: 'wide', target: { x: 0, y: 0 }, distance: Math.max(extent, craftR) * 1.25 };
+    // An ion spiral's craft swings wide of its orbit: more margin, clear of the HUD.
+    const margin = path.kind === 'spiral' ? 1.7 : 1.25;
+    return { shot: 'wide', target: { x: 0, y: 0 }, distance: Math.max(extent, craftR) * margin };
   }
   const rpR = path.rp / radiusKm;
   const closeEnd = path.kind === 'entry' ? path.tEnd : CLOSE_WINDOW_S;

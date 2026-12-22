@@ -279,3 +279,32 @@ test("Galileo: to Io, Io's pass, JOI as flown, then the probe's descent (6e, dec
   await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 20_000 });
   await expect(page.locator('.descent .act-dossier')).toContainText('Jupiter');
 });
+
+test("Dawn: two acts flown from Horizons' positions, Vesta mid-film and Ceres at the end (decision 18)", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto('/fly?mission=dawn&debug=1');
+  const bands = page.locator('[data-testid="arrival-band"]');
+  await expect(bands).toHaveCount(2, { timeout: 30_000 });
+  const bar = (await page.locator('input.scrub').boundingBox())!;
+  for (const [k, body, km] of [
+    [0, 'Vesta', '16,181 km'],
+    [1, 'Ceres', '61,321 km'],
+  ] as const) {
+    const b = (await bands.nth(k).boundingBox())!;
+    await page.locator('input.scrub').evaluate(
+      (el, v) => {
+        const input = el as HTMLInputElement;
+        input.value = String(v);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      },
+      (b.x - bar.x) / bar.width + 0.02,
+    );
+    await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+    const dossier = page.locator('.fly-act .act-dossier');
+    await expect(dossier).toContainText(body);
+    await expect(dossier).toContainText(km);
+    await expect(page.locator('.fly-act .source')).toContainText('as flown');
+  }
+});

@@ -19,7 +19,7 @@ import {
   type MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
 import { moonFlightName } from '$lib/plan/flight-destination';
-import { catalogArrivalSpec } from '$lib/fly/catalog-arrivals';
+import { catalogArrivalSpecs } from '$lib/fly/catalog-arrivals';
 import { ARC_STEPS, moonHelioPos, moonHelioArc, buildArcs } from '$lib/fly-moon-arc';
 import {
   buildSplineFromTrajectoryWaypoints,
@@ -137,6 +137,8 @@ export interface LoadedMission {
   targetMoon?: MoonMissionDestId;
   /** The planet-centred arrival act's numbers (RFC-044 step 6), when the flight has one. */
   arrival?: ArrivalSpec;
+  /** A film's later arrival acts, in order (Dawn: Ceres after Vesta; decision 18). */
+  laterArrivals?: ArrivalSpec[];
   /** A /plan Moon landing: the catalog lander whose descent it flies (Chandrayaan-3, decision 5).
    *  The Moon has no arrival act: the cislunar scene is its arrival. */
   lunarLander?: ReferenceLander;
@@ -738,13 +740,14 @@ export function computeMissionApply(
   // A catalog orbiter flies the arrival act from Horizons' conics (6e); a film that flies on after
   // its first orbit gets it mid-film (decision 16); a probe released before arrival (Beagle 2)
   // descends after it.
-  const arrival = !isReturnTrip
-    ? catalogArrivalSpec(
+  const acts = isReturnTrip
+    ? []
+    : catalogArrivalSpecs(
         m.id,
         m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined,
         RELEASED_AT_ARRIVAL[m.id],
-      )
-    : null;
+      );
+  const arrival = acts[0];
   return {
     timeline,
     isFreeReturn: false,
@@ -760,6 +763,7 @@ export function computeMissionApply(
       arcTimed,
       sunTarget: !isMoonMission && flyDestinationOf(m) === null,
       ...(arrival ? { arrival } : {}),
+      ...(acts.length > 1 ? { laterArrivals: acts.slice(1) } : {}),
     },
     // Moon missions are 4-12 days vs Mars's 200+. Default 0.4 ×
     // gives a typical lunar phase ~1.5–2 s of playback so the

@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "تحليق قريب",
   "fly_arrival_cap_flyby": "لا محرك: تُدير جاذبية {body} المركبة الفضائية بزاوية {deg}° وتقذفها إلى الخارج من جديد.",
   "fly_arrival_cap_leave_label": "مغادرة {body}",
-  "fly_arrival_cap_leave": "بعد الإفلات من جاذبية {body} بسرعة {v} كم/ث، وهي السرعة التي دخل بها، وعلى مسار جديد."
+  "fly_arrival_cap_leave": "بعد الإفلات من جاذبية {body} بسرعة {v} كم/ث، وهي السرعة التي دخل بها، وعلى مسار جديد.",
+  "fly_arrival_beat_meet": "يلتقي بـ {body}",
+  "fly_arrival_row_tilt": "خارج المستوى",
+  "fly_arrival_moon_oi": "الدخول في مدار {body}",
+  "fly_arrival_cap_moon_approach": "نزولًا في جاذبية {host} باتجاه مدار {moon}، على انحراف قدره {deg}° عن مستواه.",
+  "fly_arrival_cap_moon_meet": "يُوضع {moon} في موضعه ليكون هناك عند وصول المركبة الفضائية، كما يفترض نموذج التكلفة.",
+  "fly_arrival_cap_orbit_h": "المدار الأول: ‏{peri} × {apo} كم، ‏{hours} س لإتمام دورة كاملة."
 }

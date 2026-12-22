@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "VORBEIFLUG",
   "fly_arrival_cap_flyby": "Ohne Triebwerk: Die Schwerkraft von {body} lenkt die Raumsonde um {deg}° ab und schleudert sie wieder hinaus.",
   "fly_arrival_cap_leave_label": "VERLASSEN VON {body}",
-  "fly_arrival_cap_leave": "Aus der Schwerkraft von {body} heraus mit {v} km/s, der Geschwindigkeit, mit der sie eintraf, auf neuem Kurs."
+  "fly_arrival_cap_leave": "Aus der Schwerkraft von {body} heraus mit {v} km/s, der Geschwindigkeit, mit der sie eintraf, auf neuem Kurs.",
+  "fly_arrival_beat_meet": "BEGEGNET {body}",
+  "fly_arrival_row_tilt": "AUS DER EBENE",
+  "fly_arrival_moon_oi": "EINSCHUSS IN DIE UMLAUFBAHN VON {body}",
+  "fly_arrival_cap_moon_approach": "Abwärts in die Schwerkraftmulde von {host} hin zur Umlaufbahn von {moon}, {deg}° aus deren Ebene heraus.",
+  "fly_arrival_cap_moon_meet": "Die Position von {moon} ist so gewählt, dass der Mond bereits dort ist, wenn das Raumfahrzeug ankommt, wie es das Kostenmodell voraussetzt.",
+  "fly_arrival_cap_orbit_h": "Die erste Umlaufbahn: {peri} × {apo} km, {hours} Stunden für einen Umlauf."
 }

@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "飞掠",
   "fly_arrival_cap_flyby": "无发动机：{body}的引力使航天器偏转 {deg}°，并将其甩回远方。",
   "fly_arrival_cap_leave_label": "离开{body}",
-  "fly_arrival_cap_leave": "以 {v} km/s 的速度脱离 {body} 的引力范围，沿新的航向飞离，该速度即其进入时的速度。"
+  "fly_arrival_cap_leave": "以 {v} km/s 的速度脱离 {body} 的引力范围，沿新的航向飞离，该速度即其进入时的速度。",
+  "fly_arrival_beat_meet": "与{body}相遇",
+  "fly_arrival_row_tilt": "偏离轨道面",
+  "fly_arrival_moon_oi": "环{body}轨道入轨",
+  "fly_arrival_cap_moon_approach": "沿{host}的引力井下落，朝向{moon}的轨道，与其轨道面成{deg}°夹角。",
+  "fly_arrival_cap_moon_meet": "{moon}的位置经过安排，使其在探测器抵达时恰好就在那里，这与成本模型的假设一致。",
+  "fly_arrival_cap_orbit_h": "第一圈轨道：近点 {peri} × 远点 {apo} 公里，绕行一周 {hours} 小时。"
 }

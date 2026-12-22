@@ -10,9 +10,9 @@
   import '$lib/fly/act-hud.css';
   import { onDestroy, onMount } from 'svelte';
   import * as m from '$lib/paraglide/messages';
-  import { arrivalClock, arrivalPath } from '$lib/physics/transfer/arrival-path';
+  import type { ArrivalPath } from '$lib/physics/transfer/arrival-path';
+  import { arrivalLegs, legAt } from '$lib/fly/arrival-legs';
   import { resolveOrbitInsertion } from '$lib/physics/transfer/orbit-insertion';
-  import { CLOSE_WINDOW_S } from '$lib/orbital/arrival-director';
   import { createArrivalScene, type ArrivalScene } from '$lib/three/arrival-scene';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
@@ -61,31 +61,49 @@
   };
   const BURN_HALF_S = 300;
 
-  const path = $derived(arrivalPath(spec.input));
-  const clock = $derived(arrivalClock(path, CLOSE_WINDOW_S));
-  const R = $derived(spec.radiusKm);
-  const bodyName = $derived(destinationLabel(spec.body));
+  // The act's legs: a planet's one, or a moon trip's host leg then the moon's (arrival-legs).
+  const legs = $derived(arrivalLegs(spec));
+  const active = $derived(legAt(legs, u));
+  const moonTrip = $derived(legs.length > 1);
+  const path = $derived(active.leg.path);
+  const R = $derived(active.leg.radiusKm);
+  const bodyName = $derived(destinationLabel(active.leg.body));
+  const hostName = $derived(destinationLabel(legs[0].body));
+  /** The arrival speed of a leg, from its approach: v∞² = v² − 2µ/r at periapsis. */
+  const vInfOf = (p: ArrivalPath) => Math.sqrt(p.vPeriIn * p.vPeriIn - (2 * p.mu) / p.rp);
+  // The burn the act is heading for: a moon trip's is the moon leg's, shown from the start.
+  const burnLeg = $derived(legs[legs.length - 1]);
   const insertion = $derived(
-    resolveOrbitInsertion(spec.body.toUpperCase() as Destination, path.dv),
+    moonTrip
+      ? {
+          tag: `${burnLeg.body.charAt(0).toUpperCase()}OI`,
+          label: m.fly_arrival_moon_oi({ body: destinationLabel(burnLeg.body).toUpperCase() }),
+        }
+      : resolveOrbitInsertion(spec.body.toUpperCase() as Destination, path.dv),
   );
 
   let container: HTMLDivElement;
   let ar: AscentRenderer | undefined;
-  let scene: ArrivalScene | undefined;
+  let scenes: ArrivalScene[] = [];
   let loop: AnimateLoop | undefined;
   let finished = false;
   let shot = $state<'wide' | 'close' | 'wide-out'>('wide');
   let painted = $state(false);
   let gone = false;
 
-  const t = $derived(clock(u));
+  const t = $derived(active.t);
   const here = $derived(path.at(t));
   const altKm = $derived(here.r - R);
-  const sinceSoiDays = $derived((t - path.tStart) / 86400);
+  const sinceSoiDays = $derived(active.sinceStartS / 86400);
+  const onBurnLeg = $derived(active.leg === burnLeg);
   const burnDone = $derived(
-    path.dv > 0 ? Math.min(1, Math.max(0, (t + BURN_HALF_S) / (2 * BURN_HALF_S))) : 0,
+    onBurnLeg && burnLeg.path.dv > 0
+      ? Math.min(1, Math.max(0, (t + BURN_HALF_S) / (2 * BURN_HALF_S)))
+      : 0,
   );
-  const stage = $derived(t < -BURN_HALF_S ? 'approach' : t <= BURN_HALF_S ? 'burn' : 'captured');
+  const stage = $derived(
+    !onBurnLeg || t < -BURN_HALF_S ? 'approach' : t <= BURN_HALF_S ? 'burn' : 'captured',
+  );
 
   const fmt = (v: number, d = 0) =>
     v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -111,11 +129,11 @@
   // The telemetry strips over the whole act, sampled on its own clock.
   const series = $derived.by(() => {
     const n = 160;
-    const states = Array.from({ length: n + 1 }, (_, i) => {
-      const p = path.at(clock(i / n));
-      return { t: (i / n) * durationS, alt: p.r - R, v: p.speed };
+    return Array.from({ length: n + 1 }, (_, i) => {
+      const at = legAt(legs, i / n);
+      const p = at.leg.path.at(at.t);
+      return { t: (i / n) * durationS, alt: p.r - at.leg.radiusKm, v: p.speed };
     });
-    return states;
   });
   const altMax = $derived(Math.max(...series.map((s) => s.alt)));
   const vMax = $derived(Math.max(...series.map((s) => s.v)));
@@ -128,71 +146,108 @@
     v >= 1e6
       ? v.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 })
       : fmt(v);
-  const orbitRow = $derived(path.ra ? `${km(path.rp - R)} × ${km(path.ra)} km` : '—');
   const flyby = $derived(path.kind === 'flyby');
   const turnDeg = $derived(fmt(path.turnDeg ?? 0));
+  const tiltDeg = $derived(fmt(burnLeg.outOfPlaneDeg ?? 0, 1));
+  const bp = $derived(burnLeg.path);
+  const bR = $derived(burnLeg.radiusKm);
   const dossierRows = $derived<[string, string][]>(
     flyby
       ? [
           [m.fly_arrival_row_body(), bodyName],
-          [m.fly_arrival_row_vinf(), `${spec.input.vInf.toFixed(2)} km/s`],
+          [m.fly_arrival_row_vinf(), `${vInfOf(path).toFixed(2)} km/s`],
           [m.fly_arrival_beat_closest(), `${km(path.rp - R)} km`],
           [m.fly_arrival_row_turn(), `${turnDeg}°`],
         ]
       : [
-          [m.fly_arrival_row_body(), bodyName],
-          [m.fly_arrival_row_vinf(), `${spec.input.vInf.toFixed(2)} km/s`],
-          [m.fly_arrival_row_burn(), `${path.dv.toFixed(2)} km/s`],
-          [m.fly_arrival_row_orbit(), orbitRow],
-          [m.fly_arrival_row_period(), path.periodS ? `${fmt(path.periodS / 86400, 1)} d` : '—'],
+          [m.fly_arrival_row_body(), destinationLabel(burnLeg.body)],
+          [m.fly_arrival_row_vinf(), `${vInfOf(bp).toFixed(2)} km/s`],
+          ...(moonTrip ? [[m.fly_arrival_row_tilt(), `${tiltDeg}°`] as [string, string]] : []),
+          [m.fly_arrival_row_burn(), `${bp.dv.toFixed(2)} km/s`],
+          [
+            m.fly_arrival_row_orbit(),
+            bp.ra ? `${km(bp.rp - bR)} × ${km(bp.ra - (moonTrip ? bR : 0))} km` : '—',
+          ],
+          [
+            m.fly_arrival_row_period(),
+            bp.periodS
+              ? bp.periodS < 86400
+                ? `${fmt(bp.periodS / 3600, 1)} h`
+                : `${fmt(bp.periodS / 86400, 1)} d`
+              : '—',
+          ],
         ],
   );
-  const beats = $derived([
-    { label: m.fly_arrival_beat_soi(), t: 0 },
-    {
-      label: flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_beat_burn(),
-      t: -path.tStart,
-    },
-    {
-      label: flyby ? m.fly_arrival_beat_leave() : m.fly_arrival_beat_orbit(),
-      t: path.tEnd - path.tStart,
-    },
-  ]);
+  const beats = $derived(
+    moonTrip
+      ? [
+          { label: m.fly_arrival_beat_soi(), t: 0 },
+          {
+            label: m.fly_arrival_beat_meet({ body: destinationLabel(burnLeg.body).toUpperCase() }),
+            t: burnLeg.startS,
+          },
+          { label: m.fly_arrival_beat_burn(), t: burnLeg.startS - bp.tStart },
+          { label: m.fly_arrival_beat_orbit(), t: burnLeg.startS + bp.tEnd - bp.tStart },
+        ]
+      : [
+          { label: m.fly_arrival_beat_soi(), t: 0 },
+          {
+            label: flyby ? m.fly_arrival_beat_closest() : m.fly_arrival_beat_burn(),
+            t: -path.tStart,
+          },
+          {
+            label: flyby ? m.fly_arrival_beat_leave() : m.fly_arrival_beat_orbit(),
+            t: path.tEnd - path.tStart,
+          },
+        ],
+  );
 
   const caption = $derived(
-    flyby
-      ? shot === 'wide'
-        ? {
-            label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-            note: m.fly_arrival_cap_flyby_approach({ body: bodyName, alt: fmt(path.rp - R) }),
-          }
-        : shot === 'close'
+    path.kind === 'meet'
+      ? {
+          label: m.fly_arrival_cap_approach_label({ body: hostName.toUpperCase() }),
+          note: `${m.fly_arrival_cap_moon_approach({ host: hostName, moon: destinationLabel(burnLeg.body), deg: tiltDeg })} ${m.fly_arrival_cap_moon_meet({ moon: destinationLabel(burnLeg.body) })}`,
+        }
+      : flyby
+        ? shot === 'wide'
           ? {
-              label: m.fly_arrival_cap_flyby_label(),
-              note: m.fly_arrival_cap_flyby({ body: bodyName, deg: turnDeg }),
+              label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+              note: m.fly_arrival_cap_flyby_approach({ body: bodyName, alt: fmt(path.rp - R) }),
             }
-          : {
-              label: m.fly_arrival_cap_leave_label({ body: bodyName.toUpperCase() }),
-              note: m.fly_arrival_cap_leave({ body: bodyName, v: spec.input.vInf.toFixed(2) }),
-            }
-      : shot === 'wide'
-        ? {
-            label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
-            note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
-          }
-        : shot === 'close'
+          : shot === 'close'
+            ? {
+                label: m.fly_arrival_cap_flyby_label(),
+                note: m.fly_arrival_cap_flyby({ body: bodyName, deg: turnDeg }),
+              }
+            : {
+                label: m.fly_arrival_cap_leave_label({ body: bodyName.toUpperCase() }),
+                note: m.fly_arrival_cap_leave({ body: bodyName, v: spec.input.vInf.toFixed(2) }),
+              }
+        : shot === 'wide'
           ? {
-              label: m.fly_arrival_cap_burn_label(),
-              note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
+              label: m.fly_arrival_cap_approach_label({ body: bodyName.toUpperCase() }),
+              note: m.fly_arrival_cap_approach({ body: bodyName, alt: fmt(path.rp - R) }),
             }
-          : {
-              label: m.fly_arrival_cap_orbit_label(),
-              note: m.fly_arrival_cap_orbit({
-                peri: fmt(path.rp - R),
-                apo: fmt(path.ra ?? 0),
-                days: fmt((path.periodS ?? 0) / 86400, 1),
-              }),
-            },
+          : shot === 'close'
+            ? {
+                label: m.fly_arrival_cap_burn_label(),
+                note: m.fly_arrival_cap_burn({ body: bodyName, dv: path.dv.toFixed(2) }),
+              }
+            : {
+                label: m.fly_arrival_cap_orbit_label(),
+                note:
+                  (path.periodS ?? 0) < 86400
+                    ? m.fly_arrival_cap_orbit_h({
+                        peri: fmt(path.rp - R),
+                        apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
+                        hours: fmt((path.periodS ?? 0) / 3600, 1),
+                      })
+                    : m.fly_arrival_cap_orbit({
+                        peri: fmt(path.rp - R),
+                        apo: fmt((path.ra ?? 0) - (moonTrip ? R : 0)),
+                        days: fmt((path.periodS ?? 0) / 86400, 1),
+                      }),
+              },
   );
 
   function finish() {
@@ -201,21 +256,48 @@
     onComplete?.();
   }
 
+  const textureOf = (id: string) =>
+    `${base}/textures/2k_${id === 'venus' ? 'venus_atmosphere' : id}.jpg`;
+
   onMount(() => {
-    const s = createArrivalScene({
-      path,
-      radiusKm: R,
-      textureUrl: `${base}/textures/2k_${spec.body === 'venus' ? 'venus_atmosphere' : spec.body}.jpg`,
-      rim: RIM[spec.body] ?? null,
-      burnHalfS: BURN_HALF_S,
-    });
-    scene = s;
-    ar = createAscentRenderer(container, s);
+    scenes = legs.map((leg) =>
+      createArrivalScene({
+        path: leg.path,
+        radiusKm: leg.radiusKm,
+        textureUrl: textureOf(leg.body),
+        rim: RIM[leg.body] ?? null,
+        burnHalfS: BURN_HALF_S,
+        ...(leg.meets
+          ? {
+              moon: {
+                orbitRadiusKm: leg.meets.orbitRadiusKm,
+                radiusKm: legs[legs.length - 1].radiusKm,
+                textureUrl: textureOf(leg.meets.id),
+              },
+            }
+          : {}),
+      }),
+    );
+    // The renderer draws whichever leg is on: it reads the scene and camera every frame.
+    const host = {
+      get scene() {
+        return scenes[active.index].scene;
+      },
+      get camera() {
+        return scenes[active.index].camera;
+      },
+      setAspect: (a: number) => scenes.forEach((x) => x.setAspect(a)),
+    };
+    ar = createAscentRenderer(container, host as unknown as ArrivalScene);
     // The scene's camera starts at 16:9: fit it to the stage before the first frame.
     ar.resize();
+    let lastLeg = -1;
     const draw = () => {
-      s.setState({ t: clock(u) });
-      shot = s.shot;
+      const now = scenes[active.index];
+      if (active.index !== lastLeg) now.snapCamera();
+      lastLeg = active.index;
+      now.setState({ t: active.t });
+      shot = now.shot;
       ar?.render();
     };
     const dbg = import.meta.env.DEV || new URLSearchParams(location.search).get('debug') === '1';
@@ -224,7 +306,7 @@
       w.__flyArrivalU = (v: number) => {
         playing = false;
         u = Math.max(0, Math.min(1, v));
-        s.snapCamera();
+        scenes[active.index]?.snapCamera();
         draw();
       };
     }
@@ -259,7 +341,7 @@
   onDestroy(() => {
     gone = true;
     loop?.cleanup();
-    scene?.dispose();
+    scenes.forEach((x) => x.dispose());
     ar?.dispose();
   });
 </script>
@@ -306,7 +388,7 @@
       label={hudLabel(insertion.label)}
       firing={stage === 'burn'}
       top={100}
-      status={`${stage === 'burn' ? m.hud_capture_burn() : stage === 'captured' ? m.hud_on_orbit() : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: path.dv.toFixed(2) })}`}
+      status={`${stage === 'burn' ? m.hud_capture_burn() : stage === 'captured' ? m.hud_on_orbit() : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: bp.dv.toFixed(2) })}`}
     />
   {/if}
 
@@ -334,7 +416,7 @@
         {:else}
           <div class="burn">
             <div class="bar"><div class="fill" style="width:{burnDone * 100}%"></div></div>
-            <span class="bval">{(burnDone * path.dv).toFixed(2)} / {path.dv.toFixed(2)} km/s</span>
+            <span class="bval">{(burnDone * bp.dv).toFixed(2)} / {bp.dv.toFixed(2)} km/s</span>
           </div>
         {/if}
         <div class="row">
@@ -353,7 +435,7 @@
       {/each}
     </dl>
     <div class="act-plan">
-      <FlightPlan {beats} t={t - path.tStart} clock={soiClock} />
+      <FlightPlan {beats} t={active.sinceStartS} clock={soiClock} />
     </div>
     <p class="source">{m.fly_arrival_source()}</p>
   </div>

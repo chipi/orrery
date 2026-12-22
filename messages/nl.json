@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "SCHEERVLUCHT",
   "fly_arrival_cap_flyby": "Geen motor: de zwaartekracht van {body} zwaait het ruimtevaartuig over {deg}° rond en slingert het weer naar buiten.",
   "fly_arrival_cap_leave_label": "VERTREK VAN {body}",
-  "fly_arrival_cap_leave": "Uit de zwaartekracht van {body} weg met {v} km/s, de snelheid waarmee het binnenkwam, op een nieuwe koers."
+  "fly_arrival_cap_leave": "Uit de zwaartekracht van {body} weg met {v} km/s, de snelheid waarmee het binnenkwam, op een nieuwe koers.",
+  "fly_arrival_beat_meet": "ONTMOET {body}",
+  "fly_arrival_row_tilt": "BUITEN HET VLAK",
+  "fly_arrival_moon_oi": "INTREDE IN DE BAAN VAN {body}",
+  "fly_arrival_cap_moon_approach": "Omlaag in de zwaartekrachtput van {host} richting de baan van {moon}, {deg}° uit zijn vlak.",
+  "fly_arrival_cap_moon_meet": "{moon} staat zo gepositioneerd dat hij er is wanneer het ruimtevaartuig arriveert, zoals het kostenmodel aanneemt.",
+  "fly_arrival_cap_orbit_h": "De eerste baan: {peri} × {apo} km, {hours} uur per omloop."
 }

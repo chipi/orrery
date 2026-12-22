@@ -22,12 +22,20 @@ export const CLOSE_WINDOW_S = 1200;
 /** The extent the wide shot must hold: the first orbit, or the approach out to a few times the
  *  periapsis for a flyby or an entry (planet radii, from the centre). */
 export function wideExtent(path: ArrivalPath, radiusKm: number): number {
-  if (path.kind === 'capture' && path.ra) return path.ra / radiusKm;
+  // A low circular orbit (a moon's 100 km) is framed with the body whole inside it.
+  if (path.kind === 'capture' && path.ra) return Math.max(path.ra / radiusKm, 3);
+  // A moon trip's host leg frames the moon's orbit with room round it.
+  if (path.kind === 'meet') return (path.rp / radiusKm) * 1.4;
   return Math.max(12, (path.rp / radiusKm) * 12);
 }
 
 export function arrivalFrame(path: ArrivalPath, t: number, radiusKm: number): ArrivalFrame {
   const extent = wideExtent(path, radiusKm);
+  // A moon trip's host leg stays wide: the moon frame that follows is its close shot.
+  if (path.kind === 'meet') {
+    const craftR = path.at(t).r / radiusKm;
+    return { shot: 'wide', target: { x: 0, y: 0 }, distance: Math.max(extent, craftR) * 1.25 };
+  }
   const rpR = path.rp / radiusKm;
   const closeEnd = path.kind === 'entry' ? path.tEnd : CLOSE_WINDOW_S;
   const closeStart = path.kind === 'entry' ? path.tEnd - CLOSE_WINDOW_S : -CLOSE_WINDOW_S;

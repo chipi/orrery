@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "フライバイ",
   "fly_arrival_cap_flyby": "エンジンなし：{body}の重力が探査機を{deg}°回転させ、そのまま外へ投げ出します。",
   "fly_arrival_cap_leave_label": "{body}を出発",
-  "fly_arrival_cap_leave": "{body}の重力圏を、到着時の速度{v} km/sで脱し、新たな進路に乗ります。"
+  "fly_arrival_cap_leave": "{body}の重力圏を、到着時の速度{v} km/sで脱し、新たな進路に乗ります。",
+  "fly_arrival_beat_meet": "{body}と会合",
+  "fly_arrival_row_tilt": "軌道面からのずれ",
+  "fly_arrival_moon_oi": "{body}周回軌道投入",
+  "fly_arrival_cap_moon_approach": "{host}の重力井戸を下り、{moon}の軌道へ向かっています。軌道面からは{deg}°傾いています。",
+  "fly_arrival_cap_moon_meet": "探査機が到着する時に{moon}がそこにいるよう配置されます。これはコストモデルの想定どおりです。",
+  "fly_arrival_cap_orbit_h": "最初の軌道：近点{peri} × 遠点{apo} km、一周{hours}時間。"
 }

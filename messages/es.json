@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "SOBREVUELO",
   "fly_arrival_cap_flyby": "Sin motor: la gravedad de {body} hace girar la nave {deg}° y la lanza de vuelta al espacio.",
   "fly_arrival_cap_leave_label": "SALIENDO DE {body}",
-  "fly_arrival_cap_leave": "Al salir de la gravedad de {body} a {v} km/s, la velocidad a la que llegó, con un nuevo rumbo."
+  "fly_arrival_cap_leave": "Al salir de la gravedad de {body} a {v} km/s, la velocidad a la que llegó, con un nuevo rumbo.",
+  "fly_arrival_beat_meet": "ENCUENTRO CON {body}",
+  "fly_arrival_row_tilt": "FUERA DEL PLANO",
+  "fly_arrival_moon_oi": "INSERCIÓN EN ÓRBITA DE {body}",
+  "fly_arrival_cap_moon_approach": "Descendiendo por el pozo gravitatorio de {host} hacia la órbita de {moon}, a {deg}° de su plano.",
+  "fly_arrival_cap_moon_meet": "{moon} se sitúa para estar allí cuando la nave llega, tal como supone el modelo de coste.",
+  "fly_arrival_cap_orbit_h": "La primera órbita: {peri} × {apo} km, {hours} horas por vuelta."
 }

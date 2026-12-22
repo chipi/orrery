@@ -59,3 +59,21 @@ describe('arrivalFrame', () => {
     expect(Math.hypot(f.target.x, f.target.y)).toBeCloseTo(3522.2 / R, 3);
   });
 });
+
+describe("a moon trip's host leg (6c)", () => {
+  it('stays wide, holding the moon orbit and the incoming craft', () => {
+    const host = arrivalPath({
+      mu: GM_KM3_S2.jupiter,
+      soiKm: sphereOfInfluenceKm('jupiter'),
+      vInf: 6.51,
+      kind: 'meet',
+      rp: 671100,
+    });
+    const RJ = EQUATORIAL_RADIUS_KM.jupiter;
+    expect(arrivalFrame(host, 0, RJ).shot).toBe('wide');
+    expect(arrivalFrame(host, 0, RJ).distance).toBeGreaterThan((671100 / RJ) * 1.4);
+    expect(arrivalFrame(host, host.tStart, RJ).distance).toBeGreaterThan(
+      arrivalFrame(host, 0, RJ).distance,
+    );
+  });
+});

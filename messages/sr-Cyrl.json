@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "ПРЕЛЕТ",
   "fly_arrival_cap_flyby": "Без мотора: гравитација небеског тела {body} заокреће летелицу за {deg}° и одбацује је назад у свемир.",
   "fly_arrival_cap_leave_label": "НАПУШТАЊЕ: {body}",
-  "fly_arrival_cap_leave": "Излаз из гравитације тела {body} брзином од {v} km/s, истом као при уласку, на новом курсу."
+  "fly_arrival_cap_leave": "Излаз из гравитације тела {body} брзином од {v} km/s, истом као при уласку, на новом курсу.",
+  "fly_arrival_beat_meet": "СУСРЕТ: {body}",
+  "fly_arrival_row_tilt": "ИЗВАН РАВНИ",
+  "fly_arrival_moon_oi": "УБАЦИВАЊЕ У ОРБИТУ: {body}",
+  "fly_arrival_cap_moon_approach": "Низ гравитациони бунар планете {host} ка орбити месеца {moon}, {deg}° ван њене равни.",
+  "fly_arrival_cap_moon_meet": "Положај {moon} је подешен тако да се тамо нађе када летелица стигне, као што претпоставља модел трошкова.",
+  "fly_arrival_cap_orbit_h": "Прва орбита: {peri} × {apo} km, један обилазак траје {hours} ч."
 }

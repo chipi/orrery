@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "SOBREVOO",
   "fly_arrival_cap_flyby": "Sem motor: a gravidade de {body} faz a espaçonave girar {deg}° e a lança de volta para fora.",
   "fly_arrival_cap_leave_label": "SAINDO DE {body}",
-  "fly_arrival_cap_leave": "Fora da gravidade de {body} a {v} km/s, a velocidade com que chegou, numa nova trajetória."
+  "fly_arrival_cap_leave": "Fora da gravidade de {body} a {v} km/s, a velocidade com que chegou, numa nova trajetória.",
+  "fly_arrival_beat_meet": "ENCONTRA {body}",
+  "fly_arrival_row_tilt": "FORA DO PLANO",
+  "fly_arrival_moon_oi": "INSERÇÃO EM ÓRBITA DE {body}",
+  "fly_arrival_cap_moon_approach": "Descendo no poço gravitacional de {host} em direção à órbita de {moon}, a {deg}° de seu plano.",
+  "fly_arrival_cap_moon_meet": "A posição de {moon} é calculada para que a lua esteja lá quando a espaçonave chegar, conforme assume o modelo de custo.",
+  "fly_arrival_cap_orbit_h": "A primeira órbita: {peri} × {apo} km, {hours} horas por volta."
 }

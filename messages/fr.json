@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "SURVOL",
   "fly_arrival_cap_flyby": "Sans moteur : la gravité de {body} fait pivoter la sonde de {deg}° et la renvoie dans l'espace.",
   "fly_arrival_cap_leave_label": "QUITTE {body}",
-  "fly_arrival_cap_leave": "Hors de l'attraction de {body} à {v} km/s, la vitesse à laquelle elle y est arrivée, sur un nouveau cap."
+  "fly_arrival_cap_leave": "Hors de l'attraction de {body} à {v} km/s, la vitesse à laquelle elle y est arrivée, sur un nouveau cap.",
+  "fly_arrival_beat_meet": "RENCONTRE {body}",
+  "fly_arrival_row_tilt": "HORS DU PLAN",
+  "fly_arrival_moon_oi": "INSERTION EN ORBITE : {body}",
+  "fly_arrival_cap_moon_approach": "Vers le bas du puits gravitationnel de {host}, en direction de l'orbite de {moon}, à {deg}° de son plan.",
+  "fly_arrival_cap_moon_meet": "La position de {moon} est calculée pour que ce satellite s'y trouve à l'arrivée du vaisseau, comme le suppose le modèle de coût.",
+  "fly_arrival_cap_orbit_h": "La première orbite : {peri} × {apo} km, {hours} heures par tour."
 }

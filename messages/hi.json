@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "फ्लाईबाई",
   "fly_arrival_cap_flyby": "इंजन के बिना: {body} का गुरुत्वाकर्षण यान को {deg}° घुमा देता है और उसे वापस बाहर की ओर फेंक देता है।",
   "fly_arrival_cap_leave_label": "{body} से प्रस्थान",
-  "fly_arrival_cap_leave": "{body} के गुरुत्वाकर्षण से बाहर, {v} किमी/से की उसी गति से, जिससे यान भीतर आया था, एक नई दिशा में।"
+  "fly_arrival_cap_leave": "{body} के गुरुत्वाकर्षण से बाहर, {v} किमी/से की उसी गति से, जिससे यान भीतर आया था, एक नई दिशा में।",
+  "fly_arrival_beat_meet": "{body} से मिलता है",
+  "fly_arrival_row_tilt": "तल से बाहर",
+  "fly_arrival_moon_oi": "{body} कक्षा प्रवेश",
+  "fly_arrival_cap_moon_approach": "{host} के गुरुत्वाकर्षण कुएँ में नीचे की ओर, {moon} की कक्षा की ओर, उसके तल से {deg}° बाहर।",
+  "fly_arrival_cap_moon_meet": "{moon} को इस तरह रखा गया है कि जब अंतरिक्षयान पहुँचे तो वह वहीं मौजूद हो, जैसा लागत मॉडल मानकर चलता है।",
+  "fly_arrival_cap_orbit_h": "पहली कक्षा: {peri} × {apo} किमी, एक चक्कर में {hours} घंटे।"
 }

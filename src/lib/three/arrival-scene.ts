@@ -21,6 +21,9 @@ export interface ArrivalSceneOptions {
   rim?: [number, number, number] | null;
   /** The capture burn's span either side of periapsis (s). */
   burnHalfS: number;
+  /** A moon trip's host leg: the moon's orbit and the moon where the craft meets it (true-scale
+   *  orbit; the moon drawn at a constant size on screen, as the craft is). */
+  moon?: { orbitRadiusKm: number; radiusKm: number; textureUrl: string };
 }
 
 export interface ArrivalSceneState {
@@ -75,8 +78,9 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
   const { path, radiusKm } = o;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.004, 50000);
-  // Lit from the periapsis side (+x), a little above the plane: the burn happens over the day side.
-  const sunDir = new THREE.Vector3(0.75, 0.35, -0.55).normalize();
+  // Lit from above, between the periapsis side (+x, the close shot's) and the wide shots' camera
+  // (−x, +z): both see a lit planet, the burn over the day side.
+  const sunDir = new THREE.Vector3(0.35, 0.55, 0.75).normalize();
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.06));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -120,6 +124,33 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
         false,
       ),
     );
+  }
+
+  let moonMesh: THREE.Mesh | null = null;
+  let moonTrueR = 0;
+  if (o.moon) {
+    const rM = o.moon.orbitRadiusKm / radiusKm;
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(rM * 0.998, rM * 1.002, 256),
+      new THREE.MeshBasicMaterial({
+        color: 0xc9d3ff,
+        transparent: true,
+        opacity: 0.55,
+        side: THREE.DoubleSide,
+      }),
+    );
+    ring.rotation.x = -Math.PI / 2;
+    scene.add(ring);
+    const mTex = new THREE.TextureLoader().load(o.moon.textureUrl);
+    mTex.colorSpace = THREE.SRGBColorSpace;
+    moonMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 48, 32),
+      new THREE.MeshStandardMaterial({ map: mTex, roughness: 1 }),
+    );
+    // Where the host leg ends: the meeting, where the moon is placed to be.
+    moonMesh.position.copy(toScene(path.at(path.tEnd).pos, radiusKm));
+    moonTrueR = o.moon.radiusKm / radiusKm;
+    scene.add(moonMesh);
   }
 
   const craft = new THREE.Mesh(
@@ -185,6 +216,11 @@ export function createArrivalScene(o: ArrivalSceneOptions): ArrivalScene {
     // A constant size on screen: a fraction of the distance to the camera.
     const size = camera.position.distanceTo(here) * 0.012;
     craft.position.copy(here);
+    // Visible from far out, never as large as the host it orbits, never below its true size.
+    if (moonMesh)
+      moonMesh.scale.setScalar(
+        Math.min(0.35, Math.max(moonTrueR, camera.position.distanceTo(moonMesh.position) * 0.006)),
+      );
     craft.scale.setScalar(size);
     craft.quaternion.setFromUnitVectors(up, dir);
     const burning = path.dv > 0 && Math.abs(t) <= o.burnHalfS;

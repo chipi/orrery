@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "근접 비행",
   "fly_arrival_cap_flyby": "엔진 없이: {body}의 중력이 우주선의 진행 방향을 {deg}° 돌려 놓고 다시 밖으로 내던집니다.",
   "fly_arrival_cap_leave_label": "{body} 이탈 중",
-  "fly_arrival_cap_leave": "{body}의 중력권을 벗어날 때의 속도는 {v} km/s이며, 이는 진입 당시의 속력이고, 새로운 진행 방향을 따릅니다."
+  "fly_arrival_cap_leave": "{body}의 중력권을 벗어날 때의 속도는 {v} km/s이며, 이는 진입 당시의 속력이고, 새로운 진행 방향을 따릅니다.",
+  "fly_arrival_beat_meet": "{body} 조우",
+  "fly_arrival_row_tilt": "궤도면 이탈",
+  "fly_arrival_moon_oi": "{body} 궤도 진입",
+  "fly_arrival_cap_moon_approach": "{host}의 중력 우물을 따라 {moon}의 궤도 쪽으로 내려가며, 궤도면에서 {deg}° 벗어난 상태.",
+  "fly_arrival_cap_moon_meet": "{moon}의 위치는 비용 모델이 가정한 대로 우주선이 도착할 때 그곳에 있도록 맞춰집니다.",
+  "fly_arrival_cap_orbit_h": "첫 궤도: 근점 {peri} × 원점 {apo} km, 한 바퀴에 {hours}시간."
 }

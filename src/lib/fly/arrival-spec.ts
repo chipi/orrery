@@ -20,11 +20,21 @@ import * as m from '$lib/paraglide/messages';
 import { destinationLabel } from '$lib/destination-label';
 import type { MissionEvent } from '$types/mission';
 import type { PlanSelectionType } from '$lib/fly-mission-apply';
+import {
+  MOONS,
+  lowOrbitRadiusKm,
+  moonOrbitRadiusKm,
+} from '$lib/physics/transfer/moon-transfer.constants';
+import type { MoonMissionDestId } from '$lib/physics/transfer/lambert-grid.constants';
 
 export interface ArrivalSpec {
+  /** The body the act's first frame is centred on (a moon trip's host). */
   body: ArrivalPlanet;
   radiusKm: number;
   input: ArrivalInput;
+  /** A moon trip (6c): the host leg above ends at the moon's orbit; the moon leg (its moon-relative
+   *  speed from the kernel's 3D arrival) is computed by the act, on demand. */
+  moon?: { id: MoonMissionDestId; depDay: number; tofDays: number };
 }
 
 export function planArrivalSpec(
@@ -34,7 +44,8 @@ export function planArrivalSpec(
   tofDays: number,
   targetMoon?: string,
 ): ArrivalSpec | null {
-  if (type === 'LANDING' || targetMoon || !isArrivalPlanet(dest)) return null;
+  if (targetMoon) return type === 'ORBIT' ? moonTripSpec(targetMoon, depDay, tofDays) : null;
+  if (type === 'LANDING' || !isArrivalPlanet(dest)) return null;
   // The arrival speed as missionDv takes it (lambert-grid's vInfPair), without loading the whole
   // mission formula into /fly's first load.
   const body = DESTINATIONS[dest as keyof typeof DESTINATIONS];
@@ -56,12 +67,51 @@ export function planArrivalSpec(
   };
 }
 
+/** A moon trip's host leg: down the host's well to the moon's orbit. Phobos and Deimos hold no
+ *  orbit 100 km up (their Hill spheres are ~17 and ~21 km): theirs is a rendezvous, in 6d. */
+function moonTripSpec(id: string, depDay: number, tofDays: number): ArrivalSpec | null {
+  const moon = MOONS.find((x) => x.id === id);
+  if (!moon || moon.id === 'phobos' || moon.id === 'deimos') return null;
+  const host = moon.host as ArrivalPlanet;
+  const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS[host]);
+  if (!v || !isFinite(lowOrbitRadiusKm(moon))) return null;
+  return {
+    body: host,
+    radiusKm: EQUATORIAL_RADIUS_KM[host],
+    input: {
+      mu: GM_KM3_S2[host],
+      soiKm: sphereOfInfluenceKm(host),
+      vInf: v.arr,
+      kind: 'meet',
+      rp: moonOrbitRadiusKm(moon),
+    },
+    moon: { id: moon.id as MoonMissionDestId, depDay, tofDays },
+  };
+}
+
 /** The CAPCOM wall's rows for a /plan flight's arrival (decision 8): the sphere-of-influence entry
  *  and the burn at periapsis, at the act's own times (MET days; periapsis at the flight time). */
 export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEvent[] {
   const path = arrivalPath(spec.input);
   const body = destinationLabel(spec.body);
   const alt = Math.round(path.rp - spec.radiusKm).toLocaleString();
+  if (spec.moon) {
+    const moon = destinationLabel(spec.moon.id);
+    return [
+      {
+        met: tofDays + path.tStart / 86400,
+        label: m.fly_arrival_beat_soi(),
+        note: m.fly_arrival_cap_moon_meet({ moon }),
+        type: 'nominal',
+      },
+      {
+        met: tofDays,
+        label: m.fly_arrival_beat_meet({ body: moon.toUpperCase() }),
+        note: m.fly_arrival_cap_moon_meet({ moon }),
+        type: 'nominal',
+      },
+    ];
+  }
   const flyby = path.kind === 'flyby';
   return [
     {

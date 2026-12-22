@@ -4818,5 +4818,11 @@
   "fly_arrival_cap_flyby_label": "FLYBY",
   "fly_arrival_cap_flyby": "No engine: {body}'s gravity swings the spacecraft round by {deg}° and flings it back out.",
   "fly_arrival_cap_leave_label": "LEAVING {body}",
-  "fly_arrival_cap_leave": "Out of {body}'s gravity at {v} km/s, the speed it came in at, on a new heading."
+  "fly_arrival_cap_leave": "Out of {body}'s gravity at {v} km/s, the speed it came in at, on a new heading.",
+  "fly_arrival_beat_meet": "MEETS {body}",
+  "fly_arrival_row_tilt": "OUT OF PLANE",
+  "fly_arrival_moon_oi": "{body} ORBIT INSERTION",
+  "fly_arrival_cap_moon_approach": "Down {host}'s gravity well toward {moon}'s orbit, {deg}° out of its plane.",
+  "fly_arrival_cap_moon_meet": "{moon} is placed to be there when the spacecraft arrives, as the cost model assumes.",
+  "fly_arrival_cap_orbit_h": "The first orbit: {peri} × {apo} km, {hours} hours round."
 }

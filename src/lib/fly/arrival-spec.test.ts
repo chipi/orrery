@@ -20,7 +20,6 @@ describe('planArrivalSpec (RFC-044 step 6a)', () => {
 
   it('none yet for a landing, a moon trip or a small body', () => {
     expect(planArrivalSpec('mars', 'LANDING', 303, 292)).toBeNull();
-    expect(planArrivalSpec('jupiter', 'ORBIT', 1092, 1000, 'europa')).toBeNull();
     expect(planArrivalSpec('bennu', 'ORBIT', 300, 400)).toBeNull();
   });
 
@@ -41,5 +40,21 @@ describe('planArrivalEvents', () => {
     const ev = planArrivalEvents(planArrivalSpec('mars', 'ORBIT', 303, 292)!, 292);
     expect(ev.map((e) => e.met)).toEqual([expect.closeTo(292 - 2.355, 2), 292]);
     expect(ev[1].note).toContain('0.77');
+  });
+});
+
+describe('a moon trip (6c)', () => {
+  it("Europa: the host leg ends at Europa's orbit, the moon leg is the act's", () => {
+    const s = planArrivalSpec('jupiter', 'ORBIT', 1092, 1000, 'europa')!;
+    expect(s.body).toBe('jupiter');
+    expect(s.input.kind).toBe('meet');
+    expect(s.input.rp).toBeGreaterThan(660000);
+    expect(s.input.rp).toBeLessThan(680000);
+    expect(s.moon).toEqual({ id: 'europa', depDay: 1092, tofDays: 1000 });
+  });
+
+  it('Phobos and Deimos wait for 6d (a rendezvous); a moon landing too', () => {
+    expect(planArrivalSpec('mars', 'ORBIT', 303, 292, 'phobos')).toBeNull();
+    expect(planArrivalSpec('jupiter', 'LANDING', 1092, 1000, 'europa')).toBeNull();
   });
 });

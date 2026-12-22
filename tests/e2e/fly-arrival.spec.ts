@@ -91,3 +91,25 @@ test('a Jupiter flyby: no burn, the closest approach and the turn, then it leave
   await seek(page, 0.9);
   await expect(page.locator('[data-testid="arrival-status"]')).toContainText(/DEPARTING/i);
 });
+
+test("Europa: Jupiter's frame, then Europa's, with the 5.42 km/s insertion /plan prices (6c)", async ({
+  page,
+}) => {
+  await page.goto('/fly?dest=europa&type=orbit&dep=1092&tof=1000&debug=1');
+  await page
+    .getByRole('button', { name: /SOI ENTRY/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.2);
+  await expect(page.locator('.act-sub')).toContainText(/JUPITER/);
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText(/Europa/);
+  await seek(page, 0.71);
+  await expect(page.locator('.act-sub')).toContainText(/EUROPA/);
+  const callout = page.locator('[data-testid="oi-callout"]');
+  await expect(callout).toContainText('EOI');
+  await expect(callout).toContainText('5.42');
+});

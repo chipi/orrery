@@ -168,6 +168,15 @@
   const turnDeg = $derived(fmt(path.turnDeg ?? 0));
   const tiltDeg = $derived(fmt(burnLeg.outOfPlaneDeg ?? 0, 1));
   const bp = $derived(burnLeg.path);
+  // The pass's speed change where it happens (at the moon's distance, vis-viva on each conic), the
+  // ~0.2 km/s the sources give; far from the planet (v∞) it reads larger.
+  const passDropKms = $derived.by(() => {
+    if (!spec.assist) return 0;
+    const r = spec.assist.input.soiKm;
+    const mu = legs[0].path.mu;
+    const at = (v: number) => Math.sqrt(v * v + (2 * mu) / r);
+    return at(vInfOf(legs[0].path)) - at(vInfOf(bp));
+  });
   const passMoon = $derived(
     spec.assist ? destinationLabel(spec.assist.moon as PlanDestinationId) : '',
   );
@@ -374,6 +383,8 @@
                   mission: missionName,
                   alt: fmt(spec.assist.altKm),
                   moon: passMoon,
+                  planet: hostName,
+                  near: passDropKms.toFixed(2),
                   from: vInfOf(legs[0].path).toFixed(2),
                   to: vInfOf(bp).toFixed(2),
                 }),

@@ -69,8 +69,8 @@
   ],
   "flight": {
     "arrival": {
-      "orbit_insertion_dv_km_s": 0.9,
-      "source": "MESSENGER — Wikipedia (Mercury orbit insertion, ~0.9 km/s)"
+      "orbit_insertion_dv_km_s": 0.862,
+      "source": "JHU/APL, MESSENGER stationkeeping (Mercury orbit insertion: 862 m/s over about 15 minutes)"
     },
     "events": [
       {

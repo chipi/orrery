@@ -50,6 +50,15 @@ describe('fitArrivalConics (RFC-044 step 6e, decision 13)', () => {
     expect((c.periapsisJd - 2457000) * 24).toBeLessThan(52);
   });
 
+  it("a burn that ends hours after periapsis: the periapsis, not the burn's end (Galileo)", () => {
+    const r = rows();
+    // the orbit closes only 3 h after periapsis (hour 48): rows 48-50 stay hyperbolic
+    for (let h = 48; h <= 50; h++) r[h] = { ...r[h - 1], jd: r[h].jd, ta: (h - 48) * 2 };
+    r[48] = { ...r[48], ta: 0 };
+    const c = fitArrivalConics(r, MU_MARS, 577_000);
+    expect(Math.round((c.periapsisJd - 2457000) * 24)).toBe(48);
+  });
+
   it('refuses a window without the capture', () => {
     expect(() => fitArrivalConics(rows().slice(60), MU_MARS, 577_000)).toThrow(/capture/);
   });

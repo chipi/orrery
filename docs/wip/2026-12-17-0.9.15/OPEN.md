@@ -108,6 +108,15 @@ F8 phase 2, Itokawa, the four Earth missions with two events or fewer, and the r
 under "Rendering, not now" in the 0.9.14 list. The artifact page comes over from the operator's
 other account.
 
+- **Better Earth imagery: satellite land (operator, 2026-12-22; take it up with that item).**
+  Satellite land for both apps from NASA's Blue Marble, a true-colour satellite mosaic of the whole
+  planet at 500 m per pixel.
+  - Licence: NASA imagery is generally free to use with a credit ("NASA Earth Observatory"). Read
+    the exact terms on NASA's page first, and stop if they block us.
+  - The ocean keeps its depth colours and shading. The coastline is blended, not a hard jagged
+    edge, and the seam at the edge of the detailed places is fixed in the same pass.
+  - Both apps get the same land, with the credit on screen.
+
 ## Release (when 0.9.15 is cut)
 
 Version bump, `build-offline-manifest`, `build-tech-bom`, iOS `MARKETING_VERSION`, CHANGELOG date,

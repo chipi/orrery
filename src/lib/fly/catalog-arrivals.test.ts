@@ -21,7 +21,7 @@ describe('catalog arrival acts from JPL Horizons (RFC-044 step 6e, decision 13)'
 
   it("every insertion's impulsive Δv is at or below the flown one (the finite burn's loss)", () => {
     const flown: Record<string, number> = {
-      messenger: 0.9,
+      messenger: 0.862,
       akatsuki: 0.244,
       maven: 1.22,
       mangalyaan: 1.1,
@@ -56,14 +56,14 @@ describe('catalog arrival acts from JPL Horizons (RFC-044 step 6e, decision 13)'
 });
 
 describe("Galileo: two conics with Io's pass between (decision 17)", () => {
-  it('the post-Io conic needs about the flown JOI less its gravity loss; the legs meet at Io', () => {
+  it("the post-Io conic needs less than the flown JOI (a long burn's losses); the legs meet at Io", () => {
     setCatalogArrivals(data);
     const s = catalogArrivalSpec('galileo', undefined, { name: 'Galileo Probe' })!;
     expect(s.assist?.moon).toBe('io');
     const p2 = arrivalPath(s.assist!.input);
-    // flown 643 m/s (PDS); the conics alone a tenth less, as at Juno and Cassini
+    // flown about 630 m/s (PDS); the conics alone less, as at Juno and Cassini
     expect(p2.dv).toBeGreaterThan(0.55);
-    expect(p2.dv).toBeLessThan(0.643);
+    expect(p2.dv).toBeLessThan(0.63);
     // the second conic's periapsis falls near Horizons': its periapsis is the hourly row nearest
     // (±0.5 h), and the conic takes the first orbit's periapsis (283,023 km), not the post-Io
     // hyperbola's (286,088): measured 1.05 h

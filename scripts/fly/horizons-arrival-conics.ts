@@ -11,8 +11,8 @@
  * Not in Horizons at their insertion (2026-12-22): Magellan, Mariner 9, Viking 1 and 2, Tianwen-1,
  * MMX, JUICE. BepiColombo and Dawn arrive bound, with no hyperbola (decision 14: a rendezvous).
  * Not two-body: Europa Clipper's planned JOI follows a Ganymede flyby that sheds speed (the conics
- * would need 1.32 km/s, the plan burns 0.76). Galileo passed Io four hours before its JOI: part 3
- * checks it before its act.
+ * would need 1.32 km/s, the plan burns 0.76). Galileo passed Io about four hours before perijove,
+ * six and a half before JOI began: ASSISTS below.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
@@ -29,8 +29,8 @@ const WINDOW_DAYS = 4;
 /** Mission id → Horizons target, the planet it inserts at, and the insertion day (the mission's
  *  arrival_date; the window covers a day's slack). */
 /** A moon's pass inside the arrival that reshaped the hyperbola: Galileo flew 892 km over Io at
- *  17:45:58 UT on 1995-12-07, four hours before JOI, and lost nearly 200 m/s to it (PDS, Galileo
- *  mission description, GOMW_5002). */
+ *  17:45:58 UT on 1995-12-07, about four hours before perijove (21:53:44 UT) and six and a half
+ *  before JOI began, and lost nearly 200 m/s to it (PDS, Galileo mission description, GOMW_5002). */
 const ASSISTS: Record<string, { moon: string; utc: string; altKm: number }> = {
   galileo: { moon: 'io', utc: '1995-12-07T17:45:58Z', altKm: 892 },
 };
@@ -139,7 +139,7 @@ writeFileSync(
   OUT,
   JSON.stringify(
     {
-      _doc: "Each catalog orbiter's arrival conics for /fly's arrival act (RFC-044 step 6e): JPL Horizons' osculating elements centred on the planet (body equator), the incoming hyperbola read inside a quarter of the sphere of influence (v∞) and the first orbit half a period after periapsis, at most a day (rp, ra, period, inclination). The insertion burn is drawn at periapsis: the impulsive Δv between the two conics is below the flown one by the finite burn's gravity loss. 'predicted': past the last tracking, Horizons' planned trajectory. Built by scripts/fly/horizons-arrival-conics.ts.",
+      _doc: "Each catalog orbiter's arrival conics for /fly's arrival act (RFC-044 step 6e): JPL Horizons' osculating elements centred on the planet (body equator), the incoming hyperbola read inside a quarter of the sphere of influence (v∞) and the first orbit half a period after periapsis, at most a day (rp, ra, period, inclination). The insertion burn is drawn as one instant at periapsis: the impulsive Δv between the two conics is below the flown one by the cost of a long burn (gravity and steering losses), the flown figure's rounding and the fit. 'predicted': past the last tracking, Horizons' planned trajectory. Built by scripts/fly/horizons-arrival-conics.ts.",
       source: 'JPL Horizons (https://ssd.jpl.nasa.gov/horizons/), fetched 2026-12-22',
       arrivals,
       // Dawn's spirals (scripts/fly/horizons-arrival-spirals.ts) live in the same file: kept.

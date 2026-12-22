@@ -18,7 +18,7 @@ export function planCaptureOrbit(id: ArrivalPlanet): { rp: number; ra: number } 
 }
 
 /** The fastest atmospheric entry flown at each body (km/s, inertial, at its entry interface): a
- *  landing that would arrive faster has no flown heat shield and is no landing (RFC-044 Q18).
+ *  no landing has entered faster, so /plan offers no landing that would (RFC-044 Q18).
  *  Mars: Pathfinder 7.264 km/s at radius 3522.2 km (Braun et al., AIAA 97-3663, NTRS 19980030782).
  *  Venus: Venera 8 (1972), about 11.6 km/s, above the Pioneer Venus probes' 11.54 at 200 km (A.
  *  Girija, Planetary Entry Probe Dataset, arXiv 2308.07005, Fig. 6; the Soviet figures carry about

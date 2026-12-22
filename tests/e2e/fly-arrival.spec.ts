@@ -269,7 +269,7 @@ test("Galileo: to Io, Io's pass, JOI as flown, then the probe's descent (6e, dec
   await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('892 km');
   const dossier = page.locator('.fly-act .act-dossier');
   await expect(dossier).toContainText('4.65 km/s');
-  await expect(dossier).toContainText('0.64 km/s');
+  await expect(dossier).toContainText('0.63 km/s');
   await seek(page, 0.97);
   await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('Galileo Probe');
   await page

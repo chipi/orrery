@@ -206,8 +206,6 @@ function moonTripSpec(
   };
 }
 
-/** Where Chandrayaan-3, as built, cannot land from a 100 × 30 km orbit (decision 11), and why: the
- *  descent integrator's verdict, which a test re-runs. Every other airless body it lands on. */
 /** A rendezvous holds 20 km above a small body's surface, Hayabusa2's home position at Ryugu. */
 export const STATION_ALT_KM = 20;
 
@@ -239,6 +237,8 @@ export function rendezvousInput(body: DescentBody, vInf: number): ArrivalInput {
   return { mu: MU_BODY_M3_S2[body] / 1e9, soiKm: rp * 50, vInf, kind: 'rendezvous', rp };
 }
 
+/** Where Chandrayaan-3, as built, cannot land from a 100 × 30 km orbit (decision 11), and why: the
+ *  descent integrator's verdict, which a test re-runs. Every other airless body it lands on. */
 export const POWERED_NO_LANDING: Readonly<Record<string, 'thrust' | 'propellant'>> = {
   mercury: 'thrust',
   ganymede: 'propellant',

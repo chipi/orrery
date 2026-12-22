@@ -50,16 +50,14 @@ const radius = (r: ElementsRow) =>
   (r.a * (1 - r.ec * r.ec)) / (1 + r.ec * Math.cos((r.ta * Math.PI) / 180));
 
 export function fitArrivalConics(rows: ElementsRow[], mu: number, soiKm: number): ArrivalConics {
-  // The insertion is the periapsis where the hyperbola closes: the closest approach next to the
-  // first bound row. A short first orbit (MESSENGER's 12 h) passes periapsis again in the window,
-  // lower or not.
+  // The insertion's periapsis: the closest approach next to the first bound row, walking down the
+  // distance from it either way. A burn can end after periapsis (Galileo's JOI began 2.5 h after
+  // perijove), and a short first orbit (MESSENGER's 12 h) passes periapsis again in the window.
   const bound = rows.findIndex((r) => r.ec < 1 && rows[0].ec > 1);
   if (bound < 1) throw new Error('the window does not hold the capture (hyperbola, then orbit)');
-  // Three hours either side: within the burn's reach, short of MESSENGER's next periapsis (12 h).
-  const near = (r: ElementsRow) => Math.abs(r.jd - rows[bound].jd) <= 0.125;
-  let peri = rows.findIndex(near);
-  for (let i = peri; i < rows.length && near(rows[i]); i++)
-    if (radius(rows[i]) < radius(rows[peri])) peri = i;
+  let peri = bound;
+  while (peri + 1 < rows.length && radius(rows[peri + 1]) < radius(rows[peri])) peri++;
+  while (peri > 0 && radius(rows[peri - 1]) < radius(rows[peri])) peri--;
   const periapsisJd = rows[peri].jd;
   const inbound = rows.slice(0, peri).filter((r) => r.ec > 1 && radius(r) < soiKm / 4);
   const h = inbound[0];
@@ -75,7 +73,7 @@ export function fitArrivalConics(rows: ElementsRow[], mu: number, soiKm: number)
   };
 }
 
-/** The hyperbola after a moon's pass that reshaped it (Galileo past Io, four hours before JOI):
+/** The hyperbola after a moon's pass that reshaped it (Galileo past Io, about four hours before perijove):
  *  read an hour after the pass, still before periapsis. */
 export function hyperbolaAfter(
   rows: ElementsRow[],

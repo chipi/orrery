@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "{body}へ向けて：重力が弱すぎて軌道を曲げられないため、エンジンで速度を合わせます。",
   "fly_arrival_cap_rdv": "エンジンが運動に逆らって噴射し、{dv} km/s の減速により、宇宙機は {body} から {dist} km の地点で静止します。",
   "fly_arrival_cap_station": "{body}の表面から{dist} km の位置を保っています。Hayabusa2がリュウグウで行ったのと同じです。",
+  "fly_arrival_cap_station_orex": "{body}の表面から{dist} km の位置を保っています。OSIRIS-REx が最初に周回した位置とほぼ同じです。",
   "fly_arrival_cap_touch_flown": "次は、{body}での{lander}のタッチアンドゴー（実際に飛行した通り）。",
   "fly_arrival_cap_touch_next": "次は、{body}の重力下で行われた、{lander}による竜宮へのタッチダウン・アンド・ゴーです。これまでにこの地点へ着陸した着陸機はまだありません。"
 }

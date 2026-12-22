@@ -17,6 +17,8 @@
   import { boosterAscentPropKg } from '$lib/physics/ascent/ascent-physics';
   import { IGNITION_T_S, ORBIT_TARGET_KMS } from '$lib/orbital/ascent-hud';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
+  import TelemetryConsole from '$lib/components/TelemetryConsole.svelte';
+  import TelemetryGroup from '$lib/components/TelemetryGroup.svelte';
   import TelemetryStrip, { stripSeries, type StripPt } from '$lib/components/TelemetryStrip.svelte';
   import * as m from '$lib/paraglide/messages';
 
@@ -97,8 +99,7 @@
   const chamberK = $derived(t < 0 ? 0 : state.chamberTempK);
 </script>
 
-<div class="console">
-  <div class="console-title">{m.hud_telemetry()}</div>
+<TelemetryConsole title={m.hud_telemetry()}>
   <!-- One GO line in flight; the five lights only while one of them is not green (the countdown). -->
   {#if t < IGNITION_T_S}
     <section class="status-lights">
@@ -113,14 +114,12 @@
   {/if}
 
   <!-- PROPULSION — the tanks, the engines that drain them, and what they give: T/W and heat. -->
-  <section class="group">
-    <header class="ghead">
-      {m.hud_group_propulsion()}<ScienceChip
+  <TelemetryGroup heading={m.hud_group_propulsion()}>
+    {#snippet chip()}<ScienceChip
         tab="propulsion"
         section="tsiolkovsky"
         label={m.chip_label_tsiolkovsky()}
-      />
-    </header>
+      />{/snippet}
     {#if boosters}
       <div class="reservoir">
         <span class="rlabel blabel" title="{boosters.count}×{boosters.name}"
@@ -168,16 +167,14 @@
         </div>
       </div>
     </div>
-  </section>
+  </TelemetryGroup>
 
-  <section class="group">
-    <header class="ghead">
-      {m.fly_hud_trajectory()}<ScienceChip
+  <TelemetryGroup heading={m.fly_hud_trajectory()}>
+    {#snippet chip()}<ScienceChip
         tab="mission-phases"
         section="launch"
         label={m.chip_label_launch()}
-      />
-    </header>
+      />{/snippet}
     <TelemetryStrip
       label={m.earth_panel_alt()}
       pts={altPts}
@@ -192,16 +189,14 @@
       color="var(--color-accent-hover)"
       value={m.mp_flight_unit_kms({ value: state.speedKms.toFixed(2) })}
     />
-  </section>
+  </TelemetryGroup>
 
-  <section class="group">
-    <header class="ghead">
-      {m.hud_group_loads()}<ScienceChip
+  <TelemetryGroup heading={m.hud_group_loads()}>
+    {#snippet chip()}<ScienceChip
         tab="mission-phases"
         section="max-q"
         label={m.chip_label_max_q()}
-      />
-    </header>
+      />{/snippet}
     <TelemetryStrip
       label={m.hud_dynamic_pressure()}
       pts={qPts}
@@ -216,41 +211,12 @@
       color="#ff8a4a"
       value={`${heatPct}%`}
     />
-  </section>
-</div>
+  </TelemetryGroup>
+</TelemetryConsole>
 
 <style>
-  /* 2026 clean telemetry — no panel and no rail (operator 2026-12-10); the letters carry a soft
-     dark halo so they read over daylight terrain as over space, as the dossiers do. */
-  .console {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    width: 250px;
-    padding: 2px 0 2px 14px;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    color: #eaf3ff;
-    text-shadow:
-      0 0 2px rgba(0, 0, 0, 0.95),
-      0 0 8px rgba(0, 0, 0, 0.75),
-      0 0 18px rgba(0, 0, 0, 0.45);
-  }
-  .console-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 15px;
-    letter-spacing: 2px;
-    color: var(--color-state);
-    padding-bottom: 8px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-state) 20%, transparent);
-  }
-  .group {
-    gap: 7px;
-  }
-  .ghead {
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #cfe0f2;
-  }
+  /* The frame, title and group headers are TelemetryConsole's and TelemetryGroup's (shared with
+     the descent and arrival acts). */
   .sub {
     font-size: var(--size-label);
     letter-spacing: 1px;
@@ -276,19 +242,6 @@
   }
   .gfill.temp {
     background: linear-gradient(90deg, #ff5a2a, #ffd36a);
-  }
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: var(--size-label);
-    letter-spacing: 1.5px;
-    color: var(--color-accent-hover);
   }
   /* The stage's name on its own line above its bar (HUD review 2026-12-10: "Core stag…", "ICPS
      (RL1…" in a 76 px column), so every bar starts at the same x and reads the same width. */
@@ -397,6 +350,7 @@
     box-shadow: 0 0 6px rgba(255, 106, 43, 0.75);
   }
   .status-lights {
+    display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 4px 12px;

@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "飞向{body}：它的引力太弱，无法使航迹弯曲，因此发动机将使飞船的速度与其匹配。",
   "fly_arrival_cap_rdv": "发动机逆着运动方向点火：{dv} km/s，航天器在距离{body} {dist} km处停下来。",
   "fly_arrival_cap_station": "与{body}表面相距{dist} 公里悬停，如同Hayabusa2在龙宫小行星上的悬停。",
+  "fly_arrival_cap_station_orex": "与{body}表面相距{dist} 公里悬停，大致是 OSIRIS-REx 最初环绕它的轨道位置。",
   "fly_arrival_cap_touch_flown": "接下来是{lander}在{body}上的触地即起，按实际飞行情况。",
   "fly_arrival_cap_touch_next": "接下来是{lander}在触及龙宫时进行的触地即离（touch-and-go）机动，飞行时受{body}的引力影响。此处迄今尚无着陆器着陆。"
 }

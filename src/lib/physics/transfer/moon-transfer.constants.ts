@@ -13,8 +13,10 @@
  * "where the moon is" and this table can't silently drift from the renderer.
  * (Spike check: every derived radius matches the JPL value to ≤0.05%.)
  *
- * µ values (km³/s²): hosts from the planet table (JPL DE440), moons JPL/NASA reference. Moon mean radii
- * (km): NASA fact sheets. Low-orbit altitude: 100 km above the mean radius.
+ * µ values (km³/s²): hosts from the planet table (JPL DE440); moons' µ and mean radii (km) from JPL
+ * SSD's planetary satellite physical parameters (ssd.jpl.nasa.gov/sats/phys_par; µ from the
+ * satellite ephemerides MAR097, JUP365, SAT441, NEP097). Low-orbit altitude: 100 km above the mean
+ * radius.
  */
 import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from './planet-constants';
 
@@ -53,18 +55,18 @@ export interface MoonParams {
 /**
  * The nine moons #308 covers: Jupiter's Galileans, Saturn's Titan + Enceladus,
  * Neptune's Triton, and Mars' Phobos + Deimos. Periods mirror `explore-scene.ts`
- * (Triton's is |retrograde period|). µ + radii from JPL/NASA fact sheets.
+ * (Triton's is |retrograde period|). µ + radii: JPL SSD, above.
  */
 export const MOONS: MoonParams[] = [
-  { id: 'phobos', host: 'mars', periodDays: 0.3189, muMoon: 7.11e-4, radiusKm: 11.27 },
-  { id: 'deimos', host: 'mars', periodDays: 1.263, muMoon: 9.8e-5, radiusKm: 6.2 },
-  { id: 'io', host: 'jupiter', periodDays: 1.769, muMoon: 5959.9, radiusKm: 1821.6 },
+  { id: 'phobos', host: 'mars', periodDays: 0.3189, muMoon: 7.087e-4, radiusKm: 11.08 },
+  { id: 'deimos', host: 'mars', periodDays: 1.263, muMoon: 9.62e-5, radiusKm: 6.2 },
+  { id: 'io', host: 'jupiter', periodDays: 1.769, muMoon: 5959.9, radiusKm: 1821.5 },
   { id: 'europa', host: 'jupiter', periodDays: 3.551, muMoon: 3202.7, radiusKm: 1560.8 },
-  { id: 'ganymede', host: 'jupiter', periodDays: 7.155, muMoon: 9887.8, radiusKm: 2634.1 },
+  { id: 'ganymede', host: 'jupiter', periodDays: 7.155, muMoon: 9887.8, radiusKm: 2631.2 },
   { id: 'callisto', host: 'jupiter', periodDays: 16.689, muMoon: 7179.3, radiusKm: 2410.3 },
   { id: 'titan', host: 'saturn', periodDays: 15.945, muMoon: 8978.1, radiusKm: 2574.7 },
   { id: 'enceladus', host: 'saturn', periodDays: 1.37, muMoon: 7.21, radiusKm: 252.1 },
-  { id: 'triton', host: 'neptune', periodDays: 5.877, muMoon: 1427.6, radiusKm: 1353.4 },
+  { id: 'triton', host: 'neptune', periodDays: 5.877, muMoon: 1428.5, radiusKm: 1352.6 },
 ];
 
 /** Low circular moon-orbit radius (km) — mean radius + 100 km. */

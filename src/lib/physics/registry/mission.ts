@@ -10,6 +10,7 @@
  */
 import type { FormulaDef, FormulaResult } from '../spec';
 import { hasHorizonsOrbit, horizonsOrbitsLoaded } from '../ephemeris/horizons-orbits';
+import { isAnalyticPlanet } from '../ephemeris/planets';
 import {
   DESTINATIONS,
   PLAN_DESTINATION_IDS,
@@ -30,8 +31,7 @@ const dayOf = (iso: string) => (Date.parse(`${iso}T00:00:00Z`) - GRID_EPOCH_MS) 
 /** Pluto and the small bodies need the JPL Horizons orbits loaded first. */
 function needsOrbits(dest: string): boolean {
   if (dest === 'moon' || isMoonMissionDest(dest as PlanDestinationId)) return false;
-  const planets = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
-  return dest in DESTINATIONS && !planets.includes(dest);
+  return dest in DESTINATIONS && !isAnalyticPlanet(dest);
 }
 
 export const missionDvFormula: FormulaDef<{

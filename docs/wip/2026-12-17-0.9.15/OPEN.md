@@ -5,17 +5,11 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 
 ## Moved here from 0.9.14 (operator, 2026-12-17)
 
-- #672: 3D Lambert porkchops (RFC-043). Done: steps 0–4; step 5 (/plan references, C3 view, exact
-  dates, 180° line, hatch, credit line, Lab card markers and /plan link, MCP `references`, e2e;
-  design round 1 approved by the operator 2026-12-20, critique in `672-design-critique.md`). Open:
-  step 6 (copy sweep, science review, translations of the new strings), step 7 (docs), the gates,
-  the PR. Follow-ups #680 (multi-rev), #681 (moons), #682 (Earth→Moon in 3D).
-- Next, in this order (operator, 2026-12-20), each its own design round: (1) the per-destination
-  colour scale and (2) Pluto's chart edge, below; then #681 (built 2026-12-20, see its decisions note), #680, #682.
-- Open question for the operator (from #672 design round 1): Saturn and Jupiter are almost all red
-  on /plan's fixed 3.2–16.2 km/s colour scale (the cheapest Saturn cell is 16.10 km/s), as before
-  3D; scale the colours per destination (the grid format already has `dv_color_range`)? Also: the
-  Pluto chart's cheapest 3D cell sits on the axis edge (12000 d).
+- #672: 3D Lambert porkchops (RFC-043): done, RFC-043 closed 2026-12-20 by ADR-108 (steps 0–7).
+  Its follow-ups: the per-destination colour scale and the axes that hold the optimum
+  (`13b3fccecfe`, Pluto's 180° line `c3bdb0db443`) and #681, the moon leg in 3D (`4964ea75ba4`),
+  are done. #680 (multi-rev) and #682 (Earth→Moon in 3D) are next, each its own design round
+  (operator, 2026-12-20).
 - The audio episodes' porkchop errors (#672 copy sweep): not doing (operator, 2026-12-20).
 - Fixed on the branch (also on prod): after `/plan?dest=saturn`, choosing Mars in the select
   snapped back to Saturn.
@@ -33,38 +27,33 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   C6 (observability drill, which path to take down), W8-S2 (real devices on prod), a look at F8
   phase 1 on prod.
 
-## RFC-044 (arrivals), in progress
+## RFC-044 (arrivals): done
 
-- Steps 1–5 done (5: the Lab's `mission-dv` and `rocket-lift` cards and MCP tools, the "Reach
-  Europa" goal). Next: step 6 (/fly design round, the planet-centred arrival act), step 7 (docs).
-- The rocket names /plan shows were the curves' English labels in every locale until step 5; they
-  now come from the Lab's `lab_f_rocketlift_r_*` messages (`plan/rocket-name.ts`).
-- The dv waterfall drew a false "Short by" row under every cost-only figure (dv-to-orbit, the
-  descent cards); fixed in the shared chart in step 5, not looked at card by card on /lab.
-- /fly Moon plan flights (no craft model): mid-transit the chase camera sits on the cislunar
-  craft glyph (`fly-cislunar-overlays.ts`, the red sprite), which fills the view as a pixelated red
-  disc. Seen 2026-12-22 on ORBIT and FLYBY under SwiftShader; not checked against the branch point
-  or on a GPU. The catalog Moon missions carry models.
-- /fly arrival at Bennu: at true scale with the 20 km station (Hayabusa2's at Ryugu), Bennu (245 m)
-  is a speck in the wide shots; OSIRIS-REx's own 1.75 km orbit would frame it better (a per-body
-  station is a design call).
-- ru: the arrival act's strings put a nominative body name where Russian needs the genitive
-  (`fly_arrival_cap_approach` "гравитации {body}" and others from 6a); the moon-trip strings were
-  rewritten with "планеты {host}" / "спутника {moon}" (2026-12-22 grade), the 6a ones not yet.
-- hi: `chip_label_apsides_perihelion` uses दृष्टिकोण (viewpoint) for "approach"; the arrival act's
-  string was fixed to निकटतम पहुँच (2026-12-22 grade), this one not yet.
-- Second versions left: the launch act (LaunchScene, LaunchTelemetry) keeps its own copy of the
-  console, header and clock styles that the descent and arrival acts now share (`fly/act-hud.css`,
-  TelemetryConsole, TelemetryGroup); moving it is its own change, checked pixel for pixel.
-- Second versions left (advisor 2026-12-21): four lists of which bodies are giants or planets
-  (`GAS_GIANTS` mission-dv.ts, `PLANETS` plan/chart.ts, `FLYBY_ONLY` /plan page,
-  `HELIO_FLYBY_DESTINATIONS` fly/trajectory-type.ts) — the /plan and /fly ones go with their
-  design rounds; the moons' µ
-  and radii are "fact sheets", not NAIF;
-- Europa Clipper's launch mass is 6,065 kg across the repo (mission, fleet, launch profile, 13
-  locales) where NASA's press kit says about 5,800 kg (12,800 lb incl. 6,060 lb propellant; the
-  6,065 looks like the propellant figure). Kept for now (decision 7 B: no extra research); a
-  correction touches every copy and its translations.
+Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22):
+
+- The Moon plan flight's red disc: under the craft-led coast shot's long lens the glyph, sized for
+  the wide frame's lens, filled the view; the glyph now keeps the wide frame's size there, the
+  catalog craft models keep theirs (`fly-camera-controller.ts`; e2e in `plan-to-fly.spec.ts`).
+- Bennu's station: OSIRIS-REx's first orbit, 1.75 km from the centre, not 20 km (ADR-109 decision
+  6; its caption in 13 locales; the altitude gauge keeps tenths under 10 km).
+- ru: the 6a arrival strings take "тела {body}" / a colon where the name would need the genitive;
+  hi: `chip_label_apsides_perihelion` says निकटतम पहुँच.
+- One HUD: the launch act's console, title, clock and scrim are the shared ones (`act-hud.css`,
+  `TelemetryConsole`, `TelemetryGroup`); pixel-identical but for the three ⓘ chips, now beside
+  their headings as in the other acts. The way home, the deploy and the winged return share
+  `fly/scene-act.css` (they were three copies; computed styles identical before and after).
+- One answer to "is this body in the analytic ephemeris": `isAnalyticPlanet` (`planets.ts`), for
+  `bodies.ts`, `plan/chart.ts`, `arrival-spec.ts` and the MCP registry (four copies). `FLYBY_ONLY`
+  was already gone (`965a1dccd1c`); `GAS_GIANTS` (no surface) and `HELIO_FLYBY_DESTINATIONS` (a pass
+  by default, Pluto included) answer different questions and stay apart, each saying why.
+- /fly named Juno, Cassini, Galileo and every /plan ORBIT or LANDING at a giant a "Heliocentric
+  flyby" and linked their CAPCOM wall to "Leave the solar system": a flight whose arrival act stops
+  at the body is a transfer now (`trajectory-type.ts`).
+- The moons' µ and radii are JPL SSD's satellite table (the ephemerides' GMs), not fact sheets:
+  Phobos, Deimos, Io, Ganymede and Triton changed by 0.06–2 %; the Ganymede, Io and Triton grids
+  re-baked.
+- Europa Clipper's launch mass (6,065 kg in the repo, about 5,800 kg in NASA's press kit): kept,
+  operator's decision 7 B (no extra research); a correction touches every copy and 13 locales.
 
 ## Waiting on the operator
 

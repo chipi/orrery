@@ -181,3 +181,12 @@ describe('when /fly could not load the JPL Horizons orbits', () => {
     }
   });
 });
+
+describe("a small body's station follows its catalog mission (decision 5)", () => {
+  it("Bennu: about where OSIRIS-REx first orbited (1.75 km from the centre); Phobos: Hayabusa2's 20 km", async () => {
+    const { rendezvousInput } = await import('./arrival-spec');
+    expect(rendezvousInput('bennu', 0.5).rp).toBeCloseTo(1.75, 6);
+    const { R_BODY_M } = await import('$lib/physics/descent/descent-physics-constants');
+    expect(rendezvousInput('phobos', 0.5).rp! - R_BODY_M.phobos / 1000).toBeCloseTo(20, 6);
+  });
+});

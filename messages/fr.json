@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "Vers {body} : sa gravité est trop faible pour infléchir la trajectoire, le moteur ajustera donc sa vitesse à la sienne.",
   "fly_arrival_cap_rdv": "Le moteur s'allume à l'encontre du mouvement : {dv} km/s, et le vaisseau s'immobilise à {dist} km de {body}.",
   "fly_arrival_cap_station": "Maintien à {dist} km de la surface de {body}, comme Hayabusa2 à Ryugu.",
+  "fly_arrival_cap_station_orex": "Maintien à {dist} km de la surface de {body}, à peu près là où OSIRIS-REx s'est mis en orbite pour la première fois.",
   "fly_arrival_cap_touch_flown": "Ensuite, le contact et redécollage de {lander} sur {body}, tel qu'il a été effectué.",
   "fly_arrival_cap_touch_next": "Ensuite, la prise de contact sans atterrissage de {lander} lors de son contact avec Ryugu, effectuée sous la gravité de {body}. Aucun atterrisseur ne s'est encore posé ici."
 }

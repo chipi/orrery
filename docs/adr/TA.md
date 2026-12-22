@@ -469,7 +469,7 @@ Since-shipped in explore-v2 (RFC-032 §7): S1 object selection / Panel / named s
   - Flights and data: `src/lib/fly/arrival-spec.ts` picks the flights that get the act; `arrival-legs.ts` makes a moon trip two legs (host, then moon); `catalog-arrivals.ts` reads JPL Horizons conics from `static/data/fly-arrivals.json` (`scripts/fly/horizons-arrival-conics.ts`). Dawn's acts read the sampled paths in `static/data/fly-arrival-paths/` (`scripts/fly/horizons-arrival-spirals.ts`).
   - Shots and act: `src/lib/orbital/arrival-director.ts`; the `arrival` act of the act machine (`src/lib/fly/flight-phase-controller.ts`). A landing continues into the catalog mission's descent act at the trip's entry state.
   - Timeline: a list of acts (`arrivalActs` in `src/lib/orbital/ascent-clock.ts`), each a band in a gap of the cruise.
-  - HUD, shared with the descent act: `src/lib/fly/act-hud.css`, `TelemetryConsole`, `TelemetryGroup`, `InsertionCallout`, `BeatCaption`.
+  - HUD, shared with the launch and descent acts: `src/lib/fly/act-hud.css`, `TelemetryConsole`, `TelemetryGroup`, `InsertionCallout`, `BeatCaption`. The self-clocked scene acts (the way home, the Shuttle deploy, the winged return) share `src/lib/fly/scene-act.css`.
   - The in-orbit tour (RFC-044 step 6g): Juno, Cassini and Galileo stay at their planet after the act, the craft on its JPL Horizons orbits (`static/data/fly-tours/`, `scripts/fly/horizons-tours.ts`, `src/lib/three/fly-tour-view.ts`, drawn by the frame runner from the act's end); the beats keep their pass scenes.
 
 ### Body-wiring checklist (ADR-077)

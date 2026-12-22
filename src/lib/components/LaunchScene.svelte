@@ -14,6 +14,7 @@
   import { onMount, onDestroy, untrack } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import { base } from '$app/paths';
+  import '$lib/fly/act-hud.css';
   import { streamedUrl } from '$lib/asset-url';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
   import FlightComputerTag from '$lib/components/FlightComputerTag.svelte';
@@ -891,7 +892,7 @@
 <svelte:window bind:innerHeight={viewH} />
 
 <div
-  class="launch"
+  class="launch fly-act"
   class:hud-hidden={hudHidden || sepBeatLive || liftoffBeatLive || (externalClock && phone.current)}
   class:return-clean={returnOn}
   class:external={externalClock}
@@ -905,7 +906,7 @@
        against dark space but washes the dim mono labels out against the bright
        daytime launch sky. A soft edge-vignette darkens the frame corners where
        the HUD sits and fades to nothing as the vehicle climbs into space. -->
-  <div class="hud-scrim" aria-hidden="true"></div>
+  <div class="act-hud-scrim" aria-hidden="true"></div>
 
   <!-- Booster-landing inset (0.9.11 F2): the WebGL renderer draws the landing into this box at
        the flight's real landing time; the box is the frame and the caption. Scene content, so it
@@ -966,14 +967,14 @@
     </Chip>
   {/if}
 
-  <div class="header">
-    <div class="mission" data-testid="launch-mission">{mission.name}</div>
+  <div class="act-header header">
+    <div class="act-mission" data-testid="launch-mission">{mission.name}</div>
     <div class="sub">{profile.name} · {mission.agency}</div>
   </div>
 
-  <div class="clock">
-    <span class="met">{hud.met}</span>
-    <span class="status" class:hot={t >= IGNITION_T_S && t < 6}>{hudLabel(status)}</span>
+  <div class="act-clock clock">
+    <span class="act-met">{hud.met}</span>
+    <span class="act-status status" class:hot={t >= IGNITION_T_S && t < 6}>{hudLabel(status)}</span>
     <span class="fc-phone"
       ><FlightComputerTag computer={t >= 0 ? ascentComputer(liveState) : null} /></span
     >
@@ -1139,54 +1140,17 @@
   .plan-next {
     display: none;
   }
-  /* Legibility scrim — corner-weighted so the centre (the vehicle) stays clear
-     while the frame edges where the HUD lives get a soft darken. Sits above the
-     canvas, below the z-6 HUD text. Opacity is altitude-driven (inline). */
-  .hud-scrim {
-    position: absolute;
-    inset: 0;
-    /* 0, not above: the HUD blocks have no z-index, so they paint over this in DOM order
-       (stage → scrim → HUD). At z-index 2 the scrim covered the text it was meant to back. */
-    z-index: 0;
-    pointer-events: none;
-    /* Side bands behind the telemetry (left) and dossier (right) consoles plus a top band
-       behind the title + clock: the corner vignette alone left the panels on bare daylight sky,
-       where their dim mono labels could not be read. */
-    background:
-      linear-gradient(
-        90deg,
-        rgba(3, 6, 14, 0.82) 0px,
-        rgba(3, 6, 14, 0.7) 200px,
-        rgba(3, 6, 14, 0.44) 330px,
-        rgba(3, 6, 14, 0.18) 450px,
-        rgba(3, 6, 14, 0.05) 560px,
-        transparent 640px
-      ),
-      linear-gradient(
-        270deg,
-        rgba(3, 6, 14, 0.82) 0px,
-        rgba(3, 6, 14, 0.7) 200px,
-        rgba(3, 6, 14, 0.44) 330px,
-        rgba(3, 6, 14, 0.18) 450px,
-        rgba(3, 6, 14, 0.05) 560px,
-        transparent 640px
-      ),
-      linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
-      radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
-    transition: opacity 0.4s linear;
-  }
+  /* The legibility scrim is the acts' (act-hud.css): side bands behind the telemetry and the
+     dossier, a top band behind the title and clock. */
   /* A booster's return plays full frame as a beat: the clock and its caption stay, the upper
      stage's title, dossier and readouts step aside (operator 2026-12-10). */
   .launch.return-clean .header,
   .launch.return-clean .dossier,
   .launch.return-clean .readouts,
   .launch.return-clean .injection,
-  .launch.return-clean .hud-scrim {
+  .launch.return-clean .act-hud-scrim {
     opacity: 0;
     pointer-events: none;
-  }
-  .launch.hud-hidden .hud-scrim {
-    opacity: 0 !important;
   }
   .telemetry {
     position: absolute;
@@ -1230,8 +1194,6 @@
   .readouts {
     transition: opacity 0.3s ease;
   }
-  .launch.hud-hidden .header,
-  .launch.hud-hidden .clock,
   .launch.hud-hidden .count,
   .launch.hud-hidden .dossier,
   .launch.hud-hidden .timeline,
@@ -1243,27 +1205,12 @@
   /* Phones start with the HUD collapsed; instead of nothing, keep a minimal set — mission,
      clock + phase, speed + altitude — compact and on its own dark backing. */
   @media (hover: none), (pointer: coarse), (max-width: 640px) {
-    .launch.hud-hidden .header,
-    .launch.hud-hidden .clock,
+    /* The title and clock chips are the acts' (act-hud.css); the readouts join them here. */
     .launch.hud-hidden .readouts {
       opacity: 1;
-    }
-    .launch.hud-hidden .header,
-    .launch.hud-hidden .clock,
-    .launch.hud-hidden .readouts {
       padding: 5px 10px;
       border-radius: 8px;
       background: rgba(3, 8, 18, 0.62);
-    }
-    .launch.hud-hidden .header {
-      top: 12px;
-      left: 12px;
-      /* Header (left) and clock (right) share the top row: the clock keeps its width, the
-         title wraps in what is left. */
-      max-width: calc(100% - 172px);
-    }
-    .launch.hud-hidden .clock {
-      max-width: 148px;
     }
     /* The compact clock is a top-right corner chip: the caption spans the row under it. */
     .launch.hud-hidden .caption {
@@ -1275,23 +1222,8 @@
       display: flex;
       justify-content: center;
     }
-    .launch.hud-hidden .mission {
-      font-size: 20px;
-      letter-spacing: 2px;
-    }
     .launch.hud-hidden .sub {
       display: none;
-    }
-    .launch.hud-hidden .clock {
-      top: 12px;
-      left: auto;
-      right: 12px;
-      transform: none;
-      align-items: flex-end;
-    }
-    .launch.hud-hidden .met {
-      font-size: 22px;
-      letter-spacing: 2px;
     }
     /* With the dossier collapsed, the flight plan shrinks to its next beat under the clock. */
     .launch.hud-hidden .plan-next {
@@ -1420,27 +1352,19 @@
       transparent 100%
     );
   }
+  /* The title, clock and MET are the acts' (act-hud.css); the launch's title also wraps before the
+     centred clock, and its sub-line is the vehicle, not a live state. */
   .header {
-    position: absolute;
-    top: 20px;
-    left: 22px;
     /* The clock is centred: the title wraps before it reaches the clock's half-width. */
     max-width: calc(50% - 110px);
     overflow-wrap: anywhere;
   }
   @media (max-width: 767px) {
     /* Three wrapped lines + the subtitle still end above the telemetry panel (top 116px). */
-    .mission {
+    .act-mission {
       font-size: 20px;
       letter-spacing: 2px;
     }
-  }
-  .mission {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 3px;
-    color: #fff;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
   }
   .sub {
     font-size: 11px;
@@ -1448,33 +1372,14 @@
     color: var(--color-accent-hover);
     margin-top: 3px;
   }
-  .clock {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-  .met {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    letter-spacing: 4px;
-    color: #eafaff;
-  }
+  /* The launch's phase sits in a box (the acts' is bare text). */
   .status {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--color-state);
     border: 1px solid var(--color-accent-edge);
     border-radius: 3px;
     padding: 2px 9px;
     background: rgba(3, 8, 18, 0.45);
   }
   .status.hot {
-    color: #ffcf6a;
     border-color: rgba(255, 207, 106, 0.6);
   }
   .count {

@@ -259,7 +259,7 @@ test.describe('launch ascent HUD (desktop)', () => {
     await expect(readouts).toHaveCount(2);
     await expect(page.locator('.launch .readouts')).toContainText(/\d/);
     // The MET clock is present.
-    await expect(page.locator('.launch .clock .met')).toBeVisible();
+    await expect(page.locator('.launch .clock .act-met')).toBeVisible();
   });
 
   test('the ascent timeline renders integrated flight beats', async ({ page }) => {
@@ -295,7 +295,9 @@ test.describe('launch ascent HUD (desktop)', () => {
     const oms = page.locator('.journey-tick-button[aria-label^="OMS-2"]').first();
     await expect(oms).toHaveAttribute('aria-label', /T\+35:\d\d/);
     await oms.click();
-    await expect(page.locator('.launch .clock .met')).toHaveText(/T\+35:\d\d/, { timeout: 10_000 });
+    await expect(page.locator('.launch .clock .act-met')).toHaveText(/T\+35:\d\d/, {
+      timeout: 10_000,
+    });
     await expect(page.locator('.launch .status')).toHaveText(/OMS-2|COAST/);
   });
 
@@ -327,7 +329,7 @@ test.describe('launch ascent HUD (desktop)', () => {
 
   test('scrubbing the master clock drives the ascent (MET advances)', async ({ page }) => {
     await enterLaunch(page, 'curiosity');
-    const met = page.locator('.launch .clock .met');
+    const met = page.locator('.launch .clock .act-met');
     const before = (await met.textContent())?.trim() ?? '';
     // Drag the unified pad→arrival scrubber into the ascent band.
     const scrub = page.locator('input.scrub');

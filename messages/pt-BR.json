@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "Rumo a {body}: sua gravidade é fraca demais para desviar a trajetória, então o motor vai igualar a velocidade dele.",
   "fly_arrival_cap_rdv": "O motor dispara contra o movimento: {dv} km/s, e a espaçonave fica em repouso a {dist} km de {body}.",
   "fly_arrival_cap_station": "Mantendo-se a {dist} km da superfície de {body}, como a Hayabusa2 fez em Ryugu.",
+  "fly_arrival_cap_station_orex": "Mantendo-se a {dist} km da superfície de {body}, aproximadamente onde a OSIRIS-REx entrou em órbita pela primeira vez.",
   "fly_arrival_cap_touch_flown": "Em seguida, o toque e decolagem do {lander} em {body}, conforme executado.",
   "fly_arrival_cap_touch_next": "Em seguida, o toque-e-decolagem do {lander} ao tocar Ryugu, realizado sob a gravidade de {body}. Nenhum módulo de pouso ainda pousou aqui."
 }

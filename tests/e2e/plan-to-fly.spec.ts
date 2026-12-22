@@ -133,6 +133,44 @@ test.describe('/fly after /plan', () => {
     await expect(page.locator('[data-testid="launch-scene"]')).toBeVisible({ timeout: 30_000 });
   });
 
+  test('the Moon plan flight’s craft-led coast keeps the craft glyph small', async ({ page }) => {
+    // A plan flight has no craft model; under the coast shot's long lens the glyph, sized for the
+    // wide frame's lens, filled the view as a red disc: ~587,000 red pixels at 1440 × 900, paused
+    // mid-coast (MET 1.8 d), against ~120 (the glyph and the flight map's craft dot) once fixed.
+    await page.goto('/fly?dest=moon&type=orbit&dep=9000&tof=4');
+    const scrub = page.locator('input.scrub');
+    await expect(scrub).toBeAttached({ timeout: 30_000 });
+    await page.getByRole('button', { name: /pause/i }).first().click();
+    await scrub.evaluate((el: HTMLInputElement) => {
+      el.value = '0.45';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(page.getByTestId('fly-render-state')).toHaveAttribute('data-met', /^[12]\./);
+    const redPixels = async () => {
+      const png = await page.screenshot();
+      return page.evaluate(async (b64) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${b64}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const d = ctx.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4)
+          if (d[i] > 120 && d[i] - d[i + 1] > 60 && d[i] - d[i + 2] > 50) n++;
+        return n;
+      }, png.toString('base64'));
+    };
+    // The disc showed within a few frames of the shot; sample across several seconds.
+    for (let k = 0; k < 4; k++) {
+      await page.waitForTimeout(2_000);
+      expect(await redPixels()).toBeLessThan(5_000);
+    }
+  });
+
   test('with no rocket there is no launch to offer (no dead button)', async ({ page }) => {
     await page.goto('/fly?dest=mars&type=flyby&dep=302&tof=311');
     await expect(page.locator('.opening-name')).toContainText('EARTH → MARS', { timeout: 30_000 });

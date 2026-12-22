@@ -163,7 +163,11 @@
   const spiral = $derived(burnLeg.path.kind === 'spiral');
   const periodText = (s: number) =>
     s < 86400 ? `${fmt(s / 3600, 1)} h` : `${fmt(s / 86400, 1)} d`;
-  const stationKm = $derived(fmt(burnLeg.path.rp - burnLeg.radiusKm));
+  // Bennu's station is 1.5 km up: a small distance keeps its tenths (here and in the gauge).
+  const stationKm = $derived.by(() => {
+    const d = burnLeg.path.rp - burnLeg.radiusKm;
+    return fmt(d, d < 10 ? 1 : 0);
+  });
   const lander = $derived(spec.lander);
   const turnDeg = $derived(fmt(path.turnDeg ?? 0));
   const tiltDeg = $derived(fmt(burnLeg.outOfPlaneDeg ?? 0, 1));
@@ -354,7 +358,10 @@
                 }
               : {
                   label: m.fly_arrival_status_station(),
-                  note: m.fly_arrival_cap_station({ body: bodyName, dist: stationKm }),
+                  note:
+                    burnLeg.body === 'bennu'
+                      ? m.fly_arrival_cap_station_orex({ body: bodyName, dist: stationKm })
+                      : m.fly_arrival_cap_station({ body: bodyName, dist: stationKm }),
                 }
         : path.kind === 'entry' && lander
           ? shot === 'close'
@@ -640,7 +647,7 @@
           pts={altPts}
           idx={nowIdx}
           color="var(--color-accent)"
-          value={`${fmt(altKm)} ${m.hud_unit_km()}`}
+          value={`${fmt(altKm, altKm < 10 ? 1 : 0)} ${m.hud_unit_km()}`}
         />
         <TelemetryStrip
           label={m.hud_velocity()}

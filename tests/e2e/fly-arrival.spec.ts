@@ -162,6 +162,24 @@ test("Phobos: Mars's leg, a rendezvous, then Hayabusa2's touch-and-go at Phobos 
   await expect(page.locator('.descent .act-dossier')).toContainText('Phobos');
 });
 
+test('Bennu: the station is where OSIRIS-REx first orbited, 1.5 km up', async ({ page }) => {
+  await page.goto('/fly?dest=bennu&type=orbit&dep=1050&tof=280&debug=1');
+  await page
+    .getByRole('button', { name: /APPROACH at MET/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.97);
+  await expect(page.locator('[data-testid="arrival-status"]')).toContainText(/STATION-KEEPING/i);
+  const caption = page.locator('[data-testid="fly-beat-caption"]');
+  await expect(caption).toContainText('OSIRIS-REx');
+  await expect(caption).toContainText('1.5 km');
+  await expect(page.locator('[data-testid="arrival-telemetry"]')).toContainText(/1\.5 km/i);
+});
+
 test("the Moon: ?type is the flight's (a flyby the free return), a landing Chandrayaan-3's descent", async ({
   page,
 }) => {

@@ -1401,8 +1401,17 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     // Spacecraft sprite stays a constant on-screen angular size by
     // scaling inversely with camera distance. At wide (camR=WIDE)
     // scale=1; closer→smaller world-units sprite → same screen size.
+    // The 3D model follows this scale (fly-cislunar-reactive.ts).
     const spriteScale = Math.max(0.08, cislunarCamR / WIDE_DISTANCE);
-    cislunarSpacecraft.scale.set(spriteScale, spriteScale, 1);
+    cislunarSpacecraft.userData.modelScale = spriteScale;
+    // The craft-led coast shot's long lens would blow the glyph up to fill the view (a /plan
+    // Moon flight has no model to cover it): there the glyph keeps the wide frame's size.
+    const glyphScale = craftShot
+      ? (cislunarCamera.position.distanceTo(cislunarSpacecraft.position) *
+          Math.tan((fov * Math.PI) / 360)) /
+        (WIDE_DISTANCE * Math.tan((CISLUNAR_FOV * Math.PI) / 360))
+      : spriteScale;
+    cislunarSpacecraft.scale.set(glyphScale, glyphScale, 1);
   };
   updateCam();
   updateCislunarCam();

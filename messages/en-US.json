@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "Toward {body}: its gravity is too weak to bend the path, so the engine will match its speed.",
   "fly_arrival_cap_rdv": "The engine fires against the motion: {dv} km/s, and the spacecraft comes to rest {dist} km from {body}.",
   "fly_arrival_cap_station": "Holding {dist} km from {body}'s surface, as Hayabusa2 held at Ryugu.",
+  "fly_arrival_cap_station_orex": "Holding {dist} km from {body}'s surface, about where OSIRIS-REx first orbited it.",
   "fly_arrival_cap_touch_flown": "Next, {lander}'s touch-and-go at {body}, as flown.",
   "fly_arrival_cap_touch_next": "Next, {lander}'s touch-and-go as it touched Ryugu, flown at {body}'s gravity. No lander has landed here yet."
 }

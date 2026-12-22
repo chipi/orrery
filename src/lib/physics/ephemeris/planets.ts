@@ -50,6 +50,12 @@ const ELEMENTS: Record<PlanetId, number[]> = {
   ],
 };
 
+/** Whether this ephemeris has the body: Earth and the seven planets. Pluto and the small bodies
+ *  are on JPL Horizons orbits instead (horizons-orbits.ts), fetched data. */
+export function isAnalyticPlanet(id: string): id is PlanetId {
+  return Object.hasOwn(ELEMENTS, id);
+}
+
 export interface Vec3 {
   x: number;
   y: number;

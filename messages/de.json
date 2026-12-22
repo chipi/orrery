@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "Zu {body}: Seine Schwerkraft ist zu schwach, um die Bahn zu krümmen, daher gleicht das Triebwerk seine Geschwindigkeit an.",
   "fly_arrival_cap_rdv": "Das Triebwerk zündet entgegen der Bewegung: {dv} km/s, und das Raumfahrzeug kommt {dist} km von {body} zum Stillstand.",
   "fly_arrival_cap_station": "Hält {dist} km Abstand zur Oberfläche von {body}, wie Hayabusa2 bei Ryugu.",
+  "fly_arrival_cap_station_orex": "Hält {dist} km Abstand zur Oberfläche von {body}, etwa dort, wo OSIRIS-REx zuerst in die Umlaufbahn ging.",
   "fly_arrival_cap_touch_flown": "Als Nächstes: das Touch-and-go von {lander} an {body}, wie geflogen.",
   "fly_arrival_cap_touch_next": "Als Nächstes folgt das Touch-and-go von {lander} bei der Berührung von Ryugu, geflogen unter der Schwerkraft von {body}. Hier ist bisher noch kein Lander gelandet."
 }

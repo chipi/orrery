@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "نحو {body}: جاذبيته أضعف من أن تُحرف المسار، لذا سيطابق المحرك سرعته.",
   "fly_arrival_cap_rdv": "يعمل المحرك عكس الحركة بمقدار {dv} كم/ث، فتتوقف المركبة الفضائية على بُعد {dist} كم من {body}.",
   "fly_arrival_cap_station": "تحليق على مسافة {dist} كم من سطح {body}، كما حافظت Hayabusa2 على ذلك حول Ryugu.",
+  "fly_arrival_cap_station_orex": "تحليق على مسافة {dist} كم من سطح {body}، قرب المدار الأول الذي دخله OSIRIS-REx حوله.",
   "fly_arrival_cap_touch_flown": "بعد ذلك، لمس {lander} سطح {body} ثم انطلاقه، كما نُفِّذ.",
   "fly_arrival_cap_touch_next": "التالي: مناورة اللمس والمضي لـ{lander} عند ملامستها ريوغو، نُفّذت تحت جاذبية {body}. لم تهبط أي مركبة هبوط هنا حتى الآن."
 }

@@ -13,9 +13,8 @@ import {
   type DestinationId,
   type PlanDestinationId,
 } from '$lib/physics/transfer/lambert-grid.constants';
+import { isAnalyticPlanet } from '$lib/physics/ephemeris/planets';
 import type { PorkchopGrid } from '$types/porkchop-grid';
-
-const PLANETS = new Set(['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
 
 /** The heliocentric body whose transfer the chart's axes describe: the destination, or a moon's host
  *  planet (the moon missions ride the host's departure and time-of-flight axes, ADR-086). Null for
@@ -32,7 +31,7 @@ export function chartBody(dest: PlanDestinationId): DestinationConstants | null 
 /** Whether the chart needs the JPL Horizons orbits (Pluto and the small bodies) before computing. */
 export function needsHorizons(dest: PlanDestinationId): boolean {
   const body = chartBody(dest);
-  return body !== null && !PLANETS.has(body.id);
+  return body !== null && !isAnalyticPlanet(body.id);
 }
 
 /** Launch energy C3 (km²/s²) over the grid's own cells and layout; NaN where no transfer exists.

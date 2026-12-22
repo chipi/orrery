@@ -26,7 +26,7 @@ No new body is "done" until a mission can fly past it at iconic MET and the came
 | 8 | **`NON_CONTEXT_BODIES`** | `src/routes/fly/+page.svelte` | ✅ | Triggers destination-mesh swap for secondary flybys (e.g. NH at Arrokoth past Pluto) |
 | 9 | **Debug-panel `planetIdGuess`** | same file | ✅ | Add to loop in `FlybyDebugViewer` snippet |
 | 10 | **`DESTINATION_LABEL_COLORS`** | `src/lib/fly-scene-constants.ts` | ✅ | Label color constant |
-| 11 | **`/plan` label switch** | `src/routes/plan/+page.svelte` | ✅ | Exhaustive case in `destinationLabel()` function (NOT added to `DESTINATION_IDS`/`FLYBY_ONLY` unless it has a porkchop grid) |
+| 11 | **`/plan` label switch** | `src/routes/plan/+page.svelte` | ✅ | Exhaustive case in `destinationLabel()` function (NOT added to `PLAN_DESTINATION_IDS` in `src/lib/plan/destinations.ts` unless it has a porkchop grid; the mission types come from the grid's `mission_types`) |
 | 12 | **14-locale messages** | `messages/en-US.json` + 13 others | ✅ | `plan_destination_<id>` key; use Arrokoth commit's Python pattern for non-English transliterations |
 | 13 | **i18n overlay** (optional) | `i18n-src/en-US/planets/{id}.json` | optional | `/explore` detail panel (name, type, fact, bio, source links) — mirrors the mission overlay pattern |
 | 14 | **Tests** | `src/lib/orbital/find-flyby-planet.test.ts` | ✅ | Move new body out of "returns null" bucket; add positive case |
@@ -189,7 +189,7 @@ case 'arrokoth':
   return m.plan_destination_arrokoth();
 ```
 
-**Note:** DO NOT add to `DESTINATION_IDS` or `FLYBY_ONLY` arrays unless the body has a precomputed porkchop grid. Arrokoth has none, so it appears in `/plan` labels only; it's not in the destination picker.
+**Note:** DO NOT add to `PLAN_DESTINATION_IDS` (`src/lib/plan/destinations.ts`) unless the body has a precomputed porkchop grid; the grid's `mission_types` then decide FLYBY, ORBIT and LANDING. Arrokoth has none, so it appears in `/plan` labels only; it's not in the destination picker.
 
 ### 12 · 14-locale messages
 

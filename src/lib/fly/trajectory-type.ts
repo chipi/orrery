@@ -11,6 +11,8 @@ export type TrajectoryType =
   | 'helio-hohmann'
   | 'helio-orbit';
 
+/** Where a flight is a pass by default (Pioneer, Voyager, New Horizons): the outer planets and
+ *  Pluto. Not the gas giants' "no surface" list (mission-dv.ts): Pluto has a surface. */
 const HELIO_FLYBY_DESTINATIONS = new Set(['jupiter', 'saturn', 'uranus', 'neptune', 'pluto']);
 
 /**
@@ -25,6 +27,9 @@ export function trajectoryType(o: {
   isMoonMission: boolean;
   isFreeReturn: boolean;
   activeDestination: string;
+  /** The flight's arrival act stops there: a capture, a moon's orbit, an entry (Juno, Cassini,
+   *  Galileo, a /plan ORBIT or LANDING; RFC-044). Not a flyby act. */
+  arrives?: boolean;
 }): TrajectoryType {
   if (o.earthCoast?.suborbital) return 'suborbital';
   // Checked before Earth orbit: the L2 flight rides the Earth-orbit coast act to its own view.
@@ -32,7 +37,7 @@ export function trajectoryType(o: {
   if (o.dest?.toUpperCase() === 'L1') return 'l1-transfer';
   if (o.earthCoast || o.dest?.toUpperCase() === 'EARTH') return 'earth-orbit';
   if (o.isMoonMission) return o.isFreeReturn ? 'cislunar-free-return' : 'cislunar';
-  if (HELIO_FLYBY_DESTINATIONS.has(o.activeDestination)) return 'helio-flyby';
+  if (HELIO_FLYBY_DESTINATIONS.has(o.activeDestination) && !o.arrives) return 'helio-flyby';
   // A Sun mission flies its own orbit round the Sun (Parker, Solar Orbiter, the Roadster), not a
   // transfer to a planet.
   if (o.dest?.toUpperCase() === 'SUN') return 'helio-orbit';

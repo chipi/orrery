@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "Verso {body}: la sua gravità è troppo debole per piegare la traiettoria, quindi il motore ne eguaglierà la velocità.",
   "fly_arrival_cap_rdv": "Il motore si accende in direzione opposta al moto: {dv} km/s, e la sonda si arresta a {dist} km da {body}.",
   "fly_arrival_cap_station": "In posizione a {dist} km dalla superficie di {body}, come Hayabusa2 su Ryugu.",
+  "fly_arrival_cap_station_orex": "In posizione a {dist} km dalla superficie di {body}, più o meno dove OSIRIS-REx entrò in orbita per la prima volta.",
   "fly_arrival_cap_touch_flown": "Poi il contatto e ripartenza di {lander} su {body}, come fu eseguito.",
   "fly_arrival_cap_touch_next": "Successivamente, la manovra di contatto e ripartenza di {lander} durante il contatto con Ryugu, eseguita sotto la gravità di {body}. Nessun lander è ancora atterrato qui."
 }

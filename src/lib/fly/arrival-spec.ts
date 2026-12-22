@@ -27,6 +27,7 @@ import type { DescentBody } from '$lib/physics/descent/descent-physics';
 import { MU_BODY_M3_S2, R_BODY_M } from '$lib/physics/descent/descent-physics-constants';
 import type { PlanSelectionType } from '$lib/fly-mission-apply';
 import { horizonsOrbitsLoaded } from '$lib/physics/ephemeris/horizons-orbits';
+import { isAnalyticPlanet } from '$lib/physics/ephemeris/planets';
 import {
   MOONS,
   lowOrbitRadiusKm,
@@ -106,17 +107,8 @@ export const REFERENCE_LANDERS: Readonly<Record<'mars' | 'venus' | 'titan', Refe
 
 /** Pluto and the small bodies sit on JPL Horizons orbits, fetched data: when /fly's load of them
  *  failed, there is no arrival speed to compute, so no act (the cruise ends as before). */
-const ANALYTIC_PLANETS = new Set([
-  'mercury',
-  'venus',
-  'mars',
-  'jupiter',
-  'saturn',
-  'uranus',
-  'neptune',
-]);
 function orbitKnown(dest: string): boolean {
-  return horizonsOrbitsLoaded() || ANALYTIC_PLANETS.has(dest);
+  return horizonsOrbitsLoaded() || isAnalyticPlanet(dest);
 }
 
 export function planArrivalSpec(
@@ -206,8 +198,11 @@ function moonTripSpec(
   };
 }
 
-/** A rendezvous holds 20 km above a small body's surface, Hayabusa2's home position at Ryugu. */
+/** A rendezvous holds 20 km above a small body's surface, Hayabusa2's home position at Ryugu,
+ *  except at Bennu, where it holds where OSIRIS-REx first orbited (Orbital A from 2018-12-31, 1.6 to
+ *  2.1 km from Bennu's centre, NASA): each body's catalog mission (decision 5). */
 export const STATION_ALT_KM = 20;
+const STATION_RADIUS_KM: Partial<Record<DescentBody, number>> = { bennu: 1.75 };
 
 /** A small body's touch-and-go (decision 5): OSIRIS-REx's at Bennu as flown; Hayabusa2's (it touched
  *  Ryugu) at Phobos and Deimos, at their gravity. */
@@ -232,8 +227,7 @@ export function touchLander(body: string): ReferenceLander {
 /** The rendezvous at a small body: from 50 station distances out to the station, matching its
  *  speed there (the burn /plan prices as "Match {body}'s speed"). */
 export function rendezvousInput(body: DescentBody, vInf: number): ArrivalInput {
-  const R = R_BODY_M[body] / 1000;
-  const rp = R + STATION_ALT_KM;
+  const rp = STATION_RADIUS_KM[body] ?? R_BODY_M[body] / 1000 + STATION_ALT_KM;
   return { mu: MU_BODY_M3_S2[body] / 1e9, soiKm: rp * 50, vInf, kind: 'rendezvous', rp };
 }
 
@@ -354,7 +348,10 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
         note: m.fly_arrival_cap_rdv({
           body,
           dv: path.dv.toFixed(2),
-          dist: Math.round(path.rp - spec.radiusKm).toLocaleString(),
+          dist:
+            path.rp - spec.radiusKm < 10
+              ? (path.rp - spec.radiusKm).toFixed(1)
+              : Math.round(path.rp - spec.radiusKm).toLocaleString(),
         }),
         type: 'nominal',
       },

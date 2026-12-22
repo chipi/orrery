@@ -1331,6 +1331,11 @@
     ),
   );
   const activeArrival = $derived(arrivalActs[actIndex]);
+  // The film's last act stops at the body (not a flyby act): the HUD and the CAPCOM wall name the
+  // flight by it, not by its destination alone.
+  const flightArrives = $derived(
+    arrivalActs.length > 0 && arrivalActs[arrivalActs.length - 1].input.kind !== 'flyby',
+  );
   // Juno, Cassini, Galileo: the planet-centred tour after the act (RFC-044 step 6g), loaded with
   // the film.
   let tourView = $state.raw<import('$lib/three/fly-tour-view').TourView | null>(null);
@@ -1416,6 +1421,7 @@
         isMoonMission,
         isFreeReturn,
         activeDestination,
+        arrives: flightArrives,
       })
     ](),
   );
@@ -2409,6 +2415,7 @@
       isMoonMission,
       isFreeReturn,
       activeDestination,
+      arrives: flightArrives,
     }),
   );
   let wallLabGoal = $derived(labGoalFor(wallTrajectoryKind, mission.dest));

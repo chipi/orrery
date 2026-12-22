@@ -1,6 +1,6 @@
 <!--
-  The /fly telemetry column's frame (the launch console's look, LaunchTelemetry): no panel, no rail,
-  a soft dark halo; a title, then groups. The descent and arrival acts lay their strips out in it.
+  The /fly telemetry column's frame: no panel, no rail, a soft dark halo; a title, then groups. The
+  launch (LaunchTelemetry), descent and arrival acts lay their strips out in it.
   Each group is a <section> with a <header class="ghead"> (TelemetryGroup).
 -->
 <script lang="ts">

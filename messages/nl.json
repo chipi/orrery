@@ -4871,6 +4871,7 @@
   "fly_arrival_cap_rdv_approach": "Richting {body}: de zwaartekracht ervan is te zwak om het traject te buigen, dus de motor zal de snelheid ervan evenaren.",
   "fly_arrival_cap_rdv": "De motor ontsteekt tegen de bewegingsrichting in: {dv} km/s, en het ruimtevaartuig komt tot stilstand op {dist} km van {body}.",
   "fly_arrival_cap_station": "Zweeft op {dist} km boven het oppervlak van {body}, zoals Hayabusa2 bij Ryugu deed.",
+  "fly_arrival_cap_station_orex": "Zweeft op {dist} km boven het oppervlak van {body}, ongeveer waar OSIRIS-REx er voor het eerst omheen cirkelde.",
   "fly_arrival_cap_touch_flown": "Vervolgens de touch-and-go van {lander} bij {body}, zoals die werd uitgevoerd.",
   "fly_arrival_cap_touch_next": "Volgende: de touch-and-go van {lander} toen hij Ryugu raakte, uitgevoerd onder de zwaartekracht van {body}. Hier is nog geen lander geland."
 }

@@ -15,11 +15,11 @@ const dir = (deg: number) => ({
 
 describe('arriving at a moon in 3D (#681)', () => {
   it('the closed form reproduces the Triton study (Brisby & Lyne 2023): entry 4.01 and 7.23 km/s at 0° and 60°', () => {
-    // Neptune arrival v∞ 5.44 km/s; entry interface 1029 km above Triton (radius 1353.4 km).
+    // Neptune arrival v∞ 5.44 km/s; entry interface 1029 km above Triton (radius 1352.6 km).
     const vs = Math.sqrt(5.44 ** 2 + (2 * MU_NEPTUNE) / A_TRITON);
     const vm = Math.sqrt(MU_NEPTUNE / A_TRITON);
     const entry = (deg: number) =>
-      Math.sqrt(nodeBoundVRel(vs, vm, (deg * Math.PI) / 180) ** 2 + (2 * 1427.6) / (1353.4 + 1029));
+      Math.sqrt(nodeBoundVRel(vs, vm, (deg * Math.PI) / 180) ** 2 + (2 * 1428.5) / (1352.6 + 1029));
     expect(entry(0)).toBeCloseTo(4.01, 1);
     expect(entry(60)).toBeCloseTo(7.23, 1);
   });

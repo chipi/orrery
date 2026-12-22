@@ -52,6 +52,13 @@ describe('a moon trip (6c)', () => {
     expect(s.moon).toEqual({ id: 'europa', depDay: 1092, tofDays: 1000 });
   });
 
+  it('the wall: the SOI row says where the craft falls, the meet row why the moon is there', () => {
+    const s = planArrivalSpec('jupiter', 'ORBIT', 1092, 1000, 'europa')!;
+    const [soi, meet] = planArrivalEvents(s, 1000);
+    expect(soi.note).toContain('Jupiter');
+    expect(soi.note).not.toBe(meet.note);
+  });
+
   it("Phobos: Mars's leg, then a rendezvous 20 km above it; a landing is Hayabusa2's touch-and-go", async () => {
     const { arrivalLegs } = await import('./arrival-legs');
     const o = planArrivalSpec('mars', 'ORBIT', 303, 292, 'phobos')!;

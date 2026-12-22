@@ -281,7 +281,7 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
       {
         met: tofDays + path.tStart / 86400,
         label: m.fly_arrival_beat_soi(),
-        note: m.fly_arrival_cap_moon_meet({ moon }),
+        note: m.fly_arrival_cap_moon_soi({ host: body, moon }),
         type: 'nominal',
       },
       {

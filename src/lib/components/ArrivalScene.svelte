@@ -521,7 +521,7 @@
       label={hudLabel(insertion.label)}
       firing={stage === 'burn'}
       top={100}
-      status={`${stage === 'burn' ? m.hud_capture_burn() : stage === 'captured' ? m.hud_on_orbit() : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: bp.dv.toFixed(2) })}`}
+      status={`${stage === 'burn' ? (rdv ? m.fly_arrival_row_rdv() : m.hud_capture_burn()) : stage === 'captured' ? (rdv ? m.fly_arrival_status_station() : m.hud_on_orbit()) : m.hud_approach()} · Δv ${m.mp_flight_unit_kms({ value: bp.dv.toFixed(2) })}`}
     />
   {/if}
 

@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { catalogArrivalSpec, setCatalogArrivals } from './catalog-arrivals';
 import { arrivalPath } from '$lib/physics/transfer/arrival-path';
+import { arrivalActDays } from './arrival-spec';
 
 const data = JSON.parse(readFileSync('static/data/fly-arrivals.json', 'utf8'));
 
@@ -51,5 +52,25 @@ describe('catalog arrival acts from JPL Horizons (RFC-044 step 6e, decision 13)'
 
   it('no act for a mission Horizons does not cover at its insertion', () => {
     expect(catalogArrivalSpec('viking1')).toBeNull();
+  });
+});
+
+describe("Galileo: two conics with Io's pass between (decision 17)", () => {
+  it('the post-Io conic needs about the flown JOI less its gravity loss; the legs meet at Io', () => {
+    setCatalogArrivals(data);
+    const s = catalogArrivalSpec('galileo', undefined, { name: 'Galileo Probe' })!;
+    expect(s.assist?.moon).toBe('io');
+    const p2 = arrivalPath(s.assist!.input);
+    // flown 643 m/s (PDS); the conics alone a tenth less, as at Juno and Cassini
+    expect(p2.dv).toBeGreaterThan(0.55);
+    expect(p2.dv).toBeLessThan(0.643);
+    // the second conic's periapsis falls near Horizons': its periapsis is the hourly row nearest
+    // (±0.5 h), and the conic takes the first orbit's periapsis (283,023 km), not the post-Io
+    // hyperbola's (286,088): measured 1.05 h
+    const periDay = s.assist!.day - p2.tStart / 86400;
+    expect(Math.abs(periDay - s.catalog!.periapsisDay) * 24).toBeLessThan(1.5);
+    const span = arrivalActDays(s, 0);
+    expect(span.start).toBeLessThan(s.assist!.day);
+    expect(span.end).toBeGreaterThan(s.catalog!.periapsisDay + 190);
   });
 });

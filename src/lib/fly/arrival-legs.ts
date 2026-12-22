@@ -12,7 +12,7 @@ import { DESTINATIONS, type PlanDestinationId } from '$lib/physics/transfer/lamb
 import { CLOSE_WINDOW_S } from '$lib/orbital/arrival-director';
 import { ENTRY_RADIUS_KM } from '$lib/physics/transfer/capture';
 import { R_BODY_M } from '$lib/physics/descent/descent-physics-constants';
-import { rendezvousInput, type ArrivalSpec } from './arrival-spec';
+import { ASSIST_LEG_SHARE, rendezvousInput, type ArrivalSpec } from './arrival-spec';
 import type { DescentBody } from '$lib/physics/descent/descent-physics';
 
 export interface ArrivalLeg {
@@ -44,6 +44,27 @@ export function arrivalLegs(spec: ArrivalSpec): ArrivalLeg[] {
     share: spec.moon ? HOST_LEG_SHARE : 1,
     startS: 0,
   };
+  if (spec.assist) {
+    // A moon's pass inside the arrival (decision 17, Galileo at Io): one frame, two conics, the
+    // first ending at the moon's orbit where the pass hands over.
+    const second = arrivalPath(spec.assist.input);
+    host.share = ASSIST_LEG_SHARE;
+    host.meets = {
+      id: spec.assist.moon as PlanDestinationId,
+      orbitRadiusKm: spec.assist.input.soiKm,
+    };
+    return [
+      host,
+      {
+        body: spec.body,
+        radiusKm: spec.radiusKm,
+        path: second,
+        clock: arrivalClock(second, CLOSE_WINDOW_S),
+        share: 1 - ASSIST_LEG_SHARE,
+        startS: first.tEnd - first.tStart,
+      },
+    ];
+  }
   if (!spec.moon) return [host];
   const moon = MOONS.find((x) => x.id === spec.moon!.id)!;
   const { depDay, tofDays } = spec.moon;

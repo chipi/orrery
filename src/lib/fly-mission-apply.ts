@@ -405,10 +405,14 @@ const FLY_TARGET: Record<string, DestinationId> = {
  *  (~0.03 AU at Saturn) a measured pass is kept where it was flown. */
 const SNAP_MAX_AU = 0.03;
 
-// Galileo's probe entered Jupiter before JOI, and Io's pass shaped its arrival: 6e part 3c.
-const INSERTION_WITH_LANDER = new Set(['galileo']);
-/** A probe an orbiter released before its insertion, whose descent act follows the arrival act. */
-const RELEASED_AT_ARRIVAL: Readonly<Record<string, string>> = { 'mars-express': 'Beagle 2' };
+/** A probe an orbiter released before its insertion, whose descent act follows the arrival act.
+ *  Galileo's entered Jupiter before JOI (decision 17). Spacecraft names, the same in every
+ *  language. */
+const RELEASED_AT_ARRIVAL: Readonly<Record<string, { name: string; enteredBeforeBurn?: boolean }>> =
+  {
+    'mars-express': { name: 'Beagle 2' },
+    galileo: { name: 'Galileo Probe', enteredBeforeBurn: true },
+  };
 
 const FLY_PATH_TO_LAST_FLYBY = new Set([
   'cassini',
@@ -734,14 +738,13 @@ export function computeMissionApply(
   // A catalog orbiter flies the arrival act from Horizons' conics (6e); a film that flies on after
   // its first orbit gets it mid-film (decision 16); a probe released before arrival (Beagle 2)
   // descends after it.
-  const arrival =
-    !isReturnTrip && !INSERTION_WITH_LANDER.has(m.id)
-      ? catalogArrivalSpec(
-          m.id,
-          m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined,
-          RELEASED_AT_ARRIVAL[m.id],
-        )
-      : null;
+  const arrival = !isReturnTrip
+    ? catalogArrivalSpec(
+        m.id,
+        m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined,
+        RELEASED_AT_ARRIVAL[m.id],
+      )
+    : null;
   return {
     timeline,
     isFreeReturn: false,

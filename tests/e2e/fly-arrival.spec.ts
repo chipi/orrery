@@ -244,3 +244,38 @@ test("Mars Express: the orbiter's arrival act, then Beagle 2's descent (6e)", as
   await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 20_000 });
   await expect(page.locator('.descent .act-dossier')).toContainText('Mars');
 });
+
+test("Galileo: to Io, Io's pass, JOI as flown, then the probe's descent (6e, decision 17)", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.goto('/fly?mission=galileo&debug=1');
+  const band = page.locator('[data-testid="arrival-band"]');
+  await expect(band).toBeVisible({ timeout: 30_000 });
+  const b = (await band.boundingBox())!;
+  const bar = (await page.locator('input.scrub').boundingBox())!;
+  // Scrub into the band's start (on a phone its pips crowd the band: a tap lands on one).
+  const u = (b.x - bar.x) / bar.width + 0.01;
+  await page.locator('input.scrub').evaluate((el, v) => {
+    const input = el as HTMLInputElement;
+    input.value = String(v);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, u);
+  await expect(page.locator('[data-testid="arrival-scene"]')).toBeAttached({ timeout: 20_000 });
+  await page.waitForFunction(
+    () => typeof (window as unknown as { __flyArrivalU?: unknown }).__flyArrivalU === 'function',
+  );
+  await seek(page, 0.3);
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('892 km');
+  const dossier = page.locator('.fly-act .act-dossier');
+  await expect(dossier).toContainText('4.65 km/s');
+  await expect(dossier).toContainText('0.64 km/s');
+  await seek(page, 0.97);
+  await expect(page.locator('[data-testid="fly-beat-caption"]')).toContainText('Galileo Probe');
+  await page
+    .getByRole('button', { name: /^Play$/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-testid="descent-scene"]')).toBeAttached({ timeout: 20_000 });
+  await expect(page.locator('.descent .act-dossier')).toContainText('Jupiter');
+});

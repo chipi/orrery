@@ -74,3 +74,16 @@ export function fitArrivalConics(rows: ElementsRow[], mu: number, soiKm: number)
     orbit: { jd: o.jd, rpKm: o.qr, raKm: o.ad, periodS: o.pr, incDeg: o.inc },
   };
 }
+
+/** The hyperbola after a moon's pass that reshaped it (Galileo past Io, four hours before JOI):
+ *  read an hour after the pass, still before periapsis. */
+export function hyperbolaAfter(
+  rows: ElementsRow[],
+  mu: number,
+  passJd: number,
+  periapsisJd: number,
+): { jd: number; vInfKms: number; rpKm: number } {
+  const r = rows.find((x) => x.jd >= passJd + 1 / 24 && x.jd < periapsisJd && x.ec > 1);
+  if (!r) throw new Error('no hyperbola between the pass and periapsis');
+  return { jd: r.jd, vInfKms: Math.sqrt(-mu / r.a), rpKm: r.qr };
+}

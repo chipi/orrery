@@ -214,8 +214,7 @@
   import * as m from '$lib/paraglide/messages';
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
-  import { arrivalPath, arrivalUAt } from '$lib/physics/transfer/arrival-path';
-  import { poweredDescentStartMs } from '$lib/fly/arrival-spec';
+  import { arrivalActDays, arrivalUAtDay, poweredDescentStartMs } from '$lib/fly/arrival-spec';
   import Chip from '$lib/components/Chip.svelte';
   import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
@@ -1108,7 +1107,12 @@
       // A probe inside a film that runs on (Galileo's into Jupiter, Huygens onto Titan): the cruise
       // resumes past the landing, the way a lunar film resumes after its way home.
       wayHomeDone = true;
-      simDay = landed + 0.001;
+      // A probe released at the insertion (Galileo's) lands inside the arrival act's span: the
+      // cruise resumes where the act ends, not back into it.
+      simDay =
+        arrivalFliesOn && arrivalSpan && landed < arrivalSpan.end
+          ? arrivalSpan.end
+          : landed + 0.001;
       camSnapUntil = performance.now() + 300;
       dispatchPhase({ type: 'returnComplete' });
       isPlaying = true;
@@ -1306,12 +1310,9 @@
   let arcTimeline: MissionTimeline = $state({ ...INITIAL_TIMELINE });
   // The act starts where the craft crosses the destination's sphere of influence; its periapsis is
   // the cruise's arrival day (RFC-044 step 6).
-  const arrivalSpan = $derived.by(() => {
-    if (!mission.arrival) return null;
-    const p = arrivalPath(mission.arrival.input);
-    const start = (mission.arrival.catalog?.periapsisDay ?? arcTimeline.arr_day) + p.tStart / 86400;
-    return { start, end: start + (p.tEnd - p.tStart) / 86400 };
-  });
+  const arrivalSpan = $derived(
+    mission.arrival ? arrivalActDays(mission.arrival, arcTimeline.arr_day) : null,
+  );
   const arrivalStartDay = $derived(arrivalSpan?.start ?? null);
   // A catalog film that flies on after its first orbit (Juno, Cassini): the act sits mid-film
   // (decision 16) and the cruise resumes where it ends.
@@ -2689,10 +2690,11 @@
     // An event the arrival act plays (JOI) opens the act at that moment of its own clock.
     const day = arcTimeline.dep_day + metDays;
     if (mission.arrival && arrivalSpan && day >= arrivalSpan.start && day < arrivalSpan.end) {
-      const p = arrivalPath(mission.arrival.input);
-      const peri = mission.arrival.catalog?.periapsisDay ?? arcTimeline.arr_day;
       isPlaying = false;
-      applyScrubTarget({ phase: 'arrival', arrivalU: arrivalUAt(p, (day - peri) * 86_400) });
+      applyScrubTarget({
+        phase: 'arrival',
+        arrivalU: arrivalUAtDay(mission.arrival, day, arcTimeline.arr_day),
+      });
       return;
     }
     // A seek lands on the note, so the film never passes it: a click on a note shows its caption.

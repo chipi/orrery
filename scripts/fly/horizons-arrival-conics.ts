@@ -20,7 +20,7 @@ import {
   sphereOfInfluenceKm,
   type ArrivalPlanet,
 } from '../../src/lib/physics/transfer/planet-constants';
-import { fitArrivalConics, parseElements } from './arrival-conics.lib';
+import { fitArrivalConics, hyperbolaAfter, parseElements } from './arrival-conics.lib';
 
 const OUT = 'static/data/fly-arrivals.json';
 const RAW = 'scripts/data/horizons/raw/arrival';
@@ -28,6 +28,13 @@ const WINDOW_DAYS = 4;
 
 /** Mission id → Horizons target, the planet it inserts at, and the insertion day (the mission's
  *  arrival_date; the window covers a day's slack). */
+/** A moon's pass inside the arrival that reshaped the hyperbola: Galileo flew 892 km over Io at
+ *  17:45:58 UT on 1995-12-07, four hours before JOI, and lost nearly 200 m/s to it (PDS, Galileo
+ *  mission description, GOMW_5002). */
+const ASSISTS: Record<string, { moon: string; utc: string; altKm: number }> = {
+  galileo: { moon: 'io', utc: '1995-12-07T17:45:58Z', altKm: 892 },
+};
+
 const ARRIVALS: { id: string; target: string; body: ArrivalPlanet; center: string; day: string }[] =
   [
     { id: 'messenger', target: '-236', body: 'mercury', center: '199', day: '2011-03-18' },
@@ -66,6 +73,7 @@ const shift = (day: string, d: number) =>
 const isoOfJd = (jd: number) =>
   new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 16) + 'Z';
 const sig = (x: number, n: number) => Number(x.toPrecision(n));
+const jdOfIso = (iso: string) => Date.parse(iso) / 86_400_000 + 2440587.5;
 
 const refresh = process.argv.includes('--refresh');
 mkdirSync(RAW, { recursive: true });
@@ -85,7 +93,12 @@ for (const a of ARRIVALS) {
   }
   const source = /Target body name: .*?\{source: ([^}]+)\}/.exec(text)?.[1] ?? '';
   const predicted = /Trajectory thereafter is predicted|pre-launch predictions/.test(text);
-  const c = fitArrivalConics(parseElements(text), GM_KM3_S2[a.body], sphereOfInfluenceKm(a.body));
+  const rows = parseElements(text);
+  const c = fitArrivalConics(rows, GM_KM3_S2[a.body], sphereOfInfluenceKm(a.body));
+  const pass = ASSISTS[a.id];
+  const after = pass
+    ? hyperbolaAfter(rows, GM_KM3_S2[a.body], jdOfIso(pass.utc), c.periapsisJd)
+    : null;
   arrivals[a.id] = {
     body: a.body,
     horizons: a.target,
@@ -94,12 +107,29 @@ for (const a of ARRIVALS) {
     periapsisUtc: isoOfJd(c.periapsisJd),
     vInfKms: sig(c.hyperbola.vInfKms, 5),
     hyperbolaUtc: isoOfJd(c.hyperbola.jd),
+    hyperbolaRpKm: sig(c.hyperbola.rpKm, 6),
     rpKm: sig(c.orbit.rpKm, 6),
     raKm: sig(c.orbit.raKm, 6),
     periodS: sig(c.orbit.periodS, 6),
     incDeg: sig(c.orbit.incDeg, 4),
     orbitUtc: isoOfJd(c.orbit.jd),
+    ...(pass && after
+      ? {
+          assist: {
+            moon: pass.moon,
+            utc: pass.utc,
+            altKm: pass.altKm,
+            vInfKms: sig(after.vInfKms, 5),
+            rpKm: sig(after.rpKm, 6),
+            hyperbolaUtc: isoOfJd(after.jd),
+          },
+        }
+      : {}),
   };
+  if (after)
+    console.log(
+      `${a.id.padEnd(15)} after ${pass!.moon}: v∞ ${after.vInfKms.toFixed(3)} km/s  rp ${after.rpKm.toFixed(0)} km`,
+    );
   console.log(
     `${a.id.padEnd(15)} v∞ ${c.hyperbola.vInfKms.toFixed(3)} km/s  rp ${c.orbit.rpKm.toFixed(0)} (hyperbola ${c.hyperbola.rpKm.toFixed(0)}) km  ra ${c.orbit.raKm.toFixed(0)} km  P ${(c.orbit.periodS / 3600).toFixed(2)} h  i ${c.orbit.incDeg.toFixed(1)}°  peri ${isoOfJd(c.periapsisJd)}${predicted ? '  (predicted)' : ''}`,
   );

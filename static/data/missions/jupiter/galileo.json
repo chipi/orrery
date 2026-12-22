@@ -775,6 +775,10 @@
         ]
       ]
     },
+    "arrival": {
+      "orbit_insertion_dv_km_s": 0.643,
+      "source": "NASA PDS, Galileo mission description (GOMW_5002): JOI 643 m/s, after Io's pass took nearly 200 m/s"
+    },
     "launch": {
       "vehicle_stage": "Inertial Upper Stage (IUS)",
       "departure": "kick-stage"

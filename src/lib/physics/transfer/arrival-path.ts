@@ -25,6 +25,9 @@ export interface ArrivalInput {
   rp?: number;
   /** capture: the first orbit's apoapsis radius (km). */
   ra?: number;
+  /** meet: end on the way in at this radius instead of at periapsis (Galileo at Io's orbit, where
+   *  Io's pass reshaped its hyperbola before JOI). */
+  endRadiusKm?: number;
   /** entry: the entry interface's radius (km) and the flight-path angle below the horizon there
    *  (degrees, positive), the reference lander's flown angle. */
   entryRadiusKm?: number;
@@ -164,7 +167,7 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
       kind,
       mu,
       tStart,
-      tEnd: 0,
+      tEnd: input.endRadiusKm ? -hyperbolaTimeToRadius(mu, a, e, input.endRadiusKm) : 0,
       rp,
       eccentricity: e,
       vPeriIn,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitArrivalConics, type ElementsRow } from './arrival-conics.lib';
+import { fitArrivalConics, hyperbolaAfter, type ElementsRow } from './arrival-conics.lib';
 
 const MU_MARS = 42_828.3736207;
 /** A capture's rows, an hour apart: a hyperbola (v∞ 2.5 km/s, rp 3,800 km) until the burn at hour
@@ -52,5 +52,14 @@ describe('fitArrivalConics (RFC-044 step 6e, decision 13)', () => {
 
   it('refuses a window without the capture', () => {
     expect(() => fitArrivalConics(rows().slice(60), MU_MARS, 577_000)).toThrow(/capture/);
+  });
+});
+
+describe('hyperbolaAfter (a moon pass before the burn: Galileo at Io)', () => {
+  it('reads the reshaped hyperbola an hour after the pass, before periapsis', () => {
+    const r = rows();
+    for (let h = 30; h < 48; h++) r[h] = { ...r[h], a: -MU_MARS / 2 ** 2 };
+    const h = hyperbolaAfter(r, MU_MARS, 2457000 + 29 / 24, 2457000 + 48 / 24);
+    expect(h.vInfKms).toBeCloseTo(2, 6);
   });
 });

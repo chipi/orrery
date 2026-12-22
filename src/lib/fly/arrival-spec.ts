@@ -19,7 +19,7 @@ import {
   sphereOfInfluenceKm,
   type ArrivalPlanet,
 } from '$lib/physics/transfer/planet-constants';
-import { arrivalPath, type ArrivalInput } from '$lib/physics/transfer/arrival-path';
+import { arrivalPath, arrivalUAt, type ArrivalInput } from '$lib/physics/transfer/arrival-path';
 import * as m from '$lib/paraglide/messages';
 import { destinationLabel } from '$lib/destination-label';
 import type { MissionEvent } from '$types/mission';
@@ -50,7 +50,11 @@ export interface ArrivalSpec {
   catalog?: { periapsisDay: number; flownDvKms?: number; predicted?: boolean };
   /** A probe the orbiter carried and released before arrival (Mars Express' Beagle 2): its own
    *  descent act follows this one. A spacecraft name, the same in every language. */
-  releases?: { name: string };
+  releases?: { name: string; enteredBeforeBurn?: boolean };
+  /** A moon's pass inside the arrival that reshaped the hyperbola (decision 17: Galileo at Io). The
+   *  act's first leg (`input`) ends at the moon's orbit; this second leg leaves it on the new
+   *  hyperbola into the burn. `day`: the pass's sim day. */
+  assist?: { moon: string; day: number; altKm: number; input: ArrivalInput };
 }
 
 export interface ReferenceLander {
@@ -363,4 +367,39 @@ export function planArrivalEvents(spec: ArrivalSpec, tofDays: number): MissionEv
       type: 'nominal',
     },
   ];
+}
+
+/** The first leg's share of an act with a moon pass (Galileo: approach to Io, then Io to JOI). */
+export const ASSIST_LEG_SHARE = 0.4;
+
+/** The sim days the act spans, from the sphere of influence to the end of its first orbit (or its
+ *  end): one conic's periapsis on Horizons' time or the flight's arrival day; with a moon pass, the
+ *  pass joins the two legs. */
+export function arrivalActDays(spec: ArrivalSpec, arrDay: number): { start: number; end: number } {
+  const p = arrivalPath(spec.input);
+  if (spec.assist) {
+    const p2 = arrivalPath(spec.assist.input);
+    return {
+      start: spec.assist.day - (p.tEnd - p.tStart) / 86400,
+      end: spec.assist.day + (p2.tEnd - p2.tStart) / 86400,
+    };
+  }
+  const peri = spec.catalog?.periapsisDay ?? arrDay;
+  return { start: peri + p.tStart / 86400, end: peri + p.tEnd / 86400 };
+}
+
+/** The act's playback fraction at a sim day inside it: a wall event the act plays (JOI) opens it
+ *  there. */
+export function arrivalUAtDay(spec: ArrivalSpec, day: number, arrDay: number): number {
+  const p = arrivalPath(spec.input);
+  if (spec.assist) {
+    if (day < spec.assist.day)
+      return ASSIST_LEG_SHARE * arrivalUAt(p, p.tEnd - (spec.assist.day - day) * 86400);
+    const p2 = arrivalPath(spec.assist.input);
+    return (
+      ASSIST_LEG_SHARE +
+      (1 - ASSIST_LEG_SHARE) * arrivalUAt(p2, p2.tStart + (day - spec.assist.day) * 86400)
+    );
+  }
+  return arrivalUAt(p, (day - (spec.catalog?.periapsisDay ?? arrDay)) * 86400);
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   STREAM_ORIGIN,
+  resolveDataOrigin,
   resolveAssetOrigin,
   resolveStreamedUrl,
   resolveLocaleBundleOrigin,
@@ -80,5 +81,15 @@ describe('bound public API (browser build, __MOBILE__ === false)', () => {
     expect(streamedUrl('/images/x.jpg')).toBe('/images/x.jpg');
     expect(localeBundleOrigin('de')).toBe('');
     expect(localeBundleOrigin('en-US')).toBe('');
+  });
+});
+
+describe('resolveDataOrigin (RFC-045 loop grids)', () => {
+  it('streams a loop grid on the device, keeps every other data file local', () => {
+    expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '')).toBe(STREAM_ORIGIN);
+    expect(resolveDataOrigin('porkchop/earth-to-venus.json', true, '')).toBe('');
+    expect(resolveDataOrigin('rockets.json', true, '/b')).toBe('/b');
+    expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', false, '/b')).toBe('/b');
+    expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '', true)).toBe('');
   });
 });

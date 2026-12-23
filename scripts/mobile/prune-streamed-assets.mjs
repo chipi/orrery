@@ -18,6 +18,9 @@
  *                                    assetUrl() like /images
  *   - build/data/{tech-bom,fleet-image-sources,image-approved,image-phashes,
  *     hero-concept-baseline,entity-thumbs}.json  build-time-only data (~1.5 MB)
+ *   - build/data/porkchop/earth-to-<dest>-<1l|1h|2l|2h>.json  /plan's 16 loop-transfer
+ *                                    grids (~3.4 MB, RFC-045): fetched only when a reader
+ *                                    picks loops, streamed via dataOrigin() (asset-url.ts)
  *   - build/diagrams/**\/*-<w>.webp   diagram width rungs; on-device srcsetFor
  *                                    skips /diagrams and uses the base file
  *   - build/data/i18n/<non-en>*.json 13 non-default locale bundles + their chunks
@@ -166,6 +169,14 @@ async function targets() {
     const p = path.join(BUILD, 'data', file);
     if (existsSync(p)) list.push(p);
   }
+
+  // /plan's loop-transfer grids (RFC-045, ~3.4 MB): fetched only when a reader picks loops, so
+  // on-device they stream from STREAM_ORIGIN (dataOrigin, asset-url.ts) like the imagery; the
+  // single-revolution grids stay, so /plan works offline without loops (operator, 2026-12-23).
+  const porkchop = path.join(BUILD, 'data', 'porkchop');
+  if (existsSync(porkchop))
+    for (const f of await readdir(porkchop))
+      if (/^earth-to-[a-z]+-[12][lh]\.json$/.test(f)) list.push(path.join(porkchop, f));
 
   // Entity pages (0.9.8 SEO: /missions, /fleet, /<body>/<site>, /explore, /explore/stars/<id>,
   // /explore/black-holes/<id>, /explore/deep-sky/<id>, /explore/galaxies/<id>, /explore/structures/<id>,

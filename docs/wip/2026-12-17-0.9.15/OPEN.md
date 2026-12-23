@@ -103,6 +103,10 @@ reviewer and the advisor (2026-12-23); their fixes are in: the reference family 
 and URL writer, the kernel property test, the Magellan sources and wording, /credits. Watch: Magellan's
 C3 and arrival v∞ are unpublished; NASA's 1990 guide's speeds near Venus are not v∞.
 
+Mobile: mobile-e2e's size gate was red from the checkpoint fb0fe2dc299 (91.4 MB of 90; missed at the
+time) and at 52615dd4662 (94.7 MB). Fixed 2026-12-23 (operator: "Stream loops + 92 MB"): the 16 loop
+grids stream on the device, the budget is 92 MB for RFC-044's per-type grids. Watch the headroom.
+
 ## Waiting on the operator
 
 - Done 2026-12-20: `LAUNCHES_BOT_TOKEN` renewed by the operator (secret dated

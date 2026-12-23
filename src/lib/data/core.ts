@@ -9,9 +9,8 @@
  * GitHub Pages) URLs are prefixed automatically via $app/paths.
  */
 
-import { base } from '$app/paths';
 import { locales } from '$lib/paraglide/runtime';
-import { localeBundleOrigin } from '../asset-url';
+import { dataOrigin, localeBundleOrigin } from '../asset-url';
 import { i18nChunkFile, i18nChunkOf } from './i18n-chunks.js';
 
 export type FetchLike = typeof fetch;
@@ -159,7 +158,7 @@ export async function get<T>(path: string, fetchFn: FetchLike = fetch): Promise<
     return bundle[key] as T;
   }
 
-  const url = `${base}/data/${path}`;
+  const url = `${dataOrigin(path)}/data/${path}`;
   if (cache.has(url)) return cache.get(url) as T;
   const data = await fetchJsonWithRetry<T>(url, fetchFn);
   cache.set(url, data);

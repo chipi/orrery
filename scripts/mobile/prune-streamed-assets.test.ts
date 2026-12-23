@@ -78,6 +78,17 @@ describe('prune-streamed-assets (MOBILE=1)', () => {
     expect(existsSync(path.join(b, 'data/entity-thumbs.json'))).toBe(false);
     expect(existsSync(path.join(b, 'data/credit-thumbs.json'))).toBe(true); // /credits fetches it
   });
+
+  it("streams /plan's loop-transfer grids, keeps the single-revolution ones (RFC-045)", () => {
+    const b = seed(dir);
+    mkdirSync(path.join(b, 'data/porkchop'), { recursive: true });
+    for (const f of ['earth-to-venus.json', 'earth-to-venus-1l.json', 'earth-to-mars-2h.json'])
+      writeFileSync(path.join(b, 'data/porkchop', f), '{}');
+    run(dir, true);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-venus.json'))).toBe(true);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-venus-1l.json'))).toBe(false);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-mars-2h.json'))).toBe(false);
+  });
 });
 
 describe('prune-streamed-assets (MOBILE=1) star pages', () => {

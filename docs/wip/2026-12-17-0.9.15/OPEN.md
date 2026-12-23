@@ -8,8 +8,8 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
 - #672: 3D Lambert porkchops (RFC-043): done, RFC-043 closed 2026-12-20 by ADR-108 (steps 0–7).
   Its follow-ups: the per-destination colour scale and the axes that hold the optimum
   (`13b3fccecfe`, Pluto's 180° line `c3bdb0db443`) and #681, the moon leg in 3D (`4964ea75ba4`),
-  are done. #680 (multi-rev) and #682 (Earth→Moon in 3D) are next, each its own design round
-  (operator, 2026-12-20).
+  are done. #680 (multi-rev) is done: built in RFC-045 steps 1–5 and closed 2026-12-23 by ADR-110.
+  #682 (Earth→Moon in 3D) is next, its own design round (operator, 2026-12-20).
 - The audio episodes' porkchop errors (#672 copy sweep): not doing (operator, 2026-12-20).
 - Fixed on the branch (also on prod): after `/plan?dest=saturn`, choosing Mars in the select
   snapped back to Saturn.
@@ -93,6 +93,13 @@ Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22)
   locales); 6,065 kg is in no NASA source (science review). Its C3 of 41.7 km²/s² has no source
   found: Spaceflight Now's 45,648 km/h at injection gives about 41 if burnout was ~300 km up
   (derived, not quoted).
+
+## RFC-045 (#680, loop transfers): done
+
+Closed 2026-12-23 by ADR-110 (steps 1–6). Kernel `revs` / `branch`; 16 baked family grids; /plan LOOPS
+and `loops` / `branch`; /fly flies the looped arc; the Lab card and MCP tool take the inputs; Magellan
+is the flown reference. Not yet run: the full e2e of the loop specs for steps 4 and 5 on all three
+projects (plan-loops.spec ran on the build for step 3 only), and the science review of the new copy.
 
 ## Waiting on the operator
 

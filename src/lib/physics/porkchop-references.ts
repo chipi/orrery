@@ -9,6 +9,7 @@
 import { REFERENCE_CASES, type RefSourceId } from './reference-cases';
 import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
 import { vInfPair } from './transfer/lambert-grid';
+import { NO_LOOPS, type LoopBranch } from './transfer/loops';
 import { DESTINATIONS, type DestinationId } from './transfer/lambert-grid.constants';
 
 export interface PorkchopReference {
@@ -19,13 +20,20 @@ export interface PorkchopReference {
   window: string;
   /** What the source minimised for this row; absent for a flown mission. */
   optimizes?: 'c3' | 'vinf-arr';
-  /** Type I (transfer angle under 180°) or II (over), as the source labels it. */
-  transferType?: 'I' | 'II';
+  /** Type I (transfer angle under 180°) or II (over); III and IV the same after one full loop round
+   *  the Sun (RFC-045), as the source labels it. */
+  transferType?: 'I' | 'II' | 'III' | 'IV';
+  /** A loop transfer (RFC-045): full loops round the Sun before the arrival, and which of the two
+   *  orbits Orrery solves at its dates. */
+  loops?: 1 | 2;
+  branch?: LoopBranch;
+  /** Times round the Sun as the source gives them (Magellan: one and a half). */
+  publishedLoops?: number;
   /** Launch and arrival, ISO dates (UTC). */
   dep: string;
   arr: string;
-  /** Launch energy, km²/s². */
-  c3: number;
+  /** Launch energy, km²/s²; absent where the source publishes none (Magellan). */
+  c3?: number;
   vInfDepKms?: number;
   vInfArrKms?: number;
   /** Where in the source: table and page, or the API query and orbit solution. */
@@ -179,6 +187,23 @@ const flown: PorkchopReference[] = [
     dateSource: 'R40',
     note: 'The booklet gives no date for its C3; taken as the first launch day, 5 May 2018.',
   },
+  {
+    destination: 'venus',
+    source: 'R44',
+    kind: 'flown',
+    mission: 'Magellan',
+    window: '1989',
+    transferType: 'IV',
+    loops: 1,
+    branch: 'lower',
+    publishedLoops: 1.5,
+    dep: '1989-05-04',
+    arr: '1990-08-10',
+    where:
+      'mission catalog: launched 4 May 1989, "placed into a Type IV transfer orbit to Venus", cruise to 10 August 1990; DESCANSO ch. 5: "one-and-a-half times around the Sun"',
+    dateSource: 'R45',
+    note: 'Neither source gives its launch energy or arrival speed: Orrery solves them at its dates, on the lower of the two 1-loop orbits (the higher needs C3 above 300).',
+  },
 ];
 
 // Bennu 2027, lowest arrival v∞: JPL's v∞ 5.67 / 6.15 km/s; a prograde single-revolution transfer
@@ -241,6 +266,8 @@ export interface ReferenceComparison {
   onChart: boolean;
   /** Empty when the row is excluded (`ref.excluded`) or the kernel finds no transfer. */
   compared: Compared[];
+  /** The kernel's values the source publishes none of (Magellan's C3 and arrival v∞). */
+  oursOnly: { quantity: ComparedQuantity; ours: number }[];
 }
 
 const gridDay = (iso: string) =>
@@ -277,7 +304,8 @@ export function compareReferences(
     }
     const depDay = gridDay(ref.dep);
     const tofDays = gridDay(ref.arr) - depDay;
-    const v = ref.excluded ? null : vInfPair(depDay, depDay + tofDays, body);
+    const family = ref.loops ? { loops: ref.loops, branch: ref.branch ?? 'lower' } : NO_LOOPS;
+    const v = ref.excluded ? null : vInfPair(depDay, depDay + tofDays, body, family);
     const ours = v && { c3: v.dep * v.dep, 'vinf-dep': v.dep, 'vinf-arr': v.arr };
     const compared: Compared[] = [];
     if (ours)
@@ -291,9 +319,14 @@ export function compareReferences(
           deltaPct: (ours[quantity] / t - 1) * 100,
         });
       }
+    const oursOnly =
+      ours && ref.c3 === undefined
+        ? (['c3', 'vinf-arr'] as const).map((quantity) => ({ quantity, ours: ours[quantity] }))
+        : [];
     merged.set(key, {
       key,
       ref,
+      oursOnly,
       optimizes: ref.optimizes ? [ref.optimizes] : [],
       depDay,
       tofDays,

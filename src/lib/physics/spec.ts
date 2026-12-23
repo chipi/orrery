@@ -138,7 +138,7 @@ export interface ResultReference {
   /** The launch window as the source names it; the mission for a flown row. */
   window: string;
   mission?: string;
-  transferType?: 'I' | 'II';
+  transferType?: 'I' | 'II' | 'III' | 'IV';
   /** What the source minimised (empty for a flown mission). */
   optimizes: ('c3' | 'vinf-arr')[];
   /** Launch and arrival, ISO dates, and the same as grid days (from 2026-01-01). */

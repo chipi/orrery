@@ -3,7 +3,10 @@ import type { PlanReference } from './references';
 
 /** A reference row's name: "2026 · Type II · lowest C3", or the mission for a flown row. */
 export function referenceRowLabel(r: PlanReference): string {
-  if (r.ref.kind === 'flown') return r.ref.mission ?? '';
+  if (r.ref.kind === 'flown')
+    return r.ref.loops && r.ref.transferType
+      ? m.plan_refs_mission_type({ mission: r.ref.mission ?? '', type: r.ref.transferType })
+      : (r.ref.mission ?? '');
   const base = r.ref.transferType
     ? m.plan_refs_row_label({ window: r.ref.window, type: r.ref.transferType })
     : r.ref.window;
@@ -20,6 +23,10 @@ export function referenceRowLabel(r: PlanReference): string {
  *  exact-dates banner. */
 export function referenceTitle(r: PlanReference): string {
   const src =
-    r.ref.kind === 'published-optimum' ? 'NASA' : r.ref.kind === 'tool-optimum' ? 'JPL' : 'ULA';
+    r.ref.kind === 'published-optimum'
+      ? 'NASA'
+      : r.ref.kind === 'tool-optimum' || r.ref.loops
+        ? 'JPL'
+        : 'ULA';
   return `${src} · ${referenceRowLabel(r)}`;
 }

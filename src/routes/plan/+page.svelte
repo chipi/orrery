@@ -71,9 +71,19 @@
     c3Field,
     chartBody,
     chartTypeBoundary,
+    gridFamily,
     needsHorizons,
   } from '$lib/plan/chart';
   import { PLOT_MARGIN } from '$lib/plan/plot-margin';
+  import { familyLabel, typeLabels } from '$lib/plan/loop-label';
+  import {
+    LOOP_FAMILIES,
+    NO_LOOPS,
+    familyKey,
+    hasLoops,
+    parseFamily,
+    type LoopFamily,
+  } from '$lib/physics/transfer/loops';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { getLocale } from '$lib/paraglide/runtime';
   import type { LocaleCode } from '$lib/locale';
@@ -122,6 +132,10 @@
   const loadFailed = $derived(isError(gridRD));
   let destinationId = $state<PlanDestinationId>('mars');
   let missionType = $state<MissionType>('ORBIT');
+  /** The loop family picked (RFC-045): no loops by default, only the loop destinations offer one. */
+  let family = $state.raw<LoopFamily>(NO_LOOPS);
+  /** The family of the grid on screen: every number on the page is computed for it. */
+  const gFamily = $derived(activeGrid ? gridFamily(activeGrid) : NO_LOOPS);
   let loadId = 0;
 
   // Analytics: what people configure on /plan (destination + mission type).
@@ -153,6 +167,7 @@
     handbook: 'NASA Glenn',
     tool: 'JPL Small-Body Mission Design',
     flown: 'ULA',
+    loop: 'NASA PDS · JPL',
   };
   /** Pluto and the small bodies need the Horizons orbits before anything is computed for them. */
   let horizonsReady = $state(false);
@@ -395,6 +410,12 @@
       missionType = DEFAULT_TYPE;
     }
     coerceMissionType();
+    // Only a different family is assigned: this effect re-runs whenever the grid starts loading (it
+    // reads the mission types), and a new object here would start the load again, for ever.
+    const urlFamily = hasLoops(destinationId)
+      ? parseFamily(url.searchParams.get('loops'), url.searchParams.get('branch'))
+      : NO_LOOPS;
+    if (urlFamily.loops !== family.loops || urlFamily.branch !== family.branch) family = urlFamily;
     // Deep-link: ?dep=<dep_days_from_grid_epoch>&tof=<transit_days>.
     // Both must be present and finite numbers; otherwise no
     // pre-selection. The grid is async — store the request and let
@@ -459,6 +480,17 @@
       if (['orbit', 'landing', 'flyby'].includes(urlType)) params.set('type', urlType);
     } else if (missionType !== DEFAULT_TYPE) {
       params.set('type', missionType.toLowerCase());
+    }
+    if (!urlApplied) {
+      // The first push runs before the URL is read: keep the loops it brings, as ?type above.
+      const urlLoops = page.url.searchParams.get('loops');
+      if (urlLoops === '1' || urlLoops === '2') {
+        params.set('loops', urlLoops);
+        if (page.url.searchParams.get('branch') === 'higher') params.set('branch', 'higher');
+      }
+    } else if (family.loops > 0) {
+      params.set('loops', String(family.loops));
+      if (family.branch === 'higher') params.set('branch', 'higher');
     }
     // The rocket the user picked stays in the URL, so a reload or a shared link keeps it.
     // Before the rocket list has loaded, an incoming ?rocket= is carried through unchanged.
@@ -571,9 +603,16 @@
   function setDestination(value: PlanDestinationId) {
     destinationId = value;
     missionType = DEFAULT_TYPE;
+    if (!hasLoops(value)) family = NO_LOOPS;
     // Different destination = different ∆v regime; let the auto-suggester
     // pick a fitting rocket again instead of holding onto the prior pick.
     userPickedRocket = false;
+    pushFiltersToUrl();
+  }
+
+  /** A loop family (RFC-045): its grid loads in place of the single-revolution one. */
+  function setFamily(f: LoopFamily) {
+    family = f;
     pushFiltersToUrl();
   }
 
@@ -588,7 +627,7 @@
   // Each destination's grid is committed at static/data/porkchop/.
   // Race-guarded by monotonic loadId — if the user switches destination
   // while a load is in flight, the older promise resolves into a no-op.
-  async function loadGrid(id: PlanDestinationId) {
+  async function loadGrid(id: PlanDestinationId, fam: LoopFamily = NO_LOOPS) {
     const myId = ++loadId;
     progress = 0;
     gridRD = loading();
@@ -597,7 +636,7 @@
     exact = null;
     pickedKey = null;
     const [result] = await Promise.all([
-      getPorkchopGrid(id),
+      getPorkchopGrid(id, fam),
       needsHorizons(id)
         ? ensureHorizonsOrbits().then(
             () => (horizonsReady = true),
@@ -607,7 +646,7 @@
     ]);
     if (myId !== loadId) return; // superseded by a newer load
     if (!result) {
-      gridRD = rdError(new Error(`porkchop grid for '${id}' not found`));
+      gridRD = rdError(new Error(`porkchop grid for '${id}' ${familyKey(fam)} not found`));
       return;
     }
     gridRD = success(result);
@@ -748,8 +787,9 @@
       ctx.textAlign = 'left';
       ctx.fillText(text, left + 6, top + h / 2 + 0.5);
     };
-    chip(m.plan_type_ii(), x - 6, y - 6, true);
-    chip(m.plan_type_i(), x + 6, y + 6, false);
+    const [under, over] = typeLabels(gFamily.loops);
+    chip(over, x - 6, y - 6, true);
+    chip(under, x + 6, y + 6, false);
   }
 
   /** A reference marker: a diamond for a published optimum, a triangle for a tool's, gold for flown. */
@@ -928,7 +968,18 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     const titleDest = { dest: destinationLabel(destinationId).toUpperCase() };
-    ctx.fillText(c3 ? m.plan_plot_title_c3(titleDest) : m.plan_plot_title(titleDest), ML, 6);
+    const loopsTitle = { ...titleDest, family: familyLabel(gFamily).toUpperCase() };
+    ctx.fillText(
+      gFamily.loops > 0
+        ? c3
+          ? m.plan_plot_title_loops_c3(loopsTitle)
+          : m.plan_plot_title_loops(loopsTitle)
+        : c3
+          ? m.plan_plot_title_c3(titleDest)
+          : m.plan_plot_title(titleDest),
+      ML,
+      6,
+    );
   }
 
   // ─── Pointer hit-test → grid cell ────────────────────────────────
@@ -1033,7 +1084,7 @@
   /** The mission at the picked dates: its burns, launch energy and arrival speed (RFC-044). */
   let pickedLeg = $derived(
     pickedDates && chartReady
-      ? missionDv(destinationId, missionType, pickedDates.dep, pickedDates.tof)
+      ? missionDv(destinationId, missionType, pickedDates.dep, pickedDates.tof, gFamily)
       : null,
   );
   /** The picked dates have no transfer (a cell or exact dates the solver cannot join). */
@@ -1122,7 +1173,7 @@
   /** A landing on these dates would enter faster than any entry flown (round 2, decision 3). */
   let refusal = $derived.by(() => {
     if (!pickedDates || pickedLeg?.limit !== 'entry-speed') return null;
-    const all = missionDvAll(destinationId, pickedDates.dep, pickedDates.tof);
+    const all = missionDvAll(destinationId, pickedDates.dep, pickedDates.tof, gFamily);
     const cheapest = cheapestLanding;
     return {
       dep: dayToLongDate(pickedDates.dep),
@@ -1147,8 +1198,8 @@
     );
     if (!best) return null;
     const b = best as { i: number; j: number; v: number };
-    const leg: MissionDv = missionDv(destinationId, 'LANDING', depDays[b.i], arrDays[b.j]);
-    const orbit = missionDv(destinationId, 'ORBIT', depDays[b.i], arrDays[b.j]);
+    const leg: MissionDv = missionDv(destinationId, 'LANDING', depDays[b.i], arrDays[b.j], gFamily);
+    const orbit = missionDv(destinationId, 'ORBIT', depDays[b.i], arrDays[b.j], gFamily);
     return {
       i: b.i,
       j: b.j,
@@ -1225,6 +1276,7 @@
     dates: { dep: number; tof: number },
     rocketKey: string | null,
     mass: number | null,
+    fam: LoopFamily = gFamily,
   ): string {
     const params = new URLSearchParams();
     if (destinationId !== 'mars') params.set('dest', destinationId);
@@ -1235,6 +1287,10 @@
     if (mass) params.set('mass', String(Math.round(mass)));
     params.set('dep', String(Math.round(dates.dep)));
     params.set('tof', String(Math.round(dates.tof)));
+    if (fam.loops > 0) {
+      params.set('loops', String(fam.loops));
+      if (fam.branch === 'higher') params.set('branch', 'higher');
+    }
     return localHref(`/fly?${params.toString()}`);
   }
 
@@ -1253,7 +1309,10 @@
   }
   function flyReference(row: PlanReference) {
     // Straight to /fly: changing the selection here would queue /plan's own URL update after it.
-    const t = missionDv(destinationId, missionType, row.depDay, row.tofDays);
+    const rowFamily: LoopFamily = row.ref.loops
+      ? { loops: row.ref.loops, branch: row.ref.branch ?? 'lower' }
+      : NO_LOOPS;
+    const t = missionDv(destinationId, missionType, row.depDay, row.tofDays, rowFamily);
     if (!t.feasible) return;
     const mass = payloadMass;
     const rocketKey =
@@ -1262,7 +1321,7 @@
           ? chosenKey
           : chooseRocket(t.c3, mass, defaultMass?.vehicle ?? '')
         : null;
-    goto(flyHref({ dep: row.depDay, tof: row.tofDays }, rocketKey, mass));
+    goto(flyHref({ dep: row.depDay, tof: row.tofDays }, rocketKey, mass, rowFamily));
   }
   function nearestCell(dep: number, tof: number): { i: number; j: number } {
     const fi = ((dep - DEP_RANGE[0]) / (DEP_RANGE[1] - DEP_RANGE[0])) * (GRID_W - 1);
@@ -1380,7 +1439,7 @@
   // URL changes via applyUrlFilters). $effect handles the initial load
   // too — destinationId is initialised from the URL at script setup.
   $effect(() => {
-    void loadGrid(destinationId);
+    void loadGrid(destinationId, hasLoops(destinationId) ? family : NO_LOOPS);
   });
 
   // Re-sync from URL on back/forward navigation per the /missions pattern.
@@ -1483,6 +1542,41 @@
           {m.plan_mission_type_flyby()}
         </Chip>
       </ChipGroup>
+      {#if hasLoops(destinationId)}
+        <!-- Loops round the Sun first (RFC-045, decision 8): the single-revolution chart by default. -->
+        <div class="loops-row" data-testid="plan-loops">
+          <span class="selector-key" aria-hidden="true">{m.plan_loops_label()}</span>
+          <ChipGroup role="radiogroup" label={m.plan_loops_aria()}>
+            {#each [0, 1, 2] as const as n (n)}
+              <Chip
+                kind="choice"
+                active={family.loops === n}
+                data-testid="plan-loops-{n}"
+                onclick={() => setFamily(n === 0 ? NO_LOOPS : { loops: n, branch: family.branch })}
+                >{n}</Chip
+              >
+            {/each}
+          </ChipGroup>
+          {#if family.loops > 0}
+            <ChipGroup role="radiogroup" label={m.plan_loops_branch_aria()}>
+              <Chip
+                kind="choice"
+                active={family.branch === 'lower'}
+                data-testid="plan-branch-lower"
+                onclick={() => setFamily({ loops: family.loops, branch: 'lower' })}
+                >{m.plan_loops_lower()}</Chip
+              >
+              <Chip
+                kind="choice"
+                active={family.branch === 'higher'}
+                data-testid="plan-branch-higher"
+                onclick={() => setFamily({ loops: family.loops, branch: 'higher' })}
+                >{m.plan_loops_higher()}</Chip
+              >
+            </ChipGroup>
+          {/if}
+        </div>
+      {/if}
     </div>
     <div class="chart-bar" data-testid="plan-chart-bar">
       {#if hasC3View}
@@ -1501,14 +1595,35 @@
           >
         </ChipGroup>
       {/if}
+      {#if hasLoops(destinationId)}
+        <!-- A short landscape phone has no room for five chips: one select (round 1, decision 8). -->
+        <select
+          class="dest-select family-select"
+          aria-label={m.plan_loops_aria()}
+          data-testid="plan-family-select"
+          value={familyKey(family)}
+          onchange={(e) => {
+            const key = (e.currentTarget as HTMLSelectElement).value;
+            setFamily(LOOP_FAMILIES.find((f) => familyKey(f) === key) ?? NO_LOOPS);
+          }}
+        >
+          {#each [NO_LOOPS, ...LOOP_FAMILIES] as f (familyKey(f))}
+            <option value={familyKey(f)}>{familyLabel(f)}</option>
+          {/each}
+        </select>
+      {/if}
       <div class="chart-legend">
         <!-- a3-keep: data colour (the heat map's own ramp, src/lib/porkchop.ts) -->
         <span class="legend-ramp" aria-hidden="true" style="background: {legend.gradient}"></span>
         <span class="legend-text" dir="ltr">{legend.ticks[0]}–{legend.ticks.at(-1)}</span>
-        <span class="legend-text">{c3 ? m.plan_legend_c3() : m.plan_legend_dv()}</span>
+        <span class="legend-text legend-desc">{c3 ? m.plan_legend_c3() : m.plan_legend_dv()}</span>
         {#if hasNoTransfer}
           <span class="legend-hatch" aria-hidden="true"></span>
-          <span class="legend-text">{m.plan_legend_no_transfer()}</span>
+          <span class="legend-text"
+            >{gFamily.loops > 0
+              ? m.plan_legend_no_loops({ loops: gFamily.loops })
+              : m.plan_legend_no_transfer()}</span
+          >
         {/if}
         {#if tooFast}
           <span class="legend-hatch too-fast" aria-hidden="true"></span>
@@ -2310,7 +2425,36 @@
   /* A short landscape phone (~290 px of page): two rows of controls and a two-line chart bar left
      the chart 40 px. One row each, the credit on the chart's bottom edge as a map's attribution
      (operator 2026-12-23); the touch hint sits above it. */
+  .loops-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .family-select {
+    display: none;
+    max-inline-size: 230px;
+  }
   @media (orientation: landscape) and (max-height: 480px) {
+    .loops-row {
+      display: none;
+    }
+    .dest-select.family-select {
+      display: block;
+      flex: 0 0 auto;
+      max-inline-size: 230px;
+    }
+    /* The switch keeps its two chips side by side; beside the family select the legend keeps its
+       ramp and range, its sentence goes (the approved comp). */
+    .chart-bar > :global(.ui-chip-group) {
+      flex: 0 0 auto;
+    }
+    .chart-bar:has(.family-select) .legend-desc,
+    .chart-bar:has(.family-select) .legend-hatch + .legend-text {
+      display: none;
+    }
+    .chart-bar:has(.family-select) .legend-ramp {
+      width: 56px;
+    }
     .selector-bar {
       flex-wrap: nowrap;
       padding: 2px 12px;

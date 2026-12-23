@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PORKCHOP_REFERENCES, porkchopReferences } from './porkchop-references';
+import { PORKCHOP_REFERENCES, compareReferences, porkchopReferences } from './porkchop-references';
 import { REF_SOURCES, REFERENCE_CASES } from './reference-cases';
 
 const iso = /^\d{4}-\d{2}-\d{2}$/;
@@ -12,7 +12,9 @@ describe('porkchop references', () => {
       expect(r.dep, tag).toMatch(iso);
       expect(r.arr, tag).toMatch(iso);
       expect(Date.parse(r.arr) > Date.parse(r.dep), tag).toBe(true);
-      expect(r.c3, tag).toBeGreaterThan(0);
+      // A source gives a launch energy, or for a loop transfer its loops (Magellan, RFC-045).
+      if (r.c3 === undefined) expect(r.publishedLoops, tag).toBeGreaterThan(0);
+      else expect(r.c3, tag).toBeGreaterThan(0);
       expect(r.where.length, tag).toBeGreaterThan(0);
     }
   });
@@ -42,5 +44,18 @@ describe('porkchop references', () => {
       'bennu 2027',
     ]);
     for (const r of rows) expect(r.c3).toBeCloseTo((r.vInfDepKms ?? 0) ** 2, 2);
+  });
+
+  it("Magellan (Venus, Type IV): solved on its 1-loop lower orbit at its dates, Orrery's C3 and arrival speed only", () => {
+    const row = compareReferences('venus', [0, 1460], [80, 320]).find(
+      (r) => r.ref.mission === 'Magellan',
+    )!;
+    expect(row.onChart).toBe(false);
+    expect(row.compared).toEqual([]);
+    const c3 = row.oursOnly.find((q) => q.quantity === 'c3')!.ours;
+    const arr = row.oursOnly.find((q) => q.quantity === 'vinf-arr')!.ours;
+    expect(c3).toBeGreaterThan(5);
+    expect(c3).toBeLessThan(10);
+    expect(arr).toBeLessThan(6);
   });
 });

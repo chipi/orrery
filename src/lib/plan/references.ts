@@ -16,7 +16,7 @@ import type { RefSourceId } from '$lib/physics/reference-cases';
 export type { Compared, ComparedQuantity } from '$lib/physics/porkchop-references';
 export type PlanReference = ReferenceComparison;
 
-export type ReferenceGroupId = 'handbook' | 'tool' | 'flown';
+export type ReferenceGroupId = 'handbook' | 'tool' | 'flown' | 'loop';
 
 export interface PlanReferenceGroup {
   id: ReferenceGroupId;
@@ -32,10 +32,13 @@ const GROUP: Record<PorkchopReference['kind'], ReferenceGroupId> = {
   'tool-optimum': 'tool',
   flown: 'flown',
 };
+/** A flown loop transfer (Magellan, RFC-045) has its own group: its own sources, its own note. */
+const groupOf = (ref: PorkchopReference): ReferenceGroupId =>
+  ref.loops ? 'loop' : GROUP[ref.kind];
 
 /** The References tab's groups for a destination: published optima, then a mission-design tool's,
- *  then flown missions. Optima are listed when they fall on the chart; flown missions always (they
- *  launched before the chart's years). Rows sort by launch window, Type II before Type I. */
+ *  then flown missions, then flown loop transfers (RFC-045). Optima are listed when they fall on the
+ *  chart; flown missions always (they launched before the chart's years). Rows sort by launch window, Type II before Type I. */
 export function planReferences(
   destination: string,
   depRange: [number, number],
@@ -43,15 +46,16 @@ export function planReferences(
 ): PlanReferenceGroup[] {
   const all = compareReferences(destination, depRange, tofRange);
   const groups: PlanReferenceGroup[] = [];
-  for (const id of ['handbook', 'tool', 'flown'] as const) {
-    const mine = all.filter((r) => GROUP[r.ref.kind] === id);
-    const rows = id === 'flown' ? mine : mine.filter((r) => r.onChart);
+  for (const id of ['handbook', 'tool', 'flown', 'loop'] as const) {
+    const mine = all.filter((r) => groupOf(r.ref) === id);
+    const flown = id === 'flown' || id === 'loop';
+    const rows = flown ? mine : mine.filter((r) => r.onChart);
     if (rows.length === 0) continue;
     // Off-chart rows are counted per source row, as the ledger lists them.
     const offChart = mine
       .filter((r) => !r.onChart)
       .reduce((n, r) => n + Math.max(1, r.optimizes.length), 0);
-    groups.push({ id, source: rows[0].ref.source, rows, offChart: id === 'flown' ? 0 : offChart });
+    groups.push({ id, source: rows[0].ref.source, rows, offChart: flown ? 0 : offChart });
   }
   return groups;
 }

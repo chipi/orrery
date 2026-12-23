@@ -38,6 +38,8 @@ export interface LambertRequest {
   steps: [number, number];
   /** Destination planet; defaults to 'mars'. */
   destinationId?: DestinationId;
+  /** Loops round the Sun first (RFC-045); none by default. */
+  family?: LoopFamily;
 }
 
 /** |v∞| at departure and at arrival (km/s) for an Earth → destination transfer, each the VECTOR
@@ -121,7 +123,7 @@ export function computePorkchopFields(
     const arrRow: number[] = [];
     const angRow: number[] = [];
     for (const dep of depDays) {
-      const v = vInfPair(dep, dep + tof, destination);
+      const v = vInfPair(dep, dep + tof, destination, req.family);
       c3Row.push(v ? v.dep * v.dep : NaN);
       arrRow.push(v ? v.arr : NaN);
       angRow.push(transferAngleDeg(dep, dep + tof, destination));

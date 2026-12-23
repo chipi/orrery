@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R43 (R19, a secondary source, retired) are the reference ledger (R36–R43: the porkchop references, RFC-043)
+ * from such a value, and says which. Ids R1–R45 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -176,6 +176,16 @@ export const REF_SOURCES = {
   R43: {
     title: 'NASA/JPL Solar System Dynamics, Small-Body Mission Design API (mode M)',
     url: 'https://ssd-api.jpl.nasa.gov/doc/mdesign.html',
+    primary: true,
+  },
+  R44: {
+    title: 'NASA PDS, Magellan mission catalog (MGN-V-RSS-1-BSR-V1, mission.cat)',
+    url: 'https://pds-geosciences.wustl.edu/mgn/mgn-v-rss-1-bsr-v1/mg_2312/catalog/mission.cat',
+    primary: true,
+  },
+  R45: {
+    title: 'JPL, DESCANSO book series 8, chapter 5 "The Orbiters": Magellan',
+    url: 'https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_05.pdf',
     primary: true,
   },
 } as const satisfies Record<string, RefSource>;

@@ -14,6 +14,7 @@ import {
   type PlanDestinationId,
 } from '$lib/physics/transfer/lambert-grid.constants';
 import { isAnalyticPlanet } from '$lib/physics/ephemeris/planets';
+import { NO_LOOPS, type LoopFamily } from '$lib/physics/transfer/loops';
 import type { PorkchopGrid } from '$types/porkchop-grid';
 
 /** The heliocentric body whose transfer the chart's axes describe: the destination, or a moon's host
@@ -34,13 +35,23 @@ export function needsHorizons(dest: PlanDestinationId): boolean {
   return body !== null && !isAnalyticPlanet(body.id);
 }
 
+/** The loop family a grid was baked for (RFC-045): none for today's grids. */
+export function gridFamily(grid: PorkchopGrid): LoopFamily {
+  return grid.loops ? { loops: grid.loops, branch: grid.branch ?? 'lower' } : NO_LOOPS;
+}
+
 /** Launch energy C3 (km²/s²) over the grid's own cells and layout; NaN where no transfer exists.
  *  About 70 ms for a 112 × 100 grid. Null for the Earth→Moon chart. */
 export function c3Field(dest: PlanDestinationId, grid: PorkchopGrid): number[][] | null {
   const body = chartBody(dest);
   if (!body) return null;
   return computePorkchopFields(
-    { depRange: grid.dep_range_days, arrRange: grid.tof_range_days, steps: grid.steps },
+    {
+      depRange: grid.dep_range_days,
+      arrRange: grid.tof_range_days,
+      steps: grid.steps,
+      family: gridFamily(grid),
+    },
     body.id,
   ).c3;
 }

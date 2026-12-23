@@ -8,6 +8,8 @@
   import type { LocaleCode } from '$lib/locale';
   import { REF_SOURCES } from '$lib/physics/reference-cases';
   import { referenceRowLabel } from '$lib/plan/reference-label';
+  import { familyLabel } from '$lib/plan/loop-label';
+  import { formatNumber } from '$lib/format';
   import {
     formatDelta,
     formatRefValue,
@@ -46,17 +48,23 @@
       href: REF_SOURCES.R43.url,
     },
     flown: { text: 'ULA, Atlas V mission overview booklets', href: REF_SOURCES.R37.url },
+    loop: {
+      text: 'NASA PDS, Magellan mission catalog; JPL DESCANSO series 8, ch. 5',
+      href: REF_SOURCES.R44.url,
+    },
   };
 
   const GROUP_TITLE: Record<ReferenceGroupId, () => string> = {
     handbook: m.plan_refs_group_handbook,
     tool: m.plan_refs_group_tool,
     flown: m.plan_refs_group_flown,
+    loop: m.plan_refs_group_loop,
   };
   const GROUP_NOTE: Record<ReferenceGroupId, () => string> = {
     handbook: m.plan_refs_group_handbook_note,
     tool: m.plan_refs_group_tool_note,
     flown: m.plan_refs_group_flown_note,
+    loop: m.plan_refs_group_loop_note,
   };
   const QUANTITY: Record<ComparedQuantity, () => string> = {
     c3: m.plan_refs_q_c3,
@@ -131,7 +139,7 @@
                   <span class="refs-row-static">
                     <span class="refs-row-label">{referenceRowLabel(r)}</span>
                     <span class="refs-row-dates">
-                      {r.ref.kind === 'flown'
+                      {r.ref.kind === 'flown' && !r.ref.loops
                         ? m.plan_refs_launched({ date: date(r.ref.dep) })
                         : `${date(r.ref.dep)} → ${date(r.ref.arr)}`}
                     </span>
@@ -151,6 +159,30 @@
                   <td class="num" dir="ltr">{formatRefValue(c.theirs, locale)}</td>
                   <td class="num" dir="ltr">{formatRefValue(c.ours, locale)}</td>
                   <td class="num" dir="ltr">{formatDelta(c.deltaPct, locale)}</td>
+                </tr>
+              {/each}
+              {#if r.ref.publishedLoops && r.ref.loops}
+                <tr data-testid="plan-ref-loops">
+                  <th scope="row" class="refs-q">{m.plan_refs_q_loops()}</th>
+                  <td class="num" dir="ltr">{formatNumber(r.ref.publishedLoops, locale, 1)}</td>
+                  <td class="num refs-family">
+                    {familyLabel({ loops: r.ref.loops, branch: r.ref.branch ?? 'lower' })}
+                  </td>
+                  <td class="num">
+                    {#if Math.floor(r.ref.publishedLoops) === r.ref.loops}
+                      <span title={m.plan_refs_loops_agree()} aria-label={m.plan_refs_loops_agree()}
+                        >✓</span
+                      >
+                    {/if}
+                  </td>
+                </tr>
+              {/if}
+              {#each r.oursOnly as q (q.quantity)}
+                <tr>
+                  <th scope="row" class="refs-q">{QUANTITY[q.quantity]()}</th>
+                  <td class="num" aria-label={m.plan_refs_not_published()}>—</td>
+                  <td class="num" dir="ltr">{formatRefValue(q.ours, locale)}</td>
+                  <td class="num"></td>
                 </tr>
               {/each}
             {/if}
@@ -259,6 +291,10 @@
     font-weight: 400;
   }
   .refs-pick,
+  /* A loop family is words, not a number: it wraps inside its column. */
+  .num.refs-family {
+    white-space: normal;
+  }
   .refs-row-static {
     display: flex;
     flex-direction: column;

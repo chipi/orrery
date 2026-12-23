@@ -37,22 +37,23 @@ describe('3D porkchops against the published references (RFC-043 §4.2)', () => 
       const o = ours(r)!;
       const tag = `${r.window} Type ${r.transferType} min ${r.optimizes} ${r.dep}→${r.arr}`;
       report(
-        `handbook | ${tag} | C3 ${r.c3} ours ${o.c3.toFixed(3)} (${pct(o.c3, r.c3).toFixed(2)} %) | v∞ ${r.vInfArrKms} ours ${o.arr.toFixed(3)} (${pct(o.arr, r.vInfArrKms!).toFixed(2)} %)`,
+        `handbook | ${tag} | C3 ${r.c3} ours ${o.c3.toFixed(3)} (${pct(o.c3, r.c3!).toFixed(2)} %) | v∞ ${r.vInfArrKms} ours ${o.arr.toFixed(3)} (${pct(o.arr, r.vInfArrKms!).toFixed(2)} %)`,
       );
-      expect(Math.abs(pct(o.c3, r.c3)), tag).toBeLessThan(3);
+      expect(Math.abs(pct(o.c3, r.c3!)), tag).toBeLessThan(3);
       expect(Math.abs(pct(o.arr, r.vInfArrKms!)), tag).toBeLessThan(3);
     }
   });
 
   it('flown direct Mars missions: C3 within 5 %', () => {
-    const fl = rows.filter((r) => r.kind === 'flown');
+    // Magellan's sources give no C3 (RFC-045): it is checked by its loops in lambert.izzo.test.ts.
+    const fl = rows.filter((r) => r.kind === 'flown' && r.c3 !== undefined);
     expect(fl.length).toBeGreaterThanOrEqual(4);
     for (const r of fl) {
       const o = ours(r)!;
       report(
-        `flown | ${r.mission} ${r.dep}→${r.arr} | C3 ${r.c3} ours ${o.c3.toFixed(3)} (${pct(o.c3, r.c3).toFixed(2)} %)`,
+        `flown | ${r.mission} ${r.dep}→${r.arr} | C3 ${r.c3} ours ${o.c3.toFixed(3)} (${pct(o.c3, r.c3!).toFixed(2)} %)`,
       );
-      expect(Math.abs(pct(o.c3, r.c3)), r.mission).toBeLessThan(5);
+      expect(Math.abs(pct(o.c3, r.c3!)), r.mission).toBeLessThan(5);
     }
   });
 

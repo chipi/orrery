@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Vec3 } from '../ephemeris/planets';
 import { lambert, propagateConic } from './lambert';
+import { bodyPosition, bodyVelocity } from '../ephemeris/bodies';
+import { MU_SUN_AU3_D2 } from '../util/constants';
 
 const MU_EARTH = 398600;
 const close = (a: Vec3, b: Vec3, tol: number) => {
@@ -125,5 +127,72 @@ describe('propagateConic far out on a hyperbola', () => {
     const b = f(t - 1);
     const v = len({ x: (a.x - b.x) / 2, y: (a.y - b.y) / 2, z: (a.z - b.z) / 2 });
     expect(v).toBeCloseTo(Math.sqrt(vInf ** 2 + (2 * mu) / r(t)), 4);
+  });
+});
+
+describe('lambert with loops (#680)', () => {
+  const MU = 1.32712440018e11;
+  const AU = 1.495978707e8;
+  const DAY = 86400;
+  // Earth at 1 AU and a body at 0.72 AU (Venus-like), 100° apart, 460 days: long enough to loop once.
+  const r1 = { x: AU, y: 0, z: 0 };
+  const ang = (100 * Math.PI) / 180;
+  const r2 = { x: 0.723 * AU * Math.cos(ang), y: 0.723 * AU * Math.sin(ang), z: 0 };
+  const tof = 460 * DAY;
+  const period = (a: number) => 2 * Math.PI * Math.sqrt((a * a * a) / MU);
+
+  it('each orbit, propagated by the conic, lands on r2 after looping once first', () => {
+    for (const orbit of ['lower', 'higher'] as const) {
+      const s = lambert(r1, r2, tof, MU, { revs: 1, orbit })!;
+      expect(s, orbit).not.toBeNull();
+      const at = propagateConic(r1, s.v1, MU)(tof);
+      expect(dist(at, r2) / len(r2), orbit).toBeLessThan(1e-8);
+      // a full loop and part of another fit in the flight time
+      expect(period(s.a), orbit).toBeLessThan(tof);
+      expect(period(s.a) * 2, orbit).toBeGreaterThan(tof);
+    }
+  });
+
+  it('the lower orbit has the smaller semi-major axis, and the two differ', () => {
+    const lo = lambert(r1, r2, tof, MU, { revs: 1, orbit: 'lower' })!;
+    const hi = lambert(r1, r2, tof, MU, { revs: 1, orbit: 'higher' })!;
+    expect(lo.a).toBeLessThan(hi.a);
+    expect(dist(lo.v1, hi.v1)).toBeGreaterThan(0.1);
+  });
+
+  it('no loop transfer when the flight is shorter than one loop allows; none with two loops in 460 days', () => {
+    expect(lambert(r1, r2, 120 * DAY, MU, { revs: 1 })).toBeNull();
+    expect(lambert(r1, r2, tof, MU, { revs: 2 })).toBeNull();
+  });
+
+  it('revs 0 is the single-revolution solution, unchanged', () => {
+    const a = lambert(r1, r2, 120 * DAY, MU)!;
+    const b = lambert(r1, r2, 120 * DAY, MU, { revs: 0 })!;
+    expect(b.v1).toEqual(a.v1);
+  });
+
+  it('Magellan (launched 4 May 1989, Type IV, at Venus 10 August 1990; NASA PDS): one loop on the lower orbit is an ordinary Venus launch, none is out of reach', () => {
+    const day = (iso: string) => (Date.parse(iso) - Date.UTC(2000, 0, 1)) / 864e5;
+    const d0 = day('1989-05-04T18:47:00Z');
+    const d1 = day('1990-08-10T17:00:00Z');
+    const r1 = bodyPosition('earth', d0);
+    const r2 = bodyPosition('venus', d1);
+    const ve = bodyVelocity('earth', d0);
+    const vv = bodyVelocity('venus', d1);
+    const KMS = 1.495978707e8 / 86400;
+    const c3 = (revs: number, orbit: 'lower' | 'higher') => {
+      const s = lambert(r1, r2, d1 - d0, MU_SUN_AU3_D2, { revs, orbit })!;
+      return {
+        c3: (dist(s.v1, ve) * KMS) ** 2,
+        arr: dist(s.v2, vv) * KMS,
+      };
+    };
+    const none = c3(0, 'lower');
+    const lower = c3(1, 'lower');
+    expect(none.c3).toBeGreaterThan(100);
+    expect(lower.c3).toBeGreaterThan(5);
+    expect(lower.c3).toBeLessThan(10);
+    expect(lower.arr).toBeLessThan(none.arr / 2);
+    expect(c3(1, 'higher').c3).toBeGreaterThan(lower.c3);
   });
 });

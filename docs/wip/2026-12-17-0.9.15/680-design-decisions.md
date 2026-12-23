@@ -34,8 +34,11 @@ Process as #672's: decisions one at a time, with the operator; design rounds app
 
 ## Next
 
-1. The kernel: Izzo's multi-revolution branches in `lambert.ts` (`revs`, the lower and higher
-   orbit), tested against published values and Magellan's dates.
+1. Done 2026-12-23: the kernel's multi-revolution branches in `lambert.ts` (`revs`, `orbit`:
+   lower and higher by semi-major axis). Tests: every solution propagated by the conic lands on
+   r2 (10⁻⁸), loops once in the flight time; too short a flight has none. Magellan's dates
+   (1989-05-04 → 1990-08-10): no loop needs C3 215.7 km²/s² and 12.2 km/s at Venus; one loop,
+   lower orbit, C3 7.2 and 4.5 km/s; higher orbit C3 332. So Magellan flew the lower orbit.
 2. Design round 1 on real data from that kernel: the LOOPS chips on /plan (desktop, phone,
    landscape phone), the Venus 1-loop chart with Magellan, the /fly TRAJECTORY row, the Lab card.
    Operator approval before any UI code.

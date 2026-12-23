@@ -45,6 +45,7 @@
   import { dataLoadFailed } from '$lib/data/core';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { horizonsOrbitsLoaded } from '$lib/physics/ephemeris/horizons-orbits';
+  import { cardIdSuffix } from './card-id';
 
   type Props = {
     goal: Goal;
@@ -461,6 +462,7 @@
         onInput={(key, value) => setInput(i, key, value)}
         referenceCase={cell.referenceCase}
         flownCases={cell.flownCases}
+        idSuffix={cardIdSuffix(cells, i)}
       />
     </div>
   {/if}

@@ -319,7 +319,7 @@
   import { ensureFlyArrivals } from '$lib/data/fly-arrivals';
   import { catalogTour } from '$lib/fly/catalog-arrivals';
   import { bodyTextureName } from '$lib/three/body-texture-name';
-  import { EQUATORIAL_RADIUS_KM } from '$lib/physics/transfer/planet-constants';
+  import { EQUATORIAL_RADIUS_KM, type ArrivalPlanet } from '$lib/physics/transfer/planet-constants';
   import { flyTrajectoryPath } from '$lib/data/interstellar';
 
   const FLEET_ROLE_LABEL: Record<string, () => string> = {
@@ -1339,29 +1339,43 @@
   // Juno, Cassini, Galileo: the planet-centred tour after the act (RFC-044 step 6g), loaded with
   // the film.
   let tourView = $state.raw<import('$lib/three/fly-tour-view').TourView | null>(null);
-  $effect(() => {
-    const tour = catalogTour(mission.id);
-    const body = mission.arrival?.body;
-    tourView = null;
-    if (!tour || !body) return;
-    const id = mission.id;
-    void Promise.all([
-      import('$lib/three/fly-tour-view'),
-      fetch(`${base}/data/${tour.path}`).then((r) => {
-        if (!r.ok) throw new Error(`${tour.path}: ${r.status}`);
-        return r.json();
-      }),
-    ])
-      .then(([mod, data]) => {
-        if (mission.id !== id) return;
-        tourView = mod.createTourView({
-          data,
-          radiusKm: EQUATORIAL_RADIUS_KM[body],
-          textureUrl: `${base}/textures/2k_${bodyTextureName(body)}.jpg`,
-          rings: tour.rings,
+  // One load per mission, shared with the cruise warm-up, which links the tour's shaders while the
+  // opening card is up (RFC-042).
+  const tourLoads = new Map<string, Promise<import('$lib/three/fly-tour-view').TourView | null>>();
+  function loadTour(id: string | undefined, body: ArrivalPlanet | undefined) {
+    const tour = catalogTour(id);
+    if (!id || !tour || !body) return Promise.resolve(null);
+    let load = tourLoads.get(id);
+    if (!load) {
+      load = Promise.all([
+        import('$lib/three/fly-tour-view'),
+        fetch(`${base}/data/${tour.path}`).then((r) => {
+          if (!r.ok) throw new Error(`${tour.path}: ${r.status}`);
+          return r.json();
+        }),
+      ])
+        .then(([mod, data]) =>
+          mod.createTourView({
+            data,
+            radiusKm: EQUATORIAL_RADIUS_KM[body],
+            textureUrl: `${base}/textures/2k_${bodyTextureName(body)}.jpg`,
+            rings: tour.rings,
+          }),
+        )
+        .catch((e) => {
+          dataLoadFailed(e);
+          return null;
         });
-      })
-      .catch(dataLoadFailed);
+      tourLoads.set(id, load);
+    }
+    return load;
+  }
+  $effect(() => {
+    const id = mission.id;
+    tourView = null;
+    void loadTour(id, mission.arrival?.body).then((v) => {
+      if (mission.id === id) tourView = v;
+    });
   });
   // Dawn's acts fly their positions as flown (decision 18), fetched with the act.
   const arrivalSpecReady = (spec: ArrivalSpec): Promise<ArrivalSpec> =>
@@ -3837,6 +3851,8 @@
             v.before?.();
             await warmShaders(renderer, v.scene, v.camera, { target: null, mode });
           }
+          const tour = await loadTour(mission.id, mission.arrival?.body);
+          if (tour) await warmShaders(renderer, tour.scene, tour.camera, { target: null, mode });
         })
         .catch(() => undefined)
         .finally(() => {

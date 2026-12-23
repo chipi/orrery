@@ -35,7 +35,9 @@ interface BeatCase {
 }
 
 const BEATS: BeatCase[] = [
-  { planet: 'mercury', mission: 'messenger', metDays: 2418.03 },
+  // MESSENGER's orbit insertion (2418.03) plays the planet-centred arrival act (RFC-044 step 6e):
+  // its first Mercury flyby (January 2008).
+  { planet: 'mercury', mission: 'messenger', metDays: 1259 },
   // Cassini's film runs on to 2017, so Venus 1 (MET 193) merges into the cruise tick: Venus 2.
   { planet: 'venus', mission: 'cassini', metDays: 617 },
   { planet: 'earth', mission: 'hayabusa2', metDays: 365, earthHold: true },

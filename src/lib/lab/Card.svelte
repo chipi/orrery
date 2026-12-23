@@ -45,6 +45,8 @@
     referenceCase?: RefCaseId;
     /** false: leave out the figure's own flown cases (they belong to another world). */
     flownCases?: false;
+    /** Appended to the field ids when the page holds another card of this formula (card-id.ts). */
+    idSuffix?: string;
   };
 
   let {
@@ -59,6 +61,7 @@
     blockedMessage = '',
     referenceCase,
     flownCases,
+    idSuffix = '',
   }: Props = $props();
 
   const wired = $derived(new Set(wiredKeys));
@@ -198,7 +201,7 @@
     {/if}
     {#each formula.inputs.filter((f) => !f.injected) as field (field.key)}
       <div class="card__field" class:card__field--wired={wired.has(field.key)}>
-        <label class="card__label" for="field-{formula.id}-{field.key}">
+        <label class="card__label" for="field-{formula.id}-{field.key}{idSuffix}">
           {#if field.gravityInLabel}
             {t('lab.ui.gravity')} [{gravityFor(inputs[field.key])} m/s²]
           {:else}
@@ -213,7 +216,7 @@
 
         {#if wired.has(field.key)}
           <!-- Wire-driven input: read-only derived value (not user-editable) -->
-          <output id="field-{formula.id}-{field.key}" class="card__derived">
+          <output id="field-{formula.id}-{field.key}{idSuffix}" class="card__derived">
             {#if blocked}
               <span class="card__derived-void">{t('lab.ui.no-value')}</span>
             {:else}
@@ -228,7 +231,7 @@
           <!-- Plain number field (no slider, operator V4): compact + clamps to
                the declared [min,max] on blur. -->
           <input
-            id="field-{formula.id}-{field.key}"
+            id="field-{formula.id}-{field.key}{idSuffix}"
             type="number"
             class="card__number"
             min={field.min}
@@ -241,7 +244,7 @@
           />
         {:else if field.kind === 'enum'}
           <select
-            id="field-{formula.id}-{field.key}"
+            id="field-{formula.id}-{field.key}{idSuffix}"
             class="card__select"
             value={String(inputs[field.key])}
             onchange={(e) => handleSelectInput(field, e)}
@@ -252,7 +255,7 @@
           </select>
         {:else if field.kind === 'body'}
           <select
-            id="field-{formula.id}-{field.key}"
+            id="field-{formula.id}-{field.key}{idSuffix}"
             class="card__select"
             value={String(inputs[field.key])}
             onchange={(e) => handleSelectInput(field, e)}
@@ -265,7 +268,7 @@
           </select>
         {:else if field.kind === 'date'}
           <input
-            id="field-{formula.id}-{field.key}"
+            id="field-{formula.id}-{field.key}{idSuffix}"
             type="date"
             class="card__date"
             value={String(inputs[field.key])}

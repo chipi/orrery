@@ -27,6 +27,25 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   C6 (observability drill, which path to take down), W8-S2 (real devices on prod), a look at F8
   phase 1 on prod.
 
+## A push takes hours (operator, 2026-12-23: "fully unacceptable")
+
+Checking and pushing one branch must not take hours, however big the change. Measured on the X3,
+2026-12-22/23, for the RFC-044 checkpoint push:
+
+- `preflight:coverage`: about 20 min (typecheck, lint, 733 unit files twice, validate-data twice,
+  the full build).
+- Full e2e, one project per run, `--workers=1`: desktop is 2,314 tests at about 590 per 26 min,
+  about 100 min. Three projects, about 5 h. That is past the 2 h background limit, so one command
+  cannot run them all.
+- Why so slow, as far as is known:
+  - One worker, because a shared preview server dropped connections with two (CLAUDE.md).
+  - SwiftShader: no GPU, so a planet scene draws at about 1.3 fps.
+  - The machine is shared: load average 50-110 on 32 cores. It made unit tests time out
+    (moon-transfer, 5 s) and one e2e page miss hydration in 30 s.
+- To decide: which checks a push needs and which only a release does; e2e sharding or more workers
+  on separate preview servers; a GPU or a quieter machine for e2e; and the slowest specs, measured
+  from the run's durations.
+
 ## RFC-044 (arrivals): done
 
 Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22):

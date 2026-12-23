@@ -1488,22 +1488,20 @@
     </div>
     <div class="chart-bar" data-testid="plan-chart-bar">
       {#if hasC3View}
-        <div class="view-switch" role="radiogroup" aria-label={m.plan_colour_by()}>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={view === 'dv'}
+        <ChipGroup role="radiogroup" label={m.plan_colour_by()}>
+          <Chip
+            kind="choice"
+            active={view === 'dv'}
             data-testid="plan-view-dv"
-            onclick={() => setView('dv')}>{m.plan_view_dv()}</button
+            onclick={() => setView('dv')}>{m.plan_view_dv()}</Chip
           >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={view === 'c3'}
+          <Chip
+            kind="choice"
+            active={view === 'c3'}
             data-testid="plan-view-c3"
-            onclick={() => setView('c3')}>{m.plan_view_c3()}</button
+            onclick={() => setView('c3')}>{m.plan_view_c3()}</Chip
           >
-        </div>
+        </ChipGroup>
       {/if}
       <div class="chart-legend">
         <!-- a3-keep: data colour (the heat map's own ramp, src/lib/porkchop.ts) -->
@@ -2118,37 +2116,6 @@
     font-family: var(--font-mono, 'Space Mono', monospace);
     font-size: 11px;
     color: var(--color-text-label);
-  }
-  .view-switch {
-    display: inline-flex;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .view-switch button {
-    min-width: 44px;
-    min-height: 30px;
-    padding: 2px 12px;
-    font: inherit;
-    font-size: 12px;
-    color: var(--color-text-label);
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-  .view-switch button[aria-checked='true'] {
-    color: #fff;
-    background: rgba(80, 112, 255, 0.22);
-    box-shadow: inset 0 0 0 1px var(--color-accent, #5070ff);
-  }
-  .view-switch button:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -2px;
-  }
-  @media (pointer: coarse) {
-    .view-switch button {
-      min-height: 44px;
-    }
   }
   .chart-legend {
     display: inline-flex;

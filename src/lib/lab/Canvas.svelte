@@ -26,6 +26,7 @@
   import { promoteSubgraph } from './promote';
   import type { LabState, LabCell } from './lab-state.svelte';
   import Card from './Card.svelte';
+  import { cardIdSuffix } from './card-id';
 
   type Props = {
     equationHtml: Record<string, string>;
@@ -549,6 +550,7 @@
                   : st.status === 'unknown-formula'
                     ? t('lab.ui.unknown-formula', { id: c.formulaId })
                     : undefined}
+            idSuffix={cardIdSuffix(cells, i)}
           />
         {/if}
       </div>

@@ -143,7 +143,7 @@ describe('lambert with loops (#680)', () => {
 
   it('each orbit, propagated by the conic, lands on r2 after looping once first', () => {
     for (const orbit of ['lower', 'higher'] as const) {
-      const s = lambert(r1, r2, tof, MU, { revs: 1, orbit })!;
+      const s = lambert(r1, r2, tof, MU, { revs: 1, branch: orbit })!;
       expect(s, orbit).not.toBeNull();
       const at = propagateConic(r1, s.v1, MU)(tof);
       expect(dist(at, r2) / len(r2), orbit).toBeLessThan(1e-8);
@@ -154,8 +154,8 @@ describe('lambert with loops (#680)', () => {
   });
 
   it('the lower orbit has the smaller semi-major axis, and the two differ', () => {
-    const lo = lambert(r1, r2, tof, MU, { revs: 1, orbit: 'lower' })!;
-    const hi = lambert(r1, r2, tof, MU, { revs: 1, orbit: 'higher' })!;
+    const lo = lambert(r1, r2, tof, MU, { revs: 1, branch: 'lower' })!;
+    const hi = lambert(r1, r2, tof, MU, { revs: 1, branch: 'higher' })!;
     expect(lo.a).toBeLessThan(hi.a);
     expect(dist(lo.v1, hi.v1)).toBeGreaterThan(0.1);
   });
@@ -181,7 +181,7 @@ describe('lambert with loops (#680)', () => {
     const vv = bodyVelocity('venus', d1);
     const KMS = 1.495978707e8 / 86400;
     const c3 = (revs: number, orbit: 'lower' | 'higher') => {
-      const s = lambert(r1, r2, d1 - d0, MU_SUN_AU3_D2, { revs, orbit })!;
+      const s = lambert(r1, r2, d1 - d0, MU_SUN_AU3_D2, { revs, branch: orbit })!;
       return {
         c3: (dist(s.v1, ve) * KMS) ** 2,
         arr: dist(s.v2, vv) * KMS,

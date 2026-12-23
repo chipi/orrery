@@ -162,7 +162,7 @@ function minTimeOfFlight(lambda: number, revs: number): { x: number; T: number }
  * the reference plane), so a transfer angle above 180° is the long way; `retrograde` flips that.
  * `pole` gives the transfer plane's pole when r1 and r2 are (anti)parallel, where 3D has no plane
  * (the Earth→Moon grid's exactly-180° transfers pass the ecliptic pole). `revs` = N ≥ 1 asks for
- * a transfer that loops N full times first, on the `orbit` given: `lower` the one with the smaller
+ * a transfer that loops N full times first, on the `branch` given: `lower` the one with the smaller
  * semi-major axis, `higher` the larger (#680). Null when there is no such solution (a flight time
  * too short for N loops) or the inputs are degenerate.
  */
@@ -171,7 +171,7 @@ export function lambert(
   r2: Vec3,
   tof: number,
   mu: number,
-  opts: { retrograde?: boolean; pole?: Vec3; revs?: number; orbit?: 'lower' | 'higher' } = {},
+  opts: { retrograde?: boolean; pole?: Vec3; revs?: number; branch?: 'lower' | 'higher' } = {},
 ): LambertSolution | null {
   if (!(tof > 0) || !(mu > 0)) return null;
   const R1 = norm(r1);
@@ -224,7 +224,7 @@ export function lambert(
     // The semi-major axis grows with |x| (a = s / 2 / (1 − x²)): the lower orbit is the root nearer 0.
     const lower = Math.abs(left) <= Math.abs(right) ? left : right;
     const higher = lower === left ? right : left;
-    x = opts.orbit === 'higher' ? higher : lower;
+    x = opts.branch === 'higher' ? higher : lower;
     return velocities(x, lambda, mu, s, c, R1, R2, r1, ir1, ir2, it1, it2);
   }
 

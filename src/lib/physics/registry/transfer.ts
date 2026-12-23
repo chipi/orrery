@@ -4,7 +4,14 @@ import { compareReferences } from '../porkchop-references';
 import { hasHorizonsOrbit, horizonsOrbitsLoaded } from '../ephemeris/horizons-orbits';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
-import { computePorkchopFields, typeBoundary, vInfPair } from '../transfer/lambert-grid';
+import {
+  computePorkchopFields,
+  loopDepRange,
+  loopTofRange,
+  typeBoundary,
+  vInfPair,
+} from '../transfer/lambert-grid';
+import { hasLoops, parseFamily } from '../transfer/loops';
 import { DESTINATIONS } from '../transfer/lambert-grid.constants';
 import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
@@ -401,7 +408,12 @@ function c3Window(depDays: number[], c3: number[][], best: number) {
   };
 }
 
-export const porkchop: FormulaDef<{ destination: string; window: string }> = {
+export const porkchop: FormulaDef<{
+  destination: string;
+  window: string;
+  loops: string;
+  branch: string;
+}> = {
   id: 'porkchop',
   titleKey: 'lab.f.porkchop.title',
   inWordsKey: 'lab.f.porkchop.in-words',
@@ -434,6 +446,31 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         { value: '2020', labelKey: 'lab.f.porkchop.window-2020' },
       ],
     },
+    // Loops round the Sun first (RFC-045), as /plan's: Mercury, Venus, Mars, the near-Earth
+    // asteroids. The family's own time-of-flight axis replaces the window's.
+    {
+      key: 'loops',
+      labelKey: 'lab.f.porkchop.loops',
+      units: '',
+      kind: 'enum',
+      default: '0',
+      enumValues: [
+        { value: '0', labelKey: 'lab.f.porkchop.loops-0' },
+        { value: '1', labelKey: 'lab.f.porkchop.loops-1' },
+        { value: '2', labelKey: 'lab.f.porkchop.loops-2' },
+      ],
+    },
+    {
+      key: 'branch',
+      labelKey: 'lab.f.porkchop.branch',
+      units: '',
+      kind: 'enum',
+      default: 'lower',
+      enumValues: [
+        { value: 'lower', labelKey: 'lab.f.porkchop.branch-lower' },
+        { value: 'higher', labelKey: 'lab.f.porkchop.branch-higher' },
+      ],
+    },
   ],
   outputs: [
     { key: 'minC3', labelKey: 'lab.f.porkchop.minc3', units: 'km2/s2' },
@@ -441,9 +478,16 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
     { key: 'bestTofDay', labelKey: 'lab.f.porkchop.besttof', units: 'day' },
     { key: 'arrVInfKms', labelKey: 'lab.f.porkchop.arrvinf', units: 'km/s' },
   ],
-  compute: ({ destination, window }) => {
+  compute: ({ destination, window, loops, branch }) => {
     const set = PORKCHOP_WINDOWS[window === '2020' || window === '2028' ? window : '2026'];
     const win = set[destination] ?? set.mars;
+    const family = parseFamily(loops, branch);
+    if (family.loops > 0 && !hasLoops(destination))
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.porkchop.err-no-loops' },
+        assumptions: ['lab.assume.lambert-two-body'],
+      } satisfies FormulaResult;
     if (
       destination in SMALL_BODY_TOF &&
       !(horizonsOrbitsLoaded() && hasHorizonsOrbit(destination))
@@ -454,11 +498,21 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         assumptions: ['lab.assume.lambert-two-body'],
       } satisfies FormulaResult;
     }
+    const body = DESTINATIONS[destination as DestinationId];
+    const dep = family.loops > 0 ? loopDepRange(body, win.dep) : win.dep;
+    const tof = family.loops > 0 ? loopTofRange(body, family, dep) : win.tof;
+    if (!tof)
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.porkchop.err-no-window' },
+        assumptions: ['lab.assume.lambert-two-body'],
+      } satisfies FormulaResult;
     const res = computePorkchopFields({
-      depRange: win.dep,
-      arrRange: win.tof,
+      depRange: dep,
+      arrRange: tof,
       steps: [48, 40],
       destinationId: destination as DestinationId,
+      family,
     });
     // The lowest-energy feasible cell: the best date and duration to leave.
     let min = Infinity;
@@ -483,7 +537,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
     }
     // Mars 2020 (R8, R10): drawn only where the model agrees with the flown C3.
     let refPoint: { depDay: number; tofDay: number; c3: number; labelKey: string } | undefined;
-    if (destination === 'mars' && window === '2020') {
+    if (destination === 'mars' && window === '2020' && family.loops === 0) {
       const m = REFERENCE_CASES.mars2020;
       const depDay = gridDay(m.date);
       const tofDay = m.values.cruiseDays.value;
@@ -491,8 +545,11 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       if (v && Math.abs(v.dep * v.dep - m.values.launchC3.value) <= 2)
         refPoint = { depDay, tofDay, c3: m.values.launchC3.value, labelKey: m.labelKey };
     }
-    // The published transfers in this window, each beside the kernel's at its dates (RFC-043).
-    const references: ResultReference[] = compareReferences(destination, win.dep, win.tof)
+    // The published transfers in this window, each beside the kernel's at its dates (RFC-043);
+    // single-revolution all, so none on a loop chart.
+    const references: ResultReference[] = (
+      family.loops > 0 ? [] : compareReferences(destination, win.dep, tof)
+    )
       .filter((r) => r.onChart && !r.ref.excluded)
       .map((r) => ({
         source: r.ref.source,
@@ -530,7 +587,8 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         grid: res.c3,
         vInfArrGrid: res.vInfArr,
         angleGrid: res.angleDeg,
-        typeLine: typeBoundary(DESTINATIONS[destination as DestinationId], win.dep, win.tof),
+        typeLine: typeBoundary(DESTINATIONS[destination as DestinationId], dep, tof),
+        ...(family.loops > 0 ? { loops: family.loops as 1 | 2, branch: family.branch } : {}),
         epochIso: '2026-01-01',
         refPoint,
         destination,
@@ -538,7 +596,10 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
         ...(references.some((r) => r.kind !== 'flown')
           ? { references: references.filter((r) => r.kind !== 'flown') }
           : {}),
-        window: destination === 'mars' ? c3Window(res.depDays, res.c3, mi) : undefined,
+        window:
+          destination === 'mars' && family.loops === 0
+            ? c3Window(res.depDays, res.c3, mi)
+            : undefined,
         units: 'km2/s2',
       },
     } satisfies FormulaResult;

@@ -137,7 +137,7 @@
   const planHref = $derived(
     figure.destination && best.dep >= 0 && best.dep <= 1460
       ? localHref(
-          `/plan?${figure.destination === 'mars' ? '' : `dest=${figure.destination}&`}view=c3&dep=${Math.round(best.dep)}&tof=${Math.round(best.tof)}`,
+          `/plan?${figure.destination === 'mars' ? '' : `dest=${figure.destination}&`}view=c3&dep=${Math.round(best.dep)}&tof=${Math.round(best.tof)}${figure.loops ? `&loops=${figure.loops}${figure.branch === 'higher' ? '&branch=higher' : ''}` : ''}`,
         )
       : null,
   );
@@ -337,7 +337,18 @@
     if (vinf)
       for (const lv of VINF_LEVELS)
         labelAt(contourSegments(vinf.value, lv), fmtNumber(lv, locale), r.warm);
-    if (typeSegs.length) labelAt(typeSegs, t('lab.fig.type-line'), r.textDim);
+    if (typeSegs.length)
+      labelAt(
+        typeSegs,
+        t(
+          figure.loops === 2
+            ? 'lab.fig.type-line-2'
+            : figure.loops === 1
+              ? 'lab.fig.type-line-1'
+              : 'lab.fig.type-line',
+        ),
+        r.textDim,
+      );
     ctx.restore();
 
     // Axes: months along both; the arrival axis is a date axis too.
@@ -538,7 +549,7 @@
   provenance={provenanceText}
   assumptions={hideAssumptions ? '' : assumptionsText}
   {readouts}
-  hint={hover || t('lab.fig.porkchop-hint')}
+  hint={hover || t(figure.loops ? 'lab.fig.porkchop-hint-loops' : 'lab.fig.porkchop-hint')}
   aspect={1.1}
 >
   {#snippet plot()}

@@ -11,7 +11,7 @@
  * `static/data/planets.json` at build time so they stay in sync.
  */
 
-import { NO_LOOPS, type LoopFamily } from './loops';
+import { NO_LOOPS, familyTofRange, type LoopFamily } from './loops';
 import { lambert } from './lambert';
 import { bodyHelio, bodyHelioVel, type HelioBody } from './helio-state';
 import {
@@ -72,6 +72,38 @@ export function vInfPair(
     dep: Math.hypot(s.v1.x - vE.x, s.v1.y - vE.y, s.v1.z - vE.z) * AU_PER_YR_TO_KMS,
     arr: Math.hypot(s.v2.x - vD.x, s.v2.y - vD.y, s.v2.z - vD.z) * AU_PER_YR_TO_KMS,
   };
+}
+
+/** A loop family's time-of-flight axis over a departure window (RFC-045): its shortest transfer
+ *  (2-day flights, 10-day departures), then 1.5 transfer-orbit periods (`familyTofRange`). Null:
+ *  none within 4,000 days. The bake and the Lab card read the same axis from here. */
+export function loopTofRange(
+  destination: HelioBody & { a: number },
+  family: LoopFamily,
+  depRange: [number, number],
+): [number, number] | null {
+  for (let t = 40; t <= 4000; t += 2)
+    for (let d = depRange[0]; d <= depRange[1]; d += 10)
+      if (vInfPair(d, d + t, destination, family)) {
+        const period = 365.25 * Math.pow((1 + destination.a) / 2, 1.5);
+        return familyTofRange(t, period);
+      }
+  return null;
+}
+
+/** A loop chart's departures round a direct-transfer window (RFC-045): one synodic period centred
+ *  on it (at most three years, never narrower than the window; shifted, not cut, at the grid's first day). A window's dates are tuned to the direct transfer; a loop
+ *  transfer's cheap departures fall elsewhere in the cycle (Mars 2026: C3 14.7 in the window's
+ *  six months, 7.9 a year later). */
+export function loopDepRange(
+  destination: { a: number },
+  window: [number, number],
+): [number, number] {
+  const period = 365.25 * Math.pow(destination.a, 1.5);
+  const synodic = Math.min(1095, 1 / Math.abs(1 / 365.25 - 1 / period));
+  const span = Math.max(synodic, window[1] - window[0]);
+  const start = Math.max(0, Math.round((window[0] + window[1]) / 2 - span / 2));
+  return [start, start + Math.round(span)];
 }
 
 /** Prograde angle (deg, 0–360) the transfer sweeps around the Sun from Earth at departure to the

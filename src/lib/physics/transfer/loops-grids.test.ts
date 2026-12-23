@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { loadHorizonsOrbitsFromDisk } from '../ephemeris/horizons-orbits-disk';
 import { LOOP_DESTINATIONS, LOOP_FAMILIES, familyKey } from './loops';
 import { missionDv } from './mission-dv';
+import { loopDepRange } from './lambert-grid';
+import { DESTINATIONS } from './lambert-grid.constants';
 import type { PlanDestinationId } from './lambert-grid.constants';
 
 beforeAll(() => loadHorizonsOrbitsFromDisk());
@@ -35,4 +37,16 @@ describe('the baked loop grids', () => {
         expect(m.total).toBeCloseTo(best.v, 3);
       });
     }
+});
+
+describe('loopDepRange (the Lab loop chart, RFC-045)', () => {
+  it('spans one synodic period round the window, never less than the window, at most 3 years', () => {
+    const [m0, m1] = loopDepRange(DESTINATIONS.mars, [212, 396]);
+    expect(m1 - m0).toBeGreaterThan(750); // Mars: 780 d
+    expect(m0).toBe(0); // centred on the window, shifted at the grid's first day
+    const [h0, h1] = loopDepRange(DESTINATIONS.mercury, [212, 396]);
+    expect(h1 - h0).toBe(184); // Mercury's 116 d is shorter than the window
+    const [b0, b1] = loopDepRange({ a: 1.126 }, [1000, 1200]);
+    expect(b1 - b0).toBeLessThanOrEqual(1096);
+  });
 });

@@ -274,6 +274,9 @@ export type FigureSpec = FigureBase &
         // The 180° line itself, traced by the kernel (`typeBoundary`, the one /plan draws):
         // polylines of [departure day, time of flight in days]. Drawn in place of angleGrid's contour.
         typeLine?: [number, number][][];
+        // Loops round the Sun first (RFC-045): the line then parts Type III / IV (V / VI).
+        loops?: 1 | 2;
+        branch?: 'lower' | 'higher';
         // Calendar date of grid day 0 (departure day d is epochIso + d days).
         epochIso?: string;
         // A flown mission on the same axes (Mars 2020), when the model agrees with its C3.

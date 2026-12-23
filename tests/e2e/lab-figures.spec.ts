@@ -411,6 +411,16 @@ test.describe('/lab step 4 porkchop (2026-12-07)', () => {
     expect(alt).toMatch(/Leave 2026-\d\d-\d\d\. Arrive 2027-\d\d-\d\d/);
     expect(alt).not.toContain('Mars 2020');
   });
+  test('one loop round the Sun (RFC-045): the loop chart, its dates, and /plan with the loops', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    await page.locator('#field-porkchop-loops').selectOption('1');
+    const fig = page.locator('figure.ff:has(.pc-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute('aria-label', /Arrive 2028-/);
+    await expect(page.locator('a.pc-plan').first()).toHaveAttribute('href', /loops=1/);
+  });
 });
 
 test.describe('/lab step 5 orbit (2026-12-08)', () => {

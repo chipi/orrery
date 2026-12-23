@@ -258,6 +258,31 @@ describe('RFC-043 · the porkchop tool carries its references', () => {
     const { result } = callTool(REGISTRY, 'porkchop', { destination: 'mars', window: '2020' }, tEn);
     expect(result.references?.map((r) => r.mission)).toEqual(['Mars 2020']);
   });
+
+  it('takes loops and branch (RFC-045): Venus 2028 with one loop on the lower orbit', () => {
+    const tool = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn }).find(
+      (x) => x.name === 'porkchop',
+    )!;
+    expect(tool.inputSchema.properties.loops.enum).toEqual(['0', '1', '2']);
+    expect(tool.inputSchema.properties.branch.enum).toEqual(['lower', 'higher']);
+    const direct = callTool(REGISTRY, 'porkchop', { destination: 'venus', window: '2028' }, tEn);
+    const loop = callTool(
+      REGISTRY,
+      'porkchop',
+      { destination: 'venus', window: '2028', loops: '1', branch: 'lower' },
+      tEn,
+    );
+    // The loop chart reads its own axis: flights longer than any direct one.
+    expect(loop.result.values.bestTofDay.value).toBeGreaterThan(
+      direct.result.values.bestTofDay.value + 100,
+    );
+    expect(loop.result.values.minC3.value).toBeLessThan(15);
+  });
+
+  it('refuses loops where none are charted', () => {
+    const { result } = callTool(REGISTRY, 'porkchop', { destination: 'jupiter', loops: '1' }, tEn);
+    expect(result.status).toMatchObject({ ok: false });
+  });
 });
 
 describe('RFC-044 · the mission and rocket-lift tools', () => {

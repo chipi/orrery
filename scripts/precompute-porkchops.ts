@@ -23,14 +23,13 @@ import type {
   PlanDestinationId,
 } from '../src/lib/physics/transfer/lambert-grid.constants';
 import { MISSION_KINDS, missionDvAll } from '../src/lib/physics/transfer/mission-dv';
-import { vInfPair } from '../src/lib/physics/transfer/lambert-grid';
+import { loopTofRange } from '../src/lib/physics/transfer/lambert-grid';
 import { DESTINATIONS as HELIO } from '../src/lib/physics/transfer/lambert-grid.constants';
 import {
   LOOP_DESTINATIONS,
   LOOP_FAMILIES,
   NO_LOOPS,
   familyKey,
-  familyTofRange,
   type LoopFamily,
 } from '../src/lib/physics/transfer/loops';
 import type { MissionType } from '../src/types/porkchop-grid';
@@ -182,22 +181,9 @@ function credit(id: PlanDestinationId, failed: number, cells: number): string {
 }
 
 /** One chart: every mission type the destination allows, from one transfer per cell. */
-/** A loop family's time-of-flight axis (loops.ts): its shortest transfer over the departure window
- *  (2-day flights, 10-day departures), then 1.5 transfer-orbit periods. Null: none within 4,000 d. */
-function loopTofRange(
-  id: (typeof LOOP_DESTINATIONS)[number],
-  family: LoopFamily,
-): [number, number] | null {
-  const body = HELIO[id];
-  const [d0, d1] = DEP_RANGE_DAYS;
-  for (let t = 40; t <= 4000; t += 2)
-    for (let d = d0; d <= d1; d += 10)
-      if (vInfPair(d, d + t, body, family)) {
-        const period = 365.25 * Math.pow((1 + body.a) / 2, 1.5);
-        return familyTofRange(t, period);
-      }
-  return null;
-}
+/** A loop family's axis over the departure window (the kernel's `loopTofRange`, as the Lab's). */
+const loopTofRangeFor = (id: (typeof LOOP_DESTINATIONS)[number], family: LoopFamily) =>
+  loopTofRange(HELIO[id], family, DEP_RANGE_DAYS);
 
 function precompute(
   id: PlanDestinationId,
@@ -311,7 +297,7 @@ async function main() {
   let loopGrids = 0;
   for (const id of LOOP_DESTINATIONS) {
     for (const family of LOOP_FAMILIES) {
-      const range = loopTofRange(id, family);
+      const range = loopTofRangeFor(id, family);
       const key = familyKey(family);
       if (!range) {
         process.stdout.write(`  ${id} ${key}: no transfer, not baked\n`);

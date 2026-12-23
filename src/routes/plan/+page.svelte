@@ -1504,7 +1504,7 @@
         <select
           bind:value={destinationId}
           onchange={() => setDestination(destinationId)}
-          class="dest-select"
+          class="plan-select dest-select"
         >
           {#each PLAN_DESTINATION_GROUPS as grp (grp.id)}
             <optgroup label={GROUP_LABEL[grp.id]()}>
@@ -1598,7 +1598,7 @@
       {#if hasLoops(destinationId)}
         <!-- A short landscape phone has no room for five chips: one select (round 1, decision 8). -->
         <select
-          class="dest-select family-select"
+          class="plan-select family-select"
           aria-label={m.plan_loops_aria()}
           data-testid="plan-family-select"
           value={familyKey(family)}
@@ -2168,7 +2168,7 @@
     font-weight: 700;
   }
   /* Sized with the chips beside it, as the /fleet and /missions toolbar select (BrowseToolbar). */
-  .dest-select {
+  .plan-select {
     min-block-size: 30px;
     padding: 0 12px;
     background: var(--color-chip-glass);
@@ -2183,11 +2183,11 @@
     cursor: pointer;
   }
   @media (pointer: coarse) {
-    .dest-select {
+    .plan-select {
       min-block-size: 44px;
     }
   }
-  .dest-select:focus-visible {
+  .plan-select:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 1px;
   }
@@ -2438,7 +2438,7 @@
     .loops-row {
       display: none;
     }
-    .dest-select.family-select {
+    .plan-select.family-select {
       display: block;
       flex: 0 0 auto;
       max-inline-size: 230px;
@@ -2448,9 +2448,14 @@
     .chart-bar > :global(.ui-chip-group) {
       flex: 0 0 auto;
     }
-    .chart-bar:has(.family-select) .legend-desc,
-    .chart-bar:has(.family-select) .legend-hatch + .legend-text {
+    .chart-bar:has(.family-select) .legend-desc {
       display: none;
+    }
+    /* A hatch's name stays (no transfer, too fast to land): it is what the reader must know. */
+    .chart-bar:has(.family-select) .legend-hatch + .legend-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .chart-bar:has(.family-select) .legend-ramp {
       width: 56px;

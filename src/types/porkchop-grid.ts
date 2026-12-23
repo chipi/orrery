@@ -33,6 +33,9 @@ export interface PorkchopGrid {
   model?: '3d' | 'ecliptic-plane';
   /** The kernel's Lambert solver that computed it (RFC-043). */
   solver?: 'izzo';
+  /** A loop family's grid (RFC-045): full loops round the Sun first, and which of the two orbits. */
+  loops?: 1 | 2;
+  branch?: 'lower' | 'higher';
   /** Per type, what the mission burns after a 200 km Earth parking orbit (km/s, unclamped;
    *  `missionDv`, RFC-044), [row][col]: row = TOF axis, col = departure axis. Null where no transfer
    *  exists. */

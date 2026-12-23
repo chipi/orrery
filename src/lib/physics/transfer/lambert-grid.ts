@@ -11,6 +11,7 @@
  * `static/data/planets.json` at build time so they stay in sync.
  */
 
+import { NO_LOOPS, type LoopFamily } from './loops';
 import { lambert } from './lambert';
 import { bodyHelio, bodyHelioVel, type HelioBody } from './helio-state';
 import {
@@ -43,11 +44,13 @@ export interface LambertRequest {
  * difference between the transfer's velocity (Lagrange f/g from the Lambert conic) and the body's
  * own velocity on its eccentric orbit. Scalar or "the planet moves tangentially" forms under-price
  * fast transfers (S1) and, with eccentric planets, miss up to ~2 km/s of Mars' radial motion.
- * Null when Lambert finds no feasible transfer. */
+ * `family`: the loops round the Sun first and their orbit (RFC-045); none by default. Null when
+ * Lambert finds no feasible transfer. */
 export function vInfPair(
   depDay: number,
   arrDay: number,
   destination: HelioBody,
+  family: LoopFamily = NO_LOOPS,
 ): { dep: number; arr: number } | null {
   // Grid days count from 2026-01-01; the elements are at J2000.
   const t1 = depDay + HELIO_GRID_EPOCH_SIM_DAY;
@@ -58,6 +61,7 @@ export function vInfPair(
     bodyHelio(t2, destination),
     (arrDay - depDay) / 365.25,
     MU_SUN,
+    { revs: family.loops, branch: family.branch },
   );
   if (!s) return null;
   const vE = bodyHelioVel(t1, EARTH_ORBIT);

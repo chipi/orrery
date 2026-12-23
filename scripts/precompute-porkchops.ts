@@ -23,6 +23,16 @@ import type {
   PlanDestinationId,
 } from '../src/lib/physics/transfer/lambert-grid.constants';
 import { MISSION_KINDS, missionDvAll } from '../src/lib/physics/transfer/mission-dv';
+import { vInfPair } from '../src/lib/physics/transfer/lambert-grid';
+import { DESTINATIONS as HELIO } from '../src/lib/physics/transfer/lambert-grid.constants';
+import {
+  LOOP_DESTINATIONS,
+  LOOP_FAMILIES,
+  NO_LOOPS,
+  familyKey,
+  familyTofRange,
+  type LoopFamily,
+} from '../src/lib/physics/transfer/loops';
 import type { MissionType } from '../src/types/porkchop-grid';
 import { MOONS } from '../src/lib/physics/transfer/moon-transfer.constants';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
@@ -172,18 +182,39 @@ function credit(id: PlanDestinationId, failed: number, cells: number): string {
 }
 
 /** One chart: every mission type the destination allows, from one transfer per cell. */
-function precompute(id: PlanDestinationId): string {
+/** A loop family's time-of-flight axis (loops.ts): its shortest transfer over the departure window
+ *  (2-day flights, 10-day departures), then 1.5 transfer-orbit periods. Null: none within 4,000 d. */
+function loopTofRange(
+  id: (typeof LOOP_DESTINATIONS)[number],
+  family: LoopFamily,
+): [number, number] | null {
+  const body = HELIO[id];
+  const [d0, d1] = DEP_RANGE_DAYS;
+  for (let t = 40; t <= 4000; t += 2)
+    for (let d = d0; d <= d1; d += 10)
+      if (vInfPair(d, d + t, body, family)) {
+        const period = 365.25 * Math.pow((1 + body.a) / 2, 1.5);
+        return familyTofRange(t, period);
+      }
+  return null;
+}
+
+function precompute(
+  id: PlanDestinationId,
+  family: LoopFamily = NO_LOOPS,
+  tofRange?: [number, number],
+): string {
   const { spec, dep } = specFor(id);
   const [w, h] = STEPS;
   const [depStart, depEnd] = dep;
-  const [tofStart, tofEnd] = spec.tof_range_days;
+  const [tofStart, tofEnd] = tofRange ?? spec.tof_range_days;
   const grids: Partial<Record<MissionType, (number | null)[][]>> = {};
   let failed = 0;
   for (let j = 0; j < h; j++) {
     const tof = tofStart + (j / (h - 1)) * (tofEnd - tofStart);
     for (let i = 0; i < w; i++) {
       const d = depStart + (i / (w - 1)) * (depEnd - depStart);
-      const all = missionDvAll(id, d, tof);
+      const all = missionDvAll(id, d, tof, family);
       if (!all.FLYBY?.feasible) failed++;
       for (const k of MISSION_KINDS) {
         const m = all[k];
@@ -195,10 +226,15 @@ function precompute(id: PlanDestinationId): string {
   }
   const types = MISSION_KINDS.filter((k) => grids[k]);
   const range = id === 'moon' ? moonColourRange : colourRange;
+  const loops =
+    family.loops > 0
+      ? ` Loops: ${family.loops} full loop${family.loops > 1 ? 's' : ''} round the Sun first, the ${family.branch} of the two orbits (RFC-045).`
+      : '';
   const out = {
     destination: id,
+    ...(family.loops > 0 ? { loops: family.loops, branch: family.branch } : {}),
     dep_range_days: dep,
-    tof_range_days: spec.tof_range_days,
+    tof_range_days: tofRange ?? spec.tof_range_days,
     steps: STEPS,
     mission_types: types,
     tof_axis_unit: spec.tof_axis_unit,
@@ -206,7 +242,7 @@ function precompute(id: PlanDestinationId): string {
     model: id === 'moon' ? 'ecliptic-plane' : '3d',
     solver: 'izzo',
     grids,
-    credit: credit(id, failed, w * h),
+    credit: credit(id, failed, w * h) + loops,
   };
   // One grid row a line: the file stays diffable at a third of the indented size.
   return (
@@ -271,10 +307,30 @@ async function main() {
   await writeFile(join(OUT_DIR, 'earth-to-moon.json'), moonJson);
   process.stdout.write(` ${(moonJson.length / 1024).toFixed(0)} KB\n`);
 
+  // Loop families (RFC-045): each on its own axis, from its shortest transfer.
+  let loopGrids = 0;
+  for (const id of LOOP_DESTINATIONS) {
+    for (const family of LOOP_FAMILIES) {
+      const range = loopTofRange(id, family);
+      const key = familyKey(family);
+      if (!range) {
+        process.stdout.write(`  ${id} ${key}: no transfer, not baked\n`);
+        continue;
+      }
+      process.stdout.write(`  ${id} ${key} (${range[0]}-${range[1]} d)…`);
+      const json = precompute(id, family, range);
+      await writeFile(join(OUT_DIR, `earth-to-${id}-${key}.json`), json);
+      process.stdout.write(` ${(json.length / 1024).toFixed(0)} KB\n`);
+      loopGrids++;
+    }
+  }
+
   // Planetary-moon multi-leg grids (ADR-086), started above.
   await moons;
 
-  console.log(`Done. ${DESTINATIONS.length + 1 + MOONS.length} grids written to ${OUT_DIR}/`);
+  console.log(
+    `Done. ${DESTINATIONS.length + 1 + MOONS.length + loopGrids} grids written to ${OUT_DIR}/`,
+  );
 }
 
 main().catch((err) => {

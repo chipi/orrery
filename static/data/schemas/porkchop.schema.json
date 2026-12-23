@@ -104,6 +104,22 @@
       ],
       "description": "Geometry the grid was solved in (RFC-043): '3d' with the real orbital tilts, 'ecliptic-plane' for the Earth→Moon grid (ADR-085, follow-up #682)."
     },
+    "loops": {
+      "description": "Full loops round the Sun before the arrival (RFC-045); absent for single-revolution grids.",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "branch": {
+      "description": "Which of the two loop transfers: the lower or the higher orbit (RFC-045); with loops only.",
+      "type": "string",
+      "enum": [
+        "lower",
+        "higher"
+      ]
+    },
     "solver": {
       "type": "string",
       "enum": [

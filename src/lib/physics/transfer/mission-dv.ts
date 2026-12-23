@@ -16,6 +16,7 @@
  *
  * A flyby burns nothing at the destination. The transfer is the one 3D Lambert solver (ADR-108).
  */
+import { NO_LOOPS, hasLoops, type LoopFamily } from './loops';
 import { vInfPair } from './lambert-grid';
 import { captureBurn, ENTRY_CEILING_KMS, ENTRY_RADIUS_KM, planCaptureOrbit } from './capture';
 import {
@@ -172,15 +173,19 @@ export function missionDv(
   kind: MissionKind,
   depDay: number,
   tofDays: number,
+  family: LoopFamily = NO_LOOPS,
 ): MissionDv {
-  return missionDvAll(dest, depDay, tofDays)[kind] ?? INFEASIBLE;
+  return missionDvAll(dest, depDay, tofDays, family)[kind] ?? INFEASIBLE;
 }
 
-/** Every type a destination allows, from one transfer: a gas giant has no Landing. */
+/** Every type a destination allows, from one transfer: a gas giant has no Landing. `family`: the
+ *  loops round the Sun first (RFC-045), for the loop destinations only; the Moon and the moon trips
+ *  ignore it. */
 export function missionDvAll(
   dest: PlanDestinationId,
   depDay: number,
   tofDays: number,
+  family: LoopFamily = NO_LOOPS,
 ): Partial<Record<MissionKind, MissionDv>> {
   if (dest === 'moon') return earthMoon(depDay, tofDays);
   if (isMoonMissionDest(dest))
@@ -191,7 +196,7 @@ export function missionDvAll(
     );
   const body = DESTINATIONS[dest as DestinationId];
   if (!body) return {};
-  const v = vInfPair(depDay, depDay + tofDays, body);
+  const v = vInfPair(depDay, depDay + tofDays, body, hasLoops(dest) ? family : NO_LOOPS);
   if (!isArrivalPlanet(dest)) {
     // Bennu: its gravity is negligible, so orbiting or landing is matching its speed.
     const rendezvous = (): MissionDv =>

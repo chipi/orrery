@@ -23,8 +23,13 @@ Not changed, by reason:
 
 - **`era` findings:** `era` is the first-flight bucket (schema enum), not service dates.
 - **Self-dismissed:** the report itself calls the claim defensible, optional or correct.
-- **Already right:** Europa Clipper 6,065 kg is the launch mass. Soyuz TMA 2002–2012. Pioneer 11
+- **Already right:** Soyuz TMA 2002–2012. Pioneer 11
   from LC-36B. "First robotic sample" for Luna 16.
+
+- **Corrected 2026-12-23:** Europa Clipper's launch mass was 6,065 kg in the repo, in neither NASA
+  source: JPL's press kit gives about 12,800 lb (5,800 kg), including about 6,060 lb (2,750 kg) of
+  propellant; NASA's "By the Numbers" (2024-10-14) rounds it to 13,000 lb (6,000 kg). The repo
+  uses 5,800 kg everywhere (mission, fleet, the Falcon Heavy launch profile, 14 locales).
 
 **Reading the rest of this file.** The sections below are the record of the 2026-07-14 review pass,
 kept as written, so "fix first" and the finding counts describe that day. The findings were applied

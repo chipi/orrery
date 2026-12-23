@@ -3662,7 +3662,7 @@
   },
   "fleet/orbiter/europa-clipper.json": {
     "best_known_for": "a4c5cc457d",
-    "description": "4e714b5ee2",
+    "description": "6a811966cd",
     "name": "cf7711b047",
     "tagline": "a778b06583"
   },
@@ -11460,15 +11460,15 @@
     "events.flyby-2.label": "3726e29026",
     "events.flyby-2.note": "280c73f370",
     "events.flyby-2.title": "4f37bfab60",
-    "events.launch.description": "e01b1c02a9",
+    "events.launch.description": "39330fe7ce",
     "events.launch.label": "89006102d3",
     "events.launch.note": "259fc936a3",
     "events.launch.title": "cf0817d3b9",
     "events.tli-or-tmi.description": "9b3de8f404",
     "events.tli-or-tmi.label": "a44d900f95",
-    "first": "c439a33d88",
+    "first": "d61056cd85",
     "name": "cf7711b047",
-    "payload": "cc8cd534a0",
+    "payload": "1939733931",
     "type": "20c7d32ea4",
     "vehicle": "d1b5b43a2f",
     "vehicle_stage": "5dc0087d19"

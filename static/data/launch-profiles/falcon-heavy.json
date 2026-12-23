@@ -2,7 +2,7 @@
   "id": "falcon-heavy",
   "name": "Falcon Heavy",
   "source_tier": "flagship",
-  "payloadKg": 6065,
+  "payloadKg": 5800,
   "byMission": {
     "roman": {
       "payloadKg": 8200,
@@ -163,7 +163,7 @@
       "u": "https://en.wikipedia.org/wiki/Falcon_9_Full_Thrust"
     },
     {
-      "l": "NASA — Europa Clipper launch (Falcon Heavy, LC-39A, 14 Oct 2024; all three cores expended; 6,065 kg); second burn after a ~45 min coast",
+      "l": "NASA — Europa Clipper launch (Falcon Heavy, LC-39A, 14 Oct 2024; all three cores expended; about 5,800 kg incl. 2,750 kg propellant, JPL press kit); second burn after a ~45 min coast",
       "u": "https://science.nasa.gov/blogs/europa-clipper/2024/10"
     },
     {

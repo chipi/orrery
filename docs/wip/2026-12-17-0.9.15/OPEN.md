@@ -88,8 +88,11 @@ Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22)
 - Watch: flaky in the full run, passed on retry and alone: /explore?mode=exhibit missed hydration
   in 30 s (desktop); universe-panels "the hero opens the lightbox" (landscape). A plan.spec re-run
   on mobile failed once on `net::ERR_NETWORK_CHANGED` (the host's network changed), then passed.
-- Europa Clipper's launch mass (6,065 kg in the repo, about 5,800 kg in NASA's press kit): kept,
-  operator's decision 7 B (no extra research); a correction touches every copy and 13 locales.
+- Done 2026-12-23 (operator): Europa Clipper's launch mass is JPL's press-kit figure, about
+  5,800 kg incl. 2,750 kg propellant, everywhere (mission, fleet, the Falcon Heavy profile, 14
+  locales); 6,065 kg is in no NASA source (science review). Its C3 of 41.7 km²/s² has no source
+  found: Spaceflight Now's 45,648 km/h at injection gives about 41 if burnout was ~300 km up
+  (derived, not quoted).
 
 ## Waiting on the operator
 

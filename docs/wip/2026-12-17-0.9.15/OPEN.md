@@ -34,9 +34,9 @@ Checking and pushing one branch must not take hours, however big the change. Mea
 
 - `preflight:coverage`: about 20 min (typecheck, lint, 733 unit files twice, validate-data twice,
   the full build).
-- Full e2e, one project per run, `--workers=1`: desktop is 2,314 tests at about 590 per 26 min,
-  about 100 min. Three projects, about 5 h. That is past the 2 h background limit, so one command
-  cannot run them all.
+- Full e2e, one project per run, `--workers=1`, 2,314 tests each: desktop 1.7 h, mobile 1.1 h,
+  mobile-landscape 1.2 h (2026-12-23), so 4 h for the three, before any fix and re-run. That is
+  past the 2 h background limit, so one command cannot run them all.
 - Why so slow, as far as is known:
   - One worker, because a shared preview server dropped connections with two (CLAUDE.md).
   - SwiftShader: no GPU, so a planet scene draws at about 1.3 fps.
@@ -71,6 +71,22 @@ Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22)
 - The moons' µ and radii are JPL SSD's satellite table (the ephemerides' GMs), not fact sheets:
   Phobos, Deimos, Io, Ganymede and Triton changed by 0.06–2 %; the Ganymede, Io and Triton grids
   re-baked.
+- The full e2e of the RFC-044 checkpoint (2026-12-23; desktop 2,208 passed, mobile 1,685, landscape
+  1,603) found and the branch fixed:
+  - /plan's Δv/C3 switch is the shared chip radio.
+  - The in-orbit tours link their shaders during the opening card.
+  - The Lab's repeat cards get unique field ids.
+  - The MESSENGER peakHold case flies its first Mercury flyby.
+  - On a landscape phone /plan's chart was 40 px tall: the controls take one row each there, and the
+    credit sits on the chart's edge (operator, 2026-12-23).
+  - plan.spec's pin test picks its cells inside the heatmap (`plot-margin.ts`; operator,
+    2026-12-23).
+- Open: the `plan-selector-bar` visual baseline on mobile-landscape dates from 0.9.9, before the
+  ORBIT chip; it is regenerated with the Regenerate visual snapshots workflow on the pushed
+  branch.
+- Watch: flaky in the full run, passed on retry and alone: /explore?mode=exhibit missed hydration
+  in 30 s (desktop); universe-panels "the hero opens the lightbox" (landscape). A plan.spec re-run
+  on mobile failed once on `net::ERR_NETWORK_CHANGED` (the host's network changed), then passed.
 - Europa Clipper's launch mass (6,065 kg in the repo, about 5,800 kg in NASA's press kit): kept,
   operator's decision 7 B (no extra research); a correction touches every copy and 13 locales.
 

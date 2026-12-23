@@ -73,6 +73,7 @@
     chartTypeBoundary,
     needsHorizons,
   } from '$lib/plan/chart';
+  import { PLOT_MARGIN } from '$lib/plan/plot-margin';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
   import { getLocale } from '$lib/paraglide/runtime';
   import type { LocaleCode } from '$lib/locale';
@@ -360,10 +361,7 @@
   });
 
   // ─── Plot geometry ───────────────────────────────────────────────
-  const ML = 64;
-  const MR = 18;
-  const MT = 24;
-  const MB = 44;
+  const { left: ML, right: MR, top: MT, bottom: MB } = PLOT_MARGIN;
 
   // ─── URL ↔ filter sync (mirrors /missions pattern) ───────────────
   // ?dest=jupiter&type=flyby pre-applies on first load; selector
@@ -2307,6 +2305,58 @@
   @media (hover: none) {
     .touch-hint {
       display: block;
+    }
+  }
+  /* A short landscape phone (~290 px of page): two rows of controls and a two-line chart bar left
+     the chart 40 px. One row each, the credit on the chart's bottom edge as a map's attribution
+     (operator 2026-12-23); the touch hint sits above it. */
+  @media (orientation: landscape) and (max-height: 480px) {
+    .selector-bar {
+      flex-wrap: nowrap;
+      padding: 2px 12px;
+    }
+    .selector-key {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .dest-label {
+      min-width: 0;
+    }
+    .dest-select {
+      max-inline-size: 160px;
+      text-overflow: ellipsis;
+    }
+    .chart-bar {
+      flex-wrap: nowrap;
+      padding: 2px 14px;
+    }
+    .chart-legend {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .chart-credit {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      z-index: 4;
+      max-width: calc(100% - 16px);
+      margin: 0;
+      padding: 1px 6px;
+      font-size: 10px;
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(4, 4, 12, 0.78);
+      border-radius: 3px;
+    }
+    .touch-hint {
+      bottom: 30px;
     }
   }
 

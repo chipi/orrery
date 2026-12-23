@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { openPlanSheet } from './_helpers/plan-sheet';
+import { dismissFlyOpening } from './_helpers/hud-expand';
 
 /**
  * /plan → /fly handoff (slice G1, UXD-042): the rocket chosen on /plan reaches /fly as
@@ -140,7 +141,10 @@ test.describe('/fly after /plan', () => {
     await page.goto('/fly?dest=moon&type=orbit&dep=9000&tof=4');
     const scrub = page.locator('input.scrub');
     await expect(scrub).toBeAttached({ timeout: 30_000 });
-    await page.getByRole('button', { name: /pause/i }).first().click();
+    // On touch the opening card holds the film; clear it, then pause where the bar offers it.
+    await dismissFlyOpening(page);
+    const pause = page.getByRole('button', { name: /pause/i }).first();
+    if (await pause.isVisible().catch(() => false)) await pause.click();
     await scrub.evaluate((el: HTMLInputElement) => {
       el.value = '0.45';
       el.dispatchEvent(new Event('input', { bubbles: true }));

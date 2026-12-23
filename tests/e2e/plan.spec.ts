@@ -1,4 +1,5 @@
 import { test, expect, type ConsoleMessage } from '@playwright/test';
+import { PLOT_MARGIN } from '../../src/lib/plan/plot-margin';
 import { isExpectedNoise } from './_helpers/console-errors';
 import { openPlanSheet, setPlanSheet } from './_helpers/plan-sheet';
 
@@ -58,8 +59,14 @@ test.describe('/plan — porkchop computes and renders', () => {
     const canvas = page.locator('canvas.porkchop');
     const box = await canvas.boundingBox();
     if (!box) return;
+    // Two cells inside the heatmap (its margins: plot-margin.ts), a third and two thirds across:
+    // on a landscape phone the heatmap is ~70 px tall, so fixed offsets from the centre missed it.
+    const cell = (fx: number, fy: number) => ({
+      x: PLOT_MARGIN.left + fx * (box.width - PLOT_MARGIN.left - PLOT_MARGIN.right),
+      y: PLOT_MARGIN.top + fy * (box.height - PLOT_MARGIN.top - PLOT_MARGIN.bottom),
+    });
     // Click cell A (left side).
-    await canvas.click({ position: { x: box.width / 2 - 60, y: box.height / 2 - 30 } });
+    await canvas.click({ position: cell(0.35, 0.3) });
     const panel = page.getByRole('complementary', { name: /Mission summary/i });
     const sandbox = panel.locator('[data-testid="plan-sandbox"]');
     await openPlanSheet(page);
@@ -71,7 +78,7 @@ test.describe('/plan — porkchop computes and renders', () => {
 
     // Click cell B (different position); on a phone the open sheet covers the chart.
     await setPlanSheet(page, false);
-    await canvas.click({ position: { x: box.width / 2 + 60, y: box.height / 2 + 30 } });
+    await canvas.click({ position: cell(0.65, 0.7) });
     const compare = panel.locator('[data-testid="plan-sandbox-compare"]');
     await openPlanSheet(page);
     await expect(compare).toBeVisible();

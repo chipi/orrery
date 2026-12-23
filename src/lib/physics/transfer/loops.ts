@@ -31,6 +31,19 @@ export function hasLoops(dest: string): boolean {
   return (LOOP_DESTINATIONS as readonly string[]).includes(dest);
 }
 
+/** The family a destination flies: none where loops are not charted (every caller's one guard). */
+export function familyFor(dest: string, f: LoopFamily): LoopFamily {
+  return hasLoops(dest) ? f : NO_LOOPS;
+}
+
+/** Writes a family as URL or tool parameters, the inverse of `parseFamily`: `loops=1|2`, and
+ *  `branch=higher` only when not the default; nothing for no loops. */
+export function setFamilyParams(params: URLSearchParams, f: LoopFamily): void {
+  if (f.loops === 0) return;
+  params.set('loops', String(f.loops));
+  if (f.branch === 'higher') params.set('branch', 'higher');
+}
+
 /** A family's file key: `1l`, `2h`; empty for no loops. */
 export function familyKey(f: LoopFamily): string {
   return f.loops === 0 ? '' : `${f.loops}${f.branch === 'higher' ? 'h' : 'l'}`;

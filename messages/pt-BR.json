@@ -1967,7 +1967,7 @@
   "plan_type_v": "Tipo V · 2 voltas + menos de 180°",
   "plan_type_vi": "Tipo VI · 2 voltas + mais de 180°",
   "plan_refs_group_loop": "Transferência com voltas já voada",
-  "plan_refs_group_loop_note": "A Magellan fez o caminho mais longo: lançada em maio de 1989, tarde demais para a janela direta de 1988, deu uma volta e meia em torno do Sol. As fontes informam suas datas e voltas, mas não sua energia de lançamento; a do Orrery é calculada para essas datas. Ela foi lançada antes dos anos deste gráfico, por isso não tem marcador nele.",
+  "plan_refs_group_loop_note": "A Magellan fez o caminho mais longo: lançada em maio de 1989, após o atraso causado pelo Challenger, deu uma volta e meia em torno do Sol. As fontes informam suas datas e suas voltas, mas não sua energia de lançamento; a do Orrery é calculada para essas datas. Ela foi lançada antes dos anos cobertos por este gráfico e, por isso, não tem marcador nele.",
   "plan_refs_mission_type": "{mission} · Tipo {type}",
   "plan_refs_q_loops": "Voltas ao redor do Sol",
   "plan_refs_loops_agree": "concorda: uma volta completa e, depois, o caminho até o planeta",

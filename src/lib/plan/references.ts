@@ -4,6 +4,7 @@
  * (`compareReferences` in `porkchop-references.ts`), the one the Lab and MCP read. Small bodies and
  * Pluto need the Horizons orbits loaded first (`ensureHorizonsOrbits`).
  */
+import { NO_LOOPS, type LoopFamily } from '$lib/physics/transfer/loops';
 import { formatNumber } from '$lib/format';
 import type { LocaleCode } from '$lib/locale';
 import {
@@ -43,8 +44,9 @@ export function planReferences(
   destination: string,
   depRange: [number, number],
   tofRange: [number, number],
+  family: LoopFamily = NO_LOOPS,
 ): PlanReferenceGroup[] {
-  const all = compareReferences(destination, depRange, tofRange);
+  const all = compareReferences(destination, depRange, tofRange, family);
   const groups: PlanReferenceGroup[] = [];
   for (const id of ['handbook', 'tool', 'flown', 'loop'] as const) {
     const mine = all.filter((r) => groupOf(r.ref) === id);

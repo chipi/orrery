@@ -16,7 +16,7 @@
  *
  * A flyby burns nothing at the destination. The transfer is the one 3D Lambert solver (ADR-108).
  */
-import { NO_LOOPS, hasLoops, type LoopFamily } from './loops';
+import { NO_LOOPS, familyFor, type LoopFamily } from './loops';
 import { vInfPair } from './lambert-grid';
 import { captureBurn, ENTRY_CEILING_KMS, ENTRY_RADIUS_KM, planCaptureOrbit } from './capture';
 import {
@@ -196,7 +196,7 @@ export function missionDvAll(
     );
   const body = DESTINATIONS[dest as DestinationId];
   if (!body) return {};
-  const v = vInfPair(depDay, depDay + tofDays, body, hasLoops(dest) ? family : NO_LOOPS);
+  const v = vInfPair(depDay, depDay + tofDays, body, familyFor(dest, family));
   if (!isArrivalPlanet(dest)) {
     // Bennu: its gravity is negligible, so orbiting or landing is matching its speed.
     const rendezvous = (): MissionDv =>

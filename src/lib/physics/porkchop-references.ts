@@ -9,7 +9,7 @@
 import { REFERENCE_CASES, type RefSourceId } from './reference-cases';
 import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
 import { vInfPair } from './transfer/lambert-grid';
-import { NO_LOOPS, type LoopBranch } from './transfer/loops';
+import { NO_LOOPS, type LoopBranch, type LoopFamily } from './transfer/loops';
 import { DESTINATIONS, type DestinationId } from './transfer/lambert-grid.constants';
 
 export interface PorkchopReference {
@@ -200,9 +200,9 @@ const flown: PorkchopReference[] = [
     dep: '1989-05-04',
     arr: '1990-08-10',
     where:
-      'mission catalog: launched 4 May 1989, "placed into a Type IV transfer orbit to Venus", cruise to 10 August 1990; DESCANSO ch. 5: "one-and-a-half times around the Sun"',
+      'mission catalog: launched 4 May 1989, "placed into a Type IV transfer orbit to Venus", cruise to 10 August 1990; DESCANSO 8 §5.1, p. 214: "one-and-a-half times around the Sun"',
     dateSource: 'R45',
-    note: 'Neither source gives its launch energy or arrival speed: Orrery solves them at its dates, on the lower of the two 1-loop orbits (the higher needs C3 above 300).',
+    note: "Neither source gives its launch energy or arrival speed (JPL's 1990 Venus Explorer's Guide gives speeds 13 hours out and at orbit insertion, inside Venus' pull, not the speed far from it): Orrery solves them at its dates, on the lower of the two 1-loop orbits (the higher needs C3 above 300).",
   },
 ];
 
@@ -284,12 +284,13 @@ const theirs = (r: PorkchopReference, q: ComparedQuantity) =>
 
 /** Every reference for a destination beside the kernel's transfer at its dates, rows with the same
  *  source and dates merged, sorted by launch window with Type II before Type I. `onChart` says which
- *  fall inside `depRange` (grid days) and `tofRange` (days). Small bodies and Pluto need the Horizons
+ *  fall inside `depRange` (grid days) and `tofRange` (days) on a chart of `chartFamily`. Small bodies and Pluto need the Horizons
  *  orbits loaded first. Empty for a destination that is not a heliocentric Lambert body. */
 export function compareReferences(
   destination: string,
   depRange: [number, number],
   tofRange: [number, number],
+  chartFamily: LoopFamily = NO_LOOPS,
 ): ReferenceComparison[] {
   const body = DESTINATIONS[destination as DestinationId];
   if (!body) return [];
@@ -330,7 +331,10 @@ export function compareReferences(
       optimizes: ref.optimizes ? [ref.optimizes] : [],
       depDay,
       tofDays,
+      // On the chart of its own family only: a Type II row never marks a loop chart (RFC-045).
       onChart:
+        family.loops === chartFamily.loops &&
+        (family.loops === 0 || family.branch === chartFamily.branch) &&
         depDay >= depRange[0] &&
         depDay <= depRange[1] &&
         tofDays >= tofRange[0] &&

@@ -196,3 +196,44 @@ describe('lambert with loops (#680)', () => {
     expect(c3(1, 'higher').c3).toBeGreaterThan(lower.c3);
   });
 });
+
+describe('lambert multi-revolution properties (RFC-045, seeded sweep)', () => {
+  // Canonical units (µ = 1, r1 = 1): 30 geometries × 1 and 2 loops × prograde and retrograde,
+  // flight times scanned upward in 0.2 steps from below each family's shortest transfer.
+  it('above the shortest transfer both orbits exist, land on r2, lower below higher, a continuous', () => {
+    const rand = rng(680);
+    let families = 0;
+    for (let g = 0; g < 30; g++) {
+      const rho = 0.4 + 2.1 * rand();
+      const th = (10 + 340 * rand()) * (Math.PI / 180);
+      const r1 = { x: 1, y: 0, z: 0 };
+      const r2 = { x: rho * Math.cos(th), y: rho * Math.sin(th), z: 0.2 * rho * (rand() - 0.5) };
+      for (const revs of [1, 2])
+        for (const retrograde of [false, true]) {
+          let seen = false;
+          let prev: { lo: number; hi: number } | null = null;
+          for (let T = 0.5; T < 45; T += 0.2) {
+            const lo = lambert(r1, r2, T, 1, { revs, branch: 'lower', retrograde });
+            const hi = lambert(r1, r2, T, 1, { revs, branch: 'higher', retrograde });
+            if (!seen) {
+              expect(hi === null, `g${g} N${revs} T${T.toFixed(1)}`).toBe(lo === null);
+              if (!lo) continue;
+              seen = true;
+              families += 1;
+            }
+            // once they exist, they exist for every longer flight
+            expect(lo && hi, `g${g} N${revs} T${T.toFixed(1)}`).toBeTruthy();
+            for (const s of [lo!, hi!])
+              expect(dist(propagateConic(r1, s.v1, 1)(T), r2)).toBeLessThan(1e-6);
+            expect(lo!.a).toBeLessThanOrEqual(hi!.a * (1 + 1e-9));
+            if (prev) {
+              expect(Math.abs(lo!.a / prev.lo - 1)).toBeLessThan(0.2);
+              expect(Math.abs(hi!.a / prev.hi - 1)).toBeLessThan(0.2);
+            }
+            prev = { lo: lo!.a, hi: hi!.a };
+          }
+        }
+    }
+    expect(families).toBe(120);
+  });
+});

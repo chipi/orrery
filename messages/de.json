@@ -1967,7 +1967,7 @@
   "plan_type_v": "Typ V · 2 Umläufe + unter 180°",
   "plan_type_vi": "Typ VI · 2 Umläufe + über 180°",
   "plan_refs_group_loop": "Geflogener Transfer mit Umläufen",
-  "plan_refs_group_loop_note": "Magellan nahm den langen Weg: Die Sonde startete im Mai 1989, zu spät für das direkte Startfenster von 1988, und umrundete die Sonne anderthalbmal. Die Quellen nennen ihre Daten und Umläufe, nicht aber ihre Startenergie; die von Orrery wird für ihre Daten berechnet. Der Start lag vor den Jahren dieses Diagramms, daher hat sie darin keine Markierung.",
+  "plan_refs_group_loop_note": "Magellan nahm den langen Weg: Die Sonde startete im Mai 1989 nach der Verzögerung durch die Challenger-Katastrophe und umrundete die Sonne anderthalbmal. Die Quellen nennen ihre Daten und Umläufe, nicht aber ihre Startenergie; die von Orrery wird zu ihren Daten berechnet. Der Start lag vor den Jahren dieses Diagramms, daher trägt es keine Markierung dafür.",
   "plan_refs_mission_type": "{mission} · Typ {type}",
   "plan_refs_q_loops": "Umläufe um die Sonne",
   "plan_refs_loops_agree": "stimmt überein: eine volle Umrundung, danach der Weg zum Planeten",

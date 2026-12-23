@@ -545,11 +545,9 @@ export const porkchop: FormulaDef<{
       if (v && Math.abs(v.dep * v.dep - m.values.launchC3.value) <= 2)
         refPoint = { depDay, tofDay, c3: m.values.launchC3.value, labelKey: m.labelKey };
     }
-    // The published transfers in this window, each beside the kernel's at its dates (RFC-043);
-    // single-revolution all, so none on a loop chart.
-    const references: ResultReference[] = (
-      family.loops > 0 ? [] : compareReferences(destination, win.dep, tof)
-    )
+    // The published transfers in this window, each beside the kernel's at its dates (RFC-043),
+    // on the chart of their own family (RFC-045).
+    const references: ResultReference[] = compareReferences(destination, dep, tof, family)
       .filter((r) => r.onChart && !r.ref.excluded)
       .map((r) => ({
         source: r.ref.source,

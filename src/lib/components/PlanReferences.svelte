@@ -38,20 +38,27 @@
     $props();
 
   // Names and citations stay as the sources print them (never translated).
-  const CITE: Record<ReferenceGroupId, { text: string; href: string }> = {
-    handbook: {
-      text: 'Burke, Falck & McGuire, NASA/TM-2010-216764 (2010)',
-      href: REF_SOURCES.R36.url,
-    },
-    tool: {
-      text: 'NASA/JPL Solar System Dynamics, Mission Design API',
-      href: REF_SOURCES.R43.url,
-    },
-    flown: { text: 'ULA, Atlas V mission overview booklets', href: REF_SOURCES.R37.url },
-    loop: {
-      text: 'NASA PDS, Magellan mission catalog; JPL DESCANSO series 8, ch. 5',
-      href: REF_SOURCES.R44.url,
-    },
+  const CITE: Record<ReferenceGroupId, { text: string; href: string }[]> = {
+    handbook: [
+      {
+        text: 'Burke, Falck & McGuire, NASA/TM-2010-216764 (2010)',
+        href: REF_SOURCES.R36.url,
+      },
+    ],
+    tool: [
+      {
+        text: 'NASA/JPL Solar System Dynamics, Mission Design API',
+        href: REF_SOURCES.R43.url,
+      },
+    ],
+    flown: [{ text: 'ULA, Atlas V mission overview booklets', href: REF_SOURCES.R37.url }],
+    loop: [
+      { text: 'NASA PDS, Magellan mission catalog', href: REF_SOURCES.R44.url },
+      {
+        text: 'Imbriale (ed.), Spaceborne Antennas for Planetary Exploration, JPL DESCANSO 8, §5.1',
+        href: REF_SOURCES.R45.url,
+      },
+    ],
   };
 
   const GROUP_TITLE: Record<ReferenceGroupId, () => string> = {
@@ -97,9 +104,9 @@
     <section class="refs-group" data-testid="plan-refs-{g.id}">
       <h3 class="refs-title">{GROUP_TITLE[g.id]()}</h3>
       <p class="refs-cite">
-        <a href={CITE[g.id].href} target="_blank" rel="noopener noreferrer external"
-          >{CITE[g.id].text}</a
-        >
+        {#each CITE[g.id] as c, i (c.href)}{#if i > 0};
+          {/if}<a href={c.href} target="_blank" rel="noopener noreferrer external">{c.text}</a
+          >{/each}
       </p>
       <p class="refs-note">{GROUP_NOTE[g.id]()}</p>
       <table class="refs-table">

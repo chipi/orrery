@@ -61,6 +61,14 @@ test.describe('/plan loop transfers (RFC-045)', () => {
     await expect(page.getByTestId('plan-family-select')).toHaveCount(0);
   });
 
+  test('switching to a destination without loops drops them from the URL', async ({ page }) => {
+    await page.goto('/plan?dest=venus&loops=1&branch=higher');
+    await canvasReady(page);
+    await page.locator('select.dest-select').selectOption('jupiter');
+    await expect(page).toHaveURL(/dest=jupiter/);
+    await expect(page).not.toHaveURL(/loops=|branch=/);
+  });
+
   test('Venus references: Magellan, Type IV, its loops beside Orrery’s', async ({ page }) => {
     await page.goto('/plan?dest=venus');
     await canvasReady(page);

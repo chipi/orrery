@@ -82,6 +82,7 @@
     familyKey,
     hasLoops,
     parseFamily,
+    setFamilyParams,
     type LoopFamily,
   } from '$lib/physics/transfer/loops';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
@@ -226,7 +227,7 @@
   );
   let refGroups = $derived(
     chartReady && activeGrid
-      ? planReferences(destinationId, activeGrid.dep_range_days, activeGrid.tof_range_days)
+      ? planReferences(destinationId, activeGrid.dep_range_days, activeGrid.tof_range_days, gFamily)
       : [],
   );
   let refRows = $derived(referenceRows(refGroups));
@@ -483,15 +484,11 @@
     }
     if (!urlApplied) {
       // The first push runs before the URL is read: keep the loops it brings, as ?type above.
-      const urlLoops = page.url.searchParams.get('loops');
-      if (urlLoops === '1' || urlLoops === '2') {
-        params.set('loops', urlLoops);
-        if (page.url.searchParams.get('branch') === 'higher') params.set('branch', 'higher');
-      }
-    } else if (family.loops > 0) {
-      params.set('loops', String(family.loops));
-      if (family.branch === 'higher') params.set('branch', 'higher');
-    }
+      setFamilyParams(
+        params,
+        parseFamily(page.url.searchParams.get('loops'), page.url.searchParams.get('branch')),
+      );
+    } else setFamilyParams(params, family);
     // The rocket the user picked stays in the URL, so a reload or a shared link keeps it.
     // Before the rocket list has loaded, an incoming ?rocket= is carried through unchanged.
     if (!urlApplied) {
@@ -1287,10 +1284,7 @@
     if (mass) params.set('mass', String(Math.round(mass)));
     params.set('dep', String(Math.round(dates.dep)));
     params.set('tof', String(Math.round(dates.tof)));
-    if (fam.loops > 0) {
-      params.set('loops', String(fam.loops));
-      if (fam.branch === 'higher') params.set('branch', 'higher');
-    }
+    setFamilyParams(params, fam);
     return localHref(`/fly?${params.toString()}`);
   }
 

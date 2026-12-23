@@ -1967,7 +1967,7 @@
   "plan_type_v": "Type V · 2 boucles + moins de 180°",
   "plan_type_vi": "Type VI · 2 boucles + plus de 180°",
   "plan_refs_group_loop": "Transfert en boucle effectué",
-  "plan_refs_group_loop_note": "Magellan a pris le chemin des écoliers : lancée en mai 1989, trop tard pour la fenêtre directe de 1988, la sonde a effectué une boucle et demie autour du Soleil. Les sources donnent ses dates et ses boucles, mais pas son énergie de lancement ; celle d’Orrery est calculée à partir de ses dates. Son lancement est antérieur aux années de ce graphique : elle n’y a donc pas de marqueur.",
+  "plan_refs_group_loop_note": "Magellan a pris le chemin des écoliers : lancée en mai 1989 après le retard causé par Challenger, la sonde a effectué une boucle et demie autour du Soleil. Les sources donnent ses dates et ses boucles, mais pas son énergie de lancement ; celle d’Orrery est calculée à partir de ses dates. Elle a été lancée avant les années couvertes par ce graphique : elle n’y a donc aucun repère.",
   "plan_refs_mission_type": "{mission} · Type {type}",
   "plan_refs_q_loops": "Boucles autour du Soleil",
   "plan_refs_loops_agree": "concorde : une boucle complète, puis la trajectoire vers la planète",

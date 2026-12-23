@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { familyKey, familyTofRange, hasLoops, NO_LOOPS, parseFamily } from './loops';
+import {
+  familyFor,
+  familyKey,
+  familyTofRange,
+  hasLoops,
+  LOOP_FAMILIES,
+  NO_LOOPS,
+  parseFamily,
+  setFamilyParams,
+} from './loops';
 import { missionDv } from './mission-dv';
 
 describe('loop families (RFC-045)', () => {
@@ -41,5 +50,27 @@ describe('the mission formula with loops', () => {
     expect(missionDv('jupiter', 'ORBIT', 300, 900, ONE_LOWER)).toEqual(
       missionDv('jupiter', 'ORBIT', 300, 900),
     );
+  });
+});
+
+describe('the one guard and the one URL writer', () => {
+  it('familyFor drops a family where loops are not charted', () => {
+    expect(familyFor('venus', LOOP_FAMILIES[0])).toEqual(LOOP_FAMILIES[0]);
+    expect(familyFor('jupiter', LOOP_FAMILIES[0])).toBe(NO_LOOPS);
+    expect(familyFor('phobos', LOOP_FAMILIES[3])).toBe(NO_LOOPS);
+  });
+
+  it('setFamilyParams round-trips through parseFamily, and writes nothing for no loops', () => {
+    for (const f of [NO_LOOPS, ...LOOP_FAMILIES]) {
+      const p = new URLSearchParams();
+      setFamilyParams(p, f);
+      expect(parseFamily(p.get('loops'), p.get('branch'))).toEqual(f);
+    }
+    const none = new URLSearchParams();
+    setFamilyParams(none, NO_LOOPS);
+    expect(none.size).toBe(0);
+    const lower = new URLSearchParams();
+    setFamilyParams(lower, LOOP_FAMILIES[0]);
+    expect(lower.toString()).toBe('loops=1');
   });
 });

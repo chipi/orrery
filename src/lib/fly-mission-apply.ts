@@ -1,4 +1,4 @@
-import { NO_LOOPS, familyKey, type LoopFamily } from '$lib/physics/transfer/loops';
+import { NO_LOOPS, familyFor, familyKey, type LoopFamily } from '$lib/physics/transfer/loops';
 import {
   destinationPos,
   earthPos,
@@ -977,7 +977,8 @@ export function computePlanApply(
 ): PlanApplyResult {
   const isFlyby = type === 'FLYBY';
   // A flight with an arrival act knows its real arrival: the cruise arc runs to it (RFC-044 step 6).
-  const family = extras.family ?? NO_LOOPS;
+  // A moon trip, or a destination without loop charts, flies no loops (RFC-045 decision 2).
+  const family = extras.targetMoon ? NO_LOOPS : familyFor(dest, extras.family ?? NO_LOOPS);
   const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon, family);
   // A flyby with an arrival act ends leaving the planet's sphere (decision 6): no return leg, which
   // nothing in the plan priced. Other flybys keep the free return until their act lands.

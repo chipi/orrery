@@ -80,6 +80,20 @@
       ]
     },
     {
+      "id": "magellan-loop-transfer",
+      "name": "NASA PDS and JPL DESCANSO · Magellan's loop transfer",
+      "catalog": "NASA Planetary Data System, Magellan mission catalog (MGN-V-RSS-1-BSR-V1); Imbriale (ed.), Spaceborne Antennas for Planetary Exploration, JPL DESCANSO series 8 (2006), §5.1",
+      "category": "planetary-model",
+      "description": "Magellan's launch and arrival dates, its Type IV transfer and its one and a half turns round the Sun. /plan's References tab sets Orrery's 1-loop transfer at those dates beside them.",
+      "source_url": "https://pds-geosciences.wustl.edu/mgn/mgn-v-rss-1-bsr-v1/mg_2312/catalog/mission.cat",
+      "license_short": "Facts-only",
+      "license_url": "https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_05.pdf",
+      "license_rationale": "Only dates and the transfer type are used; neither document is reproduced.",
+      "used_on": [
+        "plan"
+      ]
+    },
+    {
       "id": "izzo-2015-lambert",
       "name": "Izzo · Revisiting Lambert's problem (2015)",
       "catalog": "Izzo D. 2015, \"Revisiting Lambert's problem\", Celestial Mechanics and Dynamical Astronomy 121, 1–15 (doi:10.1007/s10569-014-9587-y)",

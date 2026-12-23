@@ -212,7 +212,7 @@
   import type { Mission, MissionEvent } from '$types/mission';
   import type { LocalizedScenario } from '$types/scenario';
   import * as m from '$lib/paraglide/messages';
-  import { hasLoops, parseFamily } from '$lib/physics/transfer/loops';
+  import { parseFamily } from '$lib/physics/transfer/loops';
   import { familyLabel } from '$lib/plan/loop-label';
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
@@ -3455,8 +3455,8 @@
           url.searchParams.get('rocket'),
           Number.isFinite(massParam) && massParam > 0 ? massParam : null,
         );
-        // A loop transfer (RFC-045), for the destinations that have them.
-        if (resolved.kind !== 'moon' && !resolved.targetMoon && hasLoops(resolved.dest))
+        // A loop transfer (RFC-045); computePlanApply drops it where loops are not charted.
+        if (resolved.kind !== 'moon')
           extras.family = parseFamily(
             url.searchParams.get('loops'),
             url.searchParams.get('branch'),

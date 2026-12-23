@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PORKCHOP_REFERENCES, compareReferences, porkchopReferences } from './porkchop-references';
+import { NO_LOOPS } from './transfer/loops';
 import { REF_SOURCES, REFERENCE_CASES } from './reference-cases';
 
 const iso = /^\d{4}-\d{2}-\d{2}$/;
@@ -57,5 +58,34 @@ describe('porkchop references', () => {
     expect(c3).toBeGreaterThan(5);
     expect(c3).toBeLessThan(10);
     expect(arr).toBeLessThan(6);
+  });
+});
+
+describe('a reference marks only the chart of its own family (RFC-045)', () => {
+  it('NASA’s Type II rows mark the direct chart, never a loop chart over the same dates', () => {
+    const all: [number, number] = [0, 1460];
+    const tof: [number, number] = [100, 1300];
+    const direct = compareReferences('mars', all, tof).filter((r) => r.onChart);
+    expect(direct.length).toBeGreaterThan(0);
+    for (const fam of [
+      { loops: 1, branch: 'lower' } as const,
+      { loops: 2, branch: 'higher' } as const,
+    ])
+      expect(compareReferences('mars', all, tof, fam).filter((r) => r.onChart)).toEqual([]);
+    expect(compareReferences('mars', all, tof, NO_LOOPS).filter((r) => r.onChart).length).toBe(
+      direct.length,
+    );
+  });
+
+  it('Magellan marks a 1-loop lower chart that covers 1989, and no other', () => {
+    const dep: [number, number] = [-14_000, 0]; // grid days from 2026: 1989 is about −13,400
+    const tof: [number, number] = [100, 700];
+    const on = (fam = NO_LOOPS) =>
+      compareReferences('venus', dep, tof, fam).some(
+        (r) => r.ref.mission === 'Magellan' && r.onChart,
+      );
+    expect(on({ loops: 1, branch: 'lower' })).toBe(true);
+    expect(on({ loops: 1, branch: 'higher' })).toBe(false);
+    expect(on()).toBe(false);
   });
 });

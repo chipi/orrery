@@ -10,6 +10,7 @@
   Geometry (resampling, contours, month ticks): porkchop-scene.ts.
 -->
 <script lang="ts">
+  import { setFamilyParams } from '$lib/physics/transfer/loops';
   import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
   import { getLocale } from '$lib/paraglide/runtime';
@@ -133,11 +134,16 @@
       }),
     };
   });
+  const familyQuery = $derived.by(() => {
+    const p = new URLSearchParams();
+    setFamilyParams(p, { loops: figure.loops ?? 0, branch: figure.branch ?? 'lower' });
+    return p.size ? `&${p}` : '';
+  });
   // /plan covers 2026–2029 departures for these destinations: open the lowest-C3 transfer there.
   const planHref = $derived(
     figure.destination && best.dep >= 0 && best.dep <= 1460
       ? localHref(
-          `/plan?${figure.destination === 'mars' ? '' : `dest=${figure.destination}&`}view=c3&dep=${Math.round(best.dep)}&tof=${Math.round(best.tof)}${figure.loops ? `&loops=${figure.loops}${figure.branch === 'higher' ? '&branch=higher' : ''}` : ''}`,
+          `/plan?${figure.destination === 'mars' ? '' : `dest=${figure.destination}&`}view=c3&dep=${Math.round(best.dep)}&tof=${Math.round(best.tof)}${familyQuery}`,
         )
       : null,
   );

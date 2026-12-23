@@ -1967,7 +1967,7 @@
   "plan_type_v": "Tipo V · 2 giri + meno di 180°",
   "plan_type_vi": "Tipo VI · 2 giri + oltre 180°",
   "plan_refs_group_loop": "Trasferimento a giri già percorso",
-  "plan_refs_group_loop_note": "Magellan prese la via lunga: lanciata nel maggio 1989, troppo tardi per la finestra diretta del 1988, compì un giro e mezzo attorno al Sole. Le fonti ne riportano le date e i giri, non l'energia di lancio; quella di Orrery è calcolata a partire dalle sue date. Il lancio è precedente agli anni di questo grafico, quindi non vi compare alcun indicatore.",
+  "plan_refs_group_loop_note": "Magellan scelse la via più lunga: lanciata nel maggio 1989 dopo il ritardo seguito al disastro del Challenger, compì un giro e mezzo attorno al Sole. Le fonti ne riportano le date e le orbite, non l'energia di lancio; quella di Orrery è calcolata a partire dalle sue date. Il lancio è avvenuto prima degli anni coperti da questo grafico, quindi non ha alcun indicatore.",
   "plan_refs_mission_type": "{mission} · Tipo {type}",
   "plan_refs_q_loops": "Giri attorno al Sole",
   "plan_refs_loops_agree": "concorda: un giro completo, poi la via verso il pianeta",

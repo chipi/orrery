@@ -98,8 +98,10 @@ Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22)
 
 Closed 2026-12-23 by ADR-110 (steps 1–6). Kernel `revs` / `branch`; 16 baked family grids; /plan LOOPS
 and `loops` / `branch`; /fly flies the looped arc; the Lab card and MCP tool take the inputs; Magellan
-is the flown reference. Not yet run: the full e2e of the loop specs for steps 4 and 5 on all three
-projects (plan-loops.spec ran on the build for step 3 only), and the science review of the new copy.
+is the flown reference. e2e on the build, all three projects (steps 4 and 5). Reviewed by the science
+reviewer and the advisor (2026-12-23); their fixes are in: the reference family rule, one loop guard
+and URL writer, the kernel property test, the Magellan sources and wording, /credits. Watch: Magellan's
+C3 and arrival v∞ are unpublished; NASA's 1990 guide's speeds near Venus are not v∞.
 
 ## Waiting on the operator
 

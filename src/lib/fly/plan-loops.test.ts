@@ -50,3 +50,21 @@ describe('a /plan flight that loops the Sun (RFC-045 step 4)', () => {
     expect(trajectoryType(base)).toBe('helio-hohmann');
   });
 });
+
+describe('a family where loops are not charted flies none (the one guard)', () => {
+  it('Jupiter and a moon trip ignore loops=1', () => {
+    const fam = { family: { loops: 1, branch: 'lower' } } as const;
+    const j = computePlanApply('jupiter', 'FLYBY', 1092, 1100, { dvFallback: 4 }, fam);
+    expect(j.missionMeta.loopFamily).toBeUndefined();
+    expect(j.appliedId).toBe('plan-jupiter-FLYBY');
+    const p = computePlanApply(
+      'mars',
+      'ORBIT',
+      303,
+      250,
+      { dvFallback: 4 },
+      { ...fam, targetMoon: 'phobos' },
+    );
+    expect(p.missionMeta.loopFamily).toBeUndefined();
+  });
+});

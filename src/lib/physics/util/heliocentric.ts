@@ -51,6 +51,11 @@ export function helioModel(planetId: string): HelioModel | undefined {
   };
 }
 
+/** Period of an orbit round the Sun with semi-major axis `aAu` (days; Kepler III). */
+export function sunOrbitPeriodDays(aAu: number): number {
+  return orbitalPeriodS(aAu * AU_TO_KM, MU_SUN_KM3_S2) / 86_400;
+}
+
 /**
  * Synodic period between two heliocentric orbits (s) — how often the two planets line
  * up again, i.e. how often the transfer launch window recurs. 1/S = |1/T₁ − 1/T₂|.

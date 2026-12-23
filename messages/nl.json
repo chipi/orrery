@@ -1967,7 +1967,7 @@
   "plan_type_v": "Type V · 2 omlopen + minder dan 180°",
   "plan_type_vi": "Type VI · 2 omlopen + meer dan 180°",
   "plan_refs_group_loop": "Gevlogen transfer met omlopen",
-  "plan_refs_group_loop_note": "Magellan nam de lange weg: gelanceerd in mei 1989, te laat voor het directe venster van 1988, maakte het anderhalve omloop om de zon. De bronnen geven de data en de omlopen, maar niet de lanceerenergie; die van Orrery is opgelost op basis van die data. Magellan werd gelanceerd vóór de jaren in deze grafiek en heeft er daarom geen markering op.",
+  "plan_refs_group_loop_note": "Magellan nam de lange weg: gelanceerd in mei 1989, na de vertraging door de Challenger-ramp, maakte de sonde anderhalve lus om de Zon. De bronnen geven de data en de lussen, maar niet de lanceerenergie; die van Orrery is berekend op basis van die data. De lancering vond plaats vóór de jaren van deze grafiek, dus Magellan heeft hierop geen markering.",
   "plan_refs_mission_type": "{mission} · Type {type}",
   "plan_refs_q_loops": "Omlopen rond de Zon",
   "plan_refs_loops_agree": "klopt: één volledige omloop, dan de weg naar de planeet",

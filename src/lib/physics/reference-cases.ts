@@ -184,7 +184,8 @@ export const REF_SOURCES = {
     primary: true,
   },
   R45: {
-    title: 'JPL, DESCANSO book series 8, chapter 5 "The Orbiters": Magellan',
+    title:
+      'Imbriale (ed.), Spaceborne Antennas for Planetary Exploration (JPL DESCANSO series 8, 2006), §5.1 Magellan, p. 214',
     url: 'https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_05.pdf',
     primary: true,
   },

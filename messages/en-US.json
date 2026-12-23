@@ -1967,7 +1967,7 @@
   "plan_type_v": "Type V · 2 loops + under 180°",
   "plan_type_vi": "Type VI · 2 loops + over 180°",
   "plan_refs_group_loop": "Flown loop transfer",
-  "plan_refs_group_loop_note": "Magellan took the long way round: launched in May 1989, too late for 1988's direct window, it looped the Sun one and a half times. The sources give its dates and loops, not its launch energy; Orrery's is solved at its dates. It launched before this chart's years, so it has no marker on it.",
+  "plan_refs_group_loop_note": "Magellan took the long way round: launched in May 1989 after the Challenger delay, it looped the Sun one and a half times. The sources give its dates and loops, not its launch energy; Orrery's is solved at its dates. It launched before this chart's years, so it has no marker on it.",
   "plan_refs_mission_type": "{mission} · Type {type}",
   "plan_refs_q_loops": "Loops round the Sun",
   "plan_refs_loops_agree": "agrees: one full loop, then the way to the planet",

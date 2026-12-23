@@ -6126,6 +6126,7 @@
     "fly_traj_type_helio_free_return": "ba718de76a",
     "fly_traj_type_helio_hohmann": "45abd67141",
     "fly_traj_type_helio_orbit": "a3371a3934",
+    "fly_traj_type_helio_transfer": "f92f8f6cd3",
     "fly_traj_type_l1_transfer": "815e3da1e5",
     "fly_traj_type_l2_transfer": "5ec13a741c",
     "fly_traj_type_suborbital": "185782b3ff",

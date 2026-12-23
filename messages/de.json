@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Heliozentrischer Vorbeiflug",
   "fly_traj_type_helio_free_return": "Heliozentrische freie Rückkehr",
   "fly_traj_type_helio_hohmann": "Heliozentrischer Hohmann-Transfer",
+  "fly_traj_type_helio_transfer": "Heliozentrischer Transfer",
   "fly_traj_type_helio_orbit": "Heliozentrische Umlaufbahn",
   "fly_view_toggles_aria": "Ansichts- und Panel-Schalter",
   "footer_about_aria": "Über das Projekt",

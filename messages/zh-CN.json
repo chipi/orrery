@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "日心飞掠",
   "fly_traj_type_helio_free_return": "日心自由返回",
   "fly_traj_type_helio_hohmann": "日心霍曼转移",
+  "fly_traj_type_helio_transfer": "日心转移",
   "fly_traj_type_helio_orbit": "日心轨道",
   "fly_view_toggles_aria": "视图和面板切换",
   "footer_about_aria": "关于",

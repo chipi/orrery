@@ -1,4 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openPlanSheet } from './_helpers/plan-sheet';
+import { expandFlyHud } from './_helpers/hud-expand';
 
 /**
  * /plan's loop transfers (RFC-045): LOOPS (0, 1, 2) and LOWER / HIGHER for the loop destinations,
@@ -69,5 +71,24 @@ test.describe('/plan loop transfers (RFC-045)', () => {
     const group = page.getByTestId('plan-refs-loop');
     await expect(group).toContainText('Magellan · Type IV');
     await expect(group.getByTestId('plan-ref-loops')).toContainText('1 loop · lower orbit');
+  });
+
+  test('FLY IT carries the loops, and /fly names the family under the trajectory', async ({
+    page,
+  }) => {
+    // Venus' cheapest 1-loop window (2029, 460 days).
+    await page.goto('/plan?dest=venus&loops=1&dep=1210&tof=460');
+    await canvasReady(page);
+    await openPlanSheet(page);
+    const panel = page.getByRole('complementary', { name: /Mission summary/i });
+    await panel
+      .getByRole('button', { name: /FLY IT/i })
+      .first()
+      .click({ timeout: 20_000 });
+    await expect(page).toHaveURL(/\/fly\?.*loops=1/);
+    await expandFlyHud(page);
+    await expect(page.getByTestId('fly-loop-family').first()).toHaveText('1 loop · lower orbit', {
+      timeout: 30_000,
+    });
   });
 });

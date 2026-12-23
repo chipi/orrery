@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "태양중심 근접 비행",
   "fly_traj_type_helio_free_return": "태양중심 자유 귀환",
   "fly_traj_type_helio_hohmann": "태양중심 호만 전이",
+  "fly_traj_type_helio_transfer": "태양 중심 전이",
   "fly_traj_type_helio_orbit": "태양 중심 궤도",
   "fly_view_toggles_aria": "보기 및 패널 전환",
   "footer_about_aria": "소개",

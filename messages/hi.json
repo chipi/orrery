@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "सूर्यकेंद्रित फ्लाईबाई",
   "fly_traj_type_helio_free_return": "सूर्यकेंद्रित मुक्त-वापसी",
   "fly_traj_type_helio_hohmann": "सूर्यकेंद्रित होमान",
+  "fly_traj_type_helio_transfer": "सूर्यकेंद्रित स्थानांतरण",
   "fly_traj_type_helio_orbit": "सूर्यकेंद्री कक्षा",
   "fly_view_toggles_aria": "दृश्य और पैनल टॉगल",
   "footer_about_aria": "परिचय",

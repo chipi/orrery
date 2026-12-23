@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Sobrevoo heliocêntrico",
   "fly_traj_type_helio_free_return": "Retorno livre heliocêntrico",
   "fly_traj_type_helio_hohmann": "Transferência de Hohmann heliocêntrica",
+  "fly_traj_type_helio_transfer": "Transferência heliocêntrica",
   "fly_traj_type_helio_orbit": "Órbita heliocêntrica",
   "fly_view_toggles_aria": "Controles de visualização e painéis",
   "footer_about_aria": "Sobre",

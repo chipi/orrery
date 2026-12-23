@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Хелиоцентрични прелет",
   "fly_traj_type_helio_free_return": "Хелиоцентрични слободан повратак",
   "fly_traj_type_helio_hohmann": "Хелиоцентрични Хоманов прелаз",
+  "fly_traj_type_helio_transfer": "Хелиоцентрични прелаз",
   "fly_traj_type_helio_orbit": "Хелиоцентрична орбита",
   "fly_view_toggles_aria": "Прекидачи приказа и панела",
   "footer_about_aria": "О пројекту",

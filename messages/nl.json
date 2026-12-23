@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Heliocentrische scheervlucht",
   "fly_traj_type_helio_free_return": "Heliocentrische vrije terugkeer",
   "fly_traj_type_helio_hohmann": "Heliocentrische Hohmann-transfer",
+  "fly_traj_type_helio_transfer": "Heliocentrische transfer",
   "fly_traj_type_helio_orbit": "Heliocentrische baan",
   "fly_view_toggles_aria": "Bediening van weergave en panelen",
   "footer_about_aria": "Over",

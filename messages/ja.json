@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "太陽中心フライバイ",
   "fly_traj_type_helio_free_return": "太陽中心自由帰還",
   "fly_traj_type_helio_hohmann": "太陽中心ホーマン遷移",
+  "fly_traj_type_helio_transfer": "太陽中心遷移",
   "fly_traj_type_helio_orbit": "太陽周回軌道",
   "fly_view_toggles_aria": "ビューとパネルの切替",
   "footer_about_aria": "このサイトについて",

@@ -9,6 +9,7 @@ export type TrajectoryType =
   | 'helio-flyby'
   | 'helio-free-return'
   | 'helio-hohmann'
+  | 'helio-transfer'
   | 'helio-orbit';
 
 /** Where a flight is a pass by default (Pioneer, Voyager, New Horizons): the outer planets and
@@ -30,6 +31,8 @@ export function trajectoryType(o: {
   /** The flight's arrival act stops there: a capture, a moon's orbit, an entry (Juno, Cassini,
    *  Galileo, a /plan ORBIT or LANDING; RFC-044). Not a flyby act. */
   arrives?: boolean;
+  /** A /plan flight that loops the Sun first (RFC-045): a transfer, not a Hohmann. */
+  loops?: number;
 }): TrajectoryType {
   if (o.earthCoast?.suborbital) return 'suborbital';
   // Checked before Earth orbit: the L2 flight rides the Earth-orbit coast act to its own view.
@@ -41,5 +44,6 @@ export function trajectoryType(o: {
   // A Sun mission flies its own orbit round the Sun (Parker, Solar Orbiter, the Roadster), not a
   // transfer to a planet.
   if (o.dest?.toUpperCase() === 'SUN') return 'helio-orbit';
+  if (o.loops) return 'helio-transfer';
   return o.isFreeReturn ? 'helio-free-return' : 'helio-hohmann';
 }

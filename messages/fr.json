@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Survol héliocentrique",
   "fly_traj_type_helio_free_return": "Retour libre héliocentrique",
   "fly_traj_type_helio_hohmann": "Hohmann héliocentrique",
+  "fly_traj_type_helio_transfer": "Transfert héliocentrique",
   "fly_traj_type_helio_orbit": "Orbite héliocentrique",
   "fly_view_toggles_aria": "Commandes d'affichage des vues et des panneaux",
   "footer_about_aria": "À propos",

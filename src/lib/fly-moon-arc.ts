@@ -1,3 +1,4 @@
+import { NO_LOOPS, type LoopFamily } from '$lib/physics/transfer/loops';
 import {
   earthPos,
   marsPos,
@@ -102,6 +103,7 @@ export function buildArcs(
   isFreeReturn: boolean,
   destinationId: DestinationId = 'mars',
   arrivalVInfKms?: number | null,
+  family: LoopFamily = NO_LOOPS,
 ): { out: Vec2[]; ret: Vec2[] } {
   const earthDep = earthPos(timeline.dep_day);
   const destArr =
@@ -109,8 +111,15 @@ export function buildArcs(
       ? marsPos(timeline.flyby_day)
       : destinationPos(timeline.flyby_day, destinationId);
   const out =
-    lambertArc(earthDep, destArr, timeline.dep_day, timeline.flyby_day, ARC_STEPS) ??
-    transferEllipse(earthDep, destArr, ARC_STEPS, arrivalVInfKms);
+    // A loop transfer (RFC-045) is sampled per loop: the same detail on each pass round the Sun.
+    lambertArc(
+      earthDep,
+      destArr,
+      timeline.dep_day,
+      timeline.flyby_day,
+      ARC_STEPS * (family.loops + 1),
+      family,
+    ) ?? transferEllipse(earthDep, destArr, ARC_STEPS, arrivalVInfKms);
   if (!isFreeReturn) return { out, ret: [] };
   const earthRet = earthPos(timeline.arr_day);
   const from = out[out.length - 1];

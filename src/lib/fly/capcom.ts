@@ -148,6 +148,7 @@ export function labGoalFor(kind: TrajectoryType, dest: string | undefined): stri
     case 'helio-flyby':
       return 'leave-the-solar-system';
     case 'helio-hohmann':
+    case 'helio-transfer':
     case 'helio-free-return':
       return dest?.toLowerCase() === 'mars' ? 'get-to-mars' : 'plan-a-mission';
     default:

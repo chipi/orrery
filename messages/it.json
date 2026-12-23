@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Sorvolo eliocentrico",
   "fly_traj_type_helio_free_return": "Ritorno libero eliocentrico",
   "fly_traj_type_helio_hohmann": "Trasferimento di Hohmann eliocentrico",
+  "fly_traj_type_helio_transfer": "Trasferimento eliocentrico",
   "fly_traj_type_helio_orbit": "Orbita eliocentrica",
   "fly_view_toggles_aria": "Comandi di vista e pannelli",
   "footer_about_aria": "Informazioni",

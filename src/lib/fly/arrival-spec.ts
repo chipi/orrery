@@ -28,6 +28,7 @@ import { MU_BODY_M3_S2, R_BODY_M } from '$lib/physics/descent/descent-physics-co
 import type { PlanSelectionType } from '$lib/fly-mission-apply';
 import { horizonsOrbitsLoaded } from '$lib/physics/ephemeris/horizons-orbits';
 import { isAnalyticPlanet } from '$lib/physics/ephemeris/planets';
+import { NO_LOOPS, type LoopFamily } from '$lib/physics/transfer/loops';
 import {
   MOONS,
   lowOrbitRadiusKm,
@@ -117,12 +118,13 @@ export function planArrivalSpec(
   depDay: number,
   tofDays: number,
   targetMoon?: string,
+  family: LoopFamily = NO_LOOPS,
 ): ArrivalSpec | null {
   if (!orbitKnown(dest)) return null;
   if (targetMoon) return moonTripSpec(targetMoon, type, depDay, tofDays);
   if (dest === 'bennu') {
     if (type === 'FLYBY') return null;
-    const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS.bennu);
+    const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS.bennu, family);
     if (!v) return null;
     return {
       body: 'bennu' as ArrivalPlanet,
@@ -132,16 +134,16 @@ export function planArrivalSpec(
     };
   }
   if (type === 'LANDING') {
-    if (dest === 'mars' || dest === 'venus') return entrySpec(dest, depDay, tofDays);
+    if (dest === 'mars' || dest === 'venus') return entrySpec(dest, depDay, tofDays, family);
     // An airless planet or dwarf planet: captured as for an orbit, then Chandrayaan-3's descent.
-    const orbit = planArrivalSpec(dest, 'ORBIT', depDay, tofDays);
+    const orbit = planArrivalSpec(dest, 'ORBIT', depDay, tofDays, undefined, family);
     return orbit ? { ...orbit, lander: poweredLander(dest) } : null;
   }
   if (!isArrivalPlanet(dest)) return null;
   // The arrival speed as missionDv takes it (lambert-grid's vInfPair), without loading the whole
   // mission formula into /fly's first load.
   const body = DESTINATIONS[dest as keyof typeof DESTINATIONS];
-  const v = body ? vInfPair(depDay, depDay + tofDays, body) : null;
+  const v = body ? vInfPair(depDay, depDay + tofDays, body, family) : null;
   if (!v) return null;
   return {
     body: dest,
@@ -262,9 +264,14 @@ export function poweredLander(body: string): ReferenceLander {
 
 /** A landing through Mars's or Venus's air: down to the entry interface at the reference lander's
  *  angle; none when the trip would enter faster than any entry flown there (/plan refuses those). */
-function entrySpec(dest: string, depDay: number, tofDays: number): ArrivalSpec | null {
+function entrySpec(
+  dest: string,
+  depDay: number,
+  tofDays: number,
+  family: LoopFamily = NO_LOOPS,
+): ArrivalSpec | null {
   if (dest !== 'mars' && dest !== 'venus') return null;
-  const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS[dest]);
+  const v = vInfPair(depDay, depDay + tofDays, DESTINATIONS[dest], family);
   if (!v) return null;
   const mu = GM_KM3_S2[dest];
   const re = ENTRY_RADIUS_KM[dest];

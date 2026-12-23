@@ -16,6 +16,7 @@
 import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.constants';
 import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
 import { lambert, propagateConic } from './lambert';
+import { NO_LOOPS, type LoopFamily } from './loops';
 import { MU_SUN_AU3_YR2, MU_SUN_AU3_D2, AUPYR_TO_KMS } from '../util/constants';
 
 /** Mars-specific Hohmann transfer constants — kept as named exports for
@@ -418,7 +419,8 @@ function tangent(arc: Vec2[], i: number): Vec2 {
 
 /**
  * The transfer a coasting craft flies from `from` (on `depDay`) to `to` (on `arrDay`): Lambert's
- * problem in 3D between the two true positions, prograde, within one revolution, sampled at
+ * problem in 3D between the two true positions, prograde, within one revolution or after the
+ * `family`'s loops round the Sun (RFC-045), sampled at
  * `steps` + 1 evenly spaced times (a point per index is a point per time step, so the ship speeds
  * up near perihelion as it should). Null only for degenerate input (no time, coincident or exactly
  * opposite points): the caller then keeps its drawn shape.
@@ -429,11 +431,15 @@ export function lambertArc(
   depDay: number,
   arrDay: number,
   steps: number,
+  family: LoopFamily = NO_LOOPS,
 ): Vec2[] | null {
   const tof = arrDay - depDay;
   if (!(tof > 0)) return null;
   const r1 = { x: from.x, y: from.z, z: from.y ?? 0 };
-  const s = lambert(r1, { x: to.x, y: to.z, z: to.y ?? 0 }, tof, MU_SUN_AU3_D2);
+  const s = lambert(r1, { x: to.x, y: to.z, z: to.y ?? 0 }, tof, MU_SUN_AU3_D2, {
+    revs: family.loops,
+    branch: family.branch,
+  });
   if (!s) return null;
   const leg = propagateConic(r1, s.v1, MU_SUN_AU3_D2);
   return Array.from({ length: steps + 1 }, (_, i) => {

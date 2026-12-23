@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "تحليق مركزي شمسي",
   "fly_traj_type_helio_free_return": "عودة حرة مركزية شمسية",
   "fly_traj_type_helio_hohmann": "انتقال هوهمان مركزي شمسي",
+  "fly_traj_type_helio_transfer": "انتقال مركزي شمسي",
   "fly_traj_type_helio_orbit": "مدار حول الشمس",
   "fly_view_toggles_aria": "أزرار تبديل العرض واللوحات",
   "footer_about_aria": "حول",

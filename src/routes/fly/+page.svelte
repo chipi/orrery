@@ -212,6 +212,8 @@
   import type { Mission, MissionEvent } from '$types/mission';
   import type { LocalizedScenario } from '$types/scenario';
   import * as m from '$lib/paraglide/messages';
+  import { hasLoops, parseFamily } from '$lib/physics/transfer/loops';
+  import { familyLabel } from '$lib/plan/loop-label';
   import BeatCaption from '$lib/components/BeatCaption.svelte';
   import InsertionCallout from '$lib/components/InsertionCallout.svelte';
   import {
@@ -1425,6 +1427,7 @@
     'helio-flyby': m.fly_traj_type_helio_flyby,
     'helio-free-return': m.fly_traj_type_helio_free_return,
     'helio-hohmann': m.fly_traj_type_helio_hohmann,
+    'helio-transfer': m.fly_traj_type_helio_transfer,
     'helio-orbit': m.fly_traj_type_helio_orbit,
   };
   let trajectoryTypeLabel = $derived(
@@ -1436,9 +1439,12 @@
         isFreeReturn,
         activeDestination,
         arrives: flightArrives,
+        loops: mission.loopFamily?.loops,
       })
     ](),
   );
+  /** A loop transfer's family under the trajectory type (RFC-045): "1 loop · lower orbit". */
+  let loopFamilyLabel = $derived(mission.loopFamily ? familyLabel(mission.loopFamily) : null);
   let outPts: Vec2[] = $state(INITIAL_ARCS.out);
   let retPts: Vec2[] = $state(INITIAL_ARCS.ret);
 
@@ -2430,6 +2436,7 @@
       isFreeReturn,
       activeDestination,
       arrives: flightArrives,
+      loops: mission.loopFamily?.loops,
     }),
   );
   let wallLabGoal = $derived(labGoalFor(wallTrajectoryKind, mission.dest));
@@ -3448,6 +3455,12 @@
           url.searchParams.get('rocket'),
           Number.isFinite(massParam) && massParam > 0 ? massParam : null,
         );
+        // A loop transfer (RFC-045), for the destinations that have them.
+        if (resolved.kind !== 'moon' && !resolved.targetMoon && hasLoops(resolved.dest))
+          extras.family = parseFamily(
+            url.searchParams.get('loops'),
+            url.searchParams.get('branch'),
+          );
         if (myLoadId !== currentLoadId) return; // newer load superseded us
         if (resolved.kind === 'moon') {
           applyPlanSelectionMoon(planTypeFromParam(typeParam), depDay, tofDays, extras);
@@ -5528,7 +5541,12 @@
       {/if}
       <div class="hud-row">
         <span class="hud-key">{m.fly_hud_trajectory()}</span>
-        <span class="hud-val">{trajectoryTypeLabel}</span>
+        <span class="hud-val"
+          >{trajectoryTypeLabel}{#if loopFamilyLabel}<span
+              class="hud-val-sub"
+              data-testid="fly-loop-family">{loopFamilyLabel}</span
+            >{/if}</span
+        >
       </div>
       <div class="hud-row">
         <span class="hud-key">{m.fly_hud_vehicle()}</span>
@@ -6171,7 +6189,9 @@
           filmDays={wallFilmDays}
           reachDays={wallReachDays}
           {launchUtcMs}
-          trajectoryLabel={trajectoryTypeLabel}
+          trajectoryLabel={loopFamilyLabel
+            ? `${trajectoryTypeLabel} · ${loopFamilyLabel}`
+            : trajectoryTypeLabel}
           labGoal={wallLabGoal}
           labTitle={wallLabGoal ? (LAB_MAP_TITLE[wallLabGoal]?.() ?? null) : null}
           getMapInput={wallMapInput}
@@ -7529,6 +7549,14 @@
     font-weight: 700;
     min-width: 0;
     text-align: left;
+    overflow-wrap: anywhere;
+  }
+  /* A loop transfer's family under its trajectory type (RFC-045, round 1). */
+  .hud-val-sub {
+    display: block;
+    color: var(--color-state);
+    font-weight: 400;
+    white-space: normal;
     overflow-wrap: anywhere;
   }
   .hud-val.dim {

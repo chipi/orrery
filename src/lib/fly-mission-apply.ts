@@ -1,3 +1,4 @@
+import { NO_LOOPS, familyKey, type LoopFamily } from '$lib/physics/transfer/loops';
 import {
   destinationPos,
   earthPos,
@@ -137,6 +138,8 @@ export interface LoadedMission {
   targetMoon?: MoonMissionDestId;
   /** The planet-centred arrival act's numbers (RFC-044 step 6), when the flight has one. */
   arrival?: ArrivalSpec;
+  /** A /plan flight that loops the Sun first (RFC-045): its family, for the HUD. */
+  loopFamily?: LoopFamily;
   /** A film's later arrival acts, in order (Dawn: Ceres after Vesta; decision 18). */
   laterArrivals?: ArrivalSpec[];
   /** A /plan Moon landing: the catalog lander whose descent it flies (Chandrayaan-3, decision 5).
@@ -926,6 +929,8 @@ export interface PlanFlightExtras {
   fleet_refs?: LoadedMission['fleet_refs'];
   dest?: Destination;
   targetMoon?: MoonMissionDestId;
+  /** Loops round the Sun first (RFC-045): the plan's family, none by default. */
+  family?: LoopFamily;
 }
 
 export interface PlanApplyResult {
@@ -972,7 +977,8 @@ export function computePlanApply(
 ): PlanApplyResult {
   const isFlyby = type === 'FLYBY';
   // A flight with an arrival act knows its real arrival: the cruise arc runs to it (RFC-044 step 6).
-  const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon);
+  const family = extras.family ?? NO_LOOPS;
+  const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon, family);
   // A flyby with an arrival act ends leaving the planet's sphere (decision 6): no return leg, which
   // nothing in the plan priced. Other flybys keep the free return until their act lands.
   const freeReturn = isFlyby && !arrival;
@@ -983,7 +989,7 @@ export function computePlanApply(
     flyby_day: depDay + flybyOffset,
     arr_day: depDay + arrOffset,
   };
-  const arcs = buildArcs(timeline, freeReturn, dest);
+  const arcs = buildArcs(timeline, freeReturn, dest, null, family);
   const destLabel = dest.charAt(0).toUpperCase() + dest.slice(1);
   return {
     timeline,
@@ -1004,6 +1010,7 @@ export function computePlanApply(
       ...(extras.fleet_refs ? { fleet_refs: extras.fleet_refs } : {}),
       ...(extras.targetMoon ? { targetMoon: extras.targetMoon } : {}),
       ...(arrival ? { arrival } : {}),
+      ...(family.loops > 0 ? { loopFamily: family } : {}),
       dv_total: defaults.dvFallback,
       dv_used: null,
       dep_label: `Day ${depDay}`,
@@ -1013,7 +1020,7 @@ export function computePlanApply(
       isFromData: true,
     },
     missionEvents: arrival ? planArrivalEvents(arrival, tofDays) : [],
-    appliedId: `plan-${extras.targetMoon ?? dest}-${type}`,
+    appliedId: `plan-${extras.targetMoon ?? dest}-${type}${family.loops > 0 ? `-${familyKey(family)}` : ''}`,
   };
 }
 

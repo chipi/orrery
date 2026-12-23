@@ -847,6 +847,7 @@
   "fly_traj_type_helio_flyby": "Гелиоцентрический пролёт",
   "fly_traj_type_helio_free_return": "Гелиоцентрический с возвратом",
   "fly_traj_type_helio_hohmann": "Гелиоцентрический перелёт Гомана",
+  "fly_traj_type_helio_transfer": "Гелиоцентрический перелёт",
   "fly_traj_type_helio_orbit": "Гелиоцентрическая орбита",
   "fly_view_toggles_aria": "Переключатели вида и панелей",
   "footer_about_aria": "О проекте",

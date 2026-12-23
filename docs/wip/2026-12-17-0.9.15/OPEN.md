@@ -119,6 +119,9 @@ Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22)
   four-spec desktop run against the dev server (2026-12-21, after the per-type bake: no
   "NASA Glenn" link inside 5 s); then passed alone and in its own spec, 6/6. Cause unknown.
 
+- validate-data warns "1 science section(s) changed since last review: skip-entry" (a warning, not a
+  failure). The section last changed in 0.9.13 (`d37b6ef54fc`), the same on `main`: its review stamp
+  is stale; re-review and `npm run stamp-science-review -- skip-entry`.
 - explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
 - `fly-launch.spec.ts:105` (a phone scrubbed back into the launch, mobile 6-of-6 on
   `e0ec101692d`, passed on retry): the MISSION tap hit Apollo 11's descent scene, open over the

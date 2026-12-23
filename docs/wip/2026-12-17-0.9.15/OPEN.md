@@ -81,9 +81,10 @@ Closed 2026-12-22 by ADR-109 (steps 1–7, 6a–6g). Closed with it (2026-12-22)
     credit sits on the chart's edge (operator, 2026-12-23).
   - plan.spec's pin test picks its cells inside the heatmap (`plot-margin.ts`; operator,
     2026-12-23).
-- Open: the `plan-selector-bar` visual baseline on mobile-landscape dates from 0.9.9, before the
-  ORBIT chip; it is regenerated with the Regenerate visual snapshots workflow on the pushed
-  branch.
+- Done: the `plan-selector-bar` baseline on mobile-landscape (it dated from 0.9.9, before the
+  ORBIT chip) was regenerated on the branch, run 51285122571, `e9d9f958bd2`. Before the branch
+  lands on main, add a real commit after that bot commit: docker-e2e skips a main push headed by
+  one (regen-snapshots.yml).
 - Watch: flaky in the full run, passed on retry and alone: /explore?mode=exhibit missed hydration
   in 30 s (desktop); universe-panels "the hero opens the lightbox" (landscape). A plan.spec re-run
   on mobile failed once on `net::ERR_NETWORK_CHANGED` (the host's network changed), then passed.

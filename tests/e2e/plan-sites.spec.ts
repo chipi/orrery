@@ -1,0 +1,56 @@
+import { test, expect, type Page } from '@playwright/test';
+import { openPlanSheet } from './_helpers/plan-sheet';
+
+/**
+ * /plan's Moon chart from a launch site (RFC-046, round 1): the LAUNCH SITE select (its own row on
+ * a phone, unlabelled in the controls row on a short landscape phone), the site's own grid, the
+ * chart title, `site=` in the URL and the FLY IT hand-over; Kennedy is the default and stays out
+ * of the URL.
+ */
+
+const canvasReady = (page: Page) =>
+  expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
+
+test.describe('/plan Moon launch sites (RFC-046)', () => {
+  test('picking Sriharikota loads its grid and writes site= to the URL', async ({ page }) => {
+    const grids: string[] = [];
+    page.on('request', (r) => {
+      const u = r.url();
+      if (u.includes('/porkchop/')) grids.push(u.split('/porkchop/')[1]);
+    });
+    await page.goto('/plan?dest=moon');
+    await canvasReady(page);
+    const select = page.getByTestId('plan-site-select');
+    await expect(select).toHaveValue('kennedy');
+    await expect(select.locator('option')).toHaveCount(6);
+    await expect(select.locator('option[value="wenchang"]')).toContainText('2nd-hand');
+    await select.selectOption('sriharikota');
+    await expect(page).toHaveURL(/[?&]site=sriharikota(&|$)/);
+    await canvasReady(page);
+    expect(grids).toContain('earth-to-moon-sriharikota.json');
+    await select.selectOption('kennedy');
+    await expect(page).not.toHaveURL(/site=/);
+  });
+
+  test('a deep link opens its site; another destination drops it', async ({ page }) => {
+    await page.goto('/plan?dest=moon&site=baikonur');
+    await canvasReady(page);
+    await expect(page.getByTestId('plan-site-select')).toHaveValue('baikonur');
+    await page.locator('select.dest-select').selectOption('mars');
+    await expect(page).toHaveURL(/dest=mars|\/plan(\?|$)/);
+    await expect(page).not.toHaveURL(/site=/);
+    await expect(page.getByTestId('plan-site')).toHaveCount(0);
+  });
+
+  test('FLY IT carries the site to /fly', async ({ page }) => {
+    await page.goto('/plan?dest=moon&site=tanegashima&dep=100&tof=5');
+    await canvasReady(page);
+    await openPlanSheet(page);
+    const panel = page.getByRole('complementary', { name: /Mission summary/i });
+    await panel
+      .getByRole('button', { name: /FLY IT/i })
+      .first()
+      .click({ timeout: 20_000 });
+    await expect(page).toHaveURL(/\/fly\?.*site=tanegashima/);
+  });
+});

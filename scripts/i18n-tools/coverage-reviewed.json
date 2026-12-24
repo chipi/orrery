@@ -884,6 +884,11 @@
     "en": "b0263db001",
     "tr": "b0263db001"
   },
+  "de|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
+  },
   "de|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -1684,6 +1689,11 @@
     "en": "b0263db001",
     "tr": "b0263db001"
   },
+  "es|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
+  },
   "es|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -2408,6 +2418,11 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "f88fe58331",
     "tr": "f88fe58331"
+  },
+  "fr|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
   },
   "fr|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -3144,6 +3159,11 @@
     "en": "b0263db001",
     "tr": "b0263db001"
   },
+  "hi|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
+  },
   "hi|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -3868,6 +3888,11 @@
     "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
     "en": "b0263db001",
     "tr": "b0263db001"
+  },
+  "it|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
   },
   "it|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -4599,6 +4624,11 @@
     "en": "f88fe58331",
     "tr": "f88fe58331"
   },
+  "ja|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
+  },
   "ja|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
     "en": "9764eaf305",
@@ -5268,6 +5298,11 @@
     "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
     "en": "b0263db001",
     "tr": "b0263db001"
+  },
+  "ko|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
   },
   "ko|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -5978,6 +6013,11 @@
     "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
     "en": "b0263db001",
     "tr": "b0263db001"
+  },
+  "nl|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
   },
   "nl|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -6988,6 +7028,11 @@
     "why": "only placeholders, the symbol C3 and the site name Orrery: the same in every Latin-and-Cyrillic locale",
     "en": "b0263db001",
     "tr": "b0263db001"
+  },
+  "pt-BR|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
   },
   "pt-BR|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",
@@ -9023,6 +9068,11 @@
     "why": "a proper name (vehicle, mission, spacecraft, instrument, museum, person) kept as in English (NAME_POLICY)",
     "en": "f88fe58331",
     "tr": "f88fe58331"
+  },
+  "zh-CN|messages.json|plan_site_option": {
+    "why": "Placeholders, a degree sign and N, the latitude abbreviation these locales write the same way (RFC-046, the LAUNCH SITE option)",
+    "en": "c27275b2d9",
+    "tr": "c27275b2d9"
   },
   "zh-CN|missions/earth/starship-flight-5.json|events.seco.label": {
     "why": "SECO (second-stage engine cutoff) is a flight-dynamics acronym the same in every locale, as hudLabel leaves it",

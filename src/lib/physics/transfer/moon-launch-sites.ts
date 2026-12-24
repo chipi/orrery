@@ -31,6 +31,21 @@ export const MOON_SITE_IDS = [
 export type MoonSiteId = (typeof MOON_SITE_IDS)[number];
 export const DEFAULT_MOON_SITE: MoonSiteId = 'kennedy';
 
+/** A site from a URL or tool parameter; anything else is the default. */
+export function parseMoonSite(v: unknown): MoonSiteId {
+  return (MOON_SITE_IDS as readonly unknown[]).includes(v) ? (v as MoonSiteId) : DEFAULT_MOON_SITE;
+}
+
+/** The missions each site flew to the Moon (names, never translated): its option's last part. */
+export const MOON_SITE_MISSIONS: Record<MoonSiteId, string> = {
+  kennedy: 'Apollo, Artemis I',
+  baikonur: 'Luna',
+  vostochny: 'Luna 25',
+  sriharikota: 'Chandrayaan-3',
+  wenchang: "Chang'e 5",
+  tanegashima: 'SLIM',
+};
+
 const DEG = Math.PI / 180;
 
 /**

@@ -1,4 +1,11 @@
 <script lang="ts">
+  import {
+    DEFAULT_MOON_SITE,
+    MOON_SITE_IDS,
+    parseMoonSite,
+    type MoonSiteId,
+  } from '$lib/physics/transfer/moon-launch-sites';
+  import { siteName, siteOption } from '$lib/plan/site-label';
   import { ensureMoon } from '$lib/data/moon';
   import { EPOCH_JD as MOON_GRID_EPOCH_JD } from '$lib/physics/transfer/lambert-geocentric-grid.constants';
   import Chip from '$lib/components/Chip.svelte';
@@ -137,8 +144,12 @@
   let missionType = $state<MissionType>('ORBIT');
   /** The loop family picked (RFC-045): no loops by default, only the loop destinations offer one. */
   let family = $state.raw<LoopFamily>(NO_LOOPS);
+  // The Moon chart's launch site (RFC-046): Kennedy by default; `site=` in the URL otherwise.
+  let site = $state<MoonSiteId>(DEFAULT_MOON_SITE);
   /** The family of the grid on screen: every number on the page is computed for it. */
   const gFamily = $derived(activeGrid ? gridFamily(activeGrid) : NO_LOOPS);
+  /** The site of the grid on screen: every cost on the chart is from it. */
+  const gSite = $derived<MoonSiteId>(activeGrid?.site ?? DEFAULT_MOON_SITE);
   let loadId = 0;
 
   // Analytics: what people configure on /plan (destination + mission type).
@@ -422,6 +433,11 @@
       ? parseFamily(url.searchParams.get('loops'), url.searchParams.get('branch'))
       : NO_LOOPS;
     if (urlFamily.loops !== family.loops || urlFamily.branch !== family.branch) family = urlFamily;
+    const urlSite =
+      (destinationId as PlanDestinationId) === 'moon'
+        ? parseMoonSite(url.searchParams.get('site'))
+        : DEFAULT_MOON_SITE;
+    if (urlSite !== site) site = urlSite;
     // Deep-link: ?dep=<dep_days_from_grid_epoch>&tof=<transit_days>.
     // Both must be present and finite numbers; otherwise no
     // pre-selection. The grid is async — store the request and let
@@ -494,6 +510,9 @@
         parseFamily(page.url.searchParams.get('loops'), page.url.searchParams.get('branch')),
       );
     } else setFamilyParams(params, family);
+    // The Moon's launch site, Kennedy left out (RFC-046); the first push keeps the URL's.
+    const urlSite = urlApplied ? site : parseMoonSite(page.url.searchParams.get('site'));
+    if (destinationId === 'moon' && urlSite !== DEFAULT_MOON_SITE) params.set('site', urlSite);
     // The rocket the user picked stays in the URL, so a reload or a shared link keeps it.
     // Before the rocket list has loaded, an incoming ?rocket= is carried through unchanged.
     if (!urlApplied) {
@@ -606,6 +625,7 @@
     destinationId = value;
     missionType = DEFAULT_TYPE;
     if (!hasLoops(value)) family = NO_LOOPS;
+    if (value !== 'moon') site = DEFAULT_MOON_SITE;
     // Different destination = different ∆v regime; let the auto-suggester
     // pick a fitting rocket again instead of holding onto the prior pick.
     userPickedRocket = false;
@@ -615,6 +635,16 @@
   /** A loop family (RFC-045): its grid loads in place of the single-revolution one. */
   function setFamily(f: LoopFamily) {
     family = f;
+    pushFiltersToUrl();
+  }
+
+  /** The full title, or its short form when the full one is wider than the room (a phone). */
+  function fitTitle(ctx: CanvasRenderingContext2D, full: string, short: string, room: number) {
+    return ctx.measureText(full).width <= room ? full : short;
+  }
+
+  function setSite(s: MoonSiteId) {
+    site = s;
     pushFiltersToUrl();
   }
 
@@ -629,7 +659,11 @@
   // Each destination's grid is committed at static/data/porkchop/.
   // Race-guarded by monotonic loadId — if the user switches destination
   // while a load is in flight, the older promise resolves into a no-op.
-  async function loadGrid(id: PlanDestinationId, fam: LoopFamily = NO_LOOPS) {
+  async function loadGrid(
+    id: PlanDestinationId,
+    fam: LoopFamily = NO_LOOPS,
+    moonSite: MoonSiteId = DEFAULT_MOON_SITE,
+  ) {
     const myId = ++loadId;
     progress = 0;
     gridRD = loading();
@@ -638,7 +672,7 @@
     exact = null;
     pickedKey = null;
     const [result] = await Promise.all([
-      getPorkchopGrid(id, fam),
+      getPorkchopGrid(id, fam, moonSite),
       needsHorizons(id)
         ? ensureHorizonsOrbits().then(
             () => (horizonsReady = true),
@@ -984,7 +1018,14 @@
           : m.plan_plot_title_loops(loopsTitle)
         : c3
           ? m.plan_plot_title_c3(titleDest)
-          : m.plan_plot_title(titleDest),
+          : destinationId === 'moon'
+            ? fitTitle(
+                ctx,
+                m.plan_plot_title_site({ ...titleDest, site: siteName(gSite).toUpperCase() }),
+                m.plan_plot_title_site_short({ ...titleDest, site: siteName(gSite).toUpperCase() }),
+                cssW - ML,
+              )
+            : m.plan_plot_title(titleDest),
       ML,
       6,
     );
@@ -1092,7 +1133,7 @@
   /** The mission at the picked dates: its burns, launch energy and arrival speed (RFC-044). */
   let pickedLeg = $derived(
     pickedDates && chartReady
-      ? missionDv(destinationId, missionType, pickedDates.dep, pickedDates.tof, gFamily)
+      ? missionDv(destinationId, missionType, pickedDates.dep, pickedDates.tof, gFamily, gSite)
       : null,
   );
   /** The picked dates have no transfer (a cell or exact dates the solver cannot join). */
@@ -1181,7 +1222,7 @@
   /** A landing on these dates would enter faster than any entry flown (round 2, decision 3). */
   let refusal = $derived.by(() => {
     if (!pickedDates || pickedLeg?.limit !== 'entry-speed') return null;
-    const all = missionDvAll(destinationId, pickedDates.dep, pickedDates.tof, gFamily);
+    const all = missionDvAll(destinationId, pickedDates.dep, pickedDates.tof, gFamily, gSite);
     const cheapest = cheapestLanding;
     return {
       dep: dayToLongDate(pickedDates.dep),
@@ -1206,8 +1247,15 @@
     );
     if (!best) return null;
     const b = best as { i: number; j: number; v: number };
-    const leg: MissionDv = missionDv(destinationId, 'LANDING', depDays[b.i], arrDays[b.j], gFamily);
-    const orbit = missionDv(destinationId, 'ORBIT', depDays[b.i], arrDays[b.j], gFamily);
+    const leg: MissionDv = missionDv(
+      destinationId,
+      'LANDING',
+      depDays[b.i],
+      arrDays[b.j],
+      gFamily,
+      gSite,
+    );
+    const orbit = missionDv(destinationId, 'ORBIT', depDays[b.i], arrDays[b.j], gFamily, gSite);
     return {
       i: b.i,
       j: b.j,
@@ -1296,6 +1344,7 @@
     params.set('dep', String(Math.round(dates.dep)));
     params.set('tof', String(Math.round(dates.tof)));
     setFamilyParams(params, fam);
+    if (destinationId === 'moon' && gSite !== DEFAULT_MOON_SITE) params.set('site', gSite);
     return localHref(`/fly?${params.toString()}`);
   }
 
@@ -1317,7 +1366,7 @@
     const rowFamily: LoopFamily = row.ref.loops
       ? { loops: row.ref.loops, branch: row.ref.branch ?? 'lower' }
       : NO_LOOPS;
-    const t = missionDv(destinationId, missionType, row.depDay, row.tofDays, rowFamily);
+    const t = missionDv(destinationId, missionType, row.depDay, row.tofDays, rowFamily, gSite);
     if (!t.feasible) return;
     const mass = payloadMass;
     const rocketKey =
@@ -1444,7 +1493,11 @@
   // URL changes via applyUrlFilters). $effect handles the initial load
   // too — destinationId is initialised from the URL at script setup.
   $effect(() => {
-    void loadGrid(destinationId, hasLoops(destinationId) ? family : NO_LOOPS);
+    void loadGrid(
+      destinationId,
+      hasLoops(destinationId) ? family : NO_LOOPS,
+      destinationId === 'moon' ? site : DEFAULT_MOON_SITE,
+    );
   });
 
   // Re-sync from URL on back/forward navigation per the /missions pattern.
@@ -1580,6 +1633,24 @@
               >
             </ChipGroup>
           {/if}
+        </div>
+      {/if}
+      {#if destinationId === 'moon'}
+        <!-- The Moon chart's launch site (RFC-046 round 1): its own row on a phone; on a short
+             landscape phone in this row after FLYBY, unlabelled. -->
+        <div class="site-row" data-testid="plan-site">
+          <span class="selector-key" aria-hidden="true">{m.plan_site_label()}</span>
+          <select
+            class="plan-select site-select"
+            aria-label={m.plan_site_label()}
+            data-testid="plan-site-select"
+            value={site}
+            onchange={(e) => setSite(parseMoonSite((e.currentTarget as HTMLSelectElement).value))}
+          >
+            {#each MOON_SITE_IDS as id (id)}
+              <option value={id}>{siteOption(id, locale)}</option>
+            {/each}
+          </select>
         </div>
       {/if}
     </div>
@@ -2439,9 +2510,37 @@
     display: none;
     max-inline-size: 230px;
   }
+  .site-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-inline-size: 100%;
+  }
+  /* The select shrinks to its row (its options are long: name, latitude, missions). */
+  .site-select {
+    min-width: 0;
+    max-inline-size: 360px;
+    text-overflow: ellipsis;
+  }
   @media (orientation: landscape) and (max-height: 480px) {
     .loops-row {
       display: none;
+    }
+    /* The site stays in the controls row after FLYBY, its label dropped (round 1); the mission
+       chips keep their width and the select takes what is left. */
+    .site-row .selector-key {
+      display: none;
+    }
+    .selector-bar > :global(.ui-chip-group) {
+      flex: 0 0 auto;
+    }
+    .site-row {
+      flex: 0 1 150px;
+    }
+    .plan-select.site-select {
+      inline-size: 100%;
+      max-inline-size: 150px;
     }
     .plan-select.family-select {
       display: block;
@@ -2478,9 +2577,11 @@
       white-space: nowrap;
     }
     .dest-label {
-      min-width: 0;
+      flex: 0 1 160px;
+      min-width: 96px;
     }
     .dest-select {
+      inline-size: 100%;
       max-inline-size: 160px;
       text-overflow: ellipsis;
     }

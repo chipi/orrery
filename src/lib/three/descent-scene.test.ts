@@ -22,6 +22,33 @@ import {
 } from '$lib/physics/descent/descent-physics';
 
 /** Apollo 17's descent in the scene: the contact beats read at the craft's own scale. */
+
+// The lander's own frame: the vehicle group (the plume's topmost ancestor below the scene). The
+// craft leans by the kernel's thrust tilt (DescentState.thrustTiltRad, nearly flat at ignition
+// from orbital speed), so "below the bell" and "down" are measured in the craft's axes, not the
+// world's (operator 2026-12-25, audit C4).
+function craftOf(o: THREE.Object3D): THREE.Object3D {
+  let c = o;
+  while (c.parent && c.parent.type !== 'Scene') c = c.parent;
+  return c;
+}
+/** The meshes under `root` (matching `keep`), boxed in `frame`'s local axes. */
+function boxIn(
+  frame: THREE.Object3D,
+  root: THREE.Object3D,
+  keep: (m: THREE.Mesh) => boolean = () => true,
+): THREE.Box3 {
+  const inv = frame.matrixWorld.clone().invert();
+  const b = new THREE.Box3();
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !keep(m)) return;
+    m.geometry.computeBoundingBox();
+    b.union(m.geometry.boundingBox!.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)));
+  });
+  return b;
+}
+
 describe('a powered lunar landing with a contact beat', () => {
   let sum: DescentSummary;
   let scene: DescentScene;
@@ -617,8 +644,10 @@ describe('Blue Ghost M1’s last 100 s on its thrusters', () => {
     expect(rcs).toHaveLength(8);
     expect(lit(mid, 'vernier-plume')).toHaveLength(0);
     for (const p of rcs) {
+      // in the craft's axes (the lander leans by its thrust tilt)
+      const craftQ = craftOf(p).getWorldQuaternion(new THREE.Quaternion()).invert();
       const dir = new THREE.Vector3(0, -1, 0).applyQuaternion(
-        p.getWorldQuaternion(new THREE.Quaternion()),
+        craftQ.multiply(p.getWorldQuaternion(new THREE.Quaternion())),
       );
       expect(dir.y).toBeLessThan(-0.3);
       expect(Math.hypot(dir.x, dir.z)).toBeGreaterThan(0.3);
@@ -657,12 +686,11 @@ describe('a single-engine lander’s flame starts at its bell and burns down', (
       sc.scene.updateMatrixWorld(true);
       const plume = sc.scene.getObjectByName('retro-plume')!;
       expect(plume.visible).toBe(true);
-      const exitY = plume.parent!.getWorldPosition(new THREE.Vector3()).y;
-      // the jet's meshes: its glow sprite is light at the nozzle plane, wider than the bell
-      const b = new THREE.Box3();
-      plume.traverse((o) => {
-        if ((o as THREE.Mesh).isMesh) b.expandByObject(o, true);
-      });
+      // in the craft's axes: the engine exit, and the jet's meshes (its glow sprite is light at the
+      // nozzle plane, wider than the bell)
+      const craft = craftOf(plume);
+      const exitY = craft.worldToLocal(plume.parent!.getWorldPosition(new THREE.Vector3())).y;
+      const b = boxIn(craft, plume);
       const tol = (b.max.y - b.min.y) * 0.02;
       expect(b.max.y).toBeLessThanOrEqual(exitY + tol);
       expect(b.min.y).toBeLessThan(exitY);
@@ -703,15 +731,16 @@ describe('a hypergolic or hydrazine landing jet is a glow at the bell', () => {
     sc.setState(sampleDescentAt(sum.states, ign + 2), sampleDescentAt(sum.states, ign + 1.5));
     sc.scene.updateMatrixWorld(true);
     const plume = sc.scene.getObjectByName('retro-plume')!;
-    const jet = new THREE.Box3();
     let gain = 0;
     plume.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh || !(m.material instanceof THREE.ShaderMaterial)) return;
-      jet.expandByObject(m, true);
-      gain = Math.max(gain, m.material.uniforms.uGain.value as number);
+      if (m.isMesh && m.material instanceof THREE.ShaderMaterial)
+        gain = Math.max(gain, m.material.uniforms.uGain.value as number);
     });
-    const craft = new THREE.Box3().setFromObject(plume.parent!.parent!, true);
+    // lengths in the craft's axes (the lander leans by its thrust tilt)
+    const frame = craftOf(plume);
+    const jet = boxIn(frame, plume, (m) => m.material instanceof THREE.ShaderMaterial);
+    const craft = boxIn(frame, plume.parent!.parent!);
     const r = {
       visible: plume.visible,
       length: (jet.max.y - jet.min.y) / (craft.max.y - craft.min.y),

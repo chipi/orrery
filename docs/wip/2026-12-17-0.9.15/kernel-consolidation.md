@@ -27,7 +27,7 @@ control, the Apollo CMC entry, the capsule-entry harness) are single implementat
 | E1 | K3 | /fly draws a /plan Moon flight's coast as a two-point ellipse; the chart costs a Lambert solution → draw the kernel's conic (`propagateConic` from `geoTransferDv`'s v1) | done |
 | F1 | C2 | The Lab `powered-descent` card integrates its own vertical descent around the shared throttle → `integrateDescent` (or a parity test and a stated gap) | |
 | F2 | C3 | Three Moon-landing costs (/plan's Hohmann drop, the Lab `descent-burn`, /fly's flown profile) | |
-| F3 | C4 | The descent scene re-derives the thrust tilt twice → `thrustTiltRad` on `DescentState` | |
+| F3 | C4 | The descent scene re-derives the thrust tilt twice → `thrustTiltRad` on `DescentState` | done |
 | F4 | C8 | Two "entry corridor" models under one name (Lab analytic vs kernel flown) | |
 | F5 | C7, C9 | Two Earth atmospheres (ascent exponential, descent US 1976); `ascentLossKms` vs `integrateAscent`'s rotation: compare, document or unify | |
 

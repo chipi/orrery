@@ -332,6 +332,10 @@ export interface DescentState {
   massKg: number;
   /** Retro thrust (N); 0 in aerodynamic/coast phases. For the forces lens. */
   thrustN: number;
+  /** The thrust's tilt from the local vertical (rad; positive leaning back against the motion):
+   *  the guided burn's along-path brake and across-path hold, at the flight-path angle. 0 with the
+   *  engine off. The descent scene draws the craft at it (audit C4). */
+  thrustTiltRad: number;
   /** Aerodynamic drag (N). For the forces lens. */
   dragN: number;
   /** Active EDL phase index. */
@@ -632,6 +636,7 @@ export function integrateDescent(
 
   // Force locals for the current instant — updated each step, read by makeState.
   let curThrustN = 0;
+  let curTiltRad = 0;
   let curDragN = 0;
   let curDecelG = 0;
   // Which flight computer flies this step (systems/): none, the landing throttle, or the entry
@@ -673,6 +678,7 @@ export function integrateDescent(
       decelG: curDecelG,
       massKg: mass,
       thrustN: curThrustN,
+      thrustTiltRad: curTiltRad,
       dragN: curDragN,
       phaseIndex,
       phaseKind: phase.kind,
@@ -769,6 +775,14 @@ export function integrateDescent(
       // used to hold its speed, so an engine-out crash like Schiaparelli's hit far too slow).
       if (thrustN <= 0) v = Math.max(0, vPrev + (g * sinG - drag / Math.max(1, mass)) * dt);
       curThrustN = thrustN;
+      // thrust = along·(−v̂) + across·n̂ in the (horizontal, up) plane, v̂ γ below the horizontal
+      curTiltRad =
+        thrustN > 0
+          ? Math.atan2(
+              alongAccel * cosGamma - acrossAccel * sinG,
+              alongAccel * sinG + acrossAccel * cosGamma,
+            )
+          : 0;
       curDragN = thrustN > 0 ? 0 : drag;
       curDecelG = thrustN / (mass * G0);
       if (thrustN > 0 && phase.ispS) {
@@ -798,6 +812,7 @@ export function integrateDescent(
       const effDrag = 0.5 * rho * vNext * vNext * cdA;
       v = vNext;
       curThrustN = 0;
+      curTiltRad = 0;
       curDragN = effDrag;
       curDecelG = effDrag / (mass * G0);
 
@@ -1187,6 +1202,7 @@ export function sampleDescentAt(states: DescentState[], t: number): DescentState
     decelG: lerp(a.decelG, b.decelG),
     massKg: lerp(a.massKg, b.massKg),
     thrustN: lerp(a.thrustN, b.thrustN),
+    thrustTiltRad: lerp(a.thrustTiltRad, b.thrustTiltRad),
     dragN: lerp(a.dragN, b.dragN),
     phaseIndex: f < 0.5 ? a.phaseIndex : b.phaseIndex,
     phaseKind: f < 0.5 ? a.phaseKind : b.phaseKind,

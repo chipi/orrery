@@ -126,6 +126,7 @@ function makeState(overrides: Partial<DescentState> = {}): DescentState {
     decelG: 0,
     massKg: 3000,
     thrustN: 0,
+    thrustTiltRad: 0,
     dragN: 500,
     phaseIndex: 0,
     phaseKind: 'ballistic_entry',

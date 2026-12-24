@@ -1277,31 +1277,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   let shotKind: DescentShotKind = 'wide';
   let activePhaseKind = 'ballistic_entry';
 
-  // Powered-descent attitude on an airless body: the lander points its engine along its
-  // thrust, which tilts from vertical by the horizontal braking it must do against the
-  // vertical support it needs (gravity less the orbital relief of its horizontal speed). An
-  // Apollo LM brakes almost horizontally from 1.7 km/s and pitches upright only near the
-  // ground. From the trajectory itself when the caller passes the state a moment earlier
-  // (`prior`), so a scrub shows the attitude of the moment shown; else from successive frames
-  // (held across a jump — the 20 s-before-touchdown frame kept the braking tilt, operator
-  // 2026-11-23).
+  // Powered-descent attitude on an airless body: the lander leans its engine back against its
+  // motion by the kernel's thrust tilt for the state shown (DescentState.thrustTiltRad: the burn's
+  // brake along the path and its hold across it), so a scrub shows the attitude of that moment.
   let tiltRad = 0;
-  let prevT: number | null = null;
-  let prevVh = 0;
-  let prevVd = 0;
   const airless = body === 'moon' || body === 'eros';
-  const tiltFrom = (a: DescentState, b: DescentState, dt: number): number => {
-    const vhOf = (x: DescentState) =>
-      Math.sqrt(Math.max(0, x.velocityMs * x.velocityMs - x.velDownMs * x.velDownMs));
-    const g = bodyGravity(b.altM, body);
-    const vh = vhOf(b);
-    const aH = Math.max(0, (vhOf(a) - vh) / dt);
-    const aV = Math.max(
-      0.05,
-      g - (vh * vh) / (R_BODY_M[body] + b.altM) + (a.velDownMs - b.velDownMs) / dt,
-    );
-    return Math.atan2(aH, aV);
-  };
   // W8 G2: the sun casts the craft's shadow on the ground (the shadow shot, the landed hold). One
   // small shadow camera follows the shadow (sunShadowFrame) rather than one map over the whole
   // landing region, whose texels would be larger than the craft. Plumes, glows and the dust are
@@ -1335,7 +1315,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     }
   };
 
-  const setState = (s: DescentState, prior?: DescentState): void => {
+  const setState = (s: DescentState, _prior?: DescentState): void => {
     frame++;
     activePhaseKind = s.phaseKind;
     // An airbag ball's last BALL_SCALE_ALT_M (the bridle cut, the fall, the hops) are drawn at the
@@ -1358,25 +1338,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       contactShadow.visible = contactMat.opacity > 0.01;
     }
     vehicle.scale.setScalar(craftK);
-    const vd = s.velDownMs;
-    const vh = Math.sqrt(Math.max(0, s.velocityMs * s.velocityMs - vd * vd));
-    if (airless && s.phaseKind === 'powered_retro' && s.altM > 0 && prior && s.t - prior.t > 0.5) {
-      tiltRad = tiltFrom(prior, s, s.t - prior.t);
-    } else if (airless && s.phaseKind === 'powered_retro' && s.altM > 0) {
-      const dt = prevT == null ? 0 : s.t - prevT;
-      if (dt > 0 && dt < 5) {
-        const g = bodyGravity(s.altM, body);
-        const aH = Math.max(0, (prevVh - vh) / dt);
-        const aV = Math.max(0.05, g - (vh * vh) / (R_BODY_M[body] + s.altM) + (prevVd - vd) / dt);
-        const target = Math.atan2(aH, aV);
-        tiltRad += (target - tiltRad) * Math.min(1, dt * 0.5);
-      }
-    } else if (s.altM <= 0 || s.phaseKind !== 'powered_retro') {
-      tiltRad = 0;
-    }
-    prevT = s.t;
-    prevVh = vh;
-    prevVd = vd;
+    // the kernel's thrust tilt for this state (DescentState.thrustTiltRad; audit C4)
+    tiltRad = airless && s.phaseKind === 'powered_retro' && s.altM > 0 ? s.thrustTiltRad : 0;
     vehicle.rotation.z = airless ? tiltRad : 0;
     // A lander that ended tipped over (SLIM, nose-down): it tips about its base over 3 s after contact.
     const tip = END_TIP_RAD[opts.siteId];

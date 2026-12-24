@@ -9,7 +9,7 @@ import {
   sampleDescentAt,
   type DescentProfile,
 } from './descent-physics';
-import { SURFACE_DENSITY_KGM3 } from './descent-physics-constants';
+import { R_BODY_M, SURFACE_DENSITY_KGM3 } from './descent-physics-constants';
 import { expandDescentProfile, type RawDescentProfile } from './descent-profile-registry';
 import { expectCloseTo, expectInRange } from '../../test-helpers/expect-close';
 
@@ -648,5 +648,34 @@ describe('a tail that is only a hold (B1: Apollo 14 stays on the water)', () => 
     const td = held.events.find((e) => e.type === 'touchdown')!.t;
     expect(held.totalDurationS).toBeCloseTo(td + 12, 6);
     expect(held.totalDurationS).toBeGreaterThan(bare.totalDurationS + 11);
+  });
+});
+
+describe('the thrust tilt the descent scene draws (DescentState.thrustTiltRad, audit C4)', () => {
+  it('agrees with the finite-difference tilt it replaced; upright at the ground; 0 with the engine off', () => {
+    const run = integrateDescent(MOON_POWERED, { dtS: 0.1, sampleDtS: 0.5 });
+    const burning = run.states.filter((s) => s.thrustN > 0 && s.altM > 0);
+    expect(burning.length).toBeGreaterThan(10);
+    const DEG = 180 / Math.PI;
+    for (const s of burning) {
+      expect(s.thrustTiltRad * DEG, `t ${s.t}`).toBeGreaterThan(-1e-9);
+      expect(s.thrustTiltRad * DEG, `t ${s.t}`).toBeLessThan(90);
+    }
+    // the scene's old estimate from successive states (the horizontal deceleration against the
+    // vertical support, gravity less the orbital relief) agrees with the kernel's own split
+    let worst = 0;
+    for (let k = 1; k < burning.length; k++) {
+      const [a, b] = [burning[k - 1], burning[k]];
+      const dt = b.t - a.t;
+      const vh = (x: typeof a) => Math.sqrt(Math.max(0, x.velocityMs ** 2 - x.velDownMs ** 2));
+      const g = bodyGravity(b.altM, 'moon');
+      const aH = Math.max(0, (vh(a) - vh(b)) / dt);
+      const aV = g - vh(b) ** 2 / (R_BODY_M.moon + b.altM) + (a.velDownMs - b.velDownMs) / dt;
+      if (aV <= 0.05) continue;
+      worst = Math.max(worst, Math.abs(Math.atan2(aH, aV) - b.thrustTiltRad) * DEG);
+    }
+    expect(worst).toBeLessThan(3);
+    expect(burning[burning.length - 1].thrustTiltRad * DEG).toBeLessThan(20);
+    for (const s of run.states) if (s.thrustN === 0) expect(s.thrustTiltRad).toBe(0);
   });
 });

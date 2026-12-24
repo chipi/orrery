@@ -3,16 +3,21 @@
  * under the parking plane, Earth turning it there twice a day (once, at a touch, when the plane's
  * inclination is the site's latitude: a due-east launch; nearest, never under, when the plane is
  * below the latitude: a dogleg, Vostochny's 51.7° from 51.9° N). The craft leaves from over the site
- * and rides the parking orbit at least once round to the TLI point; the TLI lands as near the
+ * and rides the parking orbit one to three times round to the TLI point; the TLI lands as near the
  * chart cell's departure as the window allows, the arrival stays the cell's.
  */
 import { gmstRad } from '$lib/physics/ephemeris/time';
 import type { MoonLaunchSite } from '$lib/physics/transfer/moon-launch-sites';
-import { equatorialOfDateToScene, R_EARTH_KM, type Vec3Km } from './cislunar-geometry';
+import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
+import { MU_EARTH_KM3_S2 } from '$lib/physics/util/constants';
+import {
+  dot3,
+  equatorialOfDateToScene,
+  inPlaneUnit,
+  R_EARTH_KM,
+  type Vec3Km,
+} from './cislunar-geometry';
 
-const MU_EARTH = 398_600.4418;
-/** sim-day 0 as a Julian Day (UT), as cislunar-geometry's. */
-const SIM_DAY_EPOCH_JD = 2_451_544.5;
 /** The slack on the site's closest approach to the plane that still counts as a touch: 0.01°. */
 const TOUCH = Math.sin((0.01 * Math.PI) / 180);
 const MINUTE = 1 / 1440;
@@ -33,24 +38,22 @@ export interface LaunchWindow {
  *  turned by Greenwich sidereal time, in the equator of date. */
 export function siteDirection(site: MoonLaunchSite, simDay: number): Vec3Km {
   const lat = (site.latDeg * Math.PI) / 180;
-  const ra = gmstRad(SIM_DAY_EPOCH_JD + simDay) + (site.lonDeg * Math.PI) / 180;
+  const ra = gmstRad(SIM_DAY_0_JD + simDay) + (site.lonDeg * Math.PI) / 180;
   return equatorialOfDateToScene(
     { x: Math.cos(lat) * Math.cos(ra), y: Math.cos(lat) * Math.sin(ra), z: Math.sin(lat) },
     simDay,
   );
 }
 
-const dot = (a: Vec3Km, b: Vec3Km) => a.x * b.x + a.y * b.y + a.z * b.z;
-
 /** The times in [t0, t1] the site lies in the plane of `pole`: sign changes, and touches (its
  *  closest approaches, where the plane is tangent to its latitude or below it), refined by
  *  bisection and golden section. */
 function underPlane(site: MoonLaunchSite, pole: Vec3Km, t0: number, t1: number): number[] {
-  const f = (t: number) => dot(siteDirection(site, t), pole);
+  const f = (t: number) => dot3(siteDirection(site, t), pole);
   // The closest the site comes to the plane: |sin(latitude − inclination)| when the plane is below
   // the latitude, else none (it crosses).
   const north = equatorialOfDateToScene({ x: 0, y: 0, z: 1 }, (t0 + t1) / 2);
-  const incRad = Math.acos(Math.min(1, dot(north, pole)));
+  const incRad = Math.acos(Math.min(1, dot3(north, pole)));
   const latRad = (site.latDeg * Math.PI) / 180;
   const nearest = Math.abs(latRad) > incRad ? Math.sin(Math.abs(latRad) - incRad) : 0;
   const touch = nearest + TOUCH;
@@ -95,7 +98,7 @@ function underPlane(site: MoonLaunchSite, pole: Vec3Km, t0: number, t1: number):
 
 /**
  * The window nearest the cell's departure `cellDepDay` (sim day): of the times the site is under
- * the parking plane in the day and a half around it, the one whose TLI (at least one turn later,
+ * the parking plane in the day and a half around it, the one whose TLI (one to three turns later,
  * at the parking orbit's speed) falls nearest the departure and at least half a day before the
  * arrival.
  */
@@ -108,30 +111,24 @@ export function planMoonLaunchWindow(
   altitudeKm: number,
 ): LaunchWindow | null {
   const r = R_EARTH_KM + altitudeKm;
-  const omegaPerDay = Math.sqrt(MU_EARTH / r ** 3) * 86_400;
+  const omegaPerDay = Math.sqrt(MU_EARTH_KM3_S2 / r ** 3) * 86_400;
   const e = Math.hypot(tliPoint.x, tliPoint.y, tliPoint.z);
   const eHat = { x: tliPoint.x / e, y: tliPoint.y / e, z: tliPoint.z / e };
   let best: LaunchWindow | null = null;
   for (const tc of underPlane(site, parkingPole, cellDepDay - 1, cellDepDay + 0.5)) {
     // over the site, or (a dogleg) the plane's point nearest it
-    const pad = siteDirection(site, tc);
-    const off = dot(pad, parkingPole);
-    const sp = {
-      x: pad.x - off * parkingPole.x,
-      y: pad.y - off * parkingPole.y,
-      z: pad.z - off * parkingPole.z,
-    };
-    const sm = Math.hypot(sp.x, sp.y, sp.z);
-    const s = { x: sp.x / sm, y: sp.y / sm, z: sp.z / sm };
+    const s = inPlaneUnit(siteDirection(site, tc), parkingPole);
     // the prograde angle from over the site to the TLI point, in the plane (pole · (s × e))
     const cr = {
       x: s.y * eHat.z - s.z * eHat.y,
       y: s.z * eHat.x - s.x * eHat.z,
       z: s.x * eHat.y - s.y * eHat.x,
     };
-    let phi = Math.atan2(dot(cr, parkingPole), dot(s, eHat));
+    let phi = Math.atan2(dot3(cr, parkingPole), dot3(s, eHat));
     if (phi < 0) phi += 2 * Math.PI;
-    for (let k = 1; k <= 12; k++) {
+    // one to three turns (φ, the part turn to the TLI point, plus one or two; Apollo parked one and
+    // a half)
+    for (let k = 1; k <= 2; k++) {
       const sweep = phi + 2 * Math.PI * k;
       const tli = tc + sweep / omegaPerDay;
       if (tli > arrivalDay - 0.5) break;

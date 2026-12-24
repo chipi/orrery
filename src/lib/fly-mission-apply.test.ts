@@ -563,13 +563,38 @@ describe('computePlanApplyMoon from a launch site (RFC-046 decision 12)', () => 
         });
         expect(miss, tag).toBeLessThan(rPark * Math.sin(dogleg) + 5);
         expect(parking.start_met_days, tag).toBe(0);
-        // a turn or more: the parking orbit's period at 200 km is 88.4 minutes
+        // a turn or more: the parking orbit's period at 200 km is 88.5 minutes
         expect(parking.end_met_days * 1440, tag).toBeGreaterThan(88.3);
         const cellDep = depDay + dateToSimDay('2026-01-01')!;
         // the TLI within a turn and a half of the day the cell departs (twice a day the window)
         expect(Math.abs(launch + parking.end_met_days - cellDep), tag).toBeLessThan(0.55);
         expect(r.timeline.flyby_day - cellDep, tag).toBeCloseTo(4, 9);
         expect(r.missionMeta.planLaunchUtcMs, tag).toBe(Date.UTC(2000, 0, 1) + launch * 86_400_000);
+      }
+  });
+
+  it('a free return comes home when the film ends; the ETA counts from liftoff (review B1)', () => {
+    for (const id of MOON_SITE_IDS)
+      for (const depDay of [3, 180]) {
+        const r = computePlanApplyMoon('FLYBY', depDay, 4, { dvFallback: 0 }, { site: id });
+        const tag = `${id} day ${depDay}`;
+        const span = r.timeline.arr_day - r.timeline.dep_day;
+        expect(r.cislunarTrajectory!.phases.at(-1)!.end_met_days, tag).toBeCloseTo(span, 9);
+        expect(r.missionMeta.arrival_days, tag).toBeCloseTo(span, 9);
+      }
+  });
+
+  it('the parking orbit: a few turns at most, each drawn round (review B2)', () => {
+    for (const id of MOON_SITE_IDS)
+      for (const depDay of [3, 101.5, 250, 700]) {
+        const r = computePlanApplyMoon('ORBIT', depDay, 4, { dvFallback: 0 }, { site: id });
+        const parking = phase(r, 'parking');
+        const period = 88.5 / 1440;
+        const turns = parking.end_met_days / period;
+        expect(turns, `${id} day ${depDay}`).toBeLessThan(3.05);
+        expect((parking.points.length - 1) / turns, `${id} day ${depDay}`).toBeGreaterThanOrEqual(
+          48,
+        );
       }
   });
 

@@ -210,18 +210,19 @@ export const REF_SOURCES = {
   },
   R49: {
     title:
-      'JAXA, H-IIA F17 launch plan (PLANET-C, 2010): azimuth 93°, a circular orbit "with an inclination of 30.0 degrees"; JAXA, XRISM media kit (2023): 550 km, inclination 31°',
+      'JAXA, H-IIA F17 launch plan (PLANET-C, the Venus probe Akatsuki, 2010): azimuth 93°, a circular orbit "with an inclination of 30.0 degrees"; JAXA, XRISM media kit (2023, SLIM rode with it): 550 km, inclination 31°',
     url: 'https://global.jaxa.jp/countdown/f17/pdf/plan_h2af17_e.pdf',
     primary: true,
   },
   R50: {
     title:
-      'RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023): the initial parking orbit, 280 × 267 km at 51.7°',
+      'RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023): the initial parking orbit, 267 × 281 km at 51.73°',
     url: 'https://www.russianspaceweb.com/luna-glob-flight.html',
     primary: false,
   },
   R51: {
-    title: 'Orbital Radar, Wenchang spaceport: launch azimuths 36°–124°',
+    title:
+      'Orbital Radar, Wenchang spaceport: "Inclination Range ~19°–100°+" (no launch azimuths given)',
     url: 'https://orbitalradar.com/spaceports/wenchang',
     primary: false,
   },

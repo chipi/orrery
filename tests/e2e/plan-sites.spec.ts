@@ -63,6 +63,19 @@ test.describe('/plan Moon launch sites (RFC-046)', () => {
     await expect(page.getByTestId('plan-refs-empty')).toBeVisible();
   });
 
+  test("exact dates off the chart's years (2050) load their Moon and are costed (review M2)", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/plan?dest=moon&dep=9000.3&tof=5');
+    await canvasReady(page);
+    await openPlanSheet(page);
+    const panel = page.getByRole('complementary', { name: /Mission summary/i });
+    await expect(panel).toContainText(/km\/s/, { timeout: 20_000 });
+    expect(errors.filter((m) => /MoonNotLoaded|Moon not loaded/.test(m))).toEqual([]);
+  });
+
   test('FLY IT carries the site to /fly', async ({ page }) => {
     await page.goto('/plan?dest=moon&site=tanegashima&dep=100&tof=5');
     await canvasReady(page);

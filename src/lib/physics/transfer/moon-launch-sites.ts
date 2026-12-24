@@ -5,6 +5,8 @@
  * sin(azimuth) · cos(latitude), the lowest due east (i = latitude).
  */
 
+import { V_LEO_CIRC } from './lambert-geocentric-grid.constants';
+
 export interface MoonLaunchSite {
   id: MoonSiteId;
   /** The catalogue entry (`static/data/fleet/launch-site/<catalogId>.json`). */
@@ -14,8 +16,9 @@ export interface MoonLaunchSite {
   lonDeg: number;
   /** Allowed launch azimuths, degrees from north, clockwise (eastward launches: 0–180)… */
   azimuthsDeg?: [number, number];
-  /** …or the site's sourced parking-orbit inclinations alone (Baikonur's standard three, a flown
-   *  one): other planes are reached by a plane change. */
+  /** …or the site's sourced parking-orbit inclinations alone (Baikonur's standard three). Where no
+   *  range is sourced, a flown plane stands in (Sriharikota, Tanegashima, Vostochny): the model
+   *  then charges a plane change beyond it that no source says the site needs (ADR-111). */
   inclinationsDeg?: number[];
   /** Where the limits come from (a reference-ledger id); `secondary` when not a primary source. */
   source: string;
@@ -100,6 +103,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'vostochny-1s',
     latDeg: 51.8828,
     lonDeg: 128.3328,
+    // R50's 51.73°, to the grid's tenth
     inclinationsDeg: [51.7],
     source: 'R50',
     secondary: true,
@@ -117,7 +121,8 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'wenchang-lc-101',
     latDeg: 19.6147,
     lonDeg: 110.9514,
-    azimuthsDeg: [36, 124],
+    // R51 gives an inclination range, ~19°–100°+, no azimuths: due east (its latitude) to polar
+    azimuthsDeg: [0, 90],
     source: 'R51',
     secondary: true,
   },
@@ -134,9 +139,6 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
 /** Earth's rotation speed at the equator (km/s): 2π · 6,378.137 km a sidereal day. */
 const V_EQUATOR_KMS = (2 * Math.PI * 6378.137) / 86_164.0905;
 
-/** Circular speed of the 200 km parking orbit (km/s). */
-const V_PARK_KMS = Math.sqrt(398_600.4418 / 6578);
-
 /**
  * The parking orbit's inclination for a launch azimuth measured on the ground (deg). The rocket's
  * ground velocity plus Earth's rotation (v_eq · cos φ, eastward) is the orbit's inertial velocity,
@@ -147,7 +149,7 @@ export function inclinationForAzimuth(latDeg: number, azDeg: number): number {
   const cphi = Math.cos(latDeg * DEG);
   const vRot = V_EQUATOR_KMS * cphi;
   const b = azDeg * DEG;
-  const vRel = -vRot * Math.sin(b) + Math.sqrt(V_PARK_KMS ** 2 - (vRot * Math.cos(b)) ** 2);
+  const vRel = -vRot * Math.sin(b) + Math.sqrt(V_LEO_CIRC ** 2 - (vRot * Math.cos(b)) ** 2);
   const beta = Math.atan2(vRel * Math.sin(b) + vRot, vRel * Math.cos(b));
   return Math.acos(Math.min(1, Math.sin(beta) * cphi)) / DEG;
 }
@@ -156,15 +158,15 @@ export function inclinationForAzimuth(latDeg: number, azDeg: number): number {
  * What a launch into inclination `incDeg` costs against a due-east launch (km/s, decision 3): above
  * the latitude, the extra speed relative to the ground the rocket must give the same orbit, the
  * orbit's inertial heading β (sin β = cos i / cos φ) taking less of Earth's rotation than due east;
- * below it (Tanegashima's flown 30.0° from 30.4° N), a due-east launch and a dogleg, the plane
+ * below it (Tanegashima's 30.0° from 30.4° N, H-IIA F17's planned orbit), a due-east launch and a dogleg, the plane
  * change 2·v·sin(Δi/2) at the parking orbit's speed.
  */
 export function ascentLossKms(site: MoonLaunchSite, incDeg: number): number {
-  if (incDeg < site.latDeg) return 2 * V_PARK_KMS * Math.sin(((site.latDeg - incDeg) * DEG) / 2);
+  if (incDeg < site.latDeg) return 2 * V_LEO_CIRC * Math.sin(((site.latDeg - incDeg) * DEG) / 2);
   const cphi = Math.cos(site.latDeg * DEG);
   const vRot = V_EQUATOR_KMS * cphi;
   const sinB = Math.min(1, Math.cos(incDeg * DEG) / cphi);
   const cosB = Math.sqrt(1 - sinB * sinB);
-  const vRel = Math.hypot(V_PARK_KMS * sinB - vRot, V_PARK_KMS * cosB);
-  return vRel - (V_PARK_KMS - vRot);
+  const vRel = Math.hypot(V_LEO_CIRC * sinB - vRot, V_LEO_CIRC * cosB);
+  return vRel - (V_LEO_CIRC - vRot);
 }

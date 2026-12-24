@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moonState } from '$lib/physics/ephemeris/moon-horizons';
   import { porkchopReferences } from '$lib/physics/porkchop-references';
   import { julianDay } from '$lib/physics/ephemeris/time';
   import {
@@ -1145,9 +1146,26 @@
     if (!selected || depDays.length === 0) return null;
     return { dep: depDays[selected.i], tof: arrDays[selected.j] };
   });
+  // Exact dates off the Moon chart's years (a deep link, a Lab link) load their own Moon decades
+  // first (RFC-046): costed before, they would throw MoonNotLoaded.
+  let moonTick = $state(0);
+  $effect(() => {
+    if (destinationId !== 'moon' || !exact) return;
+    const jd0 = MOON_GRID_EPOCH_JD + exact.dep;
+    void ensureMoon(jd0, jd0 + exact.tof).then(() => moonTick++, dataLoadFailed);
+  });
+  const moonCovers = (dep: number, tof: number): boolean => {
+    void moonTick;
+    return (
+      moonState(MOON_GRID_EPOCH_JD + dep) !== null &&
+      moonState(MOON_GRID_EPOCH_JD + dep + tof) !== null
+    );
+  };
   /** The mission at the picked dates: its burns, launch energy and arrival speed (RFC-044). */
   let pickedLeg = $derived(
-    pickedDates && chartReady
+    pickedDates &&
+      chartReady &&
+      (destinationId !== 'moon' || moonCovers(pickedDates.dep, pickedDates.tof))
       ? missionDv(destinationId, missionType, pickedDates.dep, pickedDates.tof, gFamily, gSite)
       : null,
   );

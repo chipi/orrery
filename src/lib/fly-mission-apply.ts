@@ -24,6 +24,7 @@ import {
   type ReferenceLander,
 } from '$lib/fly/arrival-spec';
 import {
+  HELIO_GRID_EPOCH_SIM_DAY,
   type DestinationId,
   type MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
@@ -52,7 +53,6 @@ import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import { dateToSimDay } from '$lib/sim-day';
 
 /** /plan's grid day 0 (2026-01-01) on the scene clock. */
-const PLAN_GRID_SIM_DAY = dateToSimDay('2026-01-01')!;
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import { flightHasParams } from '$lib/data/flight-record';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
@@ -1084,7 +1084,7 @@ export function computePlanApplyMoon(
   const freeReturn = type === 'FLYBY';
   // /plan's days count from its grid's 2026-01-01; the scene clock (sim days) from 2000-01-01, and
   // the Moon it draws is the real one on that date (RFC-046): the flight runs on the scene clock.
-  const simDep = depDay + PLAN_GRID_SIM_DAY;
+  const simDep = depDay + HELIO_GRID_EPOCH_SIM_DAY;
   // An orbit arrives at the END of the transit (tliEndMET = transit_days); a flyby's pass is put
   // there too (events.arrival), not mid-transit, since the TOF is time-to-Moon.
   // The site's planes, as the chart's cell solved them (RFC-046 decision 12): the parking orbit in
@@ -1142,6 +1142,8 @@ export function computePlanApplyMoon(
       events: {
         ...(window ? { tli: window.tliDay - launchDay } : {}),
         arrival: arrivalDay - launchDay,
+        // a free return is home when the film ends (MET counts from liftoff)
+        ...(freeReturn ? { earthReturn: timeline.arr_day - launchDay } : {}),
       },
       planes,
     },
@@ -1172,7 +1174,7 @@ export function computePlanApplyMoon(
       dep_label: `Day ${depDay}`,
       ...(window ? { planLaunchUtcMs: SIM_DAY_EPOCH_MS + launchDay * 86_400_000 } : {}),
       arr_label: `Day ${depDay + (timeline.arr_day - simDep)}`,
-      arrival_days: timeline.arr_day - simDep,
+      arrival_days: timeline.arr_day - launchDay,
       timeline,
       isFromData: true,
     },

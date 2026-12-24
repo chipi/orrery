@@ -10,6 +10,7 @@
  * dispatch lives in buildCislunarTrajectory().
  */
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
+import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
 import {
   equatorialToEclipticVec,
   precessEclipticDateToJ2000,
@@ -128,7 +129,6 @@ export function cislunarEventTimes(
 
 // ─── Moon ephemeris ────────────────────────────────────────────
 /** sim-day 0: 2000-01-01T00:00Z (sim-day.ts), as a Julian Day (UT). */
-const SIM_DAY_EPOCH_JD = 2_451_544.5;
 
 /** The J2000 ecliptic in the scene's axes: y is ecliptic SOUTH (the scene's north is −y, the Moon
  *  running from +x toward +z, clockwise seen from +y), so (x, y, z) → (x, −z, y), a rotation. */
@@ -139,14 +139,14 @@ export function eclipticToScene(v: Vec3Km): Vec3Km {
 /** A vector in Earth's equatorial frame of date at a sim day (the Earth→Moon cell's frame,
  *  `moonEquatorialKm`) in the scene's axes: back to the ecliptic of date, then of J2000. */
 export function equatorialOfDateToScene(v: Vec3Km, sim_day: number): Vec3Km {
-  const jd = SIM_DAY_EPOCH_JD + sim_day;
+  const jd = SIM_DAY_0_JD + sim_day;
   return eclipticToScene(precessEclipticDateToJ2000(equatorialToEclipticVec(v, jd), jd));
 }
 
 /** The Moon at a sim day in the scene's axes (km, km/s): the app's one Moon, JPL Horizons'
  *  (RFC-046), on the real date. Throws MoonNotLoaded before its decade is loaded. */
 export function moonSceneState(sim_day: number): { pos: Vec3Km; vel: Vec3Km } {
-  const jd = SIM_DAY_EPOCH_JD + sim_day;
+  const jd = SIM_DAY_0_JD + sim_day;
   const s = moonState(jd);
   if (!s) throw new MoonNotLoaded(jd);
   return { pos: eclipticToScene(s.pos), vel: eclipticToScene(s.vel) };
@@ -162,7 +162,7 @@ export function schematicMoon(met: number): Vec3Km {
 /** Whether the Moon is loaded for a sim day: a frame drawn before it skips the Moon, never draws
  *  another one. */
 export function moonSceneReady(sim_day: number): boolean {
-  return moonState(SIM_DAY_EPOCH_JD + sim_day) !== null;
+  return moonState(SIM_DAY_0_JD + sim_day) !== null;
 }
 
 /** The Moon's geocentric position at a sim day, scene axes, km (`moonSceneState`). */
@@ -271,13 +271,20 @@ export function parkingOrbit(
  *  TLI point itself when the plane holds it), on the parking radius. */
 export function parkingEndPoint(pole: Vec3Km, moonAtArrival: Vec3Km, altitude_km: number): Vec3Km {
   const t = tliPointFor(moonAtArrival, altitude_km);
-  const d = dot3(t, pole);
-  const p = { x: t.x - d * pole.x, y: t.y - d * pole.y, z: t.z - d * pole.z };
-  const k = Math.hypot(t.x, t.y, t.z) / Math.hypot(p.x, p.y, p.z);
-  return { x: p.x * k, y: p.y * k, z: p.z * k };
+  const u = inPlaneUnit(t, pole);
+  const r = Math.hypot(t.x, t.y, t.z);
+  return { x: u.x * r, y: u.y * r, z: u.z * r };
 }
 
-const dot3 = (a: Vec3Km, b: Vec3Km) => a.x * b.x + a.y * b.y + a.z * b.z;
+export const dot3 = (a: Vec3Km, b: Vec3Km) => a.x * b.x + a.y * b.y + a.z * b.z;
+
+/** The unit direction of `v` projected into the plane of unit `pole`. */
+export function inPlaneUnit(v: Vec3Km, pole: Vec3Km): Vec3Km {
+  const d = dot3(v, pole);
+  const p = { x: v.x - d * pole.x, y: v.y - d * pole.y, z: v.z - d * pole.z };
+  const m = Math.hypot(p.x, p.y, p.z);
+  return { x: p.x / m, y: p.y / m, z: p.z / m };
+}
 
 /** The TLI point of a /plan flight: opposite the Moon at arrival, on the parking orbit (the
  *  180° transfer the Earth→Moon cell solves). */
@@ -303,10 +310,7 @@ export function parkingOrbitTo(
   steps: number,
 ): Vec3Km[] {
   const r = R_EARTH_KM + altitude_km;
-  const d = target.x * pole.x + target.y * pole.y + target.z * pole.z;
-  const p = { x: target.x - d * pole.x, y: target.y - d * pole.y, z: target.z - d * pole.z };
-  const pm = Math.hypot(p.x, p.y, p.z);
-  const e1 = { x: p.x / pm, y: p.y / pm, z: p.z / pm };
+  const e1 = inPlaneUnit(target, pole);
   // along the motion at e1: pole × e1
   const e2 = {
     x: pole.y * e1.z - pole.z * e1.y,
@@ -807,7 +811,7 @@ export function buildCislunarTrajectory(
           opts.planes.parkingPole,
           tliPointFor(moonAtFlyby, parkingAlt),
           parkingRevs,
-          96,
+          Math.ceil(64 * parkingRevs),
         )
       : parkingOrbit(parkingAlt, parkingInc, parkingRevs, 96);
     // Bumped 0.04 → 0.10 of transit_days so the parking phase plays for

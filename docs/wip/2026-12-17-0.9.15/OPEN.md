@@ -126,9 +126,15 @@ Open, from the ADR's "What was not done":
   `geoTransferDv(0, …)` in `registry/transfer.ts`) whatever the date input says; the date moves only
   the free returns. Known since before RFC-046; not fixed.
 - Not checked by eye: the craft over the pad at liftoff on /fly (the window test pins it within 5 km).
-- Stale comments in code, found while closing the docs: `moon-observer.ts` (lines 15, 63) and
-  `horizontal.ts` (line 33) still say "Schlyter" for the Moon; `cislunar-geometry.ts` (line 176) says
-  "a circular Moon" for the stored-path frame (that one is still true of the data frame).
+- Three sites' limits are flown or planned planes standing in for a range (science review): Sriharikota
+  21.3°, Tanegashima 30.0° and 31°, Vostochny 51.7°. Their plane-change charges (Sriharikota +21 m/s
+  median, up to +218) are the stand-in's. Each wants a cited azimuth range.
+- The Lab card's `site` select shows for all four trajectories; only the minimum-energy transfer reads it
+  (no show-when in `FieldSpec`).
+- /plan clears the picked cell on a site switch (as on a loops switch), so sites cannot be compared at one
+  cell.
+- /fly's Moon-loading effect reads `simDay`, so it re-runs every frame while playing (cheap; could key on
+  the decade).
 
 ## Waiting on the operator
 

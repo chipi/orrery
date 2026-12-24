@@ -9,6 +9,7 @@
 import { geoTransferDv } from './transfer/lambert-geocentric';
 import { DEFAULT_MOON_SITE, MOON_SITES, type MoonSiteId } from './transfer/moon-launch-sites';
 import { FT_PER_S_TO_KM_PER_S, REFERENCE_CASES, type RefSourceId } from './reference-cases';
+import { SIM_DAY_EPOCH_MS } from './util/constants';
 import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
 import { vInfPair } from './transfer/lambert-grid';
 import { NO_LOOPS, type LoopBranch, type LoopFamily } from './transfer/loops';
@@ -104,7 +105,7 @@ const lunarFlown: PorkchopReference[] = [
 ];
 
 const days2000 = (d: number): string =>
-  new Date(Date.UTC(2000, 0, 1) + d * 86_400_000).toISOString().slice(0, 10);
+  new Date(SIM_DAY_EPOCH_MS + d * 86_400_000).toISOString().slice(0, 10);
 
 // The 2035, 2037 and 2039 tables do not match a direct transfer between their printed dates, with
 // positions checked against JPL Horizons (within 0.01° on those dates); each row matches within

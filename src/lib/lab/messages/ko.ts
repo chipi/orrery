@@ -508,7 +508,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_vinf: "지구 출발 v∞",
   lab_f_azimuth_azimuth: "발사 방위각",
   lab_f_azimuth_err_unreachable: "값비싼 궤도면 변경 없이는 위도보다 낮은 경사각에 도달할 수 없습니다.",
-  lab_f_azimuth_in_words: "cos A = cos i / cos φ: 위도 φ에서 경사각 i에 도달하려면 방위각 A로 쏘아 올려야 합니다. 자신의 위도보다 낮은 경사각으로는 발사할 수 없습니다 — 방정식 자체가 이를 거부합니다 (|cos A| ≤ 1).",
+  lab_f_azimuth_in_words: "sin A = cos i / cos φ: 위도 φ에서 궤도 경사각 i에 도달하려면 방위각 A로 발사해야 합니다(순행 궤도는 북동쪽, 정동쪽인 A = 90°이면 i = φ가 됩니다). 자신의 위도보다 낮은 궤도 경사각으로는 발사할 수 없습니다. 방정식 자체가 이를 허용하지 않습니다(|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "목표 궤도 경사각",
   lab_f_azimuth_latitude: "발사장 위도",
   lab_f_azimuth_title: "발사 방위각",

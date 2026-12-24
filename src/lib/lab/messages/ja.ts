@@ -508,7 +508,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_vinf: "地球出発時の v∞",
   lab_f_azimuth_azimuth: "打ち上げ方位（コンパス）",
   lab_f_azimuth_err_unreachable: "軌道面変更の大きなコストをかけずに、緯度より低い傾斜角には到達できません。",
-  lab_f_azimuth_in_words: "cos A = cos i / cos φ: 緯度 φ から傾斜角 i に到達するには、方位角 A に向かって打ち上げる。緯度より低い傾斜角には到達できない — この式自体が |cos A| ≤ 1 を拒否する。",
+  lab_f_azimuth_in_words: "sin A = cos i / cos φ：緯度 φ から軌道傾斜角 i の軌道に到達するには、方位角 A の向きに打ち上げます（順行軌道なら北東。真東、つまり A = 90° なら i = φ になります）。自分の緯度より小さい軌道傾斜角へは打ち上げられません。この式そのものが、それを許さないのです（|sin A| ≤ 1）。",
   lab_f_azimuth_inclination: "目標傾斜角",
   lab_f_azimuth_latitude: "打ち上げ地点の緯度",
   lab_f_azimuth_title: "打ち上げ方位角",

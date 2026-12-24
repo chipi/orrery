@@ -6,6 +6,11 @@
  */
 
 import { MU_EARTH_KM3_S2 } from '../util/constants';
+import { planeChangeDvKms } from '../mechanics/orbits';
+import {
+  inclinationForAzimuth as inclinationForAzimuthAt,
+  steeringLossKms,
+} from '../ascent/azimuth';
 import type { MoonSiteId } from './moon-site-ids';
 
 /** LEO parking-orbit radius, km (≈ 200 km altitude above R⊕ 6378 km). */
@@ -130,22 +135,10 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
   },
 };
 
-/** Earth's rotation speed at the equator (km/s): 2π · 6,378.137 km a sidereal day. */
-const V_EQUATOR_KMS = (2 * Math.PI * 6378.137) / 86_164.0905;
-
-/**
- * The parking orbit's inclination for a launch azimuth measured on the ground (deg). The rocket's
- * ground velocity plus Earth's rotation (v_eq · cos φ, eastward) is the orbit's inertial velocity,
- * whose heading β sets the plane: cos i = sin β · cos φ. Apollo 11's 72.058° from Kennedy gives
- * 32.9° (flown: 32.521°, R34).
- */
+/** The parking orbit's inclination for a launch azimuth flown from latitude `latDeg` (deg), Earth's
+ *  rotation counted, at the parking orbit's speed (`ascent/azimuth.ts`). */
 export function inclinationForAzimuth(latDeg: number, azDeg: number): number {
-  const cphi = Math.cos(latDeg * DEG);
-  const vRot = V_EQUATOR_KMS * cphi;
-  const b = azDeg * DEG;
-  const vRel = -vRot * Math.sin(b) + Math.sqrt(V_LEO_CIRC ** 2 - (vRot * Math.cos(b)) ** 2);
-  const beta = Math.atan2(vRel * Math.sin(b) + vRot, vRel * Math.cos(b));
-  return Math.acos(Math.min(1, Math.sin(beta) * cphi)) / DEG;
+  return inclinationForAzimuthAt(latDeg, azDeg, V_LEO_CIRC);
 }
 
 /**
@@ -156,11 +149,6 @@ export function inclinationForAzimuth(latDeg: number, azDeg: number): number {
  * change 2·v·sin(Δi/2) at the parking orbit's speed.
  */
 export function ascentLossKms(site: MoonLaunchSite, incDeg: number): number {
-  if (incDeg < site.latDeg) return 2 * V_LEO_CIRC * Math.sin(((site.latDeg - incDeg) * DEG) / 2);
-  const cphi = Math.cos(site.latDeg * DEG);
-  const vRot = V_EQUATOR_KMS * cphi;
-  const sinB = Math.min(1, Math.cos(incDeg * DEG) / cphi);
-  const cosB = Math.sqrt(1 - sinB * sinB);
-  const vRel = Math.hypot(V_LEO_CIRC * sinB - vRot, V_LEO_CIRC * cosB);
-  return vRel - (V_LEO_CIRC - vRot);
+  if (incDeg < site.latDeg) return planeChangeDvKms(V_LEO_CIRC, (site.latDeg - incDeg) * DEG);
+  return steeringLossKms(site.latDeg, incDeg, V_LEO_CIRC);
 }

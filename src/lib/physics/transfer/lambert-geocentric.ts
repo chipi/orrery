@@ -27,6 +27,7 @@ import {
   type MoonLaunchSite,
 } from './moon-launch-sites';
 import * as v3 from '../util/vec3';
+import { combinedPlaneChangeDvKms } from '../mechanics/orbits';
 
 // bound once: vitest's module transform makes each imported call a property read (vec3.ts)
 const { cross, len, scale, sub, unit } = v3;
@@ -119,9 +120,7 @@ export function geoTransferDv(
     const res = lambert(r1, r2, tofSec, MU_EARTH, { pole: n });
     if (!res) continue;
     const vP = len(res.v1);
-    const tli = inPlane
-      ? len(sub(res.v1, vPark))
-      : Math.sqrt(vP * vP + V_LEO_CIRC * V_LEO_CIRC - 2 * vP * V_LEO_CIRC * Math.cos(dI));
+    const tli = inPlane ? len(sub(res.v1, vPark)) : combinedPlaneChangeDvKms(vP, V_LEO_CIRC, dI);
     const vInf = len(sub(res.v2, vMoon));
     const loi = Math.sqrt(vInf * vInf + (2 * MU_MOON) / R_LLO) - V_LLO_CIRC;
     const ascentLoss = ascentLossKms(site, inc);

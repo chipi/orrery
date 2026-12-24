@@ -35,6 +35,17 @@ export function visVivaKms(rKm: number, aKm: number, muKm3s2: number): number {
 }
 
 /** Orbital period T = 2π√(a³/µ) (seconds). */
+/** The Δv to turn a circular orbit's plane by `dIncRad` at speed `vKms`: 2·v·sin(Δi/2). */
+export function planeChangeDvKms(vKms: number, dIncRad: number): number {
+  return 2 * vKms * Math.sin(dIncRad / 2);
+}
+
+/** One burn from speed `v1Kms` to `v2Kms` that also turns the plane by `dIncRad` (the law of
+ *  cosines); `planeChangeDvKms` is its equal-speed case. */
+export function combinedPlaneChangeDvKms(v1Kms: number, v2Kms: number, dIncRad: number): number {
+  return Math.sqrt(v1Kms * v1Kms + v2Kms * v2Kms - 2 * v1Kms * v2Kms * Math.cos(dIncRad));
+}
+
 export function orbitalPeriodS(aKm: number, muKm3s2: number): number {
   return 2 * Math.PI * Math.sqrt(aKm ** 3 / muKm3s2);
 }

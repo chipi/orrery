@@ -508,7 +508,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_vinf: "Departure v∞ from Earth",
   lab_f_azimuth_azimuth: "Compass heading to launch",
   lab_f_azimuth_err_unreachable: "Cannot reach an inclination below your latitude without a costly plane change.",
-  lab_f_azimuth_in_words: "cos A = cos i / cos φ: to reach inclination i from latitude φ, aim at azimuth A. You cannot launch to an inclination below your latitude — the equation itself refuses (|cos A| ≤ 1).",
+  lab_f_azimuth_in_words: "sin A = cos i / cos φ: to reach inclination i from latitude φ, aim at azimuth A (northeast for a prograde orbit; due east, A = 90°, gives i = φ). You cannot launch to an inclination below your latitude — the equation itself refuses (|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "Target inclination",
   lab_f_azimuth_latitude: "Launch-site latitude",
   lab_f_azimuth_title: "Launch azimuth",

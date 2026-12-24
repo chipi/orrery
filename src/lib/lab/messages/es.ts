@@ -508,7 +508,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_vinf: "v∞ de salida desde la Tierra",
   lab_f_azimuth_azimuth: "Rumbo de brújula para el lanzamiento",
   lab_f_azimuth_err_unreachable: "No se puede alcanzar una inclinación inferior a tu latitud sin un costoso cambio de plano.",
-  lab_f_azimuth_in_words: "cos A = cos i / cos φ: para alcanzar inclinación i desde latitud φ, apunta al acimut A. No puedes lanzar a una inclinación inferior a tu latitud — la ecuación misma se niega (|cos A| ≤ 1).",
+  lab_f_azimuth_in_words: "sen A = cos i / cos φ: para alcanzar la inclinación i desde la latitud φ, hay que apuntar al acimut A (nordeste para una órbita directa; hacia el este exacto, A = 90°, resulta i = φ). No se puede lanzar a una inclinación inferior a la latitud del lugar: la propia ecuación lo impide (|sen A| ≤ 1).",
   lab_f_azimuth_inclination: "Inclinación objetivo",
   lab_f_azimuth_latitude: "Latitud de la base de lanzamiento",
   lab_f_azimuth_title: "Azimut de lanzamiento",

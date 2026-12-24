@@ -755,6 +755,25 @@ describe('G10 choose-an-orbit · regimes, geostationary, latency', () => {
     ).toBe(false);
   });
 
+  it('launch-azimuth: sin β = cos i / cos φ — Apollo 11 from Kennedy, and an SSO south-southwest (audit K1)', () => {
+    // 32.521° from 28.6082° N: 73.8° on a non-rotating Earth (Apollo 11 flew 72.06°, Earth's
+    // rotation counted). The old acos form read 16.2°; the 45° case above could not tell them apart.
+    expect(
+      compute('launch-azimuth', { launchLatitudeDeg: 28.6082, targetInclinationDeg: 32.521 })
+        .values.azimuthDeg.value,
+    ).toBeCloseTo(73.83, 1);
+    // 98° from 34.7° N: 180° + 9.7° (south-southwest), not 99.7°
+    expect(
+      compute('launch-azimuth', { launchLatitudeDeg: 34.7, targetInclinationDeg: 98 }).values
+        .azimuthDeg.value,
+    ).toBeCloseTo(189.73, 1);
+    // due east is the latitude's own inclination
+    expect(
+      compute('launch-azimuth', { launchLatitudeDeg: 28.6082, targetInclinationDeg: 28.6082 })
+        .values.azimuthDeg.value,
+    ).toBeCloseTo(90, 6);
+  });
+
   it('geostationary: the canonical 23.9345 h sidereal day, measured above the equator (35,786 km)', () => {
     // Sidereal day → semimajor 42,164 km; the height subtracts Earth's equatorial radius
     // (6,378.1366 km, R16), giving the textbook 35,786 km. It read 35,793 above the mean radius.

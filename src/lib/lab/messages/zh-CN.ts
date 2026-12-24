@@ -508,7 +508,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_vinf: "从地球出发的 v∞",
   lab_f_azimuth_azimuth: "发射罗盘航向",
   lab_f_azimuth_err_unreachable: "不进行代价高昂的轨道面改变，就无法达到低于你所在纬度的倾角。",
-  lab_f_azimuth_in_words: "cos A = cos i / cos φ：要从纬度 φ 到达倾角 i，就朝方位角 A 发射。你无法发射到低于自身纬度的倾角——方程本身就拒绝了（|cos A| ≤ 1）。",
+  lab_f_azimuth_in_words: "sin A = cos i / cos φ:要从纬度 φ 处进入轨道倾角 i,就须瞄准方位角 A(顺行轨道朝东北方向;正东即 A = 90°,得 i = φ)。你无法发射到低于自身所在纬度的轨道倾角——这个方程本身就不允许(|sin A| ≤ 1)。",
   lab_f_azimuth_inclination: "目标轨道倾角",
   lab_f_azimuth_latitude: "发射场纬度",
   lab_f_azimuth_title: "发射方位角",

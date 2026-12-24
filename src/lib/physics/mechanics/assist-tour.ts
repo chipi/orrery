@@ -17,6 +17,7 @@ import { AU_TO_KM, MU_SUN_KM3_S2 } from '../util/constants';
 import { HELIO_ORBIT_AU } from '../util/heliocentric';
 import { locationModel } from '../util/location';
 import { EQUATORIAL_RADIUS_KM } from '../reference-cases';
+import { circularSpeed } from './orbits';
 
 export const TOUR_PLANETS = ['jupiter', 'saturn', 'uranus', 'neptune'] as const;
 export type TourPlanet = (typeof TOUR_PLANETS)[number];
@@ -68,7 +69,7 @@ export function assistTour(
   periapsisRadii: number,
 ): TourResult {
   const r0 = HELIO_ORBIT_AU.earth * AU_TO_KM;
-  const departKms = Math.sqrt(MU_SUN_KM3_S2 / r0) + departVInfKms;
+  const departKms = circularSpeed(r0, MU_SUN_KM3_S2) + departVInfKms;
   let energy = (departKms * departKms) / 2 - MU_SUN_KM3_S2 / r0;
   let h = r0 * departKms;
   const out: TourFlyby[] = [];
@@ -93,7 +94,7 @@ export function assistTour(
     const vt = h / rEnc;
     // Outbound crossing: radial component ≥ 0. (radial, tangential) frame at the planet.
     const vr = Math.sqrt(Math.max(0, v * v - vt * vt));
-    const vp = Math.sqrt(MU_SUN_KM3_S2 / r);
+    const vp = circularSpeed(r, MU_SUN_KM3_S2);
     const infR = vr;
     const infT = vt - vp;
     const vInf = Math.hypot(infR, infT);

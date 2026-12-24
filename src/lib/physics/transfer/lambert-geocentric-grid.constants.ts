@@ -14,6 +14,7 @@ import { moonState } from '../ephemeris/moon-horizons';
 import { eclipticToEquatorialVec, precessEclipticJ2000ToDate } from '../ephemeris/horizontal';
 import type { Vec3 } from '../ephemeris/planets';
 import { AU_TO_KM, MU_EARTH_KM3_S2, MU_MOON_KM3_S2 } from '../util/constants';
+import { circularSpeed } from '../mechanics/orbits';
 
 export { AU_TO_KM };
 /** Earth and Moon gravitational parameters, km³/s²: the kernel's shared constants. */
@@ -27,7 +28,7 @@ export { R_LEO, V_LEO_CIRC } from './moon-launch-sites';
 export const R_LLO = 1837;
 
 /** Circular speed in the low-lunar orbit, km/s (≈ 1.634). */
-export const V_LLO_CIRC = Math.sqrt(MU_MOON / R_LLO);
+export const V_LLO_CIRC = circularSpeed(R_LLO, MU_MOON);
 
 /**
  * Julian Day at grid epoch (depDay = 0) = **2026-01-01 00:00 UTC**.

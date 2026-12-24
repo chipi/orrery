@@ -6,7 +6,7 @@
  */
 
 import { MU_EARTH_KM3_S2 } from '../util/constants';
-import { planeChangeDvKms } from '../mechanics/orbits';
+import { circularSpeed, planeChangeDvKms } from '../mechanics/orbits';
 import {
   inclinationForAzimuth as inclinationForAzimuthAt,
   steeringLossKms,
@@ -16,7 +16,7 @@ import type { MoonSiteId } from './moon-site-ids';
 /** LEO parking-orbit radius, km (≈ 200 km altitude above R⊕ 6378 km). */
 export const R_LEO = 6578;
 /** Circular speed in the LEO parking orbit, km/s (≈ 7.784). */
-export const V_LEO_CIRC = Math.sqrt(MU_EARTH_KM3_S2 / R_LEO);
+export const V_LEO_CIRC = circularSpeed(R_LEO, MU_EARTH_KM3_S2);
 
 export interface MoonLaunchSite {
   id: MoonSiteId;

@@ -15,6 +15,7 @@
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
 import type { LaunchProfile } from '../ascent/ascent-physics';
 import { PEG, pegSolve, pegPitchRad, timeToApoapsisS, type PegState } from './peg';
+import { circularSpeed } from '../mechanics/orbits';
 
 // ─── Closed-loop insertion guidance (RFC-034 §6 · #415 Track 1) ──────
 
@@ -293,7 +294,7 @@ export function steerAscent(
     // the circularising Δv there over the stage's acceleration), burn prograde to circular.
     const vhAbs = Math.abs(horizSpeed);
     const rA = R_EARTH_M + s.circulariseAtM;
-    const dvCirc = Math.max(0, Math.sqrt(MU_EARTH_M3_S2 / rA) - (r * vhAbs) / rA);
+    const dvCirc = Math.max(0, circularSpeed(rA, MU_EARTH_M3_S2) - (r * vhAbs) / rA);
     const burnS = (dvCirc * m) / coreThrustLit;
     const lightNow =
       s.flownBurnT !== undefined
@@ -312,7 +313,7 @@ export function steerAscent(
     // not the nominal low target it has already climbed past.
     const circAltM = profile.loftBoost ? Math.max(targetAltM, apoapsisAltM - 10_000) : targetAltM;
     const rT = R_EARTH_M + circAltM;
-    const vhT = Math.sqrt(MU_EARTH_M3_S2 / rT);
+    const vhT = circularSpeed(rT, MU_EARTH_M3_S2);
     const vhAbs = Math.abs(horizSpeed);
 
     // Coast-to-apoapsis + relight: if apoapsis is at/above target but we're

@@ -25,6 +25,7 @@ import { geocentricSun } from '../ephemeris/planets';
 import { precessEclipticJ2000ToDate } from '../ephemeris/horizontal';
 import { meanObliquityRad } from '../ephemeris/time';
 import * as v3 from '../util/vec3';
+import { circularSpeed } from '../mechanics/orbits';
 
 // bound once: vitest's module transform makes each imported call a property read (vec3.ts)
 const { tcross: cross, tdot: dot, tlen: norm, tsub: sub, tunit: unit } = v3;
@@ -474,7 +475,7 @@ function solveIn(
   return {
     ok,
     injectionKms: v,
-    injectionDvKms: v - Math.sqrt(MU_EARTH_KM3_S2 / r0),
+    injectionDvKms: v - circularSpeed(r0, MU_EARTH_KM3_S2),
     leadDeg: ((((lead * 180) / Math.PI) % 360) + 360) % 360,
     periluneAltKm: run.periR - R_MOON_KM,
     entryAngleDeg: run.gammaDeg,

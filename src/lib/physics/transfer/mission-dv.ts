@@ -28,7 +28,7 @@ import {
   type PlanDestinationId,
 } from './lambert-grid.constants';
 import { geoTransferDv } from './lambert-geocentric';
-import { MU_EARTH, MU_MOON, R_LEO, R_LLO } from './lambert-geocentric-grid.constants';
+import { MU_EARTH, MU_MOON, R_LEO, R_LLO, V_LEO_CIRC } from './lambert-geocentric-grid.constants';
 import { interplanetaryMoonDv } from './moon-transfer';
 import {
   MOONS,
@@ -114,7 +114,7 @@ function entryLanding(
 
 /** Departure burn from the parking orbit for a hyperbolic excess `vInf` (km/s). */
 export function departureBurn(vInf: number): number {
-  return Math.sqrt(vInf * vInf + (2 * MU_EARTH) / R_LEO) - Math.sqrt(MU_EARTH / R_LEO);
+  return Math.sqrt(vInf * vInf + (2 * MU_EARTH) / R_LEO) - V_LEO_CIRC;
 }
 
 export { captureBurn, planCaptureOrbit };

@@ -12,6 +12,7 @@
  */
 import type { Vec3 } from '../ephemeris/planets';
 import * as v3 from '../util/vec3';
+import { circularSpeed } from '../mechanics/orbits';
 
 // bound once: vitest's module transform makes each imported call a property read (vec3.ts)
 const { add, cross, dot, scale, unit: norm } = v3;
@@ -55,7 +56,7 @@ export function bestMoonArrival(
   const s = scale(vInf, 1 / vinf);
   const n = norm(pole);
   const vs = Math.sqrt(vinf * vinf + (2 * muHost) / aMoon);
-  const vm = Math.sqrt(muHost / aMoon);
+  const vm = circularSpeed(aMoon, muHost);
   const beta = Math.asin(Math.max(-1, Math.min(1, dot(s, n))));
   const floor = nodeBoundVRel(vs, vm, Math.abs(beta));
 

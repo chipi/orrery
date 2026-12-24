@@ -20,6 +20,7 @@ import { REFERENCE_CASES } from '../reference-cases';
 const A11 = REFERENCE_CASES.apollo11.values;
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
 import { G0 } from '../util/constants';
+import { circularSpeed } from '../mechanics/orbits';
 
 /**
  * Powered-descent Δv — M3 "land on the Moon" rung. A constant-thrust braking burn from
@@ -498,7 +499,7 @@ export const entryRangeControl: FormulaDef<{
       } satisfies FormulaResult;
     }
     // return from low orbit: the circular speed at the entry interface, from Earth's GM
-    const V0 = Math.sqrt(MU_EARTH_M3_S2 / (R_EARTH_M + ENTRY_ALT_M));
+    const V0 = circularSpeed(R_EARTH_M + ENTRY_ALT_M, MU_EARTH_M3_S2);
     const BC = 400; // Apollo-class capsule ballistic coefficient (kg/m²)
     const dyn = { entryVelocityMs: V0, entryAngleDeg, liftToDrag, ballisticCoeff: BC };
     const solve = solveEntryBankForRange(dyn, targetRangeKm * 1000);

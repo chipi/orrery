@@ -8,6 +8,8 @@
  * 130:22, doi:10.1007/s10569-017-9805-5; values as in NAIF pck00011.tpc).
  */
 import type { Vec3 } from './planets';
+import { equatorialToEclipticVec } from './horizontal';
+import { J2000 } from './time';
 import * as v3 from '../util/vec3';
 
 // bound once: vitest's module transform makes each imported call a property read (vec3.ts)
@@ -104,20 +106,15 @@ const PLANES: Record<string, MoonPlane> = {
 };
 
 const D2R = Math.PI / 180;
-const OBLIQUITY_J2000 = 23.4392911 * D2R;
-const JD_J2000 = 2451545.0;
 
 const unit = (raDeg: number, decDeg: number): Vec3 => ({
   x: Math.cos(decDeg * D2R) * Math.cos(raDeg * D2R),
   y: Math.cos(decDeg * D2R) * Math.sin(raDeg * D2R),
   z: Math.sin(decDeg * D2R),
 });
-/** ICRF (equatorial) to the ecliptic of J2000, the frame the heliocentric positions use. */
-const toEcliptic = (v: Vec3): Vec3 => ({
-  x: v.x,
-  y: v.y * Math.cos(OBLIQUITY_J2000) + v.z * Math.sin(OBLIQUITY_J2000),
-  z: -v.y * Math.sin(OBLIQUITY_J2000) + v.z * Math.cos(OBLIQUITY_J2000),
-});
+/** ICRF (equatorial) to the ecliptic of J2000, the frame the heliocentric positions use (the
+ *  kernel's rotation at the J2000 obliquity). */
+const toEcliptic = (v: Vec3): Vec3 => equatorialToEclipticVec(v, J2000);
 
 export function hasMoonPlane(id: string): boolean {
   return id in PLANES;
@@ -134,7 +131,7 @@ export function moonOrbitPole(id: string, jd: number): Vec3 {
   let ra = p.poleRaDeg;
   let dec = p.poleDecDeg;
   if (id === 'triton') {
-    const T = (jd - JD_J2000) / 36525;
+    const T = (jd - J2000) / 36525;
     const N = (357.85 + 52.316 * T) * D2R;
     ra = 299.36 + 0.7 * Math.sin(N);
     dec = 43.46 - 0.51 * Math.cos(N);
@@ -143,7 +140,7 @@ export function moonOrbitPole(id: string, jd: number): Vec3 {
   // The reference plane's ascending node on the ICRF equator, and the in-plane axis 90° ahead.
   const x = norm(cross({ x: 0, y: 0, z: 1 }, L));
   const y = cross(L, x);
-  const years = (jd - JD_J2000) / 365.25;
+  const years = (jd - J2000) / 365.25;
   const i = p.iDeg * D2R;
   const rate = p.nodePeriodYr > 0 ? (360 / p.nodePeriodYr) * -Math.sign(Math.cos(i) || 1) : 0;
   const node = (p.nodeDeg + rate * years) * D2R;

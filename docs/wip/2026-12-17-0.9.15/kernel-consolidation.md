@@ -20,7 +20,7 @@ control, the Apollo CMC entry, the capsule-entry harness) are single implementat
 | B2 | K10 | JD / sim-day conversions (`2451544.5`, `2440587.5`, `Date.UTC(2000,0,1)`) → one set of helpers | done |
 | C1 | K5 | Two GMST functions (`gmstRad`, `gmstRadians`) and three sub-solar points → one each | done |
 | C2 | K4 | The launch scenes' own NOAA Sun (`orbital/launch-sun.ts`) → `skyPosition('sun')` | done |
-| C3 | K9 | Five obliquity / ecliptic–equatorial homes (free-return, moon-planes, lunar-sky, fly-helio-rings) → `ephemeris/time.ts`, `horizontal.ts` | |
+| C3 | K9 | Five obliquity / ecliptic–equatorial homes (free-return, moon-planes, lunar-sky, fly-helio-rings) → `ephemeris/time.ts`, `horizontal.ts` | done |
 | C4 | K11 | Three schematic Moons on /fly's helio and 2D views → phase from the kernel Moon | |
 | D1 | K7 | Vis-viva and circular speed re-derived (~12 places) → `mechanics/orbits.ts` (plus a heliocentric-AU form) | |
 | D2 | K8 | Plane-change Δv twice (`ascentLossKms`, `geoTransferDv`) → `mechanics/orbits.ts` `planeChangeDv` | done with A1 |

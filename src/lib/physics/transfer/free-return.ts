@@ -22,6 +22,8 @@ import {
 } from '../util/constants';
 import { geocentricMoon } from '../ephemeris/moon';
 import { geocentricSun } from '../ephemeris/planets';
+import { precessEclipticJ2000ToDate } from '../ephemeris/horizontal';
+import { meanObliquityRad } from '../ephemeris/time';
 import * as v3 from '../util/vec3';
 
 // bound once: vitest's module transform makes each imported call a property read (vec3.ts)
@@ -94,14 +96,11 @@ function moonKm(jd: number): V3 {
   return [pos.x * AU_TO_KM, pos.y * AU_TO_KM, pos.z * AU_TO_KM];
 }
 
-/** The Sun in the Moon model's axes (km): J2000 ecliptic turned by the precession in longitude
- *  (1.397° a century, IAU 1976 general precession) to the ecliptic of date. */
+/** The Sun in the Moon model's axes (km): the J2000 ecliptic precessed to the ecliptic of date
+ *  (the kernel's precession). */
 function sunKm(jd: number): V3 {
-  const s = geocentricSun(jd);
-  const a = (((jd - 2_451_545) / 36_525) * 1.397 * Math.PI) / 180;
-  const c = Math.cos(a);
-  const n = Math.sin(a);
-  return [(c * s.x - n * s.y) * AU_TO_KM, (n * s.x + c * s.y) * AU_TO_KM, s.z * AU_TO_KM];
+  const s = precessEclipticJ2000ToDate(geocentricSun(jd), jd);
+  return [s.x * AU_TO_KM, s.y * AU_TO_KM, s.z * AU_TO_KM];
 }
 
 /** A body on a grid from the injection date, with a cubic Hermite in between (km, s). */
@@ -151,14 +150,9 @@ interface Frame {
 const ARRIVAL_GUESS_D = 3;
 const INCLINED_AIM_D = [2.7, 3];
 
-/** The obliquity of date: IAU 1976, 23.4393° − 0.0130°·T (T in Julian centuries from J2000). */
-function obliquityRad(jd: number): number {
-  return ((23.4393 - (0.013 * (jd - 2_451_545)) / 36_525) * Math.PI) / 180;
-}
-
 /** The angle between a plane (normal `n`, ecliptic of date) and the equator of date (deg). */
 function toEquatorDeg(n: V3, jd: number): number {
-  const eps = obliquityRad(jd);
+  const eps = meanObliquityRad(jd);
   const z = n[1] * Math.sin(eps) + n[2] * Math.cos(eps);
   return (Math.acos(Math.min(1, Math.abs(z))) * 180) / Math.PI;
 }
@@ -169,7 +163,7 @@ function toEquatorDeg(n: V3, jd: number): number {
  * equator than the inclination reaches.
  */
 function inclinedFrame(d: V3, m0: V3, incDeg: number, jd: number, branch: 0 | 1): Frame | null {
-  const eps = obliquityRad(jd);
+  const eps = meanObliquityRad(jd);
   const ce = Math.cos(eps);
   const se = Math.sin(eps);
   const [dx, dy, dz] = [d[0], d[1] * ce - d[2] * se, d[1] * se + d[2] * ce];

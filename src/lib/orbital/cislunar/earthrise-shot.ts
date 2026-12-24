@@ -12,7 +12,10 @@
  */
 import { R_MOON_KM } from './cislunar-geometry';
 import { easeRateToWindow } from '$lib/fly/flight-beats';
-import { dot, len, sub } from '$lib/physics/util/vec3';
+import * as v3 from '$lib/physics/util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { dot, len, sub } = v3;
 
 export interface P3 {
   x: number;

@@ -2,6 +2,10 @@
  * The one set of 3-vector helpers: `{ x, y, z }` objects, and `[x, y, z]` tuples (the `t` names)
  * for the modules that keep their vectors as arrays. No guard on a zero vector: `unit` of one is
  * NaN, as every copy these replaced was.
+ *
+ * Importers bind them to locals once (`import * as v3 …; const { dot } = v3;`): vitest's module
+ * transform turns every call of an imported binding into a property read, and moon-arrival's grid
+ * search ran twice as slow with named imports (CI timed out moon-transfer.test.ts, 2026-12-24).
  */
 
 export interface XYZ {

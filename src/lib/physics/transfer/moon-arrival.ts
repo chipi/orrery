@@ -11,7 +11,10 @@
  * searches the real hyperbolas (periapsis distance and approach plane) and is never below it.
  */
 import type { Vec3 } from '../ephemeris/planets';
-import { add, cross, dot, scale, unit as norm } from '../util/vec3';
+import * as v3 from '../util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { add, cross, dot, scale, unit: norm } = v3;
 
 /** Rotate `v` about the unit axis `k` by `angle` (Rodrigues). */
 const rotate = (v: Vec3, k: Vec3, angle: number): Vec3 =>

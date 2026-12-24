@@ -26,7 +26,10 @@ import {
   siteInclination,
   type MoonLaunchSite,
 } from './moon-launch-sites';
-import { cross, len, scale, sub, unit } from '../util/vec3';
+import * as v3 from '../util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { cross, len, scale, sub, unit } = v3;
 
 export interface GeoTransfer {
   /** Trans-lunar injection ∆v from the circular LEO parking orbit, km/s (any plane change in it). */

@@ -8,7 +8,10 @@
  * 130:22, doi:10.1007/s10569-017-9805-5; values as in NAIF pck00011.tpc).
  */
 import type { Vec3 } from './planets';
-import { cross, unit as norm } from '../util/vec3';
+import * as v3 from '../util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { cross, unit: norm } = v3;
 
 interface MoonPlane {
   /** The reference plane's pole, ICRF right ascension and declination (deg). */

@@ -5,7 +5,10 @@
  * a surface point's brightness is the Lambert term of its normal against the light. Pure
  * functions; the canvas only loops over pixels and paths.
  */
-import { tdot as dot } from '$lib/physics/util/vec3';
+import * as v3 from '$lib/physics/util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { tdot: dot } = v3;
 
 export interface LatLon {
   latDeg: number;

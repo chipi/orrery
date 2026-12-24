@@ -11,13 +11,16 @@
  */
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
-import { dot as dot3 } from '$lib/physics/util/vec3';
+import * as v3 from '$lib/physics/util/vec3';
 import {
   equatorialToEclipticVec,
   precessEclipticDateToJ2000,
 } from '$lib/physics/ephemeris/horizontal';
 import { MoonNotLoaded } from '$lib/physics/ephemeris/moon';
 import { sampleSplineAcrossWaypoints } from '$lib/trajectory-spline';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { dot: dot3 } = v3;
 
 // ─── Constants (Earth-Moon system) ─────────────────────────────
 export const MU_EARTH_KM3_S2 = 398600.4418;

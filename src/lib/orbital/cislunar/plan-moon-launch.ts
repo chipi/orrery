@@ -10,8 +10,11 @@ import { gmstRad } from '$lib/physics/ephemeris/time';
 import type { MoonLaunchSite } from '$lib/physics/transfer/moon-launch-sites';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
 import { MU_EARTH_KM3_S2 } from '$lib/physics/util/constants';
-import { dot as dot3 } from '$lib/physics/util/vec3';
+import * as v3 from '$lib/physics/util/vec3';
 import { equatorialOfDateToScene, inPlaneUnit, R_EARTH_KM, type Vec3Km } from './cislunar-geometry';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { dot: dot3 } = v3;
 
 /** The slack on the site's closest approach to the plane that still counts as a touch: 0.01°. */
 const TOUCH = Math.sin((0.01 * Math.PI) / 180);

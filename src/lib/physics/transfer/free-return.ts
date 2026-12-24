@@ -22,13 +22,10 @@ import {
 } from '../util/constants';
 import { geocentricMoon } from '../ephemeris/moon';
 import { geocentricSun } from '../ephemeris/planets';
-import {
-  tcross as cross,
-  tdot as dot,
-  tlen as norm,
-  tsub as sub,
-  tunit as unit,
-} from '../util/vec3';
+import * as v3 from '../util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { tcross: cross, tdot: dot, tlen: norm, tsub: sub, tunit: unit } = v3;
 
 export interface FreeReturnTargets {
   /** Circular parking-orbit radius (km). */

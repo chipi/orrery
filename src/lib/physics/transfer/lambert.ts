@@ -4,7 +4,10 @@
  * /explore's arcs, the Earth→Moon grid, the moon destinations and the build scripts.
  */
 import type { Vec3 } from '../ephemeris/planets';
-import { add, cross, dot, len as norm, scale } from '../util/vec3';
+import * as v3 from '../util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { add, cross, dot, len: norm, scale } = v3;
 
 // ─── Izzo (2015): the kernel's one Lambert solver (RFC-043 §3) ──────────────────────────────────
 // D. Izzo, "Revisiting Lambert's problem", Celestial Mechanics and Dynamical Astronomy 121, 1-15

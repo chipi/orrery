@@ -8,6 +8,7 @@
  * 130:22, doi:10.1007/s10569-017-9805-5; values as in NAIF pck00011.tpc).
  */
 import type { Vec3 } from './planets';
+import { cross, unit as norm } from '../util/vec3';
 
 interface MoonPlane {
   /** The reference plane's pole, ICRF right ascension and declination (deg). */
@@ -108,15 +109,6 @@ const unit = (raDeg: number, decDeg: number): Vec3 => ({
   y: Math.cos(decDeg * D2R) * Math.sin(raDeg * D2R),
   z: Math.sin(decDeg * D2R),
 });
-const cross = (a: Vec3, b: Vec3): Vec3 => ({
-  x: a.y * b.z - a.z * b.y,
-  y: a.z * b.x - a.x * b.z,
-  z: a.x * b.y - a.y * b.x,
-});
-const norm = (a: Vec3): Vec3 => {
-  const l = Math.hypot(a.x, a.y, a.z);
-  return { x: a.x / l, y: a.y / l, z: a.z / l };
-};
 /** ICRF (equatorial) to the ecliptic of J2000, the frame the heliocentric positions use. */
 const toEcliptic = (v: Vec3): Vec3 => ({
   x: v.x,

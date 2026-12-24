@@ -16,6 +16,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { hermiteMiss, type TourState } from './tour-thin.lib';
+import { tcross as cross, tdot as dot, tunit as unit } from '../../src/lib/physics/util/vec3';
 
 const RAW = 'scripts/data/horizons/raw/tour';
 const OUT = 'static/data/fly-tours';
@@ -80,13 +81,6 @@ function rows(text: string): TourState[] {
 }
 
 type V = number[];
-const cross = (a: V, b: V) => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const unit = (a: V) => a.map((x) => x / Math.hypot(...a));
 
 const refresh = process.argv.includes('--refresh');
 mkdirSync(RAW, { recursive: true });

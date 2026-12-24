@@ -14,6 +14,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { GM_KM3_S2 } from '../../src/lib/physics/transfer/planet-constants';
+import { tcross as cross, tdot as dot, tunit as norm } from '../../src/lib/physics/util/vec3';
 
 const RAW = 'scripts/data/horizons/raw/arrival';
 const OUT_DIR = 'static/data/fly-arrival-paths';
@@ -65,16 +66,6 @@ async function horizons(q: Record<string, string>): Promise<string> {
 }
 
 type V = [number, number, number];
-const cross = (a: V, b: V): V => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const norm = (a: V): V => {
-  const n = Math.hypot(...a);
-  return [a[0] / n, a[1] / n, a[2] / n];
-};
 const isoOfJd = (jd: number) =>
   new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 16) + 'Z';
 

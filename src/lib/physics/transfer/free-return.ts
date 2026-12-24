@@ -22,6 +22,13 @@ import {
 } from '../util/constants';
 import { geocentricMoon } from '../ephemeris/moon';
 import { geocentricSun } from '../ephemeris/planets';
+import {
+  tcross as cross,
+  tdot as dot,
+  tlen as norm,
+  tsub as sub,
+  tunit as unit,
+} from '../util/vec3';
 
 export interface FreeReturnTargets {
   /** Circular parking-orbit radius (km). */
@@ -84,19 +91,6 @@ const MOON_STEP_D = 0.05;
 const GUESS_APOGEE_RATIO = 1.35;
 /** Weighs the entry-angle miss against the perilune miss in the solve (km per degree). */
 const KM_PER_DEG = 30;
-
-const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: V3, b: V3): V3 => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const norm = (a: V3): number => Math.hypot(a[0], a[1], a[2]);
-const unit = (a: V3): V3 => {
-  const n = norm(a);
-  return [a[0] / n, a[1] / n, a[2] / n];
-};
 
 function moonKm(jd: number): V3 {
   const { pos } = geocentricMoon(jd);

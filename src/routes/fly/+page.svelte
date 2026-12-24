@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moonDecadeFor } from '$lib/physics/ephemeris/moon-horizons';
   import { parseMoonSite } from '$lib/physics/transfer/moon-launch-sites';
   import { moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
   import { simDayDate } from '$lib/orbital/cislunar/cislunar-sun';
@@ -3428,10 +3429,17 @@
   // The scene reads the Moon at the clock's day and at the timeline's reference day (the frames'
   // moon-local offset): either can lie outside the decades a flight loaded first (Juno's clock
   // scrubbed into its tour; its reference day in 2024), so each loads when needed, and the frames
-  // skip the Moon until it has (RFC-046).
+  // skip the Moon until it has (RFC-046). Keyed on the decades, not the days: the clock moves every
+  // frame, its decade rarely.
+  let clockMoonDecade = $derived(moonDecadeFor(julianDay(simDayDate(simDay))));
+  let refMoonDecade = $derived(moonDecadeFor(julianDay(simDayDate(arcTimeline.flyby_day))));
   $effect(() => {
-    for (const day of [simDay, arcTimeline.flyby_day])
-      if (!moonSceneReady(day)) void ensureMoon(julianDay(simDayDate(day))).catch(dataLoadFailed);
+    void clockMoonDecade;
+    void refMoonDecade;
+    untrack(() => {
+      for (const day of [simDay, arcTimeline.flyby_day])
+        if (!moonSceneReady(day)) void ensureMoon(julianDay(simDayDate(day))).catch(dataLoadFailed);
+    });
   });
 
   /** The Moon (RFC-046) for a flight's dates and for the scene clock's present day: the apply

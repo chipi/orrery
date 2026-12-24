@@ -4,6 +4,7 @@
  * /explore's arcs, the Earth→Moon grid, the moon destinations and the build scripts.
  */
 import type { Vec3 } from '../ephemeris/planets';
+import { add, cross, dot, len as norm, scale } from '../util/vec3';
 
 // ─── Izzo (2015): the kernel's one Lambert solver (RFC-043 §3) ──────────────────────────────────
 // D. Izzo, "Revisiting Lambert's problem", Celestial Mechanics and Dynamical Astronomy 121, 1-15
@@ -21,16 +22,6 @@ export interface LambertSolution {
   a: number;
   p: number;
 }
-
-const dot = (u: Vec3, w: Vec3): number => u.x * w.x + u.y * w.y + u.z * w.z;
-const cross = (u: Vec3, w: Vec3): Vec3 => ({
-  x: u.y * w.z - u.z * w.y,
-  y: u.z * w.x - u.x * w.z,
-  z: u.x * w.y - u.y * w.x,
-});
-const norm = (u: Vec3): number => Math.hypot(u.x, u.y, u.z);
-const scale = (u: Vec3, k: number): Vec3 => ({ x: u.x * k, y: u.y * k, z: u.z * k });
-const add = (u: Vec3, w: Vec3): Vec3 => ({ x: u.x + w.x, y: u.y + w.y, z: u.z + w.z });
 
 /** Gauss's hypergeometric 2F1(3, 1; 5/2; z), the series Battin's time equation uses near x = 1. */
 function hypergeometricF(z: number, tol: number): number {

@@ -18,21 +18,9 @@ import {
   T_MOON_DAYS,
   schematicMoon,
 } from '../../src/lib/orbital/cislunar/cislunar-geometry';
+import { cross, dot, len as norm, sub, unit } from '../../src/lib/physics/util/vec3';
 
 export type V3 = { x: number; y: number; z: number };
-
-const sub = (a: V3, b: V3): V3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
-const dot = (a: V3, b: V3) => a.x * b.x + a.y * b.y + a.z * b.z;
-const cross = (a: V3, b: V3): V3 => ({
-  x: a.y * b.z - a.z * b.y,
-  y: a.z * b.x - a.x * b.z,
-  z: a.x * b.y - a.y * b.x,
-});
-const norm = (a: V3) => Math.hypot(a.x, a.y, a.z);
-const unit = (a: V3): V3 => {
-  const n = norm(a);
-  return { x: a.x / n, y: a.y / n, z: a.z / n };
-};
 
 /** The schematic Moon of the waypoint data frame (dep_day_sim taken as 0): the one /fly reads. */
 export { schematicMoon };

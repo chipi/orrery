@@ -26,6 +26,7 @@ import {
   siteInclination,
   type MoonLaunchSite,
 } from './moon-launch-sites';
+import { cross, len, scale, sub, unit } from '../util/vec3';
 
 export interface GeoTransfer {
   /** Trans-lunar injection ∆v from the circular LEO parking orbit, km/s (any plane change in it). */
@@ -63,15 +64,6 @@ const INFEASIBLE: GeoTransfer = {
 };
 
 const DEG = Math.PI / 180;
-const cross = (a: Vec3, b: Vec3): Vec3 => ({
-  x: a.y * b.z - a.z * b.y,
-  y: a.z * b.x - a.x * b.z,
-  z: a.x * b.y - a.y * b.x,
-});
-const scale = (a: Vec3, k: number): Vec3 => ({ x: a.x * k, y: a.y * k, z: a.z * k });
-const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
-const len = (a: Vec3) => Math.hypot(a.x, a.y, a.z);
-const unit = (a: Vec3): Vec3 => scale(a, 1 / len(a));
 
 /**
  * Geocentric Earth→Moon transfer ∆v for a `(departure day, time-of-flight)` cell launched from

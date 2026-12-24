@@ -11,6 +11,7 @@
  */
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
+import { dot as dot3 } from '$lib/physics/util/vec3';
 import {
   equatorialToEclipticVec,
   precessEclipticDateToJ2000,
@@ -275,8 +276,6 @@ export function parkingEndPoint(pole: Vec3Km, moonAtArrival: Vec3Km, altitude_km
   const r = Math.hypot(t.x, t.y, t.z);
   return { x: u.x * r, y: u.y * r, z: u.z * r };
 }
-
-export const dot3 = (a: Vec3Km, b: Vec3Km) => a.x * b.x + a.y * b.y + a.z * b.z;
 
 /** The unit direction of `v` projected into the plane of unit `pole`. */
 export function inPlaneUnit(v: Vec3Km, pole: Vec3Km): Vec3Km {

@@ -5,6 +5,7 @@
  * a surface point's brightness is the Lambert term of its normal against the light. Pure
  * functions; the canvas only loops over pixels and paths.
  */
+import { tdot as dot } from '$lib/physics/util/vec3';
 
 export interface LatLon {
   latDeg: number;
@@ -18,7 +19,6 @@ const unit = ({ latDeg, lonDeg }: LatLon): V3 => [
   Math.cos(latDeg * R) * Math.sin(lonDeg * R),
   Math.sin(latDeg * R),
 ];
-const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /**
  * The view from `observer`: body-frame vectors to screen (x east, y north, z toward the viewer),

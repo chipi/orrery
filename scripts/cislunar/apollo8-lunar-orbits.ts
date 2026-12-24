@@ -21,6 +21,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { moonEciPos, R_MOON_KM } from '../../src/lib/orbital/cislunar/cislunar-geometry.ts';
+import { cross, scale, unit } from '../../src/lib/physics/util/vec3.ts';
 
 const FILE = 'static/data/missions/moon/apollo8.json';
 const MU_MOON = 4902.8; // km^3/s^2
@@ -37,13 +38,6 @@ const d = (h: number) => h / 24;
 
 type V = { x: number; y: number; z: number };
 const add = (a: V, b: V, k = 1): V => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: a.z + b.z * k });
-const scale = (a: V, k: number): V => ({ x: a.x * k, y: a.y * k, z: a.z * k });
-const cross = (a: V, b: V): V => ({
-  x: a.y * b.z - a.z * b.y,
-  y: a.z * b.x - a.x * b.z,
-  z: a.x * b.y - a.y * b.x,
-});
-const unit = (a: V) => scale(a, 1 / Math.hypot(a.x, a.y, a.z));
 const period = (o: { peri: number; apo: number }) => {
   const a = R_MOON_KM + (o.peri + o.apo) / 2;
   return (2 * Math.PI * Math.sqrt((a * a * a) / MU_MOON)) / 3600;

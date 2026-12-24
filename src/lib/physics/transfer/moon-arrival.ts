@@ -11,16 +11,8 @@
  * searches the real hyperbolas (periapsis distance and approach plane) and is never below it.
  */
 import type { Vec3 } from '../ephemeris/planets';
+import { add, cross, dot, scale, unit as norm } from '../util/vec3';
 
-const dot = (a: Vec3, b: Vec3) => a.x * b.x + a.y * b.y + a.z * b.z;
-const cross = (a: Vec3, b: Vec3): Vec3 => ({
-  x: a.y * b.z - a.z * b.y,
-  y: a.z * b.x - a.x * b.z,
-  z: a.x * b.y - a.y * b.x,
-});
-const scale = (a: Vec3, k: number): Vec3 => ({ x: a.x * k, y: a.y * k, z: a.z * k });
-const add = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x + b.x, y: a.y + b.y, z: a.z + b.z });
-const norm = (a: Vec3): Vec3 => scale(a, 1 / Math.hypot(a.x, a.y, a.z));
 /** Rotate `v` about the unit axis `k` by `angle` (Rodrigues). */
 const rotate = (v: Vec3, k: Vec3, angle: number): Vec3 =>
   add(

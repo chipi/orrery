@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "Брзина одскока",
   lab_f_bounce_title: "Одскок при слетању",
   lab_f_bounce_touchdown: "Брзина при додиру",
-  lab_f_cislunar_depart_date: "Полазак слободног повратка (UTC)",
+  lab_f_cislunar_depart_date: "Полазак (UTC)",
   lab_f_cislunar_err_free_return: "Претрага слободног повратка није конвергирала за овај датум.",
   lab_f_cislunar_free_return: "Путања слободног повратка у равни Месеца",
   lab_f_cislunar_free_return_apollo11: "Слободан повратак Apollo 11 (1969)",

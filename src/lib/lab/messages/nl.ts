@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "Stuitsnelheid",
   lab_f_bounce_title: "Landingsstuit",
   lab_f_bounce_touchdown: "Landingssnelheid",
-  lab_f_cislunar_depart_date: "Vertrek vrije terugkeer (UTC)",
+  lab_f_cislunar_depart_date: "Vertrek (UTC)",
   lab_f_cislunar_err_free_return: "De zoektocht naar de vrije terugkeer convergeerde niet voor deze datum.",
   lab_f_cislunar_free_return: "Vrije terugkeer in het vlak van de Maan",
   lab_f_cislunar_free_return_apollo11: "Vrije terugkeer van Apollo 11 (1969)",

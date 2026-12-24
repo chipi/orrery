@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "Vitesse du rebond",
   lab_f_bounce_title: "Rebond à l'atterrissage",
   lab_f_bounce_touchdown: "Vitesse d'atterrissage",
-  lab_f_cislunar_depart_date: "Départ du retour libre (UTC)",
+  lab_f_cislunar_depart_date: "Départ (UTC)",
   lab_f_cislunar_err_free_return: "La recherche du retour libre n'a pas convergé pour cette date.",
   lab_f_cislunar_free_return: "Retour libre dans le plan de la Lune",
   lab_f_cislunar_free_return_apollo11: "Retour libre d'Apollo 11 (1969)",

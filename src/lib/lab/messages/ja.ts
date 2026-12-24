@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "バウンド速度",
   lab_f_bounce_title: "着地時のバウンド",
   lab_f_bounce_touchdown: "着地速度",
-  lab_f_cislunar_depart_date: "自由帰還の出発（UTC）",
+  lab_f_cislunar_depart_date: "出発日時（UTC）",
   lab_f_cislunar_err_free_return: "この日付では、自由帰還の探索が収束しませんでした。",
   lab_f_cislunar_free_return: "月の軌道面内の自由帰還軌道",
   lab_f_cislunar_free_return_apollo11: "Apollo 11 の自由帰還（1969年）",

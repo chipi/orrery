@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "Rückprallgeschwindigkeit",
   lab_f_bounce_title: "Rückprall beim Aufsetzen",
   lab_f_bounce_touchdown: "Aufsetzgeschwindigkeit",
-  lab_f_cislunar_depart_date: "Abflug der freien Rückkehr (UTC)",
+  lab_f_cislunar_depart_date: "Abflug (UTC)",
   lab_f_cislunar_err_free_return: "Die Suche nach der freien Rückkehrbahn ist für dieses Datum nicht konvergiert.",
   lab_f_cislunar_free_return: "Freie Rückkehrbahn in der Mondbahnebene",
   lab_f_cislunar_free_return_apollo11: "Apollo 11: freie Rückkehr (1969)",

@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "Bounce speed",
   lab_f_bounce_title: "Touchdown bounce",
   lab_f_bounce_touchdown: "Touchdown speed",
-  lab_f_cislunar_depart_date: "Free-return departure (UTC)",
+  lab_f_cislunar_depart_date: "Departure (UTC)",
   lab_f_cislunar_err_free_return: "The free-return search did not converge for this date.",
   lab_f_cislunar_free_return: "Free return in the Moon's plane",
   lab_f_cislunar_free_return_apollo11: "Apollo 11's free return (1969)",

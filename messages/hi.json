@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "आईएसएस अपने प्रकाशित एलिमेंट सेट से आगे बढ़ाया गया (Kepler, J2 के दीर्घकालिक विचलनों सहित), गोलाकार पृथ्वी के ऊपर; सूर्य NASA JPL के तत्वों से; भूमि Natural Earth से (सार्वजनिक डोमेन)",
   "lab_f_cislunar_free_return_kennedy": "कैनेडी की पार्किंग कक्षा से मुक्त वापसी",
   "lab_f_cislunar_free_return_apollo11": "Apollo 11 की मुक्त वापसी (1969)",
-  "lab_f_cislunar_depart_date": "मुक्त वापसी का प्रस्थान (UTC)",
+  "lab_f_cislunar_depart_date": "प्रस्थान (UTC)",
   "lab_fig_parking_orbit": "पार्किंग कक्षा",
   "lab_fig_parking_moon_plane": "चंद्रमा के तल में",
   "lab_fig_parking_inclined": "भूमध्य रेखा से {deg}, जैसे Apollo 11 ने उड़ान भरी",

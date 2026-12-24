@@ -325,4 +325,15 @@ describe('the cislunar tool takes the launch site (RFC-046 decision 8)', () => {
     expect(tli('baikonur')).not.toBe(tli('kennedy'));
     expect(validateCall(def, { site: 'cape-canaveral' }).ok).toBe(false);
   });
+
+  it('the minimum-energy transfer follows the departure date (it sat on 2026-01-01)', () => {
+    const def = REGISTRY.get('cislunar-transfer')!;
+    const at = def.compute({ departIso: '2027-03-15' }).values;
+    const day = (Date.UTC(2027, 2, 15) - Date.UTC(2026, 0, 1)) / 86_400_000;
+    expect(at.tliKms.value).toBeCloseTo(
+      geoTransferDv(day, at.tofDays.value, MOON_SITES.kennedy).tli,
+      12,
+    );
+    expect(at.tliKms.value).not.toBeCloseTo(def.compute({}).values.tliKms.value, 6);
+  });
 });

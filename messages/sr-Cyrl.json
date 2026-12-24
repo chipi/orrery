@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "МСС пропагирана из свог објављеног скупа елемената (Kepler са вековним померањима од J2) изнад сферне Земље; Сунце из елемената NASA JPL; копно из Natural Earth (јавно власништво)",
   "lab_f_cislunar_free_return_kennedy": "Слободан повратак из орбите чекања Кенеди",
   "lab_f_cislunar_free_return_apollo11": "Слободан повратак Apollo 11 (1969)",
-  "lab_f_cislunar_depart_date": "Полазак слободног повратка (UTC)",
+  "lab_f_cislunar_depart_date": "Полазак (UTC)",
   "lab_fig_parking_orbit": "Орбита чекања",
   "lab_fig_parking_moon_plane": "У равни Месеца",
   "lab_fig_parking_inclined": "{deg} према екватору, као што је летео Apollo 11",

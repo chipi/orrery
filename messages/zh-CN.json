@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "国际空间站由其公布的轨道根数外推（Kepler 轨道加 J2 长期漂移），位于球形地球上方；太阳取自 NASA JPL 的根数；陆地来自 Natural Earth（公共领域）",
   "lab_f_cislunar_free_return_kennedy": "从肯尼迪停泊轨道自由返回",
   "lab_f_cislunar_free_return_apollo11": "Apollo 11 的自由返回（1969 年）",
-  "lab_f_cislunar_depart_date": "自由返回出发时间（UTC）",
+  "lab_f_cislunar_depart_date": "出发时间（UTC）",
   "lab_fig_parking_orbit": "停泊轨道",
   "lab_fig_parking_moon_plane": "在月球轨道面内",
   "lab_fig_parking_inclined": "与赤道成 {deg}，如 Apollo 11 所飞",

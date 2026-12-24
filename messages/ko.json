@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "공개된 궤도 요소 집합으로 전파한 ISS(Kepler 궤도에 J2 영년 변화 포함), 구형 지구 위. 태양은 NASA JPL의 요소 기준. 육지는 Natural Earth(퍼블릭 도메인)",
   "lab_f_cislunar_free_return_kennedy": "케네디 주차 궤도에서의 자유 귀환",
   "lab_f_cislunar_free_return_apollo11": "Apollo 11의 자유 귀환 (1969)",
-  "lab_f_cislunar_depart_date": "자유 귀환 출발 (UTC)",
+  "lab_f_cislunar_depart_date": "출발 (UTC)",
   "lab_fig_parking_orbit": "주차 궤도",
   "lab_fig_parking_moon_plane": "달의 궤도면에서",
   "lab_fig_parking_inclined": "적도에 대해 {deg}, Apollo 11이 비행한 대로",

@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "튀어 오르는 속도",
   lab_f_bounce_title: "착지 시 튀어 오름",
   lab_f_bounce_touchdown: "착지 속도",
-  lab_f_cislunar_depart_date: "자유 귀환 출발 (UTC)",
+  lab_f_cislunar_depart_date: "출발 (UTC)",
   lab_f_cislunar_err_free_return: "이 날짜에서는 자유 귀환 탐색이 수렴하지 않았습니다.",
   lab_f_cislunar_free_return: "달 궤도면의 자유 귀환 궤도",
   lab_f_cislunar_free_return_apollo11: "Apollo 11의 자유 귀환 (1969)",

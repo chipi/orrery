@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "Скорость отскока",
   lab_f_bounce_title: "Отскок при касании",
   lab_f_bounce_touchdown: "Скорость касания",
-  lab_f_cislunar_depart_date: "Отлёт по свободному возврату (UTC)",
+  lab_f_cislunar_depart_date: "Вылет (UTC)",
   lab_f_cislunar_err_free_return: "Поиск свободного возврата не сошёлся для этой даты.",
   lab_f_cislunar_free_return: "Траектория свободного возврата в плоскости Луны",
   lab_f_cislunar_free_return_apollo11: "Свободный возврат Apollo 11 (1969)",

@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "उछाल की गति",
   lab_f_bounce_title: "लैंडिंग उछाल",
   lab_f_bounce_touchdown: "स्पर्श गति",
-  lab_f_cislunar_depart_date: "मुक्त वापसी का प्रस्थान (UTC)",
+  lab_f_cislunar_depart_date: "प्रस्थान (UTC)",
   lab_f_cislunar_err_free_return: "इस तिथि के लिए मुक्त वापसी की खोज अभिसरित नहीं हुई।",
   lab_f_cislunar_free_return: "चंद्रमा के तल में मुक्त वापसी",
   lab_f_cislunar_free_return_apollo11: "Apollo 11 की मुक्त वापसी (1969)",

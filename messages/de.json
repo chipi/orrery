@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "Die ISS, aus ihrem veröffentlichten Bahnelementesatz fortgeschrieben (Kepler mit säkularen J2-Drifts), über einer kugelförmigen Erde; die Sonne aus den Elementen von NASA JPL; Land von Natural Earth (gemeinfrei)",
   "lab_f_cislunar_free_return_kennedy": "Freie Rückkehr aus der Kennedy-Parkbahn",
   "lab_f_cislunar_free_return_apollo11": "Apollo 11: freie Rückkehr (1969)",
-  "lab_f_cislunar_depart_date": "Abflug der freien Rückkehr (UTC)",
+  "lab_f_cislunar_depart_date": "Abflug (UTC)",
   "lab_fig_parking_orbit": "Parkbahn",
   "lab_fig_parking_moon_plane": "In der Mondbahnebene",
   "lab_fig_parking_inclined": "{deg} zum Äquator, wie Apollo 11 flog",

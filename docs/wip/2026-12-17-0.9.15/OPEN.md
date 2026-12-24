@@ -122,9 +122,6 @@ Open, from the ADR's "What was not done":
   compared, as decided.
 - Vostochny (R50) and Wenchang (R51): their site limits are from secondary sources, marked "2nd-hand"
   in the UI. They want primary sources.
-- The Lab's cislunar card costs its minimum-energy transfer on day 0 of the grids (2026-01-01,
-  `geoTransferDv(0, …)` in `registry/transfer.ts`) whatever the date input says; the date moves only
-  the free returns. Known since before RFC-046; not fixed.
 - Not checked by eye: the craft over the pad at liftoff on /fly (the window test pins it within 5 km).
 - Three sites' limits are flown or planned planes standing in for a range (science review): Sriharikota
   21.3°, Tanegashima 30.0° and 31°, Vostochny 51.7°. Their plane-change charges (Sriharikota +21 m/s

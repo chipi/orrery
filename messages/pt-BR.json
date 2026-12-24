@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "A EEI propagada a partir do seu conjunto de elementos publicado (Kepler com derivas seculares de J2) sobre uma Terra esférica; o Sol a partir dos elementos da NASA JPL; terra do Natural Earth (domínio público)",
   "lab_f_cislunar_free_return_kennedy": "Retorno livre da órbita de estacionamento de Kennedy",
   "lab_f_cislunar_free_return_apollo11": "Retorno livre da Apollo 11 (1969)",
-  "lab_f_cislunar_depart_date": "Partida do retorno livre (UTC)",
+  "lab_f_cislunar_depart_date": "Partida (UTC)",
   "lab_fig_parking_orbit": "Órbita de estacionamento",
   "lab_fig_parking_moon_plane": "No plano da Lua",
   "lab_fig_parking_inclined": "{deg} em relação ao equador, como voou a Apollo 11",

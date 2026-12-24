@@ -697,13 +697,17 @@ export const cislunarTransfer: FormulaDef<{
     // convergence against the SAME ephemeris geoTransferDv solves against, so the drawn ellipse's
     // apogee, the TOF, and the reported Δv are one transfer (review A1). Iterate until they agree:
     // a fixed four passes left the time from the previous distance, a ~20 s (~4 km) miss.
+    // The departure day on the grids' clock (days from 2026-01-01): the date input moves the
+    // minimum-energy transfer as it does the free returns.
+    const departDay =
+      (Date.parse(`${departIso}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / 86_400_000 || 0;
     const halfPeriodDays = (rMoon: number): number => {
       const a = (rLeo + rMoon) / 2;
       return (Math.PI * Math.sqrt((a * a * a) / MU_EARTH_KM3_S2)) / 86400;
     };
     let moonDist = MOON_ORBIT_RADIUS_KM;
     for (let i = 0; i < 50; i += 1) {
-      const r2 = moonEclipticXYKm(EPOCH_JD + halfPeriodDays(moonDist));
+      const r2 = moonEclipticXYKm(EPOCH_JD + departDay + halfPeriodDays(moonDist));
       const next = Math.hypot(r2[0], r2[1]);
       const done = Math.abs(next - moonDist) < 1e-3;
       moonDist = next;
@@ -796,7 +800,7 @@ export const cislunarTransfer: FormulaDef<{
         },
       } satisfies FormulaResult;
     }
-    const gt = geoTransferDv(0, tofDays, MOON_SITES[parseMoonSite(site)]);
+    const gt = geoTransferDv(departDay, tofDays, MOON_SITES[parseMoonSite(site)]);
     if (!gt.feasible) {
       const values: Record<string, Quantity> = {};
       return {
@@ -808,7 +812,7 @@ export const cislunarTransfer: FormulaDef<{
     // The Moon from the app's Moon model (`ephemeris/moon.ts`), not a uniform circle: one lap
     // back from the meeting point, turned so the meeting point lies on −x (the transfer's apogee).
     const angleAt = (d: number): number => {
-      const [x, y] = moonEclipticXYKm(EPOCH_JD + d);
+      const [x, y] = moonEclipticXYKm(EPOCH_JD + departDay + d);
       return Math.atan2(y, x);
     };
     const arrAng = angleAt(tofDays);
@@ -817,7 +821,7 @@ export const cislunarTransfer: FormulaDef<{
     let swept = 0;
     let prevAng = arrAng;
     for (let d = tofDays; swept < 2 * Math.PI; d -= 0.25) {
-      const [x, y] = moonEclipticXYKm(EPOCH_JD + d);
+      const [x, y] = moonEclipticXYKm(EPOCH_JD + departDay + d);
       const a = Math.atan2(y, x);
       swept += (((prevAng - a) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
       prevAng = a;

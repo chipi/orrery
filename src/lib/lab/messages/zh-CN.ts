@@ -527,7 +527,7 @@ const messages: Record<string, string> = {
   lab_f_bounce_speed: "反弹速度",
   lab_f_bounce_title: "着陆反弹",
   lab_f_bounce_touchdown: "着陆速度",
-  lab_f_cislunar_depart_date: "自由返回出发时间（UTC）",
+  lab_f_cislunar_depart_date: "出发时间（UTC）",
   lab_f_cislunar_err_free_return: "对于这个日期，自由返回搜索未收敛。",
   lab_f_cislunar_free_return: "月球轨道面内的自由返回轨道",
   lab_f_cislunar_free_return_apollo11: "Apollo 11 的自由返回（1969 年）",

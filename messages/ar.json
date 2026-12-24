@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "تُستقرأ محطة الفضاء الدولية من مجموعة عناصرها المنشورة (Kepler مع انجرافات J2 الدهرية) فوق أرض كروية؛ الشمس من عناصر NASA JPL؛ اليابسة من Natural Earth (ملكية عامة)",
   "lab_f_cislunar_free_return_kennedy": "عودة حرة من مدار الانتظار في كينيدي",
   "lab_f_cislunar_free_return_apollo11": "العودة الحرة لـ Apollo 11 (1969)",
-  "lab_f_cislunar_depart_date": "مغادرة العودة الحرة (UTC)",
+  "lab_f_cislunar_depart_date": "تاريخ الانطلاق (UTC)",
   "lab_fig_parking_orbit": "مدار الانتظار",
   "lab_fig_parking_moon_plane": "في مستوى القمر",
   "lab_fig_parking_inclined": "{deg} بالنسبة إلى خط الاستواء، كما طارت Apollo 11",

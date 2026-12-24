@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "Het ISS, voortgezet vanuit zijn gepubliceerde set baanelementen (Kepler met seculiere J2-drifts), boven een bolvormige Aarde; de Zon uit de elementen van NASA JPL; land van Natural Earth (publiek domein)",
   "lab_f_cislunar_free_return_kennedy": "Vrije terugkeer vanuit de parkeerbaan van Kennedy",
   "lab_f_cislunar_free_return_apollo11": "Vrije terugkeer van Apollo 11 (1969)",
-  "lab_f_cislunar_depart_date": "Vertrek vrije terugkeer (UTC)",
+  "lab_f_cislunar_depart_date": "Vertrek (UTC)",
   "lab_fig_parking_orbit": "Parkeerbaan",
   "lab_fig_parking_moon_plane": "In het vlak van de Maan",
   "lab_fig_parking_inclined": "{deg} t.o.v. de evenaar, zoals Apollo 11 vloog",

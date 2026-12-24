@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "La SSI propagata dal suo set di elementi pubblicato (Kepler con derive secolari da J2) su una Terra sferica; il Sole dagli elementi di NASA JPL; terre da Natural Earth (pubblico dominio)",
   "lab_f_cislunar_free_return_kennedy": "Ritorno libero dall'orbita di parcheggio di Kennedy",
   "lab_f_cislunar_free_return_apollo11": "Ritorno libero di Apollo 11 (1969)",
-  "lab_f_cislunar_depart_date": "Partenza del ritorno libero (UTC)",
+  "lab_f_cislunar_depart_date": "Partenza (UTC)",
   "lab_fig_parking_orbit": "Orbita di parcheggio",
   "lab_fig_parking_moon_plane": "Nel piano della Luna",
   "lab_fig_parking_inclined": "{deg} rispetto all'equatore, come volò Apollo 11",

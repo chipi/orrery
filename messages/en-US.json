@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "The ISS propagated from its published element set (Kepler with J2 secular drifts) over a spherical Earth; the Sun from NASA JPL's elements; land from Natural Earth (public domain)",
   "lab_f_cislunar_free_return_kennedy": "Free return from Kennedy's parking orbit",
   "lab_f_cislunar_free_return_apollo11": "Apollo 11's free return (1969)",
-  "lab_f_cislunar_depart_date": "Free-return departure (UTC)",
+  "lab_f_cislunar_depart_date": "Departure (UTC)",
   "lab_fig_parking_orbit": "Parking orbit",
   "lab_fig_parking_moon_plane": "In the Moon's plane",
   "lab_fig_parking_inclined": "{deg} to the equator, as Apollo 11 flew",

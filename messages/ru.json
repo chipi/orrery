@@ -4691,7 +4691,7 @@
   "lab_fig_scale_gtrack_iss": "МКС, рассчитанная по опубликованному набору элементов (Kepler с вековыми дрейфами от J2) над шарообразной Землёй; Солнце по элементам NASA JPL; суша из Natural Earth (общественное достояние)",
   "lab_f_cislunar_free_return_kennedy": "Свободный возврат с опорной орбиты Кеннеди",
   "lab_f_cislunar_free_return_apollo11": "Свободный возврат Apollo 11 (1969)",
-  "lab_f_cislunar_depart_date": "Отлёт по свободному возврату (UTC)",
+  "lab_f_cislunar_depart_date": "Вылет (UTC)",
   "lab_fig_parking_orbit": "Опорная орбита",
   "lab_fig_parking_moon_plane": "В плоскости Луны",
   "lab_fig_parking_inclined": "{deg} к экватору, как летел Apollo 11",

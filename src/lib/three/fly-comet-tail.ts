@@ -1,9 +1,7 @@
 import * as THREE from 'three';
 import { SCALE_3D } from '$lib/fly-scene-constants';
 import { ionTail, type CometTrack } from '$lib/fly/comet-ion-tail';
-
-/** simDay 0 is 2000-01-01 00:00 UTC (sim-day.ts). */
-const JD_AT_SIM_DAY_0 = 2451544.5;
+import { simDayToJd } from '$lib/sim-day';
 
 /**
  * A comet a beat shows (Hyakutake for Ulysses' tail crossing): a bright head and its ion tail as
@@ -79,7 +77,7 @@ export function createCometTail(scene: THREE.Scene) {
       return hide();
     }
     if (track === 'loading') return hide();
-    const pts = ionTail(track, simDay + JD_AT_SIM_DAY_0);
+    const pts = ionTail(track, simDayToJd(simDay));
     if (pts.length < 3) return hide();
     head.position.copy(toScene(pts[0]!));
     head.visible = true;

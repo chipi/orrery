@@ -11,6 +11,7 @@ import {
 } from '$lib/physics/transfer/planet-constants';
 import { MOONS, moonOrbitRadiusKm } from '$lib/physics/transfer/moon-transfer.constants';
 import type { ArrivalSpec } from './arrival-spec';
+import { SIM_DAY_EPOCH_MS } from '$lib/physics/util/constants';
 
 export interface CatalogArrival {
   body: ArrivalPlanet;
@@ -80,8 +81,7 @@ export function catalogArrivalsLoaded(): boolean {
   return table != null;
 }
 
-const SIM_EPOCH_MS = Date.UTC(2000, 0, 1);
-const simDayOf = (utc: string) => (Date.parse(utc) - SIM_EPOCH_MS) / 86_400_000;
+const simDayOf = (utc: string) => (Date.parse(utc) - SIM_DAY_EPOCH_MS) / 86_400_000;
 
 /** The act for a catalog mission with Horizons conics; none when the data did not load. */
 export function catalogArrivalSpec(

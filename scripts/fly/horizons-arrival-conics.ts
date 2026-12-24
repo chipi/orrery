@@ -21,6 +21,7 @@ import {
   type ArrivalPlanet,
 } from '../../src/lib/physics/transfer/planet-constants';
 import { fitArrivalConics, hyperbolaAfter, parseElements } from './arrival-conics.lib';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 const OUT = 'static/data/fly-arrivals.json';
 const RAW = 'scripts/data/horizons/raw/arrival';
@@ -71,9 +72,9 @@ async function horizons(q: Record<string, string>): Promise<string> {
 const shift = (day: string, d: number) =>
   new Date(Date.parse(`${day}T00:00:00Z`) + d * 86_400_000).toISOString().slice(0, 10);
 const isoOfJd = (jd: number) =>
-  new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 16) + 'Z';
+  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 16) + 'Z';
 const sig = (x: number, n: number) => Number(x.toPrecision(n));
-const jdOfIso = (iso: string) => Date.parse(iso) / 86_400_000 + 2440587.5;
+const jdOfIso = (iso: string) => Date.parse(iso) / 86_400_000 + JD_UNIX_EPOCH;
 
 const refresh = process.argv.includes('--refresh');
 mkdirSync(RAW, { recursive: true });

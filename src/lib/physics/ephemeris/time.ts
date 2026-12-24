@@ -6,12 +6,14 @@
  * over 1900–2100, which is far finer than a phone can be pointed.
  */
 
+import { JD_UNIX_EPOCH } from '../util/constants';
+
 const DEG = Math.PI / 180;
 const J2000 = 2451545.0; // Julian Day of the J2000.0 epoch (2000-01-01 12:00 TT)
 
 /** Julian Day (UTC) for a JS Date. (TT−UTC ≈ 69 s is negligible here.) */
 export function julianDay(date: Date): number {
-  return date.getTime() / 86_400_000 + 2440587.5;
+  return date.getTime() / 86_400_000 + JD_UNIX_EPOCH;
 }
 
 /** Julian centuries since J2000.0. */

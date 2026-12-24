@@ -20,6 +20,7 @@
   import { placeLabel, type Box } from './curve-scene';
   import { scaleToFit, type Pt } from './orbit-scene';
   import FigureFrame from './FigureFrame.svelte';
+  import { SIM_DAY_EPOCH_MS } from '$lib/physics/util/constants';
 
   type LW = Extract<FigureSpec, { kind: 'launch-window' }>;
   type Props = {
@@ -35,7 +36,7 @@
   const span = $derived(tl ? (tl.depart.length - 1) * tl.stepDays : 0);
   const need = $derived(((figure.requiredPhaseDeg % 360) + 360) % 360);
 
-  const DAY0 = Date.UTC(2000, 0, 1);
+  const DAY0 = SIM_DAY_EPOCH_MS;
   const dateFmt = new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'short',

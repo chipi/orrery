@@ -17,7 +17,7 @@ import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.consta
 import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
 import { lambert, propagateConic } from './lambert';
 import { NO_LOOPS, type LoopFamily } from './loops';
-import { MU_SUN_AU3_YR2, MU_SUN_AU3_D2, AUPYR_TO_KMS } from '../util/constants';
+import { MU_SUN_AU3_YR2, MU_SUN_AU3_D2, AUPYR_TO_KMS, SIM_DAY_EPOCH_MS } from '../util/constants';
 
 /** Mars-specific Hohmann transfer constants — kept as named exports for
  *  back-compat with /fly free-return rendering (ORRERY DEMO scenario). */
@@ -39,7 +39,7 @@ export type Vec2 = { x: number; z: number; y?: number };
 const toArc = (p: { x: number; y: number; z: number }): Vec2 => ({ x: p.x, z: p.y, y: p.z });
 
 /** Today as a simulation day (days from 2000-01-01): the default date a ring is drawn for. */
-const todaySimDay = () => (Date.now() - Date.UTC(2000, 0, 1)) / 86_400_000;
+const todaySimDay = () => (Date.now() - SIM_DAY_EPOCH_MS) / 86_400_000;
 
 /** Earth on `day` (days from 2000-01-01): JPL's Keplerian elements, the point the porkchop grids
  *  depart from. */

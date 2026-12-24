@@ -6,9 +6,10 @@ import { julianDay, skyPosition } from '$lib/physics/ephemeris';
 import { geocentricSun } from '$lib/physics/ephemeris/planets';
 import { gmstRad } from '$lib/physics/ephemeris/time';
 import { eclipticToScene, equatorialOfDateToScene } from './cislunar-geometry';
+import { SIM_DAY_EPOCH_MS } from '$lib/physics/util/constants';
 
-/** sim-day's epoch (sim-day.ts): 2000-01-01T00:00Z. */
-export const SIM_DAY_EPOCH_MS = Date.UTC(2000, 0, 1);
+/** sim-day's epoch: 2000-01-01T00:00Z (the kernel's one constant). */
+export { SIM_DAY_EPOCH_MS };
 const EPOCH_MS = SIM_DAY_EPOCH_MS;
 const MS_PER_DAY = 86_400_000;
 

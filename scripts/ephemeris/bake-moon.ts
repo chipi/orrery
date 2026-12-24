@@ -24,6 +24,7 @@ import {
   moonDecadeOfSegment,
   type MoonDecadeFile,
 } from '../../src/lib/physics/ephemeris/moon-horizons';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 const OUT = 'static/data/ephemeris';
 const STEP_H = 6;
@@ -52,7 +53,7 @@ const QUERY_BASE = {
 };
 
 const isoOfJd = (jd: number) =>
-  new Date((jd - 2_440_587.5) * 86_400_000).toISOString().slice(0, 16).replace('T', ' ');
+  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 16).replace('T', ' ');
 
 async function states(startJd: number, stopJd: number, step: string, tag: string): Promise<Row[]> {
   const cache = args.cache ? path.join(args.cache, `${tag}.txt`) : null;

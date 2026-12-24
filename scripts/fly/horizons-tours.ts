@@ -17,6 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { hermiteMiss, type TourState } from './tour-thin.lib';
 import { tcross as cross, tdot as dot, tunit as unit } from '../../src/lib/physics/util/vec3';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 const RAW = 'scripts/data/horizons/raw/tour';
 const OUT = 'static/data/fly-tours';
@@ -66,9 +67,9 @@ async function horizons(q: Record<string, string>): Promise<string> {
 
 const jdOf = (s: string) =>
   Date.parse(s.replace(' ', 'T') + (s.length > 10 ? ':00Z' : 'T00:00:00Z')) / 86_400_000 +
-  2440587.5;
+  JD_UNIX_EPOCH;
 const isoOfJd = (jd: number) =>
-  new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 16).replace('T', ' ');
+  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 16).replace('T', ' ');
 
 function rows(text: string): TourState[] {
   const body = text.split('$$SOE')[1]?.split('$$EOE')[0];
@@ -123,7 +124,7 @@ for (const t of TOURS) {
   const t0 = states[0].jd;
   const out = {
     _doc: `${t.id}'s years in orbit, JPL Horizons target ${t.target} centred on ${t.center} (body equator), turned into the first orbit's frame (periapsis on +x, the orbit's normal +z; pole: the planet's in it): each sample [minutes from t0, x, y, z km, vx, vy, vz km/s], 30 min states thinned to the cubic Hermite curve within 0.1 % of the distance. Built by scripts/fly/horizons-tours.ts.`,
-    t0Utc: new Date((t0 - 2440587.5) * 86_400_000).toISOString().slice(0, 16) + 'Z',
+    t0Utc: new Date((t0 - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 16) + 'Z',
     // The planet's pole in this frame: its equator (Saturn's rings, the moons' orbits) is drawn from it.
     pole: turn([0, 0, 1]).map((c) => Math.round(c * 1e6) / 1e6),
     samples: kept.map((s) => [

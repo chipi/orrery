@@ -36,6 +36,7 @@ import {
   MU_MOON_KM3_S2,
   R_EARTH_KM,
   R_MOON_KM,
+  JD_UNIX_EPOCH,
 } from '../util/constants';
 
 /** Planets on a tabulated heliocentric orbit — the interplanetary transfer set (M4). */
@@ -625,7 +626,7 @@ const FREE_RETURN_PERILUNE_KM = 250;
 /** Apollo 11's injection: launch 13:32:00 G.m.t. on 1969-07-16 (R30), S-IVB 2nd burn cutoff GET
  *  002:50:03.03 (R5). */
 const APOLLO11_TLI_JD =
-  Date.UTC(1969, 6, 16, 13, 32, 0) / 86_400_000 + 2_440_587.5 + 10_203.03 / 86_400;
+  Date.UTC(1969, 6, 16, 13, 32, 0) / 86_400_000 + JD_UNIX_EPOCH + 10_203.03 / 86_400;
 /** A solve takes 0.4-2.6 s (measured; an inclined plane can need four tries), so each flight is
  *  solved once per page session. */
 const freeReturnMemo = new Map<string, FreeReturnSolve>();
@@ -722,7 +723,7 @@ export const cislunarTransfer: FormulaDef<{
       // R5) and aims at its desired pericynthion (R30); "from Kennedy" uses the same inclination.
       const a11 = trajectory === 'free-return-apollo11';
       const departMs = Date.parse(`${departIso}T00:00:00Z`);
-      const injectionJd = a11 ? APOLLO11_TLI_JD : departMs / 86_400_000 + 2_440_587.5;
+      const injectionJd = a11 ? APOLLO11_TLI_JD : departMs / 86_400_000 + JD_UNIX_EPOCH;
       const parkingRadiusKm = a11
         ? R_EARTH_KM + (apollo.parkingApogee.value + apollo.parkingPerigee.value) / 2
         : rLeo;
@@ -769,7 +770,7 @@ export const cislunarTransfer: FormulaDef<{
           kind: 'free-return',
           provenance: { fidelity: 'computed', module: 'transfer/free-return' },
           assumptions: ['lab.assume.moon-model-flight'],
-          injectionIso: new Date((injectionJd - 2_440_587.5) * 86_400_000).toISOString(),
+          injectionIso: new Date((injectionJd - JD_UNIX_EPOCH) * 86_400_000).toISOString(),
           apollo11Flight: a11,
           parkingInclinationDeg,
           earthRadiusKm: R_EARTH_KM,

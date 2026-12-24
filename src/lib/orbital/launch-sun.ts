@@ -14,6 +14,7 @@
 
 import { flightOf } from '../fly-trajectory-ids';
 import type { LightId } from './ascent-director';
+import { JD_UNIX_EPOCH } from '$lib/physics/util/constants';
 
 const D2R = Math.PI / 180;
 const R2D = 180 / Math.PI;
@@ -29,7 +30,7 @@ const mod = (a: number, n: number): number => ((a % n) + n) % n;
 
 /** Julian day of a UTC instant (ms since the Unix epoch). */
 function julianDay(utcMs: number): number {
-  return utcMs / 86_400_000 + 2_440_587.5;
+  return utcMs / 86_400_000 + JD_UNIX_EPOCH;
 }
 
 /**

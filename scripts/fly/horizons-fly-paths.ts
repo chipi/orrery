@@ -20,6 +20,7 @@ import { bodyPosition } from '../../src/lib/physics/ephemeris/bodies';
 import { labelToPlanetId } from '../../src/lib/fly-mission-apply';
 import { dateToSimDay } from '../../src/lib/sim-day';
 import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 loadHorizonsOrbitsFromDisk();
 
@@ -116,10 +117,11 @@ async function horizons(q: Record<string, string>): Promise<string> {
   throw new Error(`Horizons failed: ${q.COMMAND}`);
 }
 
-const isoOfJd = (jd: number) => new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 10);
+const isoOfJd = (jd: number) =>
+  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 10);
 /** JD of a waypoint date: a day (00:00 UTC) or an hour ("1980-11-12T23:46Z", an encounter's time). */
 const jdOfIso = (iso: string) =>
-  Date.parse(iso.length > 10 ? iso : `${iso}T00:00:00Z`) / 86_400_000 + 2440587.5;
+  Date.parse(iso.length > 10 ? iso : `${iso}T00:00:00Z`) / 86_400_000 + JD_UNIX_EPOCH;
 /** The day an event falls on, for the daily grid. */
 const dayOf = (iso: string) => jdOfIso(iso.slice(0, 10));
 const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
@@ -128,7 +130,7 @@ const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
 async function craftDaily(cmd: string, first: number, last: number, raw: string[]) {
   const mon = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
   const jdOf = (m: RegExpMatchArray) =>
-    Date.UTC(+m[1], mon.indexOf(m[2]!) / 3, +m[3], +m[4], +m[5]) / 86_400_000 + 2440587.5;
+    Date.UTC(+m[1], mon.indexOf(m[2]!) / 3, +m[3], +m[4], +m[5]) / 86_400_000 + JD_UNIX_EPOCH;
   let from = first;
   let to = last;
   for (let attempt = 0; attempt < 3; attempt++) {

@@ -9,6 +9,7 @@
  * computed another way.
  */
 import type { Vec3 } from './planets';
+import { JD_UNIX_EPOCH } from '../util/constants';
 
 /** Segment 0 starts at 1900-01-01 00:00 UT. */
 export const MOON_EPOCH_JD = 2_415_020.5;
@@ -46,7 +47,7 @@ export function moonSegmentOf(jd: number): number {
 /** The decade whose file holds segment `i`: the year its start falls in, rounded down to ten. */
 export function moonDecadeOfSegment(i: number): number {
   const startJd = MOON_EPOCH_JD + i * MOON_SEGMENT_DAYS;
-  const year = new Date((startJd - 2_440_587.5) * 86_400_000).getUTCFullYear();
+  const year = new Date((startJd - JD_UNIX_EPOCH) * 86_400_000).getUTCFullYear();
   return Math.floor(year / 10) * 10;
 }
 

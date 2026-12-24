@@ -4,7 +4,7 @@ import { julianDay } from '../ephemeris/time';
 import { parseTleBlock } from '../satellite/tle';
 import { lookAngleForTle, nextPassForTle, type Tle } from '../satellite';
 import { propagate, semiMajorAxisKm } from '../satellite/propagate';
-import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
+import { MU_EARTH_KM3_S2, R_EARTH_KM, JD_UNIX_EPOCH } from '../util/constants';
 import { SIDEREAL_DAY_MIN } from './shared';
 import { skyPosition } from '../ephemeris';
 import { gmstRadians } from '../ephemeris/earth-sidereal';
@@ -274,7 +274,7 @@ export const groundTrackShift: FormulaDef<{
         ...(tle
           ? {
               elementSet: {
-                epochIso: new Date((tle.epochJd - 2_440_587.5) * 86_400_000).toISOString(),
+                epochIso: new Date((tle.epochJd - JD_UNIX_EPOCH) * 86_400_000).toISOString(),
                 ageDays: epochAgeDays ?? 0,
               },
             }

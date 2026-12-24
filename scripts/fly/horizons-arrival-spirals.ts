@@ -15,6 +15,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { GM_KM3_S2 } from '../../src/lib/physics/transfer/planet-constants';
 import { tcross as cross, tdot as dot, tunit as norm } from '../../src/lib/physics/util/vec3';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 const RAW = 'scripts/data/horizons/raw/arrival';
 const OUT_DIR = 'static/data/fly-arrival-paths';
@@ -67,7 +68,7 @@ async function horizons(q: Record<string, string>): Promise<string> {
 
 type V = [number, number, number];
 const isoOfJd = (jd: number) =>
-  new Date((jd - 2440587.5) * 86_400_000).toISOString().slice(0, 16) + 'Z';
+  new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 16) + 'Z';
 
 const refresh = process.argv.includes('--refresh');
 mkdirSync(RAW, { recursive: true });

@@ -48,3 +48,11 @@ export const G0 = 9.80665;
 export const R_MOON_KM = 1737.4;
 /** Moon mean orbital radius / semi-major axis about Earth (km). */
 export const MOON_ORBIT_RADIUS_KM = 384_400;
+
+// ─── Time ────────────────────────────────────────────────────────────────────
+/** Julian Date of the Unix epoch, 1970-01-01T00:00:00Z. */
+export const JD_UNIX_EPOCH = 2_440_587.5;
+/** The app's simulation-day epoch as Unix ms: 2000-01-01T00:00:00Z (sim day 0). */
+export const SIM_DAY_EPOCH_MS = Date.UTC(2000, 0, 1);
+/** Julian Date of sim day 0 (= 2451544.5). */
+export const SIM_DAY_0_JD = JD_UNIX_EPOCH + SIM_DAY_EPOCH_MS / 86_400_000;

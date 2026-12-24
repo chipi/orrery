@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { addBody, craftMarker, line, wideDirection } from './arrival-scene';
 import { buildSaturnRings } from './fly-helio-rings';
+import { SIM_DAY_EPOCH_MS } from '$lib/physics/util/constants';
 
 export interface TourData {
   t0Utc: string;
@@ -26,7 +27,6 @@ export interface TourViewOptions {
   rings?: boolean;
 }
 
-const SIM_EPOCH_MS = Date.UTC(2000, 0, 1);
 /** Days at each end of the tour over which the frame eases from the whole tour to the craft. */
 const ENDS_DAYS = 40;
 
@@ -72,7 +72,7 @@ export function tourPeriapses(s: number[][]): number[] {
 export function createTourView(o: TourViewOptions) {
   const R = o.radiusKm;
   const s = o.data.samples;
-  const t0Day = (Date.parse(o.data.t0Utc) - SIM_EPOCH_MS) / 86_400_000;
+  const t0Day = (Date.parse(o.data.t0Utc) - SIM_DAY_EPOCH_MS) / 86_400_000;
   const tEnd = s[s.length - 1][0] * 60;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.004, 50000);

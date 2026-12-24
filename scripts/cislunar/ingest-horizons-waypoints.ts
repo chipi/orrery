@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { toSchematicFrame, scaledMoonDistance, type V3 } from './horizons-frame';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 type Row = { jd: number; t: number; p: V3; v: V3 };
 
@@ -90,7 +91,7 @@ async function horizons(obj: string, start: string, stop: string, step: string):
       const c = line.split(',').map((s) => s.trim());
       const jd = Number(c[0]);
       const [x, y, z, vx, vy, vz] = c.slice(2, 8).map(Number);
-      return { jd, t: (jd - 2440587.5) * 86400000, p: { x, y, z }, v: { x: vx, y: vy, z: vz } };
+      return { jd, t: (jd - JD_UNIX_EPOCH) * 86400000, p: { x, y, z }, v: { x: vx, y: vy, z: vz } };
     });
 }
 

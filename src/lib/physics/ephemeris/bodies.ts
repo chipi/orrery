@@ -7,8 +7,9 @@
  */
 import { heliocentric, isAnalyticPlanet, orbitPath, type Vec3 } from './planets';
 import { horizonsOrbitPoints, horizonsPosition } from './horizons-orbits';
+import { SIM_DAY_0_JD } from '../util/constants';
 
-export const SIM_DAY_0_JD = 2451544.5;
+export { SIM_DAY_0_JD };
 
 export function bodyPosition(id: string, simDay: number): Vec3 {
   const jd = SIM_DAY_0_JD + simDay;

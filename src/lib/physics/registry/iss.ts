@@ -6,7 +6,7 @@ import { lookAngleForTle, nextPassForTle, type Tle } from '../satellite';
 import { propagate, semiMajorAxisKm } from '../satellite/propagate';
 import { MU_EARTH_KM3_S2, R_EARTH_KM, JD_UNIX_EPOCH } from '../util/constants';
 import { SIDEREAL_DAY_MIN } from './shared';
-import { skyPosition } from '../ephemeris';
+import { subSolarPoint } from '../ephemeris';
 import { gmstRadians } from '../ephemeris/earth-sidereal';
 
 // ─── Family B / G9 "Catch the ISS" — track a satellite ───────────────────────
@@ -22,13 +22,6 @@ import { gmstRadians } from '../ephemeris/earth-sidereal';
 const PASS_MIN_ELEV_DEG = 10;
 
 const wrapLon = (lon: number): number => ((((lon + 180) % 360) + 360) % 360) - 180;
-
-/** The point under the Sun (deg): its declination, and its right ascension less sidereal time. */
-function subsolar(date: Date): { latDeg: number; lonDeg: number } {
-  const s = skyPosition('sun', date, 0, 0);
-  const lon = s.raHours * 15 - (gmstRadians(date) * 180) / Math.PI;
-  return { latDeg: s.decDeg, lonDeg: wrapLon(lon) };
-}
 
 export const groundTrackShift: FormulaDef<{
   orbit: string;
@@ -228,7 +221,7 @@ export const groundTrackShift: FormulaDef<{
         ? undefined
         : track
             .filter((p) => p.tMin % 10 === 0 || p === track[track.length - 1])
-            .map((p) => ({ tMin: p.tMin, ...subsolar(new Date(startMs + p.tMin * 60_000)) }));
+            .map((p) => ({ tMin: p.tMin, ...subSolarPoint(new Date(startMs + p.tMin * 60_000)) }));
     // You: the first lap that brings it PASS_MIN_ELEV_DEG up, and its highest elevation then.
     const lat0 = latitudeDeg ?? 40;
     const lon0 = longitudeDeg ?? -74;

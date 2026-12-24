@@ -9,7 +9,7 @@
 
 import * as THREE from 'three';
 import { latLonToUnitSphere } from '../moon-projection';
-import { skyPosition, julianDay } from '../physics/ephemeris';
+import { subSolarPoint, julianDay } from '../physics/ephemeris';
 import { gmstRad } from '../physics/ephemeris/time';
 import { PLANETS, planetScenePosition, type SolarSystem } from '../explore-scene';
 import { propagate } from '$lib/physics/satellite/propagate';
@@ -20,7 +20,6 @@ import { R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 const RE_KM = R_EARTH_EQ_KM;
 const STATION_TINT: Record<StationId, number> = { iss: 0x7cff9e, tiangong: 0xff9edc };
 
-const DEG = 180 / Math.PI;
 const EARTH_RADIUS = 0.14; // matches the tabletop globe (TABLE_RADIUS * 0.7)
 
 // ── #402 — real-now Earth ────────────────────────────────────────────────────
@@ -35,16 +34,6 @@ export interface RealNowEarth {
    *  (#406). Pass the resolved TLEs (null → hidden). */
   updateStations(date: Date, tles: Map<StationId, Tle | null>): void;
   dispose(): void;
-}
-
-/** Sub-solar geographic point (where the Sun is overhead) at `date`. */
-function subSolar(date: Date): { latDeg: number; lonDeg: number } {
-  const sun = skyPosition('sun', date, 0, 0); // RA/Dec are observer-independent
-  const gmstDeg = gmstRad(julianDay(date)) * DEG;
-  let lon = (sun.raHours * 15 - gmstDeg) % 360;
-  if (lon > 180) lon -= 360;
-  if (lon < -180) lon += 360;
-  return { latDeg: sun.decDeg, lonDeg: lon };
 }
 
 /** Textured Earth lit by the real Sun (upright — the Sun's declination already
@@ -125,7 +114,7 @@ export function buildRealNowEarth(
   }
 
   function updateSun(d: Date): void {
-    const ss = subSolar(d);
+    const ss = subSolarPoint(d);
     const dir = latLonToUnitSphere(ss.latDeg, ss.lonDeg);
     sun.position.set(dir.x, dir.y, dir.z).multiplyScalar(5);
     sun.target.position.set(0, 0, 0);

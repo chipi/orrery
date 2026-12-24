@@ -2,7 +2,7 @@
  * The Sun's direction in the cislunar scene on a mission's real date: the real Sun, in the scene's
  * axes, beside the real Moon (RFC-046), so the phases from Earth and from the Moon are that day's.
  */
-import { julianDay, skyPosition } from '$lib/physics/ephemeris';
+import { julianDay, subSolarPoint } from '$lib/physics/ephemeris';
 import { geocentricSun } from '$lib/physics/ephemeris/planets';
 import { gmstRad } from '$lib/physics/ephemeris/time';
 import { eclipticToScene, equatorialOfDateToScene } from './cislunar-geometry';
@@ -38,10 +38,7 @@ export function cislunarSunDir(simDay: number, _realDay: number = simDay): Dir3 
 
 /** Where the Sun stands overhead on Earth at a sim day (deg; east longitude). */
 export function earthSubSolar(simDay: number): { latDeg: number; lonDeg: number } {
-  const date = simDayDate(simDay);
-  const sun = skyPosition('sun', date, 0, 0);
-  const lon = (((sun.raHours * 15 - (gmstRad(julianDay(date)) * 180) / Math.PI) % 360) + 540) % 360;
-  return { latDeg: sun.decDeg, lonDeg: lon - 180 };
+  return subSolarPoint(simDayDate(simDay));
 }
 
 /** The scene's north: the Moon runs from +x toward +z (`moonEciPos`), clockwise seen from +y, so

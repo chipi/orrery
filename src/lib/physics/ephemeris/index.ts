@@ -7,7 +7,7 @@
  * ARKit's gravity-and-heading world frame (x=East, y=Up, z=South), so a marker
  * can be placed straight along it.
  */
-import { julianDay, DEG } from './time';
+import { julianDay, DEG, gmstRad } from './time';
 import { geocentricPlanet, geocentricSun, type PlanetId, type Vec3 } from './planets';
 import { geocentricMoon } from './moon';
 import {
@@ -76,6 +76,17 @@ export function skyPosition(
     distanceAu: eq.distanceAu,
     aboveHorizon: hor.altRad > 0,
   };
+}
+
+/**
+ * The point on Earth under the Sun at `date` (deg; east longitude in [-180, 180)): its
+ * declination, and its right ascension less Greenwich sidereal time. The one home (audit K5) for
+ * the AR globe, the ISS ground-track card and /fly's cislunar Earth.
+ */
+export function subSolarPoint(date: Date): { latDeg: number; lonDeg: number } {
+  const sun = skyPosition('sun', date, 0, 0); // RA/Dec do not depend on the observer
+  const lon = sun.raHours * 15 - (gmstRad(julianDay(date)) * 180) / Math.PI;
+  return { latDeg: sun.decDeg, lonDeg: ((((lon + 180) % 360) + 360) % 360) - 180 };
 }
 
 /** All bodies' sky positions for one observer + time (convenience). */

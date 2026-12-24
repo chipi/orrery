@@ -8,7 +8,6 @@
  *   - MU_SUN, AU_TO_KM: IAU 2012 (matches `static/data/planets.json`)
  *   - AU_PER_YR_TO_KMS: derived from MU_SUN at 1 AU
  *   - C_LIGHT_KM_S: SI 2019
- *   - MOON_ORBITAL_PERIOD_DAYS: sidereal lunar month (NASA fact sheet)
  *   - MOON_VISUAL_DISTANCE: Earth-Moon scene scale (matches /fly Moon-mode)
  */
 
@@ -28,9 +27,6 @@ export const AU_PER_YR_TO_KMS = 4.7404;
 
 /** Speed of light in km/s (SI 2019). */
 export const C_LIGHT_KM_S = 299_792.458;
-
-/** Sidereal lunar month — period of one Moon orbit around Earth (days). */
-export const MOON_ORBITAL_PERIOD_DAYS = 27.32;
 
 /** Earth–Moon scene-scale distance for /fly Moon-mode rendering.
  *  Educational compromise per the existing /fly comment: distances

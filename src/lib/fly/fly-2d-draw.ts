@@ -538,7 +538,8 @@ export function drawPlanView(
     const eLive = earthPos(input.simDay);
     const mLive = moonHelioPos(input.simDay);
     const eAnchor = input.outPts.length > 0 ? input.outPts[0] : eLive;
-    const mAnchor = input.outPts.length > 0 ? input.outPts[input.outPts.length - 1] : mLive;
+    const mAnchor =
+      input.outPts.length > 0 ? input.outPts[input.outPts.length - 1] : (mLive ?? eLive);
     // LAUNCH anchor ring (where Earth was at depDay).
     ctx.beginPath();
     ctx.arc(...P(eAnchor), 14, 0, Math.PI * 2);
@@ -567,20 +568,22 @@ export function drawPlanView(
     ctx.fillStyle = '#4b9cd3'; // a3-keep: trajectory phase / Earth identity colour, palette review at the end
     ctx.fill();
     label(m.nav_earth(), ex + 11, ey + 3);
-    // Live Moon — halo + disc.
-    const [mx, my] = P(mLive);
-    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 10);
-    mg.addColorStop(0, 'rgba(220,220,220,0.5)');
-    mg.addColorStop(1, 'rgba(220,220,220,0)');
-    ctx.beginPath();
-    ctx.arc(mx, my, 10, 0, Math.PI * 2);
-    ctx.fillStyle = mg;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(mx, my, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#dddddd';
-    ctx.fill();
-    label(m.nav_moon(), mx + 9, my + 3);
+    // Live Moon — halo + disc (skipped until the Moon's decade is loaded).
+    if (mLive) {
+      const [mx, my] = P(mLive);
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 10);
+      mg.addColorStop(0, 'rgba(220,220,220,0.5)');
+      mg.addColorStop(1, 'rgba(220,220,220,0)');
+      ctx.beginPath();
+      ctx.arc(mx, my, 10, 0, Math.PI * 2);
+      ctx.fillStyle = mg;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(mx, my, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#dddddd';
+      ctx.fill();
+      label(m.nav_moon(), mx + 9, my + 3);
+    }
   } else {
     // Heliocentric: live Earth + the active destination orbit the Sun as the spacecraft
     // flies; the launch / arrival anchors stay pinned to outPts[0]

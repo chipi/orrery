@@ -883,7 +883,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       // (the previous behaviour) clipped Moon out of view as it
       // orbited around behind the camera.
       const ePos = earthPos(deps.getSimDay());
-      const mPos = moonHelioPos(deps.getSimDay());
+      const mPos = moonHelioPos(deps.getSimDay()) ?? ePos;
       camTarget.set(((ePos.x + mPos.x) / 2) * SCALE_3D, 0, ((ePos.z + mPos.z) / 2) * SCALE_3D);
     } else {
       updateHelioAutoZoomTargets();

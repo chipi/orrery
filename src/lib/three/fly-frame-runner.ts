@@ -1095,11 +1095,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       sunCore.visible = true;
       earthOrbitLine.visible = true;
       helioHandles.setDestinationOrbitVisible(false);
-      moonMesh.visible = true;
       const ePos = earthPos(bridge.simDay);
       const mPos = moonHelioPos(bridge.simDay);
+      // skipped until the Moon's decade is loaded (never another Moon)
+      moonMesh.visible = mPos !== null;
       earthMesh.position.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
-      moonMesh.position.set(mPos.x * SCALE_3D, (mPos.y ?? 0) * SCALE_3D, mPos.z * SCALE_3D);
+      if (mPos)
+        moonMesh.position.set(mPos.x * SCALE_3D, (mPos.y ?? 0) * SCALE_3D, mPos.z * SCALE_3D);
       // Track Moon's orbit ring to Earth's heliocentric position so
       // it stays centred on Earth as both drift around the Sun.
       if (moonOrbitRing && moonOrbitRing.visible) {

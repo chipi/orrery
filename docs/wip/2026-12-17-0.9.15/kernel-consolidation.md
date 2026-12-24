@@ -21,7 +21,7 @@ control, the Apollo CMC entry, the capsule-entry harness) are single implementat
 | C1 | K5 | Two GMST functions (`gmstRad`, `gmstRadians`) and three sub-solar points → one each | done |
 | C2 | K4 | The launch scenes' own NOAA Sun (`orbital/launch-sun.ts`) → `skyPosition('sun')` | done |
 | C3 | K9 | Five obliquity / ecliptic–equatorial homes (free-return, moon-planes, lunar-sky, fly-helio-rings) → `ephemeris/time.ts`, `horizontal.ts` | done |
-| C4 | K11 | Three schematic Moons on /fly's helio and 2D views → phase from the kernel Moon | |
+| C4 | K11 | Three schematic Moons on /fly's helio and 2D views → phase from the kernel Moon | done (the wall-clock moon animations in /explore and the helio moon systems keep their own motion, period from the kernel) |
 | D1 | K7 | Vis-viva and circular speed re-derived (~12 places) → `mechanics/orbits.ts` (plus a heliocentric-AU form) | |
 | D2 | K8 | Plane-change Δv twice (`ascentLossKms`, `geoTransferDv`) → `mechanics/orbits.ts` `planeChangeDv` | done with A1 |
 | E1 | K3 | /fly draws a /plan Moon flight's coast as a two-point ellipse; the chart costs a Lambert solution → draw the kernel's conic (`propagateConic` from `geoTransferDv`'s v1) | |

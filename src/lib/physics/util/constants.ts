@@ -56,3 +56,6 @@ export const JD_UNIX_EPOCH = 2_440_587.5;
 export const SIM_DAY_EPOCH_MS = Date.UTC(2000, 0, 1);
 /** Julian Date of sim day 0 (= 2451544.5). */
 export const SIM_DAY_0_JD = JD_UNIX_EPOCH + SIM_DAY_EPOCH_MS / 86_400_000;
+
+/** The Moon's sidereal month (days): one turn against the stars. */
+export const MOON_SIDEREAL_PERIOD_DAYS = 27.321661;

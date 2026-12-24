@@ -30,7 +30,12 @@ import {
 } from '$lib/physics/transfer/mission-arc';
 import { missionDestToHeliocentricDestinationId } from './mission-dest';
 import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
-import { moonOutboundArc, moonReturnArc, moonPositionAtMet } from './orbital/fly-physics';
+import { moonOutboundArc, moonReturnArc } from './orbital/fly-physics';
+import { MOON_VISUAL_DISTANCE } from '$lib/fly-physics-constants';
+
+// The arcs' geometry does not depend on where the Moon stands: a fixed point at the visual
+// distance (the schematic-phase moonPositionAtMet was retired, audit K11).
+const moonAt = (): { x: number; z: number } => ({ x: MOON_VISUAL_DISTANCE, z: 0 });
 import { dateToSimDay } from './sim-day';
 import { expectCloseTo } from './test-helpers/expect-close';
 import type { Mission } from '$types/mission';
@@ -119,7 +124,7 @@ function buildMissionArcs(m: MissionFile): {
 
   if (isMoon) {
     // Moon-mode: scene-unit coords divided by SCALE_3D to land in AU.
-    const moonPos = moonPositionAtMet(timeline.flyby_day);
+    const moonPos = moonAt();
     const out = moonOutboundArc(moonPos, ARC_STEPS).map((p) => ({
       x: p.x / SCALE_3D,
       z: p.z / SCALE_3D,
@@ -241,7 +246,7 @@ describe('Trajectory soundness — every mission renders a valid arc', () => {
       it('outbound ends near destination', () => {
         const last = arcs.out[arcs.out.length - 1];
         if (arcs.isMoon) {
-          const expected = moonPositionAtMet(arcs.timeline.flyby_day);
+          const expected = moonAt();
           // Moon-mode arc terminates at moonPos / SCALE_3D.
           expectCloseTo(last.x, expected.x / SCALE_3D, 5 / SCALE_3D, `${m.id} Moon-mode last.x`);
           expectCloseTo(last.z, expected.z / SCALE_3D, 5 / SCALE_3D, `${m.id} Moon-mode last.z`);

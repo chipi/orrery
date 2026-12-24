@@ -10,6 +10,7 @@
  * dispatch lives in buildCislunarTrajectory().
  */
 import {
+  MOON_SIDEREAL_PERIOD_DAYS,
   MOON_ORBIT_RADIUS_KM as A_MOON_KM,
   R_EARTH_EQ_KM,
   R_MOON_KM,
@@ -30,7 +31,8 @@ const { dot: dot3 } = v3;
 // ─── Constants (Earth-Moon system) ─────────────────────────────
 // the kernel's definitions (physics/util/constants): the equatorial radius, and the Moon's radius and orbit
 export { R_MOON_KM, A_MOON_KM };
-export const T_MOON_DAYS = 27.321661;
+/** The schematic waypoint frame's lunar month: the sidereal month (kernel). */
+export const T_MOON_DAYS = MOON_SIDEREAL_PERIOD_DAYS;
 
 // ─── Types ────────────────────────────────────────────────────
 export type Vec3Km = { x: number; y: number; z: number };

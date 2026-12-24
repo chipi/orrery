@@ -1,4 +1,6 @@
 import { NO_LOOPS, type LoopFamily } from '$lib/physics/transfer/loops';
+import { moonState } from '$lib/physics/ephemeris/moon-horizons';
+import { SIM_DAY_0_JD } from '$lib/physics/util/constants';
 import {
   earthPos,
   marsPos,
@@ -38,16 +40,17 @@ export const ARC_STEPS = 600;
  */
 export const MOON_FLY_RADIUS_AU = 0.4;
 
-/** Sidereal lunar month — Moon's heliocentric visual orbit period. */
-export const MOON_PERIOD_DAYS = 27.32;
-
 /**
- * Heliocentric position of the Moon at `simDay` (live), with the
- * exaggerated MOON_FLY_RADIUS_AU offset around Earth.
+ * Heliocentric position of the Moon at `simDay` (live): the real Moon's direction from Earth
+ * (the kernel's, JPL Horizons; audit K11) at the exaggerated MOON_FLY_RADIUS_AU. Null until the
+ * Moon's decade is loaded: a view skips the Moon then, never draws another one.
  */
-export function moonHelioPos(day: number): Vec2 {
+export function moonHelioPos(day: number): Vec2 | null {
+  const s = moonState(SIM_DAY_0_JD + day);
+  if (!s) return null;
   const earth = earthPos(day);
-  const angle = ((day % MOON_PERIOD_DAYS) / MOON_PERIOD_DAYS) * Math.PI * 2;
+  // the arc frame's x, z are the ecliptic's x, y (mission-arc.ts toArc)
+  const angle = Math.atan2(s.pos.y, s.pos.x);
   return {
     x: earth.x + Math.cos(angle) * MOON_FLY_RADIUS_AU,
     z: earth.z + Math.sin(angle) * MOON_FLY_RADIUS_AU,

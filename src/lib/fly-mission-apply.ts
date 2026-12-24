@@ -31,6 +31,8 @@ import {
 import { moonFlightName } from '$lib/plan/flight-destination';
 import { catalogArrivalSpecs } from '$lib/fly/catalog-arrivals';
 import { ARC_STEPS, moonHelioPos, moonHelioArc, buildArcs } from '$lib/fly-moon-arc';
+import { MoonNotLoaded } from '$lib/physics/ephemeris/moon';
+import { SIM_DAY_0_JD } from '$lib/physics/util/constants';
 import {
   buildSplineFromTrajectoryWaypoints,
   parseWaypointDateToMet,
@@ -296,7 +298,9 @@ function buildCislunarArcs(
   isReturnTrip: boolean,
 ): { outPts: Vec2[]; retPts: Vec2[] } {
   const earthAtDep = earthPos(timeline.dep_day);
+  // the flight's dates were loaded before the apply (ensureMoonForFlight)
   const moonAtFlyby = moonHelioPos(timeline.flyby_day);
+  if (!moonAtFlyby) throw new MoonNotLoaded(SIM_DAY_0_JD + timeline.flyby_day);
   const outPts = moonHelioArc(
     timeline.dep_day,
     timeline.flyby_day,

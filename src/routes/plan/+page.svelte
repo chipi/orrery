@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { ensureMoon } from '$lib/data/moon';
+  import { EPOCH_JD as MOON_GRID_EPOCH_JD } from '$lib/physics/transfer/lambert-geocentric-grid.constants';
   import Chip from '$lib/components/Chip.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
   import { onMount, onDestroy, untrack } from 'svelte';
@@ -172,6 +174,8 @@
   };
   /** Pluto and the small bodies need the Horizons orbits before anything is computed for them. */
   let horizonsReady = $state(false);
+  // The Moon chart's exact-date cost and references need the Moon (RFC-046): 2026–2030.
+  let moonReady = $state(false);
   /** The picked reference row: its marker and callout on the chart. */
   let pickedKey = $state<string | null>(null);
   /** Dates off the grid (a reference row, a URL or a Lab link): the readout and Fly use them. */
@@ -223,7 +227,8 @@
   let chartReady = $derived(
     activeGrid !== null &&
       activeGrid.destination === destinationId &&
-      (horizonsReady || !needsHorizons(destinationId)),
+      (horizonsReady || !needsHorizons(destinationId)) &&
+      (moonReady || destinationId !== 'moon'),
   );
   let refGroups = $derived(
     chartReady && activeGrid
@@ -638,6 +643,12 @@
         ? ensureHorizonsOrbits().then(
             () => (horizonsReady = true),
             () => {},
+          )
+        : null,
+      id === 'moon'
+        ? ensureMoon(MOON_GRID_EPOCH_JD, MOON_GRID_EPOCH_JD + 1500).then(
+            () => (moonReady = true),
+            dataLoadFailed,
           )
         : null,
     ]);

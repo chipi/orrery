@@ -27,8 +27,10 @@ import { lambert, propagateConic } from '../src/lib/physics/transfer/lambert';
 import { MU_SUN_AU3_D2 } from '../src/lib/physics/util/constants';
 import type { DestinationId } from '../src/lib/physics/transfer/lambert-grid.constants';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { loadMoonFromDisk } from '../src/lib/physics/ephemeris/moon-horizons-disk';
 
 loadHorizonsOrbitsFromDisk();
+loadMoonFromDisk();
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'static/data/fly-trajectories');

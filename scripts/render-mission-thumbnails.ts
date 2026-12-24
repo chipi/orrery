@@ -53,8 +53,10 @@ import {
 } from '../src/lib/orbital/cislunar/cislunar-geometry';
 import { LUNAR_LOCAL_PHASE_TYPES } from '../src/lib/three/fly-cislunar-overlays';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { loadMoonFromDisk } from '../src/lib/physics/ephemeris/moon-horizons-disk';
 
 loadHorizonsOrbitsFromDisk();
+loadMoonFromDisk();
 
 export const THUMB_W = 736;
 export const THUMB_H = 414;

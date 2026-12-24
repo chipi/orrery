@@ -25,6 +25,7 @@
   import { stationTleBlock } from '$lib/physics/satellite/stations';
   import { resolveStationTleBlock } from '$lib/satellite';
   import { recomputeNotebook, type CellComputed } from './notebook';
+  import { moonOnDemand } from './moon-on-demand.svelte';
   import {
     encodeNotebook,
     decodeNotebook,
@@ -135,10 +136,19 @@
     ensureHorizonsOrbits().then(() => (horizonsReady = true), dataLoadFailed);
   });
 
-  // The whole notebook recomputes on any input edit — trivially cheap for M1.
+  // The whole notebook recomputes on any input edit — trivially cheap for M1. A card whose date
+  // needs a Moon decade not yet loaded shows as loading; the decade loads, then it recomputes.
+  const moon = moonOnDemand(dataLoadFailed);
+  const needMoon = new Set<number>();
   const computed = $derived.by(() => {
     void horizonsReady;
-    return recomputeNotebook(cells, REGISTRY, injectedInputs);
+    void moon.version;
+    needMoon.clear();
+    return recomputeNotebook(cells, REGISTRY, injectedInputs, needMoon);
+  });
+  $effect(() => {
+    void computed;
+    moon.request(needMoon);
   });
 
   /** The capstone/milestone GRAND HERO — a whole-mission flight map, shown atop the notebook. */
@@ -379,6 +389,8 @@
         };
       case 'compute-error':
         return { ...base, message: t('lab.blocked.compute-error') };
+      case 'loading':
+        return { ...base, message: t('lab.blocked.loading-moon') };
       case 'unknown-formula':
         return { ...base, message: t('lab.ui.unknown-formula', { id: state.formulaId }) };
     }

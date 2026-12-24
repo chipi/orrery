@@ -35,8 +35,10 @@ import {
 import type { MissionType } from '../src/types/porkchop-grid';
 import { MOONS } from '../src/lib/physics/transfer/moon-transfer.constants';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { loadMoonFromDisk } from '../src/lib/physics/ephemeris/moon-horizons-disk';
 
 loadHorizonsOrbitsFromDisk();
+loadMoonFromDisk();
 
 interface DestinationSpec {
   id: DestinationId;

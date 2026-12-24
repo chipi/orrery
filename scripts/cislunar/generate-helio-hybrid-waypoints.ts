@@ -43,9 +43,11 @@ import { earthPos, destinationPos } from '../../src/lib/physics/transfer/mission
 import { lambert, propagateConic } from '../../src/lib/physics/transfer/lambert.ts';
 import { MU_SUN_AU3_D2 } from '../../src/lib/physics/util/constants.ts';
 import { loadHorizonsOrbitsFromDisk } from '../../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { loadMoonFromDisk } from '../../src/lib/physics/ephemeris/moon-horizons-disk';
 import { readMissionEvents } from '../lib/mission-events-file';
 
 loadHorizonsOrbitsFromDisk();
+loadMoonFromDisk();
 
 const TARGET_WAYPOINTS = 100;
 

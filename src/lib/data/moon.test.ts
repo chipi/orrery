@@ -1,8 +1,14 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { ensureMoon } from './moon';
-import { moonState } from '$lib/physics/ephemeris/moon-horizons';
 
+// The test setup registers every decade; these tests load fresh module instances, with none.
+let ensureMoon: typeof import('./moon').ensureMoon;
+let moonState: typeof import('$lib/physics/ephemeris/moon-horizons').moonState;
+beforeEach(async () => {
+  vi.resetModules();
+  ({ ensureMoon } = await import('./moon'));
+  ({ moonState } = await import('$lib/physics/ephemeris/moon-horizons'));
+});
 afterEach(() => vi.unstubAllGlobals());
 
 function serveFromDisk() {

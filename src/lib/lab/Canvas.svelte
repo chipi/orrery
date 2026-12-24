@@ -23,6 +23,7 @@
 <script lang="ts">
   import { REGISTRY, defaultInputs } from '$lib/physics/registry';
   import { recomputeGraph, wouldCycle, linearizeIndexWired, type GraphNode } from './graph';
+  import { moonOnDemand } from './moon-on-demand.svelte';
   import { promoteSubgraph } from './promote';
   import type { LabState, LabCell } from './lab-state.svelte';
   import Card from './Card.svelte';
@@ -60,7 +61,18 @@
         .map((w) => ({ fromId: cells[w.fromIndex].id, output: w.output, toInput: w.toInput })),
     })),
   );
-  const graph = $derived(recomputeGraph(nodes, REGISTRY));
+  // A Moon decade a card needs loads on demand, then the graph recomputes (RFC-046).
+  const moon = moonOnDemand();
+  const needMoon = new Set<number>();
+  const graph = $derived.by(() => {
+    void moon.version;
+    needMoon.clear();
+    return recomputeGraph(nodes, REGISTRY, undefined, needMoon);
+  });
+  $effect(() => {
+    void graph;
+    moon.request(needMoon);
+  });
 
   // ─── Layout ───────────────────────────────────────────────────────────────
   // Default layout for never-placed cards: a topo-order cascade that WRAPS to the
@@ -547,9 +559,11 @@
                 ? t('lab.canvas.blocked-wire')
                 : st.status === 'compute-error'
                   ? t('lab.blocked.compute-error')
-                  : st.status === 'unknown-formula'
-                    ? t('lab.ui.unknown-formula', { id: c.formulaId })
-                    : undefined}
+                  : st.status === 'loading'
+                    ? t('lab.blocked.loading-moon')
+                    : st.status === 'unknown-formula'
+                      ? t('lab.ui.unknown-formula', { id: c.formulaId })
+                      : undefined}
             idSuffix={cardIdSuffix(cells, i)}
           />
         {/if}

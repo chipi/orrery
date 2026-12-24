@@ -49,7 +49,7 @@ function geocentricEcliptic(body: SkyBody, jd: number): Vec3 {
   // equinox, so precess them onto the equinox OF DATE (M1) before the of-date
   // obliquity + of-date sidereal-time steps downstream — otherwise the frames
   // are mixed and the sky pointing carries a ~0.36°-in-2026 precession error.
-  // The Moon (Schlyter) is already ecliptic-of-date and must NOT be precessed.
+  // The Moon (geocentricMoon, RFC-046) is already turned to the ecliptic of date: not again.
   if (body === 'sun') return precessEclipticJ2000ToDate(geocentricSun(jd), jd);
   if (body === 'moon') return geocentricMoon(jd).pos;
   return precessEclipticJ2000ToDate(geocentricPlanet(body, jd), jd);

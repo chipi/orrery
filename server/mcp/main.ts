@@ -3,6 +3,7 @@
  * Observability starts here only, so tests that start the server stay silent (ADR-094).
  */
 import '../horizons-orbits';
+import '../moon';
 import { initObservability, obsConfigFromEnv } from '../observability';
 import { startServer } from './index';
 

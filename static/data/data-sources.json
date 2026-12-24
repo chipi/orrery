@@ -19,6 +19,25 @@
       ]
     },
     {
+      "id": "jpl-horizons-moon",
+      "name": "NASA JPL · Horizons (the Moon, 1900–2100)",
+      "catalog": "JPL Horizons on-line ephemeris system — the Moon's (301) geocentric state vectors, ecliptic of J2000 (ICRF), UT, 1900–2100, 6-hourly, fitted as Chebyshev segments",
+      "version": "snapshot",
+      "category": "planetary-model",
+      "description": "The Moon everywhere in Orrery, from 1900 to 2100: its position and velocity round the Earth, from JPL's Horizons system, fitted to 16-day pieces and kept within about 0.3 km of Horizons. The sky view, the Lab's Moon cards, the Moon chart in /plan and the Moon missions in /fly all read this one Moon.",
+      "source_url": "https://ssd.jpl.nasa.gov/horizons/",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
+      "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
+      "used_on": [
+        "explore",
+        "fly",
+        "plan",
+        "lab",
+        "moon"
+      ]
+    },
+    {
       "id": "jpl-keplerian-elements",
       "name": "NASA JPL · Planetary positions (Keplerian elements)",
       "catalog": "JPL Solar System Dynamics — approximate positions of the planets, Keplerian elements (Standish)",

@@ -361,6 +361,9 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
   return first ?? { ...solveIn(T, moon, sun, moonPlane), ok: false };
 }
 
+/** Newton starts tried from the lead scan before a plane is given up on. */
+const START_LEADS = 4;
+
 /** Shoot for the targets with the parking orbit in plane `F`. */
 function solveIn(
   T: FreeReturnTargets,
@@ -373,19 +376,38 @@ function solveIn(
   const periT = R_MOON_KM + T.periluneAltKm;
   const ra = norm(m0) * GUESS_APOGEE_RATIO;
   let v = Math.sqrt((2 * MU_EARTH_KM3_S2 * ra) / (r0 * (r0 + ra)));
-  // the lead that brings the closest pass that still comes home
-  let lead = Math.PI / 2;
-  let best = Infinity;
+  const v0 = v;
+  // the leads that bring the closest passes that still come home, best first, 3° apart: Newton
+  // starts from each in turn, since one can sit where it stalls (2026-01-15 against the JPL
+  // Horizons Moon, RFC-046: the 1° scan's best pass was 150 km out)
+  const scan: { L: number; miss: number }[] = [];
   for (let deg = 100; deg <= 170; deg += 1) {
     const L = (deg * Math.PI) / 180;
-    const r = fly(T, moon, sun, F, v, L, false);
+    const r = fly(T, moon, sun, F, v0, L, false);
     if (!Number.isFinite(returnMiss(r, T))) continue;
-    const miss = Math.abs(r.periR - periT);
-    if (miss < best) {
-      best = miss;
-      lead = L;
-    }
+    scan.push({ L, miss: Math.abs(r.periR - periT) });
   }
+  scan.sort((p, q) => p.miss - q.miss);
+  const starts: { L: number; miss: number }[] = [];
+  for (const c of scan)
+    if (
+      starts.length < START_LEADS &&
+      starts.every((o) => Math.abs(o.L - c.L) >= (3 * Math.PI) / 180)
+    )
+      starts.push(c);
+  if (starts.length === 0) starts.push({ L: Math.PI / 2, miss: Infinity });
+  // the pass moves ~2,000 km a degree of lead: each start is refined to 0.05° before Newton
+  const refine = (c: { L: number; miss: number }): number => {
+    let best = c;
+    for (let k = -20; k <= 20; k += 1) {
+      const L = c.L + (k * 0.05 * Math.PI) / 180;
+      const r = fly(T, moon, sun, F, v0, L, false);
+      if (!Number.isFinite(returnMiss(r, T))) continue;
+      const miss = Math.abs(r.periR - periT);
+      if (miss < best.miss) best = { L, miss };
+    }
+    return best.L;
+  };
   // Newton on (v, lead): a central-difference Jacobian, the step capped and halved until the miss
   // shrinks (the return moves ~10 km per mm/s of injection speed)
   const f = (vv: number, ll: number): [number, number] => {
@@ -394,39 +416,54 @@ function solveIn(
   };
   const size = (a: number, b: number): number =>
     Number.isFinite(a) && Number.isFinite(b) ? Math.hypot(a, b) : Infinity;
-  let [e1m, e2m] = f(v, lead);
-  for (let it = 0; it < 40 && size(e1m, e2m) > 0.2; it += 1) {
-    const hv = 2e-6;
-    const hl = 2e-7;
-    const [a1, a2] = f(v + hv, lead);
-    const [c1, c2] = f(v - hv, lead);
-    const [b1, b2] = f(v, lead + hl);
-    const [d1, d2] = f(v, lead - hl);
-    const J00 = (a1 - c1) / (2 * hv);
-    const J01 = (b1 - d1) / (2 * hl);
-    const J10 = (a2 - c2) / (2 * hv);
-    const J11 = (b2 - d2) / (2 * hl);
-    const det = J00 * J11 - J01 * J10;
-    if (!Number.isFinite(det) || Math.abs(det) < 1e-12) break;
-    let dv = (J11 * e1m - J01 * e2m) / det;
-    let dl = (-J10 * e1m + J00 * e2m) / det;
-    // no more than 5 m/s or 0.5° a step
-    const s = Math.min(1, 0.005 / Math.abs(dv || 1e-12), 0.0087 / Math.abs(dl || 1e-12));
-    dv *= s;
-    dl *= s;
-    const was = size(e1m, e2m);
-    let k = 1;
-    let next = f(v - dv, lead - dl);
-    while (size(next[0], next[1]) >= was && k > 1 / 64) {
-      k /= 2;
-      next = f(v - dv * k, lead - dl * k);
+  const newton = (vStart: number, lStart: number) => {
+    let vv = vStart;
+    let ll = lStart;
+    let [e1, e2] = f(vv, ll);
+    for (let it = 0; it < 40 && size(e1, e2) > 0.2; it += 1) {
+      const hv = 2e-6;
+      const hl = 2e-7;
+      const [a1, a2] = f(vv + hv, ll);
+      const [c1, c2] = f(vv - hv, ll);
+      const [b1, b2] = f(vv, ll + hl);
+      const [d1, d2] = f(vv, ll - hl);
+      const J00 = (a1 - c1) / (2 * hv);
+      const J01 = (b1 - d1) / (2 * hl);
+      const J10 = (a2 - c2) / (2 * hv);
+      const J11 = (b2 - d2) / (2 * hl);
+      const det = J00 * J11 - J01 * J10;
+      if (!Number.isFinite(det) || Math.abs(det) < 1e-12) break;
+      let dv = (J11 * e1 - J01 * e2) / det;
+      let dl = (-J10 * e1 + J00 * e2) / det;
+      // no more than 5 m/s or 0.5° a step
+      const sc = Math.min(1, 0.005 / Math.abs(dv || 1e-12), 0.0087 / Math.abs(dl || 1e-12));
+      dv *= sc;
+      dl *= sc;
+      const was = size(e1, e2);
+      let k = 1;
+      let next = f(vv - dv, ll - dl);
+      while (size(next[0], next[1]) >= was && k > 1 / 64) {
+        k /= 2;
+        next = f(vv - dv * k, ll - dl * k);
+      }
+      // stalled: no step shrinks the miss from here
+      if (size(next[0], next[1]) >= was) break;
+      vv -= dv * k;
+      ll -= dl * k;
+      [e1, e2] = next;
     }
-    // stalled: no step shrinks the miss, so this plane has no free return to find
-    if (size(next[0], next[1]) >= was) break;
-    v -= dv * k;
-    lead -= dl * k;
-    [e1m, e2m] = next;
+    return { vv, ll, e1, e2 };
+  };
+  const converged = (n: { e1: number; e2: number }) => Math.abs(n.e1) <= 1 && Math.abs(n.e2) <= 0.3;
+  let pick = newton(v0, refine(starts[0]));
+  for (const c of starts.slice(1)) {
+    if (converged(pick)) break;
+    const n = newton(v0, refine(c));
+    if (converged(n) || size(n.e1, n.e2) < size(pick.e1, pick.e2)) pick = n;
   }
+  v = pick.vv;
+  const lead = pick.ll;
+  const [e1m, e2m] = [pick.e1, pick.e2];
   const run = fly(T, moon, sun, F, v, lead, true);
   const half = fly(T, moon, sun, F, v, lead, false, 2);
   const ok = Number.isFinite(run.gammaDeg) && Math.abs(e1m) <= 1 && Math.abs(e2m) <= 0.3;

@@ -2,6 +2,8 @@
   let { data } = $props();
   import { metaDescription } from '$lib/seo';
   import { dataLoadFailed } from '$lib/data/core';
+  import { ensureMoon } from '$lib/data/moon';
+  import { julianDay } from '$lib/physics/ephemeris/time';
   // /moon is now a thin shell over the shared SurfaceScene component
   // (ADR-072 / #283 Slice 2). Planet-specific config (texture URL,
   // ambient tint, tidal-lock overlay, lander model builder, hotspot
@@ -62,7 +64,7 @@
     if (locating) return;
     locating = true;
     try {
-      const loc = await getObserverLocation();
+      const [loc] = await Promise.all([getObserverLocation(), ensureMoon(julianDay(new Date()))]);
       const view = moonObserverView(new Date(), loc.latDeg, loc.lonDeg);
       observerView = view;
       // Orient to the sub-Earth selenographic point so the near side (wobbled by

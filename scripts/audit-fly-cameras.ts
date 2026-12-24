@@ -49,8 +49,10 @@ import {
   missionDestToHeliocentricDestinationId,
 } from '../src/lib/mission-dest';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { loadMoonFromDisk } from '../src/lib/physics/ephemeris/moon-horizons-disk';
 
 loadHorizonsOrbitsFromDisk();
+loadMoonFromDisk();
 
 const SCALE_3D = 80;
 const SHIP_VISIBLE_RADIUS = 0.4;

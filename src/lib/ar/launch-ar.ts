@@ -210,6 +210,10 @@ export async function launchSkyScene(): Promise<boolean> {
   document.documentElement.classList.add('ar-active');
 
   const { createSkyScene } = await import('./sky-scene');
+  // The Moon in the sky tonight (RFC-046): its JPL Horizons decade, on the device for 2000–2049.
+  const { ensureMoon } = await import('$lib/data/moon');
+  const { julianDay } = await import('$lib/physics/ephemeris/time');
+  await ensureMoon(julianDay(new Date()));
   // AR diagnostic HUD (#54) — built only when debug mode is on (read once at
   // launch; the nav is hidden in AR so it can't toggle mid-session). Whitelisted
   // in the `.ar-active` chrome-hide rule so it survives the AR blanket.

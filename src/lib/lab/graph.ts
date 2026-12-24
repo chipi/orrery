@@ -151,6 +151,7 @@ export function recomputeGraph(
   nodes: GraphNode[],
   registry: Registry,
   injected?: Record<string, number | string>,
+  needMoon?: Set<number>,
 ): GraphResult {
   const { order, residue } = topoSort(nodes);
   const members = residue.size > 0 ? cycleMembers(nodes, residue) : new Set<number>();
@@ -176,7 +177,7 @@ export function recomputeGraph(
     return { formulaId: n.formulaId, inputs: n.inputs, wires };
   });
 
-  const computed = recomputeNotebook(cells, registry, injected);
+  const computed = recomputeNotebook(cells, registry, injected, needMoon);
 
   const states = new Map<string, NodeComputed>();
   nodes.forEach((n, i) => {

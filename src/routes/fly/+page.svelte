@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { ensureMoon } from '$lib/data/moon';
+  import { julianDay } from '$lib/physics/ephemeris/time';
+  import { EPOCH_JD as MOON_GRID_EPOCH_JD } from '$lib/physics/transfer/lambert-geocentric-grid.constants';
   import { onMount, onDestroy, tick, untrack } from 'svelte';
   import { page } from '$app/state';
   import { base } from '$app/paths';
@@ -3461,6 +3464,11 @@
             url.searchParams.get('loops'),
             url.searchParams.get('branch'),
           );
+        // The Moon on the flight's dates (RFC-046): the cislunar scene, the Sun's light, the descent.
+        await ensureMoon(
+          MOON_GRID_EPOCH_JD + depDay - 1,
+          MOON_GRID_EPOCH_JD + depDay + tofDays + 400,
+        ).catch(dataLoadFailed);
         if (myLoadId !== currentLoadId) return; // newer load superseded us
         if (resolved.kind === 'moon') {
           applyPlanSelectionMoon(planTypeFromParam(typeParam), depDay, tofDays, extras);
@@ -3515,6 +3523,13 @@
       const m = await getMission(id, dest, locale);
       if (myLoadId !== currentLoadId) return;
       if (m) {
+        // The Moon on the mission's dates (RFC-046), launch to arrival and 400 days on.
+        const launchJd = julianDay(new Date(m.departure_date));
+        if (Number.isFinite(launchJd))
+          await ensureMoon(launchJd - 1, launchJd + (m.transit_days ?? 0) + 400).catch(
+            dataLoadFailed,
+          );
+        if (myLoadId !== currentLoadId) return;
         // Optional: load the iconic-mission trajectory.json (the same
         // labeled-waypoints file /explore's PATHS layer uses). When
         // present, computeMissionApply uses a Catmull-Rom spline

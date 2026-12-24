@@ -5,6 +5,7 @@
  * Pluto need the Horizons orbits loaded first (`ensureHorizonsOrbits`).
  */
 import { NO_LOOPS, type LoopFamily } from '$lib/physics/transfer/loops';
+import { DEFAULT_MOON_SITE, type MoonSiteId } from '$lib/physics/transfer/moon-launch-sites';
 import { formatNumber } from '$lib/format';
 import type { LocaleCode } from '$lib/locale';
 import {
@@ -17,7 +18,7 @@ import type { RefSourceId } from '$lib/physics/reference-cases';
 export type { Compared, ComparedQuantity } from '$lib/physics/porkchop-references';
 export type PlanReference = ReferenceComparison;
 
-export type ReferenceGroupId = 'handbook' | 'tool' | 'flown' | 'loop';
+export type ReferenceGroupId = 'handbook' | 'tool' | 'flown' | 'loop' | 'lunar';
 
 export interface PlanReferenceGroup {
   id: ReferenceGroupId;
@@ -32,6 +33,7 @@ const GROUP: Record<PorkchopReference['kind'], ReferenceGroupId> = {
   'published-optimum': 'handbook',
   'tool-optimum': 'tool',
   flown: 'flown',
+  'lunar-flown': 'lunar',
 };
 /** A flown loop transfer (Magellan, RFC-045) has its own group: its own sources, its own note. */
 const groupOf = (ref: PorkchopReference): ReferenceGroupId =>
@@ -45,12 +47,13 @@ export function planReferences(
   depRange: [number, number],
   tofRange: [number, number],
   family: LoopFamily = NO_LOOPS,
+  site: MoonSiteId = DEFAULT_MOON_SITE,
 ): PlanReferenceGroup[] {
-  const all = compareReferences(destination, depRange, tofRange, family);
+  const all = compareReferences(destination, depRange, tofRange, family, site);
   const groups: PlanReferenceGroup[] = [];
-  for (const id of ['handbook', 'tool', 'flown', 'loop'] as const) {
+  for (const id of ['handbook', 'tool', 'flown', 'loop', 'lunar'] as const) {
     const mine = all.filter((r) => groupOf(r.ref) === id);
-    const flown = id === 'flown' || id === 'loop';
+    const flown = id === 'flown' || id === 'loop' || id === 'lunar';
     const rows = flown ? mine : mine.filter((r) => r.onChart);
     if (rows.length === 0) continue;
     // Off-chart rows are counted per source row, as the ledger lists them.

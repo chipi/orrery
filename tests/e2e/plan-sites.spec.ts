@@ -42,6 +42,27 @@ test.describe('/plan Moon launch sites (RFC-046)', () => {
     await expect(page.getByTestId('plan-site')).toHaveCount(0);
   });
 
+  test("References: Apollo 11 beside Kennedy's chart, nothing flown from Sriharikota", async ({
+    page,
+  }) => {
+    await page.goto('/plan?dest=moon');
+    await canvasReady(page);
+    await openPlanSheet(page);
+    await page.getByTestId('plan-tab-refs').click();
+    const lunar = page.getByTestId('plan-refs-lunar');
+    await expect(lunar).toContainText('Apollo 11');
+    // 1969, before the chart's years: listed and compared, not pickable on the chart
+    await expect(lunar.locator('tbody')).toHaveCount(1);
+    await expect(lunar.getByTestId('plan-ref-row')).toHaveCount(0);
+    await expect(lunar).toContainText(/TLI Δv/);
+    await expect(page.getByTestId('plan-refs-lunar-listed')).toContainText('Chandrayaan-3');
+    await page.goto('/plan?dest=moon&site=sriharikota');
+    await canvasReady(page);
+    await openPlanSheet(page);
+    await page.getByTestId('plan-tab-refs').click();
+    await expect(page.getByTestId('plan-refs-empty')).toBeVisible();
+  });
+
   test('FLY IT carries the site to /fly', async ({ page }) => {
     await page.goto('/plan?dest=moon&site=tanegashima&dep=100&tof=5');
     await canvasReady(page);

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { porkchopReferences } from '$lib/physics/porkchop-references';
+  import { julianDay } from '$lib/physics/ephemeris/time';
   import {
     DEFAULT_MOON_SITE,
     MOON_SITE_IDS,
@@ -182,6 +184,7 @@
     tool: 'JPL Small-Body Mission Design',
     flown: 'ULA',
     loop: 'NASA PDS · JPL',
+    lunar: 'NASA',
   };
   /** Pluto and the small bodies need the Horizons orbits before anything is computed for them. */
   let horizonsReady = $state(false);
@@ -243,7 +246,13 @@
   );
   let refGroups = $derived(
     chartReady && activeGrid
-      ? planReferences(destinationId, activeGrid.dep_range_days, activeGrid.tof_range_days, gFamily)
+      ? planReferences(
+          destinationId,
+          activeGrid.dep_range_days,
+          activeGrid.tof_range_days,
+          gFamily,
+          gSite,
+        )
       : [],
   );
   let refRows = $derived(referenceRows(refGroups));
@@ -510,9 +519,12 @@
         parseFamily(page.url.searchParams.get('loops'), page.url.searchParams.get('branch')),
       );
     } else setFamilyParams(params, family);
-    // The Moon's launch site, Kennedy left out (RFC-046); the first push keeps the URL's.
-    const urlSite = urlApplied ? site : parseMoonSite(page.url.searchParams.get('site'));
-    if (destinationId === 'moon' && urlSite !== DEFAULT_MOON_SITE) params.set('site', urlSite);
+    // The Moon's launch site, Kennedy left out (RFC-046). The first push runs before the URL is read
+    // (the destination still the default): it keeps the URL's, as it does ?loops.
+    if (!urlApplied) {
+      const urlSite = parseMoonSite(page.url.searchParams.get('site'));
+      if (urlSite !== DEFAULT_MOON_SITE) params.set('site', urlSite);
+    } else if (destinationId === 'moon' && site !== DEFAULT_MOON_SITE) params.set('site', site);
     // The rocket the user picked stays in the URL, so a reload or a shared link keeps it.
     // Before the rocket list has loaded, an incoming ?rocket= is carried through unchanged.
     if (!urlApplied) {
@@ -680,10 +692,13 @@
           )
         : null,
       id === 'moon'
-        ? ensureMoon(MOON_GRID_EPOCH_JD, MOON_GRID_EPOCH_JD + 1500).then(
-            () => (moonReady = true),
-            dataLoadFailed,
-          )
+        ? Promise.all([
+            ensureMoon(MOON_GRID_EPOCH_JD, MOON_GRID_EPOCH_JD + 1500),
+            // the flown transfers the References tab compares (Apollo 11: 1969)
+            ...porkchopReferences('moon').map((r) =>
+              ensureMoon(julianDay(new Date(r.dep)), julianDay(new Date(r.arr))),
+            ),
+          ]).then(() => (moonReady = true), dataLoadFailed)
         : null,
     ]);
     if (myId !== loadId) return; // superseded by a newer load

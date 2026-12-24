@@ -52,6 +52,10 @@
       },
     ],
     flown: [{ text: 'ULA, Atlas V mission overview booklets', href: REF_SOURCES.R37.url }],
+    lunar: [
+      { text: 'NASA MSC, The Apollo 11 Adventure (70-FM-20)', href: REF_SOURCES.R3.url },
+      { text: 'NASA SP-4029, Apollo by the Numbers', href: REF_SOURCES.R5.url },
+    ],
     loop: [
       { text: 'NASA PDS, Magellan mission catalog', href: REF_SOURCES.R44.url },
       {
@@ -66,21 +70,25 @@
     tool: m.plan_refs_group_tool,
     flown: m.plan_refs_group_flown,
     loop: m.plan_refs_group_loop,
+    lunar: m.plan_refs_group_lunar,
   };
   const GROUP_NOTE: Record<ReferenceGroupId, () => string> = {
     handbook: m.plan_refs_group_handbook_note,
     tool: m.plan_refs_group_tool_note,
     flown: m.plan_refs_group_flown_note,
     loop: m.plan_refs_group_loop_note,
+    lunar: m.plan_refs_group_lunar_note,
   };
   const QUANTITY: Record<ComparedQuantity, () => string> = {
     c3: m.plan_refs_q_c3,
     'vinf-dep': m.plan_refs_q_vinf_dep,
     'vinf-arr': m.plan_refs_q_vinf_arr,
+    tli: m.plan_refs_q_tli,
+    loi: m.plan_refs_q_loi,
   };
 
   const date = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale, {
+    new Date(iso.length > 10 ? iso : `${iso}T00:00:00Z`).toLocaleDateString(locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -109,6 +117,9 @@
           >{/each}
       </p>
       <p class="refs-note">{GROUP_NOTE[g.id]()}</p>
+      {#if g.id === 'lunar'}
+        <p class="refs-note" data-testid="plan-refs-lunar-listed">{m.plan_refs_lunar_listed()}</p>
+      {/if}
       <table class="refs-table">
         <colgroup>
           <col class="col-q" />

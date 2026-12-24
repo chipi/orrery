@@ -3,7 +3,8 @@ import { PORKCHOP_REFERENCES, compareReferences, porkchopReferences } from './po
 import { NO_LOOPS } from './transfer/loops';
 import { REF_SOURCES, REFERENCE_CASES } from './reference-cases';
 
-const iso = /^\d{4}-\d{2}-\d{2}$/;
+// A date; a Moon transfer's carries the time too (RFC-046: days long, the TLI cutoff to LOI ignition).
+const iso = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/;
 
 describe('porkchop references', () => {
   it('every row cites a ledger source and has sane dates and energies', () => {
@@ -13,8 +14,13 @@ describe('porkchop references', () => {
       expect(r.dep, tag).toMatch(iso);
       expect(r.arr, tag).toMatch(iso);
       expect(Date.parse(r.arr) > Date.parse(r.dep), tag).toBe(true);
-      // A source gives a launch energy, or for a loop transfer its loops (Magellan, RFC-045).
-      if (r.c3 === undefined) expect(r.publishedLoops, tag).toBeGreaterThan(0);
+      // A source gives a launch energy, or for a loop transfer its loops (Magellan, RFC-045), or for a
+      // Moon transfer its burns (RFC-046).
+      if (r.kind === 'lunar-flown') {
+        expect(r.tliKms, tag).toBeGreaterThan(0);
+        expect(r.loiKms, tag).toBeGreaterThan(0);
+        expect(r.site, tag).toBeDefined();
+      } else if (r.c3 === undefined) expect(r.publishedLoops, tag).toBeGreaterThan(0);
       else expect(r.c3, tag).toBeGreaterThan(0);
       expect(r.where.length, tag).toBeGreaterThan(0);
     }
@@ -87,5 +93,24 @@ describe('a reference marks only the chart of its own family (RFC-045)', () => {
     expect(on({ loops: 1, branch: 'lower' })).toBe(true);
     expect(on({ loops: 1, branch: 'higher' })).toBe(false);
     expect(on()).toBe(false);
+  });
+});
+
+describe("the Moon chart's flown transfers (RFC-046 decision 6)", () => {
+  it('Apollo 11 from Kennedy: TLI within 2 % and LOI-1 within 7 % of the flown burns', () => {
+    const [row] = compareReferences('moon', [0, 1460], [3, 14], undefined, 'kennedy');
+    expect(row.ref.mission).toBe('Apollo 11');
+    expect(row.onChart).toBe(false); // 1969, before the chart's years
+    expect(row.tofDays).toBeCloseTo(3.04, 2);
+    const tli = row.compared.find((c) => c.quantity === 'tli')!;
+    const loi = row.compared.find((c) => c.quantity === 'loi')!;
+    expect(tli.theirs).toBeCloseTo(REFERENCE_CASES.apollo11.values.tliDv.value, 9);
+    expect(Math.abs(tli.deltaPct)).toBeLessThan(2);
+    expect(loi.deltaPct).toBeGreaterThan(0); // a circular 100 km orbit costs more than its ellipse
+    expect(loi.deltaPct).toBeLessThan(7);
+  });
+
+  it("a row shows only on its own site's chart", () => {
+    expect(compareReferences('moon', [0, 1460], [3, 14], undefined, 'sriharikota')).toEqual([]);
   });
 });

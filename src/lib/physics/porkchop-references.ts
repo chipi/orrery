@@ -6,6 +6,8 @@
  * shows is not a direct prograde single-revolution transfer between its dates stays listed, with
  * `excluded` saying why, and is left out of the comparison.
  */
+import { geoTransferDv } from './transfer/lambert-geocentric';
+import { DEFAULT_MOON_SITE, MOON_SITES, type MoonSiteId } from './transfer/moon-launch-sites';
 import { REFERENCE_CASES, type RefSourceId } from './reference-cases';
 import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
 import { vInfPair } from './transfer/lambert-grid';
@@ -15,7 +17,7 @@ import { DESTINATIONS, type DestinationId } from './transfer/lambert-grid.consta
 export interface PorkchopReference {
   destination: string;
   source: RefSourceId;
-  kind: 'published-optimum' | 'tool-optimum' | 'flown';
+  kind: 'published-optimum' | 'tool-optimum' | 'flown' | 'lunar-flown';
   /** Launch opportunity as the source names it (handbook: the year; JPL: the launch year). */
   window: string;
   /** What the source minimised for this row; absent for a flown mission. */
@@ -45,7 +47,35 @@ export interface PorkchopReference {
   note?: string;
   /** Why the row is left out of the comparison, with the evidence. */
   excluded?: string;
+  /** A flown Earth→Moon transfer (RFC-046): its launch site, and its burns as the source gives
+   *  them (km/s), compared with the cell from that site at its dates. `dep`/`arr` carry the time
+   *  (the TLI cutoff, the LOI ignition): a Moon transfer is days long. */
+  site?: MoonSiteId;
+  tliKms?: number;
+  loiKms?: number;
 }
+
+// Apollo 11 (RFC-046 decision 6): the TLI at S-IVB second-burn cutoff, GET 002:50:03 from the
+// 13:32:00 UTC launch, to LOI-1 ignition, GET 075:49:50 (R5); its burns R3's (10,441 and 2,918 ft/s).
+const apollo11 = REFERENCE_CASES.apollo11.values;
+const lunarFlown: PorkchopReference[] = [
+  {
+    destination: 'moon',
+    source: 'R3',
+    kind: 'lunar-flown',
+    window: '1969',
+    mission: 'Apollo 11',
+    site: 'kennedy',
+    dep: '1969-07-16T16:22:03Z',
+    arr: '1969-07-19T17:21:50Z',
+    dateSource: 'R5',
+    tliKms: apollo11.tliDv.value,
+    loiKms: apollo11.loi1Dv.value,
+    where:
+      'The Apollo 11 Adventure (R3): TLI 10,441 ft/s, LOI-1 2,918 ft/s; GET of TLI cutoff and LOI-1 ignition from SP-4029 (R5)',
+    note: 'LOI-1 put Apollo 11 into a 60 × 170 nmi ellipse; Orrery inserts into a circular 100 km orbit, a little dearer.',
+  },
+];
 
 const days2000 = (d: number): string =>
   new Date(Date.UTC(2000, 0, 1) + d * 86_400_000).toISOString().slice(0, 10);
@@ -232,7 +262,12 @@ const jpl: PorkchopReference[] = JPL_MISSION_DESIGN_ROWS.map((r) => {
   };
 });
 
-export const PORKCHOP_REFERENCES: readonly PorkchopReference[] = [...handbook, ...flown, ...jpl];
+export const PORKCHOP_REFERENCES: readonly PorkchopReference[] = [
+  ...handbook,
+  ...flown,
+  ...jpl,
+  ...lunarFlown,
+];
 
 /** The references for one destination, every row (excluded ones carry `excluded`). */
 export function porkchopReferences(destination: string): PorkchopReference[] {
@@ -240,7 +275,7 @@ export function porkchopReferences(destination: string): PorkchopReference[] {
 }
 
 /** What a comparison checks: launch energy C3 (km²/s²) or the speed at either end (v∞, km/s). */
-export type ComparedQuantity = 'c3' | 'vinf-dep' | 'vinf-arr';
+export type ComparedQuantity = 'c3' | 'vinf-dep' | 'vinf-arr' | 'tli' | 'loi';
 
 export interface Compared {
   quantity: ComparedQuantity;
@@ -271,16 +306,25 @@ export interface ReferenceComparison {
 }
 
 const gridDay = (iso: string) =>
-  (Date.parse(`${iso}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / 86_400_000;
+  (Date.parse(iso.length > 10 ? iso : `${iso}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / 86_400_000;
 
 const QUANTITIES: Record<PorkchopReference['kind'], ComparedQuantity[]> = {
   'published-optimum': ['c3', 'vinf-arr'],
   'tool-optimum': ['vinf-dep', 'vinf-arr'],
   flown: ['c3'],
+  'lunar-flown': ['tli', 'loi'],
 };
 
 const theirs = (r: PorkchopReference, q: ComparedQuantity) =>
-  q === 'c3' ? r.c3 : q === 'vinf-dep' ? r.vInfDepKms : r.vInfArrKms;
+  q === 'c3'
+    ? r.c3
+    : q === 'vinf-dep'
+      ? r.vInfDepKms
+      : q === 'vinf-arr'
+        ? r.vInfArrKms
+        : q === 'tli'
+          ? r.tliKms
+          : r.loiKms;
 
 /** Every reference for a destination beside the kernel's transfer at its dates, rows with the same
  *  source and dates merged, sorted by launch window with Type II before Type I. `onChart` says which
@@ -291,7 +335,9 @@ export function compareReferences(
   depRange: [number, number],
   tofRange: [number, number],
   chartFamily: LoopFamily = NO_LOOPS,
+  site: MoonSiteId = DEFAULT_MOON_SITE,
 ): ReferenceComparison[] {
+  if (destination === 'moon') return compareLunar(depRange, tofRange, site);
   const body = DESTINATIONS[destination as DestinationId];
   if (!body) return [];
   const merged = new Map<string, ReferenceComparison>();
@@ -316,8 +362,8 @@ export function compareReferences(
         compared.push({
           quantity,
           theirs: t,
-          ours: ours[quantity],
-          deltaPct: (ours[quantity] / t - 1) * 100,
+          ours: (ours as Record<string, number>)[quantity],
+          deltaPct: ((ours as Record<string, number>)[quantity] / t - 1) * 100,
         });
       }
     const oursOnly =
@@ -347,4 +393,43 @@ export function compareReferences(
     (a, b) =>
       a.ref.window.localeCompare(b.ref.window) || typeRank(a) - typeRank(b) || a.depDay - b.depDay,
   );
+}
+
+/** The Moon chart's flown transfers from `site` (RFC-046): each compared with the cell from that site
+ *  at its own dates, TLI and LOI. A row from another site is not this chart's. */
+function compareLunar(
+  depRange: [number, number],
+  tofRange: [number, number],
+  site: MoonSiteId,
+): ReferenceComparison[] {
+  return porkchopReferences('moon')
+    .filter((ref) => ref.site === site)
+    .map((ref) => {
+      const depDay = gridDay(ref.dep);
+      const tofDays = gridDay(ref.arr) - depDay;
+      const t = geoTransferDv(depDay, tofDays, MOON_SITES[site]);
+      const ours = { tli: t.tli, loi: t.loi };
+      const compared: Compared[] = [];
+      if (t.feasible)
+        for (const quantity of QUANTITIES[ref.kind]) {
+          const theirsV = theirs(ref, quantity);
+          if (theirsV === undefined) continue;
+          const o = ours[quantity as 'tli' | 'loi'];
+          compared.push({ quantity, theirs: theirsV, ours: o, deltaPct: (o / theirsV - 1) * 100 });
+        }
+      return {
+        key: `${ref.source}|${ref.dep}|${ref.arr}`,
+        ref,
+        optimizes: [],
+        depDay,
+        tofDays,
+        onChart:
+          depDay >= depRange[0] &&
+          depDay <= depRange[1] &&
+          tofDays >= tofRange[0] &&
+          tofDays <= tofRange[1],
+        compared,
+        oursOnly: [],
+      };
+    });
 }

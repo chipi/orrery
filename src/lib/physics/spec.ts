@@ -134,7 +134,7 @@ export interface FormulaResult {
 /** One published transfer and the kernel's own at its dates (`compareReferences`). */
 export interface ResultReference {
   source: RefSourceId;
-  kind: 'published-optimum' | 'tool-optimum' | 'flown';
+  kind: 'published-optimum' | 'tool-optimum' | 'flown' | 'lunar-flown';
   /** The launch window as the source names it; the mission for a flown row. */
   window: string;
   mission?: string;
@@ -147,7 +147,7 @@ export interface ResultReference {
   depDay: number;
   tofDay: number;
   compared: {
-    quantity: 'c3' | 'vinf-dep' | 'vinf-arr';
+    quantity: 'c3' | 'vinf-dep' | 'vinf-arr' | 'tli' | 'loi';
     theirs: number;
     ours: number;
     deltaPct: number;

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { sampleForwardArc, integrateEarthCoastPreview } from './fly-frame-coast';
-import { R_EARTH_KM } from '$lib/orbital/cislunar/cislunar-geometry';
+import {} from '$lib/orbital/cislunar/cislunar-geometry';
+import { R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 
 // Pure coast-preview geometry builders (RFC-036 WS-B/B4). Lock the forward-arc
@@ -54,7 +55,7 @@ describe('integrateEarthCoastPreview', () => {
     const buf = integrateEarthCoastPreview({ x: 20000, y: 0, z: 0 }, { x: 0, y: 3, z: 0 }, 1);
     expect(buf[3]).not.toBe(buf[0]); // x moved (velocity carried it)
     const r1 = Math.hypot(buf[3], buf[4], buf[5]);
-    expect(r1).toBeGreaterThan(R_EARTH_KM);
+    expect(r1).toBeGreaterThan(R_EARTH_EQ_KM);
   });
 
   it('a sub-orbital (near-zero velocity) state falls to collision → trailing zeros', () => {

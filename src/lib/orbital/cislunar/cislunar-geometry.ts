@@ -9,6 +9,11 @@
  * Tier 2 (published) interpolates pre-supplied waypoints. The
  * dispatch lives in buildCislunarTrajectory().
  */
+import {
+  MOON_ORBIT_RADIUS_KM as A_MOON_KM,
+  R_EARTH_EQ_KM,
+  R_MOON_KM,
+} from '$lib/physics/util/constants';
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
 import * as v3 from '$lib/physics/util/vec3';
@@ -23,11 +28,8 @@ import { sampleSplineAcrossWaypoints } from '$lib/trajectory-spline';
 const { dot: dot3 } = v3;
 
 // ─── Constants (Earth-Moon system) ─────────────────────────────
-export const MU_EARTH_KM3_S2 = 398600.4418;
-export const MU_MOON_KM3_S2 = 4902.800066;
-export const R_EARTH_KM = 6378.137;
-export const R_MOON_KM = 1737.4;
-export const A_MOON_KM = 384400;
+// the kernel's definitions (physics/util/constants): the equatorial radius, and the Moon's radius and orbit
+export { R_MOON_KM, A_MOON_KM };
 export const T_MOON_DAYS = 27.321661;
 
 // ─── Types ────────────────────────────────────────────────────
@@ -254,7 +256,7 @@ export function parkingOrbit(
   revs: number,
   steps: number,
 ): Vec3Km[] {
-  const r = R_EARTH_KM + altitude_km;
+  const r = R_EARTH_EQ_KM + altitude_km;
   const inc = (inclination_deg * Math.PI) / 180;
   const total_sweep = revs * 2 * Math.PI;
   const pts: Vec3Km[] = [];
@@ -291,7 +293,7 @@ export function inPlaneUnit(v: Vec3Km, pole: Vec3Km): Vec3Km {
 /** The TLI point of a /plan flight: opposite the Moon at arrival, on the parking orbit (the
  *  180° transfer the Earth→Moon cell solves). */
 function tliPointFor(moonAtArrival: Vec3Km, altitude_km: number): Vec3Km {
-  const r = R_EARTH_KM + altitude_km;
+  const r = R_EARTH_EQ_KM + altitude_km;
   const m = Math.hypot(moonAtArrival.x, moonAtArrival.y, moonAtArrival.z);
   return {
     x: (-moonAtArrival.x / m) * r,
@@ -311,7 +313,7 @@ export function parkingOrbitTo(
   revs: number,
   steps: number,
 ): Vec3Km[] {
-  const r = R_EARTH_KM + altitude_km;
+  const r = R_EARTH_EQ_KM + altitude_km;
   const e1 = inPlaneUnit(target, pole);
   // along the motion at e1: pole × e1
   const e2 = {
@@ -547,8 +549,8 @@ export function spiralEarth(
   // Default 0 = +x axis. Without this, the spiral always terminates
   // at azimuth 0 regardless of where the Moon is, forcing tli_coast
   // to arc halfway around Earth to reach it.
-  const rStart = R_EARTH_KM + startAltitude_km;
-  const rEnd = R_EARTH_KM + endApogee_km;
+  const rStart = R_EARTH_EQ_KM + startAltitude_km;
+  const rEnd = R_EARTH_EQ_KM + endApogee_km;
   const pts: Vec3Km[] = [];
   const totalSweep = burnCount * 2 * Math.PI + endAzimuth;
   for (let i = 0; i <= steps; i++) {
@@ -796,7 +798,13 @@ export function buildCislunarTrajectory(
     // spiral so it terminates at the Moon's azimuth (otherwise tli_coast
     // has to arc halfway around Earth to bridge the gap).
     const moonAzimuth = Math.atan2(moonAtFlyby.z, moonAtFlyby.x);
-    const spiralPts = spiralEarth(parkingAlt, A_MOON_KM - R_EARTH_KM - 10000, 5, 192, moonAzimuth);
+    const spiralPts = spiralEarth(
+      parkingAlt,
+      A_MOON_KM - R_EARTH_EQ_KM - 10000,
+      5,
+      192,
+      moonAzimuth,
+    );
     const spiralEndMET = transit_days * 0.5;
     phases.push({
       type: 'spiral_earth',
@@ -997,7 +1005,7 @@ export function buildCislunarTrajectory(
   const buildReentryPoint = (apogee: Vec3Km): Vec3Km => {
     const apogeeAzimuth = Math.atan2(apogee.z, apogee.x);
     const returnAzimuth = apogeeAzimuth + (150 * Math.PI) / 180;
-    const reentryR = R_EARTH_KM + 120;
+    const reentryR = R_EARTH_EQ_KM + 120;
     return {
       x: Math.cos(returnAzimuth) * reentryR,
       y: 0,

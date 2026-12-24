@@ -22,9 +22,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { moonEciPos, R_MOON_KM } from '../../src/lib/orbital/cislunar/cislunar-geometry.ts';
 import { cross, scale, unit } from '../../src/lib/physics/util/vec3.ts';
+import { MU_MOON_KM3_S2 } from '../../src/lib/physics/util/constants.ts';
 
 const FILE = 'static/data/missions/moon/apollo8.json';
-const MU_MOON = 4902.8; // km^3/s^2
+const MU_MOON = MU_MOON_KM3_S2; // km^3/s^2
 const LOI1 = 69 + 8 / 60 + 5 / 3600;
 const LOI2 = 73 + 35 / 60 + 7 / 3600;
 const TEI = 89 + 19 / 60 + 16 / 3600;

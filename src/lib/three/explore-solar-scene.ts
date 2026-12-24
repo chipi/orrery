@@ -14,6 +14,7 @@ import { onLayerChange } from '$lib/science-layers';
 import { buildLocalGroupLayer } from '$lib/galaxies-layer';
 import { gravityAccel, BODY_MASS_KG, buildArrowTipLabel } from '$lib/orbit-overlays';
 import exploreOrbitersData from '$data/explore-orbiters.json';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 type LodState = {
   currentLevel: '2k' | '4k';
@@ -1037,7 +1038,7 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     // arrow lengths and the new tip labels. Circular orbit means
     // gravity == centripetal magnitude (F = ma).
     const aAU = Math.pow(planet.period, 2 / 3);
-    const aG = gravityAccel(BODY_MASS_KG.sun, aAU * 149_597_870.7);
+    const aG = gravityAccel(BODY_MASS_KG.sun, aAU * AU_TO_KM);
     const v = Math.sqrt((4 * Math.PI * Math.PI) / aAU) * 4.7404; // km/s
 
     // Gravity arrow — blue, points toward Sun (origin in world).

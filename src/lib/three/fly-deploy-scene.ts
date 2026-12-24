@@ -24,10 +24,11 @@ import * as THREE from 'three';
 import type { DeployProfile } from '$lib/fly/deploy-profile';
 import { plumeCone } from './engine-plume';
 import { portraitFit } from './phone-framing';
+import { R_EARTH_M } from '$lib/physics/util/constants';
 
 const FT = 0.3048;
 const NMI = 1852;
-const EARTH_R_M = 6_371_000;
+const EARTH_R_M = R_EARTH_M;
 /** The Earth is drawn at this fraction of its size and distance. */
 const EARTH_SCALE = 1 / 1000;
 

@@ -52,6 +52,7 @@ import { buildSmallBody, type SmallBodyId } from '$lib/three/small-body-shapes';
 import type { FlightPhaseScene, ForceKey } from '$lib/three/flight-phase-scene';
 import { blueMoonRcs } from './showcase/blue-moon-mk2';
 import { TEXTURE_2D } from './texture-canvas';
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 
 /** Body mean radius (km, scene units). */
 const SMALL_BODIES = new Set<DescentBody>(['comet_67p', 'itokawa', 'ryugu', 'bennu', 'eros']);
@@ -65,18 +66,18 @@ const SNOW_SITES = new Set(['voskhod-2']);
 const PHILAE_M = 1;
 
 const R_BODY_KM: Record<DescentBody, number> = {
-  moon: 1737.4,
-  mars: 3389.5,
-  venus: 6051.8,
-  titan: 2574.7,
-  earth: 6371,
-  jupiter: 69911,
-  mercury: 2439.7,
-  comet_67p: 1.72,
-  itokawa: 0.165,
-  ryugu: 0.448,
-  bennu: 0.245,
-  eros: 8.42,
+  moon: R_BODY_M.moon / 1000,
+  mars: R_BODY_M.mars / 1000,
+  venus: R_BODY_M.venus / 1000,
+  titan: R_BODY_M.titan / 1000,
+  earth: R_BODY_M.earth / 1000,
+  jupiter: R_BODY_M.jupiter / 1000,
+  mercury: R_BODY_M.mercury / 1000,
+  comet_67p: R_BODY_M.comet_67p / 1000,
+  itokawa: R_BODY_M.itokawa / 1000,
+  ryugu: R_BODY_M.ryugu / 1000,
+  bennu: R_BODY_M.bennu / 1000,
+  eros: R_BODY_M.eros / 1000,
   io: R_BODY_M.io / 1000,
   europa: R_BODY_M.europa / 1000,
   ganymede: R_BODY_M.ganymede / 1000,
@@ -263,7 +264,6 @@ const DEG_RAD = Math.PI / 180;
 /** Earth is drawn this far off (km): its true 384 000 km is past the far plane; scaled to keep
  *  its true angular size. */
 const SKY_EARTH_KM = 60_000;
-const R_EARTH_KM = 6371;
 
 /**
  * Earth in the lunar sky (W8 G3): at its true angular size, lit by the Sun from the true direction

@@ -21,6 +21,7 @@ import { featherMask } from '$lib/three/feather-mask';
 
 export { contextBounds, polarToLatLon, type ContextBounds } from './context-bounds';
 import { polarToLatLon, type ContextBounds } from './context-bounds';
+import { R_MOON_KM } from '$lib/physics/util/constants';
 
 /** Above the planet sphere, below the stylised patches (which sit at +0.05+). */
 export const CONTEXT_SHELL_OFFSET = 0.02;
@@ -36,7 +37,7 @@ export function contextCapGeometry(
   b: ContextBounds,
   radius: number,
   segments = 48,
-  bodyRadiusKm = 1737.4,
+  bodyRadiusKm = R_MOON_KM,
 ): THREE.BufferGeometry {
   const pos: number[] = [];
   const uv: number[] = [];

@@ -1,4 +1,5 @@
 import { eccentricAnomaly } from '$lib/physics/ephemeris/kepler';
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 /**
  * Pure maths for the Earth-orbit coast view (fly-leo-coast-scene.ts): the orbit ring of an
  * eccentric orbit (OTV-7's 323 x 38,838 km) and how big the craft is on screen, with the marker
@@ -13,8 +14,6 @@ export interface RingPoint {
   y: number;
   z: number;
 }
-
-const R_EARTH_KM = 6371;
 
 /** The craft's model is scaled by this against its fitted size in the scene (see the coast scene). */
 export const CRAFT_ENLARGEMENT = 460;

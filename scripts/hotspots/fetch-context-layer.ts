@@ -35,6 +35,7 @@ import { existsSync, promises as fs } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { upsertProvenanceEntries, type ProvenanceEntry } from './provenance.ts';
 import { contextBounds, type ContextBounds } from '../../src/lib/surface-scene/context-bounds.ts';
+import { R_MOON_KM, R_EARTH_KM } from '../../src/lib/physics/util/constants.ts';
 
 const OUT_W = 4096;
 const WAC_COG =
@@ -44,7 +45,7 @@ const THEMIS_STAC =
 const THEMIS_CACHE = '.image-cache/context/themis-items.json';
 /** Mars sphere radius used by the THEMIS controlled-mosaic projection (metres). */
 const THEMIS_R = 3396190;
-const RADIUS_KM = { moon: 1737.4, mars: 3389.5, earth: 6371 } as const;
+const RADIUS_KM = { moon: R_MOON_KM, mars: 3389.5, earth: R_EARTH_KM } as const;
 const GLOBE_TEXTURE = {
   moon: 'static/textures/4k_moon.jpg',
   mars: 'static/textures/4k_mars.jpg',

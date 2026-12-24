@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { buildAtmosphereGlow } from '$lib/three/atmosphere-glow';
 import { BoldArrow } from './bold-arrow';
 import { portraitFov } from './phone-framing';
-import { R_EARTH_KM, R_MOON_KM } from '$lib/orbital/cislunar/cislunar-geometry';
+import { R_MOON_KM } from '$lib/orbital/cislunar/cislunar-geometry';
+import { R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 
 /**
  * Static cislunar-scene builder (ADR-058). Extracted from
@@ -142,8 +143,8 @@ export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHan
   // mechanism applies regardless of the SCALE_CISLUNAR conversion.
   // Earth radius ≈ 6371 km; Moon ≈ 1737 km. Swap to 4K when camera
   // gets within ~3× body radius; revert at ~4× (hysteresis).
-  const EARTH_LOD_4K_IN_KM = R_EARTH_KM * 3;
-  const EARTH_LOD_2K_OUT_KM = R_EARTH_KM * 4;
+  const EARTH_LOD_4K_IN_KM = R_EARTH_EQ_KM * 3;
+  const EARTH_LOD_2K_OUT_KM = R_EARTH_EQ_KM * 4;
   const MOON_LOD_4K_IN_KM = R_MOON_KM * 3;
   const MOON_LOD_2K_OUT_KM = R_MOON_KM * 4;
 
@@ -159,14 +160,14 @@ export function buildCislunarScene(opts: CislunarSceneOptions): CislunarSceneHan
     roughness: 0.6,
   });
   const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(R_EARTH_KM * SCALE_CISLUNAR, 96, 64),
+    new THREE.SphereGeometry(R_EARTH_EQ_KM * SCALE_CISLUNAR, 96, 64),
     earthMaterial,
   );
   earth.name = 'cislunar-earth';
   scene.add(earth);
   scene.add(
     buildAtmosphereGlow({
-      radius: R_EARTH_KM * SCALE_CISLUNAR,
+      radius: R_EARTH_EQ_KM * SCALE_CISLUNAR,
       thickness: 150 * SCALE_CISLUNAR,
       sunDir: sun.position,
     }),

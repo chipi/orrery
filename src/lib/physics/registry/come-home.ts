@@ -2,7 +2,7 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { circularVelocityKms, visVivaKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
-import { G0 } from '../util/constants';
+import { G0, R_EARTH_KM } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
 import { REFERENCE_CASES } from '../reference-cases';
 
@@ -310,7 +310,7 @@ export const entryCorridor: FormulaDef<{
       labelKey: 'lab.f.corridor.body-radius',
       units: 'km',
       kind: 'number',
-      default: 6371,
+      default: R_EARTH_KM,
       min: 1000,
       max: 100000,
     },
@@ -361,9 +361,9 @@ export const entryCorridor: FormulaDef<{
     // The entry interface where a mission defined one: Earth, Apollo's 400,000 ft (R3); Venus,
     // the Pioneer Venus probes' 200 km (R31); Jupiter, the Galileo probe's 450 km above the 1-bar
     // level (R32). Any other body keeps Earth's height as a model setting, and the figure says so.
-    const isEarth = Math.abs(bodyRadiusKm - 6371) < 10;
+    const isEarth = Math.abs(bodyRadiusKm - R_EARTH_KM) < 10;
     const flownEntry = [
-      { rKm: 6371, v: REFERENCE_CASES.apollo11.values.entryInterfaceAlt },
+      { rKm: R_EARTH_KM, v: REFERENCE_CASES.apollo11.values.entryInterfaceAlt },
       { rKm: 6051.8, v: REFERENCE_CASES.pioneerVenus.values.entryInterfaceAlt },
       { rKm: 71492, v: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt },
     ].find((b) => Math.abs(bodyRadiusKm - b.rKm) < 10)?.v;

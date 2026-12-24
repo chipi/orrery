@@ -8,13 +8,14 @@
  */
 import { centuriesSinceJ2000, lstRad, meanObliquityRad } from './time';
 import type { Vec3 } from './planets';
+import { R_EARTH_EQ_KM, AU_TO_KM } from '../util/constants';
 
 // Equatorial radius (WGS-84), AU — for the topocentric parallax-in-altitude term.
 // Equatorial (not the 6371 km mean radius the /fly globe render uses) because
 // parallax is largest for an observer on the equatorial bulge; the ≈7 km
 // difference is itself ≈0.06% of the ≈0.95° lunar parallax, but equatorial is
 // the correct choice here (M5 nit — the 6371 vs 6378 split is intentional).
-const EARTH_RADIUS_AU = 6378.137 / 149_597_870.7;
+const EARTH_RADIUS_AU = R_EARTH_EQ_KM / AU_TO_KM;
 
 // IAU general precession in longitude, linear term (arcsec per Julian century).
 // The equinox regresses ~50.29″/yr along the ecliptic, so a fixed direction's

@@ -36,8 +36,8 @@ import {
   LOOP_CAP,
 } from '$lib/orbital/coast-craft';
 import { TEXTURE_2D } from './texture-canvas';
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 
-const R_EARTH_KM = 6371;
 /** A long suborbital arc ends at about the entry interface (km). */
 const ARC_END_KM = 120;
 /** Above this apogee an eccentric orbit gets the high-orbit shots (OTV-7's 38,838 km keeps the

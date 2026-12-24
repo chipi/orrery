@@ -9,9 +9,10 @@
  */
 import type { Tle } from './tle';
 import { eccentricAnomaly } from '../ephemeris/kepler';
+import { R_EARTH_EQ_KM } from '../util/constants';
 import { MU_EARTH_KM3_S2 as MU } from '../util/constants'; // D10: one home (was a private dup)
 
-const RE = 6378.137; // km
+const RE = R_EARTH_EQ_KM; // km
 const J2 = 0.00108262998905;
 
 export interface EciVec {

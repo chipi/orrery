@@ -109,6 +109,7 @@ import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { createFlySceneHost } from '$lib/three/fly-scene-host';
 import { TEXTURE_2D } from './texture-canvas';
 import { createPlan2dState, drawPlanView } from '$lib/fly/fly-2d-draw';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 /**
  * `/fly` per-frame runner (RFC-036 WS-B/1b — scene-host teardown).
@@ -995,7 +996,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         bridge.retPts,
       ).pos;
       const auPerDay = Math.hypot(p1.x - p0.x, p1.z - p0.z) / 0.5;
-      flyVelocitySon.update((auPerDay * 1.495978707e8) / 86400);
+      flyVelocitySon.update((auPerDay * AU_TO_KM) / 86400);
     }
     flyCam.updateCam();
     // Montage override (#371) — when a flyby shot is active, snap the
@@ -1791,8 +1792,8 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // km.
       const auPerScene = 1 / SCALE_3D;
       const dEarthScene = scWorld.distanceTo(earthWorld);
-      const dEarthKm = dEarthScene * auPerScene * 149_597_870.7;
-      const dSunKm = scWorld.length() * auPerScene * 149_597_870.7;
+      const dEarthKm = dEarthScene * auPerScene * AU_TO_KM;
+      const dSunKm = scWorld.length() * auPerScene * AU_TO_KM;
 
       // Gravity acceleration (m/s²) — same units as physics; log
       // scale collapses the wide dynamic range into visible arrows.
@@ -1852,7 +1853,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         centripetalArrow.setDirection(dirSun);
         // Length proxy via Sun-gravity acceleration so the arrow
         // size mirrors the curvature of the trajectory at this r.
-        const aSun2 = gravityAccel(BODY_MASS_KG.sun, scWorld.length() * (149_597_870.7 / SCALE_3D));
+        const aSun2 = gravityAccel(BODY_MASS_KG.sun, scWorld.length() * (AU_TO_KM / SCALE_3D));
         centripetalArrow.setLength(logScaleLength(aSun2, 1.2, 14, 1e-6, 10), 0.7, 0.4);
       }
     }

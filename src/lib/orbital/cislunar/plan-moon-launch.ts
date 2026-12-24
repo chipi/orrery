@@ -9,9 +9,9 @@
 import { gmstRad } from '$lib/physics/ephemeris/time';
 import type { MoonLaunchSite } from '$lib/physics/transfer/moon-launch-sites';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
-import { MU_EARTH_KM3_S2 } from '$lib/physics/util/constants';
+import { MU_EARTH_KM3_S2, R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 import * as v3 from '$lib/physics/util/vec3';
-import { equatorialOfDateToScene, inPlaneUnit, R_EARTH_KM, type Vec3Km } from './cislunar-geometry';
+import { equatorialOfDateToScene, inPlaneUnit, type Vec3Km } from './cislunar-geometry';
 
 // bound once: vitest's module transform makes each imported call a property read (vec3.ts)
 const { dot: dot3 } = v3;
@@ -108,7 +108,7 @@ export function planMoonLaunchWindow(
   arrivalDay: number,
   altitudeKm: number,
 ): LaunchWindow | null {
-  const r = R_EARTH_KM + altitudeKm;
+  const r = R_EARTH_EQ_KM + altitudeKm;
   const omegaPerDay = Math.sqrt(MU_EARTH_KM3_S2 / r ** 3) * 86_400;
   const e = Math.hypot(tliPoint.x, tliPoint.y, tliPoint.z);
   const eHat = { x: tliPoint.x / e, y: tliPoint.y / e, z: tliPoint.z / e };

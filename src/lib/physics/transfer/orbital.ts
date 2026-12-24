@@ -3,11 +3,13 @@
  * Constants from IAU. See CLAUDE.md §physics and TA.md §contracts/orbital-constants.
  */
 
+import { AU_TO_KM, MU_SUN_AU3_YR2 } from '../util/constants';
+
 /** Heliocentric gravitational parameter, AU³/yr². */
-export const MU_SUN = 4 * Math.PI ** 2;
+export const MU_SUN = MU_SUN_AU3_YR2;
 
 /** km per AU (IAU 2012). */
-export const AU_TO_KM = 149597870.7;
+export { AU_TO_KM };
 
 /** Light-minutes per AU. */
 export const AU_TO_LMIN = 8.317;

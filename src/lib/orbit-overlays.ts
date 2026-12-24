@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { BoldArrow } from './three/bold-arrow';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 /**
  * Orbit-overlay helpers — Phase G of the /science integration roadmap.
@@ -22,10 +23,6 @@ export const SOI_KM: Record<'earth' | 'mars' | 'moon', number> = {
   mars: 577_000,
   moon: 66_100,
 };
-
-/** km per AU — duplicated from orbital.ts to keep this file
- *  framework-agnostic; tests can stub. */
-const AU_TO_KM = 149_597_870.7;
 
 /**
  * Compute the SoI radius in scene units, given a scene-scale factor.

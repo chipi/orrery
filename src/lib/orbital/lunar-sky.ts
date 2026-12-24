@@ -5,6 +5,7 @@ import {
   subSolarPoint,
 } from '$lib/physics/ephemeris/moon-observer';
 import { gmstRad, julianDay } from '$lib/physics/ephemeris/time';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 /**
  * W8 G3: the sky over a lunar landing site at a given minute: where the Sun and Earth stand, and
@@ -21,7 +22,7 @@ import { gmstRad, julianDay } from '$lib/physics/ephemeris/time';
 export type Vec3 = [number, number, number];
 
 const DEG = Math.PI / 180;
-const AU_KM = 149_597_870.7;
+const AU_KM = AU_TO_KM;
 /** Obliquity at J2000; the Moon is of date, and the obliquity has changed by about 10″ since 2000. */
 const OBLIQUITY_J2000 = 23.439291 * DEG;
 

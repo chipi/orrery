@@ -14,6 +14,8 @@
  * (matches the rest of the scan's label convention).
  */
 
+import { MOON_ORBIT_RADIUS_KM } from './constants';
+
 export type SurfaceKind = 'rocky' | 'rocky-liquid' | 'rocky-ice' | 'gas-giant' | 'ice-giant';
 export type RadiationLevel = 'shielded' | 'moderate' | 'high' | 'extreme';
 
@@ -230,7 +232,7 @@ export const SURFACE_BODY_KINEMATICS: Record<'moon' | 'mars' | 'earth' | 'venus'
   {
     earth: { rotationHours: 23.93, lightTime: auLightTime(1.0) },
     // Tidally locked: sidereal rotation = orbital period, 27.32 d.
-    moon: { rotationHours: 655.7, lightTime: kmEarthLightTime(1.0, 384_400) },
+    moon: { rotationHours: 655.7, lightTime: kmEarthLightTime(1.0, MOON_ORBIT_RADIUS_KM) },
     mars: { rotationHours: 24.62, lightTime: auLightTime(1.524) },
     // Venus rotates retrograde, 243 Earth days — the slowest in the solar system.
     venus: { rotationHours: 5832.5, lightTime: auLightTime(0.723) },

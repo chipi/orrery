@@ -52,8 +52,6 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  MU_EARTH_KM3_S2,
-  R_EARTH_KM,
   R_MOON_KM,
   moonEciPos,
   buildCislunarTrajectory,
@@ -62,6 +60,7 @@ import {
   type CislunarPhase,
   type Vec3Km,
 } from '../../src/lib/orbital/cislunar/cislunar-geometry.ts';
+import { MU_EARTH_KM3_S2, R_EARTH_EQ_KM } from '../../src/lib/physics/util/constants.ts';
 import { phaseTimeFractions } from '../../src/lib/orbital/sample-cislunar-spacecraft.ts';
 import { lambertArc } from './kepler-arc.ts';
 import { readMissionEvents } from '../lib/mission-events-file';
@@ -403,8 +402,8 @@ function authoredFromOrbitTables(): void {
   raising.forEach(([t0, rpAlt, raAlt], i) => {
     const t1 = i + 1 < raising.length ? raising[i + 1][0] : tli;
     if (t1 <= t0) return;
-    const rp = R_EARTH_KM + rpAlt;
-    const ra = R_EARTH_KM + raAlt;
+    const rp = R_EARTH_EQ_KM + rpAlt;
+    const ra = R_EARTH_EQ_KM + raAlt;
     const a = (rp + ra) / 2;
     const e = (ra - rp) / (ra + rp);
     const period = (2 * Math.PI * Math.sqrt((a * a * a) / MU_EARTH_KM3_S2)) / 86400;
@@ -423,7 +422,7 @@ function authoredFromOrbitTables(): void {
   // Coast: the last burn's perigee out to the Moon's distance at arrival (the last sample is left to
   // the first lunar sample so no two samples share a time).
   {
-    const rp = R_EARTH_KM + perigeeAlt;
+    const rp = R_EARTH_EQ_KM + perigeeAlt;
     const ra = Math.hypot(moonArr.x, moonArr.z);
     const a = (rp + ra) / 2;
     const e = (ra - rp) / (ra + rp);

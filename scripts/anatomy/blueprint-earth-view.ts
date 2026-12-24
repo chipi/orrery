@@ -12,11 +12,12 @@
  * sheet by hand and must keep this geometry.
  */
 import sharp from 'sharp';
+import { R_EARTH_EQ_KM, MU_EARTH_KM3_S2 } from '../../src/lib/physics/util/constants';
 
 const RAD = Math.PI / 180;
-const RE = 6378.137; // km
+const RE = R_EARTH_EQ_KM; // km
 const J2 = 1.08263e-3;
-const MU = 398600.4418; // km³/s²
+const MU = MU_EARTH_KM3_S2; // km³/s²
 
 interface Mark {
   label: string;

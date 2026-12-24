@@ -28,8 +28,8 @@ export const MU_SUN_KM3_S2 = 1.327_124_400_18e11;
 export const MU_EARTH_M3_S2 = 3.986_004_418e14;
 /** Geocentric µ, EGM96 (km³/s²) = MU_EARTH_M3_S2 / 1e9. */
 export const MU_EARTH_KM3_S2 = 398_600.4418;
-/** Selenocentric µ (km³/s²). */
-export const MU_MOON_KM3_S2 = 4902.8;
+/** Selenocentric µ, JPL DE430 (km³/s²). */
+export const MU_MOON_KM3_S2 = 4902.800066;
 
 // ─── Earth geometry + standard gravity ───────────────────────────────────────
 export const R_EARTH_M = 6_371_000; // IUGG mean (volumetric) radius

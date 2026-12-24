@@ -15,8 +15,9 @@ import { PLANETS, planetScenePosition, type SolarSystem } from '../explore-scene
 import { propagate } from '$lib/physics/satellite/propagate';
 import { STATION_IDS, type StationId } from '$lib/physics/satellite/stations';
 import type { Tle } from '$lib/physics/satellite/tle';
+import { R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 
-const RE_KM = 6378.137;
+const RE_KM = R_EARTH_EQ_KM;
 const STATION_TINT: Record<StationId, number> = { iss: 0x7cff9e, tiangong: 0xff9edc };
 
 const DEG = 180 / Math.PI;

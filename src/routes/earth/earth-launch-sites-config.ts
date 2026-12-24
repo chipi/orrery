@@ -20,8 +20,9 @@
 import type { SurfaceSceneConfig } from '$lib/surface-scene/types';
 import { getEarthObjects } from '$lib/data';
 import * as m from '$lib/paraglide/messages';
+import { MOON_ORBIT_RADIUS_KM, R_EARTH_KM } from '$lib/physics/util/constants';
 
-const MOON_DISTANCE_KM = 384400;
+const MOON_DISTANCE_KM = MOON_ORBIT_RADIUS_KM;
 
 export function makeEarthLaunchSitesConfig(textureBaseUrl: string): SurfaceSceneConfig {
   return {
@@ -31,7 +32,7 @@ export function makeEarthLaunchSitesConfig(textureBaseUrl: string): SurfaceScene
     // Real Earth radius — feeds altitude HUD km/unit ratio + atmosphere
     // shell sizing (100 km Kármán-line altitude → ~0.47 scene units at
     // a planet radius of 30 world units inside SurfaceScene).
-    radiusKm: 6371,
+    radiusKm: R_EARTH_KM,
     // Thin Rayleigh-blue atmosphere shell. Color and opacities bumped
     // for the unified /earth route (#303): at the consolidated camR=85
     // framing the prior 0.06/0.45 opacities were nearly imperceptible

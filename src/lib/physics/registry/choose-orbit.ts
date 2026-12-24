@@ -5,13 +5,11 @@ import { EQUATORIAL_RADIUS_KM, REFERENCE_CASES } from '../reference-cases';
 import { logSpace } from '../util/log-space';
 import { circularVelocityKms, orbitalPeriodS } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
-import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
+import { MU_EARTH_KM3_S2, R_EARTH_KM, R_EARTH_EQ_KM } from '../util/constants';
 import { ORBIT_BODY_IDS, SIDEREAL_DAY_MIN } from './shared';
 
 /** Earth's second zonal harmonic (oblateness) and its reference equatorial radius (km). */
 const J2_EARTH = 0.00108263;
-
-const R_EARTH_EQ_KM = 6378.137;
 
 /** Node-precession target for a sun-synchronous orbit: 360° per tropical year (rad/s). */
 const SOLAR_NODE_RATE_RAD_S = (2 * Math.PI) / (365.2422 * 86400);

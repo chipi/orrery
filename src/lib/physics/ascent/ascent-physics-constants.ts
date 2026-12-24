@@ -15,14 +15,8 @@
  *   - Sea-level pressure/density + scale height: US Standard Atmosphere 1976
  */
 
-/** Standard gravity (m·s⁻²) — the g₀ in Isp·g₀, NOT local gravity. */
-export const G0 = 9.80665;
-
-/** Earth gravitational parameter (m³·s⁻²) — EGM96. */
-export const MU_EARTH_M3_S2 = 3.986004418e14;
-
-/** Earth mean radius (m) — IUGG volumetric mean. */
-export const R_EARTH_M = 6_371_000;
+/** Standard gravity (m·s⁻²), Earth μ (m³·s⁻²) and mean radius (m): the kernel's one definition. */
+export { G0, MU_EARTH_M3_S2, R_EARTH_M } from '../util/constants';
 
 /** Sea-level atmospheric pressure (Pa) — US Std Atmosphere 1976. */
 export const SEA_LEVEL_PRESSURE_PA = 101_325;

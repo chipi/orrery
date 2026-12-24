@@ -8,8 +8,7 @@
  * heliocentric path keeps using `classifyConic`.
  */
 
-/** Standard gravitational parameter for Earth (μ⊕), km³/s². */
-const MU_EARTH_KM3_S2 = 398_600.4418;
+import { MU_EARTH_KM3_S2 } from '$lib/physics/util/constants';
 
 export type ConicShape = 'circle' | 'ellipse' | 'parabola' | 'hyperbola';
 

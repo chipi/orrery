@@ -22,6 +22,7 @@
 import type { DescentBody } from './descent-physics';
 import { MOONS } from '../transfer/moon-transfer.constants';
 import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from '../transfer/planet-constants';
+import { MU_EARTH_M3_S2, MU_MOON_KM3_S2, R_EARTH_M } from '../util/constants';
 
 /** The airless bodies a /plan landing reaches (RFC-044 step 6d): their gravity and size from the
  *  kernel's own tables (the moons' and NAIF's), not a second copy. */
@@ -52,19 +53,19 @@ const PLAN_AIRLESS_R = planAirless(
     1000,
 );
 
-/** Standard gravity (m·s⁻²) — the g₀ in Isp·g₀, and the unit for felt-g decel. */
-export const G0 = 9.80665;
+/** Standard gravity (m·s⁻²) — the g₀ in Isp·g₀, and the unit for felt-g decel. The kernel's one definition. */
+export { G0 } from '../util/constants';
 
 /** Newtons per kilonewton — profiles quote retro thrust in kN. */
 export const N_PER_KN = 1_000;
 
 /** Body gravitational parameter μ = GM (m³·s⁻²). */
 export const MU_BODY_M3_S2: Record<DescentBody, number> = {
-  moon: 4.9048695e12,
+  moon: MU_MOON_KM3_S2 * 1e9,
   mars: 4.2828374e13,
   venus: 3.24858592e14,
   titan: 8.978e12,
-  earth: 3.986004418e14,
+  earth: MU_EARTH_M3_S2,
   jupiter: 1.26686534e17,
   mercury: 2.2032e13,
   comet_67p: 6.662e2, // 67P/Churyumov–Gerasimenko, M≈9.98e12 kg
@@ -81,7 +82,7 @@ export const R_BODY_M: Record<DescentBody, number> = {
   mars: 3_389_500,
   venus: 6_051_800,
   titan: 2_574_700,
-  earth: 6_371_000,
+  earth: R_EARTH_M,
   jupiter: 69_911_000, // 1-bar volumetric radius (the "datum"; probe descends below)
   mercury: 2_439_700,
   comet_67p: 1_720, // mean radius of the bilobed nucleus

@@ -12,6 +12,7 @@ import {
 } from './mission-dv';
 import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
 import { MOONS } from './moon-transfer.constants';
+import { MU_MOON_KM3_S2 } from '../util/constants';
 import { loadHorizonsOrbitsFromDisk } from '../ephemeris/horizons-orbits-disk';
 
 beforeAll(() => loadHorizonsOrbitsFromDisk());
@@ -82,7 +83,7 @@ describe('what a mission burns (RFC-044)', () => {
     expect(land.burns.map((b) => b.kind)).toEqual(['departure', 'lunar-insertion', 'descent']);
     expect(land.burns[2].dv).toBeGreaterThan(1.6);
     expect(land.burns[2].dv).toBeLessThan(1.8);
-    expect(descentFromCircular(4902.8, 1837, 1737)).toBeCloseTo(land.burns[2].dv, 9);
+    expect(descentFromCircular(MU_MOON_KM3_S2, 1837, 1737)).toBeCloseTo(land.burns[2].dv, 9);
   });
 
   it('/plan’s capture ellipse: periapsis 1.1 radii, apoapsis a third of the sphere of influence', () => {

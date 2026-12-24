@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
 import {
   A_MOON_KM,
-  R_EARTH_KM,
   R_MOON_KM,
   T_MOON_DAYS,
   moonEciPos,
@@ -18,6 +17,7 @@ import {
   type CislunarProfile,
   type Vec3Km,
 } from './cislunar-geometry';
+import { R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 
 describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
   describe('moonEciPos (RFC-046: the real Moon, JPL Horizons, in the scene axes)', () => {
@@ -54,16 +54,16 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
   });
 
   describe('parkingOrbit', () => {
-    it('places every point at R_EARTH_KM + altitude', () => {
+    it('places every point at R_EARTH_EQ_KM + altitude', () => {
       const pts = parkingOrbit(185, 28.5, 1.5, 96);
       for (const p of pts) {
-        expect(Math.hypot(p.x, p.y, p.z)).toBeCloseTo(R_EARTH_KM + 185, 6);
+        expect(Math.hypot(p.x, p.y, p.z)).toBeCloseTo(R_EARTH_EQ_KM + 185, 6);
       }
     });
 
     it('starts at the orbit equatorial line (z=0, y=0) at nu=0', () => {
       const pts = parkingOrbit(185, 28.5, 1.5, 96);
-      expect(pts[0].x).toBeCloseTo(R_EARTH_KM + 185, 6);
+      expect(pts[0].x).toBeCloseTo(R_EARTH_EQ_KM + 185, 6);
       expect(pts[0].y).toBeCloseTo(0, 9);
       expect(pts[0].z).toBeCloseTo(0, 9);
     });
@@ -74,7 +74,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
       const eqYMax = Math.max(...equatorial.map((p) => Math.abs(p.y)));
       const polYMax = Math.max(...polar.map((p) => Math.abs(p.y)));
       expect(eqYMax).toBeCloseTo(0, 6);
-      expect(polYMax).toBeGreaterThan(R_EARTH_KM);
+      expect(polYMax).toBeGreaterThan(R_EARTH_EQ_KM);
     });
 
     it('produces steps+1 points', () => {
@@ -83,7 +83,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
   });
 
   describe('translunarCoast', () => {
-    const parkingExit = { x: R_EARTH_KM + 185, y: 0, z: 0 };
+    const parkingExit = { x: R_EARTH_EQ_KM + 185, y: 0, z: 0 };
     const moonAtArrival = { x: A_MOON_KM, y: 0, z: 0 };
 
     it('pins endpoint 0 to parkingExit exactly', () => {
@@ -120,7 +120,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
       const apogeeR = A_MOON_KM + R_MOON_KM + 110;
       for (const p of pts) {
         const r = Math.hypot(p.x, p.y, p.z);
-        expect(r).toBeGreaterThan(R_EARTH_KM * 0.99);
+        expect(r).toBeGreaterThan(R_EARTH_EQ_KM * 0.99);
         expect(r).toBeLessThan(apogeeR * 1.01);
       }
     });
@@ -129,7 +129,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
   describe('transEarthCoast', () => {
     it('pins both endpoints', () => {
       const start = { x: A_MOON_KM + R_MOON_KM + 110, y: 0, z: 0 };
-      const end = { x: -(R_EARTH_KM + 120), y: 0, z: 0 };
+      const end = { x: -(R_EARTH_EQ_KM + 120), y: 0, z: 0 };
       const pts = transEarthCoast(start, end, 64);
       expect(pts[0]).toEqual(start);
       expect(pts[pts.length - 1]).toEqual(end);
@@ -249,11 +249,11 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
 
     it('Tier 2 waypoints override parametric path when present', () => {
       const wp: Array<[number, number, number, number]> = [
-        [0, R_EARTH_KM + 185, 0, 0],
+        [0, R_EARTH_EQ_KM + 185, 0, 0],
         [2, 200000, 50000, 0],
         [4, A_MOON_KM, 0, 0],
         [6, 200000, -50000, 0],
-        [8, -(R_EARTH_KM + 120), 0, 0],
+        [8, -(R_EARTH_EQ_KM + 120), 0, 0],
       ];
       const profile: CislunarProfile = {
         source_tier: 'tier_1_5_hybrid',
@@ -271,7 +271,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
 
     it('hybrid waypoints carry their times to the renderer only when marked flown', () => {
       const wp: Array<[number, number, number, number]> = [
-        [0, R_EARTH_KM + 185, 0, 0],
+        [0, R_EARTH_EQ_KM + 185, 0, 0],
         [0.5, 100000, 30000, 0],
         [2, 250000, 50000, 0],
         [3, A_MOON_KM - 20000, 10000, 0],
@@ -296,7 +296,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
       const wp: Array<[number, number, number, number]> = [];
       for (let i = 0; i <= 6; i++) {
         const m = schematicMoon(4);
-        wp.push(i < 3 ? [i, R_EARTH_KM + 185 + i * 100000, 0, 0] : [i, m.x, m.y, m.z]);
+        wp.push(i < 3 ? [i, R_EARTH_EQ_KM + 185 + i * 100000, 0, 0] : [i, m.x, m.y, m.z]);
       }
       const dep = 9137.5;
       const traj = buildCislunarTrajectory(
@@ -312,11 +312,11 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
 
     it('cuts a tail that jumps back to the Moon after splashdown', () => {
       const wp: Array<[number, number, number, number]> = [
-        [0, R_EARTH_KM + 185, 0, 0],
+        [0, R_EARTH_EQ_KM + 185, 0, 0],
         [2, 200000, 0, 50000],
         [4, A_MOON_KM, 0, 0],
         [6, 200000, 0, -50000],
-        [8, R_EARTH_KM + 120, 0, 0],
+        [8, R_EARTH_EQ_KM + 120, 0, 0],
         [8.1, A_MOON_KM, 0, 0],
       ];
       const traj = buildCislunarTrajectory(

@@ -41,6 +41,7 @@
     type MoonObserverView,
     type MoonPhaseName,
   } from '$lib/physics/ephemeris/moon-observer';
+  import { R_MOON_KM } from '$lib/physics/util/constants';
 
   // #48 — "view from my location": resolve the observer (getObserverLocation:
   // GPS → timezone → default, shared with AR + /earth), compute tonight's Moon
@@ -103,7 +104,7 @@
     textureUrl: `${base}/textures/2k_moon.jpg`,
     textureUrl4k: `${base}/textures/4k_moon.jpg`,
     // Real Moon radius — feeds altitude HUD km/unit ratio.
-    radiusKm: 1737.4,
+    radiusKm: R_MOON_KM,
     // Moon's near-side tidal-lock indicator (Mars rotates freely; no
     // analog). Science Lens 'tidal-lock' layer toggles visibility.
     tidalLockOverlay: { color: 0x4ecdc4, opacity: 0.18 }, // a3-keep: tidal-lock hemisphere overlay (science), palette review at the end

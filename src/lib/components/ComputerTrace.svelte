@@ -13,6 +13,7 @@
   import * as m from '$lib/paraglide/messages.js';
   import type { DescentState } from '$lib/physics/descent/descent-physics';
   import type { AscentState } from '$lib/physics/ascent/ascent-physics';
+  import { G0 } from '$lib/physics/util/constants';
   import { ascentComputer, descentComputer } from '$lib/fly/flight-computers';
   import type { FlightComputerId } from '$lib/fly/flight-computers';
   import { FLIGHT_COMPUTER_SHORT } from '$lib/fly/flight-computer-text';
@@ -30,7 +31,6 @@
   const W = 200;
   const ROW1_H = 30;
   const ROW2_H = 20;
-  const G0 = 9.80665;
   const PALETTE = ['#7fb0ff', '#ffcf8a', '#c8a2ff', '#8fd3c1', '#ff9f7a', '#e6e98a'];
 
   type Sample = { t: number; id: FlightComputerId; row1: number; row2: number };

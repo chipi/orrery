@@ -35,8 +35,7 @@ import { SeparationBurst } from './separation-burst';
 import { buildPad, type PadBuild } from './launch-pads';
 import { genericPadSpec, type PadSpec } from '$lib/launches/pad-family';
 import { TEXTURE_2D } from './texture-canvas';
-
-const R_EARTH_KM = 6371;
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 
 interface Palette {
   horizon: number;

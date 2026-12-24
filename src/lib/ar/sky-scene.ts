@@ -49,6 +49,7 @@ import {
 import { arrowScreenAngle, arrowEdgePlacement, spreadByAngle } from './find-arrow-layout';
 import { constellationName } from '../universe/iau-constellations';
 import { dataLoadFailed } from '$lib/data/core';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 // How far (metres) to place the markers. Far enough to read as sky; re-anchored
 // to the camera each frame so walking doesn't shift the angular direction.
@@ -122,7 +123,7 @@ const BODY_RADIUS_KM: Record<SkyBody, number> = {
   uranus: 25362,
   neptune: 24622,
 };
-const AU_KM = 149597870.7;
+const AU_KM = AU_TO_KM;
 
 // Typical apparent magnitude — drives the per-body aura (brightness channel).
 const BODY_MAGNITUDE: Record<SkyBody, number> = {

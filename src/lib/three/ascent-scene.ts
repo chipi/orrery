@@ -56,8 +56,7 @@ import {
 } from '$lib/three/launch-ground';
 import type { FlightPhaseScene, ForceKey } from '$lib/three/flight-phase-scene';
 import { loadBitmapTexture } from '$lib/three/bitmap-texture';
-
-const R_EARTH_KM = 6371;
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 
 export interface AscentSceneOptions {
   aspect: number;

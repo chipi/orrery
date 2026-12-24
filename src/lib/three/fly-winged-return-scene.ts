@@ -34,10 +34,11 @@ import {
   X37B_MAIN_STN,
 } from './showcase/orbiter-stance';
 import { sunAt } from '$lib/orbital/launch-sun';
+import { R_EARTH_M } from '$lib/physics/util/constants';
 
 const FT = 0.3048;
 const NMI = 1852;
-const EARTH_R_M = 6_371_000;
+const EARTH_R_M = R_EARTH_M;
 const EARTH_SCALE = 1 / 1000;
 const DEG = Math.PI / 180;
 

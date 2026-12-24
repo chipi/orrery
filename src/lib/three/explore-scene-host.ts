@@ -110,6 +110,7 @@ import type { resolveQualitySync } from '$lib/quality/quality-tier';
 import type { createRouteLifecycle } from '$lib/three/route-lifecycle';
 import { createTwoFingerTracker, panWorldPerPx } from '$lib/three/touch-gestures';
 import type { ExploreSmallBody, createExploreSolarScene } from '$lib/three/explore-solar-scene';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 const SMALL_BODY_NAME_2D: Record<string, () => string> = {
   pluto: m.plan_destination_pluto,
@@ -4629,7 +4630,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
                 // for r — circular). Length log-scaled to fit the 1/r²
                 // dynamic range across Mercury → Pluto.
                 const aAU = Math.pow(planet.period, 2 / 3);
-                const aG = gravityAccel(BODY_MASS_KG.sun, aAU * 149_597_870.7);
+                const aG = gravityAccel(BODY_MASS_KG.sun, aAU * AU_TO_KM);
                 const wideLen = logScaleLength(aG, 6, 26, 1e-7, 1e-2);
                 const len = closeLen + (wideLen - closeLen) * tWide;
                 const base = closeBase * (1 - tWide);
@@ -4646,7 +4647,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
                 // orbit, gravity provides exactly the centripetal
                 // acceleration (F = ma). Y-offset prevents overlap.
                 const aAU = Math.pow(planet.period, 2 / 3);
-                const aG = gravityAccel(BODY_MASS_KG.sun, aAU * 149_597_870.7);
+                const aG = gravityAccel(BODY_MASS_KG.sun, aAU * AU_TO_KM);
                 const wideLen = logScaleLength(aG, 5, 22, 1e-7, 1e-2);
                 const len = closeLen + (wideLen - closeLen) * tWide;
                 const base = closeBase * (1 - tWide);

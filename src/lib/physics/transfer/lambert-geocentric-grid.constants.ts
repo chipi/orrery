@@ -20,13 +20,12 @@ export { AU_TO_KM };
 export const MU_EARTH = MU_EARTH_KM3_S2;
 export const MU_MOON = MU_MOON_KM3_S2;
 
-/** LEO parking-orbit radius, km (≈ 200 km altitude above R⊕ 6378 km). */
-export const R_LEO = 6578;
+// The LEO parking orbit (R_LEO, V_LEO_CIRC) is defined with the launch sites, a module with no Moon
+// in it, so the data loaders that import the sites do not pull the Moon into every route.
+export { R_LEO, V_LEO_CIRC } from './moon-launch-sites';
 /** Low-lunar-orbit radius, km (≈ 100 km altitude above R☾ 1737 km). */
 export const R_LLO = 1837;
 
-/** Circular speed in the LEO parking orbit, km/s (≈ 7.784). */
-export const V_LEO_CIRC = Math.sqrt(MU_EARTH / R_LEO);
 /** Circular speed in the low-lunar orbit, km/s (≈ 1.634). */
 export const V_LLO_CIRC = Math.sqrt(MU_MOON / R_LLO);
 

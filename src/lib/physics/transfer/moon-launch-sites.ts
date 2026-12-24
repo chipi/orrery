@@ -5,7 +5,13 @@
  * sin(azimuth) · cos(latitude), the lowest due east (i = latitude).
  */
 
-import { V_LEO_CIRC } from './lambert-geocentric-grid.constants';
+import { MU_EARTH_KM3_S2 } from '../util/constants';
+import type { MoonSiteId } from './moon-site-ids';
+
+/** LEO parking-orbit radius, km (≈ 200 km altitude above R⊕ 6378 km). */
+export const R_LEO = 6578;
+/** Circular speed in the LEO parking orbit, km/s (≈ 7.784). */
+export const V_LEO_CIRC = Math.sqrt(MU_EARTH_KM3_S2 / R_LEO);
 
 export interface MoonLaunchSite {
   id: MoonSiteId;
@@ -25,21 +31,9 @@ export interface MoonLaunchSite {
   secondary?: boolean;
 }
 
-export const MOON_SITE_IDS = [
-  'kennedy',
-  'baikonur',
-  'vostochny',
-  'sriharikota',
-  'wenchang',
-  'tanegashima',
-] as const;
-export type MoonSiteId = (typeof MOON_SITE_IDS)[number];
-export const DEFAULT_MOON_SITE: MoonSiteId = 'kennedy';
-
-/** A site from a URL or tool parameter; anything else is the default. */
-export function parseMoonSite(v: unknown): MoonSiteId {
-  return (MOON_SITE_IDS as readonly unknown[]).includes(v) ? (v as MoonSiteId) : DEFAULT_MOON_SITE;
-}
+// The ids, the default and the parser live in a module of their own, so the data loaders that name
+// a site (data/plan.ts) do not pull the sites' physics into every route.
+export { DEFAULT_MOON_SITE, MOON_SITE_IDS, parseMoonSite, type MoonSiteId } from './moon-site-ids';
 
 /** The missions each site flew to the Moon (names, never translated): its option's last part. */
 export const MOON_SITE_MISSIONS: Record<MoonSiteId, string> = {

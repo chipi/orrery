@@ -30,8 +30,8 @@ const GENERAL_PRECESSION_ARCSEC_PER_CENTURY = 5028.796;
  * rotating it about the ecliptic pole (+z) through the accumulated general
  * precession in longitude (M1). At 2026 this is ≈0.36°, growing ≈0.014°/yr —
  * small, but the dominant frame error once obliquity + sidereal time are already
- * of-date. Bodies whose source model is ALREADY ecliptic-of-date (the Schlyter
- * Moon, `geocentricMoon`, which applies it itself) must NOT be passed through this again.
+ * of-date. Bodies already given in the ecliptic of date (the Moon from `geocentricMoon`, which
+ * precesses the Horizons Moon itself) must NOT be passed through this again.
  */
 export function precessEclipticJ2000ToDate(vec: Vec3, jd: number): Vec3 {
   const theta =

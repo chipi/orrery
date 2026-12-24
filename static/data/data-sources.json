@@ -99,6 +99,37 @@
       ]
     },
     {
+      "id": "moon-launch-site-limits",
+      "name": "Launch-site azimuths and parking-orbit planes (the Moon chart)",
+      "catalog": "NASA MSFC, Apollo 10 (AS-505) Saturn V Technical Information Summary (1970); ILS, Proton Launch System Mission Planner's Guide, Rev. 7 (2009), §2; ISRO, LVM3-M4 / Chandrayaan-3 mission brochure (2023); JAXA, H-IIA F17 launch plan (2010) and XRISM media kit (2023); RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023); Orbital Radar, Wenchang spaceport",
+      "category": "planetary-model",
+      "description": "The orbit planes each launch site can reach. They set the Δv that /plan's Earth → Moon porkchop shows for a launch from that site: Kennedy's flight azimuths of 72° to 108° (NASA, Apollo 10), Baikonur's standard Proton inclinations of 51.5°, 64.8° and 72.6° (ILS), Sriharikota's 21.3° (ISRO, Chandrayaan-3), Tanegashima's 30.0° and 31° (JAXA). Vostochny's 51.7° (Luna 25) and Wenchang's azimuths of 36° to 124° come from secondary sources, and /plan marks them as such. The latitudes and longitudes are the launch-site catalogue's.",
+      "source_url": "https://ntrs.nasa.gov/citations/19700015780",
+      "license_short": "Facts-only",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Only the published azimuths and inclinations are used; the documents themselves are not reproduced.",
+      "used_on": [
+        "plan",
+        "fly",
+        "lab"
+      ]
+    },
+    {
+      "id": "apollo11-flight-figures",
+      "name": "NASA · Apollo 11 flight figures",
+      "catalog": "NASA MSC Internal Note 70-FM-20, \"The Apollo 11 Adventure\" (1970); NASA SP-4029, Apollo by the Numbers: Apollo 11 timeline (Orloff 2000)",
+      "category": "planetary-model",
+      "description": "Apollo 11's flown burns and times: its trans-lunar injection (10,441 ft/s) and first lunar-orbit insertion (2,918 ft/s), and the mission clock of each. /plan's References tab sets them beside the Moon chart's cell from Kennedy at Apollo 11's own dates, and the Physics Lab's cislunar card marks them.",
+      "source_url": "https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA mission documents are US-Government public domain; only the published numbers are used.",
+      "used_on": [
+        "plan",
+        "lab"
+      ]
+    },
+    {
       "id": "magellan-loop-transfer",
       "name": "NASA PDS and JPL DESCANSO · Magellan's loop transfer",
       "catalog": "NASA Planetary Data System, Magellan mission catalog (MGN-V-RSS-1-BSR-V1); Imbriale (ed.), Spaceborne Antennas for Planetary Exploration, JPL DESCANSO series 8 (2006), §5.1",

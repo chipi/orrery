@@ -568,7 +568,7 @@ The 2026-05-10 deep-review surfaced two gaps that were originally documented as 
 Closes RFC-043 / ADR-108 (#672). The slice entries above that name the Lambert worker or `src/lib/lambert.ts` record what shipped then; ADR-108 supersedes them.
 
 - One solver and one propagator in the kernel (`src/lib/physics/transfer/lambert.ts`): `lambert` (Izzo 2015, 3D, single revolution) and `propagateConic`. The Lambert worker, `scripts/lib/conic-leg.ts` and the older solvers (`solveLambert`, `solveLambertPrograde`, `lambertTOF`, `lambertEndVelocities`, `lambertLeg`, `lambertLeg3`, `bodyHelioVelXY`, `computeDv`, `AMAX_GEO`) are deleted.
-- 22 baked grids (12 heliocentric bodies, Earth→Moon, 9 moon trips) in 3D with unclamped Δv, `null` for no transfer, and `model` / `solver` fields. Earth→Moon stays ecliptic-plane (#682); a moon trip's second leg keeps its best-case arrival (#681); multi-revolution is #680.
+- 22 baked grids (12 heliocentric bodies, Earth→Moon, 9 moon trips) in 3D with unclamped Δv, `null` for no transfer, and `model` / `solver` fields. the Earth→Moon grids are 3D from a launch site (ADR-111); a moon trip's second leg keeps its best-case arrival (#681); multi-revolution is #680.
 - Acceptance against published numbers (`porkchop-acceptance.test.ts`): NASA Glenn handbook 28 rows (largest 0.13 %), JPL 31 rows (largest 1.02 %), four flown Mars missions within 5 %.
 - `/plan`: References tab, Δv / C3 switch, exact dates, dashed 180° Type I / II line, no-transfer hatch, credit line. Lab porkchop card shows NASA's optima and a link to /plan; MCP's `FormulaResult.references` is additive.
 

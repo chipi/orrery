@@ -4,6 +4,7 @@ The `/lab` Physics Lab UI (`routes/lab`, `routes/lab/callback`, `routes/dev/lab-
 
 - **State owner** — `lab-state.svelte.ts`: the one `$state` cell list Notebook and Canvas both render, so switching views cannot lose an edit.
 - **Notebook** — `Notebook.svelte` (owns one goal's cells) + `Card.svelte` (presentational, never computes wiring) + `notebook.ts` (pure recompute engine; wires are earlier-cell indices).
+- **The Moon on demand** — `moon-on-demand.svelte.ts` `moonOnDemand()`: a card whose compute meets a date with no Moon decade loaded asks for it (`request`), the decade loads through `$lib/data/moon` `ensureMoon`, `version` moves and Notebook, Canvas and the Ask view compute again (RFC-046, ADR-111). The Moon is the one JPL Horizons table; there is no fallback.
 - **Canvas** — `Canvas.svelte` (free-form wiring), `graph.ts` (topo-sort, then delegates to `notebook.ts`), `promote.ts` (subgraph to linear Notebook).
 - **Serialization** — `codec.ts`: one codec for `?nb=1.<base64url>`, localStorage and `.orrlab.json`; `decode` clamps untrusted input.
 - **Figures** — `FigureRenderer.svelte` (`hideAssumptions`: the Card row and the Ask rows already print the assumptions, so converted figures drop their footer copy there) dispatches a `FigureSpec` by `kind` to the `*Canvas.svelte` heroes; `hero-canvas.ts` is their shared chrome (`mountScene`, the glow, the reduced-motion check), `figure-style.ts` the fidelity-register styling.

@@ -9,7 +9,7 @@ Its list, with the evidence behind each item: [0.9.14 OPEN.md](../2026-12-14-0.9
   Its follow-ups: the per-destination colour scale and the axes that hold the optimum
   (`13b3fccecfe`, Pluto's 180° line `c3bdb0db443`) and #681, the moon leg in 3D (`4964ea75ba4`),
   are done. #680 (multi-rev) is done: built in RFC-045 steps 1–5 and closed 2026-12-23 by ADR-110.
-  #682 (Earth→Moon in 3D) is next, its own design round (operator, 2026-12-20).
+  #682 (Earth→Moon in 3D) is done: built in RFC-046 steps 1–6 and closed 2026-12-24 by ADR-111.
 - The audio episodes' porkchop errors (#672 copy sweep): not doing (operator, 2026-12-20).
 - Fixed on the branch (also on prod): after `/plan?dest=saturn`, choosing Mars in the select
   snapped back to Saturn.
@@ -107,6 +107,29 @@ Mobile: mobile-e2e's size gate was red from the checkpoint fb0fe2dc299 (91.4 MB 
 time) and at 52615dd4662 (94.7 MB). Fixed 2026-12-23 (operator: "Stream loops + 92 MB"): the 16 loop
 grids stream on the device, the budget is 92 MB for RFC-044's per-type grids. Watch the headroom.
 
+## RFC-046 (#682, one Moon and the Earth→Moon chart in 3D): done, with open items
+
+Closed 2026-12-24 by ADR-111 (steps 1–6). The one JPL Horizons Moon, 1900–2100; the chart from six
+launch sites (six baked grids, five streamed on mobile); /plan's LAUNCH SITE and `site=`; /fly flies a
+/plan Moon flight in the real planes from its site's window, Earth on its true axis; the Lab card and
+MCP take `site`. Decisions: [682-design-decisions.md](682-design-decisions.md).
+
+Open, from the ADR's "What was not done":
+
+- Decision 6's flown references: only Apollo 11 from Kennedy (TLI and LOI-1) is compared. Not done:
+  Apollo 8 and 10, 12–17 (NASA mission reports), Artemis I, Chang'e 5 and the Luna missions where
+  sourced. The other five sites' charts show no flown row. Chandrayaan-3 and SLIM are listed, not
+  compared, as decided.
+- Vostochny (R50) and Wenchang (R51): their site limits are from secondary sources, marked "2nd-hand"
+  in the UI. They want primary sources.
+- The Lab's cislunar card costs its minimum-energy transfer on day 0 of the grids (2026-01-01,
+  `geoTransferDv(0, …)` in `registry/transfer.ts`) whatever the date input says; the date moves only
+  the free returns. Known since before RFC-046; not fixed.
+- Not checked by eye: the craft over the pad at liftoff on /fly (the window test pins it within 5 km).
+- Stale comments in code, found while closing the docs: `moon-observer.ts` (lines 15, 63) and
+  `horizontal.ts` (line 33) still say "Schlyter" for the Moon; `cislunar-geometry.ts` (line 176) says
+  "a circular Moon" for the stored-path frame (that one is still true of the data frame).
+
 ## Waiting on the operator
 
 - Done 2026-12-20: `LAUNCHES_BOT_TOKEN` renewed by the operator (secret dated
@@ -135,6 +158,8 @@ grids stream on the device, the budget is 92 MB for RFC-044's per-type grids. Wa
 - validate-data warns "1 science section(s) changed since last review: skip-entry" (a warning, not a
   failure). The section last changed in 0.9.13 (`d37b6ef54fc`), the same on `main`: its review stamp
   is stale; re-review and `npm run stamp-science-review -- skip-entry`.
+- `plan-to-fly.spec.ts` "the Moon plan flight's craft-led coast keeps the craft glyph small": failed
+  once in the desktop e2e of RFC-046 step 2 and passed on retry (`897a7038b12`). Cause unknown.
 - explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
 - `fly-launch.spec.ts:105` (a phone scrubbed back into the launch, mobile 6-of-6 on
   `e0ec101692d`, passed on retry): the MISSION tap hit Apollo 11's descent scene, open over the

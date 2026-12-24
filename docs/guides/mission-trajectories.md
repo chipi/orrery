@@ -162,6 +162,9 @@ Moon distance at that time). The renderer gives a published path no "swing-by ho
 heuristic is for analytic paths that park the craft): passes inside the Moon's sphere of
 influence become Moon-relative `lunar_flyby` phases. `--dry-run` prints the closest approaches
 and the farthest distance to check against the agency's figures before writing.
+The stored paths stay in that schematic frame; /fly lays each sample back on the real Moon's rotating
+frame at the mission's real dates when it draws (`waypointOnRealMoon`, ADR-111), so the same shape
+appears with the real Moon's direction, tilt and distance.
 
 **NASA Mission Report tables** (Apollo, tracked as **[GH #262](https://github.com/chipi/orrery/issues/262)**) are not built. That path will:
 

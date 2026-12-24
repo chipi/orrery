@@ -12,8 +12,8 @@
  *   - DISK ORIENTATION — from a given latitude the Moon appears rotated (the
  *     "upside-down from the tropics" effect): bright-limb angle minus the
  *     parallactic angle (location + time).
- * Accuracy tracks the underlying Schlyter Moon model (~1–2′), which is far finer
- * than this view needs.
+ * Accuracy tracks the underlying Moon, JPL Horizons' (RFC-046; within 0.3 km), far finer than
+ * this view needs.
  */
 import { julianDay, centuriesSinceJ2000, gmstRad, DEG } from './time';
 import { geocentricMoon } from './moon';
@@ -60,7 +60,7 @@ export interface MoonLibration {
 
 /** Illumination + phase of the Moon at `date`. */
 /**
- * The Sun in the Moon model's frame. The Moon (Schlyter) is ecliptic of date and the Sun comes
+ * The Sun in the Moon's frame. The Moon (`geocentricMoon`) is ecliptic of date and the Sun comes
  * from J2000 elements: mixed, the Moon led by the precession since 2000 (0.38° in 2027), and
  * every full and new Moon came out about 43 minutes early against the USNO almanac.
  */

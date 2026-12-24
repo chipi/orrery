@@ -231,10 +231,11 @@ precision, builds stable ids.
 **What** — ADR-016/026/028/108. Pre-computes the porkchop grids for 22 destinations: 12 heliocentric
 bodies (Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres, Vesta, Psyche, Bennu),
 Earth→Moon and 9 moon trips (Phobos, Deimos, Io, Europa, Ganymede, Callisto, Titan, Enceladus,
-Triton) → `static/data/porkchop/earth-to-<id>.json`, 112 × 100 cells over 1,460 departure days from
+Triton) → `static/data/porkchop/earth-to-<id>.json` (Earth→Moon also from five more launch sites,
+`earth-to-moon-<site>.json`, ADR-111), 112 × 100 cells over 1,460 departure days from
 2026-01-01. `/plan` downloads them and computes no grid in the browser. Cells are the unclamped Δv
 from the kernel's `lambert` (Izzo, 3D), `null` where no transfer exists; each file carries `model`
-(`'3d'` or `'ecliptic-plane'`; Earth→Moon is still the latter, #682) and `solver: 'izzo'`, and
+(`'3d'`) and `solver: 'izzo'`, and
 validates against `static/data/schemas/porkchop.schema.json`.
 **When** — **Build prereq** (auto-chained into `npm run build`).
 **Gotchas** — Idempotent — the kernel's Lambert solver is deterministic and output is rounded before

@@ -9,6 +9,7 @@
 import type { Vec3 } from '../ephemeris/planets';
 import { propagateConic } from './lambert';
 import { captureBurn } from './capture';
+import { visViva } from '../mechanics/orbits';
 
 export type ArrivalKind = 'capture' | 'flyby' | 'entry' | 'meet' | 'rendezvous' | 'spiral';
 
@@ -105,7 +106,7 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
   if (kind === 'capture') {
     const ra = input.ra!;
     const sma = (rp + ra) / 2;
-    const vPeriOut = Math.sqrt(mu * (2 / rp - 1 / sma));
+    const vPeriOut = visViva(rp, sma, mu);
     const orbit = propagateConic({ x: rp, y: 0, z: 0 }, { x: 0, y: vPeriOut, z: 0 }, mu);
     const periodS = 2 * Math.PI * Math.sqrt((sma * sma * sma) / mu);
     return {
@@ -123,7 +124,7 @@ export function arrivalPath(input: ArrivalInput): ArrivalPath {
       at: (t) => {
         if (t < 0) return onHyperbola(t);
         const p = point(orbit(t));
-        p.speed = Math.sqrt(mu * (2 / p.r - 1 / sma));
+        p.speed = visViva(p.r, sma, mu);
         return p;
       },
     };

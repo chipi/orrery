@@ -11,6 +11,7 @@
  */
 
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
+import { circularSpeed, visViva } from '$lib/physics/mechanics/orbits';
 import {
   AU_PER_YR_TO_KMS,
   AU_TO_KM,
@@ -48,9 +49,9 @@ export function heliocentricSpeed(rAu: number, aTransferAu: number): number {
     // 5.43 km/s, which IS Neptune's mean orbital speed — coincidentally
     // sensible for any outer-system flyby observer). Beats the NaN UX
     // and preserves the "stylised, not simulator" framing of the HUD.
-    return Math.sqrt(MU_SUN_AU3_YR2 / rAu) * AU_PER_YR_TO_KMS;
+    return circularSpeed(rAu, MU_SUN_AU3_YR2) * AU_PER_YR_TO_KMS;
   }
-  return Math.sqrt(MU_SUN_AU3_YR2 * radicand) * AU_PER_YR_TO_KMS;
+  return visViva(rAu, aTransferAu, MU_SUN_AU3_YR2) * AU_PER_YR_TO_KMS;
 }
 
 // ─── Distance helpers ───────────────────────────────────────────────

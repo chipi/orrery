@@ -4,6 +4,7 @@
  * t = 0 is where the science orbit begins: the spiral in comes before it (drawn like an approach),
  * the orbit after. Loaded with the act.
  */
+import { circularSpeed } from '$lib/physics/mechanics/orbits';
 import type { ArrivalPath, ArrivalPoint } from '$lib/physics/transfer/arrival-path';
 import type { ArrivalSpec } from './arrival-spec';
 
@@ -33,7 +34,7 @@ export function spiralPath(
       z: a[2] + (b[2] - a[2]) * w,
     };
   };
-  const vCirc = Math.sqrt(mu / scienceRadiusKm);
+  const vCirc = circularSpeed(scienceRadiusKm, mu);
   return {
     kind: 'spiral',
     mu,

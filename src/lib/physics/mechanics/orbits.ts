@@ -7,17 +7,28 @@
  * Pure; µ is passed IN (km³/s²) so the same functions serve any primary (Earth,
  * Moon, …) — matching how `mechanics/kinematics` takes `g` rather than assuming Earth.
  *
- * `visVivaKms` here is the ONE canonical vis-viva for the kernel (µ passed in, any
- * primary). The old AU/yr-locked `transfer/orbital.visViva` was test-only dead code and
- * has been removed (M2 MINOR-1); its NASA/Curtis reference checks moved onto this fn in
- * `transfer/orbital.test.ts`. The /fly trajectory sim still carries its OWN inline vis-viva
- * in `transfer/mission-arc.ts` (AU³/yr² · AUPYR_TO_KMS) — folding THAT onto this helper is a
- * separate, deliberate /fly refactor, out of scope here.
+ * `visViva` / `circularSpeed` are the ONE canonical vis-viva and circular speed for the
+ * kernel (µ passed in, any primary). They are unit-agnostic: r, a and µ just have to agree
+ * (km & km³/s² → km/s; m & m³/s² → m/s; AU & AU³/yr² → AU/yr). The `…Kms` forms are the same
+ * functions named for the geocentric km case. The old AU/yr-locked `transfer/orbital.visViva`
+ * was test-only dead code and has been removed (M2 MINOR-1); its NASA/Curtis reference checks
+ * moved onto this fn in `transfer/orbital.test.ts`.
  */
+
+/** Circular orbital speed at radius r: v = √(µ/r), in the units r and µ share. */
+export function circularSpeed(r: number, mu: number): number {
+  return Math.sqrt(mu / r);
+}
+
+/** Vis-viva: speed at radius r on an orbit of semi-major axis a: v = √(µ(2/r − 1/a)), in the
+ *  units r, a and µ share. */
+export function visViva(r: number, a: number, mu: number): number {
+  return Math.sqrt(mu * (2 / r - 1 / a));
+}
 
 /** Circular orbital speed at radius r: v = √(µ/r). */
 export function circularVelocityKms(radiusKm: number, muKm3s2: number): number {
-  return Math.sqrt(muKm3s2 / radiusKm);
+  return circularSpeed(radiusKm, muKm3s2);
 }
 
 /**
@@ -31,7 +42,7 @@ export function escapeVelocityKms(radiusKm: number, muKm3s2: number): number {
 
 /** Vis-viva: speed at radius r on an orbit of semi-major axis a: v = √(µ(2/r − 1/a)). */
 export function visVivaKms(rKm: number, aKm: number, muKm3s2: number): number {
-  return Math.sqrt(muKm3s2 * (2 / rKm - 1 / aKm));
+  return visViva(rKm, aKm, muKm3s2);
 }
 
 /** Orbital period T = 2π√(a³/µ) (seconds). */

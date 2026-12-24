@@ -29,6 +29,7 @@ import {
   SEA_LEVEL_PRESSURE_PA,
 } from './ascent-physics-constants';
 // PEG guidance controller now lives in the kernel SYSTEMS layer (ADR-0037).
+import { visViva } from '../mechanics/orbits';
 import { PEG, pegSolve, pegPitchRad, timeToApoapsisS, type PegState } from '../systems/peg';
 import {
   GUIDANCE,
@@ -149,7 +150,7 @@ export function mecoTargetState(m: MecoTarget): { speed: number; vh: number; vr:
   const ra = R_EARTH_M + m.apogeeAltM;
   const rp = R_EARTH_M + m.perigeeAltM;
   const a = (ra + rp) / 2;
-  const speed = Math.sqrt(MU_EARTH_M3_S2 * (2 / r - 1 / a));
+  const speed = visViva(r, a, MU_EARTH_M3_S2);
   const vh = Math.sqrt(2 * MU_EARTH_M3_S2 * ((ra * rp) / (ra + rp))) / r; // h / r
   const vr = Math.sqrt(Math.max(0, speed * speed - vh * vh));
   return { speed, vh, vr };

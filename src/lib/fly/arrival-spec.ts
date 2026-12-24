@@ -20,6 +20,7 @@ import {
   type ArrivalPlanet,
 } from '$lib/physics/transfer/planet-constants';
 import { arrivalPath, arrivalUAt, type ArrivalInput } from '$lib/physics/transfer/arrival-path';
+import { visViva } from '$lib/physics/mechanics/orbits';
 import * as m from '$lib/paraglide/messages';
 import { destinationLabel } from '$lib/destination-label';
 import type { MissionEvent } from '$types/mission';
@@ -247,7 +248,7 @@ export function poweredDescentStartMs(body: DescentBody): number {
   const R = R_BODY_M[body];
   const rp = R + 30_000;
   const a = (rp + R + 100_000) / 2;
-  return Math.sqrt(mu * (2 / rp - 1 / a));
+  return visViva(rp, a, mu);
 }
 
 /** The airless landing's lander: Chandrayaan-3, the catalog's robotic Moon landing (decision 5). */

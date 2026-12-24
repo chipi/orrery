@@ -1,4 +1,5 @@
 import { eccentricAnomaly } from '$lib/physics/ephemeris/kepler';
+import { visViva } from '$lib/physics/mechanics/orbits';
 /**
  * Geometry shared by the Lab's orbit figures (lab-visuals proposals v2 §3 piece A and D): radii to
  * scale, a magnifier inset with a stated factor, and the logarithmic steps an altitude handle
@@ -126,7 +127,7 @@ export function transferAt(
   const E = eccentricAnomaly(M, e);
   const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
   const rKm = a * (1 - e * Math.cos(E));
-  return { nu, rKm, speedKms: Math.sqrt(muKm3s2 * (2 / rKm - 1 / a)) };
+  return { nu, rKm, speedKms: visViva(rKm, a, muKm3s2) };
 }
 
 /**

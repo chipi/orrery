@@ -16,6 +16,7 @@
 import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.constants';
 import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
 import { lambert, propagateConic } from './lambert';
+import { circularSpeed, visViva } from '../mechanics/orbits';
 import { NO_LOOPS, type LoopFamily } from './loops';
 import { MU_SUN_AU3_YR2, MU_SUN_AU3_D2, AUPYR_TO_KMS, SIM_DAY_EPOCH_MS } from '../util/constants';
 
@@ -110,8 +111,8 @@ export function outboundArc(
   if (arrivalVInfKms != null && arrivalVInfKms > 0) {
     // Compute the Hohmann-baseline V∞ for the destination via vis-viva.
     // µ_Sun = 4π² in AU³/yr²; AU/yr → km/s = 4.7404 (IAU 2012). Both from ../util/constants (D10).
-    const vTransferArrival = Math.sqrt(MU_SUN_AU3_YR2 * (2 / destA - 1 / a)) * AUPYR_TO_KMS;
-    const vDestCircular = Math.sqrt(MU_SUN_AU3_YR2 / destA) * AUPYR_TO_KMS;
+    const vTransferArrival = visViva(destA, a, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
+    const vDestCircular = circularSpeed(destA, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
     const hohmannVInfKms = Math.abs(vTransferArrival - vDestCircular);
     if (hohmannVInfKms > 0.1) {
       const ratio = arrivalVInfKms / hohmannVInfKms;
@@ -235,8 +236,8 @@ export function transferEllipse(
     chord > 1e-15 &&
     Number.isFinite(arrivalVInfKms)
   ) {
-    const vTransferArrival = Math.sqrt(MU_SUN_AU3_YR2 * (2 / r2 - 1 / a)) * AUPYR_TO_KMS;
-    const vDestCircular = Math.sqrt(MU_SUN_AU3_YR2 / r2) * AUPYR_TO_KMS;
+    const vTransferArrival = visViva(r2, a, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
+    const vDestCircular = circularSpeed(r2, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
     const hohmannVInfKms = Math.abs(vTransferArrival - vDestCircular);
     if (hohmannVInfKms > 0.1) {
       const ratio = arrivalVInfKms / hohmannVInfKms;

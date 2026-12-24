@@ -4,11 +4,12 @@
  * (`mission-dv`, which re-exports both); one definition either way.
  */
 import { EQUATORIAL_RADIUS_KM, sphereOfInfluenceKm, type ArrivalPlanet } from './planet-constants';
+import { visViva } from '../mechanics/orbits';
 
 /** Capture at periapsis `rp` from `vInf` into an ellipse of apoapsis `ra` (km, km/s). */
 export function captureBurn(vInf: number, mu: number, rp: number, ra: number): number {
   const a = (rp + ra) / 2;
-  return Math.sqrt(vInf * vInf + (2 * mu) / rp) - Math.sqrt(mu * (2 / rp - 1 / a));
+  return Math.sqrt(vInf * vInf + (2 * mu) / rp) - visViva(rp, a, mu);
 }
 
 /** /plan's capture ellipse at a planet: periapsis 1.1 radii, apoapsis a third of the sphere of

@@ -18,6 +18,7 @@
  */
 import { DEFAULT_MOON_SITE, MOON_SITES, type MoonSiteId } from './moon-launch-sites';
 import { NO_LOOPS, familyFor, type LoopFamily } from './loops';
+import { circularSpeed, visViva } from '../mechanics/orbits';
 import { vInfPair } from './lambert-grid';
 import { captureBurn, ENTRY_CEILING_KMS, ENTRY_RADIUS_KM, planCaptureOrbit } from './capture';
 import {
@@ -137,17 +138,19 @@ export function planCaptureOrbitSummary(id: ArrivalPlanet): {
 /** From a circular orbit of radius `r` to the surface at radius `R`: a Hohmann fall, then the
  *  touchdown burn that cancels the speed at the surface (impulsive). */
 export function descentFromCircular(mu: number, r: number, R: number): number {
-  const vc = Math.sqrt(mu / r);
-  const vApo = Math.sqrt(mu * (2 / r - 2 / (r + R)));
-  const vPeri = Math.sqrt(mu * (2 / R - 2 / (r + R)));
+  const aFall = (r + R) / 2;
+  const vc = circularSpeed(r, mu);
+  const vApo = visViva(r, aFall, mu);
+  const vPeri = visViva(R, aFall, mu);
   return vc - vApo + vPeri;
 }
 
 /** From the periapsis `rp` of an ellipse with apoapsis `ra` to the surface at `R`. */
 function descentFromEllipse(mu: number, rp: number, ra: number, R: number): number {
-  const vp = Math.sqrt(mu * (2 / rp - 2 / (rp + ra)));
-  const vApo = Math.sqrt(mu * (2 / rp - 2 / (rp + R)));
-  const vPeri = Math.sqrt(mu * (2 / R - 2 / (rp + R)));
+  const aFall = (rp + R) / 2;
+  const vp = visViva(rp, (rp + ra) / 2, mu);
+  const vApo = visViva(rp, aFall, mu);
+  const vPeri = visViva(R, aFall, mu);
   return vp - vApo + vPeri;
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { simDayDate } from '$lib/orbital/cislunar/cislunar-sun';
   import { ensureMoon } from '$lib/data/moon';
   import { julianDay } from '$lib/physics/ephemeris/time';
   import { EPOCH_JD as MOON_GRID_EPOCH_JD } from '$lib/physics/transfer/lambert-geocentric-grid.constants';
@@ -3412,6 +3413,15 @@
     return extras;
   }
 
+  /** The Moon (RFC-046) for a flight's dates and for the scene clock's present day: the apply
+   *  reads the Moon once at the old clock (the camera reset) before the clock moves. */
+  function ensureMoonForFlight(jd0: number, jd1: number): Promise<void> {
+    return Promise.all([ensureMoon(jd0, jd1), ensureMoon(julianDay(simDayDate(simDay)))]).then(
+      () => undefined,
+      dataLoadFailed,
+    );
+  }
+
   async function loadMissionFromUrl(url: URL): Promise<void> {
     missionLoading = true;
     const load = applyMissionFromUrl(url);
@@ -3465,10 +3475,10 @@
             url.searchParams.get('branch'),
           );
         // The Moon on the flight's dates (RFC-046): the cislunar scene, the Sun's light, the descent.
-        await ensureMoon(
+        await ensureMoonForFlight(
           MOON_GRID_EPOCH_JD + depDay - 1,
           MOON_GRID_EPOCH_JD + depDay + tofDays + 400,
-        ).catch(dataLoadFailed);
+        );
         if (myLoadId !== currentLoadId) return; // newer load superseded us
         if (resolved.kind === 'moon') {
           applyPlanSelectionMoon(planTypeFromParam(typeParam), depDay, tofDays, extras);
@@ -3526,9 +3536,7 @@
         // The Moon on the mission's dates (RFC-046), launch to arrival and 400 days on.
         const launchJd = julianDay(new Date(m.departure_date));
         if (Number.isFinite(launchJd))
-          await ensureMoon(launchJd - 1, launchJd + (m.transit_days ?? 0) + 400).catch(
-            dataLoadFailed,
-          );
+          await ensureMoonForFlight(launchJd - 1, launchJd + (m.transit_days ?? 0) + 400);
         if (myLoadId !== currentLoadId) return;
         // Optional: load the iconic-mission trajectory.json (the same
         // labeled-waypoints file /explore's PATHS layer uses). When

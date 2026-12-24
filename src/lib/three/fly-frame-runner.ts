@@ -16,7 +16,7 @@ import { createNarrowAngleView, NARROW_ANGLE_LAYER } from '$lib/three/narrow-ang
 import { createSunStar } from '$lib/three/sun-star';
 import { advanceMissionT, type LaunchCoastWarp } from '$lib/orbital/launch-coast-warp';
 import type { PlayClock } from '$lib/fly/fly-clock';
-import { moonEciPos } from '$lib/orbital/cislunar/cislunar-geometry';
+import { moonEciPos, moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
 import { BODY_MASS_KG, gravityAccel, logScaleLength } from '$lib/orbit-overlays';
 import {
   buildFdPhaseMarkerScreens,
@@ -1954,7 +1954,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // space (visible because the camera is also looking at origin).
     // Hide them entirely for Moon missions — Earth + Moon meshes
     // already mark the start/end of the cislunar trajectory.
-    if (bridge.view === '3d' && bridge.container) {
+    // Not before the flight's Moon has loaded (RFC-046): the frames while it loads skip it.
+    if (
+      bridge.view === '3d' &&
+      bridge.container &&
+      moonSceneReady(bridge.simDay) &&
+      moonSceneReady(bridge.arcTimeline.flyby_day)
+    ) {
       // Per-frame cislunar updates.
       const moonPos = moonEciPos(bridge.simDay);
       // The Sun on the flight's real date, so the Moon and Earth show that day's phases.

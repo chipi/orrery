@@ -8,14 +8,17 @@ describe('the cislunar Sun on the flight date', () => {
   it('sim day 0 is 2000-01-01 UTC', () => {
     expect(simDayDate(0).toISOString()).toBe('2000-01-01T00:00:00.000Z');
   });
-  it('sits behind the scene Moon by the real Moon age (Apollo 8 lunar orbit, 1968-12-24)', () => {
+  it('stands where the Sun was, beside the real Moon: its age that day (Apollo 8, 1968-12-24)', () => {
     const day = (Date.UTC(1968, 11, 24, 10) - Date.UTC(2000, 0, 1)) / 86_400_000;
     const s = cislunarSunDir(day);
     const m = moonEciPos(day);
-    const angle = (Math.acos((s.x * m.x + s.z * m.z) / Math.hypot(m.x, m.y, m.z)) * 180) / Math.PI;
+    // the Moon's lead over the Sun in the ecliptic (the scene's x-z plane): its age
+    const lead = (((Math.atan2(m.z, m.x) - Math.atan2(s.z, s.x)) * 180) / Math.PI + 360) % 360;
     const age = moonPhase(simDayDate(day)).ageDeg;
-    expect(angle).toBeCloseTo(Math.min(age, 360 - age), 3);
+    // the age is reckoned in the ecliptic of date, the scene in J2000's: 0.4° of precession apart
+    expect(Math.abs(lead - age)).toBeLessThan(0.5);
     expect(Math.hypot(s.x, s.y, s.z)).toBeCloseTo(1, 9);
+    expect(s.y).toBe(0);
   });
 
   // Apollo 17's Blue Marble, 005:06 GET after the 05:33:00 UTC launch: 10:40 UTC, 7 Dec 1972.

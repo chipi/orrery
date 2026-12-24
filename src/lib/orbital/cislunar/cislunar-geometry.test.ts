@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest';
+import { moonState } from '$lib/physics/ephemeris/moon-horizons';
 import {
   A_MOON_KM,
   R_EARTH_KM,
   R_MOON_KM,
   T_MOON_DAYS,
   moonEciPos,
+  eclipticToScene,
+  schematicMoon,
+  waypointOnRealMoon,
   parkingOrbit,
   translunarCoast,
   transEarthCoast,
@@ -16,20 +20,36 @@ import {
 } from './cislunar-geometry';
 
 describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
-  describe('moonEciPos', () => {
-    it('orbits Earth at A_MOON_KM in the x/z plane', () => {
+  describe('moonEciPos (RFC-046: the real Moon, JPL Horizons, in the scene axes)', () => {
+    it('is the one Moon on the real date: the J2000 ecliptic turned to the scene (x, −z, y)', () => {
       for (let d = 0; d < T_MOON_DAYS; d += 1) {
         const p = moonEciPos(d);
-        expect(Math.hypot(p.x, p.y, p.z)).toBeCloseTo(A_MOON_KM, 3);
-        expect(p.y).toBeCloseTo(0, 9);
+        const e = moonState(2_451_544.5 + d)!.pos;
+        expect(p).toEqual(eclipticToScene(e));
+        expect(p.y).toBeCloseTo(-e.z, 9);
+        // perigee to apogee, never the old fixed circle
+        expect(Math.hypot(p.x, p.y, p.z)).toBeGreaterThan(356_000);
+        expect(Math.hypot(p.x, p.y, p.z)).toBeLessThan(407_000);
+        // within its 5.3° of the ecliptic (the scene's x-z plane)
+        expect(Math.abs(p.y) / Math.hypot(p.x, p.y, p.z)).toBeLessThan(
+          Math.sin((5.4 * Math.PI) / 180),
+        );
       }
     });
 
-    it('completes one revolution per T_MOON_DAYS', () => {
-      const p0 = moonEciPos(0);
-      const pT = moonEciPos(T_MOON_DAYS);
-      expect(pT.x).toBeCloseTo(p0.x, 3);
-      expect(pT.z).toBeCloseTo(p0.z, 3);
+    it("goes round the scene's north (−y) once a sidereal month", () => {
+      const h = (d: number) => {
+        const p = moonEciPos(d);
+        return Math.atan2(p.z, p.x);
+      };
+      let turn = 0;
+      for (let d = 0; d < T_MOON_DAYS; d += 0.25) {
+        let da = h(d + 0.25) - h(d);
+        if (da < -Math.PI) da += 2 * Math.PI;
+        if (da > Math.PI) da -= 2 * Math.PI;
+        turn += da;
+      }
+      expect(turn / (2 * Math.PI)).toBeCloseTo(1, 1);
     });
   });
 
@@ -161,7 +181,9 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
     it('moon_track samples the full mission duration', () => {
       const traj = buildCislunarTrajectory(undefined, { ...baseOpts, is_return_trip: true });
       for (const p of traj.moon_track) {
-        expect(Math.hypot(p.x, p.y, p.z)).toBeCloseTo(A_MOON_KM, 3);
+        const r = Math.hypot(p.x, p.y, p.z);
+        expect(r).toBeGreaterThan(356_000);
+        expect(r).toBeLessThan(407_000);
       }
       expect(traj.moon_track.length).toBeGreaterThan(2);
     });
@@ -240,11 +262,11 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
       const traj = buildCislunarTrajectory(profile, { ...baseOpts, is_return_trip: true });
       expect(traj.phases.length).toBe(1);
       expect(traj.phases[0].points.length).toBe((wp.length - 1) * SMOOTH_SAMPLES_PER_SEGMENT + 1);
-      // Turned by the Moon's phase at departure (waypoints are authored for sim-day 0).
-      const ph = (2 * Math.PI * baseOpts.dep_day_sim) / T_MOON_DAYS;
+      // Laid on the real Moon on the real departure day (waypoints are authored for sim-day 0).
       const p0 = traj.phases[0].points[0];
-      expect(p0.x).toBeCloseTo(wp[0][1] * Math.cos(ph), 6);
-      expect(p0.z).toBeCloseTo(wp[0][1] * Math.sin(ph), 6);
+      const want = waypointOnRealMoon(wp[0], baseOpts.dep_day_sim);
+      expect(p0.x).toBeCloseTo(want.x, 6);
+      expect(p0.z).toBeCloseTo(want.z, 6);
     });
 
     it('hybrid waypoints carry their times to the renderer only when marked flown', () => {
@@ -273,7 +295,7 @@ describe('cislunar-geometry — Tier 1 phase generators (ADR-058)', () => {
       // on the real departure day that point must be where the live Moon is.
       const wp: Array<[number, number, number, number]> = [];
       for (let i = 0; i <= 6; i++) {
-        const m = moonEciPos(4);
+        const m = schematicMoon(4);
         wp.push(i < 3 ? [i, R_EARTH_KM + 185 + i * 100000, 0, 0] : [i, m.x, m.y, m.z]);
       }
       const dep = 9137.5;
@@ -375,9 +397,9 @@ describe('cislunarEventTimes in a translated locale', () => {
 describe('cislunar-geometry — tier_2_published waypoints (F11)', () => {
   const dep = 100;
   const transit = 9;
-  // Data frame: the Moon at MET m sits at moonEciPos(m) (dep 0). A pass 3,000 km off the Moon.
+  // Data frame: the Moon at MET m sits at schematicMoon(m) (dep 0). A pass 3,000 km off the Moon.
   const off = (m: number, dKm: number): [number, number, number, number] => {
-    const p = moonEciPos(m);
+    const p = schematicMoon(m);
     return [m, p.x + dKm, p.y, p.z];
   };
   const waypoints: Array<[number, number, number, number]> = [[0, 6569, 0, 0]];
@@ -385,7 +407,7 @@ describe('cislunar-geometry — tier_2_published waypoints (F11)', () => {
     const nearPass = Math.abs(m - 5.25) < 0.3 || Math.abs(m - 19.5) < 0.3;
     if (nearPass) waypoints.push(off(m, 3000));
     else {
-      const p = moonEciPos(m);
+      const p = schematicMoon(m);
       waypoints.push([m, p.x * 0.6, 0, p.z * 0.6]); // far from the Moon, between it and the Earth
     }
   }
@@ -410,7 +432,11 @@ describe('cislunar-geometry — tier_2_published waypoints (F11)', () => {
       const mid = (ph.start_met_days + ph.end_met_days) / 2;
       const live = moonEciPos(dep + mid);
       const pt = ph.points[Math.floor(ph.points.length / 2)];
-      const shifted = { x: pt.x + live.x - moonRef.x, y: pt.y, z: pt.z + live.z - moonRef.z };
+      const shifted = {
+        x: pt.x + live.x - moonRef.x,
+        y: pt.y + live.y - moonRef.y,
+        z: pt.z + live.z - moonRef.z,
+      };
       const d = Math.hypot(shifted.x - live.x, shifted.y - live.y, shifted.z - live.z);
       expect(d).toBeGreaterThan(2_500);
       expect(d).toBeLessThan(3_500);

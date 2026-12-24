@@ -1,5 +1,5 @@
 import * as m from '$lib/paraglide/messages';
-import { A_MOON_KM, moonEciPos } from '$lib/orbital/cislunar/cislunar-geometry';
+import { A_MOON_KM, moonEciPos, moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
 import {
   destinationPos,
   earthPos,
@@ -327,7 +327,13 @@ export function drawPlanView(
     input.cislunarTrajectory != null &&
     input.cislunarTrajectory.phases.length > 0;
 
-  if (useCislunar2D && input.cislunarTrajectory) {
+  // Not before the flight's Moon has loaded (RFC-046).
+  if (
+    useCislunar2D &&
+    input.cislunarTrajectory &&
+    moonSceneReady(input.simDay) &&
+    moonSceneReady(input.arcTimeline.flyby_day)
+  ) {
     // ADR-058: 2D Moon-mission view rendered from the cislunar
     // trajectory (ECI km), mirroring the 3D cislunar scene. Earth
     // at canvas centre, Moon orbit ring at scale, phase-coloured

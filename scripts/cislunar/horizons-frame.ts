@@ -1,9 +1,9 @@
 /**
  * Published (tier_2_published) cislunar trajectories onto /fly's schematic Earth-Moon frame.
  *
- * /fly draws a schematic Moon: a circle of radius A_MOON_KM in the x-z plane, at angle
- * 2·pi·MET/T_MOON_DAYS in the waypoint data's own frame (buildFromWaypoints turns the data by
- * the departure day's phase). A real ephemeris (JPL Horizons) has the real Moon somewhere else:
+ * The stored waypoint data's frame is a schematic Moon: a circle of radius A_MOON_KM in the x-z
+ * plane, at angle 2·pi·MET/T_MOON_DAYS (`schematicMoon`); /fly lays each sample on the real Moon
+ * when it draws (`waypointOnRealMoon`, RFC-046). A real ephemeris (JPL Horizons) has the real Moon somewhere else:
  * elliptical, inclined, at a different phase. Drawn as-is, the path would orbit empty space.
  *
  * The mapping keeps what matters about a cislunar path, its geometry relative to the Earth and
@@ -13,7 +13,11 @@
  * Moon lands on the drawn Moon at every sample; a distant retrograde orbit keeps its shape and
  * sense; flyby distances keep their ratio to the Earth-Moon distance.
  */
-import { A_MOON_KM, T_MOON_DAYS } from '../../src/lib/orbital/cislunar/cislunar-geometry';
+import {
+  A_MOON_KM,
+  T_MOON_DAYS,
+  schematicMoon,
+} from '../../src/lib/orbital/cislunar/cislunar-geometry';
 
 export type V3 = { x: number; y: number; z: number };
 
@@ -30,11 +34,8 @@ const unit = (a: V3): V3 => {
   return { x: a.x / n, y: a.y / n, z: a.z / n };
 };
 
-/** The schematic Moon of the waypoint data frame at `metDays` (dep_day_sim taken as 0). */
-export function schematicMoon(metDays: number): V3 {
-  const th = (2 * Math.PI * metDays) / T_MOON_DAYS;
-  return { x: Math.cos(th) * A_MOON_KM, y: 0, z: Math.sin(th) * A_MOON_KM };
-}
+/** The schematic Moon of the waypoint data frame (dep_day_sim taken as 0): the one /fly reads. */
+export { schematicMoon };
 
 /**
  * One geocentric sample (craft position `craft`, Moon position `moon` and velocity `moonVel`,

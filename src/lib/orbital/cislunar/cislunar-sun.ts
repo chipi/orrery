@@ -1,13 +1,11 @@
 /**
- * The Sun's direction in the cislunar scene on a mission's real date. The scene's Moon runs on a
- * circle (`moonEciPos`), so the Sun is set behind it by the Moon's real age (its lead over the Sun
- * in longitude, from the ephemeris): the Moon's phase from Earth, and Earth's from the Moon, are
- * then the ones of that day. The light used to sit at one fixed corner for every flight.
+ * The Sun's direction in the cislunar scene on a mission's real date: the real Sun, in the scene's
+ * axes, beside the real Moon (RFC-046), so the phases from Earth and from the Moon are that day's.
  */
 import { julianDay, skyPosition } from '$lib/physics/ephemeris';
-import { moonPhase } from '$lib/physics/ephemeris/moon-observer';
+import { geocentricSun } from '$lib/physics/ephemeris/planets';
 import { gmstRad } from '$lib/physics/ephemeris/time';
-import { T_MOON_DAYS } from './cislunar-geometry';
+import { eclipticToScene } from './cislunar-geometry';
 
 /** sim-day's epoch (sim-day.ts): 2000-01-01T00:00Z. */
 export const SIM_DAY_EPOCH_MS = Date.UTC(2000, 0, 1);
@@ -25,14 +23,17 @@ export function simDayDate(simDay: number): Date {
   return new Date(EPOCH_MS + simDay * MS_PER_DAY);
 }
 
-/** Unit vector from Earth toward the Sun, in the scene's frame (y up, the Moon's orbit in xz).
- *  `realDay`: the real instant, when the scene clock (`simDay`, which places the Moon) runs from
- *  the launch date's midnight. */
-export function cislunarSunDir(simDay: number, realDay: number = simDay): Dir3 {
-  const moonAngle = (simDay / T_MOON_DAYS) * 2 * Math.PI;
-  const age = (moonPhase(simDayDate(realDay)).ageDeg * Math.PI) / 180;
-  const a = moonAngle - age;
-  return { x: Math.cos(a), y: 0, z: Math.sin(a) };
+/** Unit vector from Earth toward the Sun, in the scene's frame (`eclipticToScene`): the real
+ *  Sun at the scene clock's instant, so the Moon (`moonEciPos`, the real Moon then) shows that
+ *  day's phase from Earth, and Earth its phase from the Moon (RFC-046). `realDay` is kept for the
+ *  callers whose clock starts at the launch date's midnight; the Sun follows the scene clock, as
+ *  the Moon does. */
+export function cislunarSunDir(simDay: number, _realDay: number = simDay): Dir3 {
+  // The Sun's ecliptic latitude is arc-seconds: it is set in the ecliptic (the scene's x-z plane),
+  // where Earth's turn (`earthTurn`) is reckoned.
+  const s = eclipticToScene(geocentricSun(julianDay(simDayDate(simDay))));
+  const r = Math.hypot(s.x, s.z);
+  return { x: s.x / r, y: 0, z: s.z / r };
 }
 
 /** Where the Sun stands overhead on Earth at a sim day (deg; east longitude). */

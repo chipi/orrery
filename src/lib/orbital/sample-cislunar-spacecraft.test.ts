@@ -1,3 +1,4 @@
+import { waypointOnRealMoon } from './cislunar/cislunar-geometry';
 import { describe, it, expect } from 'vitest';
 import {
   sampleCislunarSpacecraftPos,
@@ -163,8 +164,9 @@ describe('sampleCislunarSpacecraftPos: a waypoint path is placed by its own time
     const span = coast.end_met_days - coast.start_met_days;
     for (const k of [2, 4, 6]) {
       const s = sampleCislunarSpacecraftPos(coast, (met[k] - coast.start_met_days) / span)!;
-      // The published path is rotated to the Moon's phase at departure; compare distances.
-      expect(Math.hypot(s.x, s.y, s.z)).toBeCloseTo(Math.hypot(wp[k][1], wp[k][2], wp[k][3]), -1);
+      // The published path is laid on the real Moon (RFC-046): compare with that waypoint there.
+      const w = waypointOnRealMoon(wp[k], 0);
+      expect(Math.hypot(s.x, s.y, s.z)).toBeCloseTo(Math.hypot(w.x, w.y, w.z), -1);
     }
   });
 });

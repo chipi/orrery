@@ -70,10 +70,19 @@ describe('the Moon chart per launch site (RFC-046 step 3)', () => {
     // Baikonur: Proton's standard planes only (R47)
     expect(siteInclination(MOON_SITES.baikonur, 20).incDeg).toBe(51.5);
     expect(siteInclination(MOON_SITES.baikonur, 60).incDeg).toBe(64.8);
-    // Tanegashima: 31.0° (above its 30.4° N, no dogleg) beats 30.0° (a dogleg)
-    expect(siteInclination(MOON_SITES.tanegashima, 10).incDeg).toBe(31);
-    // Sriharikota: its flown 21.3° only
-    expect(siteInclination(MOON_SITES.sriharikota, 25)).toEqual({ incDeg: 21.3, inPlane: false });
+    // The three with no published range (Sriharikota, Tanegashima, Vostochny): due east is the
+    // latitude, and any plane the Moon needs is reached in-plane (the flown planes are checks only).
+    for (const id of ['sriharikota', 'tanegashima', 'vostochny'] as const) {
+      const site = MOON_SITES[id];
+      expect(site.noPublishedRange, id).toBe(true);
+      expect(siteInclination(site, 5).incDeg, id).toBeCloseTo(site.latDeg, 9);
+      const at = siteInclination(site, 28.8);
+      expect(at.inPlane, id).toBe(true);
+      expect(at.incDeg, id).toBeCloseTo(Math.max(site.latDeg, 28.8), 9);
+    }
+    // a list reaches only its own planes; above them, out of reach
+    const listed = { ...MOON_SITES.sriharikota, azimuthsDeg: undefined, inclinationsDeg: [21.3] };
+    expect(siteInclination(listed, 25)).toEqual({ incDeg: 21.3, inPlane: false });
   });
 
   it('the ascent: nothing due east, the rotation lost when steered, a dogleg below the latitude', () => {
@@ -81,15 +90,16 @@ describe('the Moon chart per launch site (RFC-046 step 3)', () => {
     // Apollo 11's 32.521° from Kennedy: tens of m/s of Earth's 408 m/s there
     expect(ascentLossKms(MOON_SITES.kennedy, 32.521)).toBeGreaterThan(0.01);
     expect(ascentLossKms(MOON_SITES.kennedy, 32.521)).toBeLessThan(0.06);
-    // Tanegashima 30.0° from 30.4° N: 2 · 7.78 · sin 0.2° ≈ 54 m/s
+    // a plane 0.4° below the latitude (Tanegashima's 30.0° from 30.4° N): 2 · 7.78 · sin 0.2° ≈ 54 m/s
     expect(ascentLossKms(MOON_SITES.tanegashima, 30)).toBeCloseTo(0.0543, 3);
   });
 
   it('a day the Moon stands beyond a site’s planes: the TLI carries the plane change, and costs more', () => {
-    // the first day of 2026–29 the Moon's declination exceeds Sriharikota's 21.3°
+    // no real site is out of reach now; a site limited to 21.3° (Chandrayaan-3's plane) shows it
+    const limited = { ...MOON_SITES.sriharikota, azimuthsDeg: undefined, inclinationsDeg: [21.3] };
     let day = 0;
     while (Math.abs((Math.asin(moonUnitZ(day + 4)) * 180) / Math.PI) <= 22) day += 0.5;
-    const s = geoTransferDv(day, 4, MOON_SITES.sriharikota);
+    const s = geoTransferDv(day, 4, limited);
     const k = geoTransferDv(day, 4, MOON_SITES.kennedy);
     expect(s.feasible && k.feasible).toBe(true);
     expect(s.planeChangeDeg).toBeGreaterThan(0.5);

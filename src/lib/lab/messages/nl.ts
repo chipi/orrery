@@ -66,7 +66,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "Gebruikt de gemiddelde straal van het hemellichaam — echte kleine werelden zijn hobbelig, en de plaatselijke zwaartekracht varieert over het oppervlak.",
   lab_assume_molniya_reference: "Molniya-referentiebaan (a≈26.600 km, e≈0,74)",
   lab_assume_momentum_thrust_only: "Alleen momentum-stuwkracht — negeert de drukterm in de uitlaatmond",
-  lab_assume_moon_launch_site: "Gelanceerd vanuit de parkeerbaan van 200 km boven het lanceerterrein, in een baanvlak dat de lanceerazimuts of bevlogen vlakken toelaten; ligt de Maan daarbuiten, dan wordt de vlakwijziging in de injectieburn opgenomen",
+  lab_assume_moon_launch_site: "Gelanceerd vanuit de parkeerbaan van 200 km rond de locatie, in een baanvlak dat de gepubliceerde lanceergrenzen toestaan (waar die niet zijn gepubliceerd, elk vlak vanaf pal oost); waar de Maan buiten die grenzen ligt, wordt de vlakwijziging in de injectieburn opgenomen",
   lab_assume_moon_model_flight: "Aarde, Maan en Zon als puntmassa's: de Maan volgens het maanmodel van de app, de Zon volgens de planeetelementen van JPL, vanaf de injectiedatum; geen branden na de injectie",
   lab_assume_no_drag: "Geen luchtweerstand",
   lab_assume_no_friction: "Geen wrijving",

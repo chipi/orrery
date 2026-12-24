@@ -123,9 +123,8 @@ Open, from the ADR's "What was not done":
 - Vostochny (R50) and Wenchang (R51): their site limits are from secondary sources, marked "2nd-hand"
   in the UI. They want primary sources.
 - Not checked by eye: the craft over the pad at liftoff on /fly (the window test pins it within 5 km).
-- Three sites' limits are flown or planned planes standing in for a range (science review): Sriharikota
-  21.3°, Tanegashima 30.0° and 31°, Vostochny 51.7°. Their plane-change charges (Sriharikota +21 m/s
-  median, up to +218) are the stand-in's. Each wants a cited azimuth range.
+- Sriharikota, Tanegashima, Vostochny: no published launch range found (2026-12-24 search); the chart
+  sets no limit there. A primary range (an ISRO, JAXA or Roscosmos document) would replace it.
 - The Lab card's `site` select shows for all four trajectories; only the minimum-energy transfer reads it
   (no show-when in `FieldSpec`).
 - /plan clears the picked cell on a site switch (as on a loops switch), so sites cannot be compared at one

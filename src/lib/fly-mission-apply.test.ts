@@ -598,7 +598,20 @@ describe('computePlanApplyMoon from a launch site (RFC-046 decision 12)', () => 
       }
   });
 
-  it('Sriharikota, the Moon beyond its 21.3°: the parking ring short of the TLI point by the plane change', () => {
+  it('a site below the Moon’s plane: the parking ring short of the TLI point by the plane change', () => {
+    // No real site is out of reach since the three without a published range are unlimited; the
+    // path stays tested on Sriharikota held to Chandrayaan-3's 21.3° for this test only.
+    const saved = { ...MOON_SITES.sriharikota };
+    Object.assign(MOON_SITES.sriharikota, { azimuthsDeg: undefined, inclinationsDeg: [21.3] });
+    try {
+      reachTest();
+    } finally {
+      Object.assign(MOON_SITES.sriharikota, saved);
+      delete (MOON_SITES.sriharikota as { inclinationsDeg?: number[] }).inclinationsDeg;
+    }
+  });
+
+  function reachTest() {
     let depDay = 0;
     const need = (d: number) => {
       const c = geoTransferDv(d, 4, MOON_SITES.sriharikota);
@@ -621,7 +634,7 @@ describe('computePlanApplyMoon from a launch site (RFC-046 decision 12)', () => 
     const rPark = 6378.137 + 200;
     expect(step).toBeCloseTo(2 * rPark * Math.sin(cell.planeChangeDeg / DEG / 2), 0);
     expect(r.missionMeta.fleet_refs).toEqual([{ id: 'sriharikota-slp', role: 'launch-site' }]);
-  });
+  }
 });
 
 describe('computePlanApplyMoon follows ?type (RFC-044 step 6d)', () => {

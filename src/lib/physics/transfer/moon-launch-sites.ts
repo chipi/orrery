@@ -27,10 +27,12 @@ export interface MoonLaunchSite {
   lonDeg: number;
   /** Allowed launch azimuths, degrees from north, clockwise (eastward launches: 0–180)… */
   azimuthsDeg?: [number, number];
-  /** …or the site's sourced parking-orbit inclinations alone (Baikonur's standard three). Where no
-   *  range is sourced, a flown plane stands in (Sriharikota, Tanegashima, Vostochny): the model
-   *  then charges a plane change beyond it that no source says the site needs (ADR-111). */
+  /** …or the site's sourced parking-orbit inclinations alone (Baikonur's standard three). */
   inclinationsDeg?: number[];
+  /** True when no published range was found (Sriharikota, Tanegashima, Vostochny; searched
+   *  2026-12-24): the site is modelled as reaching any plane from due east (its latitude) to polar,
+   *  and `source` is the flown plane, a check, not a limit (ADR-111). */
+  noPublishedRange?: true;
   /** Where the limits come from (a reference-ledger id); `secondary` when not a primary source. */
   source: string;
   secondary?: boolean;
@@ -102,8 +104,9 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'vostochny-1s',
     latDeg: 51.8828,
     lonDeg: 128.3328,
-    // R50's 51.73°, to the grid's tenth
-    inclinationsDeg: [51.7],
+    // no published range; Luna 25 flew 51.73° (R50), the first launch there due east
+    azimuthsDeg: [0, 90],
+    noPublishedRange: true,
     source: 'R50',
     secondary: true,
   },
@@ -112,7 +115,9 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'sriharikota-slp',
     latDeg: 13.7361,
     lonDeg: 80.2354,
-    inclinationsDeg: [21.3],
+    // no published range; Chandrayaan-3 flew 21.3° at azimuth 107° (R48)
+    azimuthsDeg: [90, 180],
+    noPublishedRange: true,
     source: 'R48',
   },
   wenchang: {
@@ -130,7 +135,9 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'tanegashima-yoshinobu',
     latDeg: 30.4007,
     lonDeg: 130.9755,
-    inclinationsDeg: [30.0, 31.0],
+    // no published range; H-IIA F17 planned 30.0° (a dogleg), XRISM and SLIM flew 31° (R49)
+    azimuthsDeg: [90, 180],
+    noPublishedRange: true,
     source: 'R49',
   },
 };

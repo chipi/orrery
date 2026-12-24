@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "달까지의 반 타원: a = ½(r_LEO + r_Moon), 비행 시간 t_of = π√(a³/μ⊕). 행성 전이와 같은 호만 기하입니다 — 달은 충분히 가까워서 몇 달이 아니라 며칠이면 됩니다.",
   lab_f_cislunar_loi: "달 궤도 투입 Δv",
   lab_f_cislunar_min_energy: "최소 에너지",
-  lab_f_cislunar_site: "발사 장소 (최소 에너지)",
+  lab_f_cislunar_site: "발사장",
   lab_f_cislunar_site_baikonur: "바이코누르",
   lab_f_cislunar_site_kennedy: "케네디",
   lab_f_cislunar_site_sriharikota: "스리하리코타",

@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Une demi-ellipse jusqu'à la Lune : a = ½(r_LEO + r_Lune), temps de vol t_vol = π√(a³/μ⊕). La même géométrie Hohmann que les transferts planétaires — la Lune est juste assez proche pour faire des jours, pas des mois.",
   lab_f_cislunar_loi: "Δv d'insertion en orbite lunaire",
   lab_f_cislunar_min_energy: "Énergie minimale",
-  lab_f_cislunar_site: "Site de lancement (énergie minimale)",
+  lab_f_cislunar_site: "Site de lancement",
   lab_f_cislunar_site_baikonur: "Baïkonour",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "चंद्रमा तक आधा दीर्घवृत्त: a = ½(r_LEO + r_Moon), उड़ान का समय t_of = π√(a³/μ⊕)। ग्रह स्थानांतरणों जैसी वही होमान ज्यामिति — चंद्रमा बस इतना पास है कि यात्रा महीनों की नहीं, दिनों की रह जाती है।",
   lab_f_cislunar_loi: "चंद्र-कक्षा अंतर्वेशन Δv",
   lab_f_cislunar_min_energy: "न्यूनतम ऊर्जा",
-  lab_f_cislunar_site: "प्रक्षेपण स्थल (न्यूनतम ऊर्जा)",
+  lab_f_cislunar_site: "प्रक्षेपण स्थल",
   lab_f_cislunar_site_baikonur: "बायकोनूर",
   lab_f_cislunar_site_kennedy: "केनेडी",
   lab_f_cislunar_site_sriharikota: "श्रीहरिकोटा",

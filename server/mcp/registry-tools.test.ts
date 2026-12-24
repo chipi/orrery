@@ -1,3 +1,4 @@
+import { fieldShown } from '$lib/physics/spec';
 import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
 import { MOON_SITES, MOON_SITE_IDS } from '$lib/physics/transfer/moon-launch-sites';
 import { describe, it, expect } from 'vitest';
@@ -324,6 +325,13 @@ describe('the cislunar tool takes the launch site (RFC-046 decision 8)', () => {
     );
     expect(tli('baikonur')).not.toBe(tli('kennedy'));
     expect(validateCall(def, { site: 'cape-canaveral' }).ok).toBe(false);
+  });
+
+  it('the card shows the site only for the minimum-energy transfer, the one that reads it', () => {
+    const site = REGISTRY.get('cislunar-transfer')!.inputs.find((f) => f.key === 'site')!;
+    expect(fieldShown(site, { trajectory: 'min-energy' })).toBe(true);
+    for (const t of ['free-return', 'free-return-kennedy', 'free-return-apollo11'])
+      expect(fieldShown(site, { trajectory: t }), t).toBe(false);
   });
 
   it('the minimum-energy transfer follows the departure date (it sat on 2026-01-01)', () => {

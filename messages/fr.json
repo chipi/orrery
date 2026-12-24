@@ -4662,7 +4662,7 @@
   "lab_fig_night_legend": "Le point sous le Soleil ; la zone ombrée est la nuit à l'heure du curseur.",
   "lab_f_cislunar_trajectory": "Trajectoire",
   "lab_f_cislunar_min_energy": "Énergie minimale",
-  "lab_f_cislunar_site": "Site de lancement (énergie minimale)",
+  "lab_f_cislunar_site": "Site de lancement",
   "lab_f_cislunar_site_kennedy": "Kennedy",
   "lab_f_cislunar_site_baikonur": "Baïkonour",
   "lab_f_cislunar_site_vostochny": "Vostochny",

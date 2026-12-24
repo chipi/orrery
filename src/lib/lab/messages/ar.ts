@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "نصف إهليلج للقمر: a = ½(r_LEO + r_Moon)، وقت الرحلة t_of = π√(a³/μ⊕). نفس هندسة هوهمان مثل نقل الكواكب — القمر قريب فقط بما يكفي لجعلها أيامًا، وليس أشهرًا.",
   lab_f_cislunar_loi: "Δv الدخول في مدار القمر",
   lab_f_cislunar_min_energy: "أدنى طاقة",
-  lab_f_cislunar_site: "موقع الإطلاق (أدنى طاقة)",
+  lab_f_cislunar_site: "موقع الإطلاق",
   lab_f_cislunar_site_baikonur: "بايكونور",
   lab_f_cislunar_site_kennedy: "كينيدي",
   lab_f_cislunar_site_sriharikota: "سريهاريكوتا",

@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Половина елипсе до Луне: a = ½(r_LEO + r_Moon), време лета t_of = π√(a³/μ⊕). Иста Хоманова геометрија као планетарни преноси — Луна је само довољно близу да буде дана, не месеци.",
   lab_f_cislunar_loi: "Δv за улазак у орбиту око Месеца",
   lab_f_cislunar_min_energy: "Минимална енергија",
-  lab_f_cislunar_site: "Лансирно место (минимална енергија)",
+  lab_f_cislunar_site: "Место лансирања",
   lab_f_cislunar_site_baikonur: "Бајконур",
   lab_f_cislunar_site_kennedy: "Кенеди",
   lab_f_cislunar_site_sriharikota: "Шрихарикота",

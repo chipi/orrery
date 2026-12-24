@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Media elipse a la Luna: a = ½(r_LEO + r_Luna), tiempo de vuelo t_vuelo = π√(a³/μ⊕). La misma geometría de Hohmann que las transferencias planetarias — la Luna es justo lo bastante cerca para hacerlo días, no meses.",
   lab_f_cislunar_loi: "Δv de inserción en órbita lunar",
   lab_f_cislunar_min_energy: "Energía mínima",
-  lab_f_cislunar_site: "Sitio de lanzamiento (energía mínima)",
+  lab_f_cislunar_site: "Base de lanzamiento",
   lab_f_cislunar_site_baikonur: "Baikonur",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

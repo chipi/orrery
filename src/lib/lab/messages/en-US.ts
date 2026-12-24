@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "A half-ellipse to the Moon: a = ½(r_LEO + r_Moon), flight time t_of = π√(a³/μ⊕). The same Hohmann geometry as the planet transfers — the Moon is just close enough to make it days, not months.",
   lab_f_cislunar_loi: "Lunar-orbit insertion Δv",
   lab_f_cislunar_min_energy: "Minimum energy",
-  lab_f_cislunar_site: "Launch site (minimum energy)",
+  lab_f_cislunar_site: "Launch site",
   lab_f_cislunar_site_baikonur: "Baikonur",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

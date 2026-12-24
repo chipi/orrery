@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Half-ellips naar de Maan: a = ½(r_LEO + r_Moon), vliegtijd t_of = π√(a³/μ⊕). Dezelfde Hohmann-geometrie als de planeetoverdrachten — de Maan is dichtbij genoeg om het in dagen, niet maanden, te doen.",
   lab_f_cislunar_loi: "Δv voor intrede in de maanbaan",
   lab_f_cislunar_min_energy: "Minimale energie",
-  lab_f_cislunar_site: "Lanceerlocatie (minimale energie)",
+  lab_f_cislunar_site: "Lanceerplaats",
   lab_f_cislunar_site_baikonur: "Bajkonoer",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

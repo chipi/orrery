@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "飞向月球的半个椭圆：a = ½(r_LEO + r_Moon)，飞行时间 t_of = π√(a³/μ⊕)。与行星转移相同的霍曼几何——月球近到只需数天而非数月。",
   lab_f_cislunar_loi: "环月入轨 Δv",
   lab_f_cislunar_min_energy: "最小能量",
-  lab_f_cislunar_site: "发射场（最低能量）",
+  lab_f_cislunar_site: "发射场",
   lab_f_cislunar_site_baikonur: "拜科努尔",
   lab_f_cislunar_site_kennedy: "肯尼迪",
   lab_f_cislunar_site_sriharikota: "斯里赫里戈达",

@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Полуэллипс к Луне: a = ½(r_LEO + r_Moon), время полёта t_of = π√(a³/μ⊕). Та же геометрия Гомана, что и в перелётах к планетам, — просто Луна достаточно близка, чтобы перелёт занимал дни, а не месяцы.",
   lab_f_cislunar_loi: "Δv выхода на окололунную орбиту",
   lab_f_cislunar_min_energy: "Минимальная энергия",
-  lab_f_cislunar_site: "Стартовая площадка (минимум энергии)",
+  lab_f_cislunar_site: "Космодром",
   lab_f_cislunar_site_baikonur: "Байконур",
   lab_f_cislunar_site_kennedy: "Кеннеди",
   lab_f_cislunar_site_sriharikota: "Шрихарикота",

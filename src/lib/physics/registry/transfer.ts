@@ -684,6 +684,7 @@ export const cislunarTransfer: FormulaDef<{
       kind: 'enum',
       default: DEFAULT_MOON_SITE,
       enumValues: MOON_SITE_IDS.map((id) => ({ value: id, labelKey: `lab.f.cislunar.site-${id}` })),
+      showWhen: { key: 'trajectory', values: ['min-energy'] },
     },
   ],
   outputs: [

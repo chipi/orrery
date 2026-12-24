@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Eine Halbellipse zum Mond: a = ½(r_LEO + r_Mond), Flugzeit t_of = π√(a³/μ⊕). Die gleiche Hohmann-Geometrie wie Planeten-Transfers — der Mond ist gerade nah genug, um es auf Tage zu machen, nicht Monate.",
   lab_f_cislunar_loi: "Δv für den Einschuss in die Mondumlaufbahn",
   lab_f_cislunar_min_energy: "Minimale Energie",
-  lab_f_cislunar_site: "Startplatz (minimale Energie)",
+  lab_f_cislunar_site: "Startplatz",
   lab_f_cislunar_site_baikonur: "Baikonur",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

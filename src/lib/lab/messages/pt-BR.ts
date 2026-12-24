@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Meia-elipse até a Lua: a = ½(r_OBT + r_Lua), tempo de voo t_of = π√(a³/μ⊕). A mesma geometria de Hohmann das transferências planetárias — a Lua é apenas perto o suficiente para que sejam dias, não meses.",
   lab_f_cislunar_loi: "Δv de inserção em órbita lunar",
   lab_f_cislunar_min_energy: "Energia mínima",
-  lab_f_cislunar_site: "Local de lançamento (energia mínima)",
+  lab_f_cislunar_site: "Base de lançamento",
   lab_f_cislunar_site_baikonur: "Baikonur",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "月への半楕円：a = ½(r_LEO + r_Moon)、飛行時間 t_of = π√(a³/μ⊕)。惑星転移と同じホーマン幾何 — 月は十分に近いから、数ヶ月でなく日数で済む。",
   lab_f_cislunar_loi: "月周回軌道投入 Δv",
   lab_f_cislunar_min_energy: "最小エネルギー",
-  lab_f_cislunar_site: "打ち上げ地点（最小エネルギー）",
+  lab_f_cislunar_site: "打ち上げ地点",
   lab_f_cislunar_site_baikonur: "バイコヌール",
   lab_f_cislunar_site_kennedy: "ケネディ",
   lab_f_cislunar_site_sriharikota: "シュリーハリコータ",

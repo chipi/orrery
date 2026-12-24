@@ -26,6 +26,7 @@
   import { localHref, localeFromPage } from '$lib/locale';
   import { loadScienceTitles } from '$lib/explore/science-titles';
   import type { FormulaDef, FieldSpec, FormulaResult } from '$lib/physics/spec';
+  import { fieldShown } from '$lib/physics/spec';
   import type { RefCaseId } from '$lib/physics/reference-cases';
   import { bodyGravityMs2 } from '$lib/physics/mechanics/bodies';
   import FigureRenderer from './FigureRenderer.svelte';
@@ -199,7 +200,7 @@
     {#if formula.inputs.filter((f) => !f.injected).length === 0}
       <p class="card__no-inputs">{t('lab.ui.no-inputs')}</p>
     {/if}
-    {#each formula.inputs.filter((f) => !f.injected) as field (field.key)}
+    {#each formula.inputs.filter((f) => !f.injected && fieldShown(f, inputs)) as field (field.key)}
       <div class="card__field" class:card__field--wired={wired.has(field.key)}>
         <label class="card__label" for="field-{formula.id}-{field.key}{idSuffix}">
           {#if field.gravityInLabel}

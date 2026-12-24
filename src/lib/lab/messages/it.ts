@@ -535,7 +535,7 @@ const messages: Record<string, string> = {
   lab_f_cislunar_in_words: "Mezza ellisse verso la Luna: a = ½(r_LEO + r_Luna), tempo di volo t_volo = π√(a³/μ⊕). La stessa geometria Hohmann come i trasferimenti planetari — la Luna è abbastanza vicina da renderlo giorni, non mesi.",
   lab_f_cislunar_loi: "Δv di inserimento in orbita lunare",
   lab_f_cislunar_min_energy: "Energia minima",
-  lab_f_cislunar_site: "Sito di lancio (energia minima)",
+  lab_f_cislunar_site: "Sito di lancio",
   lab_f_cislunar_site_baikonur: "Bajkonur",
   lab_f_cislunar_site_kennedy: "Kennedy",
   lab_f_cislunar_site_sriharikota: "Sriharikota",

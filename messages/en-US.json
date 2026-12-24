@@ -4662,7 +4662,7 @@
   "lab_fig_night_legend": "The point under the Sun; the shaded side is night at the slider's time.",
   "lab_f_cislunar_trajectory": "Trajectory",
   "lab_f_cislunar_min_energy": "Minimum energy",
-  "lab_f_cislunar_site": "Launch site (minimum energy)",
+  "lab_f_cislunar_site": "Launch site",
   "lab_f_cislunar_site_kennedy": "Kennedy",
   "lab_f_cislunar_site_baikonur": "Baikonur",
   "lab_f_cislunar_site_vostochny": "Vostochny",

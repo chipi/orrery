@@ -44,6 +44,15 @@ export interface FieldSpec {
   injected?: true; // adapter-owned (e.g. fresh TLE) — NOT an MCP user param
   gravityInLabel?: true; // 'body': label shows the selected body's surface g (FB5, opt-in
   // per field — a heliocentric depart/arrive or micro-g body select must NOT claim it)
+  /** Shown only while another input holds one of these values (the cislunar card's launch site,
+   *  read by its minimum-energy transfer alone). MCP still takes it: an unread input is harmless. */
+  showWhen?: { key: string; values: readonly string[] };
+}
+
+/** Whether a card shows `field` for these input values (`FieldSpec.showWhen`). */
+export function fieldShown(field: FieldSpec, inputs: Record<string, number | string>): boolean {
+  if (!field.showWhen) return true;
+  return field.showWhen.values.includes(String(inputs[field.showWhen.key]));
 }
 
 /** A declared output — makes wires + MCP result docs statically checkable. */

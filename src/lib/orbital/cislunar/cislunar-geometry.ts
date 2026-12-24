@@ -10,6 +10,10 @@
  * dispatch lives in buildCislunarTrajectory().
  */
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
+import {
+  equatorialToEclipticVec,
+  precessEclipticDateToJ2000,
+} from '$lib/physics/ephemeris/horizontal';
 import { MoonNotLoaded } from '$lib/physics/ephemeris/moon';
 import { sampleSplineAcrossWaypoints } from '$lib/trajectory-spline';
 
@@ -84,6 +88,15 @@ export interface BuildCislunarOptions {
    *  these instead of fixed fractions of `transit_days` (Apollo 11 reached the Moon at day 4 with
    *  its LOI event at 3.13). `arrival` = LOI, descent start or landing (or the swing-by). */
   events?: { tli?: number; arrival?: number; tei?: number; earthReturn?: number };
+  /** The planes a /plan flight's model solved (RFC-046 decision 12), unit poles in scene axes
+   *  (`equatorialOfDateToScene`): the parking orbit ends at the TLI point opposite the Moon at
+   *  arrival and the coast is flown in the transfer's plane. Without them, the schematic ring. */
+  planes?: {
+    parkingPole: Vec3Km;
+    transferPole: Vec3Km;
+    /** The parking orbit's sweep to the TLI point from over the launch site (its window). */
+    sweepRad?: number;
+  };
 }
 
 /** Phase-boundary times from a mission's flight events (for BuildCislunarOptions.events). */
@@ -121,6 +134,13 @@ const SIM_DAY_EPOCH_JD = 2_451_544.5;
  *  running from +x toward +z, clockwise seen from +y), so (x, y, z) → (x, −z, y), a rotation. */
 export function eclipticToScene(v: Vec3Km): Vec3Km {
   return { x: v.x, y: -v.z, z: v.y };
+}
+
+/** A vector in Earth's equatorial frame of date at a sim day (the Earth→Moon cell's frame,
+ *  `moonEquatorialKm`) in the scene's axes: back to the ecliptic of date, then of J2000. */
+export function equatorialOfDateToScene(v: Vec3Km, sim_day: number): Vec3Km {
+  const jd = SIM_DAY_EPOCH_JD + sim_day;
+  return eclipticToScene(precessEclipticDateToJ2000(equatorialToEclipticVec(v, jd), jd));
 }
 
 /** The Moon at a sim day in the scene's axes (km, km/s): the app's one Moon, JPL Horizons'
@@ -247,6 +267,79 @@ export function parkingOrbit(
   return pts;
 }
 
+/** Where a /plan flight's parking orbit ends: the point of its plane nearest the TLI point (the
+ *  TLI point itself when the plane holds it), on the parking radius. */
+export function parkingEndPoint(pole: Vec3Km, moonAtArrival: Vec3Km, altitude_km: number): Vec3Km {
+  const t = tliPointFor(moonAtArrival, altitude_km);
+  const d = dot3(t, pole);
+  const p = { x: t.x - d * pole.x, y: t.y - d * pole.y, z: t.z - d * pole.z };
+  const k = Math.hypot(t.x, t.y, t.z) / Math.hypot(p.x, p.y, p.z);
+  return { x: p.x * k, y: p.y * k, z: p.z * k };
+}
+
+const dot3 = (a: Vec3Km, b: Vec3Km) => a.x * b.x + a.y * b.y + a.z * b.z;
+
+/** The TLI point of a /plan flight: opposite the Moon at arrival, on the parking orbit (the
+ *  180° transfer the Earth→Moon cell solves). */
+function tliPointFor(moonAtArrival: Vec3Km, altitude_km: number): Vec3Km {
+  const r = R_EARTH_KM + altitude_km;
+  const m = Math.hypot(moonAtArrival.x, moonAtArrival.y, moonAtArrival.z);
+  return {
+    x: (-moonAtArrival.x / m) * r,
+    y: (-moonAtArrival.y / m) * r,
+    z: (-moonAtArrival.z / m) * r,
+  };
+}
+
+/**
+ * A circular parking orbit in the plane of `pole`, prograde about it, `revs` turns ending at the
+ * point of that plane nearest `target` (the TLI point; the point itself when the plane holds it).
+ */
+export function parkingOrbitTo(
+  altitude_km: number,
+  pole: Vec3Km,
+  target: Vec3Km,
+  revs: number,
+  steps: number,
+): Vec3Km[] {
+  const r = R_EARTH_KM + altitude_km;
+  const d = target.x * pole.x + target.y * pole.y + target.z * pole.z;
+  const p = { x: target.x - d * pole.x, y: target.y - d * pole.y, z: target.z - d * pole.z };
+  const pm = Math.hypot(p.x, p.y, p.z);
+  const e1 = { x: p.x / pm, y: p.y / pm, z: p.z / pm };
+  // along the motion at e1: pole × e1
+  const e2 = {
+    x: pole.y * e1.z - pole.z * e1.y,
+    y: pole.z * e1.x - pole.x * e1.z,
+    z: pole.x * e1.y - pole.y * e1.x,
+  };
+  const sweep = revs * 2 * Math.PI;
+  const pts: Vec3Km[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const nu = -sweep + (sweep * i) / steps;
+    const c = Math.cos(nu) * r;
+    const s = Math.sin(nu) * r;
+    pts.push({ x: c * e1.x + s * e2.x, y: c * e1.y + s * e2.y, z: c * e1.z + s * e2.z });
+  }
+  return pts;
+}
+
+/** A /plan flight's coast: from the TLI point in the transfer's plane; where the parking orbit
+ *  ends short of it (the site's plane below the Moon's), the burn's plane change is the step
+ *  from the parking orbit's last point. */
+function coastFromTli(
+  parkingEnd: Vec3Km,
+  moonAtArrival: Vec3Km,
+  altitude_km: number,
+  periselene_km: number,
+  pole: Vec3Km,
+): Vec3Km[] {
+  const tli = tliPointFor(moonAtArrival, altitude_km);
+  const pts = translunarCoast(tli, moonAtArrival, periselene_km, 192, pole);
+  const gap = Math.hypot(parkingEnd.x - tli.x, parkingEnd.y - tli.y, parkingEnd.z - tli.z);
+  return gap > 1 ? [parkingEnd, ...pts] : pts;
+}
+
 /** Translunar coast as a Keplerian ellipse with Earth at one focus.
  *  Perigee at parkingExit (TLI burn point); apogee positioned just
  *  past the Moon's far side at periselene_km altitude above the
@@ -262,6 +355,7 @@ export function translunarCoast(
   moonAtArrival: Vec3Km,
   periselene_km: number,
   steps: number,
+  pole?: Vec3Km,
 ): Vec3Km[] {
   const moonMag = Math.hypot(moonAtArrival.x, moonAtArrival.y, moonAtArrival.z);
   if (moonMag < 1e-6) return [parkingExit, moonAtArrival];
@@ -272,7 +366,7 @@ export function translunarCoast(
     y: moonAtArrival.y * scale,
     z: moonAtArrival.z * scale,
   };
-  return keplerianArcEarthFocus(parkingExit, apogee, steps);
+  return keplerianArcEarthFocus(parkingExit, apogee, steps, pole);
 }
 
 /** Trans-Earth coast: mirror of translunar — Keplerian ellipse from
@@ -519,20 +613,33 @@ export function spiralLunar(
  * For lunar-orbit segments (LOI → TEI on Apollo) use `lunarOrbit`
  * instead — the focus is the Moon, not Earth.
  */
-export function keplerianArcEarthFocus(p1: Vec3Km, p2: Vec3Km, steps: number): Vec3Km[] {
+export function keplerianArcEarthFocus(
+  p1: Vec3Km,
+  p2: Vec3Km,
+  steps: number,
+  /** The plane's pole, for ends that do not fix it (a 180° transfer: p2 opposite p1). */
+  pole?: Vec3Km,
+): Vec3Km[] {
   const r1 = Math.hypot(p1.x, p1.y, p1.z);
   const r2 = Math.hypot(p2.x, p2.y, p2.z);
   const a = (r1 + r2) / 2;
   if (r1 < 1e-9 || r2 < 1e-9) return linear(p1, p2, steps);
 
-  const nx = p1.y * p2.z - p1.z * p2.y;
-  const ny = p1.z * p2.x - p1.x * p2.z;
-  const nz = p1.x * p2.y - p1.y * p2.x;
+  const e1: Vec3Km = { x: p1.x / r1, y: p1.y / r1, z: p1.z / r1 };
+  let nx = p1.y * p2.z - p1.z * p2.y;
+  let ny = p1.z * p2.x - p1.x * p2.z;
+  let nz = p1.x * p2.y - p1.y * p2.x;
+  if (pole) {
+    // the given pole, made exactly perpendicular to p1
+    const d = pole.x * e1.x + pole.y * e1.y + pole.z * e1.z;
+    nx = pole.x - d * e1.x;
+    ny = pole.y - d * e1.y;
+    nz = pole.z - d * e1.z;
+  }
   const nMag = Math.hypot(nx, ny, nz);
   if (nMag < 1e-6) return linear(p1, p2, steps);
   const unitN: Vec3Km = { x: nx / nMag, y: ny / nMag, z: nz / nMag };
 
-  const e1: Vec3Km = { x: p1.x / r1, y: p1.y / r1, z: p1.z / r1 };
   const e2: Vec3Km = {
     x: unitN.y * e1.z - unitN.z * e1.y,
     y: unitN.z * e1.x - unitN.x * e1.z,
@@ -659,7 +766,9 @@ export function buildCislunarTrajectory(
 
   const parkingAlt = profile?.parking_orbit?.altitude_km ?? 185;
   const parkingInc = profile?.parking_orbit?.inclination_deg ?? 28.5;
-  const parkingRevs = profile?.parking_orbit?.revs ?? 1.5;
+  const parkingRevs = opts.planes?.sweepRad
+    ? opts.planes.sweepRad / (2 * Math.PI)
+    : (profile?.parking_orbit?.revs ?? 1.5);
   const periselene = profile?.lunar_arrival?.periselene_km ?? 110;
   const lunarAlt = profile?.lunar_arrival?.altitude_km ?? periselene;
   const lunarInc = profile?.lunar_arrival?.inclination_deg ?? 0;
@@ -692,7 +801,15 @@ export function buildCislunarTrajectory(
     metCursor = spiralEndMET;
     lastPoint = spiralPts[spiralPts.length - 1];
   } else {
-    const parkingPts = parkingOrbit(parkingAlt, parkingInc, parkingRevs, 96);
+    const parkingPts = opts.planes
+      ? parkingOrbitTo(
+          parkingAlt,
+          opts.planes.parkingPole,
+          tliPointFor(moonAtFlyby, parkingAlt),
+          parkingRevs,
+          96,
+        )
+      : parkingOrbit(parkingAlt, parkingInc, parkingRevs, 96);
     // Bumped 0.04 → 0.10 of transit_days so the parking phase plays for
     // enough real-time at default simSpeed for the Earth close-up zoom
     // transition to read. Still a small fraction of total mission time.
@@ -716,7 +833,10 @@ export function buildCislunarTrajectory(
   // tli_coast continues to its original end.
   const flybyMET = okArrival ?? Math.min(transit_days * 0.5, Math.max(0.5, transit_days - 0.5));
   const flybyDuration = Math.min(1.0, transit_days * 0.2);
-  const tliCoastPts = translunarCoast(lastPoint, moonAtFlyby, periselene, 192);
+  const tliCoastPts =
+    opts.planes && translunarType !== 'spiral'
+      ? coastFromTli(lastPoint, moonAtFlyby, parkingAlt, periselene, opts.planes.transferPole)
+      : translunarCoast(lastPoint, moonAtFlyby, periselene, 192);
   const tliEndMET =
     arrivalType === 'flyby' ? Math.max(metCursor, flybyMET - flybyDuration / 2) : arrivalMET;
   phases.push({

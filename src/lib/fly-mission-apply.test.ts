@@ -1,3 +1,11 @@
+import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
+import { MOON_SITES, MOON_SITE_IDS } from '$lib/physics/transfer/moon-launch-sites';
+import { siteDirection } from '$lib/orbital/cislunar/plan-moon-launch';
+import {
+  equatorialOfDateToScene,
+  moonEciPos,
+  type Vec3Km,
+} from '$lib/orbital/cislunar/cislunar-geometry';
 import { dateToSimDay } from '$lib/sim-day';
 import { describe, it, expect } from 'vitest';
 import {
@@ -491,7 +499,103 @@ describe('computePlanApplyMoon with a rocket handoff', () => {
     );
     expect(r.missionMeta.vehicle).toBe('SLS Block 1');
     expect(r.missionMeta.dest).toBe('MOON');
-    expect(r.missionMeta.fleet_refs).toEqual([{ id: 'sls-block-1', role: 'launcher' }]);
+    // the launcher, and the site it flies from (Kennedy by default; RFC-046 decision 12)
+    expect(r.missionMeta.fleet_refs).toEqual([
+      { id: 'sls-block-1', role: 'launcher' },
+      { id: 'lc-39a', role: 'launch-site' },
+    ]);
+  });
+});
+
+describe('computePlanApplyMoon from a launch site (RFC-046 decision 12)', () => {
+  const dot = (a: Vec3Km, b: Vec3Km) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const norm = (a: Vec3Km) => Math.hypot(a.x, a.y, a.z);
+  const DEG = 180 / Math.PI;
+  const phase = (r: ReturnType<typeof computePlanApplyMoon>, type: string) =>
+    r.cislunarTrajectory!.phases.find((p) => p.type === type)!;
+
+  it("Kennedy: the parking orbit in the cell's plane, ending at the TLI point opposite the Moon", () => {
+    const depDay = 100;
+    const tof = 4;
+    const r = computePlanApplyMoon('ORBIT', depDay, tof, { dvFallback: 0 });
+    const cell = geoTransferDv(depDay, tof, MOON_SITES.kennedy);
+    const arrival = r.timeline.flyby_day;
+    const pole = equatorialOfDateToScene(cell.parkingPole!, arrival);
+    const earthPole = equatorialOfDateToScene({ x: 0, y: 0, z: 1 }, arrival);
+    const parking = phase(r, 'parking').points;
+    for (const p of parking) expect(Math.abs(dot(p, pole)) / norm(p)).toBeLessThan(1e-9);
+    // its inclination to the equator is the cell's
+    expect(Math.acos(dot(pole, earthPole)) * DEG).toBeCloseTo(cell.inclinationDeg, 6);
+    const moon = moonEciPos(arrival);
+    const end = parking[parking.length - 1];
+    expect(dot(end, moon) / (norm(end) * norm(moon))).toBeCloseTo(-1, 9);
+    expect(norm(end)).toBeCloseTo(6378.137 + 200, 0);
+    // the coast leaves from there in the same plane (in-plane: one plane) toward the Moon
+    const coast = phase(r, 'tli_coast').points;
+    expect(
+      norm({ x: coast[0].x - end.x, y: coast[0].y - end.y, z: coast[0].z - end.z }),
+    ).toBeLessThan(1);
+    for (const p of coast) expect(Math.abs(dot(p, pole)) / norm(p)).toBeLessThan(1e-6);
+    expect(r.missionMeta.fleet_refs).toEqual([{ id: 'lc-39a', role: 'launch-site' }]);
+  });
+
+  it('every site: liftoff with the craft over the pad, at least a turn of parking, the TLI near the cell', () => {
+    for (const id of MOON_SITE_IDS)
+      for (const depDay of [3, 40, 101.5, 250, 700]) {
+        const r = computePlanApplyMoon('ORBIT', depDay, 4, { dvFallback: 0 }, { site: id });
+        const tag = `${id} day ${depDay}`;
+        const launch = r.timeline.dep_day;
+        const parking = phase(r, 'parking');
+        const start = parking.points[0];
+        const pad = siteDirection(MOON_SITES[id], launch);
+        const rPark = 6378.137 + 200;
+        // the craft over the pad at MET 0 (a 0.01° touch on a due-east plane: ~1 km), or for a dogleg
+        // (the plane below the latitude: Vostochny's 51.7° from 51.9° N) the plane's nearest point
+        const arrival = r.timeline.flyby_day;
+        const earthPole = equatorialOfDateToScene({ x: 0, y: 0, z: 1 }, arrival);
+        const cell = geoTransferDv(depDay, 4, MOON_SITES[id]);
+        const inc = Math.acos(dot(equatorialOfDateToScene(cell.parkingPole!, arrival), earthPole));
+        const dogleg = Math.max(0, MOON_SITES[id].latDeg / DEG - inc);
+        const miss = norm({
+          x: start.x - pad.x * rPark,
+          y: start.y - pad.y * rPark,
+          z: start.z - pad.z * rPark,
+        });
+        expect(miss, tag).toBeLessThan(rPark * Math.sin(dogleg) + 5);
+        expect(parking.start_met_days, tag).toBe(0);
+        // a turn or more: the parking orbit's period at 200 km is 88.4 minutes
+        expect(parking.end_met_days * 1440, tag).toBeGreaterThan(88.3);
+        const cellDep = depDay + dateToSimDay('2026-01-01')!;
+        // the TLI within a turn and a half of the day the cell departs (twice a day the window)
+        expect(Math.abs(launch + parking.end_met_days - cellDep), tag).toBeLessThan(0.55);
+        expect(r.timeline.flyby_day - cellDep, tag).toBeCloseTo(4, 9);
+        expect(r.missionMeta.planLaunchUtcMs, tag).toBe(Date.UTC(2000, 0, 1) + launch * 86_400_000);
+      }
+  });
+
+  it('Sriharikota, the Moon beyond its 21.3°: the parking ring short of the TLI point by the plane change', () => {
+    let depDay = 0;
+    const need = (d: number) => {
+      const c = geoTransferDv(d, 4, MOON_SITES.sriharikota);
+      return c.feasible ? c.planeChangeDeg : 0;
+    };
+    while (need(depDay) < 3) depDay += 0.5;
+    const cell = geoTransferDv(depDay, 4, MOON_SITES.sriharikota);
+    const r = computePlanApplyMoon('ORBIT', depDay, 4, { dvFallback: 0 }, { site: 'sriharikota' });
+    const arrival = r.timeline.flyby_day;
+    const earthPole = equatorialOfDateToScene({ x: 0, y: 0, z: 1 }, arrival);
+    const pPole = equatorialOfDateToScene(cell.parkingPole!, arrival);
+    expect(Math.acos(dot(pPole, earthPole)) * DEG).toBeCloseTo(21.3, 6);
+    const parking = phase(r, 'parking').points;
+    const end = parking[parking.length - 1];
+    const coast = phase(r, 'tli_coast').points;
+    // the coast's first point is the parking end, its second the TLI point: the step is the burn's
+    // plane change at the parking radius
+    expect(coast[0]).toEqual(end);
+    const step = norm({ x: coast[1].x - end.x, y: coast[1].y - end.y, z: coast[1].z - end.z });
+    const rPark = 6378.137 + 200;
+    expect(step).toBeCloseTo(2 * rPark * Math.sin(cell.planeChangeDeg / DEG / 2), 0);
+    expect(r.missionMeta.fleet_refs).toEqual([{ id: 'sriharikota-slp', role: 'launch-site' }]);
   });
 });
 
@@ -509,13 +613,18 @@ describe('computePlanApplyMoon follows ?type (RFC-044 step 6d)', () => {
     const r = computePlanApplyMoon('FLYBY', 9000, 4, { dvFallback: 0 });
     expect(r.missionMeta.name).toBe('EARTH → MOON · FLYBY');
     expect(r.isFreeReturn).toBe(true);
-    // on the scene clock (sim days from 2000-01-01): /plan's day 9000 is 9000 days after 2026-01-01
-    expect(r.timeline.dep_day).toBe(9000 + dateToSimDay('2026-01-01')!);
-    expect(r.timeline.arr_day - r.timeline.dep_day).toBe(8);
+    // on the scene clock (sim days from 2000-01-01): /plan's day 9000 is 9000 days after 2026-01-01;
+    // liftoff at the site's window before it (RFC-046 decision 12), the pass and home the cell's
+    const cellDep = 9000 + dateToSimDay('2026-01-01')!;
+    expect(r.timeline.dep_day).toBeGreaterThan(cellDep - 1);
+    expect(r.timeline.dep_day).toBeLessThan(cellDep + 0.5);
+    expect(r.timeline.flyby_day - cellDep).toBe(4);
+    expect(r.timeline.arr_day - cellDep).toBe(8);
     expect(r.missionMeta.arr_label).toBe('Day 9008');
+    const passMet = r.timeline.flyby_day - r.timeline.dep_day;
     const pass = r.cislunarTrajectory.phases.find((p) => p.type === 'lunar_flyby')!;
-    expect(pass.start_met_days).toBeLessThan(4);
-    expect(pass.end_met_days).toBeGreaterThan(4);
+    expect(pass.start_met_days).toBeLessThan(passMet);
+    expect(pass.end_met_days).toBeGreaterThan(passMet);
     expect(r.cislunarTrajectory.phases.at(-1)?.type).toBe('tei_coast');
     expect(r.cislunarTrajectory.phases.find((p) => p.type === 'lunar_orbit')).toBeUndefined();
   });

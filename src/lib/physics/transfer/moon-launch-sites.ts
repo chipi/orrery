@@ -1,6 +1,6 @@
 /**
  * The launch sites of the Earth→Moon chart (RFC-046 decision 2): the six that flew to the Moon.
- * Latitude from the catalogue (`static/data/fleet/launch-site/*.json`); the allowed launch azimuths
+ * Latitude and longitude from the catalogue (`static/data/fleet/launch-site/*.json`); the allowed launch azimuths
  * or sourced inclinations from each site's `source` (a reference-ledger id, R46–R51). A site's parking-orbit inclinations follow: cos i =
  * sin(azimuth) · cos(latitude), the lowest due east (i = latitude).
  */
@@ -10,6 +10,8 @@ export interface MoonLaunchSite {
   /** The catalogue entry (`static/data/fleet/launch-site/<catalogId>.json`). */
   catalogId: string;
   latDeg: number;
+  /** East longitude, deg (the catalogue's): where /fly's flight starts (decision 12). */
+  lonDeg: number;
   /** Allowed launch azimuths, degrees from north, clockwise (eastward launches: 0–180)… */
   azimuthsDeg?: [number, number];
   /** …or the site's sourced parking-orbit inclinations alone (Baikonur's standard three, a flown
@@ -81,6 +83,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     id: 'kennedy',
     catalogId: 'lc-39a',
     latDeg: 28.6082,
+    lonDeg: -80.6041,
     azimuthsDeg: [72, 108],
     source: 'R46',
   },
@@ -88,6 +91,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     id: 'baikonur',
     catalogId: 'baikonur-200',
     latDeg: 46.04,
+    lonDeg: 63.03,
     inclinationsDeg: [51.5, 64.8, 72.6],
     source: 'R47',
   },
@@ -95,6 +99,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     id: 'vostochny',
     catalogId: 'vostochny-1s',
     latDeg: 51.8828,
+    lonDeg: 128.3328,
     inclinationsDeg: [51.7],
     source: 'R50',
     secondary: true,
@@ -103,6 +108,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     id: 'sriharikota',
     catalogId: 'sriharikota-slp',
     latDeg: 13.7361,
+    lonDeg: 80.2354,
     inclinationsDeg: [21.3],
     source: 'R48',
   },
@@ -110,6 +116,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     id: 'wenchang',
     catalogId: 'wenchang-lc-101',
     latDeg: 19.6147,
+    lonDeg: 110.9514,
     azimuthsDeg: [36, 124],
     source: 'R51',
     secondary: true,
@@ -118,6 +125,7 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     id: 'tanegashima',
     catalogId: 'tanegashima-yoshinobu',
     latDeg: 30.4007,
+    lonDeg: 130.9755,
     inclinationsDeg: [30.0, 31.0],
     source: 'R49',
   },

@@ -1,3 +1,11 @@
+import { SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
+import { planMoonLaunchWindow } from '$lib/orbital/cislunar/plan-moon-launch';
+import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
+import {
+  DEFAULT_MOON_SITE,
+  MOON_SITES,
+  type MoonSiteId,
+} from '$lib/physics/transfer/moon-launch-sites';
 import { NO_LOOPS, familyFor, familyKey, type LoopFamily } from '$lib/physics/transfer/loops';
 import {
   destinationPos,
@@ -29,6 +37,9 @@ import {
 } from '$lib/trajectory-spline';
 import {
   buildCislunarTrajectory,
+  equatorialOfDateToScene,
+  moonEciPos,
+  parkingEndPoint,
   type CislunarTrajectory,
 } from '$lib/orbital/cislunar/cislunar-geometry';
 import {
@@ -125,6 +136,9 @@ export interface LoadedMission {
   /** The /fly window ends at a perihelion, not at a body (Parker, Solar Orbiter): the camera
    *  frames the craft by the Sun, and activeDestination's Mars is only a stand-in. */
   sunTarget?: boolean;
+  /** A /plan flight's liftoff (ms since 1970, UTC): its launch window (RFC-046 decision 12), for
+   *  the clock's UTC readout; a mission's comes from its launch entry. */
+  planLaunchUtcMs?: number;
   /** The mission record has neither a `flight` block nor a `flight_data_quality`: the mission
    *  panel offers no Fly chip, and a typed URL must not play a launch either (the launcher
    *  falls back to a generic profile for any vehicle string, so STS-51-L would reach orbit). */
@@ -934,6 +948,8 @@ export interface PlanFlightExtras {
   targetMoon?: MoonMissionDestId;
   /** Loops round the Sun first (RFC-045): the plan's family, none by default. */
   family?: LoopFamily;
+  /** The Moon's launch site (RFC-046): the plan's, Kennedy by default. */
+  site?: MoonSiteId;
 }
 
 export interface PlanApplyResult {
@@ -1069,15 +1085,50 @@ export function computePlanApplyMoon(
   // /plan's days count from its grid's 2026-01-01; the scene clock (sim days) from 2000-01-01, and
   // the Moon it draws is the real one on that date (RFC-046): the flight runs on the scene clock.
   const simDep = depDay + PLAN_GRID_SIM_DAY;
-  const timeline: MissionTimeline = {
-    dep_day: simDep,
-    flyby_day: simDep + tofDays,
-    arr_day: simDep + (freeReturn ? 2 * tofDays : tofDays),
-  };
   // An orbit arrives at the END of the transit (tliEndMET = transit_days); a flyby's pass is put
   // there too (events.arrival), not mid-transit, since the TOF is time-to-Moon.
+  // The site's planes, as the chart's cell solved them (RFC-046 decision 12): the parking orbit in
+  // the site's plane, 200 km up like the cell's, the coast in the transfer's.
+  const site = MOON_SITES[extras.site ?? DEFAULT_MOON_SITE];
+  const cell = geoTransferDv(depDay, tofDays, site);
+  const arrivalDay = simDep + tofDays;
+  const parkingAltKm = 200;
+  const parkingPole =
+    cell.feasible && cell.parkingPole
+      ? equatorialOfDateToScene(cell.parkingPole, arrivalDay)
+      : null;
+  // The launch window (decision 12): liftoff when the site lies under the parking plane, the TLI
+  // a turn or more later; the flight's clock starts at liftoff, the arrival the cell's.
+  const window =
+    parkingPole &&
+    planMoonLaunchWindow(
+      site,
+      parkingPole,
+      parkingEndPoint(parkingPole, moonEciPos(arrivalDay), parkingAltKm),
+      simDep,
+      arrivalDay,
+      parkingAltKm,
+    );
+  const planes =
+    parkingPole && cell.transferPole
+      ? {
+          parkingPole,
+          transferPole: equatorialOfDateToScene(cell.transferPole, arrivalDay),
+          ...(window ? { sweepRad: window.sweepRad } : {}),
+        }
+      : undefined;
+  const launchDay = window ? window.launchDay : simDep;
+  const timeline: MissionTimeline = {
+    dep_day: launchDay,
+    flyby_day: arrivalDay,
+    arr_day: simDep + (freeReturn ? 2 * tofDays : tofDays),
+  };
   const cislunarTrajectory = buildCislunarTrajectory(
     {
+      parking_orbit: {
+        altitude_km: parkingAltKm,
+        inclination_deg: cell.feasible ? cell.inclinationDeg : site.latDeg,
+      },
       lunar_arrival: {
         type: freeReturn ? 'flyby' : landing ? 'orbit_and_land' : 'orbit',
         altitude_km: 100,
@@ -1085,10 +1136,14 @@ export function computePlanApplyMoon(
       },
     },
     {
-      dep_day_sim: simDep,
-      transit_days: tofDays,
+      dep_day_sim: launchDay,
+      transit_days: arrivalDay - launchDay,
       is_return_trip: freeReturn,
-      events: { arrival: tofDays },
+      events: {
+        ...(window ? { tli: window.tliDay - launchDay } : {}),
+        arrival: arrivalDay - launchDay,
+      },
+      planes,
     },
   );
   const { outPts, retPts } = buildCislunarArcs(timeline, freeReturn);
@@ -1106,11 +1161,16 @@ export function computePlanApplyMoon(
       vehicle: extras.vehicle ?? '—',
       payload: extras.payload ?? '—',
       ...(extras.dest ? { dest: extras.dest } : {}),
-      ...(extras.fleet_refs ? { fleet_refs: extras.fleet_refs } : {}),
+      // the site the flight launches from (its pad named and modelled), beside the plan's rocket
+      fleet_refs: [
+        ...(extras.fleet_refs ?? []).filter((r) => r.role !== 'launch-site'),
+        { id: site.catalogId, role: 'launch-site' as const },
+      ],
       ...(landing ? { lunarLander: poweredLander('moon') } : {}),
       dv_total: defaults.dvFallback,
       dv_used: null,
       dep_label: `Day ${depDay}`,
+      ...(window ? { planLaunchUtcMs: SIM_DAY_EPOCH_MS + launchDay * 86_400_000 } : {}),
       arr_label: `Day ${depDay + (timeline.arr_day - simDep)}`,
       arrival_days: timeline.arr_day - simDep,
       timeline,

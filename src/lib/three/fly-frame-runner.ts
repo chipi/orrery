@@ -69,7 +69,7 @@ import {
 import { flybySlowmoSpeed } from '$lib/orbital/flyby-shot-schedule';
 import { cruisePace, PACED_CRUISE } from '$lib/fly/cruise-pace';
 import { EARTHRISE_BEFORE_D, earthriseSpeed } from '$lib/orbital/cislunar/earthrise-shot';
-import { cislunarSunDir, earthTurn, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
+import { cislunarSunDir, earthAxes, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
 import { flyVelocitySon } from '$lib/sensory/sonify/fly-velocity';
 import { gyro } from '$lib/sensory/device-orientation';
 import { integrateEarthCoastPreview, sampleForwardArc } from '$lib/fly/fly-frame-coast';
@@ -339,9 +339,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let cislunarSunLight: THREE.Object3D | null = null;
   let cislunarEarth: THREE.Object3D | null = null;
   let cislunarAmbient: THREE.AmbientLight | null = null;
-  const earthSpinQ = new THREE.Quaternion();
-  const EARTH_FLIP_Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);
-  const earthTiltAxis = new THREE.Vector3();
+  const earthX = new THREE.Vector3();
+  const earthY = new THREE.Vector3();
+  const earthZ = new THREE.Vector3();
+  const earthBasis = new THREE.Matrix4();
   // The montage camera's own eased transform. Eased from what the cruise pipeline wrote that frame,
   // the glide never built up: it settled 22% of the way to the shot each frame, so a hero stood
   // off its designed frame (storyboard 10: a backlit Mercury shown half-lit, the ship lost).
@@ -349,7 +350,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   const montageLook = new THREE.Vector3();
   // The flyby the montage camera last framed: a new flyby, or a return to the montage, cuts.
   let montageFlybyMet: number | null = null;
-  const Y_AXIS = new THREE.Vector3(0, 1, 0);
   const still = createStillGate();
   const stillKey: number[] = [];
   const pokeStill = () => still.poke(performance.now());
@@ -1983,16 +1983,16 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         cislunarAmbient.intensity = flyCam.crewViewActive
           ? CISLUNAR_AMBIENT_CREW
           : CISLUNAR_AMBIENT;
-      // Earth turned to its hour: the face the Sun stood over that day toward the Sun.
+      // Earth on its real axis, turned to its hour (the face the Sun stood over toward the Sun).
       cislunarEarth ??= cislunarScene.getObjectByName('cislunar-earth') ?? null;
       if (cislunarEarth) {
-        const sd = cislunarSunDir(bridge.simDay, realDay);
-        const { spinRad, tiltRad } = earthTurn(realDay, bridge.simDay);
-        earthSpinQ.setFromAxisAngle(Y_AXIS, spinRad);
-        cislunarEarth.quaternion
-          .setFromAxisAngle(earthTiltAxis.set(-sd.z, 0, sd.x).normalize(), tiltRad)
-          .multiply(earthSpinQ)
-          .multiply(EARTH_FLIP_Q);
+        const { north, greenwich } = earthAxes(realDay, bridge.simDay);
+        earthX.set(greenwich.x, greenwich.y, greenwich.z);
+        earthY.set(north.x, north.y, north.z);
+        earthZ.crossVectors(earthX, earthY);
+        cislunarEarth.quaternion.setFromRotationMatrix(
+          earthBasis.makeBasis(earthX, earthY, earthZ),
+        );
       }
       if (cislunarMoonMeshRef) {
         cislunarMoonMeshRef.position.set(

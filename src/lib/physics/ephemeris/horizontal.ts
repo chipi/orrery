@@ -106,6 +106,23 @@ export function eclipticToEquatorialVec(vec: Vec3, jd: number): Vec3 {
   return { x: vec.x, y: vec.y * ce - vec.z * se, z: vec.y * se + vec.z * ce };
 }
 
+/** The inverse of `eclipticToEquatorialVec`: equator of date → ecliptic of date. */
+export function equatorialToEclipticVec(vec: Vec3, jd: number): Vec3 {
+  const eps = meanObliquityRad(jd);
+  const ce = Math.cos(eps);
+  const se = Math.sin(eps);
+  return { x: vec.x, y: vec.y * ce + vec.z * se, z: -vec.y * se + vec.z * ce };
+}
+
+/** The inverse of `precessEclipticJ2000ToDate`: ecliptic of date → ecliptic of J2000. */
+export function precessEclipticDateToJ2000(vec: Vec3, jd: number): Vec3 {
+  const theta =
+    ((GENERAL_PRECESSION_ARCSEC_PER_CENTURY * centuriesSinceJ2000(jd)) / 3600) * (Math.PI / 180);
+  const c = Math.cos(theta);
+  const s = Math.sin(theta);
+  return { x: vec.x * c + vec.y * s, y: -vec.x * s + vec.y * c, z: vec.z };
+}
+
 /** Geocentric ecliptic rectangular (AU) → equatorial RA/Dec at Julian Day jd. */
 export function eclipticToEquatorial(vec: Vec3, jd: number): Equatorial {
   const { x: xq, y: yq, z: zq } = eclipticToEquatorialVec(vec, jd);

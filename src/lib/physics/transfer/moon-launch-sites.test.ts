@@ -26,6 +26,13 @@ describe('the Moon chart per launch site (RFC-046 step 3)', () => {
       expect(!src.primary, id).toBe(s.secondary === true);
       expect(Boolean(s.azimuthsDeg) !== Boolean(s.inclinationsDeg), id).toBe(true);
     }
+    for (const id of MOON_SITE_IDS) {
+      const s = MOON_SITES[id];
+      const cat = JSON.parse(
+        readFileSync(`static/data/fleet/launch-site/${s.catalogId}.json`, 'utf8'),
+      );
+      expect([s.latDeg, s.lonDeg], id).toEqual([cat.lat, cat.lon]);
+    }
     expect(MOON_SITE_IDS.filter((id) => MOON_SITES[id].secondary)).toEqual([
       'vostochny',
       'wenchang',

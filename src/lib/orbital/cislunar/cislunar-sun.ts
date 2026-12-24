@@ -5,7 +5,7 @@
 import { julianDay, skyPosition } from '$lib/physics/ephemeris';
 import { geocentricSun } from '$lib/physics/ephemeris/planets';
 import { gmstRad } from '$lib/physics/ephemeris/time';
-import { eclipticToScene } from './cislunar-geometry';
+import { eclipticToScene, equatorialOfDateToScene } from './cislunar-geometry';
 
 /** sim-day's epoch (sim-day.ts): 2000-01-01T00:00Z. */
 export const SIM_DAY_EPOCH_MS = Date.UTC(2000, 0, 1);
@@ -29,8 +29,7 @@ export function simDayDate(simDay: number): Date {
  *  callers whose clock starts at the launch date's midnight; the Sun follows the scene clock, as
  *  the Moon does. */
 export function cislunarSunDir(simDay: number, _realDay: number = simDay): Dir3 {
-  // The Sun's ecliptic latitude is arc-seconds: it is set in the ecliptic (the scene's x-z plane),
-  // where Earth's turn (`earthTurn`) is reckoned.
+  // The Sun's ecliptic latitude is arc-seconds: it is set in the ecliptic (the scene's x-z plane).
   const s = eclipticToScene(geocentricSun(julianDay(simDayDate(simDay))));
   const r = Math.hypot(s.x, s.z);
   return { x: s.x / r, y: 0, z: s.z / r };
@@ -49,23 +48,22 @@ export function earthSubSolar(simDay: number): { latDeg: number; lonDeg: number 
 export const SCENE_NORTH = { x: 0, y: -1, z: 0 } as const;
 
 /**
- * The globe's turn so the face toward the scene's Sun is the one the Sun stood over that day, and
- * Earth spins the way the Moon goes round it. A three.js sphere (Greenwich toward +x, north +y)
- * is first turned half over about x, so its north is the scene's (-y) and east lies toward +z;
- * then spun about y by `spinRad` (as Object3D.rotation.y); then tilted by `tiltRad` about the
- * horizontal axis across the Sun's line (positive turns the Sun's direction toward +y), which
- * brings the sub-solar latitude onto it. The crew's whole-Earth views show the continents and the
- * lit pole of their hour, not a fixed face.
+ * Earth's axes in the scene at an instant (unit vectors): its north pole and Greenwich on the
+ * equator, from the equator of date and Greenwich mean sidereal time, in the frame the parking
+ * orbits of /plan flights are drawn in (RFC-046 decision 12), so a launch site's orbit passes over
+ * it. The Sun's sub-solar point follows from these (the scene Sun is the real one). A three.js
+ * sphere (Greenwich +x, north +y, east -z) takes them as its x and y axes.
  *
- * `simDay` is the real instant (the hour sets the face); `sceneDay`, the scene clock that places
+ * `simDay` is the real instant (the hour turns Greenwich); `sceneDay`, the scene clock that places
  * the Moon and the Sun, when it differs (a flight whose clock starts at its launch date's midnight).
  */
-export function earthTurn(
+export function earthAxes(
   simDay: number,
   sceneDay: number = simDay,
-): { spinRad: number; tiltRad: number } {
-  const s = cislunarSunDir(sceneDay, simDay);
-  const a = Math.atan2(s.z, s.x);
-  const { latDeg, lonDeg } = earthSubSolar(simDay);
-  return { spinRad: (lonDeg * Math.PI) / 180 - a, tiltRad: (latDeg * Math.PI) / 180 };
+): { north: Dir3; greenwich: Dir3 } {
+  const th = gmstRad(julianDay(simDayDate(simDay)));
+  return {
+    north: equatorialOfDateToScene({ x: 0, y: 0, z: 1 }, sceneDay),
+    greenwich: equatorialOfDateToScene({ x: Math.cos(th), y: Math.sin(th), z: 0 }, sceneDay),
+  };
 }

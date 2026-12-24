@@ -44,6 +44,10 @@ export interface GeoTransfer {
   depSpeedKms: number;
   /** False when the short-way Lambert has no feasible solution for this cell. */
   feasible: boolean;
+  /** The transfer plane's pole and the parking orbit's, unit vectors in the equatorial frame of
+   *  date (the same plane unless the site cannot reach the Moon's): what /fly draws (decision 12). */
+  transferPole?: Vec3;
+  parkingPole?: Vec3;
 }
 
 /** Infeasible-cell sentinel (shared with the heliocentric grid's colour scale). */
@@ -137,7 +141,22 @@ export function geoTransferDv(
       planeChangeDeg: dI / DEG,
       depSpeedKms: vP,
       feasible: true,
+      transferPole: n,
+      parkingPole: inPlane ? n : parkingPoleUnder(r1, inc),
     };
   }
   return best;
+}
+
+/**
+ * The pole of the parking plane of inclination `incDeg` that passes closest to the TLI point `r1`:
+ * its farthest-from-the-equator point under r1 (same right ascension), short of r1's declination
+ * by the plane change the TLI folds in. Prograde (pole north).
+ */
+function parkingPoleUnder(r1: Vec3, incDeg: number): Vec3 {
+  const ra = Math.atan2(r1.y, r1.x);
+  // a plane's southernmost point lies toward its pole's right ascension
+  const s = r1.z < 0 ? 1 : -1;
+  const si = Math.sin(incDeg * DEG);
+  return { x: s * si * Math.cos(ra), y: s * si * Math.sin(ra), z: Math.cos(incDeg * DEG) };
 }

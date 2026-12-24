@@ -1,7 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { cislunarSunDir, earthSubSolar, earthTurn, simDayDate } from './cislunar-sun';
+import { cislunarSunDir, earthAxes, earthSubSolar, simDayDate } from './cislunar-sun';
 import { moonEciPos } from './cislunar-geometry';
+
+/** The globe's turn as the frame runner sets it: Greenwich and north as the sphere's x and y. */
+function globeQ(day: number, sceneDay = day): THREE.Quaternion {
+  const { north, greenwich } = earthAxes(day, sceneDay);
+  const x = new THREE.Vector3(greenwich.x, greenwich.y, greenwich.z);
+  const y = new THREE.Vector3(north.x, north.y, north.z);
+  const z = new THREE.Vector3().crossVectors(x, y);
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+}
 import { moonPhase } from '$lib/physics/ephemeris/moon-observer';
 
 describe('the cislunar Sun on the flight date', () => {
@@ -32,14 +41,10 @@ describe('the cislunar Sun on the flight date', () => {
     expect(p.lonDeg).toBeLessThan(19);
   });
 
-  it('turns the globe so the sub-solar point faces the scene Sun', () => {
-    const { spinRad, tiltRad } = earthTurn(blueMarble);
+  it('sets the globe on its real axis, the sub-solar point toward the scene Sun', () => {
     const sd = cislunarSunDir(blueMarble);
     const sun = new THREE.Vector3(sd.x, sd.y, sd.z);
-    const q = new THREE.Quaternion()
-      .setFromAxisAngle(new THREE.Vector3(-sd.z, 0, sd.x).normalize(), tiltRad)
-      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), spinRad))
-      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI));
+    const q = globeQ(blueMarble);
     // A three.js sphere's surface at (lat, lon): Greenwich on +x, north +y, east toward -z.
     const { latDeg, lonDeg } = earthSubSolar(blueMarble);
     const la = (latDeg * Math.PI) / 180;
@@ -49,22 +54,17 @@ describe('the cislunar Sun on the flight date', () => {
       Math.sin(la),
       -Math.cos(la) * Math.sin(lo),
     );
-    expect(p.applyQuaternion(q).angleTo(sun)).toBeLessThan(1e-9);
-    // Earth's north pole is the scene's, the Moon's orbit pole.
+    // The globe is set by its real axis and sidereal time, the sub-solar point by the Sun's apparent
+    // place: they agree to 0.003° (2026-12-24); within 0.01°.
+    expect((p.applyQuaternion(q).angleTo(sun) * 180) / Math.PI).toBeLessThan(0.01);
+    // Earth's north pole: the scene's north (-y), tilted the obliquity (23.44°) off it.
     const pole = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
-    expect(pole.y).toBeLessThan(-0.9);
+    expect((pole.angleTo(new THREE.Vector3(0, -1, 0)) * 180) / Math.PI).toBeCloseTo(23.44, 1);
   });
 
   it('spins Earth the way the Moon goes round it', () => {
     const at = (d: number) => {
-      const { spinRad, tiltRad } = earthTurn(d);
-      const sd = cislunarSunDir(d);
-      return new THREE.Vector3(1, 0, 0).applyQuaternion(
-        new THREE.Quaternion()
-          .setFromAxisAngle(new THREE.Vector3(-sd.z, 0, sd.x).normalize(), tiltRad)
-          .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), spinRad))
-          .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI)),
-      );
+      return new THREE.Vector3(1, 0, 0).applyQuaternion(globeQ(d));
     };
     // Greenwich an hour later has moved +x toward +z, as the Moon does (moonEciPos).
     const g0 = at(blueMarble);
@@ -82,12 +82,8 @@ describe('the cislunar Sun on the flight date', () => {
   it('shows the Apollo 8 crew Earth centred near Greenwich at Earthrise, three-quarters lit', () => {
     // 075:49 GET, 16:40 UTC on 24 Dec 1968: the sub-lunar point leads the sub-solar by the Moon's age.
     const day = (Date.UTC(1968, 11, 24, 16, 40) - Date.UTC(2000, 0, 1)) / 86_400_000;
-    const { spinRad, tiltRad } = earthTurn(day);
     const sd = cislunarSunDir(day);
-    const q = new THREE.Quaternion()
-      .setFromAxisAngle(new THREE.Vector3(-sd.z, 0, sd.x).normalize(), tiltRad)
-      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), spinRad))
-      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI));
+    const q = globeQ(day);
     const m = moonEciPos(day);
     const toMoon = new THREE.Vector3(m.x, m.y, m.z).normalize().applyQuaternion(q.clone().invert());
     // Back in the sphere's own frame: east is -z.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { parseMoonSite } from '$lib/physics/transfer/moon-launch-sites';
   import { moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
   import { simDayDate } from '$lib/orbital/cislunar/cislunar-sun';
   import { ensureMoon } from '$lib/data/moon';
@@ -650,6 +651,12 @@
   let launchUtcFor: string | null = null;
   $effect(() => {
     const id = mission?.id;
+    // A /plan flight: its launch window's liftoff, no launch entry to look up.
+    if (requestedFlightLoaded && !id) {
+      launchUtcFor = null;
+      launchUtcMs = mission?.planLaunchUtcMs ?? null;
+      return;
+    }
     if (!requestedFlightLoaded || !id || id === launchUtcFor) return;
     launchUtcFor = id;
     // A previous mission's instant must not light this one.
@@ -2973,6 +2980,10 @@
     // a mission swap mid-flight discards the in-flight load.
     if (mission.id) {
       void loadOpeningAssets(mission.id, mission.fleet_refs ?? [], mission.vehicle ?? null);
+    } else {
+      // A /plan Moon flight names the site it launches from (RFC-046 decision 12).
+      const site = (mission.fleet_refs ?? []).filter((r) => r.role === 'launch-site');
+      if (site.length > 0) void loadOpeningAssets('', site, null);
     }
   }
 
@@ -2989,9 +3000,9 @@
     // untrack: this runs from effects; reading page reactively here would
     // re-fire them on every page mutation (see the URL-sync effect below).
     const locale = untrack(() => localeFromPage(page));
-    // Mission hero — first image in the gallery.
+    // Mission hero — first image in the gallery (none for a /plan flight).
     try {
-      const gallery = await getMissionGallery(missionId);
+      const gallery = missionId ? await getMissionGallery(missionId) : [];
       if (myLoadId !== openingLoadId) return;
       openingMissionHeroUrl = gallery[0] ?? null;
     } catch {
@@ -3484,6 +3495,8 @@
             url.searchParams.get('loops'),
             url.searchParams.get('branch'),
           );
+        // The Moon's launch site (RFC-046), Kennedy when absent.
+        else extras.site = parseMoonSite(url.searchParams.get('site'));
         // The Moon on the flight's dates (RFC-046): the cislunar scene, the Sun's light, the descent.
         await ensureMoonForFlight(
           MOON_GRID_EPOCH_JD + depDay - 1,

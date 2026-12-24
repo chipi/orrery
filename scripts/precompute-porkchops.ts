@@ -15,6 +15,12 @@
  * Run with: npx tsx scripts/precompute-porkchops.ts
  */
 
+import {
+  DEFAULT_MOON_SITE,
+  MOON_SITES,
+  MOON_SITE_IDS,
+  type MoonSiteId,
+} from '../src/lib/physics/transfer/moon-launch-sites';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
@@ -170,12 +176,22 @@ function specFor(id: PlanDestinationId): { spec: DestinationSpec; dep: [number, 
   return { spec, dep: DEP_RANGE_DAYS };
 }
 
-function credit(id: PlanDestinationId, failed: number, cells: number): string {
+function credit(
+  id: PlanDestinationId,
+  failed: number,
+  cells: number,
+  site: MoonSiteId = DEFAULT_MOON_SITE,
+): string {
   const burns =
     'Each cell is what the mission burns after a 200 km Earth parking orbit (src/lib/physics/transfer/mission-dv.ts, RFC-044): the departure burn, then per type a capture at periapsis into a long ellipse (1.1 planet radii × a third of the sphere of influence), a rendezvous at a small body, a moon-orbit insertion, a descent from orbit, or for Venus, Mars and Titan an entry and landing with the propulsive part only (Mars ~0.3 km/s, derived); a flyby burns nothing at the destination. Planet GM and radii: JPL DE440 and IAU 2015 (NAIF).';
   const cellsNote = `${failed} of ${cells} cells have no transfer.`;
-  if (id === 'moon')
-    return `Computed at build time via the geocentric Lambert model (src/lib/physics/transfer/lambert-geocentric.ts, ADR-085), solved by the kernel's Lambert solver (Izzo 2015, RFC-043) in the ecliptic plane: TLI from the parking orbit, LOI into a 100 km lunar orbit (patched conic). Moon ephemeris: Schlyter/Brown analytic. Validated against Apollo TLI ~3.05–3.15 / LOI ~0.8–0.9 km/s. ${burns} Earth→Moon: ${cellsNote}`;
+  if (id === 'moon') {
+    const st = MOON_SITES[site];
+    const planes = st.azimuthsDeg
+      ? `launch azimuths ${st.azimuthsDeg[0]}–${st.azimuthsDeg[1]}°`
+      : `parking-orbit inclinations ${st.inclinationsDeg!.join(' / ')}°`;
+    return `Computed at build time via the geocentric Lambert model (src/lib/physics/transfer/lambert-geocentric.ts, ADR-085, RFC-046) in 3D, solved by the kernel's Lambert solver (Izzo 2015, RFC-043): launched from ${site} (${st.latDeg}° N; ${planes}, ${st.source}${st.secondary ? ', a secondary source' : ''}) at the best time of day, the parking orbit turned into the Moon's plane where the site reaches it, else the plane change in the TLI; the ascent's cost against a due-east launch included; LOI into a 100 km lunar orbit (patched conic). Moon: JPL Horizons (RFC-046). Checked against Apollo 11's TLI and LOI. ${burns} Earth→Moon: ${cellsNote}`;
+  }
   const moon = MOONS.find((m) => m.id === id);
   if (moon)
     return `Computed at build time via the multi-leg patched-conic model (src/lib/physics/transfer/moon-transfer.ts, ADR-086): the Earth→${moon.host} leg by the kernel's 3D Lambert solver (Izzo 2015, RFC-043), the moon leg the best 3D approach to ${moon.id}, timed to meet it (#681). ${burns} Earth→${moon.host}→${moon.id}: ${cellsNote} Two-body teaching estimate, a direct capture; real missions use gravity-assist tours to reduce the moon leg.`;
@@ -191,6 +207,7 @@ function precompute(
   id: PlanDestinationId,
   family: LoopFamily = NO_LOOPS,
   tofRange?: [number, number],
+  site: MoonSiteId = DEFAULT_MOON_SITE,
 ): string {
   const { spec, dep } = specFor(id);
   const [w, h] = STEPS;
@@ -202,7 +219,7 @@ function precompute(
     const tof = tofStart + (j / (h - 1)) * (tofEnd - tofStart);
     for (let i = 0; i < w; i++) {
       const d = depStart + (i / (w - 1)) * (depEnd - depStart);
-      const all = missionDvAll(id, d, tof, family);
+      const all = missionDvAll(id, d, tof, family, site);
       if (!all.FLYBY?.feasible) failed++;
       for (const k of MISSION_KINDS) {
         const m = all[k];
@@ -221,16 +238,17 @@ function precompute(
   const out = {
     destination: id,
     ...(family.loops > 0 ? { loops: family.loops, branch: family.branch } : {}),
+    ...(id === 'moon' ? { site } : {}),
     dep_range_days: dep,
     tof_range_days: tofRange ?? spec.tof_range_days,
     steps: STEPS,
     mission_types: types,
     tof_axis_unit: spec.tof_axis_unit,
     dv_color_range: Object.fromEntries(types.map((k) => [k, range(grids[k]!)])),
-    model: id === 'moon' ? 'ecliptic-plane' : '3d',
+    model: '3d',
     solver: 'izzo',
     grids,
-    credit: credit(id, failed, w * h) + loops,
+    credit: credit(id, failed, w * h, site) + loops,
   };
   // One grid row a line: the file stays diffable at a third of the indented size.
   return (
@@ -289,11 +307,14 @@ async function main() {
     await writeFile(path, json);
     process.stdout.write(` ${(json.length / 1024).toFixed(0)} KB\n`);
   }
-  // Geocentric Moon grid (ADR-085).
-  process.stdout.write('  moon (geocentric)…');
-  const moonJson = precompute('moon');
-  await writeFile(join(OUT_DIR, 'earth-to-moon.json'), moonJson);
-  process.stdout.write(` ${(moonJson.length / 1024).toFixed(0)} KB\n`);
+  // The Earth→Moon grids, one a launch site (RFC-046): Kennedy's is the default file.
+  for (const site of MOON_SITE_IDS) {
+    process.stdout.write(`  moon from ${site}…`);
+    const moonJson = precompute('moon', NO_LOOPS, undefined, site);
+    const file = site === DEFAULT_MOON_SITE ? 'earth-to-moon.json' : `earth-to-moon-${site}.json`;
+    await writeFile(join(OUT_DIR, file), moonJson);
+    process.stdout.write(` ${(moonJson.length / 1024).toFixed(0)} KB\n`);
+  }
 
   // Loop families (RFC-045): each on its own axis, from its shortest transfer.
   let loopGrids = 0;
@@ -317,7 +338,7 @@ async function main() {
   await moons;
 
   console.log(
-    `Done. ${DESTINATIONS.length + 1 + MOONS.length + loopGrids} grids written to ${OUT_DIR}/`,
+    `Done. ${DESTINATIONS.length + MOON_SITE_IDS.length + MOONS.length + loopGrids} grids written to ${OUT_DIR}/`,
   );
 }
 

@@ -99,10 +99,9 @@
     "model": {
       "type": "string",
       "enum": [
-        "3d",
-        "ecliptic-plane"
+        "3d"
       ],
-      "description": "Geometry the grid was solved in (RFC-043): '3d' with the real orbital tilts, 'ecliptic-plane' for the Earth→Moon grid (ADR-085, follow-up #682)."
+      "description": "Geometry the grid was solved in (RFC-043): '3d' with the real orbital tilts; the Earth→Moon grids too since RFC-046, from a launch site."
     },
     "loops": {
       "description": "Full loops round the Sun before the arrival (RFC-045); absent for single-revolution grids.",
@@ -118,6 +117,18 @@
       "enum": [
         "lower",
         "higher"
+      ]
+    },
+    "site": {
+      "description": "The launch site of an Earth→Moon grid (RFC-046): its parking-orbit planes set the cost; one grid a site.",
+      "type": "string",
+      "enum": [
+        "kennedy",
+        "baikonur",
+        "vostochny",
+        "sriharikota",
+        "wenchang",
+        "tanegashima"
       ]
     },
     "solver": {

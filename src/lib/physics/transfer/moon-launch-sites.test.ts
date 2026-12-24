@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { missionDv } from './mission-dv';
+import { NO_LOOPS } from './loops';
 import { geoTransferDv } from './lambert-geocentric';
 import { EPOCH_JD, moonEquatorialKm } from './lambert-geocentric-grid.constants';
 import {
@@ -92,3 +95,28 @@ function moonUnitZ(gridDay: number): number {
   const { pos } = moonEquatorialKm(EPOCH_JD + gridDay);
   return pos.z / Math.hypot(pos.x, pos.y, pos.z);
 }
+
+describe('the baked Moon grids, one a site (RFC-046 step 4)', () => {
+  for (const id of MOON_SITE_IDS) {
+    const path = `static/data/porkchop/earth-to-moon${id === 'kennedy' ? '' : `-${id}`}.json`;
+    it(`${id}: its cheapest orbit cell is the model at those dates`, () => {
+      expect(existsSync(path), path).toBe(true);
+      const g = JSON.parse(readFileSync(path, 'utf8'));
+      expect(g.site).toBe(id);
+      expect(g.model).toBe('3d');
+      const [w, h] = g.steps;
+      const [d0, d1] = g.dep_range_days;
+      const [t0, t1] = g.tof_range_days;
+      const grid: (number | null)[][] = g.grids.ORBIT;
+      let best = { v: Infinity, i: 0, j: 0 };
+      for (let j = 0; j < h; j++)
+        for (let i = 0; i < w; i++) {
+          const v = grid[j][i];
+          if (v != null && v < best.v) best = { v, i, j };
+        }
+      const dep = d0 + (best.i / (w - 1)) * (d1 - d0);
+      const tof = t0 + (best.j / (h - 1)) * (t1 - t0);
+      expect(missionDv('moon', 'ORBIT', dep, tof, NO_LOOPS, id).total).toBeCloseTo(best.v, 3);
+    });
+  }
+});

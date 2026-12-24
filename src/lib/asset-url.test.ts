@@ -88,6 +88,8 @@ describe('resolveDataOrigin (RFC-045 loop grids)', () => {
   it('streams a loop grid on the device, keeps every other data file local', () => {
     expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '')).toBe(STREAM_ORIGIN);
     expect(resolveDataOrigin('porkchop/earth-to-venus.json', true, '')).toBe('');
+    expect(resolveDataOrigin('porkchop/earth-to-moon.json', true, '')).toBe('');
+    expect(resolveDataOrigin('porkchop/earth-to-moon-wenchang.json', true, '')).toBe(STREAM_ORIGIN);
     expect(resolveDataOrigin('rockets.json', true, '/b')).toBe('/b');
     expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', false, '/b')).toBe('/b');
     expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '', true)).toBe('');

@@ -59,7 +59,6 @@ const INFEASIBLE: GeoTransfer = {
 };
 
 const DEG = Math.PI / 180;
-const dot = (a: Vec3, b: Vec3) => a.x * b.x + a.y * b.y + a.z * b.z;
 const cross = (a: Vec3, b: Vec3): Vec3 => ({
   x: a.y * b.z - a.z * b.y,
   y: a.z * b.x - a.x * b.z,
@@ -77,11 +76,11 @@ const unit = (a: Vec3): Vec3 => scale(a, 1 / len(a));
  * In Earth's equatorial frame of date: the Moon at arrival, at declination δ, sets the transfer
  * plane through Earth's centre; the launch time turns the parking orbit's node into it. When the
  * site reaches an inclination of at least |δ| (its azimuth limits), the parking orbit is inclined
- * i = max(latitude, |δ|) and the TLI, at the Moon's antipode, is in-plane (a 180° transfer, the
- * parking plane's pole given); the cell pays the ascent's loss of Earth's rotation for that
- * inclination. Otherwise the parking orbit is the site's highest inclination, the TLI at its
- * highest latitude under the antipode's longitude, and the transfer's plane change is in the TLI.
- * Both nodes of a plane are tried; the cheaper is the cell. TLI is the vector change from the
+ * i = max(latitude, |δ|) (or its cheapest sourced plane) and the TLI, at the Moon's antipode, is
+ * in-plane (a 180° transfer, the plane's pole given); the cell pays the ascent's cost for that
+ * inclination. Otherwise the parking orbit is the site's highest plane and the transfer is flown
+ * in the nearest plane holding the Moon (inclination |δ|), the plane change Δi = |δ| − i folded
+ * into the TLI by the law of cosines. Both nodes of a plane are tried; the cheaper is the cell. TLI is the vector change from the
  * parking orbit's velocity; LOI the patched-conic capture of the vector v∞ against the Moon's
  * real velocity (ADR-085).
  */
@@ -101,55 +100,42 @@ export function geoTransferDv(
   const z: Vec3 = { x: 0, y: 0, z: 1 };
 
   let best: GeoTransfer = INFEASIBLE;
+  // The transfer is solved in the plane the Moon needs: the parking plane itself when the site
+  // reaches it, else the plane of inclination |δ| (the nearest), the plane change Δi = |δ| − i
+  // folded into the TLI at the parking orbit's speed (the law of cosines).
+  const planeInc = inPlane ? inc : Math.abs(decDeg);
+  const dI = inPlane ? 0 : (Math.abs(decDeg) - inc) * DEG;
   for (const side of [1, -1]) {
-    let r1: Vec3;
-    let n: Vec3;
-    if (inPlane) {
-      // The plane holding u at inclination `inc`: its pole n ⊥ u with n·z = cos(inc).
-      const e1 = unit(sub(z, scale(u, u.z)));
-      const e2 = cross(u, e1);
-      const a = Math.min(1, Math.cos(inc * DEG) / Math.cos(decDeg * DEG));
-      n = unit({
-        x: a * e1.x + side * Math.sqrt(1 - a * a) * e2.x,
-        y: a * e1.y + side * Math.sqrt(1 - a * a) * e2.y,
-        z: a * e1.z + side * Math.sqrt(1 - a * a) * e2.z,
-      });
-      r1 = scale(u, -R_LEO);
-    } else {
-      // The parking orbit's highest (or lowest) latitude point under the antipode's longitude.
-      const ra = Math.atan2(-u.y, -u.x);
-      const lat = Math.sign(-u.z || 1) * inc * DEG;
-      const rHat = {
-        x: Math.cos(lat) * Math.cos(ra),
-        y: Math.cos(lat) * Math.sin(ra),
-        z: Math.sin(lat),
-      };
-      r1 = scale(rHat, R_LEO);
-      // there the parking orbit moves due east: its pole is rHat × east, east = z × rHat (unit)
-      const east = unit(cross(z, rHat));
-      n = unit(cross(rHat, east));
-      if (side < 0) continue; // one such point a day reaches furthest toward the Moon
-    }
+    // The plane holding u at inclination `planeInc`: its pole n ⊥ u with n·z = cos(planeInc).
+    const e1 = unit(sub(z, scale(u, u.z)));
+    const e2 = cross(u, e1);
+    const a = Math.min(1, Math.cos(planeInc * DEG) / Math.cos(decDeg * DEG));
+    const n = unit({
+      x: a * e1.x + side * Math.sqrt(1 - a * a) * e2.x,
+      y: a * e1.y + side * Math.sqrt(1 - a * a) * e2.y,
+      z: a * e1.z + side * Math.sqrt(1 - a * a) * e2.z,
+    });
+    const r1 = scale(u, -R_LEO);
     const vPark = scale(unit(cross(n, r1)), V_LEO_CIRC);
-    const res = inPlane
-      ? lambert(r1, r2, tofSec, MU_EARTH, { pole: n })
-      : lambert(r1, r2, tofSec, MU_EARTH);
+    const res = lambert(r1, r2, tofSec, MU_EARTH, { pole: n });
     if (!res) continue;
-    const tli = len(sub(res.v1, vPark));
+    const vP = len(res.v1);
+    const tli = inPlane
+      ? len(sub(res.v1, vPark))
+      : Math.sqrt(vP * vP + V_LEO_CIRC * V_LEO_CIRC - 2 * vP * V_LEO_CIRC * Math.cos(dI));
     const vInf = len(sub(res.v2, vMoon));
     const loi = Math.sqrt(vInf * vInf + (2 * MU_MOON) / R_LLO) - V_LLO_CIRC;
     const ascentLoss = ascentLossKms(site, inc);
     const total = ascentLoss + tli + loi;
     if (!isFinite(total) || total >= best.total) continue;
-    const hTransfer = unit(cross(r1, res.v1));
     best = {
       tli,
       loi,
       ascentLoss,
       total,
       inclinationDeg: inc,
-      planeChangeDeg: Math.acos(Math.max(-1, Math.min(1, dot(hTransfer, n)))) / DEG,
-      depSpeedKms: len(res.v1),
+      planeChangeDeg: dI / DEG,
+      depSpeedKms: vP,
       feasible: true,
     };
   }

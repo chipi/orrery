@@ -64,10 +64,11 @@ export function resolveLocaleBundleOrigin(
 }
 
 /** Data files the mobile build streams rather than ships (pruned by
- *  scripts/mobile/prune-streamed-assets.mjs): /plan's loop-transfer grids (RFC-045) and the Moon's
- *  decades outside 2000–2049 (RFC-046 decision 5). */
+ *  scripts/mobile/prune-streamed-assets.mjs): /plan's loop-transfer grids (RFC-045), the Moon
+ *  chart's five non-default launch sites, and the Moon's decades outside 2000–2049 (RFC-046
+ *  decisions 5 and 10). */
 export const STREAMED_DATA =
-  /^(porkchop\/earth-to-[a-z]+-[12][lh]|ephemeris\/moon-(19\d\d|20[5-9]\d))\.json$/;
+  /^(porkchop\/earth-to-[a-z]+-[12][lh]|porkchop\/earth-to-moon-[a-z]+|ephemeris\/moon-(19\d\d|20[5-9]\d))\.json$/;
 
 /** Origin for a `/data/<path>` file: the stream origin for a streamed data file under mobile at
  *  device runtime, else the local base (build-time prerender stays local, as for the bundles). */

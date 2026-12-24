@@ -82,10 +82,19 @@ describe('prune-streamed-assets (MOBILE=1)', () => {
   it("streams /plan's loop-transfer grids, keeps the single-revolution ones (RFC-045)", () => {
     const b = seed(dir);
     mkdirSync(path.join(b, 'data/porkchop'), { recursive: true });
-    for (const f of ['earth-to-venus.json', 'earth-to-venus-1l.json', 'earth-to-mars-2h.json'])
+    for (const f of [
+      'earth-to-venus.json',
+      'earth-to-venus-1l.json',
+      'earth-to-mars-2h.json',
+      'earth-to-moon.json',
+      'earth-to-moon-baikonur.json',
+    ])
       writeFileSync(path.join(b, 'data/porkchop', f), '{}');
     run(dir, true);
     expect(existsSync(path.join(b, 'data/porkchop/earth-to-venus.json'))).toBe(true);
+    // the Moon chart: Kennedy's on the device, the other sites streamed (RFC-046)
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-moon.json'))).toBe(true);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-moon-baikonur.json'))).toBe(false);
     expect(existsSync(path.join(b, 'data/porkchop/earth-to-venus-1l.json'))).toBe(false);
     expect(existsSync(path.join(b, 'data/porkchop/earth-to-mars-2h.json'))).toBe(false);
   });

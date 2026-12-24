@@ -177,7 +177,9 @@ async function targets() {
   const porkchop = path.join(BUILD, 'data', 'porkchop');
   if (existsSync(porkchop))
     for (const f of await readdir(porkchop))
-      if (/^earth-to-[a-z]+-[12][lh]\.json$/.test(f)) list.push(path.join(porkchop, f));
+      // …and the Moon chart's five non-default launch sites (RFC-046 decision 10)
+      if (/^earth-to-([a-z]+-[12][lh]|moon-[a-z]+)\.json$/.test(f))
+        list.push(path.join(porkchop, f));
 
   // The Moon's decades outside 2000–2049 (RFC-046 decision 5, ~67 KB each): the device keeps the
   // years round today, so the sky view, /fly and /plan work offline; a Lab date in 1930 or 2090

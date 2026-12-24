@@ -1,3 +1,4 @@
+import type { MoonSiteId } from '$lib/physics/transfer/moon-launch-sites';
 import type { PlanDestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 import type { MissionKind } from '$lib/physics/transfer/mission-dv';
 
@@ -30,12 +31,14 @@ export interface PorkchopGrid {
    *  except Earth→Moon, whose narrow range keeps its porkchop from being a flat blob (ADR-085). */
   dv_color_range: Partial<Record<MissionType, [number, number]>>;
   /** Geometry the grid was solved in (RFC-043). */
-  model?: '3d' | 'ecliptic-plane';
+  model?: '3d';
   /** The kernel's Lambert solver that computed it (RFC-043). */
   solver?: 'izzo';
   /** A loop family's grid (RFC-045): full loops round the Sun first, and which of the two orbits. */
   loops?: 1 | 2;
   branch?: 'lower' | 'higher';
+  /** An Earth→Moon grid's launch site (RFC-046): one grid a site. */
+  site?: MoonSiteId;
   /** Per type, what the mission burns after a 200 km Earth parking orbit (km/s, unclamped;
    *  `missionDv`, RFC-044), [row][col]: row = TOF axis, col = departure axis. Null where no transfer
    *  exists. */

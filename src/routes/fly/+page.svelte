@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
   import { simDayDate } from '$lib/orbital/cislunar/cislunar-sun';
   import { ensureMoon } from '$lib/data/moon';
   import { julianDay } from '$lib/physics/ephemeris/time';
@@ -3412,6 +3413,13 @@
     if (payloadKg !== null) extras.payload = genericPayloadLine(m.fly_payload_generic(), payloadKg);
     return extras;
   }
+
+  // The scene clock can be scrubbed anywhere in a flight (Juno's tour runs years past its
+  // arrival): the decade it enters loads, and the frames skip the Moon until it has (RFC-046).
+  $effect(() => {
+    const day = simDay;
+    if (!moonSceneReady(day)) void ensureMoon(julianDay(simDayDate(day))).catch(dataLoadFailed);
+  });
 
   /** The Moon (RFC-046) for a flight's dates and for the scene clock's present day: the apply
    *  reads the Moon once at the old clock (the camera reset) before the clock moves. */

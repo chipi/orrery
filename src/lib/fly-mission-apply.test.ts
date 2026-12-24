@@ -1,3 +1,4 @@
+import { dateToSimDay } from '$lib/sim-day';
 import { describe, it, expect } from 'vitest';
 import {
   planTypeFromParam,
@@ -508,7 +509,10 @@ describe('computePlanApplyMoon follows ?type (RFC-044 step 6d)', () => {
     const r = computePlanApplyMoon('FLYBY', 9000, 4, { dvFallback: 0 });
     expect(r.missionMeta.name).toBe('EARTH → MOON · FLYBY');
     expect(r.isFreeReturn).toBe(true);
-    expect(r.timeline.arr_day).toBe(9008);
+    // on the scene clock (sim days from 2000-01-01): /plan's day 9000 is 9000 days after 2026-01-01
+    expect(r.timeline.dep_day).toBe(9000 + dateToSimDay('2026-01-01')!);
+    expect(r.timeline.arr_day - r.timeline.dep_day).toBe(8);
+    expect(r.missionMeta.arr_label).toBe('Day 9008');
     const pass = r.cislunarTrajectory.phases.find((p) => p.type === 'lunar_flyby')!;
     expect(pass.start_met_days).toBeLessThan(4);
     expect(pass.end_met_days).toBeGreaterThan(4);

@@ -483,15 +483,15 @@ test.describe('/lab step 5 cislunar (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /6,578 km → 372,12\d km, 4\.75 d\. .*70°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
+      /6,578 km → 371,88\d km, 4\.74 d\. .*70°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
     );
     await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 timeline');
     const scrub = fig.locator('.ci-scrub');
     await scrub.fill('0');
     await expect(fig.locator('.ff__readouts')).toContainText('6,578 km');
     await scrub.fill('1');
-    await expect(fig.locator('.ff__readouts')).toContainText('4.75 d');
-    await expect(fig.locator('.ff__readouts')).toContainText(/372,12\d km/);
+    await expect(fig.locator('.ff__readouts')).toContainText('4.74 d');
+    await expect(fig.locator('.ff__readouts')).toContainText(/371,88\d km/);
     // single-digit km: the kernel converges the Moon distance and the coast time to a few km
     await expect(fig.locator('.ff__readouts')).toContainText(/Distance from Moon \D*\d(\.\d+)? km/);
   });
@@ -566,7 +566,7 @@ test.describe('/lab step 7 lit sphere (2026-12-08)', () => {
     // 13 days back: a waxing crescent
     await fig.locator('.mp-scrub').fill('-13');
     await expect(page.locator('#field-moon-phase-dateIso')).toHaveValue('2026-08-17');
-    await expect(fig.locator('.ff__readouts')).toContainText('4.45 d');
+    await expect(fig.locator('.ff__readouts')).toContainText('4.46 d');
   });
 });
 

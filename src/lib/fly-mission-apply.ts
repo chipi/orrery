@@ -39,6 +39,9 @@ import { parseDeltaV } from '$lib/physics/util/parse-delta-v';
 import { beatSpan, flightBeats } from '$lib/fly/flight-beats';
 import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import { dateToSimDay } from '$lib/sim-day';
+
+/** /plan's grid day 0 (2026-01-01) on the scene clock. */
+const PLAN_GRID_SIM_DAY = dateToSimDay('2026-01-01')!;
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import { flightHasParams } from '$lib/data/flight-record';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
@@ -1063,10 +1066,13 @@ export function computePlanApplyMoon(
 ): MoonPlanApplyResult {
   const landing = type === 'LANDING';
   const freeReturn = type === 'FLYBY';
+  // /plan's days count from its grid's 2026-01-01; the scene clock (sim days) from 2000-01-01, and
+  // the Moon it draws is the real one on that date (RFC-046): the flight runs on the scene clock.
+  const simDep = depDay + PLAN_GRID_SIM_DAY;
   const timeline: MissionTimeline = {
-    dep_day: depDay,
-    flyby_day: depDay + tofDays,
-    arr_day: depDay + (freeReturn ? 2 * tofDays : tofDays),
+    dep_day: simDep,
+    flyby_day: simDep + tofDays,
+    arr_day: simDep + (freeReturn ? 2 * tofDays : tofDays),
   };
   // An orbit arrives at the END of the transit (tliEndMET = transit_days); a flyby's pass is put
   // there too (events.arrival), not mid-transit, since the TOF is time-to-Moon.
@@ -1079,7 +1085,7 @@ export function computePlanApplyMoon(
       },
     },
     {
-      dep_day_sim: depDay,
+      dep_day_sim: simDep,
       transit_days: tofDays,
       is_return_trip: freeReturn,
       events: { arrival: tofDays },
@@ -1105,8 +1111,8 @@ export function computePlanApplyMoon(
       dv_total: defaults.dvFallback,
       dv_used: null,
       dep_label: `Day ${depDay}`,
-      arr_label: `Day ${timeline.arr_day}`,
-      arrival_days: timeline.arr_day - depDay,
+      arr_label: `Day ${depDay + (timeline.arr_day - simDep)}`,
+      arrival_days: timeline.arr_day - simDep,
       timeline,
       isFromData: true,
     },

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   altitudeAt,
-  keplerE,
   lensFactor,
   lensMap,
   lensUnmap,
@@ -11,6 +10,7 @@ import {
   timeTicks,
   transferAt,
 } from './orbit-scene';
+import { eccentricAnomaly } from '$lib/physics/ephemeris/kepler';
 
 describe('orbit-scene', () => {
   it('fits geostationary in a 150 px radius: Earth is 15% of it', () => {
@@ -66,7 +66,7 @@ describe('transfer geometry', () => {
   it("Kepler's equation round-trips", () => {
     for (const e of [0, 0.2, 0.7, 0.95])
       for (const M of [0.1, 1, 2.5, 3.1]) {
-        const E = keplerE(M, e);
+        const E = eccentricAnomaly(M, e);
         expect(E - e * Math.sin(E)).toBeCloseTo(M, 10);
       }
   });

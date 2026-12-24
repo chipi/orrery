@@ -1,3 +1,5 @@
+import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
+import { MOON_SITES, MOON_SITE_IDS } from '$lib/physics/transfer/moon-launch-sites';
 import { describe, it, expect } from 'vitest';
 import type { FormulaDef, Registry } from '$lib/physics/spec';
 import { REGISTRY } from '$lib/physics/registry';
@@ -302,5 +304,25 @@ describe('RFC-044 · the mission and rocket-lift tools', () => {
     );
     expect(result.status.ok).toBe(true);
     expect(result.values.totalKms.value).toBeCloseTo(4.4, 2);
+  });
+});
+
+describe('the cislunar tool takes the launch site (RFC-046 decision 8)', () => {
+  it('a closed enum of the six sites, Kennedy by default; Baikonur costs more than Kennedy', () => {
+    const tool = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn }).find(
+      (x) => x.name === 'cislunar-transfer',
+    )!;
+    const site = tool.inputSchema.properties.site;
+    expect(site.enum).toEqual([...MOON_SITE_IDS]);
+    expect(site.default).toBe('kennedy');
+    const def = REGISTRY.get('cislunar-transfer')!;
+    const tli = (s: string) => def.compute({ site: s }).values.tliKms.value;
+    // the Moon chart's own cell from each site on the card's day
+    expect(tli('kennedy')).toBeCloseTo(
+      geoTransferDv(0, def.compute({}).values.tofDays.value, MOON_SITES.kennedy).tli,
+      12,
+    );
+    expect(tli('baikonur')).not.toBe(tli('kennedy'));
+    expect(validateCall(def, { site: 'cape-canaveral' }).ok).toBe(false);
   });
 });

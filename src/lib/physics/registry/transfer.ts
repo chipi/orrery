@@ -16,6 +16,12 @@ import { DESTINATIONS } from '../transfer/lambert-grid.constants';
 import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
+import {
+  DEFAULT_MOON_SITE,
+  MOON_SITES,
+  MOON_SITE_IDS,
+  parseMoonSite,
+} from '../transfer/moon-launch-sites';
 import { phaseTimeline } from '../transfer/phase-timeline';
 import { lambert, propagateConic } from '../transfer/lambert';
 import { solveFreeReturn, type FreeReturnSolve } from '../transfer/free-return';
@@ -625,7 +631,12 @@ const APOLLO11_TLI_JD =
 const freeReturnMemo = new Map<string, FreeReturnSolve>();
 const FREE_RETURNS = ['free-return', 'free-return-kennedy', 'free-return-apollo11'];
 
-export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: string }> = {
+export const cislunarTransfer: FormulaDef<{
+  trajectory: string;
+  departIso: string;
+  /** the minimum-energy transfer's only; parseMoonSite defaults it */
+  site?: string;
+}> = {
   id: 'cislunar-transfer',
   titleKey: 'lab.f.cislunar.title',
   inWordsKey: 'lab.f.cislunar.in-words',
@@ -663,13 +674,23 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
       kind: 'date',
       default: '2026-01-01',
     },
+    // The minimum-energy transfer's launch site (RFC-046 decision 8): the Moon chart's cell from
+    // it. The free returns keep Apollo's plane.
+    {
+      key: 'site',
+      labelKey: 'lab.f.cislunar.site',
+      units: '',
+      kind: 'enum',
+      default: DEFAULT_MOON_SITE,
+      enumValues: MOON_SITE_IDS.map((id) => ({ value: id, labelKey: `lab.f.cislunar.site-${id}` })),
+    },
   ],
   outputs: [
     { key: 'tliKms', labelKey: 'lab.f.cislunar.tli', units: 'km/s' },
     { key: 'loiKms', labelKey: 'lab.f.cislunar.loi', units: 'km/s' },
     { key: 'tofDays', labelKey: 'lab.f.cislunar.tof', units: 'day' },
   ],
-  compute: ({ trajectory, departIso }) => {
+  compute: ({ trajectory, departIso, site }) => {
     const rLeo = R_LEO; // the geo-Lambert module's LEO parking radius (6578 km) — same one geoTransferDv uses
     // Self-consistent Hohmann TOF + Moon distance: the arrival distance depends on the flight
     // time (elliptical lunar orbit), and the flight time depends on the distance. Iterate to
@@ -775,7 +796,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
         },
       } satisfies FormulaResult;
     }
-    const gt = geoTransferDv(0, tofDays);
+    const gt = geoTransferDv(0, tofDays, MOON_SITES[parseMoonSite(site)]);
     if (!gt.feasible) {
       const values: Record<string, Quantity> = {};
       return {
@@ -816,7 +837,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
       assumptions: [
         'lab.assume.patched-conic-insertion',
         'lab.assume.hohmann-translunar',
-        'lab.assume.coplanar',
+        'lab.assume.moon-launch-site',
       ],
       figure: {
         kind: 'cislunar-eci',

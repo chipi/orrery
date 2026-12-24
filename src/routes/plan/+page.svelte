@@ -678,11 +678,21 @@
     moonSite: MoonSiteId = DEFAULT_MOON_SITE,
   ) {
     const myId = ++loadId;
+    // Another launch site's grid has the same dates on the same axes: the picked cell stays, so
+    // sites can be compared at one cell. The references are the site's own: the picked one goes.
+    const siteOnly =
+      lastLoad !== null &&
+      lastLoad.id === id &&
+      lastLoad.fam === familyKey(fam) &&
+      lastLoad.site !== moonSite;
+    lastLoad = { id, fam: familyKey(fam), site: moonSite };
     progress = 0;
     gridRD = loading();
-    selected = null;
-    pinned = null;
-    exact = null;
+    if (!siteOnly) {
+      selected = null;
+      pinned = null;
+      exact = null;
+    }
     pickedKey = null;
     const [result] = await Promise.all([
       getPorkchopGrid(id, fam, moonSite),
@@ -717,6 +727,8 @@
     trackPlanRun(id, missionType, planRunTrigger);
     planRunTrigger = 'destination-change';
   }
+
+  let lastLoad: { id: PlanDestinationId; fam: string; site: MoonSiteId } | null = null;
 
   // First grid of a visit is the landing default; everything after is a choice.
   let planRunTrigger: 'initial' | 'destination-change' = 'initial';

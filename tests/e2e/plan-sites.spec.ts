@@ -77,6 +77,18 @@ test.describe('/plan Moon launch sites (RFC-046)', () => {
     expect(errors.filter((m) => /MoonNotLoaded|Moon not loaded/.test(m))).toEqual([]);
   });
 
+  test('switching the site keeps the picked cell (the sites compared at one cell)', async ({
+    page,
+  }) => {
+    await page.goto('/plan?dest=moon&dep=100&tof=5');
+    await canvasReady(page);
+    await page.getByTestId('plan-site-select').selectOption('baikonur');
+    await expect(page).toHaveURL(/[?&]site=baikonur(&|$)/);
+    await canvasReady(page);
+    await expect(page).toHaveURL(/[?&]dep=100(&|$)/);
+    await expect(page).toHaveURL(/[?&]tof=5(&|$)/);
+  });
+
   test('FLY IT carries the site to /fly', async ({ page }) => {
     await page.goto('/plan?dest=moon&site=tanegashima&dep=100&tof=5');
     await canvasReady(page);

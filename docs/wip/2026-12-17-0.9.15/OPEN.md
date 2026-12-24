@@ -125,8 +125,6 @@ Open, from the ADR's "What was not done":
 - Not checked by eye: the craft over the pad at liftoff on /fly (the window test pins it within 5 km).
 - Sriharikota, Tanegashima, Vostochny: no published launch range found (2026-12-24 search); the chart
   sets no limit there. A primary range (an ISRO, JAXA or Roscosmos document) would replace it.
-- /plan clears the picked cell on a site switch (as on a loops switch), so sites cannot be compared at one
-  cell.
 
 ## Waiting on the operator
 

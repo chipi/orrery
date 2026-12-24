@@ -53,6 +53,12 @@ export interface GeoTransfer {
    *  date (the same plane unless the site cannot reach the Moon's): what /fly draws (decision 12). */
   transferPole?: Vec3;
   parkingPole?: Vec3;
+  /** The solved transfer itself (equatorial frame of date, km and km/s): the TLI point and the
+   *  velocity just after the burn, and the time of flight (s). /fly draws the coast from it with
+   *  the kernel's propagateConic (audit K3): the path drawn is the one costed. */
+  tliPosKm?: Vec3;
+  tliVelKms?: Vec3;
+  tofS?: number;
 }
 
 /** Infeasible-cell sentinel (shared with the heliocentric grid's colour scale). */
@@ -137,6 +143,9 @@ export function geoTransferDv(
       feasible: true,
       transferPole: n,
       parkingPole: inPlane ? n : parkingPoleUnder(r1, inc),
+      tliPosKm: r1,
+      tliVelKms: res.v1,
+      tofS: tofSec,
     };
   }
   return best;

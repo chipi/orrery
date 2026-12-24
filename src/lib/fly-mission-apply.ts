@@ -1114,11 +1114,18 @@ export function computePlanApplyMoon(
       parkingAltKm,
     );
   const planes =
-    parkingPole && cell.transferPole
+    parkingPole && cell.transferPole && cell.tliPosKm && cell.tliVelKms && cell.tofS
       ? {
           parkingPole,
           transferPole: equatorialOfDateToScene(cell.transferPole, arrivalDay),
           ...(window ? { sweepRad: window.sweepRad } : {}),
+          // the costed Lambert transfer, drawn as it was solved (equator of date -> scene is a
+          // rotation, so the conic is the same)
+          coast: {
+            r1: equatorialOfDateToScene(cell.tliPosKm, arrivalDay),
+            v1: equatorialOfDateToScene(cell.tliVelKms, arrivalDay),
+            tofS: cell.tofS,
+          },
         }
       : undefined;
   const launchDay = window ? window.launchDay : simDep;

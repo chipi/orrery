@@ -12,10 +12,12 @@
 import {
   MOON_SIDEREAL_PERIOD_DAYS,
   MOON_ORBIT_RADIUS_KM as A_MOON_KM,
+  MU_EARTH_KM3_S2,
   R_EARTH_EQ_KM,
   R_MOON_KM,
 } from '$lib/physics/util/constants';
 import { moonState } from '$lib/physics/ephemeris/moon-horizons';
+import { propagateConic } from '$lib/physics/transfer/lambert';
 import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
 import * as v3 from '$lib/physics/util/vec3';
 import {
@@ -105,6 +107,9 @@ export interface BuildCislunarOptions {
     transferPole: Vec3Km;
     /** The parking orbit's sweep to the TLI point from over the launch site (its window). */
     sweepRad?: number;
+    /** The costed transfer in scene axes: the TLI point, the velocity after the burn (km, km/s)
+     *  and its time of flight (s), drawn with the kernel's propagateConic (audit K3). */
+    coast: { r1: Vec3Km; v1: Vec3Km; tofS: number };
   };
 }
 
@@ -340,12 +345,25 @@ export function parkingOrbitTo(
 function coastFromTli(
   parkingEnd: Vec3Km,
   moonAtArrival: Vec3Km,
-  altitude_km: number,
   periselene_km: number,
-  pole: Vec3Km,
+  coast: { r1: Vec3Km; v1: Vec3Km; tofS: number },
 ): Vec3Km[] {
-  const tli = tliPointFor(moonAtArrival, altitude_km);
-  const pts = translunarCoast(tli, moonAtArrival, periselene_km, 192, pole);
+  // The Lambert arc aims at the Moon's centre (a patched conic); it is drawn to the arrival
+  // orbit's radius, where the lunar phase takes over.
+  const at = propagateConic(coast.r1, coast.v1, MU_EARTH_KM3_S2);
+  const stopKm = R_MOON_KM + periselene_km;
+  const steps = 192;
+  const pts: Vec3Km[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const p = at((coast.tofS * i) / steps);
+    pts.push(p);
+    if (
+      i > 0 &&
+      Math.hypot(p.x - moonAtArrival.x, p.y - moonAtArrival.y, p.z - moonAtArrival.z) <= stopKm
+    )
+      break;
+  }
+  const tli = pts[0];
   const gap = Math.hypot(parkingEnd.x - tli.x, parkingEnd.y - tli.y, parkingEnd.z - tli.z);
   return gap > 1 ? [parkingEnd, ...pts] : pts;
 }
@@ -365,7 +383,6 @@ export function translunarCoast(
   moonAtArrival: Vec3Km,
   periselene_km: number,
   steps: number,
-  pole?: Vec3Km,
 ): Vec3Km[] {
   const moonMag = Math.hypot(moonAtArrival.x, moonAtArrival.y, moonAtArrival.z);
   if (moonMag < 1e-6) return [parkingExit, moonAtArrival];
@@ -376,7 +393,7 @@ export function translunarCoast(
     y: moonAtArrival.y * scale,
     z: moonAtArrival.z * scale,
   };
-  return keplerianArcEarthFocus(parkingExit, apogee, steps, pole);
+  return keplerianArcEarthFocus(parkingExit, apogee, steps);
 }
 
 /** Trans-Earth coast: mirror of translunar — Keplerian ellipse from
@@ -623,29 +640,16 @@ export function spiralLunar(
  * For lunar-orbit segments (LOI → TEI on Apollo) use `lunarOrbit`
  * instead — the focus is the Moon, not Earth.
  */
-export function keplerianArcEarthFocus(
-  p1: Vec3Km,
-  p2: Vec3Km,
-  steps: number,
-  /** The plane's pole, for ends that do not fix it (a 180° transfer: p2 opposite p1). */
-  pole?: Vec3Km,
-): Vec3Km[] {
+export function keplerianArcEarthFocus(p1: Vec3Km, p2: Vec3Km, steps: number): Vec3Km[] {
   const r1 = Math.hypot(p1.x, p1.y, p1.z);
   const r2 = Math.hypot(p2.x, p2.y, p2.z);
   const a = (r1 + r2) / 2;
   if (r1 < 1e-9 || r2 < 1e-9) return linear(p1, p2, steps);
 
   const e1: Vec3Km = { x: p1.x / r1, y: p1.y / r1, z: p1.z / r1 };
-  let nx = p1.y * p2.z - p1.z * p2.y;
-  let ny = p1.z * p2.x - p1.x * p2.z;
-  let nz = p1.x * p2.y - p1.y * p2.x;
-  if (pole) {
-    // the given pole, made exactly perpendicular to p1
-    const d = pole.x * e1.x + pole.y * e1.y + pole.z * e1.z;
-    nx = pole.x - d * e1.x;
-    ny = pole.y - d * e1.y;
-    nz = pole.z - d * e1.z;
-  }
+  const nx = p1.y * p2.z - p1.z * p2.y;
+  const ny = p1.z * p2.x - p1.x * p2.z;
+  const nz = p1.x * p2.y - p1.y * p2.x;
   const nMag = Math.hypot(nx, ny, nz);
   if (nMag < 1e-6) return linear(p1, p2, steps);
   const unitN: Vec3Km = { x: nx / nMag, y: ny / nMag, z: nz / nMag };
@@ -851,7 +855,7 @@ export function buildCislunarTrajectory(
   const flybyDuration = Math.min(1.0, transit_days * 0.2);
   const tliCoastPts =
     opts.planes && translunarType !== 'spiral'
-      ? coastFromTli(lastPoint, moonAtFlyby, parkingAlt, periselene, opts.planes.transferPole)
+      ? coastFromTli(lastPoint, moonAtFlyby, periselene, opts.planes.coast)
       : translunarCoast(lastPoint, moonAtFlyby, periselene, 192);
   const tliEndMET =
     arrivalType === 'flyby' ? Math.max(metCursor, flybyMET - flybyDuration / 2) : arrivalMET;

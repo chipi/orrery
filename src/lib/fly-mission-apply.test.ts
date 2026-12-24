@@ -1,4 +1,6 @@
 import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
+import { propagateConic } from '$lib/physics/transfer/lambert';
+import { MU_EARTH_KM3_S2 } from '$lib/physics/util/constants';
 import { MOON_SITES, MOON_SITE_IDS } from '$lib/physics/transfer/moon-launch-sites';
 import { siteDirection } from '$lib/orbital/cislunar/plan-moon-launch';
 import {
@@ -571,6 +573,36 @@ describe('computePlanApplyMoon from a launch site (RFC-046 decision 12)', () => 
         expect(r.timeline.flyby_day - cellDep, tag).toBeCloseTo(4, 9);
         expect(r.missionMeta.planLaunchUtcMs, tag).toBe(Date.UTC(2000, 0, 1) + launch * 86_400_000);
       }
+  });
+
+  it('the coast drawn is the costed Lambert transfer (audit K3)', () => {
+    const depDay = 100;
+    const r = computePlanApplyMoon('ORBIT', depDay, 4, { dvFallback: 0 });
+    const cell = geoTransferDv(depDay, 4, MOON_SITES.kennedy);
+    const coast = phase(r, 'tli_coast').points;
+    // every drawn point is the kernel's conic through the cell's own TLI state
+    const arrival = r.timeline.flyby_day;
+    const at = propagateConic(
+      equatorialOfDateToScene(cell.tliPosKm!, arrival),
+      equatorialOfDateToScene(cell.tliVelKms!, arrival),
+      MU_EARTH_KM3_S2,
+    );
+    for (const i of [0, 1, 40, coast.length - 1]) {
+      const want = at((cell.tofS! * i) / 192);
+      const p = coast[i];
+      expect(
+        norm({ x: p.x - want.x, y: p.y - want.y, z: p.z - want.z }),
+        `sample ${i}`,
+      ).toBeLessThan(1e-6);
+    }
+    // the TLI speed is the cell's
+    expect(norm(cell.tliVelKms!)).toBeCloseTo(cell.depSpeedKms, 9);
+    // and is drawn to the arrival orbit's radius from the Moon (100 km, R☾ 1737.4 km)
+    const moon = moonEciPos(r.timeline.flyby_day);
+    const end = coast[coast.length - 1];
+    const d = norm({ x: end.x - moon.x, y: end.y - moon.y, z: end.z - moon.z });
+    expect(d).toBeLessThan(1737.4 + 100 + 1);
+    expect(d).toBeGreaterThan(200);
   });
 
   it('a free return comes home when the film ends; the ETA counts from liftoff (review B1)', () => {

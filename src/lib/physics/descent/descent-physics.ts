@@ -414,6 +414,9 @@ export interface DescentSummary {
   touchdownSuccess: boolean;
   /** Ground distance flown from the entry interface to touchdown (km). */
   landingDownrangeKm: number;
+  /** The guided burns' Δv (m·s⁻¹): the thrust's acceleration integrated over the burn (the Lab's
+   *  powered-descent card reads it). */
+  retroDvMs: number;
   /** For a guided entry (targetDownrangeKm set): the bank the computer solved, and whether the
    *  target sat inside the reachable footprint. Undefined for an unguided (full-lift-up) descent. */
   guidance?: { entryBankCos: number; targetReachable: boolean };
@@ -590,6 +593,7 @@ export function integrateDescent(
   let phaseIndex = 0;
   let phaseStartT = 0;
   let propUsed = 0;
+  let retroDvMs = 0;
   let t = 0;
 
   // Flight-path angle γ (rad below horizontal), the 2-DOF state (#419). Seeded
@@ -771,6 +775,7 @@ export function integrateDescent(
       const acrossAccel = Math.max(0, (g - (v * v) / (bodyRadiusM + h)) * cosGamma);
       const thrustAccel = Math.hypot(alongAccel, acrossAccel);
       const thrustN = propUsed < propTotal ? mass * thrustAccel : 0; // engine out if tanks dry
+      if (thrustN > 0) retroDvMs += thrustAccel * dt;
       // No propellant → guidance can't hold: the vehicle falls under gravity and drag (it
       // used to hold its speed, so an engine-out crash like Schiaparelli's hit far too slow).
       if (thrustN <= 0) v = Math.max(0, vPrev + (g * sinG - drag / Math.max(1, mass)) * dt);
@@ -1006,6 +1011,7 @@ export function integrateDescent(
     touchdownVelocityMs,
     touchdownSuccess: touchdownVelocityMs <= survivable,
     landingDownrangeKm: downrange / 1000,
+    retroDvMs,
   };
 }
 

@@ -153,6 +153,7 @@ describe('descentGuidanceReadout', () => {
     touchdownVelocityMs: 0,
     touchdownSuccess: true,
     landingDownrangeKm: 1500,
+    retroDvMs: 0,
     guidance,
   });
 

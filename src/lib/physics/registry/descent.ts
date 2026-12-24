@@ -6,7 +6,7 @@ import { MU_BODY_M3_S2, R_BODY_M } from '../descent/descent-physics-constants';
 import { terminalVelocityMs, SURFACE_DENSITY_KGM3 } from '../mechanics/atmosphere';
 import { bodyGravityMs2 } from '../mechanics/bodies';
 import { locationModel } from '../util/location';
-import { poweredDescentThrottle } from '../systems/powered-descent';
+import { bodyGravity, integrateDescent, type DescentBody } from '../descent/descent-physics';
 import {
   flyEntry,
   entryCorridor,
@@ -178,54 +178,54 @@ export const poweredDescent: FormulaDef<{
         assumptions: ['lab.assume.vertical-descent'],
       } satisfies FormulaResult;
     }
+    // The kernel's descent integrator (audit C2): a vertical powered descent from 2.5 km under the
+    // shared throttle law, the same integrator /fly's landers fly; no drag (an engine-only lesson),
+    // the mass held (no Isp given), as the card's model always assumed.
     const START_ALT_M = 2500;
     const GAIN = 0.09; // schedule slope: v_target = 0.09 · altitude
     const TERM_MS = 1; // survivable touchdown speed
-    const dt = 0.1;
-    let h = START_ALT_M;
-    let v = startSpeedMs;
-    let dvUsed = 0;
-    let peakG = 0;
     const SOFT_MS = 3; // the verdict's line: a touchdown under this is soft
-    const maxThrust = gMs2 + maxBrakeG * G0;
+    // the brake cap above the integrator's own surface gravity (μ/R², descent tables)
+    const maxThrust = bodyGravity(0, body as DescentBody) + maxBrakeG * G0;
+    const run = integrateDescent(
+      {
+        siteId: 'lab-powered-descent',
+        missionId: 'lab-powered-descent',
+        body: body as DescentBody,
+        landingSite: { lat: 0, lon: 0 },
+        entryState: { altitudeM: START_ALT_M, velocityMs: startSpeedMs, flightPathAngleDeg: 90 },
+        entryMassKg: 1000,
+        entryCdA: 0,
+        retroPropellantKg: 1e9,
+        phases: [
+          {
+            kind: 'powered_retro',
+            endTrigger: { type: 'ground', value: 0 },
+            maxBrakeG,
+            descentRateGain: GAIN,
+            terminalVelocityMs: TERM_MS,
+            events: [],
+          },
+        ],
+        source_tier: 'flagship',
+      },
+      { dtS: 0.1, sampleDtS: 0.5 },
+    );
     // Every 0.5 s over the whole descent (thinned to 400 at the end), with the time and the
     // throttle as a share of the model's maximum thrust (gravity plus the brake cap).
-    let samples: { altKm: number; speedMs: number; tS: number; throttle: number }[] = [
-      { altKm: h / 1000, speedMs: v, tS: 0, throttle: 0 },
-    ];
-    let step = 0;
-    let lastThrottle = 0;
-    let tNow = 0;
-    for (let t = 0; h > 0 && t < 600; t += dt) {
-      const cmd = poweredDescentThrottle({
-        altitudeM: h,
-        speedMs: v,
-        gravityMs2: gMs2,
-        maxBrakeMs2: maxBrakeG * G0,
-        descentRateGain: GAIN,
-        terminalVelocityMs: TERM_MS,
-        dtS: dt,
-      });
-      v = cmd.nextSpeedMs;
-      h -= v * dt;
-      dvUsed += cmd.thrustAccelMs2 * dt;
-      peakG = Math.max(peakG, cmd.thrustAccelMs2 / G0);
-      step += 1;
-      tNow = t + dt;
-      lastThrottle = cmd.thrustAccelMs2 / maxThrust;
-      if (step % 5 === 0)
-        samples.push({
-          altKm: Math.max(0, h) / 1000,
-          speedMs: v,
-          tS: tNow,
-          throttle: lastThrottle,
-        });
-    }
-    samples.push({ altKm: Math.max(0, h) / 1000, speedMs: v, tS: tNow, throttle: lastThrottle });
+    let samples = run.states.map((st) => ({
+      altKm: Math.max(0, st.altM) / 1000,
+      speedMs: st.velocityMs,
+      tS: st.t,
+      throttle: st.thrustN / Math.max(1, st.massKg) / maxThrust,
+    }));
     if (samples.length > 400) {
       const n = samples.length;
       samples = Array.from({ length: 400 }, (_, i) => samples[Math.round((i * (n - 1)) / 399)]);
     }
+    const v = run.touchdownVelocityMs;
+    const peakG = run.peakDecel.g;
+    const dvUsed = run.retroDvMs;
     const touchdownMs = v;
     const landedSoft = touchdownMs < SOFT_MS;
     const values: Record<string, Quantity> = {
@@ -235,8 +235,8 @@ export const poweredDescent: FormulaDef<{
     };
     const figure = {
       kind: 'descent-guidance' as const,
-      provenance: { fidelity: 'computed' as const, module: 'systems/powered-descent' },
-      assumptions: ['lab.assume.vertical-descent', 'lab.assume.constant-gravity'],
+      provenance: { fidelity: 'computed' as const, module: 'descent/descent-physics' },
+      assumptions: ['lab.assume.vertical-descent'],
       samples,
       scheduleGain: GAIN,
       terminalMs: TERM_MS,
@@ -266,7 +266,7 @@ export const poweredDescent: FormulaDef<{
     return {
       values,
       status: landedSoft ? { ok: true } : { ok: false, reasonKey: 'lab.f.pdescent.err-crash' },
-      assumptions: ['lab.assume.vertical-descent', 'lab.assume.constant-gravity'],
+      assumptions: ['lab.assume.vertical-descent'],
       figure,
     } satisfies FormulaResult;
   },

@@ -21,6 +21,7 @@
  *   - build/data/porkchop/earth-to-<dest>-<1l|1h|2l|2h>.json  /plan's 16 loop-transfer
  *                                    grids (~3.4 MB, RFC-045): fetched only when a reader
  *                                    picks loops, streamed via dataOrigin() (asset-url.ts)
+ *   - build/data/ephemeris/moon-<decade>.json for decades outside 2000–2049 (RFC-046, ~0.9 MB)
  *   - build/diagrams/**\/*-<w>.webp   diagram width rungs; on-device srcsetFor
  *                                    skips /diagrams and uses the base file
  *   - build/data/i18n/<non-en>*.json 13 non-default locale bundles + their chunks
@@ -177,6 +178,14 @@ async function targets() {
   if (existsSync(porkchop))
     for (const f of await readdir(porkchop))
       if (/^earth-to-[a-z]+-[12][lh]\.json$/.test(f)) list.push(path.join(porkchop, f));
+
+  // The Moon's decades outside 2000–2049 (RFC-046 decision 5, ~67 KB each): the device keeps the
+  // years round today, so the sky view, /fly and /plan work offline; a Lab date in 1930 or 2090
+  // streams its decade (dataOrigin).
+  const ephemeris = path.join(BUILD, 'data', 'ephemeris');
+  if (existsSync(ephemeris))
+    for (const f of await readdir(ephemeris))
+      if (/^moon-(19\d\d|20[5-9]\d)\.json$/.test(f)) list.push(path.join(ephemeris, f));
 
   // Entity pages (0.9.8 SEO: /missions, /fleet, /<body>/<site>, /explore, /explore/stars/<id>,
   // /explore/black-holes/<id>, /explore/deep-sky/<id>, /explore/galaxies/<id>, /explore/structures/<id>,

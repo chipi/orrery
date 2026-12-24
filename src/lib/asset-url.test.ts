@@ -92,4 +92,11 @@ describe('resolveDataOrigin (RFC-045 loop grids)', () => {
     expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', false, '/b')).toBe('/b');
     expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '', true)).toBe('');
   });
+
+  it("streams the Moon's decades outside 2000–2049 on the device (RFC-046)", () => {
+    for (const d of [1900, 1990, 2050, 2090])
+      expect(resolveDataOrigin(`ephemeris/moon-${d}.json`, true, '')).toBe(STREAM_ORIGIN);
+    for (const d of [2000, 2020, 2040])
+      expect(resolveDataOrigin(`ephemeris/moon-${d}.json`, true, '')).toBe('');
+  });
 });

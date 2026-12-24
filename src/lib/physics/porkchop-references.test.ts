@@ -17,8 +17,9 @@ describe('porkchop references', () => {
       // A source gives a launch energy, or for a loop transfer its loops (Magellan, RFC-045), or for a
       // Moon transfer its burns (RFC-046).
       if (r.kind === 'lunar-flown') {
-        expect(r.tliKms, tag).toBeGreaterThan(0);
+        // the LOI always; the TLI where the source gives the burn's Δv (Apollo 11, R3)
         expect(r.loiKms, tag).toBeGreaterThan(0);
+        if (r.tliKms !== undefined) expect(r.tliKms, tag).toBeGreaterThan(0);
         expect(r.site, tag).toBeDefined();
       } else if (r.c3 === undefined) expect(r.publishedLoops, tag).toBeGreaterThan(0);
       else expect(r.c3, tag).toBeGreaterThan(0);
@@ -108,6 +109,30 @@ describe("the Moon chart's flown transfers (RFC-046 decision 6)", () => {
     expect(Math.abs(tli.deltaPct)).toBeLessThan(2);
     expect(loi.deltaPct).toBeGreaterThan(0); // a circular 100 km orbit costs more than its ellipse
     expect(loi.deltaPct).toBeLessThan(7);
+  });
+
+  it('the eight Apollo flights that orbited the Moon: LOI-1 within 6 % at their own dates (R52)', () => {
+    const rows = compareReferences('moon', [0, 1460], [3, 14], undefined, 'kennedy');
+    expect(rows.map((r) => r.ref.mission)).toEqual([
+      'Apollo 11',
+      'Apollo 8',
+      'Apollo 10',
+      'Apollo 12',
+      'Apollo 14',
+      'Apollo 15',
+      'Apollo 16',
+      'Apollo 17',
+    ]);
+    for (const r of rows) {
+      const loi = r.compared.find((c) => c.quantity === 'loi')!;
+      // measured 2026-12-24: -5.3 % (Apollo 14) to +5.7 % (Apollo 11) against ~60 x 170 nmi ellipses
+      expect(Math.abs(loi.deltaPct), r.ref.mission).toBeLessThan(6);
+      // only Apollo 11's TLI is the burn's Δv (R3); SP-4029 prints the S-IVB's change of speed
+      expect(
+        r.compared.some((c) => c.quantity === 'tli'),
+        r.ref.mission,
+      ).toBe(r.ref.mission === 'Apollo 11');
+    }
   });
 
   it("a row shows only on its own site's chart", () => {

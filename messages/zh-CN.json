@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "已飞行的绕圈转移",
   "plan_refs_group_loop_note": "Magellan 走了一条漫长的迂回路线:它在挑战者号事故造成的推迟之后,于1989年5月发射,绕太阳飞行了一圈半。资料给出了它的日期和绕日圈数,却没有给出发射能量;Orrery 中的数值是按其日期求解得出的。它的发射早于本图表所涵盖的年份,因此图上没有它的标记。",
   "plan_refs_group_lunar": "直飞月球的任务",
-  "plan_refs_group_lunar_note": "本站收录的每次飞行,都按其各自的日期进行比较:地月转移入轨和首次月球轨道制动捕获。Orrery 制动捕获进入 100 公里的圆轨道;Apollo 11 则进入 60 × 170 海里的椭圆轨道,成本略低一些。",
+  "plan_refs_group_lunar_note": "本站收录的每次飞行,都按其各自的日期进行比较:即首次月球轨道制动捕获,以及资料给出了该次点火Δv的地月转移入轨(Apollo 11)。Orrery 进入的是 100 公里的圆轨道;而 Apollo 各次飞行进入的是约 60 × 170 海里的椭圆轨道。",
   "plan_refs_lunar_listed": "Chandrayaan-3(斯里赫里戈达)与 SLIM(种子岛)未采用直接转移(轨道抬升;一条漫长的低能量路线):仅列出,不作比较。",
   "plan_refs_mission_type": "{mission} · {type} 型",
   "plan_refs_q_loops": "绕太阳的圈数",

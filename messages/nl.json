@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "Gevlogen transfer met omlopen",
   "plan_refs_group_loop_note": "Magellan nam de lange weg: gelanceerd in mei 1989, na de vertraging door de Challenger-ramp, maakte de sonde anderhalve lus om de Zon. De bronnen geven de data en de lussen, maar niet de lanceerenergie; die van Orrery is berekend op basis van die data. De lancering vond plaats vóór de jaren van deze grafiek, dus Magellan heeft hierop geen markering.",
   "plan_refs_group_lunar": "Uitgevoerde directe overbrengingen naar de Maan",
-  "plan_refs_group_lunar_note": "Elke vlucht vanaf deze site wordt vergeleken op haar eigen data: de trans-lunaire injectie en de eerste maanbaaninsertie. Orrery voert een insertie uit in een cirkelvormige baan van 100 km; Apollo 11 in een ellips van 60 × 170 nmi, wat iets zuiniger is.",
+  "plan_refs_group_lunar_note": "Elke vlucht vanaf deze locatie wordt vergeleken op haar eigen data: de eerste baaninsertie rond de Maan en de trans-lunaire injectie, waar de bron het Δv van die ontsteking vermeldt (Apollo 11). Orrery voert een insertie uit in een cirkelvormige baan van 100 km; de Apollo-vluchten kwamen in ellipsbanen van ongeveer 60 × 170 nmi terecht.",
   "plan_refs_lunar_listed": "Chandrayaan-3 (Sriharikota) en SLIM (Tanegashima) vlogen geen directe transfer (baanverhoging; een lange route met lage energie): vermeld, niet vergeleken.",
   "plan_refs_mission_type": "{mission} · Type {type}",
   "plan_refs_q_loops": "Omlopen rond de Zon",

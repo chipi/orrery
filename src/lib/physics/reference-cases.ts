@@ -220,6 +220,12 @@ export const REF_SOURCES = {
     url: 'https://www.russianspaceweb.com/luna-glob-flight.html',
     primary: false,
   },
+  R52: {
+    title:
+      "NASA SP-4029, Apollo by the Numbers (Orloff, 2000): each mission's Timeline (translunar injection, lunar orbit insertion ignition, GMT) and Lunar Orbit Phase (LOI cutoff velocity change) tables, Apollo 8-17",
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/SP-4029.htm',
+    primary: true,
+  },
   R51: {
     title:
       'Orbital Radar, Wenchang spaceport: "Inclination Range ~19°–100°+" (no launch azimuths given)',
@@ -251,7 +257,7 @@ export interface RefCase {
   values: Record<string, RefValue>;
 }
 
-const FT_PER_S_TO_KM_PER_S = 0.0003048;
+export const FT_PER_S_TO_KM_PER_S = 0.0003048;
 const FT2_PER_S2_TO_KM2_PER_S2 = 0.0003048 ** 2;
 const ft = (v: number): number => v * FT_PER_S_TO_KM_PER_S;
 /** The international nautical mile, exactly 1,852 m. */

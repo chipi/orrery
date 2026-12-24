@@ -173,10 +173,10 @@
     },
     {
       "id": "apollo11-flight-figures",
-      "name": "NASA · Apollo 11 flight figures",
-      "catalog": "NASA MSC Internal Note 70-FM-20, \"The Apollo 11 Adventure\" (1970); NASA SP-4029, Apollo by the Numbers: Apollo 11 timeline (Orloff 2000)",
+      "name": "NASA · Apollo flight figures (Apollo 8–17)",
+      "catalog": "NASA MSC Internal Note 70-FM-20, \"The Apollo 11 Adventure\" (1970); NASA SP-4029, Apollo by the Numbers (Orloff 2000): each mission's Timeline and Lunar Orbit Phase tables",
       "category": "planetary-model",
-      "description": "Apollo 11's flown burns and times: its trans-lunar injection (10,441 ft/s) and first lunar-orbit insertion (2,918 ft/s), and the mission clock of each. /plan's References tab sets them beside the Moon chart's cell from Kennedy at Apollo 11's own dates, and the Physics Lab's cislunar card marks them.",
+      "description": "Apollo 11's flown burns and times: its trans-lunar injection (10,441 ft/s) and first lunar-orbit insertion (2,918 ft/s), and the mission clock of each; and, from Apollo by the Numbers, the trans-lunar injection and lunar-orbit insertion times and the insertion burn of Apollo 8, 10, 12 and 14–17. /plan's References tab sets them beside the Moon chart's cell from Kennedy at each flight's own dates, and the Physics Lab's cislunar card marks Apollo 11's.",
       "source_url": "https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf",
       "license_short": "PD-USGov",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",

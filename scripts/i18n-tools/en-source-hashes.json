@@ -46,7 +46,7 @@
     "blurb": "aa0e7541cf"
   },
   "data-sources.json": {
-    "apollo11-flight-figures": "398324caec",
+    "apollo11-flight-figures": "fb5a3b59e0",
     "black-hole-parameters": "cfbd218ad7",
     "cds-simbad-vizier": "96c06d9324",
     "celestrak": "93a50b086c",
@@ -8899,7 +8899,7 @@
     "plan_refs_group_loop": "2009e010a8",
     "plan_refs_group_loop_note": "5077f1cfda",
     "plan_refs_group_lunar": "240abfcdf0",
-    "plan_refs_group_lunar_note": "c510a2a521",
+    "plan_refs_group_lunar_note": "0ccdfd5814",
     "plan_refs_group_tool": "b1e4ea2338",
     "plan_refs_group_tool_note": "a15cdb4be5",
     "plan_refs_launched": "2118978302",

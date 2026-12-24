@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "Geflogener Transfer mit Umläufen",
   "plan_refs_group_loop_note": "Magellan nahm den langen Weg: Die Sonde startete im Mai 1989 nach der Verzögerung durch die Challenger-Katastrophe und umrundete die Sonne anderthalbmal. Die Quellen nennen ihre Daten und Umläufe, nicht aber ihre Startenergie; die von Orrery wird zu ihren Daten berechnet. Der Start lag vor den Jahren dieses Diagramms, daher trägt es keine Markierung dafür.",
   "plan_refs_group_lunar": "Geflogene Direktflüge zum Mond",
-  "plan_refs_group_lunar_note": "Jeder Flug von dieser Seite wird zu seinen eigenen Terminen verglichen: die translunare Injektion und das erste Einschwenken in die Mondumlaufbahn. Orrery schwenkt in eine kreisförmige Umlaufbahn von 100 km ein; Apollo 11 in eine Ellipse von 60 × 170 nmi, etwas günstiger.",
+  "plan_refs_group_lunar_note": "Jeder Flug von diesem Standort wird zu seinen eigenen Daten verglichen: das erste Einschwenken in die Mondumlaufbahn und die translunare Injektion, sofern die Quelle das Δv dieser Zündung angibt (Apollo 11). Orrery schwenkt in eine kreisförmige Umlaufbahn von 100 km ein; die Apollo-Flüge gelangten in Ellipsen von etwa 60 × 170 nmi.",
   "plan_refs_lunar_listed": "Chandrayaan-3 (Sriharikota) und SLIM (Tanegashima) flogen keinen direkten Transfer (schrittweise Anhebung der Umlaufbahn; eine lange, energiearme Route): aufgeführt, nicht verglichen.",
   "plan_refs_mission_type": "{mission} · Typ {type}",
   "plan_refs_q_loops": "Umläufe um die Sonne",

@@ -8,7 +8,7 @@
  */
 import { geoTransferDv } from './transfer/lambert-geocentric';
 import { DEFAULT_MOON_SITE, MOON_SITES, type MoonSiteId } from './transfer/moon-launch-sites';
-import { REFERENCE_CASES, type RefSourceId } from './reference-cases';
+import { FT_PER_S_TO_KM_PER_S, REFERENCE_CASES, type RefSourceId } from './reference-cases';
 import { JPL_MISSION_DESIGN_ROWS } from './porkchop-references.jpl.data';
 import { vInfPair } from './transfer/lambert-grid';
 import { NO_LOOPS, type LoopBranch, type LoopFamily } from './transfer/loops';
@@ -73,8 +73,34 @@ const lunarFlown: PorkchopReference[] = [
     loiKms: apollo11.loi1Dv.value,
     where:
       'The Apollo 11 Adventure (R3): TLI 10,441 ft/s, LOI-1 2,918 ft/s; GET of TLI cutoff and LOI-1 ignition from SP-4029 (R5)',
-    note: 'LOI-1 put Apollo 11 into a 60 × 170 nmi ellipse; Orrery inserts into a circular 100 km orbit, a little dearer.',
+    note: 'LOI-1 put Apollo 11 into a 60 × 170 nmi ellipse; Orrery inserts into a circular 100 km orbit.',
   },
+  // The other Apollo flights that orbited the Moon (Apollo 13 did not): SP-4029's Timeline gives
+  // the translunar injection and LOI ignition (GMT), its Lunar Orbit Phase the LOI cutoff's velocity
+  // change (R52). Their TLI is not compared: SP-4029 prints the S-IVB's change of speed (Apollo 11:
+  // 10,008 ft/s), not the burn's Δv that R3 gives for Apollo 11 (10,441).
+  ...(
+    [
+      ['Apollo 8', '1968', '1968-12-21T15:47:05Z', '1968-12-24T09:59:20Z', 2997, '08'],
+      ['Apollo 10', '1969', '1969-05-18T19:28:20Z', '1969-05-21T20:44:54Z', 2982.4, '10'],
+      ['Apollo 12', '1969', '1969-11-14T19:15:13Z', '1969-11-18T03:47:23Z', 2889.5, '12'],
+      ['Apollo 14', '1971', '1971-01-31T23:37:35Z', '1971-02-04T06:59:42Z', 3022.4, '14'],
+      ['Apollo 15', '1971', '1971-07-26T16:30:03Z', '1971-07-29T20:05:46Z', 3000.1, '15'],
+      ['Apollo 16', '1972', '1972-04-16T20:33:28Z', '1972-04-19T20:22:27Z', 2802, '16'],
+      ['Apollo 17', '1972', '1972-12-07T08:51:37Z', '1972-12-10T19:47:22Z', 2988, '17'],
+    ] as const
+  ).map(([mission, window, dep, arr, loiFtS, n]): PorkchopReference => ({
+    destination: 'moon',
+    source: 'R52',
+    kind: 'lunar-flown',
+    window,
+    mission,
+    site: 'kennedy',
+    dep,
+    arr,
+    loiKms: loiFtS * FT_PER_S_TO_KM_PER_S,
+    where: `SP-4029 Apollo_${n}i_Timeline (TLI, LOI ignition) and Apollo_${n}g_Lunar_Orbit_Phase (LOI cutoff, ${loiFtS.toLocaleString('en-US')} ft/s)`,
+  })),
 ];
 
 const days2000 = (d: number): string =>

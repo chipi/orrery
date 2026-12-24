@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "Transfert en boucle effectué",
   "plan_refs_group_loop_note": "Magellan a pris le chemin des écoliers : lancée en mai 1989 après le retard causé par Challenger, la sonde a effectué une boucle et demie autour du Soleil. Les sources donnent ses dates et ses boucles, mais pas son énergie de lancement ; celle d’Orrery est calculée à partir de ses dates. Elle a été lancée avant les années couvertes par ce graphique : elle n’y a donc aucun repère.",
   "plan_refs_group_lunar": "Transferts directs vers la Lune déjà effectués",
-  "plan_refs_group_lunar_note": "Chaque vol de ce site est comparé à ses propres dates : l’injection trans-lunaire et la première insertion en orbite lunaire. Orrery s’insère sur une orbite circulaire de 100 km ; Apollo 11, sur une ellipse de 60 × 170 nmi, un peu moins coûteuse.",
+  "plan_refs_group_lunar_note": "Chaque vol de ce site est comparé à ses propres dates : la première insertion en orbite lunaire, et l'injection translunaire lorsque la source donne le Δv de cet allumage (Apollo 11). Orrery s'insère sur une orbite circulaire de 100 km ; les vols Apollo, eux, ont été placés sur des ellipses d'environ 60 × 170 nmi.",
   "plan_refs_lunar_listed": "Chandrayaan-3 (Sriharikota) et SLIM (Tanegashima) n'ont pas effectué de transfert direct (remontée d'orbite ; une longue route à faible énergie) : répertoriées, non comparées.",
   "plan_refs_mission_type": "{mission} · Type {type}",
   "plan_refs_q_loops": "Boucles autour du Soleil",

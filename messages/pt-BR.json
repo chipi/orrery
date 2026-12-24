@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "Transferência com voltas já voada",
   "plan_refs_group_loop_note": "A Magellan fez o caminho mais longo: lançada em maio de 1989, após o atraso causado pelo Challenger, deu uma volta e meia em torno do Sol. As fontes informam suas datas e suas voltas, mas não sua energia de lançamento; a do Orrery é calculada para essas datas. Ela foi lançada antes dos anos cobertos por este gráfico e, por isso, não tem marcador nele.",
   "plan_refs_group_lunar": "Transferências diretas à Lua já realizadas",
-  "plan_refs_group_lunar_note": "Cada voo deste local é comparado nas suas próprias datas: a injeção trans-lunar e a primeira inserção em órbita lunar. A Orrery faz a inserção em uma órbita circular de 100 km; a Apollo 11, em uma elipse de 60 × 170 milhas náuticas, um pouco mais barata.",
+  "plan_refs_group_lunar_note": "Cada voo deste site é comparado nas suas próprias datas: a primeira inserção em órbita lunar e a injeção translunar, quando a fonte informa o Δv dessa queima (Apollo 11). O Orrery faz a inserção em uma órbita circular de 100 km; os voos da Apollo entraram em elipses de cerca de 60 × 170 milhas náuticas.",
   "plan_refs_lunar_listed": "Chandrayaan-3 (Sriharikota) e SLIM (Tanegashima) não realizaram uma transferência direta (elevação de órbita; uma rota longa e de baixa energia): listadas, não comparadas.",
   "plan_refs_mission_type": "{mission} · Tipo {type}",
   "plan_refs_q_loops": "Voltas ao redor do Sol",

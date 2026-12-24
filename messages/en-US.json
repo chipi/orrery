@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "Flown loop transfer",
   "plan_refs_group_loop_note": "Magellan took the long way round: launched in May 1989 after the Challenger delay, it looped the Sun one and a half times. The sources give its dates and loops, not its launch energy; Orrery's is solved at its dates. It launched before this chart's years, so it has no marker on it.",
   "plan_refs_group_lunar": "Flown direct transfers to the Moon",
-  "plan_refs_group_lunar_note": "Each flight from this site is compared at its own dates: the trans-lunar injection and the first lunar-orbit insertion. Orrery inserts into a circular 100 km orbit; Apollo 11 into a 60 × 170 nmi ellipse, a little cheaper.",
+  "plan_refs_group_lunar_note": "Each flight from this site is compared at its own dates: the first lunar-orbit insertion, and the trans-lunar injection where the source gives that burn's Δv (Apollo 11). Orrery inserts into a circular 100 km orbit; the Apollo flights went into ellipses of about 60 × 170 nmi.",
   "plan_refs_lunar_listed": "Chandrayaan-3 (Sriharikota) and SLIM (Tanegashima) did not fly a direct transfer (orbit raising; a long low-energy route): listed, not compared.",
   "plan_refs_mission_type": "{mission} · Type {type}",
   "plan_refs_q_loops": "Loops round the Sun",

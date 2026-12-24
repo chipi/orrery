@@ -54,7 +54,7 @@
     flown: [{ text: 'ULA, Atlas V mission overview booklets', href: REF_SOURCES.R37.url }],
     lunar: [
       { text: 'NASA MSC, The Apollo 11 Adventure (70-FM-20)', href: REF_SOURCES.R3.url },
-      { text: 'NASA SP-4029, Apollo by the Numbers', href: REF_SOURCES.R5.url },
+      { text: 'NASA SP-4029, Apollo by the Numbers', href: REF_SOURCES.R52.url },
     ],
     loop: [
       { text: 'NASA PDS, Magellan mission catalog', href: REF_SOURCES.R44.url },

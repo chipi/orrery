@@ -51,8 +51,9 @@ test.describe('/plan Moon launch sites (RFC-046)', () => {
     await page.getByTestId('plan-tab-refs').click();
     const lunar = page.getByTestId('plan-refs-lunar');
     await expect(lunar).toContainText('Apollo 11');
-    // 1969, before the chart's years: listed and compared, not pickable on the chart
-    await expect(lunar.locator('tbody')).toHaveCount(1);
+    // Apollo 8 and 10-17 but 13 (1968-72), before the chart's years: listed and compared, not
+    // pickable on the chart
+    await expect(lunar.locator('tbody')).toHaveCount(8);
     await expect(lunar.getByTestId('plan-ref-row')).toHaveCount(0);
     await expect(lunar).toContainText(/TLI Δv/);
     await expect(page.getByTestId('plan-refs-lunar-listed')).toContainText('Chandrayaan-3');

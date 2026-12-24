@@ -1983,7 +1983,7 @@
   "plan_refs_group_loop": "Trasferimento a giri già percorso",
   "plan_refs_group_loop_note": "Magellan scelse la via più lunga: lanciata nel maggio 1989 dopo il ritardo seguito al disastro del Challenger, compì un giro e mezzo attorno al Sole. Le fonti ne riportano le date e le orbite, non l'energia di lancio; quella di Orrery è calcolata a partire dalle sue date. Il lancio è avvenuto prima degli anni coperti da questo grafico, quindi non ha alcun indicatore.",
   "plan_refs_group_lunar": "Trasferimenti diretti verso la Luna già effettuati",
-  "plan_refs_group_lunar_note": "Ogni volo da questo sito è confrontato alle proprie date: l'iniezione translunare e il primo inserimento in orbita lunare. Orrery si inserisce in un'orbita circolare di 100 km; Apollo 11 in un'ellisse di 60 × 170 nmi, un po' più economica.",
+  "plan_refs_group_lunar_note": "Ogni volo di questo sito viene confrontato alle proprie date: il primo inserimento in orbita lunare e, dove la fonte riporta il Δv di quell'accensione, l'iniezione translunare (Apollo 11). Orrery si inserisce in un'orbita circolare di 100 km; i voli Apollo entrarono in orbite ellittiche di circa 60 × 170 nmi.",
   "plan_refs_lunar_listed": "Chandrayaan-3 (Sriharikota) e SLIM (Tanegashima) non hanno seguito un trasferimento diretto (innalzamento dell'orbita; una lunga rotta a bassa energia): elencati, non confrontati.",
   "plan_refs_mission_type": "{mission} · Tipo {type}",
   "plan_refs_q_loops": "Giri attorno al Sole",

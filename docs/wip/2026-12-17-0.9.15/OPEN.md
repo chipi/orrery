@@ -133,8 +133,6 @@ Open, from the ADR's "What was not done":
   (no show-when in `FieldSpec`).
 - /plan clears the picked cell on a site switch (as on a loops switch), so sites cannot be compared at one
   cell.
-- /fly's Moon-loading effect reads `simDay`, so it re-runs every frame while playing (cheap; could key on
-  the decade).
 
 ## Waiting on the operator
 

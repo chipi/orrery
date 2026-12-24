@@ -19,7 +19,7 @@ control, the Apollo CMC entry, the capsule-entry harness) are single implementat
 | B1 | K2, K12, C1, C5, C6 | Constants: `R_EARTH_EQ_KM`, one μ☾ (descent's 4.9048695e12, the kernel's 4902.8, cislunar's 4902.800066), G0, 6371 / 384400 / 1737.4 / AU / μ⊕ literals, the parallel `R_BODY_KM` table | done (μ☾ = JPL's 4902.800066) |
 | B2 | K10 | JD / sim-day conversions (`2451544.5`, `2440587.5`, `Date.UTC(2000,0,1)`) → one set of helpers | done |
 | C1 | K5 | Two GMST functions (`gmstRad`, `gmstRadians`) and three sub-solar points → one each | done |
-| C2 | K4 | The launch scenes' own NOAA Sun (`orbital/launch-sun.ts`) → `skyPosition('sun')` | |
+| C2 | K4 | The launch scenes' own NOAA Sun (`orbital/launch-sun.ts`) → `skyPosition('sun')` | done |
 | C3 | K9 | Five obliquity / ecliptic–equatorial homes (free-return, moon-planes, lunar-sky, fly-helio-rings) → `ephemeris/time.ts`, `horizontal.ts` | |
 | C4 | K11 | Three schematic Moons on /fly's helio and 2D views → phase from the kernel Moon | |
 | D1 | K7 | Vis-viva and circular speed re-derived (~12 places) → `mechanics/orbits.ts` (plus a heliocentric-AU form) | |

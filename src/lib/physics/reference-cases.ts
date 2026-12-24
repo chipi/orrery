@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R45 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045)
+ * from such a value, and says which. Ids R1–R51 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -188,6 +188,42 @@ export const REF_SOURCES = {
       'Imbriale (ed.), Spaceborne Antennas for Planetary Exploration (JPL DESCANSO series 8, 2006), §5.1 Magellan, p. 214',
     url: 'https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_05.pdf',
     primary: true,
+  },
+  // The Earth→Moon chart's launch sites (RFC-046 decision 2): their azimuths or inclinations.
+  R46: {
+    title:
+      'NASA MSFC, Apollo 10 (AS-505) Saturn V Technical Information Summary (1970): "launched from Kennedy Space Center, complex 39B on a flight azimuth between 72 and 108 degrees"',
+    url: 'https://ntrs.nasa.gov/citations/19700015780',
+    primary: true,
+  },
+  R47: {
+    title:
+      'ILS, Proton Launch System Mission Planner\'s Guide, Rev. 7 (2009), §2: "launch inclinations of 51.5°, 64.8°, and 72.6° are standard inclinations from the Baikonur Cosmodrome"',
+    url: 'https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%202.pdf',
+    primary: true,
+  },
+  R48: {
+    title:
+      'ISRO, LVM3-M4 / Chandrayaan-3 mission brochure (2023): inclination 21.3°, launch azimuth 107°',
+    url: 'https://new1.isro.gov.in/media_isro/pdf/Missions/LVM3/LVM3M4_Chandrayaan3_brochure.pdf',
+    primary: true,
+  },
+  R49: {
+    title:
+      'JAXA, H-IIA F17 launch plan (PLANET-C, 2010): azimuth 93°, a circular orbit "with an inclination of 30.0 degrees"; JAXA, XRISM media kit (2023): 550 km, inclination 31°',
+    url: 'https://global.jaxa.jp/countdown/f17/pdf/plan_h2af17_e.pdf',
+    primary: true,
+  },
+  R50: {
+    title:
+      'RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023): the initial parking orbit, 280 × 267 km at 51.7°',
+    url: 'https://www.russianspaceweb.com/luna-glob-flight.html',
+    primary: false,
+  },
+  R51: {
+    title: 'Orbital Radar, Wenchang spaceport: launch azimuths 36°–124°',
+    url: 'https://orbitalradar.com/spaceports/wenchang',
+    primary: false,
   },
 } as const satisfies Record<string, RefSource>;
 

@@ -97,14 +97,18 @@ export interface Horizontal {
   azimuthDeg: number;
 }
 
-/** Geocentric ecliptic rectangular (AU) → equatorial RA/Dec at Julian Day jd. */
-export function eclipticToEquatorial(vec: Vec3, jd: number): Equatorial {
+/** Ecliptic of date → equator of date, rectangular (any unit): turned about x by the mean
+ *  obliquity at Julian Day jd. */
+export function eclipticToEquatorialVec(vec: Vec3, jd: number): Vec3 {
   const eps = meanObliquityRad(jd);
   const ce = Math.cos(eps);
   const se = Math.sin(eps);
-  const xq = vec.x;
-  const yq = vec.y * ce - vec.z * se;
-  const zq = vec.y * se + vec.z * ce;
+  return { x: vec.x, y: vec.y * ce - vec.z * se, z: vec.y * se + vec.z * ce };
+}
+
+/** Geocentric ecliptic rectangular (AU) → equatorial RA/Dec at Julian Day jd. */
+export function eclipticToEquatorial(vec: Vec3, jd: number): Equatorial {
+  const { x: xq, y: yq, z: zq } = eclipticToEquatorialVec(vec, jd);
   return {
     raRad: Math.atan2(yq, xq),
     decRad: Math.atan2(zq, Math.hypot(xq, yq)),

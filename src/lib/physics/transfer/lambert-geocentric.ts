@@ -16,78 +16,142 @@ import {
   R_LEO,
   V_LEO_CIRC,
   V_LLO_CIRC,
-  moonEclipticXYKm,
-  moonSpeedKmS,
+  moonEquatorialKm,
 } from './lambert-geocentric-grid.constants';
+import type { Vec3 } from '../ephemeris/planets';
+import {
+  DEFAULT_MOON_SITE,
+  MOON_SITES,
+  ascentLossKms,
+  siteInclination,
+  type MoonLaunchSite,
+} from './moon-launch-sites';
 
 export interface GeoTransfer {
-  /** Trans-lunar injection ∆v from the circular LEO parking orbit, km/s. */
+  /** Trans-lunar injection ∆v from the circular LEO parking orbit, km/s (any plane change in it). */
   tli: number;
   /** Lunar-orbit-insertion ∆v into the circular low-lunar orbit, km/s (patched-conic). */
   loi: number;
-  /** TLI + LOI, km/s — the value the porkchop cell is shaded by. */
+  /** The ascent's loss of Earth's rotation against a due-east launch, km/s (decision 3). */
+  ascentLoss: number;
+  /** ascentLoss + TLI + LOI, km/s — the value the porkchop cell is shaded by. */
   total: number;
+  /** The parking orbit's inclination to the equator, deg. */
+  inclinationDeg: number;
+  /** The plane change folded into the TLI when the site cannot reach the Moon's plane, deg. */
+  planeChangeDeg: number;
+  /** The transfer's speed just after the TLI, km/s (its launch energy). */
+  depSpeedKms: number;
   /** False when the short-way Lambert has no feasible solution for this cell. */
   feasible: boolean;
 }
 
 /** Infeasible-cell sentinel (shared with the heliocentric grid's colour scale). */
-const INFEASIBLE: GeoTransfer = { tli: DV_FAILED, loi: 0, total: DV_FAILED, feasible: false };
+const INFEASIBLE: GeoTransfer = {
+  tli: DV_FAILED,
+  loi: 0,
+  ascentLoss: 0,
+  total: DV_FAILED,
+  inclinationDeg: NaN,
+  planeChangeDeg: 0,
+  depSpeedKms: NaN,
+  feasible: false,
+};
+
+const DEG = Math.PI / 180;
+const dot = (a: Vec3, b: Vec3) => a.x * b.x + a.y * b.y + a.z * b.z;
+const cross = (a: Vec3, b: Vec3): Vec3 => ({
+  x: a.y * b.z - a.z * b.y,
+  y: a.z * b.x - a.x * b.z,
+  z: a.x * b.y - a.y * b.x,
+});
+const scale = (a: Vec3, k: number): Vec3 => ({ x: a.x * k, y: a.y * k, z: a.z * k });
+const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
+const len = (a: Vec3) => Math.hypot(a.x, a.y, a.z);
+const unit = (a: Vec3): Vec3 => scale(a, 1 / len(a));
 
 /**
- * Geocentric Earth→Moon transfer ∆v for a `(departure day, time-of-flight)`
- * cell. Departure and TOF are in **days** from the grid epoch; all internal
- * physics is km / seconds (ADR-085 D2/D5).
+ * Geocentric Earth→Moon transfer ∆v for a `(departure day, time-of-flight)` cell launched from
+ * `site` (RFC-046 decisions 1-3), days from the grid epoch; km and seconds inside.
  *
- * - r2 = Moon ecliptic position at arrival (km); r1 = LEO radius antipodal to
- *   r2 (perigee-opposite-apogee — exact perigee at the min-∆v cell).
- * - TLI = geocentric transfer speed at LEO − circular LEO speed.
- * - LOI = patched-conic insertion: v∞ (transfer speed at the Moon vs the
- *   Moon's own speed, scalar/tangential — the same approximation the
- *   heliocentric arrival ∆v uses) → hyperbolic-to-circular capture.
+ * In Earth's equatorial frame of date: the Moon at arrival, at declination δ, sets the transfer
+ * plane through Earth's centre; the launch time turns the parking orbit's node into it. When the
+ * site reaches an inclination of at least |δ| (its azimuth limits), the parking orbit is inclined
+ * i = max(latitude, |δ|) and the TLI, at the Moon's antipode, is in-plane (a 180° transfer, the
+ * parking plane's pole given); the cell pays the ascent's loss of Earth's rotation for that
+ * inclination. Otherwise the parking orbit is the site's highest inclination, the TLI at its
+ * highest latitude under the antipode's longitude, and the transfer's plane change is in the TLI.
+ * Both nodes of a plane are tried; the cheaper is the cell. TLI is the vector change from the
+ * parking orbit's velocity; LOI the patched-conic capture of the vector v∞ against the Moon's
+ * real velocity (ADR-085).
  */
-export function geoTransferDv(depDay: number, tofDay: number): GeoTransfer {
+export function geoTransferDv(
+  depDay: number,
+  tofDay: number,
+  site: MoonLaunchSite = MOON_SITES[DEFAULT_MOON_SITE],
+): GeoTransfer {
   const jdArr = EPOCH_JD + depDay + tofDay;
-  const r2 = moonEclipticXYKm(jdArr);
-  const r2mag = Math.hypot(r2[0], r2[1]);
-  if (r2mag <= 0) return INFEASIBLE;
-
-  // r1: LEO radius, antipodal to the arrival direction (ADR-085 D2).
-  const r1: [number, number] = [(-r2[0] / r2mag) * R_LEO, (-r2[1] / r2mag) * R_LEO];
-
+  const { pos: r2, vel: vMoon } = moonEquatorialKm(jdArr);
+  const r2mag = len(r2);
+  if (!(r2mag > 0)) return INFEASIBLE;
+  const u = scale(r2, 1 / r2mag);
+  const decDeg = Math.asin(u.z) / DEG;
+  const { incDeg: inc, inPlane } = siteInclination(site, Math.abs(decDeg));
   const tofSec = tofDay * 86_400;
-  // Every transfer here sweeps exactly 180° (departure opposite the Moon), where 3D has no defined
-  // plane: the ecliptic pole gives it (RFC-043 decision 12). One curve covers the fast and the slow
-  // (phasing) transfers out to the 14 d TOF axis (ADR-085).
-  const res = lambert(
-    { x: r1[0], y: r1[1], z: 0 },
-    { x: r2[0], y: r2[1], z: 0 },
-    tofSec,
-    MU_EARTH,
-    { pole: { x: 0, y: 0, z: 1 } },
-  );
-  if (!res) return INFEASIBLE;
+  const z: Vec3 = { x: 0, y: 0, z: 1 };
 
-  // TLI — both speeds geocentric. The transfer is ≥99.9% tangential at LEO
-  // (perigee of the 180° arc), so the scalar departure ∆v is exact to 2nd order.
-  const tli = Math.abs(Math.hypot(res.v1.x, res.v1.y, res.v1.z) - V_LEO_CIRC);
-
-  // LOI — patched-conic at the Moon with a VECTOR v∞ (review fix — a scalar
-  // |v2 − vMoon| collapses on fast transfers and inverts the TOF gradient,
-  // teaching "faster is cheaper", which is false). The 180° antipodal geometry
-  // makes the semi-latus-rectum exact: p = 2·r1·r2/(r1+r2). Decompose the
-  // arrival velocity into tangential (along the Moon's motion) + radial
-  // (perpendicular to it); the Moon's velocity is ~tangential. Fast arrivals
-  // carry a large radial component the scalar form ignored.
-  const p = (2 * R_LEO * r2mag) / (R_LEO + r2mag);
-  const vt2 = Math.sqrt(MU_EARTH * p) / r2mag; // tangential (horizontal) speed at the Moon
-  const v2 = Math.hypot(res.v2.x, res.v2.y, res.v2.z);
-  const vr2 = Math.sqrt(Math.max(0, v2 * v2 - vt2 * vt2)); // radial (climb) speed
-  const vMoon = moonSpeedKmS(jdArr);
-  const vInf = Math.hypot(vr2, vt2 - vMoon);
-  const loi = Math.sqrt(vInf * vInf + (2 * MU_MOON) / R_LLO) - V_LLO_CIRC;
-
-  const total = tli + loi;
-  if (!isFinite(total)) return INFEASIBLE;
-  return { tli, loi, total, feasible: true };
+  let best: GeoTransfer = INFEASIBLE;
+  for (const side of [1, -1]) {
+    let r1: Vec3;
+    let n: Vec3;
+    if (inPlane) {
+      // The plane holding u at inclination `inc`: its pole n ⊥ u with n·z = cos(inc).
+      const e1 = unit(sub(z, scale(u, u.z)));
+      const e2 = cross(u, e1);
+      const a = Math.min(1, Math.cos(inc * DEG) / Math.cos(decDeg * DEG));
+      n = unit({
+        x: a * e1.x + side * Math.sqrt(1 - a * a) * e2.x,
+        y: a * e1.y + side * Math.sqrt(1 - a * a) * e2.y,
+        z: a * e1.z + side * Math.sqrt(1 - a * a) * e2.z,
+      });
+      r1 = scale(u, -R_LEO);
+    } else {
+      // The parking orbit's highest (or lowest) latitude point under the antipode's longitude.
+      const ra = Math.atan2(-u.y, -u.x);
+      const lat = Math.sign(-u.z || 1) * inc * DEG;
+      const rHat = {
+        x: Math.cos(lat) * Math.cos(ra),
+        y: Math.cos(lat) * Math.sin(ra),
+        z: Math.sin(lat),
+      };
+      r1 = scale(rHat, R_LEO);
+      // there the parking orbit moves due east: its pole is rHat × east, east = z × rHat (unit)
+      const east = unit(cross(z, rHat));
+      n = unit(cross(rHat, east));
+      if (side < 0) continue; // one such point a day reaches furthest toward the Moon
+    }
+    const vPark = scale(unit(cross(n, r1)), V_LEO_CIRC);
+    const res = inPlane
+      ? lambert(r1, r2, tofSec, MU_EARTH, { pole: n })
+      : lambert(r1, r2, tofSec, MU_EARTH);
+    if (!res) continue;
+    const tli = len(sub(res.v1, vPark));
+    const vInf = len(sub(res.v2, vMoon));
+    const loi = Math.sqrt(vInf * vInf + (2 * MU_MOON) / R_LLO) - V_LLO_CIRC;
+    const ascentLoss = ascentLossKms(site, inc);
+    const total = ascentLoss + tli + loi;
+    if (!isFinite(total) || total >= best.total) continue;
+    const hTransfer = unit(cross(r1, res.v1));
+    best = {
+      tli,
+      loi,
+      ascentLoss,
+      total,
+      inclinationDeg: inc,
+      planeChangeDeg: Math.acos(Math.max(-1, Math.min(1, dot(hTransfer, n)))) / DEG,
+      depSpeedKms: len(res.v1),
+      feasible: true,
+    };
+  }
+  return best;
 }

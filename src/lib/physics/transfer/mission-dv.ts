@@ -16,6 +16,7 @@
  *
  * A flyby burns nothing at the destination. The transfer is the one 3D Lambert solver (ADR-108).
  */
+import { DEFAULT_MOON_SITE, MOON_SITES, type MoonSiteId } from './moon-launch-sites';
 import { NO_LOOPS, familyFor, type LoopFamily } from './loops';
 import { vInfPair } from './lambert-grid';
 import { captureBurn, ENTRY_CEILING_KMS, ENTRY_RADIUS_KM, planCaptureOrbit } from './capture';
@@ -174,20 +175,22 @@ export function missionDv(
   depDay: number,
   tofDays: number,
   family: LoopFamily = NO_LOOPS,
+  site: MoonSiteId = DEFAULT_MOON_SITE,
 ): MissionDv {
-  return missionDvAll(dest, depDay, tofDays, family)[kind] ?? INFEASIBLE;
+  return missionDvAll(dest, depDay, tofDays, family, site)[kind] ?? INFEASIBLE;
 }
 
 /** Every type a destination allows, from one transfer: a gas giant has no Landing. `family`: the
  *  loops round the Sun first (RFC-045), for the loop destinations only; the Moon and the moon trips
- *  ignore it. */
+ *  ignore it. `site`: the Moon's launch site (RFC-046); the other destinations ignore it. */
 export function missionDvAll(
   dest: PlanDestinationId,
   depDay: number,
   tofDays: number,
   family: LoopFamily = NO_LOOPS,
+  site: MoonSiteId = DEFAULT_MOON_SITE,
 ): Partial<Record<MissionKind, MissionDv>> {
-  if (dest === 'moon') return earthMoon(depDay, tofDays);
+  if (dest === 'moon') return earthMoon(depDay, tofDays, site);
   if (isMoonMissionDest(dest))
     return planetMoon(
       MOONS.find((m) => m.id === dest)!,
@@ -246,13 +249,18 @@ function flyby(v: { dep: number; arr: number } | null): MissionDv {
   return v ? done([{ kind: 'departure', dv: departureBurn(v.dep) }], legOf(v)) : INFEASIBLE;
 }
 
-function earthMoon(depDay: number, tofDays: number): Partial<Record<MissionKind, MissionDv>> {
-  const t = geoTransferDv(depDay, tofDays);
+function earthMoon(
+  depDay: number,
+  tofDays: number,
+  site: MoonSiteId,
+): Partial<Record<MissionKind, MissionDv>> {
+  const t = geoTransferDv(depDay, tofDays, MOON_SITES[site]);
   if (!t.feasible) return { ORBIT: INFEASIBLE, LANDING: INFEASIBLE, FLYBY: INFEASIBLE };
-  const tli: Burn = { kind: 'departure', dv: t.tli };
+  // The departure: the TLI (any plane change folded in) plus what reaching the transfer's plane cost
+  // the ascent against a due-east launch (RFC-046 decision 3).
+  const tli: Burn = { kind: 'departure', dv: t.tli + t.ascentLoss };
   // Launch energy of the trans-lunar orbit (negative: it stays bound to Earth).
-  const vAfter = t.tli + Math.sqrt(MU_EARTH / R_LEO);
-  const leg = { c3: vAfter * vAfter - (2 * MU_EARTH) / R_LEO };
+  const leg = { c3: t.depSpeedKms * t.depSpeedKms - (2 * MU_EARTH) / R_LEO };
   const loi: Burn = { kind: 'lunar-insertion', dv: t.loi };
   const descent: Burn = { kind: 'descent', dv: descentFromCircular(MU_MOON, R_LLO, R_LLO - 100) };
   return {

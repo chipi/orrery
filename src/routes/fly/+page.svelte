@@ -3414,11 +3414,13 @@
     return extras;
   }
 
-  // The scene clock can be scrubbed anywhere in a flight (Juno's tour runs years past its
-  // arrival): the decade it enters loads, and the frames skip the Moon until it has (RFC-046).
+  // The scene reads the Moon at the clock's day and at the timeline's reference day (the frames'
+  // moon-local offset): either can lie outside the decades a flight loaded first (Juno's clock
+  // scrubbed into its tour; its reference day in 2024), so each loads when needed, and the frames
+  // skip the Moon until it has (RFC-046).
   $effect(() => {
-    const day = simDay;
-    if (!moonSceneReady(day)) void ensureMoon(julianDay(simDayDate(day))).catch(dataLoadFailed);
+    for (const day of [simDay, arcTimeline.flyby_day])
+      if (!moonSceneReady(day)) void ensureMoon(julianDay(simDayDate(day))).catch(dataLoadFailed);
   });
 
   /** The Moon (RFC-046) for a flight's dates and for the scene clock's present day: the apply

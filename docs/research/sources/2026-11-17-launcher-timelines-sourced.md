@@ -682,7 +682,7 @@ March 2F (no stage-2 cutoff time).
 | Vehicle | Event | Real | Model | How |
 | --- | --- | --- | --- | --- |
 | Atlas V 541 | MECO1 (Mars 2020) | 687.9 | 706.5 | the profile carries Mars 2020's 4,040 kg (was a generic 9,800); nothing fitted |
-| Space Shuttle | OMS-2 ignition / cutoff | 2110 / 2208 | 2112.5 / 2206.8 | MECO altitude 105 km, the one unpublished value, calibrated to both times |
+| Space Shuttle | OMS-2 ignition / cutoff | 2110 / 2208 | 2112.5 / 2206.8 (2103 / 2198 from 2026-12-25) | MECO altitude 105 km, the one unpublished value, calibrated to both times; from 2026-12-25 the ascent flies US 1976 air and the generic TD0358A 109.7 km, nothing calibrated |
 | Atlas-Centaur AC-20 | Centaur MECO (Mariner VI) | 725.5 | ~701 | new `injectionOrbit.c3Km2S2`: the stage burns to the report's C3 11.185 km²/s²; the test flies the flight's 412 kg (the shipped profile keeps Mariner 9's 998 kg) |
 | New Glenn | SECO-1 (NG-2) | 773 | 773.3 | GS2 thrust fitted: 1,559.5 kN, the published 2x BE-3U (the old 1,779 was off) |
 | Proton-M / Briz-M | Briz-M first-burn cutoff | 1129 | 1128.3 | **calibrated**: Briz-M lights at the guide's T+680 (new upper-stage `ignitionS`), thrust x1.206 to 23.7 kN; the guide's GTO flight is not the ExoMars flight the stage rows pin |

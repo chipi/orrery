@@ -25,15 +25,6 @@ export const SEA_LEVEL_PRESSURE_PA = 101_325;
 export const SEA_LEVEL_DENSITY_KGM3 = 1.225;
 
 /**
- * Atmospheric scale height (m). A single-exponential isothermal model
- * ρ(h) = ρ₀·exp(−h/H) is used for S1 — accurate enough for dynamic
- * pressure (Max-Q) and drag-loss bookkeeping through the troposphere/
- * stratosphere where the vehicle spends its aerodynamic phase. A
- * piecewise US-Std-1976 table is a later refinement (RFC-034 §10).
- */
-export const ATM_SCALE_HEIGHT_M = 8_500;
-
-/**
  * Karman-line altitude (m) — nominal edge of the atmosphere. Above it
  * drag is negligible and thrust runs at vacuum Isp; used as the default
  * fairing-jettison cue when a profile omits one.

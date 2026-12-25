@@ -32,13 +32,10 @@ describe('atmosphere + gravity', () => {
     expectCloseTo(pressureRatio(0), 1, 1e-9, 'p/p₀ at sea level');
   });
 
-  it('density falls by 1/e over one scale height (8.5 km)', () => {
-    expectCloseTo(
-      airDensity(8_500),
-      SEA_LEVEL_DENSITY_KGM3 / Math.E,
-      1e-4,
-      'ρ at one scale height',
-    );
+  it('density is the US Standard Atmosphere 1976 (the descent and entry fly the same table)', () => {
+    expectCloseTo(airDensity(10_000), 0.41351, 1e-6, 'ρ at 10 km');
+    expectCloseTo(airDensity(30_000), 0.01841, 1e-7, 'ρ at 30 km');
+    expectCloseTo(airDensity(-50), SEA_LEVEL_DENSITY_KGM3, 1e-9, 'clamped at sea level');
   });
 
   it('surface gravity ≈ 9.82 m/s² (µ/R⊕²)', () => {

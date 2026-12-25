@@ -19,17 +19,16 @@
  */
 
 import {
-  ATM_SCALE_HEIGHT_M,
   G0,
   KARMAN_LINE_M,
   MU_EARTH_M3_S2,
   N_PER_KN,
   R_EARTH_M,
-  SEA_LEVEL_DENSITY_KGM3,
   SEA_LEVEL_PRESSURE_PA,
 } from './ascent-physics-constants';
 // PEG guidance controller now lives in the kernel SYSTEMS layer (ADR-0037).
 import { visViva } from '../mechanics/orbits';
+import { ATM_PROFILE, interpAtm } from '../descent/descent-atmosphere-tables';
 import { PEG, pegSolve, pegPitchRad, timeToApoapsisS, type PegState } from '../systems/peg';
 import {
   GUIDANCE,
@@ -482,19 +481,24 @@ export interface AscentSummary {
 
 // ─── Atmosphere + gravity ───────────────────────────────────────────
 
-/** Fraction of sea-level pressure at altitude — ρ/ρ₀ ≡ p/p₀ for an isothermal model. */
+// One Earth atmosphere (audit C7, operator F5): the ascent flies the US Standard Atmosphere 1976
+// table the descent and entry fly (descent-atmosphere-tables.ts), not its own single exponential,
+// which ran 2-5x too dense from 30 to 80 km.
+const EARTH_ATM = ATM_PROFILE.earth!;
+
+/** Fraction of sea-level pressure at altitude (US 1976). */
 export function pressureRatio(altM: number): number {
-  return Math.exp(-Math.max(0, altM) / ATM_SCALE_HEIGHT_M);
+  return ambientPressure(altM) / SEA_LEVEL_PRESSURE_PA;
 }
 
-/** Air density (kg·m⁻³) at altitude — single-exponential US-Std-1976 approximation. */
+/** Air density (kg·m⁻³) at altitude (US 1976). */
 export function airDensity(altM: number): number {
-  return SEA_LEVEL_DENSITY_KGM3 * pressureRatio(altM);
+  return interpAtm(EARTH_ATM, Math.max(0, altM), 1);
 }
 
-/** Ambient pressure (Pa) at altitude. */
+/** Ambient pressure (Pa) at altitude (US 1976). */
 export function ambientPressure(altM: number): number {
-  return SEA_LEVEL_PRESSURE_PA * pressureRatio(altM);
+  return interpAtm(EARTH_ATM, Math.max(0, altM), 2);
 }
 
 /** Local gravitational acceleration (m·s⁻²): g = µ / (R⊕ + h)². */

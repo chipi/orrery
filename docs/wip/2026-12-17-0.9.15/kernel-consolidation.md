@@ -28,7 +28,7 @@ control, the Apollo CMC entry, the capsule-entry harness) are single implementat
 | F1 | C2 | The Lab `powered-descent` card integrates its own vertical descent around the shared throttle → `integrateDescent` (or a parity test and a stated gap) | done (runs `integrateDescent`) |
 | F2 | C3 | Three Moon-landing costs (/plan's Hohmann drop, the Lab `descent-burn`, /fly's flown profile) | done (operator: the integrator everywhere) |
 | F3 | C4 | The descent scene re-derives the thrust tilt twice → `thrustTiltRad` on `DescentState` | done |
-| F4 | C8 | Two "entry corridor" models under one name (Lab analytic vs kernel flown) | |
+| F4 | C8 | Two "entry corridor" models under one name (Lab analytic vs kernel flown) | done (operator: the kernel's flown model, full rework) |
 | F5 | C7, C9 | Two Earth atmospheres (ascent exponential, descent US 1976); `ascentLossKms` vs `integrateAscent`'s rotation: compare, document or unify | |
 
 Items 1, 2 and 4 of the release list (RFC-046 follow-ups) run beside these: the three launch sites

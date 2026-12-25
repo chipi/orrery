@@ -585,12 +585,10 @@ export const landOnVenus: Goal = {
       formulaId: 'entry-corridor',
       narrativeKey: 'lab.goal.lov.corridor',
       presetInputs: {
+        body: 'venus',
         entryVelocityKms: 11.2,
         flightPathAngleDeg: 65,
         gLimit: 160,
-        scaleHeightKm: 15.9,
-        bodyRadiusKm: 6052,
-        surfaceGravityMs2: 8.87,
       },
     },
     {
@@ -706,12 +704,10 @@ export const probeJupiter: Goal = {
       formulaId: 'entry-corridor',
       narrativeKey: 'lab.goal.pj.corridor',
       presetInputs: {
+        body: 'jupiter',
         entryVelocityKms: 47.4,
         flightPathAngleDeg: 8.6,
         gLimit: 250,
-        scaleHeightKm: 27,
-        bodyRadiusKm: 71492,
-        surfaceGravityMs2: 24.79,
       },
     },
     {
@@ -1408,8 +1404,8 @@ export const apolloRoundTrip: Goal = {
     {
       // entry-steering runs a real 2-DOF lifting entry at the 11 km/s lunar-return speed and MEASURES
       // the survivable-corridor WIDTH ballistic vs lifting — the honest climax (lift widens the
-      // knife-edge corridor several times). NOT entry-corridor (ballistic-only: at 11 km/s it reads a 0°-wide
-      // corridor / ~35 g, which would say the crew died — true for ballistic, wrong as the story).
+      // knife-edge corridor several times). NOT entry-corridor (ballistic-only: at 11 km/s its flown
+      // corridor is under a degree, the sliver lift widens; the steering card tells the whole story).
       formulaId: 'entry-steering',
       narrativeKey: 'lab.goal.art.entry',
       // Apollo CM L/D 0.3 at Apollo 11's flown 6.48° (R3), a 60° held bank (a model setting), 12 g

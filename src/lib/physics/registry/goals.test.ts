@@ -1,3 +1,4 @@
+import { APOLLO_CM_BALLISTIC_COEFF } from '../descent/capsule-entry';
 import { MISSION_DEST_IDS } from './mission';
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -459,10 +460,11 @@ describe('M-return · deorbit + entry heating', () => {
     const entry = run(0);
     expect(entry.status.ok).toBe(true);
     expect(entry.values.peakDecelG.value).toBeGreaterThan(100);
-    // Rung 2: dense air ⇒ a barn-door corridor (vs Mars's knife-edge).
+    // Rung 2: dense air ⇒ a barn-door corridor: flown (audit C8), about 12° from Venus's 200 km
+    // interface against Earth's lunar-return sliver of under 1°.
     const corridor = run(1);
     expect(corridor.status.ok).toBe(true);
-    expect(corridor.values.corridorWidthDeg.value).toBeGreaterThan(45);
+    expect(corridor.values.corridorWidthDeg.value).toBeGreaterThan(10);
     // Rung 4: aeroshell-only terminal speed — landable with NO chute, NO retro.
     const aeroshell = run(3);
     expect(aeroshell.status.ok).toBe(true);
@@ -557,34 +559,33 @@ describe('M-return · deorbit + entry heating', () => {
     ]);
   });
 
-  it('entry-corridor: LEO return has a wide corridor and never skips; a lunar return has NONE (needs lift)', () => {
-    // From LEO (7.8 km/s) you are too slow to skip — the skip boundary collapses to 0 and the
-    // corridor is just the (wide) g-limit.
+  it('entry-corridor (flown, audit C8): a LEO return never skips; a ballistic lunar return threads under a degree', () => {
+    // From LEO (7.8 km/s) the capsule is too slow to skip at any angle the search tries: the
+    // shallow edge sits at the search's 1° floor and the corridor runs to the g limit.
     const leo = compute('entry-corridor', {
+      body: 'earth',
       entryVelocityKms: 7.8,
       flightPathAngleDeg: 3,
       gLimit: 12,
-      scaleHeightKm: 7,
-      bodyRadiusKm: 6371,
-      surfaceGravityMs2: 9.81,
+      ballisticCoeff: APOLLO_CM_BALLISTIC_COEFF,
     });
     const leoFig = leo.figure as { skipBoundaryDeg: number; gLimitBoundaryDeg: number };
-    expect(leoFig.skipBoundaryDeg).toBeCloseTo(0, 5);
-    expect(leoFig.gLimitBoundaryDeg).toBeGreaterThan(3); // a real, positive corridor
-    // From the Moon (11 km/s) the skip boundary is STEEPER than the g-limit → corridor closes.
+    expect(leoFig.skipBoundaryDeg).toBe(1);
+    expect(leoFig.gLimitBoundaryDeg).toBeGreaterThan(3);
+    // From the Moon (11 km/s) the flown ballistic corridor is a sliver (lift widens it ~3x: the
+    // entry-steering card), and Apollo's 6° stays inside the 12 g limit flown lift-free.
     const lunar = compute('entry-corridor', {
+      body: 'earth',
       entryVelocityKms: 11,
       flightPathAngleDeg: 6,
       gLimit: 12,
-      scaleHeightKm: 7,
-      bodyRadiusKm: 6371,
-      surfaceGravityMs2: 9.81,
+      ballisticCoeff: APOLLO_CM_BALLISTIC_COEFF,
     });
-    const lunarFig = lunar.figure as { skipBoundaryDeg: number; gLimitBoundaryDeg: number };
-    expect(lunarFig.skipBoundaryDeg).toBeGreaterThan(lunarFig.gLimitBoundaryDeg); // no ballistic corridor
-    expect(lunar.values.corridorWidthDeg.value).toBe(0);
-    // and a mid-angle lunar ballistic entry is brutally high-g.
-    expect(lunar.values.peakDecelG.value).toBeGreaterThan(20);
+    expect(lunar.values.corridorWidthDeg.value).toBeGreaterThan(0.5);
+    expect(lunar.values.corridorWidthDeg.value).toBeLessThan(1);
+    expect(lunar.values.peakDecelG.value).toBeLessThan(12);
+    // the Allen–Eggers estimate beside it, from the same scale height the kernel lists
+    expect(lunar.values.allenEggersG.value).toBeGreaterThan(lunar.values.peakDecelG.value);
   });
 });
 
@@ -759,8 +760,8 @@ describe('G10 choose-an-orbit · regimes, geostationary, latency', () => {
     // 32.521° from 28.6082° N: 73.8° on a non-rotating Earth (Apollo 11 flew 72.06°, Earth's
     // rotation counted). The old acos form read 16.2°; the 45° case above could not tell them apart.
     expect(
-      compute('launch-azimuth', { launchLatitudeDeg: 28.6082, targetInclinationDeg: 32.521 })
-        .values.azimuthDeg.value,
+      compute('launch-azimuth', { launchLatitudeDeg: 28.6082, targetInclinationDeg: 32.521 }).values
+        .azimuthDeg.value,
     ).toBeCloseTo(73.83, 1);
     // 98° from 34.7° N: 180° + 9.7° (south-southwest), not 99.7°
     expect(

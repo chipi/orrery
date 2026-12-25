@@ -2,9 +2,17 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { circularVelocityKms, visVivaKms } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
-import { G0, R_EARTH_KM } from '../util/constants';
+import { G0 } from '../util/constants';
 import { ORBIT_BODY_IDS } from './shared';
-import { REFERENCE_CASES } from '../reference-cases';
+import { REFERENCE_CASES, type RefSourceId } from '../reference-cases';
+import {
+  APOLLO_CM_BALLISTIC_COEFF,
+  CORRIDOR_BODIES,
+  entryCorridor,
+  flyEntry,
+  type CorridorBody,
+} from '../descent/capsule-entry';
+import { ATM_SCALE_HEIGHT_M, MU_BODY_M3_S2, R_BODY_M } from '../descent/descent-physics-constants';
 
 // ─── "Come home" (M-return) — deorbit + re-entry heating, before the parachute ──
 
@@ -243,13 +251,12 @@ export const entryHeating: FormulaDef<{
  * (Apollo's offset c.g.) threads the ~2° corridor. Ballistic + lift-ignored is the honest bound;
  * the "you need lift" verdict falls straight out of it.
  */
-export const entryCorridor: FormulaDef<{
+export const reentryCorridor: FormulaDef<{
+  body: string;
   entryVelocityKms: number;
   flightPathAngleDeg: number;
   gLimit: number;
-  scaleHeightKm: number;
-  bodyRadiusKm: number;
-  surfaceGravityMs2: number;
+  ballisticCoeff: number;
 }> = {
   id: 'entry-corridor',
   titleKey: 'lab.f.corridor.title',
@@ -262,15 +269,20 @@ export const entryCorridor: FormulaDef<{
   latex: 'r_p = a(1-e),\\quad a_{\\text{peak}} = \\dfrac{v^2\\sin\\gamma}{2eH}',
   inputs: [
     {
+      key: 'body',
+      labelKey: 'lab.f.pdescent.body',
+      units: '',
+      kind: 'body',
+      default: 'earth',
+      bodyIds: ['earth', 'venus', 'jupiter'],
+    },
+    {
       key: 'entryVelocityKms',
       labelKey: 'lab.f.corridor.velocity',
       units: 'km/s',
       kind: 'number',
       default: 11, // a lunar return — where the corridor bites
       min: 6,
-      // Wide enough for every goal preset (Galileo hits Jupiter at 47.4) —
-      // the share-link codec clamps to [min,max], so a narrow range silently
-      // corrupted restored Jupiter notebooks (advisor R2).
       max: 60,
       step: 0.1,
     },
@@ -281,7 +293,7 @@ export const entryCorridor: FormulaDef<{
       kind: 'number',
       default: 6,
       min: 0.5,
-      max: 90, // Venera dives at 65°
+      max: 89, // Venera dives at 65°; the flown corridor is searched over 1°–89°
       step: 0.1,
     },
     {
@@ -292,64 +304,36 @@ export const entryCorridor: FormulaDef<{
       default: 12, // a survivable crewed deceleration
       min: 3,
       max: 300, // robotic probes: Venera ~160 g, Galileo ~230 g
+      step: 1,
     },
     {
-      key: 'scaleHeightKm',
-      labelKey: 'lab.f.corridor.scale-height',
-      units: 'km',
+      key: 'ballisticCoeff',
+      labelKey: 'lab.f.corridor.ballistic',
+      units: '',
       kind: 'number',
-      default: 7,
-      min: 3,
-      max: 30, // Jupiter ~27 km
-    },
-    // Body parameters (advisor R2 BLOCKER): the Keplerian side was Earth-only,
-    // so the Jupiter corridor rendered ~9° against a "±1.5°" narrative. The
-    // goal presets supply the real body; Earth stays the default.
-    {
-      key: 'bodyRadiusKm',
-      labelKey: 'lab.f.corridor.body-radius',
-      units: 'km',
-      kind: 'number',
-      default: R_EARTH_KM,
-      min: 1000,
-      max: 100000,
-    },
-    {
-      key: 'surfaceGravityMs2', // gitleaks:allow (field name, not a secret)
-      labelKey: 'lab.f.corridor.gravity',
-      units: 'm/s2', // the closed Unit union's spelling (util/units.ts)
-      kind: 'number',
-      default: 9.81,
-      min: 1,
-      max: 30,
+      default: APOLLO_CM_BALLISTIC_COEFF,
+      min: 20,
+      max: 2000,
+      step: 10,
     },
   ],
   outputs: [
     { key: 'perigeeAltKm', labelKey: 'lab.f.corridor.perigee', units: 'km' },
     { key: 'peakDecelG', labelKey: 'lab.f.corridor.decel', units: '' },
     { key: 'corridorWidthDeg', labelKey: 'lab.f.corridor.width', units: 'deg' },
+    { key: 'allenEggersG', labelKey: 'lab.f.corridor.allen-eggers', units: '' },
   ],
-  compute: ({
-    entryVelocityKms,
-    flightPathAngleDeg,
-    gLimit,
-    scaleHeightKm,
-    bodyRadiusKm,
-    surfaceGravityMs2,
-  }) => {
+  compute: ({ body, entryVelocityKms, flightPathAngleDeg, gLimit, ballisticCoeff }) => {
     if (
+      !(body in CORRIDOR_BODIES) ||
       !Number.isFinite(entryVelocityKms) ||
       !Number.isFinite(flightPathAngleDeg) ||
       !Number.isFinite(gLimit) ||
-      !Number.isFinite(scaleHeightKm) ||
-      !Number.isFinite(bodyRadiusKm) ||
-      !Number.isFinite(surfaceGravityMs2) ||
+      !Number.isFinite(ballisticCoeff) ||
       entryVelocityKms <= 0 ||
       flightPathAngleDeg <= 0 ||
       gLimit <= 0 ||
-      scaleHeightKm <= 0 ||
-      bodyRadiusKm <= 0 ||
-      surfaceGravityMs2 <= 0
+      ballisticCoeff <= 0
     ) {
       const values: Record<string, Quantity> = {};
       return {
@@ -358,143 +342,106 @@ export const entryCorridor: FormulaDef<{
         assumptions: ['lab.assume.ballistic-entry'],
       } satisfies FormulaResult;
     }
-    // The entry interface where a mission defined one: Earth, Apollo's 400,000 ft (R3); Venus,
-    // the Pioneer Venus probes' 200 km (R31); Jupiter, the Galileo probe's 450 km above the 1-bar
-    // level (R32). Any other body keeps Earth's height as a model setting, and the figure says so.
-    const isEarth = Math.abs(bodyRadiusKm - R_EARTH_KM) < 10;
-    const flownEntry = [
-      { rKm: R_EARTH_KM, v: REFERENCE_CASES.apollo11.values.entryInterfaceAlt },
-      { rKm: 6051.8, v: REFERENCE_CASES.pioneerVenus.values.entryInterfaceAlt },
-      { rKm: 71492, v: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt },
-    ].find((b) => Math.abs(bodyRadiusKm - b.rKm) < 10)?.v;
-    const ENTRY_ALT_KM = flownEntry ? flownEntry.value : 122;
-    const CAPTURE_ALT_KM = 60; // below this the atmosphere is dense enough to capture
-    // µ from the body's own surface gravity: µ = g·R² (g[m/s²]·R[km]² / 1000 → km³/s²).
-    const mu = (surfaceGravityMs2 * bodyRadiusKm * bodyRadiusKm) / 1000;
-    const rEI = bodyRadiusKm + ENTRY_ALT_KM;
-    const v = entryVelocityKms;
-    const H = scaleHeightKm * 1000;
+    const b = body as CorridorBody;
     const vMs = entryVelocityKms * 1000;
-
-    // Keplerian perigee of the entry trajectory at the chosen angle. rp = p/(1+e)
-    // holds for EVERY conic — the old a(1−e) form silently excluded hyperbolic
-    // arrivals (a Galileo-style Jupiter entry), which have a real skip-out too.
-    const eps = (v * v) / 2 - mu / rEI;
+    // The corridor flown through the body's atmosphere by the kernel's descent integrator (audit
+    // C8, operator: the kernel's flown model): the shallowest angle that does not skip out and the
+    // steepest whose peak g stays within the limit, for a lift-free capsule; the peak g at the
+    // chosen angle flown the same way.
+    const flown = entryCorridor({
+      entryVelocityMs: vMs,
+      liftToDrag: 0,
+      ballisticCoeff,
+      gLimitG: gLimit,
+      body: b,
+    });
+    const run = flyEntry(
+      {
+        entryVelocityMs: vMs,
+        entryAngleDeg: flightPathAngleDeg,
+        liftToDrag: 0,
+        ballisticCoeff,
+        body: b,
+      },
+      1,
+    );
+    const skipBoundaryDeg = flown.shallowDeg ?? 90;
+    const gLimitBoundaryDeg = flown.steepDeg ?? 0;
+    const corridorWidthDeg = flown.widthDeg;
+    const peakG = run.peakG;
+    // Allen–Eggers' closed-form peak a = v²·sinγ/(2eH), the lesson's classic estimate, beside it.
+    const H = ATM_SCALE_HEIGHT_M[b];
     const gamma = (flightPathAngleDeg * Math.PI) / 180;
-    const perigeeKmAt = (g: number): number => {
-      const h = rEI * v * Math.cos(g);
-      const e = Math.sqrt(Math.max(0, 1 + (2 * eps * h * h) / (mu * mu)));
-      return (h * h) / mu / (1 + e);
-    };
-    const perigeeAltKm = perigeeKmAt(gamma) - bodyRadiusKm;
-    // Peak deceleration reported in Earth g's (the crew/structure convention).
-    const peakG = (vMs * vMs * Math.sin(gamma)) / (2 * Math.E * H) / G0;
+    const allenEggersG = (vMs * vMs * Math.sin(gamma)) / (2 * Math.E * H) / G0;
 
-    // SKIP boundary — the γ where the perigee equals the capture floor. Perigee
-    // falls monotonically with steeper γ, so bisect (works for bound AND
-    // hyperbolic entries alike; if even a grazing entry captures, boundary 0).
-    const rc = bodyRadiusKm + CAPTURE_ALT_KM;
-    let skipBoundaryDeg = 0;
-    if (perigeeKmAt(0) > rc) {
-      let lo = 0;
-      let hi = Math.PI / 2;
-      for (let i = 0; i < 60; i += 1) {
-        const mid = (lo + hi) / 2;
-        if (perigeeKmAt(mid) > rc) lo = mid;
-        else hi = mid;
-      }
-      skipBoundaryDeg = ((lo + hi) / 2) * (180 / Math.PI);
-    }
-    // G-LIMIT boundary — γ where the ballistic peak-g equals the limit.
-    const sinSteep = (gLimit * 2 * Math.E * H * G0) / (vMs * vMs);
-    const gLimitBoundaryDeg = sinSteep >= 1 ? 90 : (Math.asin(sinSteep) * 180) / Math.PI;
-
-    const corridorWidthDeg = Math.max(0, gLimitBoundaryDeg - skipBoundaryDeg);
-
-    // The figure's paths: the vacuum conic from the entry interface at an angle, as (downrange
-    // km along the surface, altitude km). The kernel's own model: a path whose perigee is below
-    // the capture floor is captured, so it ends where it crosses the floor; one whose perigee
-    // stays above it skips back out through the entry interface.
-    const pathAt = (deg: number): [number, number][] => {
-      const g = (Math.max(0, deg) * Math.PI) / 180;
-      // Straight down: the conic degenerates (no angular momentum, 0/0 at the centre), and one
-      // NaN point blanked the whole figure on Venus, where the g limit sits at 90°.
-      if (Math.cos(g) < 1e-9) {
-        return [
-          [0, ENTRY_ALT_KM],
-          [0, CAPTURE_ALT_KM],
-        ];
-      }
-      const h = rEI * v * Math.cos(g);
-      const p = (h * h) / mu;
-      const e = Math.sqrt(Math.max(0, 1 + (2 * eps * h * h) / (mu * mu)));
-      if (e < 1e-9) return [[0, ENTRY_ALT_KM]];
-      const nu0 = -Math.acos(Math.max(-1, Math.min(1, (p / rEI - 1) / e)));
-      const captured = p / (1 + e) < rc - 1e-6;
-      const out: [number, number][] = [];
-      for (let i = 0; i <= 240; i += 1) {
-        const nu = nu0 + (-2 * nu0 * i) / 240;
-        const alt = p / (1 + e * Math.cos(nu)) - bodyRadiusKm;
-        const x = (nu - nu0) * bodyRadiusKm;
-        if (captured && alt <= CAPTURE_ALT_KM) {
-          // the crossing, by linear interpolation from the previous sample
-          const [px, pa] = out[out.length - 1] ?? [x, alt];
-          const k = pa === alt ? 0 : (pa - CAPTURE_ALT_KM) / (pa - alt);
-          out.push([px + (x - px) * k, CAPTURE_ALT_KM]);
-          break;
-        }
-        out.push([x, alt]);
-      }
-      return out;
-    };
+    // The vacuum perigee at the chosen angle (the geometry the lesson starts from), and the
+    // figure's paths: the flown trajectories (downrange km, altitude km) at the chosen angle and at
+    // the corridor's two edges, as the kernel flew them.
+    const R = R_BODY_M[b] / 1000;
+    const mu = MU_BODY_M3_S2[b] / 1e9;
+    const ENTRY_ALT_KM = CORRIDOR_BODIES[b].interfaceAltM / 1000;
+    const CAPTURE_ALT_KM = CORRIDOR_BODIES[b].capturedBelowKm;
+    const rEI = R + ENTRY_ALT_KM;
+    const v = entryVelocityKms;
+    const eps = (v * v) / 2 - mu / rEI;
+    const hAng = rEI * v * Math.cos(gamma);
+    const eAng = Math.sqrt(Math.max(0, 1 + (2 * eps * hAng * hAng) / (mu * mu)));
+    const perigeeAltKm = (hAng * hAng) / mu / (1 + eAng) - R;
+    const flownPath = (deg: number): [number, number][] =>
+      flyEntry(
+        { entryVelocityMs: vMs, entryAngleDeg: deg, liftToDrag: 0, ballisticCoeff, body: b },
+        1,
+      ).trajectory.map((p) => [p.downrangeKm, p.altKm] as [number, number]);
+    const pathOf = (r: typeof run): [number, number][] =>
+      r.trajectory.map((p) => [p.downrangeKm, p.altKm] as [number, number]);
+    const entrySource = (
+      { earth: 'R3', venus: 'R31', jupiter: 'R32' } as const satisfies Record<CorridorBody, RefSourceId>
+    )[b];
 
     return {
       values: {
         perigeeAltKm: { value: perigeeAltKm, units: 'km' },
         peakDecelG: { value: peakG, units: '' },
         corridorWidthDeg: { value: corridorWidthDeg, units: 'deg' },
+        allenEggersG: { value: allenEggersG, units: '' },
       },
       status: { ok: true },
-      assumptions: [
-        'lab.assume.ballistic-entry',
-        'lab.assume.exponential-atmosphere',
-        'lab.assume.keplerian-above-atmosphere',
-        'lab.assume.lift-ignored',
-      ],
+      assumptions: ['lab.assume.ballistic-entry', 'lab.assume.lift-ignored'],
       figure: {
         kind: 'entry-corridor',
-        provenance: { fidelity: 'computed', module: 'mechanics/atmosphere' },
-        assumptions: ['lab.assume.keplerian-above-atmosphere', 'lab.assume.lift-ignored'],
+        provenance: { fidelity: 'computed', module: 'descent/capsule-entry' },
+        assumptions: ['lab.assume.lift-ignored'],
         skipBoundaryDeg,
         gLimitBoundaryDeg,
         entryDeg: flightPathAngleDeg,
         peakGeeAtEntry: peakG,
         perigeeAltKm,
         entryAltKm: ENTRY_ALT_KM,
-        entryAltSource: flownEntry?.source,
+        entryAltSource: entrySource,
         captureAltKm: CAPTURE_ALT_KM,
         paths: {
-          chosen: pathAt(flightPathAngleDeg),
-          skip: pathAt(skipBoundaryDeg),
-          gLimit: pathAt(gLimitBoundaryDeg),
+          chosen: pathOf(run),
+          skip: flownPath(Math.min(89, skipBoundaryDeg)),
+          gLimit: flownPath(Math.max(1, gLimitBoundaryDeg)),
         },
         // Earth: two flown lunar returns, both lifting (so not points of this ballistic model)
-        reference: isEarth
-          ? [
-              {
-                labelKey: REFERENCE_CASES.apollo11.labelKey,
-                angleDeg: -REFERENCE_CASES.apollo11.values.entryAngle.value,
-                speedKms: REFERENCE_CASES.apollo11.values.entrySpeed.value,
-                source: REFERENCE_CASES.apollo11.values.entryAngle.source,
-              },
-              {
-                labelKey: REFERENCE_CASES.artemis1.labelKey,
-                angleDeg: -REFERENCE_CASES.artemis1.values.entryAngle.value,
-                speedKms: REFERENCE_CASES.artemis1.values.entrySpeed.value,
-                source: REFERENCE_CASES.artemis1.values.entryAngle.source,
-              },
-            ]
-          : undefined,
+        reference:
+          b === 'earth'
+            ? [
+                {
+                  labelKey: REFERENCE_CASES.apollo11.labelKey,
+                  angleDeg: -REFERENCE_CASES.apollo11.values.entryAngle.value,
+                  speedKms: REFERENCE_CASES.apollo11.values.entrySpeed.value,
+                  source: REFERENCE_CASES.apollo11.values.entryAngle.source,
+                },
+                {
+                  labelKey: REFERENCE_CASES.artemis1.labelKey,
+                  angleDeg: -REFERENCE_CASES.artemis1.values.entryAngle.value,
+                  speedKms: REFERENCE_CASES.artemis1.values.entrySpeed.value,
+                  source: REFERENCE_CASES.artemis1.values.entryAngle.source,
+                },
+              ]
+            : undefined,
         drag: { inputKey: 'flightPathAngleDeg' },
       },
     } satisfies FormulaResult;

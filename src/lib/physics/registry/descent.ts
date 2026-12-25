@@ -14,6 +14,7 @@ import {
   solveEntryBankForRange,
   compareEntryComputers,
   ENTRY_ALT_M,
+  APOLLO_CM_BALLISTIC_COEFF,
 } from '../descent/capsule-entry';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
 import { REFERENCE_CASES } from '../reference-cases';
@@ -380,7 +381,7 @@ export const entrySteering: FormulaDef<{
     }
     // lunar return: Apollo 11's flown entry speed, 36,194 ft/s (R3)
     const V0 = REFERENCE_CASES.apollo11.values.entrySpeed.value * 1000;
-    const BC = 400; // ballistic coefficient (Apollo-class capsule, kg/m²)
+    const BC = APOLLO_CM_BALLISTIC_COEFF; // the command module's, as /fly flies it
     const lift = entryCorridor({ entryVelocityMs: V0, liftToDrag, ballisticCoeff: BC, gLimitG });
     const ball = entryCorridor({ entryVelocityMs: V0, liftToDrag: 0, ballisticCoeff: BC, gLimitG });
     const traj = flyEntry(
@@ -512,7 +513,7 @@ export const entryRangeControl: FormulaDef<{
     }
     // return from low orbit: the circular speed at the entry interface, from Earth's GM
     const V0 = circularSpeed(R_EARTH_M + ENTRY_ALT_M, MU_EARTH_M3_S2);
-    const BC = 400; // Apollo-class capsule ballistic coefficient (kg/m²)
+    const BC = APOLLO_CM_BALLISTIC_COEFF; // the command module's, as /fly flies it
     const dyn = { entryVelocityMs: V0, entryAngleDeg, liftToDrag, ballisticCoeff: BC };
     const solve = solveEntryBankForRange(dyn, targetRangeKm * 1000);
     const bankDeg = (Math.acos(Math.max(-1, Math.min(1, solve.bankCos))) * 180) / Math.PI;
@@ -564,12 +565,6 @@ export const entryRangeControl: FormulaDef<{
     } satisfies FormulaResult;
   },
 };
-
-/**
- * The command module's ballistic coefficient as /fly's Apollo 11 entry flies it: the entry mass
- * from the mission report (5,486 kg), over a drag area the profile estimates (17.7 m²).
- */
-const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
 
 /**
  * The bank the kernel's range control solves for Apollo 11's planned entry (85.36°), held here so

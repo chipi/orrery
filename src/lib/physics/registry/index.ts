@@ -46,7 +46,7 @@ import {
   touchdownBounce,
   retroDescent,
 } from './descent';
-import { deorbitBurn, entryHeating, entryCorridor } from './come-home';
+import { deorbitBurn, entryHeating, reentryCorridor } from './come-home';
 import {
   rocketSizing,
   liftoffThrust,
@@ -117,7 +117,7 @@ export {
   touchdownBounce,
   retroDescent,
 } from './descent';
-export { deorbitBurn, entryHeating, entryCorridor } from './come-home';
+export { deorbitBurn, entryHeating, reentryCorridor } from './come-home';
 export {
   rocketSizing,
   liftoffThrust,
@@ -195,7 +195,7 @@ export const REGISTRY: Registry = new Map<string, FormulaDef>([
   [retroDescent.id, retroDescent],
   [deorbitBurn.id, deorbitBurn],
   [entryHeating.id, entryHeating],
-  [entryCorridor.id, entryCorridor],
+  [reentryCorridor.id, reentryCorridor],
   [microGSurface.id, microGSurface],
   [touchdownBounce.id, touchdownBounce],
   [enginePerformance.id, enginePerformance],

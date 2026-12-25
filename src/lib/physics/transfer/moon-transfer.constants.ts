@@ -18,7 +18,7 @@
  * satellite ephemerides MAR097, JUP365, SAT441, NEP097). Low-orbit altitude: 100 km above the mean
  * radius.
  */
-import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from './planet-constants';
+import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from './planet-gm';
 
 export type HostId = 'mars' | 'jupiter' | 'saturn' | 'neptune';
 

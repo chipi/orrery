@@ -1,3 +1,4 @@
+import { bodyGravityMs2 } from '$lib/physics/mechanics/bodies';
 import { describe, it, expect } from 'vitest';
 import {
   arrowFraction,
@@ -199,7 +200,7 @@ describe('the kernel feeds the figure (spec contract, additive fields)', () => {
     expect(f.accelMs2).toBe(0);
     const up = twrFormula.compute({ thrustN: 2e7, massKg: 1e6, body: 'earth' })
       .figure as ForceDiagram;
-    expect(up.accelMs2).toBeCloseTo(2e7 / 1e6 - 9.80665, 2);
+    expect(up.accelMs2).toBeCloseTo(2e7 / 1e6 - bodyGravityMs2('earth'), 6);
   });
 });
 

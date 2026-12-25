@@ -62,12 +62,12 @@ export const N_PER_KN = 1_000;
 /** Body gravitational parameter μ = GM (m³·s⁻²). */
 export const MU_BODY_M3_S2: Record<DescentBody, number> = {
   moon: MU_MOON_KM3_S2 * 1e9,
-  mars: 4.2828374e13,
-  venus: 3.24858592e14,
-  titan: 8.978e12,
+  mars: GM_KM3_S2.mars * 1e9,
+  venus: GM_KM3_S2.venus * 1e9,
+  titan: MOONS.find((m) => m.id === 'titan')!.muMoon * 1e9,
   earth: MU_EARTH_M3_S2,
-  jupiter: 1.26686534e17,
-  mercury: 2.2032e13,
+  jupiter: GM_KM3_S2.jupiter * 1e9,
+  mercury: GM_KM3_S2.mercury * 1e9,
   comet_67p: 6.662e2, // 67P/Churyumov–Gerasimenko, M≈9.98e12 kg
   itokawa: 2.342, // M≈3.51e10 kg
   ryugu: 29.8, // GM 29.8±0.3 measured directly (Hayabusa2 orbit determination), not G×M(est)

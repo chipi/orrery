@@ -51,17 +51,18 @@ describe('momentum', () => {
 });
 
 describe('bodies', () => {
-  it('earth gravity = G0 (surfaceGravityG = 1.0)', () => {
-    expect(bodyGravityMs2('earth')).toBeCloseTo(G0, 5);
+  // One source (audit C7, operator 2026-12-25): μ/R² from the kernel, NASA's fact-sheet
+  // convention (equatorial radius, no rotation), not two-figure multiples of G0.
+  it('earth gravity = μ/R_eq² ≈ 9.798 m/s² (the fact sheet 9.80)', () => {
+    expect(bodyGravityMs2('earth')).toBeCloseTo(3.986004418e14 / 6378137 ** 2, 9);
   });
 
-  it('moon gravity ≈ 1.618 m/s² (0.165 × G0)', () => {
-    // 0.165 * 9.80665 = 1.61810
-    expect(bodyGravityMs2('moon')).toBeCloseTo(0.165 * G0, 4);
+  it('moon gravity ≈ 1.624 m/s² (μ/R² on the mean radius)', () => {
+    expect(bodyGravityMs2('moon')).toBeCloseTo(4902.800066e9 / 1737400 ** 2, 9);
   });
 
-  it('weight of 100 kg on Moon ≈ 161.8 N', () => {
-    expect(weightN(100, bodyGravityMs2('moon'))).toBeCloseTo(161.8, 0);
+  it('weight of 100 kg on Moon ≈ 162.4 N', () => {
+    expect(weightN(100, bodyGravityMs2('moon'))).toBeCloseTo(162.4, 0);
   });
 
   it('throws for an unknown body', () => {

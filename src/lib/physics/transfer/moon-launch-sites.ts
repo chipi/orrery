@@ -29,10 +29,11 @@ export interface MoonLaunchSite {
   azimuthsDeg?: [number, number];
   /** …or the site's sourced parking-orbit inclinations alone (Baikonur's standard three). */
   inclinationsDeg?: number[];
-  /** True when no published range was found (Sriharikota, Tanegashima, Vostochny; searched
-   *  2026-12-24): the site is modelled as reaching any plane from due east (its latitude) to polar,
+  /** True when no primary source for a range was found (Sriharikota, Tanegashima, Vostochny;
+   *  searched 2026-12-24 and 2026-12-25: single missions' azimuths and secondary ranges only, e.g.
+   *  PSLV-C45's 140° in ISRO's launch kit, MHI's H-IIA User's Manual v4.0 gives none): the site is modelled as reaching any plane from due east (its latitude) to polar,
    *  and `source` is the flown plane, a check, not a limit (ADR-111). */
-  noPublishedRange?: true;
+  noPrimaryRange?: true;
   /** Where the limits come from (a reference-ledger id); `secondary` when not a primary source. */
   source: string;
   secondary?: boolean;
@@ -104,9 +105,9 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'vostochny-1s',
     latDeg: 51.8828,
     lonDeg: 128.3328,
-    // no published range; Luna 25 flew 51.73° (R50), the first launch there due east
+    // no primary range found; Luna 25 flew 51.73° (R50), the first launch there due east
     azimuthsDeg: [0, 90],
-    noPublishedRange: true,
+    noPrimaryRange: true,
     source: 'R50',
     secondary: true,
   },
@@ -115,9 +116,9 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'sriharikota-slp',
     latDeg: 13.7361,
     lonDeg: 80.2354,
-    // no published range; Chandrayaan-3 flew 21.3° at azimuth 107° (R48)
+    // no primary range found; Chandrayaan-3 flew 21.3° at azimuth 107° (R48)
     azimuthsDeg: [90, 180],
-    noPublishedRange: true,
+    noPrimaryRange: true,
     source: 'R48',
   },
   wenchang: {
@@ -135,9 +136,9 @@ export const MOON_SITES: Record<MoonSiteId, MoonLaunchSite> = {
     catalogId: 'tanegashima-yoshinobu',
     latDeg: 30.4007,
     lonDeg: 130.9755,
-    // no published range; H-IIA F17 planned 30.0° (a dogleg), XRISM and SLIM flew 31° (R49)
+    // no primary range found; H-IIA F17 planned 30.0° (a dogleg), XRISM and SLIM flew 31° (R49)
     azimuthsDeg: [90, 180],
-    noPublishedRange: true,
+    noPrimaryRange: true,
     source: 'R49',
   },
 };

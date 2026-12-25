@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "Verwendet den mittleren Radius des Himmelskörpers — echte kleine Welten sind unregelmäßig, und die lokale Gravitation variiert über ihre Oberfläche.",
   lab_assume_molniya_reference: "Molniya-Referenzorbit (a≈26.600 km, e≈0,74)",
   lab_assume_momentum_thrust_only: "Nur Impulsschub — vernachlässigt den Düsendruckterm",
-  lab_assume_moon_launch_site: "Start aus der 200-km-Parkbahn des Startplatzes, in einer Bahnebene, die dessen veröffentlichte Startgrenzen zulassen (jede Ebene ab genau östlicher Richtung, wo keine veröffentlicht ist); liegt der Mond jenseits dieser Grenzen, wird der Ebenenwechsel in die Injektion eingerechnet",
+  lab_assume_moon_launch_site: "Start aus der 200-km-Parkbahn des Startplatzes, in einer Bahnebene, die dessen veröffentlichte Startgrenzen zulassen (jede Ebene ab genau Osten, wo keine Primärquelle Grenzen nennt); liegt der Mond jenseits dieser Grenzen, wird der Ebenenwechsel in die Injektion eingerechnet",
   lab_assume_moon_model_flight: "Erde, Mond und Sonne als Punktmassen: der Mond auf dem Mondmodell der App, die Sonne auf den Planetenelementen von JPL, ab dem Einschussdatum; keine Zündungen nach dem Einschuss",
   lab_assume_no_drag: "Kein Luftwiderstand",
   lab_assume_no_friction: "Keine Reibung",

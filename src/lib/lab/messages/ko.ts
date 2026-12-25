@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "천체의 평균 반경을 사용합니다 — 실제 소천체는 불규칙하며, 표면 중력이 지역마다 다릅니다.",
   lab_assume_molniya_reference: "Molniya 기준 궤도 (a≈26,600 km, e≈0.74)",
   lab_assume_momentum_thrust_only: "운동량 추력만 고려 — 노즐 압력항 무시",
-  lab_assume_moon_launch_site: "발사장의 200km 대기 궤도에서 출발하며, 공표된 발사 제한이 허용하는 궤도면을 사용합니다(제한이 공표되지 않은 곳은 정동쪽을 기준으로 한 모든 궤도면). 달이 그 제한 범위를 벗어난 곳에 있으면, 궤도면 변경은 달 전이 궤도 진입 분사에 함께 반영됩니다",
+  lab_assume_moon_launch_site: "발사장의 고도 200 km 대기 궤도에서 출발하며, 공표된 발사 제한이 허용하는 궤도면을 따릅니다(제한을 밝힌 1차 출처가 없는 경우에는 정동쪽에서 시작하는 모든 궤도면). 달이 그 제한 범위를 벗어나 있으면 궤도면 변경이 달 전이 궤도 진입 분사에 함께 반영됩니다",
   lab_assume_moon_model_flight: "지구, 달, 태양을 질점으로 보고, 달은 앱의 달 모델, 태양은 JPL의 행성 궤도 요소를 따라 투입일부터 운동. 투입 후 연소 없음",
   lab_assume_no_drag: "공기 항력 없음",
   lab_assume_no_friction: "마찰 없음",

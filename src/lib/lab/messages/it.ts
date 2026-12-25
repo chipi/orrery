@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "Utilizza il raggio medio del corpo — i piccoli mondi reali sono irregolari, e la gravità locale varia sulla loro superficie.",
   lab_assume_molniya_reference: "Orbita di riferimento Molniya (a≈26.600 km, e≈0,74)",
   lab_assume_momentum_thrust_only: "Solo spinta di quantità di moto — ignora il termine di pressione della ugello",
-  lab_assume_moon_launch_site: "Lanciato dall'orbita di parcheggio di 200 km del sito, su un piano consentito dai suoi limiti di lancio pubblicati (qualsiasi piano a partire da est geografico, se non ne è pubblicato alcuno); dove la Luna si trova oltre tali limiti, il cambio di piano viene incorporato nell'iniezione",
+  lab_assume_moon_launch_site: "Lanciato dall'orbita di parcheggio del sito a 200 km, su un piano consentito dai suoi limiti di lancio pubblicati (qualsiasi piano a partire da est geografico, dove nessuna fonte primaria li indica); dove la Luna si trova oltre tali limiti, il cambio di piano viene incorporato nell'iniezione",
   lab_assume_moon_model_flight: "Terra, Luna e Sole come masse puntiformi: la Luna sul modello lunare dell'app, il Sole sugli elementi planetari di JPL, dalla data di iniezione; nessuna accensione dopo l'iniezione",
   lab_assume_no_drag: "Nessuna resistenza aerodinamica",
   lab_assume_no_friction: "Nessun attrito",

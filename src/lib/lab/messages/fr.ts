@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "Rayon moyen du corps — les petits mondes réels sont irréguliers, et la gravité locale varie à leur surface.",
   lab_assume_molniya_reference: "Orbite de référence Molniya (a≈26 600 km, e≈0,74)",
   lab_assume_momentum_thrust_only: "Poussée de quantité de mouvement uniquement — ignore le terme de pression à la tuyère",
-  lab_assume_moon_launch_site: "Lancement depuis l'orbite de stationnement du site à 200 km, dans un plan que permettent ses limites de lancement publiées (n'importe quel plan à partir de l'est géographique lorsqu'aucune limite n'est publiée) ; lorsque la Lune se trouve au-delà de ces limites, le changement de plan est intégré à l'injection",
+  lab_assume_moon_launch_site: "Lancé depuis l'orbite de parking de 200 km du site, dans un plan que permettent ses limites de lancement publiées (n'importe quel plan à partir du plein est, lorsqu'aucune source primaire n'en donne) ; lorsque la Lune se trouve au-delà de ces limites, le changement de plan est intégré à l'injection",
   lab_assume_moon_model_flight: "Terre, Lune et Soleil comme masses ponctuelles : la Lune selon le modèle lunaire de l'appli, le Soleil selon les éléments planétaires de JPL, à partir de la date d'injection ; aucune poussée après l'injection",
   lab_assume_no_drag: "Pas de traînée aérodynamique",
   lab_assume_no_friction: "Pas de friction",

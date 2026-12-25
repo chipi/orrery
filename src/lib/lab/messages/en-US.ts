@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "Uses the body's mean radius — real small worlds are lumpy, and local gravity varies across their surface.",
   lab_assume_molniya_reference: "Molniya reference orbit (a≈26,600 km, e≈0.74)",
   lab_assume_momentum_thrust_only: "Momentum thrust only — ignores the nozzle pressure term",
-  lab_assume_moon_launch_site: "Launched from the site's 200 km parking orbit, in a plane its published launch limits allow (any plane from due east where none is published); where the Moon lies beyond them, the plane change is folded into the injection",
+  lab_assume_moon_launch_site: "Launched from the site's 200 km parking orbit, in a plane its published launch limits allow (any plane from due east where no primary source gives them); where the Moon lies beyond them, the plane change is folded into the injection",
   lab_assume_moon_model_flight: "Earth, Moon and Sun as point masses: the Moon on the app's Moon model, the Sun on JPL's planetary elements, from the injection date; no burns after injection",
   lab_assume_no_drag: "No air drag",
   lab_assume_no_friction: "No friction",

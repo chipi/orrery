@@ -70,11 +70,11 @@ describe('the Moon chart per launch site (RFC-046 step 3)', () => {
     // Baikonur: Proton's standard planes only (R47)
     expect(siteInclination(MOON_SITES.baikonur, 20).incDeg).toBe(51.5);
     expect(siteInclination(MOON_SITES.baikonur, 60).incDeg).toBe(64.8);
-    // The three with no published range (Sriharikota, Tanegashima, Vostochny): due east is the
+    // The three with no primary range found (Sriharikota, Tanegashima, Vostochny): due east is the
     // latitude, and any plane the Moon needs is reached in-plane (the flown planes are checks only).
     for (const id of ['sriharikota', 'tanegashima', 'vostochny'] as const) {
       const site = MOON_SITES[id];
-      expect(site.noPublishedRange, id).toBe(true);
+      expect(site.noPrimaryRange, id).toBe(true);
       expect(siteInclination(site, 5).incDeg, id).toBeCloseTo(site.latDeg, 9);
       const at = siteInclination(site, 28.8);
       expect(at.inPlane, id).toBe(true);

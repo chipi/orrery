@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "使用天体平均半径——真实的小天体表面不规则，各处的重力不同。",
   lab_assume_molniya_reference: "Molniya参考轨道（a≈26,600 km，e≈0.74）",
   lab_assume_momentum_thrust_only: "仅考虑动量推力——忽略喷管压力项",
-  lab_assume_moon_launch_site: "从发射场的200公里停泊轨道出发,轨道面取其公布的发射限制所允许的范围(若未公布限制,则可取自正东起的任意轨道面);若月球位于这些限制之外,则将轨道面变更并入入轨点火之中",
+  lab_assume_moon_launch_site: "从发射场的200公里停泊轨道出发,轨道面取其公布的发射限制所允许的范围(若无权威来源给出限制,则可取自正东方向起的任意轨道面);月球位于限制范围之外时,轨道面变更并入入轨点火中一并完成",
   lab_assume_moon_model_flight: "地球、月球和太阳视为质点：月球按应用内的月球模型，太阳按 JPL 的行星根数，自入射日起运动；入射后无点火",
   lab_assume_no_drag: "无空气阻力",
   lab_assume_no_friction: "无摩擦",

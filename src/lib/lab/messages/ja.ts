@@ -65,7 +65,7 @@ const messages: Record<string, string> = {
   lab_assume_mean_radius: "天体の平均半径を使用します — 実在する小天体は凹凸があり、表面の重力は場所によって異なります。",
   lab_assume_molniya_reference: "Molniya 基準軌道（a≈26,600 km、e≈0.74）",
   lab_assume_momentum_thrust_only: "運動量推力のみ — ノズル圧力項は除外",
-  lab_assume_moon_launch_site: "射場の高度200 kmの待機軌道から、公表されている打ち上げ方位の制限が許す軌道面で打ち上げる(制限が公表されていない場合は真東からの任意の軌道面)。月がその制限の外にあるときは、軌道面の変更を月遷移軌道への投入に組み込む",
+  lab_assume_moon_launch_site: "この射場の高度200 kmの待機軌道から、公表されている打ち上げ制限が許す軌道面で打ち上げる（一次資料に制限の記載がない場合は、真東から始まる任意の軌道面）。月がその制限の外側にあるときは、軌道面変更を月遷移軌道への投入に組み込む",
   lab_assume_moon_model_flight: "地球・月・太陽を質点とし、月はアプリの月モデル、太陽は JPL の惑星軌道要素に従い、投入日から動く。投入後の噴射なし",
   lab_assume_no_drag: "空気抵抗なし",
   lab_assume_no_friction: "摩擦なし",

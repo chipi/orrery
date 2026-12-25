@@ -25,10 +25,11 @@ import {
 import { EQUATORIAL_RADIUS_KM, GM_KM3_S2 } from '../transfer/planet-gm';
 import { MOONS } from '../transfer/moon-transfer.constants';
 
-/** Surface gravity in g from the kernel's μ (km³/s²) and a radius (km): NASA's fact-sheet
- *  convention, the equatorial radius at the 1-bar level for a planet and no rotation; the mean
- *  radius for the Moon and Titan (audit C7, operator F5: one source, not two-figure multiples,
- *  which made Mercury and Mars both 0.38 g). */
+/** Surface gravity in g from the kernel's μ (km³/s²) and a radius (km): gravity alone, μ/R² at the
+ *  equatorial radius (the 1-bar level for a gas giant) for a planet and the mean radius for the
+ *  Moon and Titan (audit C7, operator F5: one source, not two-figure multiples, which made Mercury
+ *  and Mars both 0.38 g). NASA's fact sheet includes the equator's rotation, so it reads lower for
+ *  the fast spinners: Jupiter 23.1 against 24.8 m/s², Saturn 9.0 against 10.4. */
 const gOf = (muKm3S2: number, rKm: number): number => (muKm3S2 * 1e9) / (rKm * 1e3) ** 2 / G0;
 const TITAN = MOONS.find((m) => m.id === 'titan')!;
 

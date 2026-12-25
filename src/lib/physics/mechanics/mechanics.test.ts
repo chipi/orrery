@@ -51,8 +51,8 @@ describe('momentum', () => {
 });
 
 describe('bodies', () => {
-  // One source (audit C7, operator 2026-12-25): μ/R² from the kernel, NASA's fact-sheet
-  // convention (equatorial radius, no rotation), not two-figure multiples of G0.
+  // One source (audit C7, operator 2026-12-25): μ/R² from the kernel (equatorial radius, gravity
+  // alone; NASA's fact sheet includes rotation), not two-figure multiples of G0.
   it('earth gravity = μ/R_eq² ≈ 9.798 m/s² (the fact sheet 9.80)', () => {
     expect(bodyGravityMs2('earth')).toBeCloseTo(3.986004418e14 / 6378137 ** 2, 9);
   });

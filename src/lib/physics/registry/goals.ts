@@ -20,6 +20,7 @@
  * the answer — thick air (Earth) nearly lands you on a chute alone, no air (Moon)
  * forces an all-powered descent, thin air (Mars) leaves you needing a big supplement.
  */
+import { REFERENCE_CASES } from '../reference-cases';
 import type { Goal } from '../spec';
 
 /**
@@ -558,14 +559,15 @@ export const landOnMars: Goal = {
  * A8 "land on Venus" (#526 · P2) — the anti-Mars. Mars EDL is a knife-edge because the
  * atmosphere is too THIN to stop you; Venus flips every constraint: an atmosphere ~90×
  * Earth's surface pressure brakes an ~11.2 km/s direct entry (Venera-13) at over a
- * hundred g (documented Venera entries flew typically 65–80° steep — Venera-8 at 77°,
- * Venera-4 at 80° — and survived), the entry corridor is enormous, and drag alone lands
+ * hundred g (R53: the early Venera dove steeply, Venera 4 at 78° and Venera 8 at 77°, at 450–500 g;
+ * Venera 9–14 entered at about 20°, at 130–170 g), the entry corridor is wide, and drag alone lands
  * you — Venera-13 JETTISONED its parachute at ~47–50 km and fell the last ~hour on its
  * aeroshell disc, touching down near 7–8 m/s. The enemy is not the landing; it is the
  * ~460 °C surface that limits a lander's life to about an hour (Venera-13: 127 min vs a
  * 32-min design life). Science-reviewed 2026-09-02. Kernel check: entry-heating
- * 11.2 km/s @ 65°, H=15.9 km → ~134 g peak; terminal-velocity venus/760 kg/3.2 m² →
- * 6.6 m/s; corridor ~85° wide.
+ * 11.2 km/s @ 65°, H=15.9 km → ~134 g peak (Allen–Eggers; the steep early dive); the
+ * corridor card flies Venera 13's entry (R53: 19.5°, β 387 kg/m²) → 151 g, corridor 8.1°–22.0°
+ * at 170 g (2026-12-25); terminal-velocity venus/760 kg/3.2 m² → 6.6 m/s.
  */
 export const landOnVenus: Goal = {
   id: 'land-on-venus',
@@ -586,9 +588,11 @@ export const landOnVenus: Goal = {
       narrativeKey: 'lab.goal.lov.corridor',
       presetInputs: {
         body: 'venus',
-        entryVelocityKms: 11.2,
-        flightPathAngleDeg: 65,
-        gLimit: 160,
+        // Venera 13 (R53): 11.2 km/s at -18 to -21 deg, beta 387 kg/m2, 138-167 g flown
+        entryVelocityKms: REFERENCE_CASES.venera13.values.entrySpeed.value,
+        flightPathAngleDeg: -REFERENCE_CASES.venera13.values.entryAngle.value,
+        ballisticCoeff: REFERENCE_CASES.venera13.values.ballisticCoeff.value,
+        gLimit: 170,
       },
     },
     {

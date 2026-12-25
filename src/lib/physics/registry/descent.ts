@@ -292,8 +292,8 @@ export const poweredDescent: FormulaDef<{
  * over-g) or down (dig in, avoid skipping back to space). This lesson flies the descent kernel
  * (`descent/capsule-entry`, the integrator /fly's capsules fly, ADR-088 Phase 0d) at a held bank
  * and — the honest teaching claim — measures the SURVIVABLE ENTRY-ANGLE CORRIDOR: shallow edge
- * flown lift-down, steep edge flown lift-up. A ballistic capsule's is a knife-edge (0.77° at
- * 11 km/s), and Apollo's L/D≈0.3 widens it about 3.5× (2.67°). Raise the lift-to-drag and the
+ * flown lift-down, steep edge flown lift-up. A ballistic capsule's is a knife-edge (0.79° at
+ * 11 km/s, 12 g, the Apollo CM's 310 kg/m²), and Apollo's L/D≈0.3 widens it about 3.4× (2.72°). Raise the lift-to-drag and the
  * corridor widens; that widening is why every crewed lunar return has flown a lifting entry.
  */
 export const entrySteering: FormulaDef<{

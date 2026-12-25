@@ -427,7 +427,8 @@ export const reentryCorridor: FormulaDef<{
           skip: flownPath(Math.min(89, skipBoundaryDeg)),
           gLimit: flownPath(Math.max(1, gLimitBoundaryDeg)),
         },
-        // Earth: two flown lunar returns, both lifting (so not points of this ballistic model)
+        // Earth: two flown lunar returns, both lifting (so not points of this ballistic model);
+        // Venus: Venera 13, a ballistic sphere, so a point of it
         reference:
           b === 'earth'
             ? [
@@ -444,7 +445,16 @@ export const reentryCorridor: FormulaDef<{
                   source: REFERENCE_CASES.artemis1.values.entryAngle.source,
                 },
               ]
-            : undefined,
+            : b === 'venus'
+              ? [
+                  {
+                    labelKey: REFERENCE_CASES.venera13.labelKey,
+                    angleDeg: -REFERENCE_CASES.venera13.values.entryAngle.value,
+                    speedKms: REFERENCE_CASES.venera13.values.entrySpeed.value,
+                    source: REFERENCE_CASES.venera13.values.entryAngle.source,
+                  },
+                ]
+              : undefined,
         drag: { inputKey: 'flightPathAngleDeg' },
       },
     } satisfies FormulaResult;

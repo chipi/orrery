@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R51 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046)
+ * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -220,6 +220,12 @@ export const REF_SOURCES = {
     title:
       'RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023): the initial parking orbit, 267 × 281 km at 51.73°',
     url: 'https://www.russianspaceweb.com/luna-glob-flight.html',
+    primary: false,
+  },
+  R53: {
+    title:
+      'Dutta & Smith, Mission Sizing and Trade Studies for Low Ballistic Coefficient Entry Systems to Venus, IEEE Aerospace Conference 2012, Table 1 (past Venus entries, compiled from its references 1-6)',
+    url: 'https://ntrs.nasa.gov/api/citations/20120006657/downloads/20120006657.pdf',
     primary: false,
   },
   R52: {
@@ -515,6 +521,19 @@ export const REFERENCE_CASES = {
     labelKey: 'lab.ref.pioneer-venus',
     date: '1978-12-09',
     values: { entryInterfaceAlt: { value: 200, unit: 'km', source: 'R31' } },
+  },
+  // R53 Table 1, Venera 13 (1981): β 387 kg/m², γ -18 to -21 deg, 11.2 km/s, 138-167 g. The angle
+  // is the range's middle and the deceleration its top (computed here, from the printed range).
+  venera13: {
+    id: 'venera13',
+    labelKey: 'lab.ref.venera13',
+    date: '1982-03-01',
+    values: {
+      entrySpeed: { value: 11.2, unit: 'km/s', source: 'R53' },
+      entryAngle: { value: -19.5, unit: 'deg', source: 'R53', computed: true },
+      ballisticCoeff: { value: 387, unit: 'kg/m2', source: 'R53' },
+      peakDecel: { value: 167, unit: 'g', source: 'R53' },
+    },
   },
   // "The trajectory calculation was begun at an altitude of 450 km, where the datum is the
   // altitude at which the pressure is one bar" (R32)

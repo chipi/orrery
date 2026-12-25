@@ -116,15 +116,47 @@ MCP take `site`. Decisions: [682-design-decisions.md](682-design-decisions.md).
 
 Open, from the ADR's "What was not done":
 
-- Decision 6's flown references: only Apollo 11 from Kennedy (TLI and LOI-1) is compared. Not done:
-  Apollo 8 and 10, 12–17 (NASA mission reports), Artemis I, Chang'e 5 and the Luna missions where
-  sourced. The other five sites' charts show no flown row. Chandrayaan-3 and SLIM are listed, not
-  compared, as decided.
+- Decision 6's flown references: done 2026-12-24 for Apollo 8, 10, 11, 12, 14–17 (LOI-1 from SP-4029,
+  R52; Apollo 11's TLI too). Still not compared (no primary-sourced Δv found): Artemis I, Chang'e 5,
+  the Luna missions. The other five sites' charts show no flown row. Chandrayaan-3 and SLIM are listed,
+  not compared, as decided.
 - Vostochny (R50) and Wenchang (R51): their site limits are from secondary sources, marked "2nd-hand"
   in the UI. They want primary sources.
 - Not checked by eye: the craft over the pad at liftoff on /fly (the window test pins it within 5 km).
-- Sriharikota, Tanegashima, Vostochny: no published launch range found (2026-12-24 search); the chart
-  sets no limit there. A primary range (an ISRO, JAXA or Roscosmos document) would replace it.
+- Sriharikota, Tanegashima, Vostochny: no primary launch range found (searched 2026-12-24 and
+  2026-12-25); the chart sets no limit there, and the code, credit and Lab assumption say "no primary
+  range found". Secondary ranges exist (aggregators: 102–140°, 60–120°, 55–170°), not used. Leads not
+  yet read: ISRO's PSLV User's Manual Issue 4 (1999, only on Scribd), the H3 User's Manual, JAXA's
+  2010 Tanegashima range press release, the LVM3-M3 brochure (138°). A primary range would replace
+  the open one (re-bake that site's grid).
+
+## Kernel consolidation (ADR-112): done, with open items
+
+Plan and status: [kernel-consolidation.md](kernel-consolidation.md) (A1–F5 done). Open:
+
+- The flown entry corridor covers Earth, Venus and Jupiter only (the bodies with a mission's entry
+  interface); Mars and Titan are not in it.
+- /explore's wall-clock moon animations and the heliocentric moon systems keep their own motion
+  (period from the kernel).
+- Earth's equatorial radius: the kernel's 6,378.137 km (WGS 84); R16 prints 6,378.1366 (0.4 m).
+- The audits covered `src/lib/physics/` and its callers, not `scripts/`.
+- Route budgets: /plan 77 (75.8 measured), /lab 157; little headroom for the rest of the release.
+
+## Science review, 2026-12-25: open items
+
+Fixed in `e703c0487dc` and `92241a1f582`; not fixed, each needs a source:
+
+- The Apollo CM's ballistic coefficient, 5,486 kg / 17.7 m² = 310 kg/m² (/fly's, every corridor
+  figure): the 17.7 m² drag area is the profile's estimate, not a published Cd·A, and the 5,486 kg
+  entry mass was not re-checked. The reviewer's recollection, 340–350 kg/m², is unverified.
+- Galileo's entry angle, −8.6° (the Jupiter goal's preset and copy): not traced; JPL's arrival
+  page says about 8.5°, the ASI reconstruction −8.4° ±0.1 (both via search summaries).
+- The Moon landing's powered descent, 2.1336 km/s (the integrator flying Apollo 11's profile): no
+  published Apollo 11 powered-descent Δv found to compare it with (its DOI, 23.3 m/s, matches
+  SP-4029).
+- Lower: Apollo 11's "~74°" azimuth is the inertial one (flown ~72° geodetic), not labelled; the
+  6,378.1366 km attributed to the IAU may be IERS 2010's; Galileo's 255 g (model) against ~230 g
+  (flown) is not labelled model against flown in the copy.
 
 ## Waiting on the operator
 

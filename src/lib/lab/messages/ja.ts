@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "パッチドコニックによるフライバイ（瞬間的な接近遭遇）",
   lab_assume_patched_conic_insertion: "パッチドコニック法による投入（影響圏の瞬時的な受け渡し）",
   lab_assume_peg_linear_tangent: "PEG線形正接ステアリング（sin γ = A + B·t）とサイクルごとの重力積分",
-  lab_assume_planar_ascent: "平面（2次元）上昇、東向き打ち上げ、単一指数大気",
+  lab_assume_planar_ascent: "平面（2次元）上昇、東向き打ち上げ",
   lab_assume_planets_aligned: "各惑星は、探査機がその軌道と交差する位置にある（旅が待つ配置）",
   lab_assume_point_mass: "質点",
   lab_assume_point_observer: "海面上の点観測者",

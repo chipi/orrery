@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "Sobrevuelo de cónica parcheada (encuentro instantáneo)",
   lab_assume_patched_conic_insertion: "Inserción por cónicas empalmadas (transferencia instantánea de esfera de influencia)",
   lab_assume_peg_linear_tangent: "Guiado de tangente lineal PEG (sin γ = A + B·t) con una integral de gravedad por ciclo",
-  lab_assume_planar_ascent: "Ascenso planar (2-D), lanzamiento hacia el este, atmósfera de exponencial única",
+  lab_assume_planar_ascent: "Ascenso planar (2D), lanzamiento hacia el este",
   lab_assume_planets_aligned: "Cada planeta está donde la nave cruza su órbita (la alineación que espera una gira)",
   lab_assume_point_mass: "Masa puntual",
   lab_assume_point_observer: "Observador puntual a nivel del mar",

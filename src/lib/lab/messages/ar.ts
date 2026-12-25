@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "تحليق مخروطي مرقّع (لقاء لحظي)",
   lab_assume_patched_conic_insertion: "إدخال المخروط المرقّع (تسليم فوري لمجال التأثير)",
   lab_assume_peg_linear_tangent: "توجيه PEG بالظل الخطي (sin γ = A + B·t) مع تكامل جاذبية لكل دورة",
-  lab_assume_planar_ascent: "الصعود المستوي (2-D)، إطلاق نحو الشرق، غلاف جوي بتناقص أسي",
+  lab_assume_planar_ascent: "الصعود المستوي (ثنائي الأبعاد)، إطلاق شرقي",
   lab_assume_planets_aligned: "كل كوكب يكون حيث تعبر المركبة مداره (الاصطفاف الذي تنتظره الجولة)",
   lab_assume_point_mass: "كتلة نقطية",
   lab_assume_point_observer: "راصد نقطي عند مستوى سطح البحر",

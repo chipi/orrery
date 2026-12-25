@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "접합 원추곡선 플라이바이(순간적 조우)",
   lab_assume_patched_conic_insertion: "패치드 코닉 진입 (순간적 영향권 인계)",
   lab_assume_peg_linear_tangent: "주기별 중력 적분을 포함한 PEG 선형-탄젠트 조종 (sin γ = A + B·t)",
-  lab_assume_planar_ascent: "평면(2-D) 상승, 동향 발사, 단일 지수 대기 모델",
+  lab_assume_planar_ascent: "평면(2차원) 상승, 동쪽 발사",
   lab_assume_planets_aligned: "각 행성은 우주선이 그 궤도를 가로지르는 위치에 있다 (여정이 기다리는 정렬)",
   lab_assume_point_mass: "질점",
   lab_assume_point_observer: "해수면의 점 관측자",

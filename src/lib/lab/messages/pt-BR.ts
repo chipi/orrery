@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "Sobrevoo em cônica remendada (um encontro instantâneo)",
   lab_assume_patched_conic_insertion: "Inserção por cônicas emendadas (transferência instantânea de esfera de influência)",
   lab_assume_peg_linear_tangent: "Direcionamento tangente-linear PEG (sin γ = A + B·t) com uma integral de gravidade por ciclo",
-  lab_assume_planar_ascent: "Ascensão planar (2-D), lançamento para leste, atmosfera de exponencial única",
+  lab_assume_planar_ascent: "Subida planar (2D), lançamento para leste",
   lab_assume_planets_aligned: "Cada planeta está onde a espaçonave cruza sua órbita (o alinhamento que um tour espera)",
   lab_assume_point_mass: "Massa pontual",
   lab_assume_point_observer: "Observador pontual ao nível do mar",

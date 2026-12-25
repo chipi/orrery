@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "Прелет по спојеним коникама (тренутни сусрет)",
   lab_assume_patched_conic_insertion: "Убацивање методом спојених коника (тренутна предаја сфере утицаја)",
   lab_assume_peg_linear_tangent: "PEG линеарно-тангенцијално управљање (sin γ = A + B·t) са гравитационим интегралом по циклусу",
-  lab_assume_planar_ascent: "Планарни (2-Д) успон, лансирање ка истоку, једноекспоненцијална атмосфера",
+  lab_assume_planar_ascent: "Планарни (2-D) успон, лансирање ка истоку",
   lab_assume_planets_aligned: "Свака планета је тамо где летелица сече њену орбиту (поравнање које тура чека)",
   lab_assume_point_mass: "Материјална тачка",
   lab_assume_point_observer: "Тачкасти посматрач на нивоу мора",

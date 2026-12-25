@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "पैच्ड-कॉनिक फ्लाईबाई (एक तात्क्षणिक मुठभेड़)",
   lab_assume_patched_conic_insertion: "पैच्ड-कोनिक कक्षा-प्रवेश (प्रभाव-क्षेत्र का तात्क्षणिक हस्तांतरण)",
   lab_assume_peg_linear_tangent: "PEG रैखिक-स्पर्शरेखा स्टीयरिंग (sin γ = A + B·t) प्रति-चक्र गुरुत्व समाकल के साथ",
-  lab_assume_planar_ascent: "समतलीय (2-D) आरोहण, पूर्व दिशा में प्रक्षेपण, एकल-चरघातांकी वायुमंडल",
+  lab_assume_planar_ascent: "समतलीय (2-D) आरोहण, पूर्वी दिशा में प्रक्षेपण",
   lab_assume_planets_aligned: "हर ग्रह वहाँ है जहाँ यान उसकी कक्षा को पार करता है (वह संरेखण जिसका यात्रा इंतज़ार करती है)",
   lab_assume_point_mass: "बिंदु द्रव्यमान",
   lab_assume_point_observer: "समुद्र तल पर बिंदु प्रेक्षक",

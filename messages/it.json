@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "Perdita per guida",
   "lab_f_ascent_finalspeed": "Velocità finale",
   "lab_f_ascent_err_no_orbit": "Potenza insufficiente per questo carico utile — lo stack esaurisce il Δv prima della velocità orbitale. Alleggerisci il carico o abbassa l'orbita.",
-  "lab_assume_planar_ascent": "Ascesa planare (2-D), lancio verso est, atmosfera a esponenziale singolo",
+  "lab_assume_planar_ascent": "Salita planare (2D), lancio verso est",
   "lab_goal_reach_orbit_title": "Raggiungere l'orbita",
   "lab_goal_reach_orbit_desc": "Lanciare ti porta SU; l'orbita è andare di lato abbastanza veloce da continuare a mancare il suolo — circa 7,8 km/s. Ma salire attraverso la gravità e l'aria, un vero razzo paga una tassa che spinge il vero costo oltre 9 km/s. Voliamolo davvero.",
   "lab_goal_ro_speed": "Prima, l'obiettivo. L'orbita è una VELOCITÀ, non un'altezza: a ~200 km devi muoverti a ~7,8 km/s di lato, altrimenti ricadi. L'altezza da sola non è nulla — un salto sub-orbitale raggiunge lo spazio e ricade dritto giù. Tutto il gioco è la velocità orizzontale.",

@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "Stuurverlies",
   "lab_f_ascent_finalspeed": "Eindsnelheid",
   "lab_f_ascent_err_no_orbit": "Te weinig vermogen voor deze nuttige last — de stack raakt door zijn Δv heen vóór baansnelheid. Verlicht de nuttige last of verlaag de baan.",
-  "lab_assume_planar_ascent": "Vlakke (2D) klim, oostwaartse lancering, enkelvoudig-exponentiële atmosfeer",
+  "lab_assume_planar_ascent": "Vlakke (2D) klim, oostwaartse lancering",
   "lab_goal_reach_orbit_title": "Een baan bereiken",
   "lab_goal_reach_orbit_desc": "Lanceren brengt je OMHOOG; een baan is zijwaarts snel genoeg gaan dat je de grond blijft missen — ongeveer 7,8 km/s. Maar omhoog klimmen door zwaartekracht en lucht, een echte raket betaalt een prijs die de werkelijke kosten boven 9 km/s duwt. Laten we het echt vliegen.",
   "lab_goal_ro_speed": "Eerst het doel. Een baan is een SNELHEID, geen hoogte: op ~200 km moet je ~7,8 km/s zijwaarts bewegen, of je valt terug. Hoogte alleen is niets — een suborbitale sprong bereikt de ruimte en valt recht terug. Het hele spel is de horizontale snelheid.",

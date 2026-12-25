@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "拼接圆锥曲线飞掠（瞬时交会）",
   lab_assume_patched_conic_insertion: "拼接圆锥曲线入轨（瞬时影响球范围交接）",
   lab_assume_peg_linear_tangent: "PEG 线性正切制导（sin γ = A + B·t），每周期进行一次重力积分",
-  lab_assume_planar_ascent: "平面（2-D）上升，向东发射，单指数大气",
+  lab_assume_planar_ascent: "平面（二维）上升段，向东发射",
   lab_assume_planets_aligned: "每颗行星都位于飞船穿过其轨道的位置（一次行程所等待的对齐）",
   lab_assume_point_mass: "质点",
   lab_assume_point_observer: "海平面上的点观测者",

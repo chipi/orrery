@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "Steering loss",
   "lab_f_ascent_finalspeed": "Final speed",
   "lab_f_ascent_err_no_orbit": "Underpowered for this payload — the stack runs out of Δv before orbital speed. Lighten the payload or lower the orbit.",
-  "lab_assume_planar_ascent": "Planar (2-D) ascent, eastward launch, single-exponential atmosphere",
+  "lab_assume_planar_ascent": "Planar (2-D) ascent, eastward launch",
   "lab_goal_reach_orbit_title": "Reach orbit",
   "lab_goal_reach_orbit_desc": "Launching gets you UP; orbit is going sideways fast enough that you keep missing the ground — about 7.8 km/s. But climbing through gravity and air, a real rocket pays a tax that pushes the true cost past 9 km/s. Let's fly it for real.",
   "lab_goal_ro_speed": "First, the target. Orbit is a SPEED, not a height: at ~200 km you must be moving ~7.8 km/s sideways, or you fall back down. Height alone is nothing — a sub-orbital hop reaches space and drops straight back. The whole game is the horizontal speed.",

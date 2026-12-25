@@ -142,6 +142,12 @@ Plan and status: [kernel-consolidation.md](kernel-consolidation.md) (A1–F5 don
 - The audits covered `src/lib/physics/` and its callers, not `scripts/`.
 - Route budgets: /plan 77 (75.8 measured), /lab 157; little headroom for the rest of the release.
 
+- The Lab's ascent-guidance card (PEG): the lowest commanded pitch flips between about −12.4° and
+  PEG's −30° clamp (`maxSinPitch` 0.5) every 10 kN of upper-stage thrust, before the US 1976 change
+  and after it (200 km, 150–320 kN; old air: −12.4 at 180, 220, 250, 260 kN; new: 160, 200, 210,
+  250, 270 kN). The card says lower thrust lofts harder; it does not hold. The default moved
+  220 → 210 kN (operator, 2026-12-25), off the clamp. Cause not looked at.
+
 ## Science review, 2026-12-25: open items
 
 Fixed in `e703c0487dc` and `92241a1f582`; not fixed, each needs a source:

@@ -172,7 +172,7 @@ export const ascentToOrbit: FormulaDef<{
       provenance: { fidelity: 'computed' as const, module: 'ascent/ascent-physics' },
       karman: KARMAN,
       flownEvents: ATLAS_EVENTS,
-      assumptions: ['lab.assume.planar-ascent', 'lab.assume.exponential-atmosphere'],
+      assumptions: ['lab.assume.planar-ascent', 'lab.assume.us-std-atmosphere'],
       points,
       events,
       losses: {
@@ -203,14 +203,14 @@ export const ascentToOrbit: FormulaDef<{
           ok: false,
           reasonKey: openLoop ? 'lab.f.ascent.err-open-loop' : 'lab.f.ascent.err-no-orbit',
         },
-        assumptions: ['lab.assume.planar-ascent', 'lab.assume.exponential-atmosphere'],
+        assumptions: ['lab.assume.planar-ascent', 'lab.assume.us-std-atmosphere'],
         figure,
       } satisfies FormulaResult;
     }
     return {
       values,
       status: { ok: true },
-      assumptions: ['lab.assume.planar-ascent', 'lab.assume.exponential-atmosphere'],
+      assumptions: ['lab.assume.planar-ascent', 'lab.assume.us-std-atmosphere'],
       figure,
     } satisfies FormulaResult;
   },
@@ -249,7 +249,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
       labelKey: 'lab.f.guidance.thrust', // in kN (carried in the label; no 'kN' Unit)
       units: '',
       kind: 'number',
-      default: 220,
+      default: 210,
       min: 150,
       max: 320,
       step: 5,
@@ -325,7 +325,11 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
         burnTimeS: { value: s.totalDurationS, units: 's' },
       },
       status: { ok: true },
-      assumptions: ['lab.assume.planar-ascent', 'lab.assume.peg-linear-tangent'],
+      assumptions: [
+        'lab.assume.planar-ascent',
+        'lab.assume.us-std-atmosphere',
+        'lab.assume.peg-linear-tangent',
+      ],
       figure: {
         kind: 'guidance-timeline',
         provenance: { fidelity: 'computed', module: 'systems/peg' },

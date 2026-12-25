@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "Patched-conic flyby (an instantaneous encounter)",
   lab_assume_patched_conic_insertion: "Patched-conic insertion (instantaneous sphere-of-influence handover)",
   lab_assume_peg_linear_tangent: "PEG linear-tangent steering (sin γ = A + B·t) with a per-cycle gravity integral",
-  lab_assume_planar_ascent: "Planar (2-D) ascent, eastward launch, single-exponential atmosphere",
+  lab_assume_planar_ascent: "Planar (2-D) ascent, eastward launch",
   lab_assume_planets_aligned: "Each planet is where the spacecraft crosses its orbit (the alignment a tour waits for)",
   lab_assume_point_mass: "Point mass",
   lab_assume_point_observer: "Point observer at sea level",

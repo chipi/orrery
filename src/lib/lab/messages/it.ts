@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "Sorvolo a coniche raccordate (incontro istantaneo)",
   lab_assume_patched_conic_insertion: "Inserimento a coniche raccordate (passaggio di consegne istantaneo della sfera di influenza)",
   lab_assume_peg_linear_tangent: "Guida PEG a tangente lineare (sin γ = A + B·t) con integrale di gravità per ciclo",
-  lab_assume_planar_ascent: "Ascesa planare (2-D), lancio verso est, atmosfera a esponenziale singolo",
+  lab_assume_planar_ascent: "Salita planare (2D), lancio verso est",
   lab_assume_planets_aligned: "Ogni pianeta si trova dove la sonda attraversa la sua orbita (l'allineamento che un tour aspetta)",
   lab_assume_point_mass: "Massa puntiforme",
   lab_assume_point_observer: "Osservatore puntiforme al livello del mare",

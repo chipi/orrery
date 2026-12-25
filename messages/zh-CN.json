@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "转向损失",
   "lab_f_ascent_finalspeed": "最终速度",
   "lab_f_ascent_err_no_orbit": "对该有效载荷动力不足——箭体在达到轨道速度前就耗尽了 Δv。请减轻有效载荷或降低轨道高度。",
-  "lab_assume_planar_ascent": "平面（2-D）上升，向东发射，单指数大气",
+  "lab_assume_planar_ascent": "平面（二维）上升段，向东发射",
   "lab_goal_reach_orbit_title": "进入轨道",
   "lab_goal_reach_orbit_desc": "发射让你升上去；轨道则是横向飞得足够快，快到你不断错过地面——大约7.8 km/s。但穿越引力与大气爬升时，真实的火箭要缴一笔税，把实际代价推到9 km/s以上。让我们真刀真枪地飞一次。",
   "lab_goal_ro_speed": "首先看目标。轨道是一种速度，而非高度：在约 200 km 高度，你必须横向移动约 7.8 km/s，否则就会坠落。仅有高度毫无意义——亚轨道跳跃触及太空后便直接落回。全部关键在于横向速度。",

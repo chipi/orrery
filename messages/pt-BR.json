@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "Perda por direcionamento",
   "lab_f_ascent_finalspeed": "Velocidade final",
   "lab_f_ascent_err_no_orbit": "Potência insuficiente para esta carga útil — o conjunto esgota o Δv antes de atingir a velocidade orbital. Reduza a carga útil ou baixe a órbita.",
-  "lab_assume_planar_ascent": "Ascensão planar (2-D), lançamento para leste, atmosfera de exponencial única",
+  "lab_assume_planar_ascent": "Subida planar (2D), lançamento para leste",
   "lab_goal_reach_orbit_title": "Atingir a órbita",
   "lab_goal_reach_orbit_desc": "Lançar te leva PARA CIMA; órbita é ir para o lado rápido o bastante para você seguir errando o solo — cerca de 7,8 km/s. Mas subindo pela gravidade e pelo ar, um foguete real paga um custo que empurra o preço real para além de 9 km/s. Vamos voar de verdade.",
   "lab_goal_ro_speed": "Primeiro, o alvo. Órbita é uma VELOCIDADE, não uma altura: a ~200 km você precisa estar se movendo ~7,8 km/s para o lado, ou cai de volta. Só a altura não é nada — um salto suborbital alcança o espaço e cai direto de volta. Todo o jogo é a velocidade horizontal.",

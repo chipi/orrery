@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "Perte de pilotage",
   "lab_f_ascent_finalspeed": "Vitesse finale",
   "lab_f_ascent_err_no_orbit": "Puissance insuffisante pour cette charge utile — le lanceur épuise son Δv avant d'atteindre la vitesse orbitale. Allégez la charge utile ou abaissez l'orbite.",
-  "lab_assume_planar_ascent": "Ascension plane (2-D), lancement vers l'est, atmosphère mono-exponentielle",
+  "lab_assume_planar_ascent": "Ascension planaire (2D), lancement vers l'est",
   "lab_goal_reach_orbit_title": "Atteindre l'orbite",
   "lab_goal_reach_orbit_desc": "Lancer vous propulse VERS LE HAUT ; l'orbite, c'est aller assez vite de côté pour rater continuellement le sol — environ 7,8 km/s. Mais traverser la gravité et l'atmosphère, une vraie fusée paie une taxe qui porte le vrai coût au-delà de 9 km/s. Volons-le pour de vrai.",
   "lab_goal_ro_speed": "D'abord, l'objectif. L'orbite est une VITESSE, pas une hauteur : à ~200 km il faut se déplacer à ~7,8 km/s latéralement, sinon on retombe. La hauteur seule n'est rien — un saut sub-orbital atteint l'espace et retombe aussitôt. Tout se joue sur la vitesse horizontale.",

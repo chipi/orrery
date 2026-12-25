@@ -74,7 +74,7 @@ const messages: Record<string, string> = {
   lab_assume_patched_conic: "Patched-conic voorbijvlucht (een onmiddellijke ontmoeting)",
   lab_assume_patched_conic_insertion: "Patched-conic-insertie (instantane overdracht van invloedssfeer)",
   lab_assume_peg_linear_tangent: "PEG lineair-tangens sturing (sin γ = A + B·t) met een zwaartekracht-integraal per cyclus",
-  lab_assume_planar_ascent: "Vlakke (2D) klim, oostwaartse lancering, enkelvoudig-exponentiële atmosfeer",
+  lab_assume_planar_ascent: "Vlakke (2D) klim, oostwaartse lancering",
   lab_assume_planets_aligned: "Elke planeet staat waar het ruimtevaartuig haar baan kruist (de opstelling waarop een tocht wacht)",
   lab_assume_point_mass: "Puntmassa",
   lab_assume_point_observer: "Puntwaarnemer op zeeniveau",

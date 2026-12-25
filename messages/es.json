@@ -2959,7 +2959,7 @@
   "lab_f_ascent_steering": "Pérdida por guiado",
   "lab_f_ascent_finalspeed": "Velocidad final",
   "lab_f_ascent_err_no_orbit": "Potencia insuficiente para esta carga útil: el conjunto se queda sin Δv antes de alcanzar la velocidad orbital. Aligera la carga útil o baja la órbita.",
-  "lab_assume_planar_ascent": "Ascenso planar (2-D), lanzamiento hacia el este, atmósfera de exponencial única",
+  "lab_assume_planar_ascent": "Ascenso planar (2D), lanzamiento hacia el este",
   "lab_goal_reach_orbit_title": "Alcanzar la órbita",
   "lab_goal_reach_orbit_desc": "Lanzarse te lleva ARRIBA; la órbita es ir de lado lo bastante rápido para seguir fallando la tierra —unos 7,8 km/s—. Pero ascender a través de la gravedad y la atmósfera, un cohete real paga un precio que empuja el coste real más allá de 9 km/s. Volemos de verdad.",
   "lab_goal_ro_speed": "Primero, el objetivo. La órbita es una VELOCIDAD, no una altura: a ~200 km debes moverte a ~7,8 km/s de lado, o vuelves a caer. La altura por sí sola no es nada: un salto suborbital llega al espacio y cae directo de vuelta. Todo el juego está en la velocidad horizontal.",

@@ -85,8 +85,9 @@ test.describe('/plan Moon launch sites (RFC-046)', () => {
     await page.getByTestId('plan-site-select').selectOption('baikonur');
     await expect(page).toHaveURL(/[?&]site=baikonur(&|$)/);
     await canvasReady(page);
-    await expect(page).toHaveURL(/[?&]dep=100(&|$)/);
-    await expect(page).toHaveURL(/[?&]tof=5(&|$)/);
+    // the Moon chart writes its coordinates to two decimals (planCoord)
+    await expect(page).toHaveURL(/[?&]dep=100(\.00)?(&|$)/);
+    await expect(page).toHaveURL(/[?&]tof=5(\.00)?(&|$)/);
   });
 
   test('FLY IT carries the site to /fly', async ({ page }) => {

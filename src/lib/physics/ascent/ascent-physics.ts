@@ -28,6 +28,7 @@ import {
 } from './ascent-physics-constants';
 // PEG guidance controller now lives in the kernel SYSTEMS layer (ADR-0037).
 import { visViva } from '../mechanics/orbits';
+import { V_EARTH_EQUATOR_KMS } from './azimuth';
 import { ATM_PROFILE, interpAtm } from '../descent/descent-atmosphere-tables';
 import { PEG, pegSolve, pegPitchRad, timeToApoapsisS, type PegState } from '../systems/peg';
 import {
@@ -787,13 +788,13 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   const cd = profile.cd ?? 0.3;
 
   // Earth-rotation launch credit (the missing physics — #416). The pad rotates
-  // eastward at 465.1·cos(lat) m/s; every published stage-Δv budget closes
+  // eastward at 465.1·cos(lat) m/s (V_EARTH_EQUATOR_KMS, the /plan sites' too); every published stage-Δv budget closes
   // BECAUSE of this free velocity, and it's the reason equatorial sites exist
   // (Kourou at 5.2° gets the most). The vehicle starts with it, and the
   // co-rotating atmosphere means drag acts on air-RELATIVE speed, not inertial.
   // The plane is the launch azimuth's: only the downrange share counts, negative for a launch
   // west of north (a retrograde sun-synchronous orbit). Absent = due east.
-  const EARTH_SURFACE_SPEED_EQ_MS = 465.1;
+  const EARTH_SURFACE_SPEED_EQ_MS = V_EARTH_EQUATOR_KMS * 1000;
   const siteLatRad = ((profile.launchSite?.lat ?? 28.5) * Math.PI) / 180;
   const azRad = ((profile.launchAzimuthDeg ?? 90) * Math.PI) / 180;
   const siteSpeed = EARTH_SURFACE_SPEED_EQ_MS * Math.cos(siteLatRad) * Math.sin(azRad);

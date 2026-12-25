@@ -395,7 +395,10 @@ export const reentryCorridor: FormulaDef<{
     const pathOf = (r: typeof run): [number, number][] =>
       r.trajectory.map((p) => [p.downrangeKm, p.altKm] as [number, number]);
     const entrySource = (
-      { earth: 'R3', venus: 'R31', jupiter: 'R32' } as const satisfies Record<CorridorBody, RefSourceId>
+      { earth: 'R3', venus: 'R31', jupiter: 'R32' } as const satisfies Record<
+        CorridorBody,
+        RefSourceId
+      >
     )[b];
 
     return {

@@ -196,13 +196,36 @@ export function flyEntry(e: CapsuleEntry, bankCos = 1, sampleDtS = 1): EntryRun 
  * flown lift-up (it pulls out of the dive). A lift-free capsule has one attitude for both edges.
  * Both edges are bisected on the angle to 0.01° over 1°–89°; null when no angle survives.
  */
+type Corridor = { shallowDeg: number | null; steepDeg: number | null; widthDeg: number };
+// The corridor does not depend on the entry angle, so the Lab card re-renders on an angle drag
+// without flying ~30 entries again; a handful of entries covers one card's other inputs.
+const corridorCache = new Map<string, Corridor>();
+const CORRIDOR_CACHE_MAX = 16;
+
 export function entryCorridor(opts: {
   entryVelocityMs: number;
   liftToDrag: number;
   ballisticCoeff: number;
   gLimitG: number;
   body?: CorridorBody;
-}): { shallowDeg: number | null; steepDeg: number | null; widthDeg: number } {
+}): Corridor {
+  const key = [
+    opts.entryVelocityMs,
+    opts.liftToDrag,
+    opts.ballisticCoeff,
+    opts.gLimitG,
+    opts.body ?? 'earth',
+  ].join('|');
+  const hit = corridorCache.get(key);
+  if (hit) return hit;
+  const c = flyCorridor(opts);
+  if (corridorCache.size >= CORRIDOR_CACHE_MAX)
+    corridorCache.delete(corridorCache.keys().next().value!);
+  corridorCache.set(key, c);
+  return c;
+}
+
+function flyCorridor(opts: Parameters<typeof entryCorridor>[0]): Corridor {
   const run = (a: number, u: number): EntryRun =>
     toRun(
       integrateDescent(profileOf({ ...opts, entryAngleDeg: a }), {
@@ -218,7 +241,8 @@ export function entryCorridor(opts: {
   const bisect = (ok: (a: number) => boolean, okHigh: boolean): number | null => {
     let lo = 1;
     let hi = 89;
-    if (ok(lo) === ok(hi)) return ok(lo) ? (okHigh ? lo : hi) : null;
+    const okLo = ok(lo);
+    if (okLo === ok(hi)) return okLo ? (okHigh ? lo : hi) : null;
     for (let i = 0; i < 14; i += 1) {
       const mid = (lo + hi) / 2;
       if (ok(mid) === okHigh) hi = mid;

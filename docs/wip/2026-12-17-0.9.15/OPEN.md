@@ -156,6 +156,9 @@ Open, from the ADR's "What was not done":
   is stale; re-review and `npm run stamp-science-review -- skip-entry`.
 - `plan-to-fly.spec.ts` "the Moon plan flight's craft-led coast keeps the craft glyph small": failed
   once in the desktop e2e of RFC-046 step 2 and passed on retry (`897a7038b12`). Cause unknown.
+  Re-run 2026-12-25 on a fresh production build (`ab7491b9593`, port 4174, `--repeat-each=12`):
+  24/24 passed on desktop-chromium and mobile-chromium. Not reproduced; the stale preview servers
+  on 4173 that day (404s on new hashed files) are a candidate, not shown.
 - explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
 - `fly-launch.spec.ts:105` (a phone scrubbed back into the launch, mobile 6-of-6 on
   `e0ec101692d`, passed on retry): the MISSION tap hit Apollo 11's descent scene, open over the

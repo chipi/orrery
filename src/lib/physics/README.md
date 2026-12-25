@@ -32,6 +32,14 @@ S1 move, **error from S1.5**): no `three`, no `svelte`, no `$app/*`, no app-inte
 | `util/` | Δv parse, per-body gravity/escape tables, light-time, regime bounds, constants |
 | `systems/` | the flight computers that steer the engines (ADR-087): `ascent-guidance.ts` (the pitch table, the closed-loop insertion law, lofted boost, direct insertion and the latch onto PEG; one `steerAscent` step returns pitch, engine and the mode that flew), `peg.ts` (Powered Explicit Guidance), `entry-guidance.ts` (range control: the bank solve over the descent integrator and the lift-up hold through a lunar return's first pulse), `powered-descent.ts` (the landing throttle). Pure; each runs on its own in its test |
 
+**One home per core calculation (ADR-112).** Constants in `util/constants.ts`; JD and sim-day in
+`sim-day.ts`; sidereal time, obliquity and frames in `ephemeris/`; Kepler's equation in
+`ephemeris/kepler.ts`; vis-viva, circular speed and plane change in `mechanics/orbits.ts`; azimuth,
+inclination and Earth's rotation speed in `ascent/azimuth.ts`; Earth's atmosphere (US 1976, ascent and
+descent) in `descent/descent-atmosphere-tables.ts`; the planets' μ and equatorial radii in
+`transfer/planet-gm.ts` (a leaf), surface gravity μ/R² from them; the entry corridor in
+`descent/capsule-entry.ts`. Import these; do not re-derive them or copy their constants.
+
 `mechanics/` (classical-mechanics foundation — F=ma, weight, momentum, energy, gravitation)
 is **greenfield, added at S2b**, demand-driven per goal — not part of the S1 move.
 

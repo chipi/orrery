@@ -2647,7 +2647,7 @@
       max-width: calc(100% - 16px);
       margin: 0;
       padding: 1px 6px;
-      font-size: 10px;
+      font-size: 11px; /* the type floor (UX A1) */
       line-height: 1.5;
       white-space: nowrap;
       overflow: hidden;

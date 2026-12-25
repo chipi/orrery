@@ -146,7 +146,9 @@ Plan and status: [kernel-consolidation.md](kernel-consolidation.md) (A1–F5 don
   PEG's −30° clamp (`maxSinPitch` 0.5) every 10 kN of upper-stage thrust, before the US 1976 change
   and after it (200 km, 150–320 kN; old air: −12.4 at 180, 220, 250, 260 kN; new: 160, 200, 210,
   250, 270 kN). The card says lower thrust lofts harder; it does not hold. The default moved
-  220 → 210 kN (operator, 2026-12-25), off the clamp. Cause not looked at.
+  220 → 210 kN (operator, 2026-12-25), off the clamp. Operator, 2026-12-25: the first thing in
+  0.9.16, not 0.9.15 (a look had begun: PEG's clamp is `maxSinPitch` 0.5, the card reports the
+  minimum over every closed-loop state, so one clamped step sets it).
 
 ## Science review, 2026-12-25: open items
 

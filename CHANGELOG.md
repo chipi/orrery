@@ -10,6 +10,66 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
+## [0.9.15] — 2026-12-25
+
+The porkchops in 3D, the arrival act, loop transfers, one Moon from JPL Horizons, and one home in
+the kernel for every core calculation (ADR-108 to ADR-112).
+
+### Added
+
+- **/plan's porkchops in 3D** on Izzo's Lambert solver (ADR-108), checked against NASA Glenn, JPL's
+  Small-Body Mission Design and flown missions in a **References** tab; a Δv / C3 switch, the 180°
+  Type I / II line, exact dates (`?dep=&tof=`), each chart's own colour range. Ceres, Vesta, Psyche
+  and Bennu join the Lab's porkchop card and MCP.
+- **One mission formula** (RFC-044): one grid per mission type (Orbit, Landing, Flyby) priced by what
+  the mission burns; the burns, a rocket check against each rocket's published escape curve
+  (what it sends to a launch energy C3), and the refusals (no landing faster than any entry flown).
+  The Lab's mission and rocket cards, the "Reach Europa" goal and their MCP tools.
+- **/fly's arrival act** (ADR-109): a /plan flight's planet-centred arrival (approach, capture,
+  flyby, entry or landing), an ARRIVAL band on the timeline and the CAPCOM wall; the catalog
+  orbiters arrive on JPL Horizons' conics (Juno, Cassini, Galileo with Io's pass and its probe,
+  Mars Express then Beagle 2, Dawn's two arrivals), and the tour stays at the planet after it.
+- **Loop transfers** (ADR-110): transfers that loop the Sun once or twice first, on the lower or
+  higher orbit, for Mercury, Venus, Mars and Bennu: LOOPS and LOWER / HIGHER on /plan, flown on
+  /fly, on the Lab card and in MCP; Magellan in the Venus references.
+- **One Moon from JPL Horizons, 1900–2100** (ADR-111) for the sky, the Lab, /plan and /fly; the
+  **Earth → Moon chart in 3D from six launch sites** (Kennedy, Baikonur, Vostochny, Sriharikota,
+  Wenchang, Tanegashima) with a LAUNCH SITE select (switching keeps the picked cell); /fly flies a
+  /plan Moon flight from its site's launch window, in the real planes; the Apollo flights that
+  orbited the Moon (8, 10–12, 14–17) compared beside the chart (NASA SP-4029).
+- **The Lab's entry corridor flies the kernel's corridor** through the real atmosphere for Earth,
+  Venus and Jupiter, with Allen–Eggers' estimate beside it; the Venus goal flies Venera 13's entry
+  (Dutta & Smith 2012).
+
+### Changed
+
+- **One home in the kernel for every core calculation** (ADR-112): the constants, time and frames,
+  Kepler's equation, vis-viva, the launch azimuth and Earth's rotation, the US Standard Atmosphere
+  1976 (now flown by the ascent too), surface gravity μ/R², the Moon-landing price (the descent
+  integrator's) and the entry corridor; /plan, /fly, the Lab and MCP read the same functions.
+  Values that moved: Earth's g 9.798 m/s², the Moon's 1.624; a Moon landing 2.153 km/s; Mercury and
+  Mars no longer share 0.38 g.
+- The Shuttle flies the published 109.7 km MECO altitude; Falcon Heavy's landed-booster flights
+  throttle the side boosters at T+20 s.
+- Route budgets: /plan 77 KB, /fly 427, /lab 157; the mobile build 92 MB.
+
+### Fixed
+
+- The Lab's launch azimuth used acos where sin A = cos i / cos φ (Apollo 11 from Kennedy read 16°,
+  not ~74°).
+- Two Kepler solvers that failed to converge above e ≈ 0.8.
+- The cislunar card's minimum-energy transfer follows the departure date.
+- /fly's heliocentric and 2D views show the Moon at its real phase; a /plan Moon flight's coast is
+  the costed transfer.
+- Europa Clipper's launch mass is about 5,800 kg (JPL press kit), not 6,065.
+- Observability: no request sessions or dropped-span reports from the servers; a deploy-gone route
+  map reloads once.
+
+### Known
+
+- The Lab's ascent-guidance card: PEG's lowest pitch flips between about −12° and its −30° clamp
+  every 10 kN of upper-stage thrust; first thing in 0.9.16.
+
 ## [0.9.14] — 2026-12-17
 
 Tech debt on /fly: the stalls when an act opens, and RFC-042 closed into ADR-106.

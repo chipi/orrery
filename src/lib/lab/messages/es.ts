@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "La velocidad orbital y el tiempo de encendido deben ser números reales no negativos.",
   lab_f_descent_err_twr: "El empuje-peso debe superar 1 — por debajo no puedes frenar la caída, te estrellas.",
   lab_f_descent_gravity_loss: "Pérdida por gravedad",
+  lab_f_descent_moon_flown: "Alunizaje desde una órbita de 100 km, perfil de descenso volado (el valor que usa /plan)",
   lab_f_descent_twr: "Relación empuje-peso del módulo de descenso",
   lab_f_descent_vorbit: "Velocidad orbital a cancelar",
   lab_f_dusk_altitude: "Altitud en el crepúsculo",

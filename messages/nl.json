@@ -945,6 +945,7 @@
   "lab_f_descent_burn_title": "Gemotoriseerde afdaling",
   "lab_f_descent_cancel_orbit": "Baansnelheid opheffen",
   "lab_f_descent_dv": "Δv voor de afdaling",
+  "lab_f_descent_moon_flown": "Maanlanding vanuit een baan van 100 km, gevlogen afdalingsprofiel (de waarde die /plan gebruikt)",
   "lab_f_descent_err_input": "Baansnelheid en verbrandingstijd moeten reële, niet-negatieve getallen zijn.",
   "lab_f_descent_err_twr": "De stuwkracht-gewichtsverhouding moet groter zijn dan 1 — daaronder kun je de val niet afremmen en stort je neer.",
   "lab_f_descent_gravity_loss": "Zwaartekrachtverlies",

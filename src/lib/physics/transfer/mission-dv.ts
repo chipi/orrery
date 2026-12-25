@@ -145,6 +145,29 @@ export function descentFromCircular(mu: number, r: number, R: number): number {
   return vc - vApo + vPeri;
 }
 
+/** The low point the Moon descent starts from (km above the surface): Apollo's powered-descent
+ *  initiation, 14.9 km (its descent profile). */
+export const MOON_PDI_ALT_KM = 15;
+/**
+ * The powered descent from MOON_PDI_ALT_KM to touchdown (km/s): the kernel's descent integrator
+ * (integrateDescent, the one /fly lands with) flying Apollo 11's descent profile from the low point
+ * of the descent orbit, gravity losses included. A constant so /plan carries the number and not
+ * the integrator; mission-dv.test recomputes it with the integrator and holds the two together
+ * (operator F2, 2026-12-25).
+ */
+export const MOON_POWERED_DESCENT_KMS = 2.1336;
+
+/**
+ * A Moon landing from the circular orbit of radius `r` (km/s): the descent-orbit burn down to
+ * MOON_PDI_ALT_KM, then the powered descent (MOON_POWERED_DESCENT_KMS). Apollo 11 flew about
+ * 2.09 km/s for the two (~23 + ~2,065 m/s); this gives 2.153.
+ */
+export function moonLandingFromCircular(mu: number, r: number, R: number): number {
+  const rp = R + MOON_PDI_ALT_KM;
+  const doi = circularSpeed(r, mu) - visViva(r, (r + rp) / 2, mu);
+  return doi + MOON_POWERED_DESCENT_KMS;
+}
+
 /** From the periapsis `rp` of an ellipse with apoapsis `ra` to the surface at `R`. */
 function descentFromEllipse(mu: number, rp: number, ra: number, R: number): number {
   const aFall = (rp + R) / 2;
@@ -265,7 +288,10 @@ function earthMoon(
   // Launch energy of the trans-lunar orbit (negative: it stays bound to Earth).
   const leg = { c3: t.depSpeedKms * t.depSpeedKms - (2 * MU_EARTH) / R_LEO };
   const loi: Burn = { kind: 'lunar-insertion', dv: t.loi };
-  const descent: Burn = { kind: 'descent', dv: descentFromCircular(MU_MOON, R_LLO, R_LLO - 100) };
+  const descent: Burn = {
+    kind: 'descent',
+    dv: moonLandingFromCircular(MU_MOON, R_LLO, R_LLO - 100),
+  };
   return {
     ORBIT: done([tli, loi], leg),
     LANDING: done([tli, loi, descent], leg),

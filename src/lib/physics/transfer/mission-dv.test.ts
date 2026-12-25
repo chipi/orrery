@@ -1,9 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { integrateDescent } from '../descent/descent-physics';
+import { expandDescentProfile, type RawDescentProfile } from '../descent/descent-profile-registry';
+import { visViva } from '../mechanics/orbits';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
   captureBurn,
   departureBurn,
   ENTRY_CEILING_KMS,
-  descentFromCircular,
+  moonLandingFromCircular,
+  MOON_PDI_ALT_KM,
+  MOON_POWERED_DESCENT_KMS,
   missionDv,
   missionDvAll,
   hillRadiusKm,
@@ -12,7 +18,7 @@ import {
 } from './mission-dv';
 import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
 import { MOONS } from './moon-transfer.constants';
-import { MU_MOON_KM3_S2 } from '../util/constants';
+import { MU_MOON_KM3_S2, R_MOON_KM } from '../util/constants';
 import { loadHorizonsOrbitsFromDisk } from '../ephemeris/horizons-orbits-disk';
 
 beforeAll(() => loadHorizonsOrbitsFromDisk());
@@ -78,12 +84,31 @@ describe('what a mission burns (RFC-044)', () => {
     expect(ti.burns.map((b) => b.kind)).toEqual(['departure', 'entry-landing']);
   });
 
-  it('the Moon: TLI, LOI into the 100 km orbit, then a descent of about 1.7 km/s', () => {
+  it('the Moon: TLI, LOI into the 100 km orbit, then the flown descent of about 2.15 km/s (F2)', () => {
     const land = missionDv('moon', 'LANDING', 312, 5);
     expect(land.burns.map((b) => b.kind)).toEqual(['departure', 'lunar-insertion', 'descent']);
-    expect(land.burns[2].dv).toBeGreaterThan(1.6);
-    expect(land.burns[2].dv).toBeLessThan(1.8);
-    expect(descentFromCircular(MU_MOON_KM3_S2, 1837, 1737)).toBeCloseTo(land.burns[2].dv, 9);
+    // the descent-orbit burn to 15 km, then Apollo 11's powered descent through the integrator
+    // (Apollo 11 flew ~2.09 km/s for the two); a Hohmann drop to the surface was 1.73
+    expect(land.burns[2].dv).toBeGreaterThan(2.1);
+    expect(land.burns[2].dv).toBeLessThan(2.2);
+    expect(moonLandingFromCircular(MU_MOON_KM3_S2, 1837, 1737)).toBeCloseTo(land.burns[2].dv, 9);
+  });
+
+  it("the powered-descent constant is the kernel integrator's own number (F2)", () => {
+    const rLlo = R_MOON_KM + 100;
+    const rp = R_MOON_KM + MOON_PDI_ALT_KM;
+    const vp = visViva(rp, (rLlo + rp) / 2, MU_MOON_KM3_S2);
+    const raw = JSON.parse(
+      readFileSync('static/data/descent-profiles/apollo11.json', 'utf-8'),
+    ) as RawDescentProfile;
+    const run = integrateDescent(
+      expandDescentProfile({
+        ...raw,
+        entryState: { ...raw.entryState, altitudeM: MOON_PDI_ALT_KM * 1000, velocityMs: vp * 1000 },
+      }),
+    );
+    expect(run.touchdownSuccess).toBe(true);
+    expect(run.retroDvMs / 1000).toBeCloseTo(MOON_POWERED_DESCENT_KMS, 3);
   });
 
   it('/plan’s capture ellipse: periapsis 1.1 radii, apoapsis a third of the sphere of influence', () => {

@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "轨道速度和点火时间必须为非负实数。",
   lab_f_descent_err_twr: "推重比必须大于 1——低于 1 则无法减缓下降，将会坠毁。",
   lab_f_descent_gravity_loss: "重力损失",
+  lab_f_descent_moon_flown: "月面着陆，取自 100 km 轨道的已飞行下降剖面（/plan 所用的数值）",
   lab_f_descent_twr: "着陆器推重比",
   lab_f_descent_vorbit: "需抵消的轨道速度",
   lab_f_dusk_altitude: "暮光时的高度",

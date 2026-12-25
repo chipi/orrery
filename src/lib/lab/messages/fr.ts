@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "La vitesse orbitale et le temps de combustion doivent être des nombres réels non négatifs.",
   lab_f_descent_err_twr: "La poussée spécifique doit dépasser 1 — au-dessous, vous ne pouvez pas ralentir la chute, vous vous écrasez.",
   lab_f_descent_gravity_loss: "Perte gravitationnelle",
+  lab_f_descent_moon_flown: "Alunissage depuis une orbite de 100 km, profil de descente effectivement volé (la valeur utilisée par /plan)",
   lab_f_descent_twr: "Rapport poussée/poids du module d'atterrissage",
   lab_f_descent_vorbit: "Vitesse orbitale à annuler",
   lab_f_dusk_altitude: "Hauteur au crépuscule",

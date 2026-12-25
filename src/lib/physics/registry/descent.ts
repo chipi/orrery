@@ -2,6 +2,7 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { logSpace } from '../util/log-space';
 import { poweredDescentDvKms } from '../mechanics/descent';
+import { moonLandingFromCircular } from '../transfer/mission-dv';
 import { MU_BODY_M3_S2, R_BODY_M } from '../descent/descent-physics-constants';
 import { terminalVelocityMs, SURFACE_DENSITY_KGM3 } from '../mechanics/atmosphere';
 import { bodyGravityMs2 } from '../mechanics/bodies';
@@ -19,7 +20,7 @@ import { REFERENCE_CASES } from '../reference-cases';
 
 const A11 = REFERENCE_CASES.apollo11.values;
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
-import { G0 } from '../util/constants';
+import { MU_MOON_KM3_S2, R_MOON_KM, G0 } from '../util/constants';
 import { circularSpeed } from '../mechanics/orbits';
 
 /**
@@ -58,7 +59,11 @@ export const descentBurn: FormulaDef<{ vOrbitKms: number; twr: number }> = {
       max: 20,
     },
   ],
-  outputs: [{ key: 'descentDv', labelKey: 'lab.f.descent.dv', units: 'km/s' }],
+  outputs: [
+    { key: 'descentDv', labelKey: 'lab.f.descent.dv', units: 'km/s' },
+    // beside the estimate, the kernel's own number for a Moon landing (operator F2, 2026-12-25)
+    { key: 'moonFlownDv', labelKey: 'lab.f.descent.moon-flown', units: 'km/s' },
+  ],
   compute: ({ vOrbitKms, twr }) => {
     // Untrusted (MCP) inputs must reject fail-honest — never a NaN readout (review M-1).
     if (!Number.isFinite(vOrbitKms) || !Number.isFinite(twr) || vOrbitKms < 0) {
@@ -81,7 +86,14 @@ export const descentBurn: FormulaDef<{ vOrbitKms: number; twr: number }> = {
     const dv = poweredDescentDvKms(vOrbitKms, twr);
     const gLossKms = dv - vOrbitKms; // v_orbit/(TWR−1)
     return {
-      values: { descentDv: { value: dv, units: 'km/s' } },
+      values: {
+        descentDv: { value: dv, units: 'km/s' },
+        // from /plan's 100 km lunar orbit: the descent-orbit burn and the flown powered descent
+        moonFlownDv: {
+          value: moonLandingFromCircular(MU_MOON_KM3_S2, R_MOON_KM + 100, R_MOON_KM),
+          units: 'km/s',
+        },
+      },
       status: { ok: true },
       assumptions: ['lab.assume.uniform-g', 'lab.assume.no-drag', 'lab.assume.constant-thrust'],
       figure: {

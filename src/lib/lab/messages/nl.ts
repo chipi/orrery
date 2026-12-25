@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "Baansnelheid en verbrandingstijd moeten reële, niet-negatieve getallen zijn.",
   lab_f_descent_err_twr: "De stuwkracht-gewichtsverhouding moet groter zijn dan 1 — daaronder kun je de val niet afremmen en stort je neer.",
   lab_f_descent_gravity_loss: "Zwaartekrachtverlies",
+  lab_f_descent_moon_flown: "Maanlanding vanuit een baan van 100 km, gevlogen afdalingsprofiel (de waarde die /plan gebruikt)",
   lab_f_descent_twr: "Stuwkracht-gewichtsverhouding van de lander",
   lab_f_descent_vorbit: "Baansnelheid op te heffen",
   lab_f_dusk_altitude: "Hoogte in de schemering",

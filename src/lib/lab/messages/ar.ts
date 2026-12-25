@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "يجب أن تكون سرعة المدار ومدة الحرق أرقامًا حقيقية غير سالبة.",
   lab_f_descent_err_twr: "يجب أن تتجاوز نسبة الدفع إلى الوزن القيمة 1 — دونها لا يمكنك إبطاء السقوط، فتتحطم.",
   lab_f_descent_gravity_loss: "خسارة الجاذبية",
+  lab_f_descent_moon_flown: "الهبوط على القمر من مدار ارتفاعه 100 كم، وفق ملف الهبوط المُحاكى (القيمة التي يستخدمها /plan)",
   lab_f_descent_twr: "نسبة الدفع إلى الوزن للمركبة الهابطة",
   lab_f_descent_vorbit: "السرعة المدارية المراد إلغاؤها",
   lab_f_dusk_altitude: "الارتفاع عند الشفق",

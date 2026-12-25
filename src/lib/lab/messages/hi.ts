@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "कक्षीय गति और बर्न समय वास्तविक, गैर-ऋणात्मक संख्याएँ होनी चाहिए।",
   lab_f_descent_err_twr: "थ्रस्ट-टू-वेट 1 से अधिक होना चाहिए — इससे कम पर आप गिरावट धीमी नहीं कर सकते, आप क्रैश हो जाएंगे।",
   lab_f_descent_gravity_loss: "गुरुत्व हानि",
+  lab_f_descent_moon_flown: "100 किमी कक्षा से चंद्रमा पर अवतरण, उड़ाया गया अवरोहण प्रोफ़ाइल (वह मान जो /plan उपयोग करता है)",
   lab_f_descent_twr: "लैंडर प्रणोद-भार अनुपात",
   lab_f_descent_vorbit: "रद्द करने योग्य कक्षीय गति",
   lab_f_dusk_altitude: "गोधूलि में ऊँचाई",

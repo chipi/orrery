@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "Орбитална брзина и време паљења морају бити реални, ненегативни бројеви.",
   lab_f_descent_err_twr: "Однос потиска и тежине мора бити већи од 1 — испод тога не можете успорити пад, срушите се.",
   lab_f_descent_gravity_loss: "Губитак услед гравитације",
+  lab_f_descent_moon_flown: "Слетање на Месец из орбите од 100 km, одлетени профил спуштања (вредност коју користи /plan)",
   lab_f_descent_twr: "Однос потиска и тежине лендера",
   lab_f_descent_vorbit: "Орбитална брзина за поништавање",
   lab_f_dusk_altitude: "Висина у сумрак",

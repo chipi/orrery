@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "Orbital speed and burn time must be real, non-negative numbers.",
   lab_f_descent_err_twr: "Thrust-to-weight must exceed 1 — below it you cannot slow the fall, you crash.",
   lab_f_descent_gravity_loss: "Gravity loss",
+  lab_f_descent_moon_flown: "Moon landing from a 100 km orbit, flown descent profile (the value /plan uses)",
   lab_f_descent_twr: "Lander thrust-to-weight",
   lab_f_descent_vorbit: "Orbital speed to cancel",
   lab_f_dusk_altitude: "Altitude at twilight",

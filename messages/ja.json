@@ -945,6 +945,7 @@
   "lab_f_descent_burn_title": "動力降下",
   "lab_f_descent_cancel_orbit": "軌道速度の相殺",
   "lab_f_descent_dv": "降下Δv",
+  "lab_f_descent_moon_flown": "高度100 kmの軌道からの月面着陸、飛行で検証された降下プロファイル（/plan が使用する値）",
   "lab_f_descent_err_input": "軌道速度と燃焼時間は実数かつ非負の値である必要があります。",
   "lab_f_descent_err_twr": "推力重量比は1を超える必要があります — それ未満では降下を減速できず、墜落します。",
   "lab_f_descent_gravity_loss": "重力損失",

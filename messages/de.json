@@ -945,6 +945,7 @@
   "lab_f_descent_burn_title": "Angetriebener Abstieg",
   "lab_f_descent_cancel_orbit": "Bahngeschwindigkeit aufheben",
   "lab_f_descent_dv": "Abstiegs-Δv",
+  "lab_f_descent_moon_flown": "Mondlandung aus einer 100-km-Umlaufbahn, geflogenes Abstiegsprofil (der Wert, den /plan verwendet)",
   "lab_f_descent_err_input": "Orbitalgeschwindigkeit und Brenndauer müssen reelle, nicht-negative Zahlen sein.",
   "lab_f_descent_err_twr": "Das Schub-Gewicht-Verhältnis muss größer als 1 sein — darunter kannst du den Fall nicht bremsen und stürzt ab.",
   "lab_f_descent_gravity_loss": "Gravitationsverlust",

@@ -945,6 +945,7 @@
   "lab_f_descent_burn_title": "Descente propulsée",
   "lab_f_descent_cancel_orbit": "Annuler la vitesse orbitale",
   "lab_f_descent_dv": "Δv de descente",
+  "lab_f_descent_moon_flown": "Alunissage depuis une orbite de 100 km, profil de descente effectivement volé (la valeur utilisée par /plan)",
   "lab_f_descent_err_input": "La vitesse orbitale et le temps de combustion doivent être des nombres réels non négatifs.",
   "lab_f_descent_err_twr": "La poussée spécifique doit dépasser 1 — au-dessous, vous ne pouvez pas ralentir la chute, vous vous écrasez.",
   "lab_f_descent_gravity_loss": "Perte gravitationnelle",

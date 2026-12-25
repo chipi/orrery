@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "La velocità orbitale e il tempo di accensione devono essere numeri reali non negativi.",
   lab_f_descent_err_twr: "La spinta-peso deve superare 1 — al di sotto non puoi rallentare la caduta, si schianta.",
   lab_f_descent_gravity_loss: "Perdita per gravità",
+  lab_f_descent_moon_flown: "Allunaggio da un'orbita di 100 km, profilo di discesa effettivamente volato (il valore usato da /plan)",
   lab_f_descent_twr: "Rapporto spinta-peso del lander",
   lab_f_descent_vorbit: "Velocità orbitale da annullare",
   lab_f_dusk_altitude: "Altitudine al crepuscolo",

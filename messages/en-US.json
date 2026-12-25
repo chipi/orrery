@@ -945,6 +945,7 @@
   "lab_f_descent_burn_title": "Powered Descent",
   "lab_f_descent_cancel_orbit": "Cancel orbital speed",
   "lab_f_descent_dv": "Descent Δv",
+  "lab_f_descent_moon_flown": "Moon landing from a 100 km orbit, flown descent profile (the value /plan uses)",
   "lab_f_descent_err_input": "Orbital speed and burn time must be real, non-negative numbers.",
   "lab_f_descent_err_twr": "Thrust-to-weight must exceed 1 — below it you cannot slow the fall, you crash.",
   "lab_f_descent_gravity_loss": "Gravity loss",

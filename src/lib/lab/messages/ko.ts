@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "궤도 속도와 연소 시간은 음수가 아닌 실수여야 합니다.",
   lab_f_descent_err_twr: "추력 대 중량비가 1을 초과해야 합니다 — 그 미만이면 낙하를 늦출 수 없어 추락합니다.",
   lab_f_descent_gravity_loss: "중력 손실",
+  lab_f_descent_moon_flown: "100km 궤도에서의 달 착륙, 실제로 비행한 하강 프로파일(/plan이 사용하는 값)",
   lab_f_descent_twr: "착륙선 추력 대 중량비",
   lab_f_descent_vorbit: "상쇄할 궤도 속도",
   lab_f_dusk_altitude: "박명 때의 고도",

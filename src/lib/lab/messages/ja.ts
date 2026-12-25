@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "軌道速度と燃焼時間は実数かつ非負の値である必要があります。",
   lab_f_descent_err_twr: "推力重量比は1を超える必要があります — それ未満では降下を減速できず、墜落します。",
   lab_f_descent_gravity_loss: "重力損失",
+  lab_f_descent_moon_flown: "高度100 kmの軌道からの月面着陸、飛行で検証された降下プロファイル（/plan が使用する値）",
   lab_f_descent_twr: "着陸機の推力重量比",
   lab_f_descent_vorbit: "相殺すべき軌道速度",
   lab_f_dusk_altitude: "薄明時の高度",

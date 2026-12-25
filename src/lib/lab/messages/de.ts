@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "Orbitalgeschwindigkeit und Brenndauer müssen reelle, nicht-negative Zahlen sein.",
   lab_f_descent_err_twr: "Das Schub-Gewicht-Verhältnis muss größer als 1 sein — darunter kannst du den Fall nicht bremsen und stürzt ab.",
   lab_f_descent_gravity_loss: "Gravitationsverlust",
+  lab_f_descent_moon_flown: "Mondlandung aus einer 100-km-Umlaufbahn, geflogenes Abstiegsprofil (der Wert, den /plan verwendet)",
   lab_f_descent_twr: "Schub-Gewicht-Verhältnis des Landers",
   lab_f_descent_vorbit: "Aufzuhebende Bahngeschwindigkeit",
   lab_f_dusk_altitude: "Höhe in der Dämmerung",

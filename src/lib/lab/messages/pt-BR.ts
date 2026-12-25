@@ -589,6 +589,7 @@ const messages: Record<string, string> = {
   lab_f_descent_err_input: "Velocidade orbital e tempo de queimador devem ser números reais e não-negativos.",
   lab_f_descent_err_twr: "O impulso específico deve ser maior que 1 — abaixo disso você não consegue desacelerar a queda, vai bater.",
   lab_f_descent_gravity_loss: "Perda por gravidade",
+  lab_f_descent_moon_flown: "Pouso na Lua a partir de uma órbita de 100 km, perfil de descida voado (o valor usado por /plan)",
   lab_f_descent_twr: "Razão empuxo-peso do módulo de pouso",
   lab_f_descent_vorbit: "Velocidade orbital a cancelar",
   lab_f_dusk_altitude: "Altitude no crepúsculo",

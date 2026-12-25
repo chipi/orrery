@@ -7,6 +7,8 @@
  * source is used (operator rule, 2026-12-07).
  */
 import { VOYAGER2_FLYBYS } from './voyager2-flybys.data';
+import { EQUATORIAL_RADIUS_KM as PLANET_EQUATORIAL_RADIUS_KM } from './transfer/planet-gm';
+import { R_EARTH_EQ_KM } from './util/constants';
 
 const V2_JUPITER = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
 
@@ -596,14 +598,9 @@ export const ascentPointSi = (
  * geostationary read 35,793 km instead of 35,786).
  */
 export const EQUATORIAL_RADIUS_SOURCE = 'R16' satisfies RefSourceId;
+// The kernel's tables (audit, 2026-12-25: this was a second copy of the same R16 numbers); Earth is
+// the kernel's 6,378.137 km (R16 prints 6,378.1366, 0.4 m apart).
 export const EQUATORIAL_RADIUS_KM: Readonly<Record<string, number>> = {
-  mercury: 2440.53,
-  venus: 6051.8,
-  earth: 6378.1366,
-  mars: 3396.19,
-  jupiter: 71492,
-  saturn: 60268,
-  uranus: 25559,
-  neptune: 24764,
-  pluto: 1188.3,
+  ...PLANET_EQUATORIAL_RADIUS_KM,
+  earth: R_EARTH_EQ_KM,
 };

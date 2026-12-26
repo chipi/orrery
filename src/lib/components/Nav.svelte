@@ -300,7 +300,7 @@
     {
       id: 'license',
       label: m.layout_footer_license,
-      href: () => `${GH}/blob/main/LICENSE`,
+      href: () => `${GH}/blob/main/CONTENT-LICENSE.md`,
       external: true,
     },
     { id: 'readme', label: m.layout_footer_readme, href: () => `${GH}#readme`, external: true },
@@ -838,7 +838,7 @@
         >
         <a
           class="drawer-link drawer-link-sm drawer-about-item"
-          href="https://github.com/chipi/orrery/blob/main/LICENSE"
+          href="https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md"
           target="_blank"
           rel="noopener noreferrer external"
           hreflang="en">{m.layout_footer_license()}</a

@@ -292,7 +292,9 @@ Orrery is open source. Contributions welcome in three areas:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+- **Code:** MIT — see [LICENSE](LICENSE). MIT covers the code only.
+- **Orrery's own text, translations, diagrams and artwork:** CC BY 4.0 — see [CONTENT-LICENSE.md](CONTENT-LICENSE.md).
+- **Agency and third-party images, textures, audio and models:** each keeps its own licence, named per file in the provenance records and on [`/credits`](https://www.orrerylearn.com/credits). Nothing here relicenses them.
 
 All agency logos, mission imagery, scientific data, and outbound links used in Orrery remain the property of their respective owners. They are used here for educational identification and attribution only, in a non-commercial context. See the [`/credits`](https://www.orrerylearn.com/credits) page in the live app and [03 Data Catalog](docs/concept/03_Data_Catalog.md) for full credit format and licensing details per source.
 

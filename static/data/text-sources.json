@@ -192,7 +192,7 @@
       "relationship": "original",
       "snippet": "All chrome / HUD / panel / nav UI strings are original, written for Orrery. Non-English locales are translated from en-US.",
       "license_short": "Orrery-Original",
-      "license_rationale": "Original prose by the Orrery maintainers, MIT-licensed alongside the source code (see LICENSE)."
+      "license_rationale": "Original prose by the Orrery maintainers, licensed under CC BY 4.0 (see CONTENT-LICENSE.md)."
     },
     {
       "id": "credits.page.intro",
@@ -204,7 +204,7 @@
       "relationship": "original",
       "snippet": "Acknowledgement copy on the /credits page is original to Orrery, written by the project maintainers.",
       "license_short": "Orrery-Original",
-      "license_rationale": "Original prose by the Orrery maintainers, MIT-licensed alongside the source code."
+      "license_rationale": "Original prose by the Orrery maintainers, licensed under CC BY 4.0 (see CONTENT-LICENSE.md)."
     },
     {
       "id": "launches.source.gcat",
@@ -373,7 +373,7 @@
       "relationship": "original",
       "snippet": "The one-line facts, short essays and cultural notes of the 62 named stars are editorial text carried as Orrery's own. The repository does not record the source of each sentence (added with the star panels, July 2026); the catalogue figures beside them are credited under data-sources (HYG Database v4.1).",
       "license_short": "Orrery-Original",
-      "license_rationale": "No third-party source is recorded for these sentences, so they are carried as original prose by the Orrery maintainers, MIT-licensed alongside the source code. If a source is found the entry is updated."
+      "license_rationale": "No third-party source is recorded for these sentences, so they are carried as original prose by the Orrery maintainers, licensed under CC BY 4.0 (see CONTENT-LICENSE.md). If a source is found the entry is updated."
     },
     {
       "id": "exoplanets.overlays.baseline",
@@ -384,7 +384,7 @@
       "relationship": "original",
       "snippet": "The one-line facts and short essays of the 25 exoplanets are editorial text carried as Orrery's own, fact-checked in batches when they were added (July 2026). The repository does not record the source of each sentence; the orbital figures beside them are the NASA Exoplanet Archive's, credited under data-sources.",
       "license_short": "Orrery-Original",
-      "license_rationale": "No third-party source is recorded for these sentences, so they are carried as original prose by the Orrery maintainers, MIT-licensed alongside the source code. If a source is found the entry is updated."
+      "license_rationale": "No third-party source is recorded for these sentences, so they are carried as original prose by the Orrery maintainers, licensed under CC BY 4.0 (see CONTENT-LICENSE.md). If a source is found the entry is updated."
     },
     {
       "id": "deep-sky.overlays.nasa-hubble-messier",

@@ -629,7 +629,7 @@
               <li role="none">
                 <a
                   class="footer-link footer-link-extra"
-                  href="https://github.com/chipi/orrery/blob/main/LICENSE"
+                  href="https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md"
                   target="_blank"
                   rel="noopener noreferrer external"
                   hreflang="en"

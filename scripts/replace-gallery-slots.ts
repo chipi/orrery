@@ -277,9 +277,9 @@ for (const [rel, s] of Object.entries(map)) {
       source_url: s.source_url,
       image_url: null,
       license_short: 'Orrery-Render',
-      license_url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+      license_url: 'https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md',
       license_rationale:
-        'Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.',
+        'Rendered by Orrery from a model in its own source code and licensed under CC BY 4.0 (CONTENT-LICENSE.md). Reuse permitted with credit.',
       modifications: ['rendered-from-orrery-model'],
       revid: null,
       pageid: null,

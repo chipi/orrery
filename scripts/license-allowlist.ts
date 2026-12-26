@@ -374,10 +374,10 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     // editorial copy authored by maintainers). Not used for redistributed
     // imagery; only valid in `text-sources.json`.
     short: 'Orrery-Original',
-    display: 'Original prose by Orrery maintainers (MIT-licensed alongside source)',
-    url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+    display: 'Original prose by Orrery maintainers (CC BY 4.0)',
+    url: 'https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md',
     rationale:
-      'Written by the Orrery maintainers and released under the project MIT license. Reuse permitted under MIT terms.',
+      'Written by the Orrery maintainers and licensed under CC BY 4.0 (CONTENT-LICENSE.md). Reuse permitted with credit.',
     requires_attribution: true,
     share_alike: false,
   },
@@ -385,10 +385,10 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     // An Orrery rendering of one of its own 3D models, used as a hero only where no free
     // photograph or artist impression exists (Isar Spectrum, operator 2026-11-27).
     short: 'Orrery-Render',
-    display: 'Rendering by Orrery from its own 3D model (MIT-licensed alongside source)',
-    url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+    display: 'Rendering by Orrery from its own 3D model (CC BY 4.0)',
+    url: 'https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md',
     rationale:
-      'Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.',
+      'Rendered by Orrery from a model in its own source code and licensed under CC BY 4.0 (CONTENT-LICENSE.md). Reuse permitted with credit.',
     requires_attribution: true,
     share_alike: false,
   },

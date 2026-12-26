@@ -1,7 +1,7 @@
 import { fieldShown } from '$lib/physics/spec';
 import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
 import { MOON_SITES, MOON_SITE_IDS } from '$lib/physics/transfer/moon-launch-sites';
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import type { FormulaDef, Registry } from '$lib/physics/spec';
 import { REGISTRY } from '$lib/physics/registry';
 import {
@@ -120,6 +120,15 @@ describe('S4 · validate-REJECT boundary (never clamp)', () => {
 });
 
 describe('S4 · callTool returns the kernel result verbatim + localized companions', () => {
+  // Every tool at its defaults, once for both checks below (each ran the whole registry: 6.8 s
+  // against the 5 s default under coverage, the entry cards fly the descent integrator).
+  let defaultsCalls: { def: FormulaDef; call: ReturnType<typeof callTool> }[] = [];
+  beforeAll(() => {
+    defaultsCalls = [...REGISTRY.values()].map((def) => ({
+      def,
+      call: callTool(REGISTRY, def.id, {}, tEn, resolveInjected),
+    }));
+  });
   it('the full tool surface is exactly the registry — 64 tools, ids ≡ keys (H · #464)', () => {
     const tools = deriveTools(REGISTRY, { t: tEn }); // no domain filter — gate lifted
     expect(tools.length).toBe(REGISTRY.size);
@@ -127,8 +136,9 @@ describe('S4 · callTool returns the kernel result verbatim + localized companio
   });
 
   it('a defaults-only call on EVERY tool computes without throwing (H · #464 gate lift)', () => {
-    for (const def of REGISTRY.values()) {
-      const { result, localized } = callTool(REGISTRY, def.id, {}, tEn, resolveInjected);
+    expect(defaultsCalls.length).toBe(REGISTRY.size);
+    for (const { def, call } of defaultsCalls) {
+      const { result, localized } = call;
       expect(result.assumptions).toBeInstanceOf(Array);
       expect(result.status.ok === true || typeof result.status === 'object').toBe(true);
       if (result.status.ok) {
@@ -145,8 +155,8 @@ describe('S4 · callTool returns the kernel result verbatim + localized companio
   });
 
   it('kernel-emitted figures are fidelity computed — passed through untouched', () => {
-    for (const def of REGISTRY.values()) {
-      const { result } = callTool(REGISTRY, def.id, {}, tEn, resolveInjected);
+    for (const { call } of defaultsCalls) {
+      const { result } = call;
       if (result.figure) expect(result.figure.provenance.fidelity).toBe('computed');
     }
   });

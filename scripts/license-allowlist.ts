@@ -64,6 +64,26 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     share_alike: true,
   },
   {
+    // Commons Template:Attribution: any use, provided the copyright holder is credited.
+    short: 'Attribution',
+    display: 'Free use with attribution (Wikimedia Commons "Attribution")',
+    url: 'https://commons.wikimedia.org/wiki/Template:Attribution',
+    rationale:
+      "The copyright holder allows anyone to use the file for any purpose, provided the copyright holder is properly attributed. Licence as stated on the file's Wikimedia Commons page.",
+    requires_attribution: true,
+    share_alike: false,
+  },
+  {
+    // Flickr Commons: institutions publish archive photos with "no known copyright restrictions".
+    short: 'No-known-restrictions',
+    display: 'No known copyright restrictions (Flickr Commons)',
+    url: 'https://www.flickr.com/commons/usage/',
+    rationale:
+      'Published by a cultural or government institution through Flickr Commons as having no known copyright restrictions; accepted by Wikimedia Commons. The source institution is credited.',
+    requires_attribution: false,
+    share_alike: false,
+  },
+  {
     short: 'PD-NASA',
     display: 'NASA media (public domain)',
     url: 'https://www.nasa.gov/nasa-brand-center/images-and-media/',
@@ -454,6 +474,11 @@ export function normaliseLicenseShortName(raw: string): string {
     case 'GFDL 1.2':
     case 'GFDL-1.2':
       return 'GFDL-1.2';
+    case 'ATTRIBUTION':
+      return 'Attribution';
+    case 'NO RESTRICTIONS':
+    case 'NO KNOWN COPYRIGHT RESTRICTIONS':
+      return 'No-known-restrictions';
     case 'PUBLIC DOMAIN':
     case 'PD':
       return 'PD-Old';

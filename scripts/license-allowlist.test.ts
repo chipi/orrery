@@ -28,6 +28,14 @@ describe('normaliseLicenseShortName', () => {
     expect(isAllowedLicense(normaliseLicenseShortName('GFDL 1.3'))).toBe(false);
   });
 
+  // Rights pass P2, 2026-12-26: free licences Commons accepts, taken as Commons states them.
+  it('reads the Commons "Attribution" and Flickr "No restrictions" licences', () => {
+    expect(normaliseLicenseShortName('Attribution')).toBe('Attribution');
+    expect(normaliseLicenseShortName('No restrictions')).toBe('No-known-restrictions');
+    expect(isAllowedLicense('Attribution')).toBe(true);
+    expect(isAllowedLicense('No-known-restrictions')).toBe(true);
+  });
+
   it('an unknown port keeps its real version, never 4.0', () => {
     expect(normaliseLicenseShortName('CC BY 3.0 nl')).toBe('CC-BY-3.0');
     expect(normaliseLicenseShortName('CC BY-SA 2.5 es')).toBe('CC-BY-SA-2.5');

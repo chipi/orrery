@@ -50,6 +50,8 @@ interface MoonPanoramaConfig {
   sourceUrl: string;
   sourceLabel: string;
   attribution: string;
+  /** Publisher, when the licence alone does not say (see buildPanoramaProvenanceEntry). */
+  agency?: string;
   license:
     | 'PD-NASA'
     | 'CNSA-EDU'
@@ -345,7 +347,9 @@ const PANORAMAS: MoonPanoramaConfig[] = [
     sourceUrl: 'https://upload.wikimedia.org/wikipedia/en/8/86/Lk101.jpg',
     sourceLabel: 'Lunokhod 1 surface panorama (USSR, 1970)',
     attribution: 'Soviet Academy of Sciences · Lunokhod 1 vidicon TV camera',
-    license: 'PD-Russia',
+    // English Wikipedia holds this file as non-free (fair use); rights pass 2026-12-26.
+    license: 'fair-use-agency',
+    agency: 'Roscosmos',
     // 651×153 ≈ 4.25:1 wide horizon view — rover deck + tracks across
     // Mare Imbrium. Real surface panorama from Lunokhod 1's vidicon
     // panoramic scanner. Soviet pre-1973 work, PD-Russia.
@@ -475,6 +479,7 @@ export async function fetchMoonPanoramas(args: Args): Promise<void> {
         sourceUrl: r.cfg.sourceUrl,
         attribution: r.cfg.attribution,
         license: r.cfg.license,
+        agency: r.cfg.agency,
         caption: r.cfg.caption,
         outWidth: r.cfg.outWidth,
         outHeight: r.cfg.outHeight,

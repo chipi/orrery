@@ -580,6 +580,8 @@ export function buildPanoramaProvenanceEntry(input: {
   outHeight?: number;
   /** Brightness multiplier applied to the source (see MarsPanoramaConfig.gain). */
   gain?: number;
+  /** Publisher, when the licence alone does not say (fair-use-agency covers CNSA and Soviet frames). */
+  agency?: string;
 }): ProvenanceEntry {
   const id = createHash('sha256').update(input.publicPath).digest('hex').slice(0, 16);
   // ISRO / JAXA / Soviet / SpaceIL sources take their licence URL and rationale
@@ -621,7 +623,7 @@ export function buildPanoramaProvenanceEntry(input: {
     source_type: sourceType,
     title: input.caption,
     author: input.attribution,
-    agency: PANORAMA_AGENCY[input.license].agency,
+    agency: input.agency ?? PANORAMA_AGENCY[input.license].agency,
     // For CC-BY-4.0 entries (e.g. Zhurong via Wikimedia Commons),
     // agency stays "CNSA" since that's who operated the rover; the
     // license tag carries the redistribution path. Identical to how

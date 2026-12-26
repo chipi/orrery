@@ -88,9 +88,9 @@ describe('buildWikimediaEntry never guesses a licence', () => {
       pageid: 5,
       lastrevid: 6,
       title: 'File:x.jpg',
-      imageinfo: [{ extmetadata: { LicenseShortName: { value: 'GFDL 1.2' } } }],
+      imageinfo: [{ extmetadata: { LicenseShortName: { value: 'Attribution' } } }],
     });
-    const e = await buildWikimediaEntry({ ...GLONASS, filename: `gfdl-${Date.now()}.jpg` });
+    const e = await buildWikimediaEntry({ ...GLONASS, filename: `attribution-${Date.now()}.jpg` });
     expect(e.license_short).toBe(UNVERIFIED_LICENSE);
   });
 

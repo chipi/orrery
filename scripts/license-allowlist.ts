@@ -54,6 +54,16 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     share_alike: false,
   },
   {
+    // Commons photos released under GFDL 1.2 only (the Buran photos, rights pass 2026-12-26).
+    short: 'GFDL-1.2',
+    display: 'GNU Free Documentation License 1.2',
+    url: 'https://www.orrerylearn.com/licenses/GFDL-1.2.txt',
+    rationale:
+      "Copying and modifying are allowed, commercially or not, if every copy carries the licence, the author's notice and the list of changes, and modified versions stay under GFDL 1.2. The full licence text ships with the site and the repository at static/licenses/GFDL-1.2.txt; the author, source and changes are in the provenance record and on /credits.",
+    requires_attribution: true,
+    share_alike: true,
+  },
+  {
     short: 'PD-NASA',
     display: 'NASA media (public domain)',
     url: 'https://www.nasa.gov/nasa-brand-center/images-and-media/',
@@ -431,6 +441,9 @@ export function normaliseLicenseShortName(raw: string): string {
   const cleaned = untagged.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
   if (!cleaned) return raw;
   switch (cleaned) {
+    case 'GFDL 1.2':
+    case 'GFDL-1.2':
+      return 'GFDL-1.2';
     case 'PUBLIC DOMAIN':
     case 'PD':
       return 'PD-Old';

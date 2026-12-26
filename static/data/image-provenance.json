@@ -7163,21 +7163,21 @@
       "path": "/images/fleet-galleries/buran-ok-gli/01.webp",
       "source_type": "wikimedia-commons",
       "title": "File:VKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
-      "author": "Roscosmos",
+      "author": "Felix Goetting",
       "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AVKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/VKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:VKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/VKK_Buran_BTS-002_%28OK-GLI%29_AN1344456.jpg",
+      "license_short": "GFDL-1.2",
+      "license_url": "https://www.orrerylearn.com/licenses/GFDL-1.2.txt",
+      "license_rationale": "Copying and modifying are allowed, commercially or not, if every copy carries the licence, the author's notice and the list of changes, and modified versions stay under GFDL 1.2. The full licence text ships with the site and the repository at static/licenses/GFDL-1.2.txt; the author, source and changes are in the provenance record and on /credits.",
       "modifications": [
         "downloaded-via-commons-search",
         "reencoded-jpeg"
       ],
       "revid": null,
-      "pageid": null,
+      "pageid": 27065107,
       "nasa_id": null,
-      "fetched_at": "2026-06-19T09:26:46.874Z"
+      "fetched_at": "2026-12-26T20:22:53.217Z"
     },
     {
       "id": "568451c706bb5c15",
@@ -7310,21 +7310,21 @@
       "path": "/images/fleet-galleries/buran/03.webp",
       "source_type": "wikimedia-commons",
       "title": "File:Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
-      "author": "Roscosmos",
+      "author": "Ralf Manteufel",
       "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAntonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
+      "license_short": "GFDL-1.2",
+      "license_url": "https://www.orrerylearn.com/licenses/GFDL-1.2.txt",
+      "license_rationale": "Copying and modifying are allowed, commercially or not, if every copy carries the licence, the author's notice and the list of changes, and modified versions stay under GFDL 1.2. The full licence text ships with the site and the repository at static/licenses/GFDL-1.2.txt; the author, source and changes are in the provenance record and on /credits.",
       "modifications": [
         "downloaded-via-commons-search",
         "reencoded-jpeg"
       ],
       "revid": null,
-      "pageid": null,
+      "pageid": 16637693,
       "nasa_id": null,
-      "fetched_at": "2026-06-19T09:26:46.874Z"
+      "fetched_at": "2026-12-26T20:22:54.328Z"
     },
     {
       "id": "1f063624fb767cfd",
@@ -18175,28 +18175,8 @@
       "fetched_at": "2026-10-21T10:43:46.503Z"
     },
     {
-      "id": "bddb55f927d10cf5",
-      "path": "/images/fleet-galleries/mars6/03.webp",
-      "source_type": "wikimedia-commons",
-      "title": "File:PIA24614-Mars-CollapsePit-20210427.jpg",
-      "author": "NASA/JPL-Caltech/University of Arizona",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File:PIA24614-Mars-CollapsePit-20210427.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/PIA24614-Mars-CollapsePit-20210427.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
-      "modifications": [
-        "identified-by-image-match"
-      ],
-      "revid": null,
-      "pageid": 104615881,
-      "nasa_id": null,
-      "fetched_at": "2026-11-09T16:15:02.187Z"
-    },
-    {
       "id": "97a4dede7e495128",
-      "path": "/images/fleet-galleries/mars6/04.webp",
+      "path": "/images/fleet-galleries/mars6/03.webp",
       "source_type": "wikimedia-commons",
       "title": "File:Mars - Dunes 6.jpg",
       "author": "Mariagat Włodek Głażewski",
@@ -55134,27 +55114,6 @@
       "pageid": 154823319,
       "nasa_id": null,
       "fetched_at": "2026-11-08T07:26:06.844Z"
-    },
-    {
-      "id": "15dc9f4c0078ef63",
-      "path": "/images/missions/vostok-2/05.webp",
-      "source_type": "wikimedia-commons",
-      "title": "File:Titov, Khruschev, Gagarin 1961.jpg",
-      "author": "Roscosmos",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3ATitov%2C%20Khruschev%2C%20Gagarin%201961.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Titov%2C%20Khruschev%2C%20Gagarin%201961.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
-      "modifications": [
-        "downloaded-via-commons-search",
-        "reencoded-jpeg"
-      ],
-      "revid": null,
-      "pageid": null,
-      "nasa_id": null,
-      "fetched_at": "2026-06-19T09:26:46.857Z"
     },
     {
       "id": "db8a0d4a52599669",
@@ -96398,29 +96357,8 @@
       "fetched_at": "2026-10-21T10:43:46.503Z"
     },
     {
-      "id": "7a38bcb3060c6da2",
-      "path": "/images/fleet-galleries/mars6/03.1x1.jpg",
-      "source_type": "wikimedia-commons",
-      "title": "File:PIA24614-Mars-CollapsePit-20210427.jpg",
-      "author": "NASA/JPL-Caltech/University of Arizona",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File:PIA24614-Mars-CollapsePit-20210427.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/PIA24614-Mars-CollapsePit-20210427.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
-      "modifications": [
-        "cropped-1x1",
-        "crop-verified-from-base"
-      ],
-      "revid": null,
-      "pageid": 104615881,
-      "nasa_id": null,
-      "fetched_at": "2026-11-09T16:15:02.187Z"
-    },
-    {
       "id": "3354696660fc9b1b",
-      "path": "/images/fleet-galleries/mars6/04.1x1.jpg",
+      "path": "/images/fleet-galleries/mars6/03.1x1.jpg",
       "source_type": "wikimedia-commons",
       "title": "File:Mars - Dunes 6.jpg",
       "author": "Mariagat Włodek Głażewski",
@@ -100984,21 +100922,21 @@
       "path": "/images/fleet-galleries/buran/03.1x1.jpg",
       "source_type": "wikimedia-commons",
       "title": "File:Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
-      "author": "Roscosmos",
+      "author": "Ralf Manteufel",
       "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AAntonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg",
+      "license_short": "GFDL-1.2",
+      "license_url": "https://www.orrerylearn.com/licenses/GFDL-1.2.txt",
+      "license_rationale": "Copying and modifying are allowed, commercially or not, if every copy carries the licence, the author's notice and the list of changes, and modified versions stay under GFDL 1.2. The full licence text ships with the site and the repository at static/licenses/GFDL-1.2.txt; the author, source and changes are in the provenance record and on /credits.",
       "modifications": [
         "cropped-1x1",
         "crop-verified-from-base"
       ],
       "revid": null,
-      "pageid": null,
+      "pageid": 16637693,
       "nasa_id": null,
-      "fetched_at": "2026-06-19T09:26:46.874Z"
+      "fetched_at": "2026-12-26T20:22:54.329Z"
     },
     {
       "id": "6ef0acd8486fa6de",
@@ -101026,21 +100964,21 @@
       "path": "/images/fleet-galleries/buran-ok-gli/01.1x1.jpg",
       "source_type": "wikimedia-commons",
       "title": "File:VKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
-      "author": "Roscosmos",
+      "author": "Felix Goetting",
       "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File%3AVKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/VKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
-      "license_short": "PD-Russia",
-      "license_url": "https://en.wikipedia.org/wiki/Russian_copyright_law",
-      "license_rationale": "Soviet government works pre-1973 and many Russian Federation government works are public domain under §1259 of the Civil Code.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:VKK_Buran_BTS-002_(OK-GLI)_AN1344456.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/VKK_Buran_BTS-002_%28OK-GLI%29_AN1344456.jpg",
+      "license_short": "GFDL-1.2",
+      "license_url": "https://www.orrerylearn.com/licenses/GFDL-1.2.txt",
+      "license_rationale": "Copying and modifying are allowed, commercially or not, if every copy carries the licence, the author's notice and the list of changes, and modified versions stay under GFDL 1.2. The full licence text ships with the site and the repository at static/licenses/GFDL-1.2.txt; the author, source and changes are in the provenance record and on /credits.",
       "modifications": [
         "cropped-1x1",
         "crop-verified-from-base"
       ],
       "revid": null,
-      "pageid": null,
+      "pageid": 27065107,
       "nasa_id": null,
-      "fetched_at": "2026-06-19T09:26:46.874Z"
+      "fetched_at": "2026-12-26T20:22:54.329Z"
     },
     {
       "id": "ee9f3463f92d1a18",

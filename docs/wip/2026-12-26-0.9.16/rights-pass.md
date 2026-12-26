@@ -89,4 +89,5 @@ Evidence gathered on 2026-12-26 after the table above. Nothing has been applied 
 
 - Applied in `72d7ac9ba70`: P1 (builder fails closed), P2a (331 PD-Russia rows re-read from Commons), P4 (ISRO → GODL-India), P6 (39 Kaguya rows → ISAS-DATA; JAXA-OPEN states the site policy).
 - Decided: P8, keep the covers. P7, Orrery is non-commercial: keep the 149 CC BY-NC-SA rows.
-- Open: replace 4 files (7 rows) from P2a (buran-ok-gli/01 and buran/03 GFDL 1.2, vostok-2/05 deleted from Commons, mars6/03 untagged) and the 3 JAXA-OPEN rows (SLIM Sora-Q, mmx/02); P2 Commons check of the other ~1,900 rows; P3; P5.
+- P2a follow-up (owner, 2026-12-26): buran-ok-gli/01 and buran/03 kept as GFDL-1.2, with the full licence text at static/licenses/GFDL-1.2.txt and the real photographers credited; mars6/03 and vostok-2/05 dropped (galleries now 3 and 4).
+- Open: the 2 JAXA-OPEN images (SLIM Sora-Q, mmx/02); P2 Commons check of the other ~1,900 rows; P3; P5.

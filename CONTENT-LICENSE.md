@@ -59,6 +59,13 @@ keeps the licence it came with.
   and on the [credits page](https://www.orrerylearn.com/credits). Images
   under a ShareAlike licence, and Orrery's crops and resized versions of
   them, stay under that licence, not under CC BY 4.0.
+- **GFDL images.** A few photographs are licensed under the GNU Free
+  Documentation License 1.2. Its full text ships with every copy, at
+  [`static/licenses/GFDL-1.2.txt`](static/licenses/GFDL-1.2.txt), and is
+  served at
+  [orrerylearn.com/licenses/GFDL-1.2.txt](https://www.orrerylearn.com/licenses/GFDL-1.2.txt).
+  Orrery's resized versions stay under GFDL 1.2; the author and the
+  changes made are in each one's provenance record.
 - **Non-commercial images.** Orrery is a non-commercial project. Some
   images are licensed for non-commercial use only (CC BY-NC-SA 4.0: the
   Sentinel-2 cloudless views of launch sites and the Digitized Sky Survey

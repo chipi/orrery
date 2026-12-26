@@ -20,6 +20,14 @@ describe('normaliseLicenseShortName', () => {
     }
   });
 
+  // Rights pass 2026-12-26: two Buran photos are GFDL 1.2 only on Commons.
+  it('reads GFDL 1.2 as the allowlisted GFDL-1.2, and no other GFDL version', () => {
+    expect(normaliseLicenseShortName('GFDL 1.2')).toBe('GFDL-1.2');
+    expect(normaliseLicenseShortName('GFDL-1.2')).toBe('GFDL-1.2');
+    expect(isAllowedLicense('GFDL-1.2')).toBe(true);
+    expect(isAllowedLicense(normaliseLicenseShortName('GFDL 1.3'))).toBe(false);
+  });
+
   it('an unknown port keeps its real version, never 4.0', () => {
     expect(normaliseLicenseShortName('CC BY 3.0 nl')).toBe('CC-BY-3.0');
     expect(normaliseLicenseShortName('CC BY-SA 2.5 es')).toBe('CC-BY-SA-2.5');

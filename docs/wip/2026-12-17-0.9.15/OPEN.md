@@ -150,6 +150,12 @@ Plan and status: [kernel-consolidation.md](kernel-consolidation.md) (A1–F5 don
   0.9.16, not 0.9.15 (a look had begun: PEG's clamp is `maxSinPitch` 0.5, the card reports the
   minimum over every closed-loop state, so one clamped step sets it).
 
+- Prod containers without swap (homelab's audit, 2026-12-26; operator: a 0.9.16 item): in
+  `compose/docker-compose.prod.yml` no service sets `memswap_limit`, so each may swap as much again
+  as its memory limit. cAdvisor on svc-1 at about 11:55Z: orrery-lab-api 384M limit, 23M swap in
+  use; orrery-mcp 384M, 33M; orrery-web 192M, 6M. Infra sets `memswap_limit = mem_limit` on its own
+  services. A prod-compose change: its own go, then a deploy.
+
 ## Science review, 2026-12-25: open items
 
 Fixed in `e703c0487dc` and `92241a1f582`; not fixed, each needs a source:

@@ -104,4 +104,4 @@ One list for every slot that lost, or will lose, its picture over rights. Each c
 |---|---|---|---|
 | `fleet-galleries/mars6` (old 03) | A HiRISE Mars pit (off-subject) | No licence on Commons | Dropped 2026-12-26; look for a Mars 6 image |
 | `missions/vostok-2` (old 05) | Titov, Khrushchev, Gagarin, 1961 | Deleted from Commons | Dropped 2026-12-26; look for a free 1961 Titov photo |
-| `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Dropped 2026-12-26; look for a licensable source. China's lunar data release system (moon.bao.ac.cn) needs registration and its terms could not be read (2026-12-26) |
+| `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Dropped 2026-12-26. Owner: no replacement; the site keeps its orbital, regional and context views |

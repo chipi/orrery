@@ -51,7 +51,14 @@ interface MoonPanoramaConfig {
   sourceLabel: string;
   attribution: string;
   license:
-    'PD-NASA' | 'CNSA-EDU' | 'CC-BY-4.0' | 'ISRO-EDU' | 'JAXA-OPEN' | 'PD-Russia' | 'SpaceIL-EDU';
+    | 'PD-NASA'
+    | 'CNSA-EDU'
+    | 'CC-BY-4.0'
+    | 'ISRO-EDU'
+    | 'GODL-India'
+    | 'JAXA-OPEN'
+    | 'PD-Russia'
+    | 'SpaceIL-EDU';
   srcAzimuthDeg: number;
   srcElevationTopDeg: number;
   srcElevationBottomDeg: number;
@@ -315,7 +322,7 @@ const PANORAMAS: MoonPanoramaConfig[] = [
       'https://upload.wikimedia.org/wikipedia/commons/a/aa/Chandrayaan-3_%E2%80%93_Image_of_Vikram_lander_on_lunar_surface_taken_by_Pragyan_rover_navcam_at_1104_IST%2C_30_August_2023_from_15_meters_away_%28with_text%29.webp',
     sourceLabel: 'Chandrayaan-3 Vikram lander by Pragyan rover navcam (ISRO, Aug 2023)',
     attribution: 'ISRO · Pragyan rover NavCam (LEOS/ISRO) · SAC/ISRO processing',
-    license: 'ISRO-EDU',
+    license: 'GODL-India',
     // 1125×1125 ≈ 1:1. Single Navcam frame of Vikram lander on lunar
     // surface from 15 m away. Not a full panorama — Pragyan navcam was
     // a stereo pair, not a 360° system. Treat as narrow forward view.

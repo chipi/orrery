@@ -163,7 +163,7 @@ export function buildCtxMosaicProvenanceEntry(input: {
  * layer. Source is the USGS Astrogeology ARD cloud-optimized GeoTIFF
  * of an individual JAXA/SELENE TC monoscopic observation (~6 m/px),
  * window-cropped to a ~16 km regional patch. JAXA imagery surfaced via
- * the JAXA-OPEN license precedent; the credits page groups these into a
+ * the ISAS-DATA licence (ISAS Data Policy); the credits page groups these into a
  * dedicated "JAXA · Kaguya TC" section via the `instrument` field.
  *
  * `spacecraft_id: 'kaguya'` deep-links the 📡 credit chip to the Kaguya
@@ -189,10 +189,10 @@ export function buildKaguyaTcProvenanceEntry(input: {
     agency: 'JAXA',
     source_url: input.sourceUrl,
     image_url: input.sourceUrl,
-    license_short: 'JAXA-OPEN',
-    license_url: 'https://global.jaxa.jp/policy.html',
+    license_short: 'ISAS-DATA',
+    license_url: 'https://www.isas.jaxa.jp/en/researchers/data-policy/',
     license_rationale:
-      'Kaguya (SELENE) Terrain Camera imagery is produced by JAXA and published for non-commercial reuse with attribution under JAXA’s open-data policy; redistributed here as USGS Astrogeology Analysis Ready Data (cloud-optimized GeoTIFF). Attribution: JAXA / SELENE (Kaguya) Terrain Camera. Mirrors the JAXA-OPEN allowlist precedent.',
+      'Kaguya (SELENE) science data are ISAS/JAXA open data: free of charge for commercial or non-commercial use, and may be copied, forwarded or modified, provided the origin is credited as "ISAS/JAXA" and any modification is stated (ISAS Data Policy). Redistributed here as crops of the USGS Astrogeology Analysis Ready Data.',
     modifications: [
       `cropped-${input.cropSize}x${input.cropSize}-around-site-coords`,
       'p2-p98-linear-stretch-to-8bit',
@@ -546,13 +546,21 @@ const PANORAMA_AGENCY: Record<PanoramaLicense, { agency: string; fromAllowlist: 
   'CC-BY-4.0': { agency: 'CNSA', fromAllowlist: false },
   'CNSA-EDU': { agency: 'CNSA', fromAllowlist: false },
   'ISRO-EDU': { agency: 'ISRO', fromAllowlist: true },
+  'GODL-India': { agency: 'ISRO', fromAllowlist: true },
   'JAXA-OPEN': { agency: 'JAXA', fromAllowlist: true },
   'PD-Russia': { agency: 'Roscosmos', fromAllowlist: true },
   'SpaceIL-EDU': { agency: 'SpaceIL', fromAllowlist: true },
 };
 
 type PanoramaLicense =
-  'PD-NASA' | 'CNSA-EDU' | 'CC-BY-4.0' | 'ISRO-EDU' | 'JAXA-OPEN' | 'PD-Russia' | 'SpaceIL-EDU';
+  | 'PD-NASA'
+  | 'CNSA-EDU'
+  | 'CC-BY-4.0'
+  | 'ISRO-EDU'
+  | 'GODL-India'
+  | 'JAXA-OPEN'
+  | 'PD-Russia'
+  | 'SpaceIL-EDU';
 
 export function buildPanoramaProvenanceEntry(input: {
   siteId: string;

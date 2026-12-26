@@ -24,7 +24,7 @@ import { buildKaguyaTcProvenanceEntry, upsertProvenanceEntries } from './provena
  *      footprint-centre first (most margin around the target).
  *   3. GDAL crop CROP_SIZE² centred on the site from the COG's `image`
  *      asset; fall through to the next candidate on NO_DATA/BLACK.
- *   4. Self-credit provenance (JAXA-OPEN, instrument "Kaguya TC").
+ *   4. Self-credit provenance (ISAS-DATA, instrument "Kaguya TC").
  *
  * Output: static/images/hotspots/moon/<site>/tier2-regional.jpg
  *

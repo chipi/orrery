@@ -278,11 +278,21 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     share_alike: false,
   },
   {
+    // JAXA science data (Kaguya/SELENE) released under the ISAS Data Policy (read 2026-12-26).
+    short: 'ISAS-DATA',
+    display: 'ISAS/JAXA open science data (ISAS Data Policy)',
+    url: 'https://www.isas.jaxa.jp/en/researchers/data-policy/',
+    rationale:
+      'Kaguya (SELENE) science data are ISAS/JAXA open data: free of charge for commercial or non-commercial use, and may be copied, forwarded or modified, provided the origin is credited as "ISAS/JAXA" and any modification is stated (ISAS Data Policy). Redistributed here as crops of the USGS Astrogeology Analysis Ready Data.',
+    requires_attribution: true,
+    share_alike: false,
+  },
+  {
     short: 'JAXA-OPEN',
-    display: 'JAXA imagery (open distribution)',
+    display: 'JAXA website material (JAXA site policy)',
     url: 'https://global.jaxa.jp/policy.html',
     rationale:
-      'Japan Aerospace Exploration Agency publishes mission imagery (Hayabusa2, SLIM, MMX, ISAS planetary missions) under a permissive "open data" policy permitting non-commercial reuse with attribution. No formal Creative Commons label. Mirrors the CNSA-EDU / ISRO-EDU precedent. Canonical attribution: "JAXA" or mission-specific string ("JAXA / SLIM Team", "JAXA / Sora-Q LEV-2").',
+      'JAXA website material may be used without permission for press, scientific research, educational and private use, credited "Courtesy of JAXA"; it may not be modified (trimming, cropping, recolouring included) and commercial use needs JAXA\'s permission (JAXA site policy, read 2026-12-26). Images under this label are to be replaced (rights pass P6).',
     requires_attribution: true,
     share_alike: false,
   },

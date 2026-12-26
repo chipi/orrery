@@ -123,6 +123,8 @@ interface CommonsImageInfo {
   licenseShort: string | null;
   /** Commons' licence template id (`pd-usgov-nasa`, `pd-old-70`, `cc-by-sa-4.0`…). */
   licenseTemplate: string | null;
+  /** Names of the PD-* templates on the file page (`PD-RU-exempt`, `PD-USGov-NASA`…). */
+  pdTemplates: string[];
   licenseUrl: string | null;
   usageTerms: string | null;
   imageDescription: string | null;
@@ -169,7 +171,9 @@ async function fetchCommonsImageInfo(filename: string): Promise<CommonsImageInfo
     action: 'query',
     format: 'json',
     titles: `File:${filename}`,
-    prop: 'imageinfo',
+    prop: 'imageinfo|templates',
+    tlnamespace: '10',
+    tllimit: 'max',
     iiprop: 'url|extmetadata',
     iiextmetadatafilter:
       'Artist|LicenseShortName|License|LicenseUrl|UsageTerms|ImageDescription|Credit',
@@ -197,6 +201,9 @@ async function fetchCommonsImageInfo(filename: string): Promise<CommonsImageInfo
           artist: plainText(meta.Artist?.value),
           licenseShort: plainText(meta.LicenseShortName?.value),
           licenseTemplate: plainText(meta.License?.value),
+          pdTemplates: ((page.templates ?? []) as Array<{ title?: string }>)
+            .map((t) => String(t.title ?? '').replace(/^Template:/, ''))
+            .filter((t) => /^PD-/i.test(t) && !t.includes('/')),
           licenseUrl: plainText(meta.LicenseUrl?.value),
           usageTerms: plainText(meta.UsageTerms?.value),
           imageDescription: plainText(meta.ImageDescription?.value),
@@ -211,6 +218,51 @@ async function fetchCommonsImageInfo(filename: string): Promise<CommonsImageInfo
   commonsCache.set(filename, info);
   await sleep(COMMONS_DELAY_MS);
   return info;
+}
+
+// A licence nobody verified. It is not on the allowlist, so validate() refuses the manifest
+// until the row is resolved: a missed Commons lookup is never filled with a guess.
+export const UNVERIFIED_LICENSE = 'UNVERIFIED';
+
+type VerifiedRow = Pick<
+  ProvenanceEntry,
+  | 'path'
+  | 'title'
+  | 'author'
+  | 'license_short'
+  | 'license_url'
+  | 'license_rationale'
+  | 'pageid'
+  | 'revid'
+>;
+let previousEntries: Map<string, VerifiedRow> | null = null;
+
+export function setPreviousManifestEntries(rows: VerifiedRow[]) {
+  previousEntries = new Map(rows.map((r) => [r.path, r]));
+}
+
+async function previousVerifiedRow(path: string, filename: string): Promise<VerifiedRow | null> {
+  if (!previousEntries) {
+    const prev = await loadPreviousManifest();
+    setPreviousManifestEntries(prev?.entries ?? []);
+  }
+  const row = previousEntries!.get(path);
+  if (!row || row.pageid == null || !isAllowedLicense(row.license_short)) return null;
+  const sameFile =
+    row.title.replace(/^File:/, '').replace(/_/g, ' ') === filename.replace(/_/g, ' ');
+  return sameFile ? row : null;
+}
+
+// Commons reports every public-domain template as "Public domain"; the template says why.
+function publicDomainLicense(info: CommonsImageInfo): string {
+  const t = [info.licenseTemplate ?? '', ...info.pdTemplates].join(' ').toLowerCase();
+  if (/pd-usgov-nasa|pd-nasa/.test(t)) return 'PD-NASA';
+  if (/pd-usgov/.test(t)) return 'PD-USGov';
+  if (/pd-ru-exempt|pd-russia|pd-soviet|pd-ussr/.test(t)) return 'PD-Russia';
+  if (/pd-self|pd-author|pd-user/.test(t)) return 'PD-self';
+  if (/pd-textlogo|pd-shape|pd-simple|pd-trivial/.test(t)) return 'PD-trivial';
+  if (/\bNASA\b|nasa\.gov/.test(`${info.credit ?? ''} ${info.artist ?? ''}`)) return 'PD-NASA';
+  return 'PD-Old';
 }
 
 function sleep(ms: number) {
@@ -341,34 +393,44 @@ export async function buildWikimediaEntry(opts: {
     };
   }
   const info = await fetchCommonsImageInfo(opts.filename);
-  const title = info?.title ?? opts.fallbackTitle ?? `File:${opts.filename}`;
-  const author = info?.artist ?? info?.credit ?? opts.fallbackAuthor;
-  const sourceUrl =
-    info?.descriptionurl ??
-    `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${opts.filename}`)}`;
-  const imageUrl = info?.url ?? `${COMMONS_FILEPATH_BASE}/${encodeURIComponent(opts.filename)}`;
-  let licenseShort = info?.licenseShort
+  if (!info) {
+    const prev = await previousVerifiedRow(staticToServed(opts.localPath), opts.filename);
+    return {
+      id: entryId(staticToServed(opts.localPath)),
+      path: staticToServed(opts.localPath),
+      source_type: 'wikimedia-commons',
+      title: prev?.title ?? opts.fallbackTitle ?? `File:${opts.filename}`,
+      author: prev?.author ?? opts.fallbackAuthor,
+      agency: opts.fallbackAgency,
+      source_url: `https://commons.wikimedia.org/wiki/${encodeURIComponent(`File:${opts.filename}`)}`,
+      image_url: `${COMMONS_FILEPATH_BASE}/${encodeURIComponent(opts.filename)}`,
+      license_short: prev?.license_short ?? UNVERIFIED_LICENSE,
+      license_url: prev?.license_url ?? null,
+      license_rationale:
+        prev?.license_rationale ??
+        'Commons lookup missed and no verified earlier record exists; resolve before shipping.',
+      modifications: opts.modifications,
+      revid: prev?.revid ?? null,
+      pageid: prev?.pageid ?? null,
+      nasa_id: null,
+      fetched_at: new Date().toISOString(),
+    };
+  }
+  const title = info.title;
+  const author = info.artist ?? info.credit ?? opts.fallbackAuthor;
+  const sourceUrl = info.descriptionurl;
+  const imageUrl = info.url ?? `${COMMONS_FILEPATH_BASE}/${encodeURIComponent(opts.filename)}`;
+  let licenseShort = info.licenseShort
     ? normaliseLicenseShortName(info.licenseShort)
-    : opts.fallbackLicense;
-  // Commons shows "Public domain" for every PD template; a US-government work is not an old work
-  // (PD-Old would claim expired copyright). The template says why when it is specific
-  // (pd-usgov-nasa); a generic `pd` file is NASA's when its credit or author is NASA.
-  if (licenseShort === 'PD-Old') {
-    const template = info?.licenseTemplate ?? '';
-    const byNasa = /nasa\.gov|\bNASA\b/.test(`${info?.credit ?? ''} ${info?.artist ?? ''}`);
-    if (/^pd-usgov/i.test(template)) licenseShort = /nasa/i.test(template) ? 'PD-NASA' : 'PD-USGov';
-    else if (byNasa) licenseShort = 'PD-NASA';
-  }
-  if (!isAllowedLicense(licenseShort)) {
-    // If Commons returned a license id we don't recognise (e.g. "PD",
-    // "CC BY-SA"), fall back to the curated fallback rather than failing
-    // closed on a normalisation glitch.
-    licenseShort = opts.fallbackLicense;
-  }
-  const licenseUrl =
-    info?.licenseUrl ?? getAllowlistEntry(licenseShort)?.url ?? opts.fallbackLicenseUrl;
+    : UNVERIFIED_LICENSE;
+  if (licenseShort === 'PD-Old') licenseShort = publicDomainLicense(info);
+  // A licence Commons states but the allowlist lacks (GFDL, "Attribution"…) fails closed.
+  if (!isAllowedLicense(licenseShort)) licenseShort = UNVERIFIED_LICENSE;
+  const licenseUrl = info.licenseUrl ?? getAllowlistEntry(licenseShort)?.url ?? null;
   const licenseRationale =
-    info?.usageTerms ?? getAllowlistEntry(licenseShort)?.rationale ?? opts.fallbackLicenseRationale;
+    info.usageTerms ??
+    getAllowlistEntry(licenseShort)?.rationale ??
+    `Commons states "${info.licenseShort ?? 'no licence'}", which the allowlist does not cover.`;
   return {
     id: entryId(staticToServed(opts.localPath)),
     path: staticToServed(opts.localPath),
@@ -382,8 +444,8 @@ export async function buildWikimediaEntry(opts: {
     license_url: licenseUrl,
     license_rationale: licenseRationale,
     modifications: opts.modifications,
-    revid: info?.revid ?? null,
-    pageid: info?.pageid ?? null,
+    revid: info.revid ?? null,
+    pageid: info.pageid ?? null,
     nasa_id: null,
     fetched_at: new Date().toISOString(),
   };
@@ -2716,7 +2778,7 @@ async function buildWalkerFallbackEntries(existing: ProvenanceEntry[]): Promise<
   return out;
 }
 
-function inferLicenseFromCuratedString(raw: string): string {
+export function inferLicenseFromCuratedString(raw: string): string {
   // Curated license strings in fetch-assets.ts are free-text; map to
   // the closest allowlist entry. Anything we can't map fails closed
   // through validate().
@@ -2735,11 +2797,10 @@ function inferLicenseFromCuratedString(raw: string): string {
   if (s.includes('pd-trivial') || s.includes('trivial')) return 'PD-trivial';
   if (s.includes('us government') || s.includes('u.s. government') || s.includes('nasa'))
     return 'PD-NASA';
-  if (s.includes('government of india') || s.includes('government of the india')) return 'PD-self';
-  if (s.includes('soviet') || s.includes('roscosmos') || s.includes('russian')) return 'PD-Russia';
+  if (s.includes('government open data license') || s.includes('godl')) return 'GODL-India';
   if (s.includes('public domain')) return 'PD-Old';
-  if (s.includes('permissive')) return 'PD-self';
-  return 'PD-Old';
+  // No licence can be read from the string: an agency name is not a licence.
+  return UNVERIFIED_LICENSE;
 }
 
 export function inferAgencyFromCuratedString(raw: string, fallback: string): string {

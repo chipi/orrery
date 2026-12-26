@@ -102,4 +102,5 @@ One list for every slot that lost, or will lose, its picture over rights. Each c
 |---|---|---|---|
 | `fleet-galleries/mars6` (old 03) | A HiRISE Mars pit (off-subject) | No licence on Commons | Dropped 2026-12-26; look for a Mars 6 image |
 | `missions/vostok-2` (old 05) | Titov, Khrushchev, Gagarin, 1961 | Deleted from Commons | Dropped 2026-12-26; look for a free 1961 Titov photo |
-| `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Dropped 2026-12-26; look for a licensable source (Chang'e 3 PCAM frames from China's lunar data release system, terms not yet read) |
+| `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Dropped 2026-12-26; look for a licensable source. China's lunar data release system (moon.bao.ac.cn) needs registration and its terms could not be read (2026-12-26) |
+| `missions/change3/01` (mission hero) | Yutu rover on the surface | Commons says CC BY 4.0, taken from an open-access NSR paper (doi 10.1093/nsr/nwx141); the paper credits this photo to the Science and Application Center for Moon and Deepspace Exploration, so the paper's licence may not cover it | To verify |

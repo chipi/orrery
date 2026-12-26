@@ -12,10 +12,20 @@
  * plane, km) and each act's summary into static/data/fly-arrivals.json (`spirals`).
  * Raw Horizons replies: scripts/data/horizons/raw/arrival/<id>.txt.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { GM_KM3_S2 } from '../../src/lib/physics/transfer/planet-constants';
 import { tcross as cross, tdot as dot, tunit as norm } from '../../src/lib/physics/util/vec3';
 import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
+
+/** The file's text, or null when it does not exist (read once: no check-then-read race). */
+function readIfExists(path: string): string | null {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw e;
+  }
+}
 
 const RAW = 'scripts/data/horizons/raw/arrival';
 const OUT_DIR = 'static/data/fly-arrival-paths';
@@ -77,7 +87,8 @@ const spirals: Record<string, unknown[]> = {};
 for (const s of SPIRALS) {
   const file = `${RAW}/${s.id}.txt`;
   let text: string;
-  if (!refresh && existsSync(file)) text = readFileSync(file, 'utf8');
+  const cached = refresh ? null : readIfExists(file);
+  if (cached !== null) text = cached;
   else {
     text = await horizons({
       CENTER: `'${s.center}'`,

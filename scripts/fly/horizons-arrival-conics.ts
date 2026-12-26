@@ -14,7 +14,7 @@
  * would need 1.32 km/s, the plan burns 0.76). Galileo passed Io about four hours before perijove,
  * six and a half before JOI began: ASSISTS below.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   GM_KM3_S2,
   sphereOfInfluenceKm,
@@ -22,6 +22,16 @@ import {
 } from '../../src/lib/physics/transfer/planet-constants';
 import { fitArrivalConics, hyperbolaAfter, parseElements } from './arrival-conics.lib';
 import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
+
+/** The file's text, or null when it does not exist (read once: no check-then-read race). */
+function readIfExists(path: string): string | null {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw e;
+  }
+}
 
 const OUT = 'static/data/fly-arrivals.json';
 const RAW = 'scripts/data/horizons/raw/arrival';
@@ -82,7 +92,8 @@ const arrivals: Record<string, unknown> = {};
 for (const a of ARRIVALS) {
   const file = `${RAW}/${a.id}.txt`;
   let text: string;
-  if (!refresh && existsSync(file)) text = readFileSync(file, 'utf8');
+  const cached = refresh ? null : readIfExists(file);
+  if (cached !== null) text = cached;
   else {
     text = await horizons({
       COMMAND: `'${a.target}'`,
@@ -136,6 +147,8 @@ for (const a of ARRIVALS) {
   );
 }
 
+const kept = readIfExists(OUT);
+const spiralsKept = kept === null ? {} : { spirals: JSON.parse(kept).spirals };
 writeFileSync(
   OUT,
   JSON.stringify(
@@ -144,7 +157,7 @@ writeFileSync(
       source: 'JPL Horizons (https://ssd.jpl.nasa.gov/horizons/), fetched 2026-12-22',
       arrivals,
       // Dawn's spirals (scripts/fly/horizons-arrival-spirals.ts) live in the same file: kept.
-      ...(existsSync(OUT) ? { spirals: JSON.parse(readFileSync(OUT, 'utf8')).spirals } : {}),
+      ...spiralsKept,
     },
     null,
     1,

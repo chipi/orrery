@@ -31392,27 +31392,6 @@
       "spacecraft_id": "kaguya"
     },
     {
-      "id": "d2a870b57c5f9570",
-      "path": "/images/hotspots/moon/change3/tier3-pan.jpg",
-      "source_type": "direct-other",
-      "title": "Chang'e 3 first colour panorama, Mare Imbrium / Bay of Rainbows. Yutu rover tracks cross the foreground; lander solar panels visible at edges. Captured Dec 15 2013, PCAM stereo pair stitched by Marco Di Lorenzo. CNSA / Chang’e 3 mission team.",
-      "author": "CNSA / Chinanews / Ken Kremer / Marco Di Lorenzo · Chang'e 3 lander PCAM",
-      "agency": "CNSA",
-      "source_url": "https://cdn.mos.cms.futurecdn.net/2UmRx9rkjZfauYdoQi8aAT.jpg",
-      "image_url": "https://cdn.mos.cms.futurecdn.net/2UmRx9rkjZfauYdoQi8aAT.jpg",
-      "license_short": "CNSA-EDU",
-      "license_url": "https://www.cnsa.gov.cn/english/",
-      "license_rationale": "China National Space Administration publishes Tianwen-1 / Zhurong imagery without a formal Creative Commons license; embedded here under educational fair-use with full attribution per CNSA release page (cnsa.gov.cn). See license-allowlist.ts CNSA-EDU entry for the full rationale.",
-      "modifications": [
-        "padded-to-4096x2048-equirectangular",
-        "reencoded-jpeg-q88"
-      ],
-      "revid": null,
-      "pageid": null,
-      "nasa_id": null,
-      "fetched_at": "2026-11-06T08:56:12.902Z"
-    },
-    {
       "id": "d222b65005d4f9f0",
       "path": "/images/hotspots/moon/change3/traverse/start.webp",
       "source_type": "direct-agency",
@@ -31711,9 +31690,9 @@
       "agency": "CNSA",
       "source_url": "https://planetary.s3.amazonaws.com/web/assets/pictures/lunar-surface-pano-from-change-5.jpg",
       "image_url": "https://planetary.s3.amazonaws.com/web/assets/pictures/lunar-surface-pano-from-change-5.jpg",
-      "license_short": "CNSA-EDU",
-      "license_url": "https://www.cnsa.gov.cn/english/",
-      "license_rationale": "China National Space Administration publishes Tianwen-1 / Zhurong imagery without a formal Creative Commons license; embedded here under educational fair-use with full attribution per CNSA release page (cnsa.gov.cn). See license-allowlist.ts CNSA-EDU entry for the full rationale.",
+      "license_short": "fair-use-agency",
+      "license_url": "https://www.copyright.gov/title17/92chap1.html#107",
+      "license_rationale": "Surface panorama from a CNSA lander camera, shown under fair use (17 U.S.C. §107): non-commercial, educational, factual mission imagery that CNSA publishes without any licence and does not sell. CNSA offers no licence for reuse; copying from its site needs written permission. Shown on Orrery only and not offered for reuse (owner decision, rights pass 2026-12-26). A rightsholder who objects can open an issue on the repository and the image is removed.",
       "modifications": [
         "padded-to-4096x2048-equirectangular",
         "reencoded-jpeg-q88"
@@ -31778,9 +31757,9 @@
       "agency": "CNSA",
       "source_url": "https://news.cgtn.com/news/2024-06-04/China-s-Chang-e-6-sends-back-images-from-the-far-side-of-the-moon-1u9v8l9xdUk/img/52549cd8b951460bb6fe186a2495c8fb/52549cd8b951460bb6fe186a2495c8fb.jpeg",
       "image_url": "https://news.cgtn.com/news/2024-06-04/China-s-Chang-e-6-sends-back-images-from-the-far-side-of-the-moon-1u9v8l9xdUk/img/52549cd8b951460bb6fe186a2495c8fb/52549cd8b951460bb6fe186a2495c8fb.jpeg",
-      "license_short": "CNSA-EDU",
-      "license_url": "https://www.cnsa.gov.cn/english/",
-      "license_rationale": "China National Space Administration publishes Tianwen-1 / Zhurong imagery without a formal Creative Commons license; embedded here under educational fair-use with full attribution per CNSA release page (cnsa.gov.cn). See license-allowlist.ts CNSA-EDU entry for the full rationale.",
+      "license_short": "fair-use-agency",
+      "license_url": "https://www.copyright.gov/title17/92chap1.html#107",
+      "license_rationale": "Surface panorama from a CNSA lander camera, shown under fair use (17 U.S.C. §107): non-commercial, educational, factual mission imagery that CNSA publishes without any licence and does not sell. CNSA offers no licence for reuse; copying from its site needs written permission. Shown on Orrery only and not offered for reuse (owner decision, rights pass 2026-12-26). A rightsholder who objects can open an issue on the repository and the image is removed.",
       "modifications": [
         "padded-to-4096x2048-equirectangular",
         "reencoded-jpeg-q88"

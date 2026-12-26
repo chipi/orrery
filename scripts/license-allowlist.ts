@@ -325,6 +325,16 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     share_alike: false,
   },
   {
+    // CNSA lander panoramas (Chang'e 5, 6): no licence exists; fair use, owner decision 2026-12-26.
+    short: 'fair-use-agency',
+    display: 'Agency image without a licence (fair use)',
+    url: 'https://www.copyright.gov/title17/92chap1.html#107',
+    rationale:
+      'Surface panorama from a CNSA lander camera, shown under fair use (17 U.S.C. §107): non-commercial, educational, factual mission imagery that CNSA publishes without any licence and does not sell. CNSA offers no licence for reuse; copying from its site needs written permission. Shown on Orrery only and not offered for reuse (owner decision, rights pass 2026-12-26). A rightsholder who objects can open an issue on the repository and the image is removed.',
+    requires_attribution: true,
+    share_alike: false,
+  },
+  {
     short: 'fair-use-cover',
     display: 'Cover / poster thumbnail (nominative fair use)',
     url: 'https://www.copyright.gov/title17/92chap1.html#107',

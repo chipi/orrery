@@ -22866,20 +22866,6 @@
       "scored_at": "2026-06-23T20:30:59.624Z",
       "scoring_cost_usd": 0.007449000000000001
     },
-    "/images/hotspots/moon/change3/tier3-pan.jpg": {
-      "score": 6,
-      "subject": "360-degree color panorama mosaic from China's Chang'e-3 lunar lander showing the lander hardware, Yutu rover, and surrounding Mare Imbrium terrain on the Moon's surface.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.52
-      },
-      "variants": {},
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-06-23T20:31:04.753Z",
-      "scoring_cost_usd": 0.008475
-    },
     "/images/hotspots/moon/change4/tier2-lroc.jpg": {
       "score": 6,
       "subject": "Lunar Reconnaissance Orbiter Camera (LROC) overhead view of the lunar surface with arrows pointing to a small spacecraft or lander on the Moon, with a 50-meter scale bar.",

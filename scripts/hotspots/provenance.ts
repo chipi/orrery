@@ -545,6 +545,7 @@ const PANORAMA_AGENCY: Record<PanoramaLicense, { agency: string; fromAllowlist: 
   'PD-NASA': { agency: 'NASA', fromAllowlist: false },
   'CC-BY-4.0': { agency: 'CNSA', fromAllowlist: false },
   'CNSA-EDU': { agency: 'CNSA', fromAllowlist: false },
+  'fair-use-agency': { agency: 'CNSA', fromAllowlist: true },
   'ISRO-EDU': { agency: 'ISRO', fromAllowlist: true },
   'GODL-India': { agency: 'ISRO', fromAllowlist: true },
   'JAXA-OPEN': { agency: 'JAXA', fromAllowlist: true },
@@ -555,6 +556,7 @@ const PANORAMA_AGENCY: Record<PanoramaLicense, { agency: string; fromAllowlist: 
 type PanoramaLicense =
   | 'PD-NASA'
   | 'CNSA-EDU'
+  | 'fair-use-agency'
   | 'CC-BY-4.0'
   | 'ISRO-EDU'
   | 'GODL-India'

@@ -32417,7 +32417,7 @@
       "path": "/images/hotspots/moon/slim/tier3-pan.jpg",
       "source_type": "direct-other",
       "title": "SLIM lander photographed by Sora-Q (LEV-2) micro-hopper after touchdown — Shioli crater. SLIM came down on its nose (engine fault during the final descent) but survived to operate for three days. Captured Jan 25 2024 by the 8 cm Sora-Q transformable hopper (TOMY / Sony / Doshisha co-development). No surface panorama system on SLIM; the Sora-Q stereo MBC frame is the canonical surface view. JAXA.",
-      "author": "JAXA / TOMY / Sony Group / Doshisha University · Sora-Q (LEV-2) MBC",
+      "author": "Courtesy of JAXA/TOMY/Sony Group Corporation/Doshisha University · Sora-Q (LEV-2)",
       "agency": "JAXA",
       "source_url": "https://global.jaxa.jp/press/2024/01/images/20240125-4_e_01.jpg",
       "image_url": "https://global.jaxa.jp/press/2024/01/images/20240125-4_e_01.jpg",
@@ -49745,7 +49745,7 @@
       "path": "/images/missions/mmx/02.1x1.jpg",
       "source_type": "direct-agency",
       "title": "MMX spacecraft, front view (MMX mission website) (computer render)",
-      "author": "JAXA",
+      "author": "Courtesy of JAXA",
       "agency": "JAXA",
       "source_url": "https://www.mmx.jaxa.jp/en/",
       "image_url": "https://www.mmx.jaxa.jp/images/top/craft_front.webp",
@@ -49755,7 +49755,8 @@
       "modifications": [
         "downloaded-via-special-filepath",
         "reencoded-jpeg",
-        "identified-by-image-match"
+        "identified-by-image-match",
+        "square-padded-not-cropped"
       ],
       "revid": null,
       "pageid": null,
@@ -49767,7 +49768,7 @@
       "path": "/images/missions/mmx/02.webp",
       "source_type": "direct-agency",
       "title": "MMX spacecraft, front view (MMX mission website) (computer render)",
-      "author": "JAXA",
+      "author": "Courtesy of JAXA",
       "agency": "JAXA",
       "source_url": "https://www.mmx.jaxa.jp/en/",
       "image_url": "https://www.mmx.jaxa.jp/images/top/craft_front.webp",
@@ -49777,7 +49778,8 @@
       "modifications": [
         "downloaded-via-special-filepath",
         "reencoded-jpeg",
-        "identified-by-image-match"
+        "identified-by-image-match",
+        "resized-only-no-crop"
       ],
       "revid": null,
       "pageid": null,

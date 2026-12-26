@@ -339,7 +339,8 @@ const PANORAMAS: MoonPanoramaConfig[] = [
     siteId: 'slim',
     sourceUrl: 'https://global.jaxa.jp/press/2024/01/images/20240125-4_e_01.jpg',
     sourceLabel: 'SLIM imaged by Sora-Q LEV-2 (JAXA, Jan 2024)',
-    attribution: 'JAXA / TOMY / Sony Group / Doshisha University · Sora-Q (LEV-2) MBC',
+    attribution:
+      'Courtesy of JAXA/TOMY/Sony Group Corporation/Doshisha University · Sora-Q (LEV-2)',
     license: 'JAXA-OPEN',
     // 640×480 ≈ 1.33:1. Single frame from Sora-Q hopper showing SLIM
     // lander on its nose at Shioli crater. Sora-Q is an 8 cm hopper,

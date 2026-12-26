@@ -302,7 +302,7 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     display: 'JAXA website material (JAXA site policy)',
     url: 'https://global.jaxa.jp/policy.html',
     rationale:
-      'JAXA website material may be used without permission for press, scientific research, educational and private use, credited "Courtesy of JAXA"; it may not be modified (trimming, cropping, recolouring included) and commercial use needs JAXA\'s permission (JAXA site policy, read 2026-12-26). Images under this label are to be replaced (rights pass P6).',
+      'JAXA website material may be used without permission for press, scientific research, educational and private use, credited "Courtesy of JAXA" (naming any co-owner). It may not be modified: trimming, cropping, recolouring and flipping are named. Orrery ships these images only resized or padded, never cropped or recoloured (its square thumbnails are padded, see PAD_SQUARE_SLOTS in scripts/vision/crop-variants.ts), and is non-commercial; commercial use needs JAXA\'s permission (JAXA site policy, read 2026-12-26).',
     requires_attribution: true,
     share_alike: false,
   },

@@ -45,6 +45,17 @@ export type VariantRatio = (typeof VARIANT_RATIOS)[number]['id'];
 // deploy + the mobile CDN. `withoutEnlargement` never upscales a small source.
 const MAX_VARIANT_PX = 512;
 
+// Slots whose licence forbids cropping get a padded square instead of a crop. JAXA's site
+// policy says "No modification is allowed", naming trimming and cropping (rights pass,
+// 2026-12-26). Keyed by the served path without extension, as `outputBase` ends.
+export const PAD_SQUARE_SLOTS: ReadonlySet<string> = new Set(['images/missions/mmx/02']);
+
+function padsSquare(outputBase: string): boolean {
+  const norm = outputBase.replace(/\\/g, '/');
+  for (const slot of PAD_SQUARE_SLOTS) if (norm.endsWith(slot)) return true;
+  return false;
+}
+
 const SHARP_MAJOR_VERSION = sharp.versions.vips.split('.')[0] ?? '8';
 const CACHE_ROOT = '.image-cache';
 const VARIANT_CACHE_DIR = path.join(CACHE_ROOT, 'variants');
@@ -99,6 +110,7 @@ export async function generateVariants(input: VariantInput): Promise<VariantResu
       outputPath: `${input.outputBase}.${ratio.id}.jpg`,
       jpegQuality: quality,
       forceRefresh: input.forceRefresh ?? false,
+      pad: padsSquare(input.outputBase),
     });
     results.push(result);
   }
@@ -114,11 +126,12 @@ async function generateOneVariant(input: {
   outputPath: string;
   jpegQuality: number;
   forceRefresh: boolean;
+  pad: boolean;
 }): Promise<VariantResult> {
   const cacheKey = computeVariantCacheKey({
     sourceBytes: input.sourceBytes,
     focalPoint: input.focalPoint,
-    ratioId: input.ratio.id,
+    ratioId: input.pad ? `${input.ratio.id}-pad` : input.ratio.id,
     quality: input.jpegQuality,
   });
   const cachePath = path.join(VARIANT_CACHE_DIR, `${cacheKey.slice(0, 16)}.${input.ratio.id}.jpg`);
@@ -133,7 +146,16 @@ async function generateOneVariant(input: {
       if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
     }
   }
-  if (!cached) {
+  if (!cached && input.pad) {
+    const side = Math.min(MAX_VARIANT_PX, Math.max(input.sourceWidth, input.sourceHeight));
+    const outputBytes = await sharp(input.sourceBytes)
+      .resize({ width: side, height: side, fit: 'contain', background: '#000000' })
+      .flatten({ background: '#000000' })
+      .jpeg({ quality: input.jpegQuality, mozjpeg: true })
+      .toBuffer();
+    await fs.writeFile(cachePath, outputBytes);
+    await fs.writeFile(input.outputPath, outputBytes);
+  } else if (!cached) {
     const window = computeCropWindow({
       sourceWidth: input.sourceWidth,
       sourceHeight: input.sourceHeight,

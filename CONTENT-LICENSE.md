@@ -59,6 +59,11 @@ keeps the licence it came with.
   and on the [credits page](https://www.orrerylearn.com/credits). Images
   under a ShareAlike licence, and Orrery's crops and resized versions of
   them, stay under that licence, not under CC BY 4.0.
+- **Non-commercial images.** Orrery is a non-commercial project. Some
+  images are licensed for non-commercial use only (CC BY-NC-SA 4.0: the
+  Sentinel-2 cloudless views of launch sites and the Digitized Sky Survey
+  star fields). Anyone who reuses this repository commercially, under the
+  MIT licence for the code, must replace them.
 - **Audio and 3D models.** Each follows the terms recorded for it in its
   provenance record and on the credits page.
 - **Quoted text and data.** Quoted passages and data sets keep the terms

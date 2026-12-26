@@ -250,6 +250,19 @@ export const groundTrackShift: FormulaDef<{
         if (observer.passTMin === undefined) observer.passTMin = track[i].tMin;
         observer.maxElevDeg = Math.max(observer.maxElevDeg ?? -90, e);
       }
+      // The real ISS: the pass's peak from the kernel's pass predictor, the one the iss-pass card
+      // reports. The track's minute steps miss a high pass's top (a 71.8 deg pass read 68.2:
+      // near the zenith the elevation moves ~10 deg a minute).
+      if (tle && startMs !== null && observer.passTMin !== undefined) {
+        const pass = nextPassForTle(
+          tle,
+          new Date(startMs + (observer.passTMin - 2) * 60_000),
+          lat0,
+          lon0,
+          { hoursAhead: 1, minMaxAltDeg: PASS_MIN_ELEV_DEG },
+        );
+        if (pass) observer.maxElevDeg = pass.maxAltitudeDeg;
+      }
     }
     const epochAgeDays =
       tle && startMs !== null ? Math.abs(julianDay(new Date(startMs)) - tle.epochJd) : undefined;

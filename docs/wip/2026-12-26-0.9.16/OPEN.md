@@ -1,0 +1,87 @@
+# 0.9.16: what is open (2026-12-26)
+
+0.9.15 shipped on 2026-12-26: squash-merged as #683 (`ffb83a44eaf`, admin merge on the operator's
+go), deployed (run 51974285898), `validate-prod` 77 passed / 0 failed with footer v0.9.15, tag
+`v0.9.15` on `ffb83a44eaf`, GitHub Release "Latest", IndexNow 17,388 URLs sent (both batches 200).
+Its list, with the evidence behind each item: [0.9.15 OPEN.md](../2026-12-17-0.9.15/OPEN.md);
+its decisions: ADR-108 to ADR-112.
+
+## Start here (handoff from the 0.9.15 session)
+
+This worktree is fresh: run `npm ci` first (no node_modules yet). Branch `tech-debt/0.9.16`
+from `ffb83a44eaf`. One PR for the batch, at the end.
+
+**Delete, approved by the operator 2026-12-26** (exact targets; check nothing uses them first):
+the worktree `/work/orrery/worktrees/0.9.15` (`git -C /work/orrery/worktrees/0.9.16 worktree
+remove /work/orrery/worktrees/0.9.15`) and the local branch `tech-debt/0.9.15`. Its tree equals
+main's (the 191 commits it lists are the pre-squash history of #683), so nothing is lost. The
+remote branch `origin/tech-debt/0.9.15` was deleted by the 0.9.15 session.
+
+The operator's order (2026-12-26): **1. PEG's erratic loft, 2. prod containers without swap,
+3. the flaky e2e tests, 4. the small leftover.** Each is below with what is known.
+
+## 1. The Lab's ascent-guidance card: PEG's lowest pitch flips (first)
+
+The card (`src/lib/physics/registry/ascent.ts`, `ascentGuidance`, input `upperThrustKN` 150-320,
+default **210**, was 220) flies `integrateAscent` on `buildGenericProfile('peg-demo')` with
+`loftBoost: true` and reports `minPitchDeg`: the minimum commanded pitch over every state above
+the handover altitude (`GUIDANCE.handoverAltM`). PEG is `src/lib/physics/systems/peg.ts`
+(`pegSolve`, linear-tangent `sin γ = A + B·t`, clamp `PEG.maxSinPitch: 0.5` = −30°, major cycle
+1 s, freeze A,B below tgo 8 s); the guidance is `src/lib/physics/systems/ascent-guidance.ts`.
+
+Measured, 200 km target, `minPitchDeg` per thrust (kN), the old single-exponential air (at
+`ef2ac16b17f`) and the US 1976 air (now):
+
+```
+kN    150   160   170   180   190   200   210   220   230   240   250   260   270   280   290   300   310   320
+old  -30.0 -30.0 -30.0 -12.4 -30.0 -30.0 -30.0 -12.4 -30.0 -30.0 -12.5 -12.4 -30.0 -12.6 -13.5 -14.7 -30.0 -17.7
+new  -30.0 -12.4 -30.0 -30.0 -30.0 -12.3 -12.4 -30.0 -30.0 -30.0 -12.4 -30.0 -12.3 -30.0 -30.0 -15.0 -16.5 -18.2
+```
+
+Not monotonic either way: the card's lesson ("lower the upper-stage thrust and watch it loft
+harder") does not hold. 150 km and 200 km give identical rows (the target altitude barely acts:
+worth checking why). The first look had begun when the operator moved it here: since `minPitchDeg`
+is a minimum over all closed-loop states, one clamped step (a cold PEG solve, a re-solve near
+`freezeTgoS`, a transient after the handover) sets it. Next: dump the commanded pitch per step for
+a clamped case (e.g. 220 kN) against a calm one (210 kN) and see where the −30° comes from; then
+decide (operator) between fixing PEG, reporting the loft differently, or changing the lesson.
+e2e pin: `tests/e2e/lab-figures.spec.ts` "the guidance figure" expects
+`Open→closed handoff T+2:22. Deepest lofted pitch -12.4°` at the default.
+
+## 2. Prod containers without swap
+
+Homelab's audit (2026-12-26): in `compose/docker-compose.prod.yml` no service sets
+`memswap_limit`, so each may swap as much again as its memory limit. cAdvisor on svc-1 at about
+11:55Z: orrery-lab-api 384M limit, 23M swap in use; orrery-mcp 384M, 33M; orrery-web 192M, 6M.
+Infra sets `memswap_limit = mem_limit` on its own services. A change to the prod compose is a
+deploy-pipeline change: the operator's go for the change itself, then a deploy (its own go).
+
+## 3. Flaky e2e tests (all passed on retry; none in code 0.9.15 changed)
+
+- `tests/e2e/universe-panels.spec.ts:168` "black holes (MW3, Q1) › the hero opens the lightbox":
+  first-try failures on mobile and landscape in the 0.9.15 release e2e (click, no `.lightbox`
+  within 5 s). Repeats on landscape: branch 3/10 once, then 20/20 alone; main 10/10 and 20/20.
+- `tests/e2e/select-focus.spec.ts:515` "/explore mission links and iconic rows › a mission in a
+  body panel opens in place, newest first; the body stays selected": FLAKY after 2 attempts on
+  docker-e2e desktop 7-of-8 on #683's head `f34438257d2`.
+- `tests/e2e/fly-launch.spec.ts:105` "a phone scrubbed back into the launch with a panel open
+  keeps the compact frame": FLAKY on docker-e2e mobile 6-of-6 on main `ffb83a44eaf`; already in
+  the 0.9.15 OPEN.md Watch list (the MISSION tap hit Apollo 11's descent scene; 10/10 locally).
+- Also watch: CI-runner timeouts near the 5 s default under `test:coverage` (0.9.15 hit
+  `i18n-parity` and `moon-transfer` "Galilean gradient"; the first was fixed by computing once per
+  file, the second passed on a rerun). Raising a test's timeout is a gate change: the operator's
+  go first (an attempt after the gate's verdict was refused).
+
+## 4. Small leftover
+
+`static/data/fly-arrivals.json`'s `_doc` sentence is stale: `scripts/fly/horizons-arrival-conics.ts`
+changed it in `d3c06dfe36a` and the data was never regenerated. `npx tsx
+scripts/fly/horizons-arrival-conics.ts` (from the committed raw cache, no network) rewrites it;
+every number came out identical on 2026-12-26, only `_doc` differs.
+
+## Carried from 0.9.15 (see its OPEN.md for detail)
+
+The science review's unsourced values (the Apollo CM's 17.7 m² drag area, Galileo's −8.6°, the
+2.1336 km/s powered descent); the three launch sites' primary-source leads; ADR-112's not-done
+items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatorial radii,
+`scripts/` not audited); the route budgets' headroom (/plan 75.8 of 77 KB, mobile 91.8 of 92 MB).

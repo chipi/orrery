@@ -329,6 +329,10 @@ const CRUISE_SPRITE_SCALE = 2.5;
 const HERO_SHOWCASE_YAW = 0.6;
 const HERO_SHOWCASE_PITCH = 0.35;
 const HERO_BUILDER_YAW = 0.75;
+// Scratch for the craft glyph's on-screen radius (the phase markers' clearance), reused per frame.
+const craftBox = new THREE.Box3();
+const craftSphere = new THREE.Sphere();
+const craftEdge = new THREE.Vector3();
 /** The sprite glyph is mostly transparent margin: it needs a larger share than a model. */
 const HERO_SPRITE_FRAME_FRAC = 0.3;
 /** The Sun's drawn angular radius (rad) in the look-back past the last encounter. */
@@ -2546,16 +2550,27 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
             flyCam.cruiseShot !== null));
       // In the Earth–Moon view a marker never sits over the craft, and none show in the crew's
       // own view (Earthrise).
-      let craftPx: { x: number; y: number } | null = null;
+      let craftPx: { x: number; y: number; halfPx: number } | null = null;
       if (bridge.viewMode === 'cislunar' && bridge.container) {
         const craft = cislunarScene.getObjectByName('cislunar-craft');
         if (craft?.visible) {
+          const w = bridge.container.clientWidth;
+          const h = bridge.container.clientHeight;
           const v = craft.position.clone().project(cislunarCamera);
-          if (v.z < 1)
+          if (v.z < 1) {
+            // the glyph's radius on screen: its bounding sphere's edge, projected beside it
+            craftBox.setFromObject(craft).getBoundingSphere(craftSphere);
+            craftEdge
+              .setFromMatrixColumn(cislunarCamera.matrixWorld, 0)
+              .multiplyScalar(craftSphere.radius)
+              .add(craft.position)
+              .project(cislunarCamera);
             craftPx = {
-              x: ((v.x + 1) / 2) * bridge.container.clientWidth,
-              y: ((1 - v.y) / 2) * bridge.container.clientHeight,
+              x: ((v.x + 1) / 2) * w,
+              y: ((1 - v.y) / 2) * h,
+              halfPx: Math.abs(craftEdge.x - v.x) * (w / 2),
             };
+          }
         }
       }
       if (pmScreens && !closeFrame && !flyCam.crewViewActive)

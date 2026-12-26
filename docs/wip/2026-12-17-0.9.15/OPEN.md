@@ -200,6 +200,10 @@ Fixed in `e703c0487dc` and `92241a1f582`; not fixed, each needs a source:
   24/24 passed on desktop-chromium and mobile-chromium. Not reproduced; the stale preview servers
   on 4173 that day (404s on new hashed files) are a candidate, not shown.
 - explore-readability hover flake: cause unknown (0.9.14 OPEN.md, item 12).
+- universe-panels "black holes: the hero opens the lightbox" (release e2e, 2026-12-26): failed
+  first try on mobile and landscape (passed on retry). Repeats: the branch 3 of 10 on landscape once,
+  then 20 of 20 alone; main 10 of 10 and 20 of 20. Read as a load-dependent flake, not a branch
+  regression (no /explore change in 0.9.15); cause not found.
 - `fly-launch.spec.ts:105` (a phone scrubbed back into the launch, mobile 6-of-6 on
   `e0ec101692d`, passed on retry): the MISSION tap hit Apollo 11's descent scene, open over the
   tab bar (`descent-scene`, class `external`) for the whole 90 s. How the landing act opened after

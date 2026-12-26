@@ -91,3 +91,17 @@ Evidence gathered on 2026-12-26 after the table above. Nothing has been applied 
 - Decided: P8, keep the covers. P7, Orrery is non-commercial: keep the 149 CC BY-NC-SA rows.
 - P2a follow-up (owner, 2026-12-26): buran-ok-gli/01 and buran/03 kept as GFDL-1.2, with the full licence text at static/licenses/GFDL-1.2.txt and the real photographers credited; mars6/03 and vostok-2/05 dropped (galleries now 3 and 4).
 - Open: the 2 JAXA-OPEN images (SLIM Sora-Q, mmx/02); P2 Commons check of the other ~1,900 rows; P3; P5.
+
+### Images that need a free alternative
+
+One list for every slot that lost, or will lose, its picture over rights. Each candidate needs the owner's approval before it ships.
+
+| Slot | What it showed | Why it left | Status |
+|---|---|---|---|
+| `fleet-galleries/mars6` (old 03) | A HiRISE Mars pit (off-subject) | No licence on Commons | Dropped 2026-12-26; look for a Mars 6 image |
+| `missions/vostok-2` (old 05) | Titov, Khrushchev, Gagarin, 1961 | Deleted from Commons | Dropped 2026-12-26; look for a free 1961 Titov photo |
+| `hotspots/moon/slim/tier3-pan` | SLIM on its nose, seen by Sora-Q | JAXA site policy: no modification | Pending owner decision |
+| `missions/mmx/02` | MMX spacecraft render | JAXA site policy: no modification | Pending owner decision |
+| `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Pending owner decision (P3) |
+| `hotspots/moon/change5/tier3-pan` | Chang'e 5 surface panorama | No licence (CNSA: copying needs written permission) | Pending owner decision (P3) |
+| `hotspots/moon/change6/tier3-pan` | Chang'e 6 surface panorama | No licence (CNSA: copying needs written permission) | Pending owner decision (P3) |

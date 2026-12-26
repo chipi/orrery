@@ -4,10 +4,13 @@
   ARRIVAL date up, the launch energy C3 (km²/s²) as a single-hue field with labelled contours,
   arrival v∞ (km/s) as dashed contours, flight-time diagonals, and the transfer angle's 180°
   line between Type I and Type II. The lowest-C3 transfer is ringed; in the 2020 Mars window the
-  flown Mars 2020 launch is a hollow diamond. Pointing at the plot reads out any transfer.
+  flown Mars 2020 launch is a hollow diamond, and NASA Glenn's published optima for the window are
+  filled diamonds (RFC-043). Pointing at the plot reads out any transfer or reference; a link opens
+  the window in /plan.
   Geometry (resampling, contours, month ticks): porkchop-scene.ts.
 -->
 <script lang="ts">
+  import { setFamilyParams } from '$lib/physics/transfer/loops';
   import { untrack } from 'svelte';
   import type { FigureSpec } from '$lib/physics/spec';
   import { getLocale } from '$lib/paraglide/runtime';
@@ -17,6 +20,7 @@
   import { arrivalLattice, contourSegments, monthTicks, type Lattice } from './porkchop-scene';
   import { REFERENCE_CASES, REF_SOURCES } from '$lib/physics/reference-cases';
   import FigureFrame from './FigureFrame.svelte';
+  import { localHref } from '$lib/locale';
 
   type Porkchop = Extract<FigureSpec, { kind: 'porkchop' }>;
   type Props = {
@@ -89,8 +93,61 @@
         : '') +
       (figure.refPoint || figure.window
         ? ` · ${t('lab.fig.reference', { source: REF_SOURCES[REFERENCE_CASES.mars2020.values.launchC3.source].title })}`
+        : '') +
+      (figure.references?.length
+        ? ` · ${t('lab.fig.reference', { source: REF_SOURCES[figure.references[0].source].title })}`
         : ''),
   );
+  // Whose numbers the published markers are (names are never translated).
+  const REF_NAME: Record<string, string> = { R36: 'NASA Glenn', R43: 'JPL' };
+  const refs = $derived(figure.references ?? []);
+  const refName = (r: (typeof refs)[number]): string =>
+    `${REF_NAME[r.source] ?? r.source} · ${r.window}${r.transferType ? ` Type ${r.transferType}` : ''}`;
+  const fixed = (v: number, n: number): string =>
+    new Intl.NumberFormat(locale, { minimumFractionDigits: n, maximumFractionDigits: n }).format(v);
+  const signed = (pct: number): string => `${pct < -0.005 ? '−' : '+'}${fixed(Math.abs(pct), 2)} %`;
+  /** A reference's headline comparison: its C3 (the handbook), else launch v∞ (JPL's tool). */
+  const headline = (r: (typeof refs)[number]) =>
+    r.compared.find((c) => c.quantity === 'c3') ??
+    r.compared.find((c) => c.quantity === 'vinf-dep');
+  /** The hover and text-equivalent line for a reference. */
+  const refLine = (r: (typeof refs)[number]): string | null => {
+    const c = headline(r);
+    if (!c) return null;
+    const p = {
+      name: refName(r),
+      value: fixed(c.theirs, 3),
+      ours: fixed(c.ours, 3),
+      delta: signed(c.deltaPct),
+    };
+    return c.quantity === 'c3' ? t('lab.fig.ref-at', p) : t('lab.fig.ref-at-vinf', p);
+  };
+  const refCheck = $derived.by(() => {
+    const all = refs.flatMap((r) => r.compared);
+    if (all.length === 0) return null;
+    const worst = Math.max(...all.map((c) => Math.abs(c.deltaPct)));
+    return {
+      label: t('lab.fig.ref-check', { source: REF_NAME[refs[0].source] ?? refs[0].source }),
+      value: t('lab.fig.ref-check-value', {
+        count: refs.length,
+        pct: fixed(Math.max(0.01, Math.ceil(worst * 100) / 100), 2),
+      }),
+    };
+  });
+  const familyQuery = $derived.by(() => {
+    const p = new URLSearchParams();
+    setFamilyParams(p, { loops: figure.loops ?? 0, branch: figure.branch ?? 'lower' });
+    return p.size ? `&${p}` : '';
+  });
+  // /plan covers 2026–2029 departures for these destinations: open the lowest-C3 transfer there.
+  const planHref = $derived(
+    figure.destination && best.dep >= 0 && best.dep <= 1460
+      ? localHref(
+          `/plan?${figure.destination === 'mars' ? '' : `dest=${figure.destination}&`}view=c3&dep=${Math.round(best.dep)}&tof=${Math.round(best.tof)}${familyQuery}`,
+        )
+      : null,
+  );
+
   const assumptionsText = $derived(
     figure.assumptions.length > 0 ? figure.assumptions.map((k) => t(k)).join(' · ') : '',
   );
@@ -111,6 +168,7 @@
                 },
               ]
             : []),
+          ...(refCheck ? [{ label: refCheck.label, value: refCheck.value }] : []),
           ...(best.vinf !== undefined && Number.isFinite(best.vinf)
             ? [
                 {
@@ -137,6 +195,7 @@
                 )}, C3 ${q(figure.refPoint.c3)}`,
               ]
             : []),
+          ...refs.flatMap((r) => refLine(r) ?? []),
         ].join('. '),
   );
 
@@ -257,8 +316,17 @@
     }
     // Type I / Type II: the 180° transfer-angle line.
     let typeSegs: [number, number, number, number][] = [];
-    if (angle) {
-      typeSegs = contourSegments(angle.value, 180);
+    if (figure.typeLine) {
+      // The kernel's line (the one /plan draws), as lattice segments for the shared stroke and label.
+      const col = (d: number) => ((d - d0) / (d1 - d0)) * (l.dep.length - 1);
+      const row = (a: number) => ((a - a0) / (a1 - a0)) * (l.arr.length - 1);
+      for (const line of figure.typeLine)
+        for (let k = 1; k < line.length; k++) {
+          const [p, q] = [line[k - 1], line[k]];
+          typeSegs.push([col(p[0]), row(p[0] + p[1]), col(q[0]), row(q[0] + q[1])]);
+        }
+    } else if (angle) typeSegs = contourSegments(angle.value, 180);
+    if (typeSegs.length) {
       ctx.strokeStyle = r.textDim;
       ctx.lineWidth = 1.5;
       ctx.setLineDash([8, 3, 2, 3]);
@@ -275,7 +343,18 @@
     if (vinf)
       for (const lv of VINF_LEVELS)
         labelAt(contourSegments(vinf.value, lv), fmtNumber(lv, locale), r.warm);
-    if (typeSegs.length) labelAt(typeSegs, t('lab.fig.type-line'), r.textDim);
+    if (typeSegs.length)
+      labelAt(
+        typeSegs,
+        t(
+          figure.loops === 2
+            ? 'lab.fig.type-line-2'
+            : figure.loops === 1
+              ? 'lab.fig.type-line-1'
+              : 'lab.fig.type-line',
+        ),
+        r.textDim,
+      );
     ctx.restore();
 
     // Axes: months along both; the arrival axis is a date axis too.
@@ -360,6 +439,30 @@
       ctx.fillText(name, nx, ny);
     }
 
+    // Published optima: filled diamonds (a tool's optima triangles, as on /plan) with a dark
+    // keyline, so they read on the bright field.
+    for (const ref of refs) {
+      const px = X(ref.depDay);
+      const py = Y(ref.depDay + ref.tofDay);
+      ctx.beginPath();
+      if (ref.kind === 'tool-optimum') {
+        ctx.moveTo(px, py - 6);
+        ctx.lineTo(px + 6, py + 5);
+        ctx.lineTo(px - 6, py + 5);
+      } else {
+        ctx.moveTo(px, py - 6);
+        ctx.lineTo(px + 6, py);
+        ctx.lineTo(px, py + 6);
+        ctx.lineTo(px - 6, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = r.text;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(4,4,12,0.9)'; // a3-keep: Lab figure ground, the marker's keyline
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
     // The window for a flown mission's launch energy: a bracket over the departure days, named
     // with its width (≥ when the span runs off the grid)
     if (figure.window) {
@@ -397,6 +500,20 @@
     const l = field;
     const dep = l.dep[0] + ((x - left) / (right - left)) * (l.dep[l.dep.length - 1] - l.dep[0]);
     const arr = l.arr[0] + ((bottom - y) / (bottom - top)) * (l.arr[l.arr.length - 1] - l.arr[0]);
+    const near = refs.find((ref) => {
+      const px =
+        left + ((ref.depDay - l.dep[0]) / (l.dep[l.dep.length - 1] - l.dep[0])) * (right - left);
+      const py =
+        bottom -
+        ((ref.depDay + ref.tofDay - l.arr[0]) / (l.arr[l.arr.length - 1] - l.arr[0])) *
+          (bottom - top);
+      return Math.hypot(px - x, py - y) < 10;
+    });
+    const line = near ? refLine(near) : null;
+    if (line) {
+      hover = line;
+      return;
+    }
     const v = sample(l, dep, arr);
     if (!Number.isFinite(v)) {
       hover = '';
@@ -438,7 +555,7 @@
   provenance={provenanceText}
   assumptions={hideAssumptions ? '' : assumptionsText}
   {readouts}
-  hint={hover || t('lab.fig.porkchop-hint')}
+  hint={hover || t(figure.loops ? 'lab.fig.porkchop-hint-loops' : 'lab.fig.porkchop-hint')}
   aspect={1.1}
 >
   {#snippet plot()}
@@ -450,8 +567,19 @@
     ></canvas>
   {/snippet}
 </FigureFrame>
+{#if planHref}
+  <a class="pc-plan" href={planHref}>{t('lab.fig.plan-it')} →</a>
+{/if}
 
 <style>
+  .pc-plan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    color: var(--color-state);
+  }
   .pc-canvas {
     display: block;
     width: 100%;

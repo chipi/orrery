@@ -7,7 +7,9 @@
 // Everything is driven from a canonical distance in astronomical units (AU),
 // which both the solar (AU) and neighborhood (pc) contexts convert into.
 
-export const KM_PER_AU = 149_597_870.7;
+import { AU_TO_KM } from '$lib/physics/util/constants';
+
+export const KM_PER_AU = AU_TO_KM;
 export const AU_PER_LY = 63_241.077;
 export const AU_PER_PC = 206_264.806;
 export const LY_PER_PC = 3.261_563_8;

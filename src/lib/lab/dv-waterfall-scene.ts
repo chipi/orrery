@@ -27,6 +27,9 @@ export interface WaterfallScene {
   needed: number;
   /** available − needed: below zero is a shortfall. */
   margin: number;
+  /** Some segment is a gain: a budget against costs. Without one the figure is a sum of burns
+   *  (a mission's or an ascent's), with no margin to draw. */
+  budget: boolean;
   /** Bars of the reference ledger, after the learner's bars. */
   refBars: WaterfallBar[];
   refTotal: number;
@@ -60,6 +63,7 @@ export function waterfallScene(
     available: gain,
     needed: cost,
     margin: gain - cost,
+    budget: segments.some((s) => s.kind === 'gain'),
     refBars,
     refTotal: ref,
     axisMax: niceCeil(top * 1.08),

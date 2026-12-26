@@ -285,10 +285,38 @@ describe('focusMilestones — the flyby label rules (review call 7)', () => {
 
 describe('clearOfCraft: a phase marker never sits over the craft', () => {
   const at = (x: number, y: number): PhaseMarkerRenderState =>
-    ({ screen: { x, y, onScreen: true } }) as unknown as PhaseMarkerRenderState;
-  it('steps aside a marker whose label would cover the craft (TEI beside Apollo 8)', () => {
+    ({
+      screen: { x, y, onScreen: true },
+      reveal: { state: 'fresh', intensity: 1, labelVisible: true },
+    }) as unknown as PhaseMarkerRenderState;
+  // Operator 2026-12-26: the label steps aside, the dot stays (a whole-marker clearance emptied
+  // the overlay at MET 0 on a phone, where every early marker sits near the craft at Earth).
+  it('hides the label of a marker whose label would cover the craft (TEI beside Apollo 8)', () => {
     const [m] = clearOfCraft([at(600, 400)], { x: 700, y: 410 });
+    expect(m.screen.onScreen).toBe(true);
+    expect(m.reveal.labelVisible).toBe(false);
+  });
+  it('steps aside a marker whose dot would sit on the craft', () => {
+    const [m] = clearOfCraft([at(690, 400)], { x: 700, y: 410 });
     expect(m.screen.onScreen).toBe(false);
+  });
+  it("sizes the dot's clearance to the craft as drawn", () => {
+    // 40 px from the craft: clear of a small glyph, on a large one
+    expect(clearOfCraft([at(660, 410)], { x: 700, y: 410, halfPx: 12 })[0].screen.onScreen).toBe(
+      true,
+    );
+    expect(clearOfCraft([at(660, 410)], { x: 700, y: 410, halfPx: 40 })[0].screen.onScreen).toBe(
+      false,
+    );
+  });
+  it('leaves a marker whose label is already hidden as it was', () => {
+    const hidden = {
+      ...at(600, 400),
+      reveal: { state: 'ghosted', intensity: 0, labelVisible: false },
+    };
+    const [m] = clearOfCraft([hidden as unknown as PhaseMarkerRenderState], { x: 700, y: 410 });
+    expect(m.screen.onScreen).toBe(true);
+    expect(m.reveal.labelVisible).toBe(false);
   });
   it('keeps markers clear of the craft, and all of them with no craft on screen', () => {
     expect(clearOfCraft([at(100, 100)], { x: 700, y: 410 })[0].screen.onScreen).toBe(true);

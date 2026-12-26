@@ -1,25 +1,42 @@
 /** Transfer formulas: interplanetary Lambert transfer, launch window, porkchop grid, cislunar transfer. */
-import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
+import type { FormulaDef, FormulaResult, Vec2, Quantity, ResultReference } from '../spec';
+import { compareReferences } from '../porkchop-references';
+import { hasHorizonsOrbit, horizonsOrbitsLoaded } from '../ephemeris/horizons-orbits';
 import { hohmannTransfer } from '../mechanics/orbits';
 import { helioModel, synodicPeriodS } from '../util/heliocentric';
-import { computePorkchopFields, vInfPair } from '../transfer/lambert-grid';
+import {
+  computePorkchopFields,
+  loopDepRange,
+  loopTofRange,
+  typeBoundary,
+  vInfPair,
+} from '../transfer/lambert-grid';
+import { hasLoops, parseFamily } from '../transfer/loops';
 import { DESTINATIONS } from '../transfer/lambert-grid.constants';
 import { REFERENCE_CASES } from '../reference-cases';
 import type { DestinationId } from '../transfer/lambert-grid.constants';
 import { geoTransferDv } from '../transfer/lambert-geocentric';
+import {
+  DEFAULT_MOON_SITE,
+  MOON_SITES,
+  MOON_SITE_IDS,
+  parseMoonSite,
+} from '../transfer/moon-launch-sites';
 import { phaseTimeline } from '../transfer/phase-timeline';
-import { lambertLeg3 } from '../transfer/conic-leg';
+import { lambert, propagateConic } from '../transfer/lambert';
 import { solveFreeReturn, type FreeReturnSolve } from '../transfer/free-return';
 import { bodyPosition } from '../ephemeris/bodies';
 import { EPOCH_JD, moonEclipticXYKm, R_LEO } from '../transfer/lambert-geocentric-grid.constants';
 import {
   AU_TO_KM,
   MOON_ORBIT_RADIUS_KM,
+  MU_SUN_AU3_D2,
   MU_SUN_KM3_S2,
   MU_EARTH_KM3_S2,
   MU_MOON_KM3_S2,
   R_EARTH_KM,
   R_MOON_KM,
+  JD_UNIX_EPOCH,
 } from '../util/constants';
 
 /** Planets on a tabulated heliocentric orbit — the interplanetary transfer set (M4). */
@@ -48,8 +65,9 @@ function mars2020Cruise() {
   const t0 = M.launchDay.value;
   const days = M.landingDay.value - t0;
   const r1 = bodyPosition('earth', t0);
-  const leg = lambertLeg3(r1, bodyPosition('mars', t0 + days), days);
-  if (!leg) return undefined;
+  const s = lambert(r1, bodyPosition('mars', t0 + days), days, MU_SUN_AU3_D2);
+  if (!s) return undefined;
+  const leg = propagateConic(r1, s.v1, MU_SUN_AU3_D2);
   const turn = -Math.atan2(r1.y, r1.x);
   const c = Math.cos(turn);
   const sn = Math.sin(turn);
@@ -300,27 +318,62 @@ export const launchWindow: FormulaDef<{ depart: string; arrive: string }> = {
 /** Days from the grid epoch (2026-01-01) to an ISO date. */
 const gridDay = (iso: string): number => (Date.parse(iso) - Date.parse('2026-01-01')) / 86_400_000;
 
+/** The four small bodies JPL's Small-Body Mission Design covers (their /plan references): two
+ *  launch years a window, on /plan's flight-time ranges. Their orbits are JPL Horizons snapshots,
+ *  loaded by the caller (the Lab page, the MCP server). */
+const SMALL_BODY_TOF: Record<string, [number, number]> = {
+  ceres: [120, 480],
+  vesta: [100, 620],
+  psyche: [140, 720],
+  bennu: [60, 450],
+};
+function SMALL_BODY_WINDOWS(from: string, to: string) {
+  return Object.fromEntries(
+    Object.entries(SMALL_BODY_TOF).map(([id, tof]) => [
+      id,
+      { dep: [gridDay(from), gridDay(to)] as [number, number], tof },
+    ]),
+  );
+}
+
 /** Per-destination porkchop windows (grid days from 2026-01-01): the departure span and the
  *  time-of-flight band that frame one window. Mars is framed tight on each opportunity, as the
  *  mission-design handbooks plot it; Venus and Jupiter keep about one synodic period. The 2020
  *  set is the opportunity Mars 2020 flew (launched 2020-07-30, landed 2021-02-18). */
 const PORKCHOP_WINDOWS: Record<
-  '2026' | '2020',
+  '2026' | '2028' | '2020',
   Record<string, { dep: [number, number]; tof: [number, number] }>
 > = {
   '2026': {
     venus: { dep: [0, 584], tof: [80, 300] },
     mars: { dep: [gridDay('2026-08-01'), gridDay('2027-02-01')], tof: [120, 400] },
     jupiter: { dep: [0, 400], tof: [700, 1400] },
+    ...SMALL_BODY_WINDOWS('2026-01-01', '2027-12-31'),
+  },
+  // The window NASA Glenn's handbook works through (its cheapest launch a Type II, 2028-12-02).
+  '2028': {
+    venus: { dep: [gridDay('2028-01-01'), gridDay('2029-08-07')], tof: [80, 300] },
+    mars: { dep: [gridDay('2028-09-15'), gridDay('2029-03-15')], tof: [120, 400] },
+    jupiter: { dep: [gridDay('2028-01-01'), gridDay('2029-02-04')], tof: [700, 1400] },
+    ...SMALL_BODY_WINDOWS('2028-01-01', '2029-12-31'),
   },
   '2020': {
     venus: { dep: [gridDay('2020-01-01'), gridDay('2021-08-07')], tof: [80, 300] },
     mars: { dep: [gridDay('2020-05-01'), gridDay('2020-11-01')], tof: [120, 400] },
     jupiter: { dep: [gridDay('2020-01-01'), gridDay('2021-02-04')], tof: [700, 1400] },
+    ...SMALL_BODY_WINDOWS('2020-01-01', '2021-12-31'),
   },
 };
 
-const PORKCHOP_DEST_IDS = ['venus', 'mars', 'jupiter'] as const;
+const PORKCHOP_DEST_IDS = [
+  'venus',
+  'mars',
+  'jupiter',
+  'ceres',
+  'vesta',
+  'psyche',
+  'bennu',
+] as const;
 
 /**
  * Porkchop plot (mission-design launch-window optimizer) — the chart every interplanetary
@@ -362,10 +415,16 @@ function c3Window(depDays: number[], c3: number[][], best: number) {
   };
 }
 
-export const porkchop: FormulaDef<{ destination: string; window: string }> = {
+export const porkchop: FormulaDef<{
+  destination: string;
+  window: string;
+  loops: string;
+  branch: string;
+}> = {
   id: 'porkchop',
   titleKey: 'lab.f.porkchop.title',
   inWordsKey: 'lab.f.porkchop.in-words',
+  toolNoteKey: 'lab.f.porkchop.tool-note',
   citationKey: 'porkchop/what-is-a-porkchop',
   alsoScience: ['transfers/lambert-problem', 'porkchop/dv-heatmap', 'porkchop/contour-reading'],
   learnMore: { url: 'https://en.wikipedia.org/wiki/Porkchop_plot', source: 'wikipedia' },
@@ -390,7 +449,33 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       default: '2026',
       enumValues: [
         { value: '2026', labelKey: 'lab.f.porkchop.window-2026' },
+        { value: '2028', labelKey: 'lab.f.porkchop.window-2028' },
         { value: '2020', labelKey: 'lab.f.porkchop.window-2020' },
+      ],
+    },
+    // Loops round the Sun first (RFC-045), as /plan's: Mercury, Venus, Mars, the near-Earth
+    // asteroids. The family's own time-of-flight axis replaces the window's.
+    {
+      key: 'loops',
+      labelKey: 'lab.f.porkchop.loops',
+      units: '',
+      kind: 'enum',
+      default: '0',
+      enumValues: [
+        { value: '0', labelKey: 'lab.f.porkchop.loops-0' },
+        { value: '1', labelKey: 'lab.f.porkchop.loops-1' },
+        { value: '2', labelKey: 'lab.f.porkchop.loops-2' },
+      ],
+    },
+    {
+      key: 'branch',
+      labelKey: 'lab.f.porkchop.branch',
+      units: '',
+      kind: 'enum',
+      default: 'lower',
+      enumValues: [
+        { value: 'lower', labelKey: 'lab.f.porkchop.branch-lower' },
+        { value: 'higher', labelKey: 'lab.f.porkchop.branch-higher' },
       ],
     },
   ],
@@ -400,14 +485,41 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
     { key: 'bestTofDay', labelKey: 'lab.f.porkchop.besttof', units: 'day' },
     { key: 'arrVInfKms', labelKey: 'lab.f.porkchop.arrvinf', units: 'km/s' },
   ],
-  compute: ({ destination, window }) => {
-    const set = PORKCHOP_WINDOWS[window === '2020' ? '2020' : '2026'];
+  compute: ({ destination, window, loops, branch }) => {
+    const set = PORKCHOP_WINDOWS[window === '2020' || window === '2028' ? window : '2026'];
     const win = set[destination] ?? set.mars;
+    const family = parseFamily(loops, branch);
+    if (family.loops > 0 && !hasLoops(destination))
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.porkchop.err-no-loops' },
+        assumptions: ['lab.assume.lambert-two-body'],
+      } satisfies FormulaResult;
+    if (
+      destination in SMALL_BODY_TOF &&
+      !(horizonsOrbitsLoaded() && hasHorizonsOrbit(destination))
+    ) {
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.porkchop.err-orbits' },
+        assumptions: ['lab.assume.lambert-two-body'],
+      } satisfies FormulaResult;
+    }
+    const body = DESTINATIONS[destination as DestinationId];
+    const dep = family.loops > 0 ? loopDepRange(body, win.dep) : win.dep;
+    const tof = family.loops > 0 ? loopTofRange(body, family, dep) : win.tof;
+    if (!tof)
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.porkchop.err-no-window' },
+        assumptions: ['lab.assume.lambert-two-body'],
+      } satisfies FormulaResult;
     const res = computePorkchopFields({
-      depRange: win.dep,
-      arrRange: win.tof,
+      depRange: dep,
+      arrRange: tof,
       steps: [48, 40],
       destinationId: destination as DestinationId,
+      family,
     });
     // The lowest-energy feasible cell: the best date and duration to leave.
     let min = Infinity;
@@ -432,7 +544,7 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
     }
     // Mars 2020 (R8, R10): drawn only where the model agrees with the flown C3.
     let refPoint: { depDay: number; tofDay: number; c3: number; labelKey: string } | undefined;
-    if (destination === 'mars' && window === '2020') {
+    if (destination === 'mars' && window === '2020' && family.loops === 0) {
       const m = REFERENCE_CASES.mars2020;
       const depDay = gridDay(m.date);
       const tofDay = m.values.cruiseDays.value;
@@ -440,7 +552,25 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       if (v && Math.abs(v.dep * v.dep - m.values.launchC3.value) <= 2)
         refPoint = { depDay, tofDay, c3: m.values.launchC3.value, labelKey: m.labelKey };
     }
+    // The published transfers in this window, each beside the kernel's at its dates (RFC-043),
+    // on the chart of their own family (RFC-045).
+    const references: ResultReference[] = compareReferences(destination, dep, tof, family)
+      .filter((r) => r.onChart && !r.ref.excluded)
+      .map((r) => ({
+        source: r.ref.source,
+        kind: r.ref.kind,
+        window: r.ref.window,
+        ...(r.ref.mission ? { mission: r.ref.mission } : {}),
+        ...(r.ref.transferType ? { transferType: r.ref.transferType } : {}),
+        optimizes: r.optimizes,
+        dep: r.ref.dep,
+        arr: r.ref.arr,
+        depDay: r.depDay,
+        tofDay: r.tofDays,
+        compared: r.compared,
+      }));
     return {
+      ...(references.length ? { references } : {}),
       values: {
         minC3: { value: min, units: 'km2/s2' },
         bestDepartureDay: { value: res.depDays[mi], units: 'day' },
@@ -450,21 +580,31 @@ export const porkchop: FormulaDef<{ destination: string; window: string }> = {
       status: { ok: true },
       assumptions: [
         'lab.assume.lambert-two-body',
-        'lab.assume.coplanar',
+        'lab.assume.three-d',
         'lab.assume.patched-conic',
       ],
       figure: {
         kind: 'porkchop',
         provenance: { fidelity: 'computed', module: 'transfer/lambert-grid' },
-        assumptions: ['lab.assume.lambert-two-body', 'lab.assume.coplanar'],
+        assumptions: ['lab.assume.lambert-two-body', 'lab.assume.three-d'],
         depDays: res.depDays,
         tofDays: res.tofDays,
         grid: res.c3,
         vInfArrGrid: res.vInfArr,
         angleGrid: res.angleDeg,
+        typeLine: typeBoundary(DESTINATIONS[destination as DestinationId], dep, tof),
+        ...(family.loops > 0 ? { loops: family.loops as 1 | 2, branch: family.branch } : {}),
         epochIso: '2026-01-01',
         refPoint,
-        window: destination === 'mars' ? c3Window(res.depDays, res.c3, mi) : undefined,
+        destination,
+        // Flown missions are already the refPoint; the figure marks the published optima.
+        ...(references.some((r) => r.kind !== 'flown')
+          ? { references: references.filter((r) => r.kind !== 'flown') }
+          : {}),
+        window:
+          destination === 'mars' && family.loops === 0
+            ? c3Window(res.depDays, res.c3, mi)
+            : undefined,
         units: 'km2/s2',
       },
     } satisfies FormulaResult;
@@ -486,13 +626,18 @@ const FREE_RETURN_PERILUNE_KM = 250;
 /** Apollo 11's injection: launch 13:32:00 G.m.t. on 1969-07-16 (R30), S-IVB 2nd burn cutoff GET
  *  002:50:03.03 (R5). */
 const APOLLO11_TLI_JD =
-  Date.UTC(1969, 6, 16, 13, 32, 0) / 86_400_000 + 2_440_587.5 + 10_203.03 / 86_400;
+  Date.UTC(1969, 6, 16, 13, 32, 0) / 86_400_000 + JD_UNIX_EPOCH + 10_203.03 / 86_400;
 /** A solve takes 0.4-2.6 s (measured; an inclined plane can need four tries), so each flight is
  *  solved once per page session. */
 const freeReturnMemo = new Map<string, FreeReturnSolve>();
 const FREE_RETURNS = ['free-return', 'free-return-kennedy', 'free-return-apollo11'];
 
-export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: string }> = {
+export const cislunarTransfer: FormulaDef<{
+  trajectory: string;
+  departIso: string;
+  /** the minimum-energy transfer's only; parseMoonSite defaults it */
+  site?: string;
+}> = {
   id: 'cislunar-transfer',
   titleKey: 'lab.f.cislunar.title',
   inWordsKey: 'lab.f.cislunar.in-words',
@@ -530,26 +675,41 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
       kind: 'date',
       default: '2026-01-01',
     },
+    // The minimum-energy transfer's launch site (RFC-046 decision 8): the Moon chart's cell from
+    // it. The free returns keep Apollo's plane.
+    {
+      key: 'site',
+      labelKey: 'lab.f.cislunar.site',
+      units: '',
+      kind: 'enum',
+      default: DEFAULT_MOON_SITE,
+      enumValues: MOON_SITE_IDS.map((id) => ({ value: id, labelKey: `lab.f.cislunar.site-${id}` })),
+      showWhen: { key: 'trajectory', values: ['min-energy'] },
+    },
   ],
   outputs: [
     { key: 'tliKms', labelKey: 'lab.f.cislunar.tli', units: 'km/s' },
     { key: 'loiKms', labelKey: 'lab.f.cislunar.loi', units: 'km/s' },
     { key: 'tofDays', labelKey: 'lab.f.cislunar.tof', units: 'day' },
   ],
-  compute: ({ trajectory, departIso }) => {
+  compute: ({ trajectory, departIso, site }) => {
     const rLeo = R_LEO; // the geo-Lambert module's LEO parking radius (6578 km) — same one geoTransferDv uses
     // Self-consistent Hohmann TOF + Moon distance: the arrival distance depends on the flight
     // time (elliptical lunar orbit), and the flight time depends on the distance. Iterate to
     // convergence against the SAME ephemeris geoTransferDv solves against, so the drawn ellipse's
     // apogee, the TOF, and the reported Δv are one transfer (review A1). Iterate until they agree:
     // a fixed four passes left the time from the previous distance, a ~20 s (~4 km) miss.
+    // The departure day on the grids' clock (days from 2026-01-01): the date input moves the
+    // minimum-energy transfer as it does the free returns.
+    const departDay =
+      (Date.parse(`${departIso}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / 86_400_000 || 0;
     const halfPeriodDays = (rMoon: number): number => {
       const a = (rLeo + rMoon) / 2;
       return (Math.PI * Math.sqrt((a * a * a) / MU_EARTH_KM3_S2)) / 86400;
     };
     let moonDist = MOON_ORBIT_RADIUS_KM;
     for (let i = 0; i < 50; i += 1) {
-      const r2 = moonEclipticXYKm(EPOCH_JD + halfPeriodDays(moonDist));
+      const r2 = moonEclipticXYKm(EPOCH_JD + departDay + halfPeriodDays(moonDist));
       const next = Math.hypot(r2[0], r2[1]);
       const done = Math.abs(next - moonDist) < 1e-3;
       moonDist = next;
@@ -564,7 +724,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
       // R5) and aims at its desired pericynthion (R30); "from Kennedy" uses the same inclination.
       const a11 = trajectory === 'free-return-apollo11';
       const departMs = Date.parse(`${departIso}T00:00:00Z`);
-      const injectionJd = a11 ? APOLLO11_TLI_JD : departMs / 86_400_000 + 2_440_587.5;
+      const injectionJd = a11 ? APOLLO11_TLI_JD : departMs / 86_400_000 + JD_UNIX_EPOCH;
       const parkingRadiusKm = a11
         ? R_EARTH_KM + (apollo.parkingApogee.value + apollo.parkingPerigee.value) / 2
         : rLeo;
@@ -611,7 +771,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
           kind: 'free-return',
           provenance: { fidelity: 'computed', module: 'transfer/free-return' },
           assumptions: ['lab.assume.moon-model-flight'],
-          injectionIso: new Date((injectionJd - 2_440_587.5) * 86_400_000).toISOString(),
+          injectionIso: new Date((injectionJd - JD_UNIX_EPOCH) * 86_400_000).toISOString(),
           apollo11Flight: a11,
           parkingInclinationDeg,
           earthRadiusKm: R_EARTH_KM,
@@ -642,7 +802,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
         },
       } satisfies FormulaResult;
     }
-    const gt = geoTransferDv(0, tofDays);
+    const gt = geoTransferDv(departDay, tofDays, MOON_SITES[parseMoonSite(site)]);
     if (!gt.feasible) {
       const values: Record<string, Quantity> = {};
       return {
@@ -654,7 +814,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
     // The Moon from the app's Moon model (`ephemeris/moon.ts`), not a uniform circle: one lap
     // back from the meeting point, turned so the meeting point lies on −x (the transfer's apogee).
     const angleAt = (d: number): number => {
-      const [x, y] = moonEclipticXYKm(EPOCH_JD + d);
+      const [x, y] = moonEclipticXYKm(EPOCH_JD + departDay + d);
       return Math.atan2(y, x);
     };
     const arrAng = angleAt(tofDays);
@@ -663,7 +823,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
     let swept = 0;
     let prevAng = arrAng;
     for (let d = tofDays; swept < 2 * Math.PI; d -= 0.25) {
-      const [x, y] = moonEclipticXYKm(EPOCH_JD + d);
+      const [x, y] = moonEclipticXYKm(EPOCH_JD + departDay + d);
       const a = Math.atan2(y, x);
       swept += (((prevAng - a) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
       prevAng = a;
@@ -683,7 +843,7 @@ export const cislunarTransfer: FormulaDef<{ trajectory: string; departIso: strin
       assumptions: [
         'lab.assume.patched-conic-insertion',
         'lab.assume.hohmann-translunar',
-        'lab.assume.coplanar',
+        'lab.assume.moon-launch-site',
       ],
       figure: {
         kind: 'cislunar-eci',

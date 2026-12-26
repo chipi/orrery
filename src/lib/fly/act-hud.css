@@ -1,0 +1,229 @@
+/*
+ * The /fly acts' HUD chrome (RFC-044 step 6): the title and live sub-line top left, the clock and
+ * phase top centre, the telemetry column on the left, the dossier and flight plan on the right,
+ * the scrim behind them, and how they fold on a phone. One stylesheet for the descent act
+ * (DescentScene) and the arrival act (ArrivalScene); an act's root carries `fly-act`. Moved here
+ * verbatim from DescentScene, re-scoped from `.descent` to `.fly-act`.
+ */
+.fly-act .act-hud-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 6, 14, 0.82) 0px,
+      rgba(3, 6, 14, 0.7) 200px,
+      rgba(3, 6, 14, 0.44) 330px,
+      rgba(3, 6, 14, 0.18) 450px,
+      rgba(3, 6, 14, 0.05) 560px,
+      transparent 640px
+    ),
+    linear-gradient(
+      270deg,
+      rgba(3, 6, 14, 0.82) 0px,
+      rgba(3, 6, 14, 0.7) 200px,
+      rgba(3, 6, 14, 0.44) 330px,
+      rgba(3, 6, 14, 0.18) 450px,
+      rgba(3, 6, 14, 0.05) 560px,
+      transparent 640px
+    ),
+    linear-gradient(180deg, rgba(3, 6, 14, 0.66) 0px, transparent 170px),
+    radial-gradient(ellipse 130% 90% at 50% 42%, transparent 46%, rgba(3, 6, 14, 0.62) 100%);
+  transition: opacity 0.4s linear;
+}
+.fly-act.hud-hidden .act-hud-scrim {
+  opacity: 0;
+}
+.fly-act .act-telemetry {
+  position: absolute;
+  top: 116px;
+  left: 22px;
+  max-height: calc(100% - 210px);
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+.fly-act.hud-hidden .act-telemetry {
+  opacity: 0;
+  pointer-events: none;
+}
+.fly-act .act-header {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(0, 0, 0, 0.75),
+    0 0 18px rgba(0, 0, 0, 0.45);
+}
+.fly-act .act-mission {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.fly-act .act-sub {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-state);
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fly-act .act-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-state);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-state) 90%, transparent);
+  animation: act-live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes act-live-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+.fly-act .act-clock {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(0, 0, 0, 0.75),
+    0 0 18px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.fly-act .act-met {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: #eafaff;
+}
+.fly-act .act-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 14px;
+}
+.fly-act .act-status {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--color-state);
+}
+.fly-act .act-status.hot {
+  color: #ffcf6a;
+}
+.fly-act .act-status.land {
+  color: #6ff0a0;
+}
+.fly-act .act-dossier {
+  position: absolute;
+  top: 90px;
+  right: 22px;
+  width: 250px;
+  padding: 2px 14px 2px 0;
+  text-align: right;
+  /* A soft dark halo on the letters, no panel: the HUD reads over bright terrain, cloud or sea
+     as over space (operator 2026-12-10: readable always, no boxes). */
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(0, 0, 0, 0.75),
+    0 0 18px rgba(0, 0, 0, 0.45);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+  .fly-act .act-dossier {
+    max-height: calc(100% - 210px);
+    display: flex;
+    flex-direction: column;
+  }
+}
+.fly-act .act-dossier-title {
+  font-size: var(--size-label);
+  letter-spacing: 2px;
+  color: var(--color-state);
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fly-act .act-rep {
+  font-size: var(--size-label);
+  letter-spacing: 1px;
+  color: var(--color-state);
+  border: 1px solid color-mix(in srgb, var(--color-state) 40%, transparent);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.fly-act .act-dossier > .act-plan {
+  margin: 16px -14px 0 0;
+  text-align: left;
+}
+.fly-act .act-dossier > dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin: 0;
+}
+.fly-act .act-dossier > dl > dt {
+  font-size: var(--size-label);
+  letter-spacing: 1px;
+  color: #a6bad0;
+}
+.fly-act .act-dossier > dl > dd {
+  margin: 0;
+  font-size: 11px;
+  text-align: right;
+  color: #eaf2ff;
+}
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .fly-act .act-telemetry {
+    display: none;
+  }
+}
+.fly-act.hud-hidden .act-header,
+.fly-act.hud-hidden .act-clock,
+.fly-act.hud-hidden .act-dossier {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .fly-act.hud-hidden .act-header,
+  .fly-act.hud-hidden .act-clock {
+    opacity: 1;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(3, 8, 18, 0.62);
+  }
+  .fly-act.hud-hidden .act-header {
+    top: 12px;
+    left: 12px;
+    max-width: calc(100% - 172px);
+  }
+  .fly-act.hud-hidden .act-mission {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  .fly-act.hud-hidden .act-sub {
+    display: none;
+  }
+  .fly-act.hud-hidden .act-clock {
+    top: 12px;
+    left: auto;
+    right: 12px;
+    transform: none;
+    align-items: flex-end;
+    max-width: 148px;
+  }
+  .fly-act.hud-hidden .act-met {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+}

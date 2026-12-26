@@ -382,3 +382,51 @@ describe('curve figures: drag, flown cases and ruled-out bands', () => {
     );
   });
 });
+
+describe('porkchop 2028 window (RFC-043 §6.2): NASA’s worked example', () => {
+  it('marks all four handbook optima and finds the Type II minimum near NASA’s', () => {
+    const def = REGISTRY.get('porkchop')!;
+    const r = def.compute({ destination: 'mars', window: '2028' } as never);
+    expect(r.status.ok).toBe(true);
+    const refs = r.references ?? [];
+    expect(refs.map((x) => x.transferType).sort()).toEqual(['I', 'I', 'II', 'II']);
+    for (const x of refs)
+      for (const c of x.compared) expect(Math.abs(c.deltaPct)).toBeLessThan(0.1);
+    // NASA: lowest C3 8.928 km²/s² (Type II, 2028-12-02 → 2029-10-16); the 48 × 40 grid's lowest
+    // cell sits close to it.
+    expect(r.values.minC3.value).toBeGreaterThan(8.9);
+    expect(r.values.minC3.value).toBeLessThan(9.3);
+  });
+});
+
+describe('porkchop figure: the 180° line is the kernel’s (one line for /plan and the Lab)', () => {
+  it('carries typeBoundary’s polylines for the window', () => {
+    const r = REGISTRY.get('porkchop')!.compute({ destination: 'mars', window: '2026' } as never);
+    const fig = r.figure as { typeLine?: [number, number][][] };
+    expect(fig.typeLine?.length).toBeGreaterThan(0);
+    for (const line of fig.typeLine!) expect(line.length).toBeGreaterThan(1);
+  });
+});
+
+describe('porkchop for the small bodies (JPL Small-Body Mission Design references)', () => {
+  it('without the Horizons orbits it says so instead of throwing', async () => {
+    const { setHorizonsOrbits } = await import('../ephemeris/horizons-orbits');
+    setHorizonsOrbits({ bodies: {} });
+    const r = REGISTRY.get('porkchop')!.compute({ destination: 'bennu', window: '2028' } as never);
+    expect(r.status).toEqual({ ok: false, reasonKey: 'lab.f.porkchop.err-orbits' });
+  });
+
+  it('with them, Bennu 2028 carries JPL’s rows beside the kernel’s own, within 5 %', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { setHorizonsOrbits } = await import('../ephemeris/horizons-orbits');
+    setHorizonsOrbits(JSON.parse(readFileSync('static/data/small-body-orbits.json', 'utf8')));
+    const r = REGISTRY.get('porkchop')!.compute({ destination: 'bennu', window: '2028' } as never);
+    expect(r.status.ok).toBe(true);
+    const refs = r.references ?? [];
+    expect(refs.length).toBeGreaterThan(0);
+    for (const x of refs) {
+      expect(x.source).toBe('R43');
+      for (const c of x.compared) expect(Math.abs(c.deltaPct)).toBeLessThan(5);
+    }
+  });
+});

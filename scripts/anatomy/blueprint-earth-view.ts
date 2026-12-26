@@ -12,11 +12,16 @@
  * sheet by hand and must keep this geometry.
  */
 import sharp from 'sharp';
+import {
+  R_EARTH_EQ_KM,
+  MU_EARTH_KM3_S2,
+  JD_UNIX_EPOCH,
+} from '../../src/lib/physics/util/constants';
 
 const RAD = Math.PI / 180;
-const RE = 6378.137; // km
+const RE = R_EARTH_EQ_KM; // km
 const J2 = 1.08263e-3;
-const MU = 398600.4418; // km³/s²
+const MU = MU_EARTH_KM3_S2; // km³/s²
 
 interface Mark {
   label: string;
@@ -113,7 +118,7 @@ if (!m || !out) {
   process.exit(2);
 }
 
-const jd = (utc: string) => Date.parse(utc) / 86400000 + 2440587.5;
+const jd = (utc: string) => Date.parse(utc) / 86400000 + JD_UNIX_EPOCH;
 const gmst = (j: number) =>
   (((280.46061837 + 360.98564736629 * (j - 2451545.0)) % 360) + 360) % 360;
 const wrap = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
@@ -329,7 +334,7 @@ for (const pl of m.places ?? []) {
   for (let j = j1; j <= j2; j += 1 / 1440) {
     const d = greatCircleKm(subpoint(j), pl);
     if (d < best.d)
-      best = { d, t: new Date((j - 2440587.5) * 86400000).toISOString().slice(11, 16) };
+      best = { d, t: new Date((j - JD_UNIX_EPOCH) * 86400000).toISOString().slice(11, 16) };
   }
   console.log(`closest track pass to ${pl.label}: ${best.d.toFixed(0)} km at ${best.t} UTC`);
 }

@@ -24,4 +24,24 @@ describe('fleetSpecRows', () => {
   it('returns nothing for an entry without specs', () => {
     expect(fleetSpecRows({ id: 'x' } as unknown as FleetEntry)).toEqual([]);
   });
+
+  it('a launcher with published escape performance shows what it sends to C3 10, from its curve (RFC-044)', () => {
+    const lm = fleetSpecRows({ id: 'long-march-3b', specs: {} } as unknown as FleetEntry, 'en-US');
+    expect(lm.find((r) => r.key === 'payload_escape')).toMatchObject({
+      label: 'Payload to C3 10',
+      value: '2,600 kg',
+    });
+    // A single flown case: its own C3, a lower bound, the configuration named on a family page.
+    const atlas = fleetSpecRows({ id: 'atlas-v', specs: {} } as unknown as FleetEntry, 'en-US');
+    expect(atlas.find((r) => r.key === 'payload_escape')).toMatchObject({
+      label: 'Payload to C3 10.78',
+      value: '≥ 3,893 kg · Atlas V 541',
+    });
+    // No published escape performance: no row.
+    expect(
+      fleetSpecRows({ id: 'starship', specs: {} } as unknown as FleetEntry).some(
+        (r) => r.key === 'payload_escape',
+      ),
+    ).toBe(false);
+  });
 });

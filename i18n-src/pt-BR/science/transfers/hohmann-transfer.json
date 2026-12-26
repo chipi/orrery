@@ -10,7 +10,7 @@
   "body_paragraphs": [
     "Imagine que você está em uma órbita circular ao redor do Sol e deseja alcançar uma mais alta — digamos, Terra-Marte. A forma mais barata é uma transferência de Hohmann: uma elipse cujo periélio toca tangencialmente sua órbita de partida e cujo afélio toca tangencialmente a órbita de destino. Duas queimas do motor o levarão lá. Uma no periélio para sair da órbita terrestre e ingressar na elipse. Outra no afélio para circularizar-se na órbita de destino.",
     "É o caminho de impulso fixo mais barato, mas também o mais lento. Terra-Marte leva cerca de 259 dias em uma transferência de Hohmann. Quer ir mais rápido? Acione com mais força, voe uma elipse alongada com velocidade periélica maior. O V∞ de chegada aumenta, a queima de entrada no destino fica maior, seu custo total de ∆v sobe bruscamente.",
-    "No gráfico de salsicha `/plan` do Orrery você verá isto diretamente: há uma bacia silenciosa de células azul-turquesa ao redor da janela natural de Hohmann, a cada 26 meses para Marte, e contornos cada vez mais custosos conforme você se aproxima de tempos de trânsito mais curtos."
+    "No gráfico porkchop de `/plan` do Orrery, você vê isso diretamente: uma bacia tranquila de células azul-frias a cada 26 meses para Marte, com as transferências mais baratas próximas à de Hohmann (algumas semanas mais rápidas ou mais lentas, porque a órbita real de Marte é elíptica e inclinada), e células cada vez mais custosas à medida que você avança em direção a tempos de trânsito mais curtos."
   ],
   "diagram_caption": "Órbita terrestre (interna) · Órbita marciana (externa) · Elipse de transferência de Hohmann com periélio na Terra e afélio em Marte."
 }

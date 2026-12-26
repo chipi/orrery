@@ -117,7 +117,8 @@ export function deriveTools(registry: Registry, opts: DeriveOptions): DerivedToo
       name: def.id,
       description:
         `${opts.t(def.titleKey)} — outputs: ${outputs}. All results carry` +
-        ` explicit assumptions and a 'computed'-fidelity figure where applicable.`,
+        ` explicit assumptions and a 'computed'-fidelity figure where applicable.` +
+        (def.toolNoteKey ? ` ${opts.t(def.toolNoteKey)}` : ''),
       inputSchema: {
         type: 'object',
         properties,

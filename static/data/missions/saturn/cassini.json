@@ -239,7 +239,9 @@
       ]
     },
     "launch": {
-      "vehicle_stage": "Centaur upper stage"
+      "vehicle_stage": "Centaur upper stage",
+      "mass_at_tli_kg": 5712,
+      "source": "NASA Cassini launch documents (5,712 kg with fuel, Huygens and adapter), secondary: not read in the primary"
     }
   }
 }

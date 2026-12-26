@@ -411,6 +411,16 @@ test.describe('/lab step 4 porkchop (2026-12-07)', () => {
     expect(alt).toMatch(/Leave 2026-\d\d-\d\d\. Arrive 2027-\d\d-\d\d/);
     expect(alt).not.toContain('Mars 2020');
   });
+  test('one loop round the Sun (RFC-045): the loop chart, its dates, and /plan with the loops', async ({
+    page,
+  }) => {
+    await openLab(page, '/lab?goal=get-to-mars');
+    await page.locator('#field-porkchop-loops').selectOption('1');
+    const fig = page.locator('figure.ff:has(.pc-canvas)').first();
+    await fig.scrollIntoViewIfNeeded();
+    await expect(fig.locator('[role="img"]')).toHaveAttribute('aria-label', /Arrive 2028-/);
+    await expect(page.locator('a.pc-plan').first()).toHaveAttribute('href', /loops=1/);
+  });
 });
 
 test.describe('/lab step 5 orbit (2026-12-08)', () => {
@@ -473,15 +483,15 @@ test.describe('/lab step 5 cislunar (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /6,578 km → 372,12\d km, 4\.75 d\. .*70°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
+      /6,578 km → 371,88\d km, 4\.74 d\. .*70°\. Apollo 11 3\.04 d · Δv 3\.18 km\/s/,
     );
     await expect(fig.locator('.ff__foot')).toContainText('Apollo 11 timeline');
     const scrub = fig.locator('.ci-scrub');
     await scrub.fill('0');
     await expect(fig.locator('.ff__readouts')).toContainText('6,578 km');
     await scrub.fill('1');
-    await expect(fig.locator('.ff__readouts')).toContainText('4.75 d');
-    await expect(fig.locator('.ff__readouts')).toContainText(/372,12\d km/);
+    await expect(fig.locator('.ff__readouts')).toContainText('4.74 d');
+    await expect(fig.locator('.ff__readouts')).toContainText(/371,88\d km/);
     // single-digit km: the kernel converges the Moon distance and the coast time to a few km
     await expect(fig.locator('.ff__readouts')).toContainText(/Distance from Moon \D*\d(\.\d+)? km/);
   });
@@ -556,7 +566,7 @@ test.describe('/lab step 7 lit sphere (2026-12-08)', () => {
     // 13 days back: a waxing crescent
     await fig.locator('.mp-scrub').fill('-13');
     await expect(page.locator('#field-moon-phase-dateIso')).toHaveValue('2026-08-17');
-    await expect(fig.locator('.ff__readouts')).toContainText('4.45 d');
+    await expect(fig.locator('.ff__readouts')).toContainText('4.46 d');
   });
 });
 
@@ -602,7 +612,7 @@ test.describe('/lab step 8 flyby (2026-12-08)', () => {
 });
 
 test.describe('/lab step 8 entry corridor (2026-12-08)', () => {
-  test('a lunar return has no ballistic corridor; Apollo 11 and Artemis I flew with lift; the slider sets the angle', async ({
+  test('a lunar return has a ballistic corridor under a degree; Apollo 11 and Artemis I flew with lift; the slider sets the angle', async ({
     page,
   }) => {
     await openLab(page, '/lab?goal=land-on-earth');
@@ -611,11 +621,12 @@ test.describe('/lab step 8 entry corridor (2026-12-08)', () => {
     const img = fig.locator('[role="img"]');
     await expect(img).toHaveAttribute(
       'aria-label',
-      /Corridor width No ballistic corridor: the limits cross/,
+      // flown through US 1976 air by the kernel (audit C8): the analytic card said none
+      /Corridor width 0\.795°/,
     );
     await expect(img).toHaveAttribute(
       'aria-label',
-      /Skips out < 5\.57°\. Over the g limit > 2\.12°/,
+      /Skips out < 5\.38°\. Over the g limit > 6\.17°/,
     );
     await fig.locator('.ec-scrub').fill('3');
     await expect(fig.locator('.ff__readouts')).toContainText('3°');
@@ -642,9 +653,10 @@ test.describe('/lab step 8 entry range (2026-12-08)', () => {
     const img = fig.locator('[role="img"]');
     await expect(img).toHaveAttribute(
       'aria-label',
-      /Commanded bank 81\.3°\. Peak deceleration 6\.55 g/,
+      // the Apollo CM's 310 kg/m2 (was 400; audit C8)
+      /Commanded bank 76\.8°\. Peak deceleration 5\.58 g/,
     );
-    await expect(img).toHaveAttribute('aria-label', /Reachable 2,487 km–4,370 km/);
+    await expect(img).toHaveAttribute('aria-label', /Reachable 2,416 km–4,293 km/);
     await fig.locator('.er-scrub').fill('4500');
     await expect(img).toHaveAttribute('aria-label', /Unreachable/);
   });
@@ -659,9 +671,9 @@ test.describe('/lab step 8 entry steering (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Lifting corridor width 2\.67°\. Ballistic corridor width 0\.766°\. Peak deceleration 8\.1 g/,
+      /Lifting corridor width 2\.7°\. Ballistic corridor width 0\.784°\. Peak deceleration 8\.7 g/,
     );
-    await expect(fig.locator('.ff__readouts')).toContainText('515 s');
+    await expect(fig.locator('.ff__readouts')).toContainText('507 s'); // 310 kg/m2 (was 515 s at 400)
     await fig.locator('.st-scrub').fill('80');
     await expect(fig.locator('.ff__readouts')).toContainText('80 s');
   });
@@ -791,7 +803,7 @@ test.describe('/lab step 3 figures (2026-12-07)', () => {
     const card = page.locator('.card:has(#field-twr-thrustN)');
     await expect(card.locator('figure.ff [role="img"]')).toHaveAttribute(
       'aria-label',
-      /Ground reaction 4\.81 MN/,
+      /Ground reaction 4\.8 MN/, // Earth's g, mu/R_eq^2 = 9.798 (audit C7)
     );
   });
 });
@@ -804,9 +816,9 @@ test.describe('/lab step 8 fixed bank against closed loop (ADR-104)', () => {
     const fig = page.locator('figure.ff:has(.el-canvas)').first();
     await fig.scrollIntoViewIfNeeded();
     const img = fig.locator('[role="img"]');
-    // the default error, a quarter degree shallow: 3,400 km long against 1.6 km
-    await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss \+3,400 km/);
-    await expect(img).toHaveAttribute('aria-label', /Apollo computer: miss \+1\.6 km/);
+    // the default error, a quarter degree shallow: 3,391 km long against 1.58 km
+    await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss \+3,391 km/);
+    await expect(img).toHaveAttribute('aria-label', /Apollo computer: miss \+1\.58 km/);
     // half a degree shallow: the fixed bank skips out
     await fig.locator('.el-scrub').fill('-0.5');
     await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss Skips out/);

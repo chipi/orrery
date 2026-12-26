@@ -19,6 +19,7 @@
   import { CRATERS, MARIA } from './selenography.data';
   import { allocateRows } from './strip-scene';
   import FigureFrame from './FigureFrame.svelte';
+  import { R_MOON_KM } from '$lib/physics/util/constants';
 
   type MoonPhase = Extract<FigureSpec, { kind: 'moon-phase' }>;
   type Props = {
@@ -39,7 +40,7 @@
     lockedKeys = [],
   }: Props = $props();
 
-  const MOON_RADIUS_KM = 1737.4;
+  const MOON_RADIUS_KM = R_MOON_KM;
   const locale = getLocale();
   const k = $derived(Math.max(0, Math.min(1, figure.illuminatedFraction)));
   const pct = $derived(

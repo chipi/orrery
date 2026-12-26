@@ -7,16 +7,10 @@ import {
   heliocentricSpeed,
   missionElapsedDays,
   moonOutboundArc,
-  moonPositionAtMet,
   moonReturnArc,
   signalDelayMin,
 } from './fly-physics';
-import {
-  AU_TO_KM,
-  C_LIGHT_KM_S,
-  MOON_ORBITAL_PERIOD_DAYS,
-  MOON_VISUAL_DISTANCE,
-} from '$lib/fly-physics-constants';
+import { AU_TO_KM, C_LIGHT_KM_S } from '$lib/fly-physics-constants';
 import { expectCloseTo } from '../test-helpers/expect-close';
 import { outboundArc } from '$lib/physics/transfer/mission-arc';
 
@@ -112,18 +106,7 @@ describe('dvRemaining', () => {
   });
 });
 
-describe('moonPositionAtMet + moonOutboundArc + moonReturnArc', () => {
-  it('moonPositionAtMet at t=0 sits on +X axis at MOON_VISUAL_DISTANCE', () => {
-    const p = moonPositionAtMet(0);
-    expectCloseTo(p.x, MOON_VISUAL_DISTANCE, 1e-9, 'moon at t=0 x');
-    expectCloseTo(p.z, 0, 1e-9, 'moon at t=0 z');
-  });
-  it('moonPositionAtMet wraps period correctly', () => {
-    const a = moonPositionAtMet(0);
-    const b = moonPositionAtMet(MOON_ORBITAL_PERIOD_DAYS);
-    expectCloseTo(a.x, b.x, 1e-9, 'moon wraps x');
-    expectCloseTo(a.z, b.z, 1e-9, 'moon wraps z');
-  });
+describe('moonOutboundArc + moonReturnArc', () => {
   it('moonOutboundArc starts at Earth (0,0)', () => {
     const arc = moonOutboundArc({ x: 100, z: 0 }, 50);
     expect(arc[0]).toEqual({ x: 0, z: 0 });

@@ -1,5 +1,16 @@
 import * as m from '$lib/paraglide/messages';
 import type { FleetEntry } from '$types/fleet';
+import { ESCAPE_CURVES, liftAt, type EscapeCurve } from '$lib/physics/ascent/escape-curves';
+import { ROCKET_FLEET_ID } from '$lib/plan/rocket-handoff';
+
+/** The escape-curve row for a fleet entry: its rocket's first row (Falcon Heavy expendable, Ariane
+ *  64), read at C3 10, or at its own published case for a single-point rocket (RFC-044). */
+function escapeRow(fleetId: string): { curve: EscapeCurve; c3: number } | null {
+  const rocketId = Object.keys(ROCKET_FLEET_ID).find((id) => ROCKET_FLEET_ID[id] === fleetId);
+  const curve = rocketId ? ESCAPE_CURVES.find((c) => c.rocketId === rocketId) : undefined;
+  if (!curve) return null;
+  return { curve, c3: curve.kind === 'curve' ? 10 : curve.points[curve.points.length - 1][0] };
+}
 
 export type SpecRow = { key: string; label: string; value: string };
 
@@ -45,7 +56,20 @@ export function fleetSpecRows(entry: FleetEntry, locale?: string): SpecRow[] {
   push(m.fleet_spec_thrust(), 'thrust_n', m.unit_n_value);
   push(m.fleet_spec_stages(), 'stages');
   push(m.fleet_spec_payload_leo(), 'payload_to_leo_kg', m.mp_flight_unit_kg);
-  push(m.fleet_spec_payload_mars(), 'payload_to_mars_kg', m.mp_flight_unit_kg);
+  // What the rocket sends away from Earth, from its published escape performance: the one source
+  // /plan's rocket check reads (RFC-044).
+  const esc = escapeRow(entry.id);
+  const lift = esc ? liftAt(esc.curve, esc.c3) : null;
+  if (esc && lift) {
+    const kg = esc.curve.read === 'plot' ? Number(lift.kg.toPrecision(3)) : Math.round(lift.kg);
+    const value = m.mp_flight_unit_kg({ value: kg.toLocaleString(locale) });
+    const named = esc.curve.label !== entry.name && entry.name !== undefined;
+    rows.push({
+      key: 'payload_escape',
+      label: m.fleet_spec_payload_escape({ c3: esc.c3.toLocaleString(locale) }),
+      value: `${lift.bound === 'atLeast' ? '≥ ' : ''}${value}${named || esc.curve.kind === 'points' ? ` · ${esc.curve.label}` : ''}`,
+    });
+  }
   push(m.fleet_spec_crew(), 'crew_capacity');
   push(m.fleet_spec_duration(), 'mission_duration_days', m.plan_sandbox_days);
   push(m.fleet_spec_volume(), 'pressurized_volume_m3', m.unit_m3_value);

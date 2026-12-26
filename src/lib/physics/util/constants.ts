@@ -20,19 +20,26 @@ export const AUPYR_TO_KMS = 4.7404;
 // ─── Gravitational parameters (µ = GM) — unit IN THE NAME ────────────────────
 /** Heliocentric µ in Gaussian units (Kepler's third law: 4π² AU³/yr²). */
 export const MU_SUN_AU3_YR2 = 4 * Math.PI ** 2;
+/** The same, in AU³/day² (the arcs' unit: positions in AU, times in days). */
+export const MU_SUN_AU3_D2 = MU_SUN_AU3_YR2 / (365.25 * 365.25);
 /** Heliocentric µ, IAU (km³/s²). */
 export const MU_SUN_KM3_S2 = 1.327_124_400_18e11;
 /** Geocentric µ, EGM96 (m³/s²). */
 export const MU_EARTH_M3_S2 = 3.986_004_418e14;
 /** Geocentric µ, EGM96 (km³/s²) = MU_EARTH_M3_S2 / 1e9. */
 export const MU_EARTH_KM3_S2 = 398_600.4418;
-/** Selenocentric µ (km³/s²). */
-export const MU_MOON_KM3_S2 = 4902.8;
+/** Selenocentric µ, JPL DE430 (km³/s²). */
+export const MU_MOON_KM3_S2 = 4902.800066;
 
 // ─── Earth geometry + standard gravity ───────────────────────────────────────
 export const R_EARTH_M = 6_371_000; // IUGG mean (volumetric) radius
 /** Earth mean radius (km) = R_EARTH_M / 1000. */
 export const R_EARTH_KM = 6371;
+/** Earth's equatorial radius (km, WGS-84): where the bulge matters (rotation speed, parallax,
+ *  geostationary height, parking orbits). */
+export const R_EARTH_EQ_KM = 6378.137;
+/** Earth's sidereal day (s): one turn against the stars. */
+export const EARTH_SIDEREAL_DAY_S = 86_164.0905;
 /** Standard gravity g₀ (m/s²) — the reference for Isp and Earth-relative weights. */
 export const G0 = 9.80665;
 
@@ -41,3 +48,14 @@ export const G0 = 9.80665;
 export const R_MOON_KM = 1737.4;
 /** Moon mean orbital radius / semi-major axis about Earth (km). */
 export const MOON_ORBIT_RADIUS_KM = 384_400;
+
+// ─── Time ────────────────────────────────────────────────────────────────────
+/** Julian Date of the Unix epoch, 1970-01-01T00:00:00Z. */
+export const JD_UNIX_EPOCH = 2_440_587.5;
+/** The app's simulation-day epoch as Unix ms: 2000-01-01T00:00:00Z (sim day 0). */
+export const SIM_DAY_EPOCH_MS = Date.UTC(2000, 0, 1);
+/** Julian Date of sim day 0 (= 2451544.5). */
+export const SIM_DAY_0_JD = JD_UNIX_EPOCH + SIM_DAY_EPOCH_MS / 86_400_000;
+
+/** The Moon's sidereal month (days): one turn against the stars. */
+export const MOON_SIDEREAL_PERIOD_DAYS = 27.321661;

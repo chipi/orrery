@@ -8,9 +8,11 @@
  * follow-up. Returns a geocentric ECI (TEME) position in km.
  */
 import type { Tle } from './tle';
+import { eccentricAnomaly } from '../ephemeris/kepler';
+import { R_EARTH_EQ_KM } from '../util/constants';
 import { MU_EARTH_KM3_S2 as MU } from '../util/constants'; // D10: one home (was a private dup)
 
-const RE = 6378.137; // km
+const RE = R_EARTH_EQ_KM; // km
 const J2 = 0.00108262998905;
 
 export interface EciVec {
@@ -23,16 +25,6 @@ export interface EciVec {
 export function semiMajorAxisKm(tle: Tle): number {
   const nRadPerSec = tle.meanMotionRadPerMin / 60;
   return Math.cbrt(MU / (nRadPerSec * nRadPerSec));
-}
-
-function solveKepler(m: number, e: number): number {
-  let ea = m;
-  for (let i = 0; i < 10; i++) {
-    const d = (ea - e * Math.sin(ea) - m) / (1 - e * Math.cos(ea));
-    ea -= d;
-    if (Math.abs(d) < 1e-10) break;
-  }
-  return ea;
 }
 
 /** Geocentric ECI (TEME) position of a satellite, km, at Julian Day `jd`. */
@@ -53,7 +45,7 @@ export function propagate(tle: Tle, jd: number): EciVec {
   const raan = tle.raanRad + raanDot * dtMin;
   const argp = tle.argpRad + argpDot * dtMin;
 
-  const E = solveKepler(M, e);
+  const E = eccentricAnomaly(M, e);
   const nu = Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e);
   const r = a * (1 - e * Math.cos(E));
   const xOrb = r * Math.cos(nu);

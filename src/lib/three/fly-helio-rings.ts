@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { equatorialToEclipticVec } from '$lib/physics/ephemeris/horizontal';
+import { J2000 } from '$lib/physics/ephemeris/time';
 
 /** Hang Saturn's rings on the context-planet Saturn: a flyby of Saturn on a mission bound elsewhere
  *  (Voyager 1 and 2, Pioneer 11) draws the context mesh, not the destination mesh, which has its own
@@ -25,20 +27,17 @@ export const URANUS_RING_KM = [
  *  its equator, nearly upright to the plane of the planets. */
 const URANUS_POLE_RA_DEG = 257.311;
 const URANUS_POLE_DEC_DEG = -15.175;
-const OBLIQUITY_J2000_DEG = 23.4393;
 
 /** Uranus' pole as a scene direction (x = ecliptic X, y = ecliptic Z, z = ecliptic Y). */
 export function uranusPoleScene(): THREE.Vector3 {
   const d = Math.PI / 180;
   const a = URANUS_POLE_RA_DEG * d;
   const de = URANUS_POLE_DEC_DEG * d;
-  const e = OBLIQUITY_J2000_DEG * d;
-  const xq = Math.cos(de) * Math.cos(a);
-  const yq = Math.cos(de) * Math.sin(a);
-  const zq = Math.sin(de);
-  const ye = yq * Math.cos(e) + zq * Math.sin(e);
-  const ze = -yq * Math.sin(e) + zq * Math.cos(e);
-  return new THREE.Vector3(xq, ze, ye).normalize();
+  const ecl = equatorialToEclipticVec(
+    { x: Math.cos(de) * Math.cos(a), y: Math.cos(de) * Math.sin(a), z: Math.sin(de) },
+    J2000,
+  );
+  return new THREE.Vector3(ecl.x, ecl.z, ecl.y).normalize();
 }
 
 /** Uranus' rings: narrow and dark, at their real radii in planet radii, in the equator's plane. The

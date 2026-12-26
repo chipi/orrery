@@ -173,7 +173,7 @@ describe('applyPlanSelectionToPage', () => {
 describe('applyPlanSelectionMoonToPage', () => {
   it('forces the Moon-mission sim speed before the cinematic reset', () => {
     const h = harness();
-    applyPlanSelectionMoonToPage(h.ctx, 9000, 3.5);
+    applyPlanSelectionMoonToPage(h.ctx, 'LANDING', 9000, 3.5);
     expect(h.values.simSpeed).toBe(0.4);
     expect(h.values.isMoonMission).toBe(true);
     expect(h.log.indexOf('simSpeed')).toBeLessThan(h.log.indexOf('resetCinematic'));

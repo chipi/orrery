@@ -9,6 +9,7 @@
 <script lang="ts">
   import { REGISTRY } from '$lib/physics/registry';
   import { recomputeNotebook, type CellComputed } from '../notebook';
+  import { moonOnDemand } from '../moon-on-demand.svelte';
   import { hydrateCells, type AskScenario } from '../ask-scenario';
   import FigureRenderer from '../FigureRenderer.svelte';
   import type { FigureSpec } from '$lib/physics/spec';
@@ -19,7 +20,18 @@
   }
   let { scenario, t }: Props = $props();
 
-  const computed = $derived(recomputeNotebook(hydrateCells(scenario.cells, REGISTRY), REGISTRY));
+  // A Moon decade a card needs loads on demand, then it recomputes (RFC-046).
+  const moon = moonOnDemand();
+  const needMoon = new Set<number>();
+  const computed = $derived.by(() => {
+    void moon.version;
+    needMoon.clear();
+    return recomputeNotebook(hydrateCells(scenario.cells, REGISTRY), REGISTRY, undefined, needMoon);
+  });
+  $effect(() => {
+    void computed;
+    moon.request(needMoon);
+  });
 
   function fmt(v: number): string {
     if (Math.abs(v) >= 1e6 || (Math.abs(v) < 0.001 && v !== 0)) return v.toExponential(3);
@@ -36,6 +48,8 @@
         return t('lab.blocked.invalid-wire', { step: c.fromIndex + 1, output: c.output });
       case 'compute-error':
         return t('lab.blocked.compute-error');
+      case 'loading':
+        return t('lab.blocked.loading-moon');
       case 'unknown-formula':
         return t('lab.ui.unknown-formula', { id: c.formulaId });
       default:

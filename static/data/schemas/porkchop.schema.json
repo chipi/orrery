@@ -11,10 +11,10 @@
     "tof_range_days",
     "steps",
     "mission_types",
-    "dv_orbit_insertion",
     "tof_axis_unit",
-    "grid",
-    "credit"
+    "grids",
+    "credit",
+    "dv_color_range"
   ],
   "properties": {
     "destination": {
@@ -78,29 +78,15 @@
       "items": {
         "type": "string",
         "enum": [
+          "ORBIT",
           "LANDING",
           "FLYBY"
         ]
       },
       "minItems": 1,
-      "maxItems": 2,
+      "maxItems": 3,
       "uniqueItems": true,
-      "description": "Mission types offered for this destination. Inner planets get both; gas giants FLYBY only (ADR-026 §Mission-type semantics)."
-    },
-    "dv_orbit_insertion": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "LANDING": {
-          "type": "number",
-          "minimum": 0
-        },
-        "FLYBY": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "description": "Per-mission-type ∆v added to each cell when displayed. FLYBY is always 0; LANDING is destination-specific (Mars ≈ 4.1, Venus ≈ 3.7, Mercury ≈ 8.6 km/s)."
+      "description": "The mission types baked for this destination: every type it allows (a gas giant has no Landing). RFC-044."
     },
     "tof_axis_unit": {
       "type": "string",
@@ -110,15 +96,47 @@
       ],
       "description": "Y-axis tick label unit. ADR-026 §Y-axis units: auto-switch to years when tof_range_days[1] > 730."
     },
-    "grid": {
-      "type": "array",
-      "items": {
-        "type": "array",
-        "items": {
-          "type": "number"
-        }
-      },
-      "description": "2D grid of ∆v values, indexed [row][col]. row = TOF axis (height = steps[1]); col = departure axis (width = steps[0]). Values are in km/s; sentinel 28 is used for cells where Lambert returned no solution."
+    "model": {
+      "type": "string",
+      "enum": [
+        "3d"
+      ],
+      "description": "Geometry the grid was solved in (RFC-043): '3d' with the real orbital tilts; the Earth→Moon grids too since RFC-046, from a launch site."
+    },
+    "loops": {
+      "description": "Full loops round the Sun before the arrival (RFC-045); absent for single-revolution grids.",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "branch": {
+      "description": "Which of the two loop transfers: the lower or the higher orbit (RFC-045); with loops only.",
+      "type": "string",
+      "enum": [
+        "lower",
+        "higher"
+      ]
+    },
+    "site": {
+      "description": "The launch site of an Earth→Moon grid (RFC-046): its parking-orbit planes set the cost; one grid a site.",
+      "type": "string",
+      "enum": [
+        "kennedy",
+        "baikonur",
+        "vostochny",
+        "sriharikota",
+        "wenchang",
+        "tanegashima"
+      ]
+    },
+    "solver": {
+      "type": "string",
+      "enum": [
+        "izzo"
+      ],
+      "description": "The kernel's Lambert solver that computed the grid (RFC-043: Izzo 2015)."
     },
     "credit": {
       "type": "string",
@@ -126,13 +144,78 @@
       "description": "Provenance + how the grid was computed. Required so future readers can trace the values back."
     },
     "dv_color_range": {
-      "type": "array",
-      "items": {
-        "type": "number"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ORBIT": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "LANDING": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "FLYBY": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
       },
-      "minItems": 2,
-      "maxItems": 2,
-      "description": "Optional heatmap colour-scale window [min, max] in km/s. Omitted → default heliocentric span [3.2, 16.2]. The geocentric Earth→Moon grid sets a narrow range (~3.9–4.3) so its porkchop isn't a flat single-colour blob (ADR-085)."
+      "description": "Heatmap colour window [min, max] in km/s per mission type: the cheapest cell to 6 km/s above it (RFC-044). The geocentric Earth→Moon grid sets a narrow range so its porkchop isn't a flat blob (ADR-085)."
+    },
+    "grids": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ORBIT": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "LANDING": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "FLYBY": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "description": "Per mission type, what the mission burns after a 200 km Earth parking orbit (km/s, unclamped; src/lib/physics/transfer/mission-dv.ts, RFC-044), indexed [row][col]: row = TOF axis (height = steps[1]), col = departure axis (width = steps[0]). Null where no transfer exists."
     }
   }
 }

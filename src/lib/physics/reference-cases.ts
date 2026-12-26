@@ -2,11 +2,13 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R33 (R19, a secondary source, retired) are the proposal's reference ledger
+ * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
 import { VOYAGER2_FLYBYS } from './voyager2-flybys.data';
+import { EQUATORIAL_RADIUS_KM as PLANET_EQUATORIAL_RADIUS_KM } from './transfer/planet-gm';
+import { R_EARTH_EQ_KM } from './util/constants';
 
 const V2_JUPITER = VOYAGER2_FLYBYS.find((f) => f.planet === 'jupiter')!;
 
@@ -136,6 +138,108 @@ export const REF_SOURCES = {
     url: 'https://apollojournals.org/afj/ap11fj/pdf/19740072963_as11-entry-analysis-19700220.pdf',
     primary: true,
   },
+  R36: {
+    title:
+      'Burke, Falck & McGuire (NASA Glenn), Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities 2026 to 2045 (NASA/TM-2010-216764, Oct 2010)',
+    url: 'https://ntrs.nasa.gov/citations/20100037210',
+    primary: true,
+  },
+  R37: {
+    title: 'ULA, Atlas V MSL mission overview booklet (2011)',
+    url: 'https://www.ulalaunch.com/docs/default-source/news-items/av_msl_mob.pdf',
+    primary: true,
+  },
+  R38: {
+    title: 'ULA, Atlas V MAVEN mission overview booklet (2013)',
+    url: 'https://www.ulalaunch.com/docs/default-source/news-items/av_maven_mob.pdf',
+    primary: true,
+  },
+  R39: {
+    title: 'ULA, Atlas V InSight mission overview booklet (2018)',
+    url: 'https://www.ulalaunch.com/docs/default-source/launch-booklets/mob_insightfinal.pdf',
+    primary: true,
+  },
+  R40: {
+    title: 'NASA, Mars InSight launch press kit (May 2018)',
+    url: 'https://solarsystem.nasa.gov/system/downloadable_items/2705_mars_insight_launch_presskit.pdf',
+    primary: true,
+  },
+  R41: {
+    title:
+      'Abilleira, 2011 MSL Trajectory Reconstruction and Performance from Launch Through Landing (NASA NTRS)',
+    url: 'https://ntrs.nasa.gov/citations/20150007334',
+    primary: true,
+  },
+  R42: {
+    title: 'JPL, NASA Mars spacecraft ready for Sept. 21 orbit insertion (MAVEN, 2014)',
+    url: 'https://www.jpl.nasa.gov/news/nasa-mars-spacecraft-ready-for-sept-21-orbit-insertion/',
+    primary: true,
+  },
+  R43: {
+    title: 'NASA/JPL Solar System Dynamics, Small-Body Mission Design API (mode M)',
+    url: 'https://ssd-api.jpl.nasa.gov/doc/mdesign.html',
+    primary: true,
+  },
+  R44: {
+    title: 'NASA PDS, Magellan mission catalog (MGN-V-RSS-1-BSR-V1, mission.cat)',
+    url: 'https://pds-geosciences.wustl.edu/mgn/mgn-v-rss-1-bsr-v1/mg_2312/catalog/mission.cat',
+    primary: true,
+  },
+  R45: {
+    title:
+      'Imbriale (ed.), Spaceborne Antennas for Planetary Exploration (JPL DESCANSO series 8, 2006), §5.1 Magellan, p. 214',
+    url: 'https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_05.pdf',
+    primary: true,
+  },
+  // The Earth→Moon chart's launch sites (RFC-046 decision 2): their azimuths or inclinations.
+  R46: {
+    title:
+      'NASA MSFC, Apollo 10 (AS-505) Saturn V Technical Information Summary (1970): "launched from Kennedy Space Center, complex 39B on a flight azimuth between 72 and 108 degrees"',
+    url: 'https://ntrs.nasa.gov/citations/19700015780',
+    primary: true,
+  },
+  R47: {
+    title:
+      'ILS, Proton Launch System Mission Planner\'s Guide, Rev. 7 (2009), §2: "launch inclinations of 51.5°, 64.8°, and 72.6° are standard inclinations from the Baikonur Cosmodrome"',
+    url: 'https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%202.pdf',
+    primary: true,
+  },
+  R48: {
+    title:
+      'ISRO, LVM3-M4 / Chandrayaan-3 mission brochure (2023): inclination 21.3°, launch azimuth 107°',
+    url: 'https://new1.isro.gov.in/media_isro/pdf/Missions/LVM3/LVM3M4_Chandrayaan3_brochure.pdf',
+    primary: true,
+  },
+  R49: {
+    title:
+      'JAXA, H-IIA F17 launch plan (PLANET-C, the Venus probe Akatsuki, 2010): azimuth 93°, a circular orbit "with an inclination of 30.0 degrees"; JAXA, XRISM media kit (2023, SLIM rode with it): 550 km, inclination 31°',
+    url: 'https://global.jaxa.jp/countdown/f17/pdf/plan_h2af17_e.pdf',
+    primary: true,
+  },
+  R50: {
+    title:
+      'RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023): the initial parking orbit, 267 × 281 km at 51.73°',
+    url: 'https://www.russianspaceweb.com/luna-glob-flight.html',
+    primary: false,
+  },
+  R53: {
+    title:
+      'Dutta & Smith, Mission Sizing and Trade Studies for Low Ballistic Coefficient Entry Systems to Venus, IEEE Aerospace Conference 2012, Table 1 (past Venus entries, compiled from its references 1-6)',
+    url: 'https://ntrs.nasa.gov/api/citations/20120006657/downloads/20120006657.pdf',
+    primary: false,
+  },
+  R52: {
+    title:
+      "NASA SP-4029, Apollo by the Numbers (Orloff, 2000): each mission's Timeline (translunar injection, lunar orbit insertion ignition, GMT) and Lunar Orbit Phase (LOI cutoff velocity change) tables, Apollo 8-17",
+    url: 'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/SP-4029.htm',
+    primary: true,
+  },
+  R51: {
+    title:
+      'Orbital Radar, Wenchang spaceport: "Inclination Range ~19°–100°+" (no launch azimuths given)',
+    url: 'https://orbitalradar.com/spaceports/wenchang',
+    primary: false,
+  },
 } as const satisfies Record<string, RefSource>;
 
 export type RefSourceId = keyof typeof REF_SOURCES;
@@ -161,7 +265,7 @@ export interface RefCase {
   values: Record<string, RefValue>;
 }
 
-const FT_PER_S_TO_KM_PER_S = 0.0003048;
+export const FT_PER_S_TO_KM_PER_S = 0.0003048;
 const FT2_PER_S2_TO_KM2_PER_S2 = 0.0003048 ** 2;
 const ft = (v: number): number => v * FT_PER_S_TO_KM_PER_S;
 /** The international nautical mile, exactly 1,852 m. */
@@ -418,6 +522,19 @@ export const REFERENCE_CASES = {
     date: '1978-12-09',
     values: { entryInterfaceAlt: { value: 200, unit: 'km', source: 'R31' } },
   },
+  // R53 Table 1, Venera 13 (1981): β 387 kg/m², γ -18 to -21 deg, 11.2 km/s, 138-167 g. The angle
+  // is the range's middle and the deceleration its top (computed here, from the printed range).
+  venera13: {
+    id: 'venera13',
+    labelKey: 'lab.ref.venera13',
+    date: '1982-03-01',
+    values: {
+      entrySpeed: { value: 11.2, unit: 'km/s', source: 'R53' },
+      entryAngle: { value: -19.5, unit: 'deg', source: 'R53', computed: true },
+      ballisticCoeff: { value: 387, unit: 'kg/m2', source: 'R53' },
+      peakDecel: { value: 167, unit: 'g', source: 'R53' },
+    },
+  },
   // "The trajectory calculation was begun at an altitude of 450 km, where the datum is the
   // altitude at which the pressure is one bar" (R32)
   galileoProbe: {
@@ -500,14 +617,9 @@ export const ascentPointSi = (
  * geostationary read 35,793 km instead of 35,786).
  */
 export const EQUATORIAL_RADIUS_SOURCE = 'R16' satisfies RefSourceId;
+// The kernel's tables (audit, 2026-12-25: this was a second copy of the same R16 numbers); Earth is
+// the kernel's 6,378.137 km (R16 prints 6,378.1366, 0.4 m apart).
 export const EQUATORIAL_RADIUS_KM: Readonly<Record<string, number>> = {
-  mercury: 2440.53,
-  venus: 6051.8,
-  earth: 6378.1366,
-  mars: 3396.19,
-  jupiter: 71492,
-  saturn: 60268,
-  uranus: 25559,
-  neptune: 24764,
-  pluto: 1188.3,
+  ...PLANET_EQUATORIAL_RADIUS_KM,
+  earth: R_EARTH_EQ_KM,
 };

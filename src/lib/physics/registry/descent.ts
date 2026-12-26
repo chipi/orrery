@@ -2,24 +2,27 @@
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { logSpace } from '../util/log-space';
 import { poweredDescentDvKms } from '../mechanics/descent';
+import { moonLandingFromCircular } from '../transfer/mission-dv';
 import { MU_BODY_M3_S2, R_BODY_M } from '../descent/descent-physics-constants';
 import { terminalVelocityMs, SURFACE_DENSITY_KGM3 } from '../mechanics/atmosphere';
 import { bodyGravityMs2 } from '../mechanics/bodies';
 import { locationModel } from '../util/location';
-import { poweredDescentThrottle } from '../systems/powered-descent';
+import { bodyGravity, integrateDescent, type DescentBody } from '../descent/descent-physics';
 import {
   flyEntry,
   entryCorridor,
   solveEntryBankForRange,
   compareEntryComputers,
   ENTRY_ALT_M,
+  APOLLO_CM_BALLISTIC_COEFF,
 } from '../descent/capsule-entry';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
 import { REFERENCE_CASES } from '../reference-cases';
 
 const A11 = REFERENCE_CASES.apollo11.values;
 import { MU_EARTH_M3_S2, R_EARTH_M } from '../ascent/ascent-physics-constants';
-import { G0 } from '../util/constants';
+import { MU_MOON_KM3_S2, R_MOON_KM, G0 } from '../util/constants';
+import { circularSpeed } from '../mechanics/orbits';
 
 /**
  * Powered-descent Δv — M3 "land on the Moon" rung. A constant-thrust braking burn from
@@ -57,7 +60,11 @@ export const descentBurn: FormulaDef<{ vOrbitKms: number; twr: number }> = {
       max: 20,
     },
   ],
-  outputs: [{ key: 'descentDv', labelKey: 'lab.f.descent.dv', units: 'km/s' }],
+  outputs: [
+    { key: 'descentDv', labelKey: 'lab.f.descent.dv', units: 'km/s' },
+    // beside the estimate, the kernel's own number for a Moon landing (operator F2, 2026-12-25)
+    { key: 'moonFlownDv', labelKey: 'lab.f.descent.moon-flown', units: 'km/s' },
+  ],
   compute: ({ vOrbitKms, twr }) => {
     // Untrusted (MCP) inputs must reject fail-honest — never a NaN readout (review M-1).
     if (!Number.isFinite(vOrbitKms) || !Number.isFinite(twr) || vOrbitKms < 0) {
@@ -80,7 +87,14 @@ export const descentBurn: FormulaDef<{ vOrbitKms: number; twr: number }> = {
     const dv = poweredDescentDvKms(vOrbitKms, twr);
     const gLossKms = dv - vOrbitKms; // v_orbit/(TWR−1)
     return {
-      values: { descentDv: { value: dv, units: 'km/s' } },
+      values: {
+        descentDv: { value: dv, units: 'km/s' },
+        // from /plan's 100 km lunar orbit: the descent-orbit burn and the flown powered descent
+        moonFlownDv: {
+          value: moonLandingFromCircular(MU_MOON_KM3_S2, R_MOON_KM + 100, R_MOON_KM),
+          units: 'km/s',
+        },
+      },
       status: { ok: true },
       assumptions: ['lab.assume.uniform-g', 'lab.assume.no-drag', 'lab.assume.constant-thrust'],
       figure: {
@@ -177,54 +191,54 @@ export const poweredDescent: FormulaDef<{
         assumptions: ['lab.assume.vertical-descent'],
       } satisfies FormulaResult;
     }
+    // The kernel's descent integrator (audit C2): a vertical powered descent from 2.5 km under the
+    // shared throttle law, the same integrator /fly's landers fly; no drag (an engine-only lesson),
+    // the mass held (no Isp given), as the card's model always assumed.
     const START_ALT_M = 2500;
     const GAIN = 0.09; // schedule slope: v_target = 0.09 · altitude
     const TERM_MS = 1; // survivable touchdown speed
-    const dt = 0.1;
-    let h = START_ALT_M;
-    let v = startSpeedMs;
-    let dvUsed = 0;
-    let peakG = 0;
     const SOFT_MS = 3; // the verdict's line: a touchdown under this is soft
-    const maxThrust = gMs2 + maxBrakeG * G0;
+    // the brake cap above the integrator's own surface gravity (μ/R², descent tables)
+    const maxThrust = bodyGravity(0, body as DescentBody) + maxBrakeG * G0;
+    const run = integrateDescent(
+      {
+        siteId: 'lab-powered-descent',
+        missionId: 'lab-powered-descent',
+        body: body as DescentBody,
+        landingSite: { lat: 0, lon: 0 },
+        entryState: { altitudeM: START_ALT_M, velocityMs: startSpeedMs, flightPathAngleDeg: 90 },
+        entryMassKg: 1000,
+        entryCdA: 0,
+        retroPropellantKg: 1e9,
+        phases: [
+          {
+            kind: 'powered_retro',
+            endTrigger: { type: 'ground', value: 0 },
+            maxBrakeG,
+            descentRateGain: GAIN,
+            terminalVelocityMs: TERM_MS,
+            events: [],
+          },
+        ],
+        source_tier: 'flagship',
+      },
+      { dtS: 0.1, sampleDtS: 0.5 },
+    );
     // Every 0.5 s over the whole descent (thinned to 400 at the end), with the time and the
     // throttle as a share of the model's maximum thrust (gravity plus the brake cap).
-    let samples: { altKm: number; speedMs: number; tS: number; throttle: number }[] = [
-      { altKm: h / 1000, speedMs: v, tS: 0, throttle: 0 },
-    ];
-    let step = 0;
-    let lastThrottle = 0;
-    let tNow = 0;
-    for (let t = 0; h > 0 && t < 600; t += dt) {
-      const cmd = poweredDescentThrottle({
-        altitudeM: h,
-        speedMs: v,
-        gravityMs2: gMs2,
-        maxBrakeMs2: maxBrakeG * G0,
-        descentRateGain: GAIN,
-        terminalVelocityMs: TERM_MS,
-        dtS: dt,
-      });
-      v = cmd.nextSpeedMs;
-      h -= v * dt;
-      dvUsed += cmd.thrustAccelMs2 * dt;
-      peakG = Math.max(peakG, cmd.thrustAccelMs2 / G0);
-      step += 1;
-      tNow = t + dt;
-      lastThrottle = cmd.thrustAccelMs2 / maxThrust;
-      if (step % 5 === 0)
-        samples.push({
-          altKm: Math.max(0, h) / 1000,
-          speedMs: v,
-          tS: tNow,
-          throttle: lastThrottle,
-        });
-    }
-    samples.push({ altKm: Math.max(0, h) / 1000, speedMs: v, tS: tNow, throttle: lastThrottle });
+    let samples = run.states.map((st) => ({
+      altKm: Math.max(0, st.altM) / 1000,
+      speedMs: st.velocityMs,
+      tS: st.t,
+      throttle: st.thrustN / Math.max(1, st.massKg) / maxThrust,
+    }));
     if (samples.length > 400) {
       const n = samples.length;
       samples = Array.from({ length: 400 }, (_, i) => samples[Math.round((i * (n - 1)) / 399)]);
     }
+    const v = run.touchdownVelocityMs;
+    const peakG = run.peakDecel.g;
+    const dvUsed = run.retroDvMs;
     const touchdownMs = v;
     const landedSoft = touchdownMs < SOFT_MS;
     const values: Record<string, Quantity> = {
@@ -234,8 +248,8 @@ export const poweredDescent: FormulaDef<{
     };
     const figure = {
       kind: 'descent-guidance' as const,
-      provenance: { fidelity: 'computed' as const, module: 'systems/powered-descent' },
-      assumptions: ['lab.assume.vertical-descent', 'lab.assume.constant-gravity'],
+      provenance: { fidelity: 'computed' as const, module: 'descent/descent-physics' },
+      assumptions: ['lab.assume.vertical-descent'],
       samples,
       scheduleGain: GAIN,
       terminalMs: TERM_MS,
@@ -265,7 +279,7 @@ export const poweredDescent: FormulaDef<{
     return {
       values,
       status: landedSoft ? { ok: true } : { ok: false, reasonKey: 'lab.f.pdescent.err-crash' },
-      assumptions: ['lab.assume.vertical-descent', 'lab.assume.constant-gravity'],
+      assumptions: ['lab.assume.vertical-descent'],
       figure,
     } satisfies FormulaResult;
   },
@@ -278,8 +292,8 @@ export const poweredDescent: FormulaDef<{
  * over-g) or down (dig in, avoid skipping back to space). This lesson flies the descent kernel
  * (`descent/capsule-entry`, the integrator /fly's capsules fly, ADR-088 Phase 0d) at a held bank
  * and — the honest teaching claim — measures the SURVIVABLE ENTRY-ANGLE CORRIDOR: shallow edge
- * flown lift-down, steep edge flown lift-up. A ballistic capsule's is a knife-edge (0.77° at
- * 11 km/s), and Apollo's L/D≈0.3 widens it about 3.5× (2.67°). Raise the lift-to-drag and the
+ * flown lift-down, steep edge flown lift-up. A ballistic capsule's is a knife-edge (0.79° at
+ * 11 km/s, 12 g, the Apollo CM's 310 kg/m²), and Apollo's L/D≈0.3 widens it about 3.4× (2.72°). Raise the lift-to-drag and the
  * corridor widens; that widening is why every crewed lunar return has flown a lifting entry.
  */
 export const entrySteering: FormulaDef<{
@@ -367,7 +381,7 @@ export const entrySteering: FormulaDef<{
     }
     // lunar return: Apollo 11's flown entry speed, 36,194 ft/s (R3)
     const V0 = REFERENCE_CASES.apollo11.values.entrySpeed.value * 1000;
-    const BC = 400; // ballistic coefficient (Apollo-class capsule, kg/m²)
+    const BC = APOLLO_CM_BALLISTIC_COEFF; // the command module's, as /fly flies it
     const lift = entryCorridor({ entryVelocityMs: V0, liftToDrag, ballisticCoeff: BC, gLimitG });
     const ball = entryCorridor({ entryVelocityMs: V0, liftToDrag: 0, ballisticCoeff: BC, gLimitG });
     const traj = flyEntry(
@@ -498,8 +512,8 @@ export const entryRangeControl: FormulaDef<{
       } satisfies FormulaResult;
     }
     // return from low orbit: the circular speed at the entry interface, from Earth's GM
-    const V0 = Math.sqrt(MU_EARTH_M3_S2 / (R_EARTH_M + ENTRY_ALT_M));
-    const BC = 400; // Apollo-class capsule ballistic coefficient (kg/m²)
+    const V0 = circularSpeed(R_EARTH_M + ENTRY_ALT_M, MU_EARTH_M3_S2);
+    const BC = APOLLO_CM_BALLISTIC_COEFF; // the command module's, as /fly flies it
     const dyn = { entryVelocityMs: V0, entryAngleDeg, liftToDrag, ballisticCoeff: BC };
     const solve = solveEntryBankForRange(dyn, targetRangeKm * 1000);
     const bankDeg = (Math.acos(Math.max(-1, Math.min(1, solve.bankCos))) * 180) / Math.PI;
@@ -553,17 +567,11 @@ export const entryRangeControl: FormulaDef<{
 };
 
 /**
- * The command module's ballistic coefficient as /fly's Apollo 11 entry flies it: the entry mass
- * from the mission report (5,486 kg), over a drag area the profile estimates (17.7 m²).
- */
-const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
-
-/**
- * The bank the kernel's range control solves for Apollo 11's planned entry (85.36°), held here so
+ * The bank the kernel's range control solves for Apollo 11's planned entry (85.37°), held here so
  * a call flies two entries, not 30: with the solve inside, CI's runner took 2.1 s of CPU a call
  * against the 2 s compute budget. capsule-entry.test.ts pins it to the live solve.
  */
-export const APOLLO11_PLANNED_BANK_COS = 0.080838613212108557;
+export const APOLLO11_PLANNED_BANK_COS = 0.08064997941255557;
 
 /**
  * Fixed bank against closed loop (ADR-104). Apollo 11's flown entry (R3, R35), planned once for

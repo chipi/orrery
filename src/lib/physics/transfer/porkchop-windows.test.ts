@@ -11,8 +11,8 @@
  * months off — while a hand-set Mars L0 hid it for Mars and broke /fly's Mars instead.
  */
 import { describe, expect, it } from 'vitest';
-import { computePorkchopGrid, DV_FAILED } from './lambert-grid';
-import { solveLambertPrograde, solveLambert } from './lambert';
+import { computePorkchopFields, DV_FAILED } from './lambert-grid';
+import { lambert } from './lambert';
 import { MU_SUN, type DestinationId } from './lambert-grid.constants';
 import { heliocentric, julianDay, type PlanetId } from '../ephemeris';
 
@@ -50,65 +50,65 @@ function bestDepartureNear(
   halfWindow: number,
   tof: [number, number],
 ): { day: number; dv: number } {
-  const res = computePorkchopGrid(
-    {
-      id: 0,
-      depRange: [aroundDay - halfWindow, aroundDay + halfWindow],
-      arrRange: tof,
-      steps: [90, 60],
-      destinationId: dest,
-    },
-    () => {},
-    () => false,
-  )!;
+  const f = computePorkchopFields(
+    { depRange: [aroundDay - halfWindow, aroundDay + halfWindow], arrRange: tof, steps: [90, 60] },
+    dest,
+  );
   let best = { day: NaN, dv: Infinity };
-  res.grid.forEach((row) =>
-    row.forEach((dv, i) => {
-      if (dv < best.dv) best = { day: res.depDays[i]!, dv };
+  f.c3.forEach((row, j) =>
+    row.forEach((c3, i) => {
+      const dv = Math.sqrt(c3) + f.vInfArr[j]![i]!;
+      if (dv < best.dv) best = { day: f.depDays[i]!, dv };
     }),
   );
   return best;
 }
 
-describe('porkchop windows match the JPL Hohmann phase dates', () => {
-  const cases: [DestinationId, [number, number], number, number][] = [
-    // destination, TOF range (days), tolerance (days), Hohmann Δv (km/s, circular textbook)
-    ['venus', [80, 320], 21, 5.21],
-    ['mars', [120, 400], 35, 5.59],
-    ['jupiter', [700, 1400], 21, 14.43],
+// In 3D (RFC-043) a Hohmann transfer sits on the 180° ridge: the plane change it needs at the
+// destination's tilt makes it expensive, so the cheapest window moves into the Type I or Type II
+// lobe on either side. Measured 2026-12-20: the best cell is 4-66 days from the planar Hohmann phase
+// date at 0.997-1.56× the circular Hohmann Δv (Venus, tilted 3.4°, the most). This keeps the
+// invariants the 3D model must hold; the precise check is porkchop-acceptance.test.ts (NASA Glenn).
+describe('porkchop windows sit near the JPL Hohmann phase dates', () => {
+  const cases: [DestinationId, [number, number], number][] = [
+    // destination, TOF range (days), Hohmann Δv (km/s, circular textbook)
+    ['venus', [80, 320], 5.21],
+    ['mars', [120, 400], 5.59],
+    ['jupiter', [700, 1400], 14.43],
   ];
-  for (const [dest, tof, tol, hohmannDv] of cases) {
-    it(`${dest}: every window within ${tol} days of the JPL date, Δv near Hohmann`, () => {
+  for (const [dest, tof, hohmannDv] of cases) {
+    it(`${dest}: a window within 70 days of every Hohmann phase date, never cheaper than 0.95× Hohmann`, () => {
       const refs = jplHohmannDays(dest, 1460);
       expect(refs.length).toBeGreaterThan(0);
       for (const ref of refs) {
         const { day, dv } = bestDepartureNear(dest, ref, 120, tof);
-        expect(Math.abs(day - ref)).toBeLessThanOrEqual(tol);
+        expect(Math.abs(day - ref)).toBeLessThanOrEqual(70);
         expect(dv).toBeLessThan(DV_FAILED);
-        expect(Math.abs(dv - hohmannDv)).toBeLessThan(0.25);
+        expect(dv).toBeGreaterThan(0.95 * hohmannDv);
       }
     });
   }
 });
 
-describe('solveLambertPrograde — long-way and slow transfers', () => {
+describe('lambert — long-way transfers', () => {
   it('solves a prograde Earth → Venus transfer sweeping more than 180°', () => {
     // Venus 200° ahead of Earth: the short-way chord answer would be retrograde.
-    const r1: [number, number] = [1, 0];
     const ang = (200 * Math.PI) / 180;
-    const r2: [number, number] = [0.723 * Math.cos(ang), 0.723 * Math.sin(ang)];
-    const res = solveLambertPrograde(r1, r2, 180 / 365.25, MU_SUN);
+    const r2 = { x: 0.723 * Math.cos(ang), y: 0.723 * Math.sin(ang), z: 0 };
+    const res = lambert({ x: 1, y: 0, z: 0 }, r2, 180 / 365.25, MU_SUN);
     expect(res).not.toBeNull();
     // A prograde long-way transfer to an inner planet sweeps 200° in 180 d: a is between the two orbits.
     expect(res!.a).toBeGreaterThan(0.723 / 2);
     expect(res!.a).toBeLessThan(1.2);
+    expect(res!.v1.y).toBeGreaterThan(0); // prograde: moving counter-clockwise at r1
   });
 
-  it('matches the plain short-way solve when the transfer is under 180°', () => {
-    const r1: [number, number] = [1, 0];
-    const r2: [number, number] = [0, 1.524];
-    const a = solveLambertPrograde(r1, r2, 200 / 365.25, MU_SUN)!;
-    const b = solveLambert(r1, r2, 200 / 365.25, MU_SUN)!;
-    expect(a.a).toBeCloseTo(b.a, 9);
+  it('the long way and the short way are different transfers', () => {
+    const ang = (200 * Math.PI) / 180;
+    const r2 = { x: 0.723 * Math.cos(ang), y: 0.723 * Math.sin(ang), z: 0 };
+    const pro = lambert({ x: 1, y: 0, z: 0 }, r2, 180 / 365.25, MU_SUN)!;
+    const retro = lambert({ x: 1, y: 0, z: 0 }, r2, 180 / 365.25, MU_SUN, { retrograde: true })!;
+    expect(pro.v1.y).toBeGreaterThan(0);
+    expect(retro.v1.y).toBeLessThan(0);
   });
 });

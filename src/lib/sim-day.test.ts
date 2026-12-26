@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { dateToSimDay } from './sim-day';
+import { dateToSimDay, jdToSimDay, simDayToJd } from './sim-day';
+import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
 
 describe('dateToSimDay', () => {
   it('returns 0 for the epoch (2000-01-01)', () => {
@@ -37,5 +38,18 @@ describe('dateToSimDay', () => {
 
   it('round-trips through the day count: same date → same day', () => {
     expect(dateToSimDay('2024-01-19')).toBe(dateToSimDay('2024-01-19'));
+  });
+});
+
+describe('simDayToJd / jdToSimDay', () => {
+  it('sim day 0 is JD 2451544.5 (2000-01-01T00:00Z), the ephemeris epoch', () => {
+    expect(simDayToJd(0)).toBe(2451544.5);
+    expect(SIM_DAY_0_JD).toBe(2451544.5);
+  });
+
+  it('agree with dateToSimDay on a calendar date and round-trip', () => {
+    const d = dateToSimDay('2026-06-15') as number;
+    expect(simDayToJd(d)).toBe(Date.UTC(2026, 5, 15) / 86_400_000 + 2440587.5);
+    expect(jdToSimDay(simDayToJd(d))).toBe(d);
   });
 });

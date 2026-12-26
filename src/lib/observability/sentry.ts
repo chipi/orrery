@@ -159,6 +159,10 @@ export function initSentry(): void {
       ) {
         return null;
       }
+      //    - the i18n route map failing (ORRERY-PROD-KV and ~880 more, 2026-12): one crawler
+      //      that gives up on the fetch, a new issue per page. Kept, grouped by kind.
+      const routeMap = /^i18n route map: (HTTP \d+)?/.exec(exc?.value ?? '');
+      if (routeMap) event.fingerprint = ['i18n-route-map', routeMap[1] ?? 'network'];
       // 1. URL — preserve path, strip query + hash.
       if (event.request?.url) {
         try {

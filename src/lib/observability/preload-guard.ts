@@ -36,24 +36,31 @@ export function installPreloadReloadGuard(): void {
   if (typeof window === 'undefined' || installed) return;
   installed = true;
   window.addEventListener('vite:preloadError', (e) => {
-    let last = 0;
-    try {
-      last = Number(sessionStorage.getItem(SKEW_KEY) || '0');
-    } catch {
-      /* storage unavailable */
-    }
-    if (Date.now() - last < SKEW_WINDOW_MS) return;
-    e.preventDefault();
-    try {
-      sessionStorage.setItem(SKEW_KEY, String(Date.now()));
-    } catch {
-      /* storage unavailable */
-    }
-    reloading = true;
-    if (pendingTarget && pendingTarget !== window.location.href)
-      window.location.assign(pendingTarget);
-    else window.location.reload();
+    if (reloadForSkew(pendingTarget)) e.preventDefault();
   });
+}
+
+/**
+ * Loads `target` (or reloads this page) for a fresh build, at most once per window; false when
+ * a reload inside the window already failed to help, so the caller lets the error surface.
+ */
+export function reloadForSkew(target: string | null): boolean {
+  let last = 0;
+  try {
+    last = Number(sessionStorage.getItem(SKEW_KEY) || '0');
+  } catch {
+    /* storage unavailable */
+  }
+  if (Date.now() - last < SKEW_WINDOW_MS) return false;
+  try {
+    sessionStorage.setItem(SKEW_KEY, String(Date.now()));
+  } catch {
+    /* storage unavailable */
+  }
+  reloading = true;
+  if (target && target !== window.location.href) window.location.assign(target);
+  else window.location.reload();
+  return true;
 }
 
 /** Test seam: allow re-installing in a fresh jsdom window. */

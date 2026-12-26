@@ -15,8 +15,10 @@
 
 import { R_EARTH_AU, R_MARS_AU, type DestinationId } from './lambert-grid.constants';
 import { bodyOrbit, bodyPosition } from '../ephemeris/bodies';
-import { lambertLeg3 } from './conic-leg';
-import { MU_SUN_AU3_YR2, AUPYR_TO_KMS } from '../util/constants';
+import { lambert, propagateConic } from './lambert';
+import { circularSpeed, visViva } from '../mechanics/orbits';
+import { NO_LOOPS, type LoopFamily } from './loops';
+import { MU_SUN_AU3_YR2, MU_SUN_AU3_D2, AUPYR_TO_KMS, SIM_DAY_EPOCH_MS } from '../util/constants';
 
 /** Mars-specific Hohmann transfer constants — kept as named exports for
  *  back-compat with /fly free-return rendering (ORRERY DEMO scenario). */
@@ -38,7 +40,7 @@ export type Vec2 = { x: number; z: number; y?: number };
 const toArc = (p: { x: number; y: number; z: number }): Vec2 => ({ x: p.x, z: p.y, y: p.z });
 
 /** Today as a simulation day (days from 2000-01-01): the default date a ring is drawn for. */
-const todaySimDay = () => (Date.now() - Date.UTC(2000, 0, 1)) / 86_400_000;
+const todaySimDay = () => (Date.now() - SIM_DAY_EPOCH_MS) / 86_400_000;
 
 /** Earth on `day` (days from 2000-01-01): JPL's Keplerian elements, the point the porkchop grids
  *  depart from. */
@@ -109,8 +111,8 @@ export function outboundArc(
   if (arrivalVInfKms != null && arrivalVInfKms > 0) {
     // Compute the Hohmann-baseline V∞ for the destination via vis-viva.
     // µ_Sun = 4π² in AU³/yr²; AU/yr → km/s = 4.7404 (IAU 2012). Both from ../util/constants (D10).
-    const vTransferArrival = Math.sqrt(MU_SUN_AU3_YR2 * (2 / destA - 1 / a)) * AUPYR_TO_KMS;
-    const vDestCircular = Math.sqrt(MU_SUN_AU3_YR2 / destA) * AUPYR_TO_KMS;
+    const vTransferArrival = visViva(destA, a, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
+    const vDestCircular = circularSpeed(destA, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
     const hohmannVInfKms = Math.abs(vTransferArrival - vDestCircular);
     if (hohmannVInfKms > 0.1) {
       const ratio = arrivalVInfKms / hohmannVInfKms;
@@ -234,8 +236,8 @@ export function transferEllipse(
     chord > 1e-15 &&
     Number.isFinite(arrivalVInfKms)
   ) {
-    const vTransferArrival = Math.sqrt(MU_SUN_AU3_YR2 * (2 / r2 - 1 / a)) * AUPYR_TO_KMS;
-    const vDestCircular = Math.sqrt(MU_SUN_AU3_YR2 / r2) * AUPYR_TO_KMS;
+    const vTransferArrival = visViva(r2, a, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
+    const vDestCircular = circularSpeed(r2, MU_SUN_AU3_YR2) * AUPYR_TO_KMS;
     const hohmannVInfKms = Math.abs(vTransferArrival - vDestCircular);
     if (hohmannVInfKms > 0.1) {
       const ratio = arrivalVInfKms / hohmannVInfKms;
@@ -418,10 +420,11 @@ function tangent(arc: Vec2[], i: number): Vec2 {
 
 /**
  * The transfer a coasting craft flies from `from` (on `depDay`) to `to` (on `arrDay`): Lambert's
- * problem in 3D between the two true positions, prograde, within one revolution, sampled at
+ * problem in 3D between the two true positions, prograde, within one revolution or after the
+ * `family`'s loops round the Sun (RFC-045), sampled at
  * `steps` + 1 evenly spaced times (a point per index is a point per time step, so the ship speeds
- * up near perihelion as it should). Null where no single-revolution conic fits the dates (a
- * resonant loop, a flight slower than the time allows): the caller keeps its drawn shape.
+ * up near perihelion as it should). Null only for degenerate input (no time, coincident or exactly
+ * opposite points): the caller then keeps its drawn shape.
  */
 export function lambertArc(
   from: Vec2,
@@ -429,16 +432,17 @@ export function lambertArc(
   depDay: number,
   arrDay: number,
   steps: number,
+  family: LoopFamily = NO_LOOPS,
 ): Vec2[] | null {
   const tof = arrDay - depDay;
   if (!(tof > 0)) return null;
-  const leg = lambertLeg3(
-    { x: from.x, y: from.z, z: from.y ?? 0 },
-    { x: to.x, y: to.z, z: to.y ?? 0 },
-    tof,
-    1e-3,
-  );
-  if (!leg) return null;
+  const r1 = { x: from.x, y: from.z, z: from.y ?? 0 };
+  const s = lambert(r1, { x: to.x, y: to.z, z: to.y ?? 0 }, tof, MU_SUN_AU3_D2, {
+    revs: family.loops,
+    branch: family.branch,
+  });
+  if (!s) return null;
+  const leg = propagateConic(r1, s.v1, MU_SUN_AU3_D2);
   return Array.from({ length: steps + 1 }, (_, i) => {
     if (i === 0) return { ...from };
     if (i === steps) return { ...to };

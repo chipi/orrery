@@ -13,7 +13,13 @@
  * formatted in the reader's locale, and mission-clock notation ("T+02:44") as `raw`.
  * `renderFlightMap` turns a map into display strings for the canvas and the phone list.
  */
-import { MU_EARTH_KM3_S2, MU_SUN_KM3_S2 } from '$lib/physics/util/constants';
+import {
+  MU_EARTH_KM3_S2,
+  MU_SUN_KM3_S2,
+  R_EARTH_KM,
+  MOON_ORBIT_RADIUS_KM,
+  AU_TO_KM,
+} from '$lib/physics/util/constants';
 import { circularVelocityKms, visVivaKms, escapeVelocityKms } from '$lib/physics/mechanics/orbits';
 import { APOLLO11_ASCENT, REFERENCE_CASES } from '$lib/physics/reference-cases';
 import { VOYAGER2_FLYBYS } from '$lib/physics/voyager2-flybys.data';
@@ -115,11 +121,11 @@ function deriveApollo(): {
   tliDvKms: number;
   entryKms: number;
 } {
-  const Re = 6371; // km
+  const Re = R_EARTH_KM; // km
   const rLeo = Re + 185; // km — Apollo parking orbit
   const leo = circularVelocityKms(rLeo, MU_EARTH_KM3_S2); // circular LEO, km/s
   // Trans-lunar injection: perigee speed of the 185 km × ~384,400 km transfer ellipse, minus LEO.
-  const rApo = Re + 384400; // km — lunar distance
+  const rApo = Re + MOON_ORBIT_RADIUS_KM; // km — lunar distance
   const aTli = (rLeo + rApo) / 2;
   const tliPerigee = visVivaKms(rLeo, aTli, MU_EARTH_KM3_S2); // km/s
   const tliDv = tliPerigee - leo;
@@ -272,7 +278,7 @@ const apolloRoundTrip: FlightMap = {
 
 // ─── Get to Mars — heliocentric Hohmann transfer (Earth → Mars) ──────────────────
 function deriveMars(): { tmiDvKms: number; arrivalVinfKms: number; tofDays: number } {
-  const AU = 149_597_870.7; // km
+  const AU = AU_TO_KM; // km
   const rE = AU;
   const rM = 1.523679 * AU; // Mars semi-major axis
   const aT = (rE + rM) / 2; // transfer ellipse
@@ -373,7 +379,7 @@ const getToMars: FlightMap = {
 };
 
 // ─── Leave the solar system — the Voyager grand tour (gravity-assist chain) ───────
-const AU_KM = 149_597_870.7;
+const AU_KM = AU_TO_KM;
 const solarEscape1Au = escapeVelocityKms(AU_KM, MU_SUN_KM3_S2); // ~42.1 km/s
 const sun = { x: 110, y: 330 };
 // Voyager 2's dates as NASA's mission page gives them (science.nasa.gov/mission/voyager/voyager-2,
@@ -722,6 +728,21 @@ export const FLIGHT_MAPS: Record<string, FlightMap> = {
 
 export function getFlightMap(goalId: string): FlightMap | null {
   return FLIGHT_MAPS[goalId] ?? null;
+}
+
+/** The /fly mission each map draws from, linked under the map. The ascent times come from
+ *  Apollo 11 (SP-4029), so reach-orbit flies it too. Plan a mission is a generic capstone and has
+ *  none; Get to Mars is a Hohmann sketch, and Perseverance is the Mars flight /fly has. */
+export const FLY_MISSIONS: Record<string, { mission: string; name: string }> = {
+  'apollo-round-trip': { mission: 'apollo11', name: 'Apollo 11' },
+  'get-to-mars': { mission: 'perseverance', name: 'Perseverance' },
+  'leave-the-solar-system': { mission: 'voyager-2', name: 'Voyager 2' },
+  'reach-orbit': { mission: 'apollo11', name: 'Apollo 11' },
+  'reach-the-moon': { mission: 'apollo11', name: 'Apollo 11' },
+};
+
+export function getFlyMission(goalId: string): { mission: string; name: string } | null {
+  return FLY_MISSIONS[goalId] ?? null;
 }
 
 /** The Lab's translator (`t` from ./t), passed in so this module stays free of the message tables. */

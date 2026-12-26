@@ -69,8 +69,8 @@
   ],
   "flight": {
     "arrival": {
-      "orbit_insertion_dv_km_s": 0.9,
-      "source": "MESSENGER — Wikipedia (Mercury orbit insertion, ~0.9 km/s)"
+      "orbit_insertion_dv_km_s": 0.862,
+      "source": "JHU/APL, MESSENGER stationkeeping (Mercury orbit insertion: 862 m/s over about 15 minutes)"
     },
     "events": [
       {
@@ -218,7 +218,9 @@
       ]
     },
     "launch": {
-      "departure": "stage-then-kick"
+      "departure": "stage-then-kick",
+      "mass_at_tli_kg": 1107.9,
+      "source": "NASA Science, MESSENGER mission page: launch mass 2,443 lb (1,107.9 kg), 2004-08-03"
     }
   }
 }

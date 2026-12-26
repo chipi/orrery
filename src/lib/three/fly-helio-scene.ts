@@ -23,6 +23,7 @@ import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants
 import { SCALE_3D, SUN_SCENE_RADIUS } from '$lib/fly-scene-constants';
 import { isRockBody, rockGeometry } from '$lib/three/fly-rock';
 import { earthOrbitPath, orbitPath } from '$lib/physics/transfer/mission-arc';
+import { MOON_SIDEREAL_PERIOD_DAYS } from '$lib/physics/util/constants';
 
 /**
  * Static heliocentric-scene builder. Extracted from
@@ -647,7 +648,7 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       color: 0xd8d8d8,
       sizeUnits: 0.7,
       orbitUnits: 7,
-      periodDays: 27.32,
+      periodDays: MOON_SIDEREAL_PERIOD_DAYS,
       inclDeg: 5.14,
     },
     // Mars — Phobos + Deimos.

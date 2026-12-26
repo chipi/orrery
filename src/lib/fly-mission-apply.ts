@@ -1,3 +1,12 @@
+import { SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
+import { planMoonLaunchWindow } from '$lib/orbital/cislunar/plan-moon-launch';
+import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
+import {
+  DEFAULT_MOON_SITE,
+  MOON_SITES,
+  type MoonSiteId,
+} from '$lib/physics/transfer/moon-launch-sites';
+import { NO_LOOPS, familyFor, familyKey, type LoopFamily } from '$lib/physics/transfer/loops';
 import {
   destinationPos,
   earthPos,
@@ -8,11 +17,22 @@ import {
   lambertArc,
 } from '$lib/physics/transfer/mission-arc';
 import {
+  planArrivalEvents,
+  planArrivalSpec,
+  poweredLander,
+  type ArrivalSpec,
+  type ReferenceLander,
+} from '$lib/fly/arrival-spec';
+import {
+  HELIO_GRID_EPOCH_SIM_DAY,
   type DestinationId,
   type MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
 import { moonFlightName } from '$lib/plan/flight-destination';
+import { catalogArrivalSpecs } from '$lib/fly/catalog-arrivals';
 import { ARC_STEPS, moonHelioPos, moonHelioArc, buildArcs } from '$lib/fly-moon-arc';
+import { MoonNotLoaded } from '$lib/physics/ephemeris/moon';
+import { SIM_DAY_0_JD } from '$lib/physics/util/constants';
 import {
   buildSplineFromTrajectoryWaypoints,
   parseWaypointDateToMet,
@@ -20,6 +40,9 @@ import {
 } from '$lib/trajectory-spline';
 import {
   buildCislunarTrajectory,
+  equatorialOfDateToScene,
+  moonEciPos,
+  parkingEndPoint,
   type CislunarTrajectory,
 } from '$lib/orbital/cislunar/cislunar-geometry';
 import {
@@ -30,6 +53,8 @@ import { parseDeltaV } from '$lib/physics/util/parse-delta-v';
 import { beatSpan, flightBeats } from '$lib/fly/flight-beats';
 import { FLYBY_SLOWMO_TO_DAYS } from '$lib/orbital/flyby-shot-schedule';
 import { dateToSimDay } from '$lib/sim-day';
+
+/** /plan's grid day 0 (2026-01-01) on the scene clock. */
 import { mergeFlightEvents } from '$lib/mission-event-merge';
 import { flightHasParams } from '$lib/data/flight-record';
 import { missionDestToHeliocentricDestinationId } from '$lib/mission-dest';
@@ -113,6 +138,9 @@ export interface LoadedMission {
   /** The /fly window ends at a perihelion, not at a body (Parker, Solar Orbiter): the camera
    *  frames the craft by the Sun, and activeDestination's Mars is only a stand-in. */
   sunTarget?: boolean;
+  /** A /plan flight's liftoff (ms since 1970, UTC): its launch window (RFC-046 decision 12), for
+   *  the clock's UTC readout; a mission's comes from its launch entry. */
+  planLaunchUtcMs?: number;
   /** The mission record has neither a `flight` block nor a `flight_data_quality`: the mission
    *  panel offers no Fly chip, and a typed URL must not play a launch either (the launcher
    *  falls back to a generic profile for any vehicle string, so STS-51-L would reach orbit). */
@@ -127,6 +155,22 @@ export interface LoadedMission {
    *  (`activeDestination`), and this names the moon the flight is going to. The moon is
    *  drawn from it. */
   targetMoon?: MoonMissionDestId;
+  /** The planet-centred arrival act's numbers (RFC-044 step 6), when the flight has one. */
+  arrival?: ArrivalSpec;
+  /** A /plan flight that loops the Sun first (RFC-045): its family, for the HUD. */
+  loopFamily?: LoopFamily;
+  /** A film's later arrival acts, in order (Dawn: Ceres after Vesta; decision 18). */
+  laterArrivals?: ArrivalSpec[];
+  /** A /plan Moon landing: the catalog lander whose descent it flies (Chandrayaan-3, decision 5).
+   *  The Moon has no arrival act: the cislunar scene is its arrival. */
+  lunarLander?: ReferenceLander;
+}
+
+/** The catalog lander a /plan landing flies, at a planet or moon (its arrival act) or the Moon. */
+export function planLander(
+  m: Pick<LoadedMission, 'arrival' | 'lunarLander'>,
+): ReferenceLander | undefined {
+  return m.arrival?.lander ?? m.lunarLander;
 }
 
 export interface MissionApplyDefaults {
@@ -254,7 +298,9 @@ function buildCislunarArcs(
   isReturnTrip: boolean,
 ): { outPts: Vec2[]; retPts: Vec2[] } {
   const earthAtDep = earthPos(timeline.dep_day);
+  // the flight's dates were loaded before the apply (ensureMoonForFlight)
   const moonAtFlyby = moonHelioPos(timeline.flyby_day);
+  if (!moonAtFlyby) throw new MoonNotLoaded(SIM_DAY_0_JD + timeline.flyby_day);
   const outPts = moonHelioArc(
     timeline.dep_day,
     timeline.flyby_day,
@@ -384,6 +430,15 @@ const FLY_TARGET: Record<string, DestinationId> = {
 /** Farthest a labelled waypoint is snapped onto its body: past the planets' element error
  *  (~0.03 AU at Saturn) a measured pass is kept where it was flown. */
 const SNAP_MAX_AU = 0.03;
+
+/** A probe an orbiter released before its insertion, whose descent act follows the arrival act.
+ *  Galileo's entered Jupiter before JOI (decision 17). Spacecraft names, the same in every
+ *  language. */
+const RELEASED_AT_ARRIVAL: Readonly<Record<string, { name: string; enteredBeforeBurn?: boolean }>> =
+  {
+    'mars-express': { name: 'Beagle 2' },
+    galileo: { name: 'Galileo Probe', enteredBeforeBurn: true },
+  };
 
 const FLY_PATH_TO_LAST_FLYBY = new Set([
   'cassini',
@@ -706,6 +761,17 @@ export function computeMissionApply(
     }
   }
 
+  // A catalog orbiter flies the arrival act from Horizons' conics (6e); a film that flies on after
+  // its first orbit gets it mid-film (decision 16); a probe released before arrival (Beagle 2)
+  // descends after it.
+  const acts = isReturnTrip
+    ? []
+    : catalogArrivalSpecs(
+        m.id,
+        m.flight?.arrival?.orbit_insertion_dv_km_s ?? undefined,
+        RELEASED_AT_ARRIVAL[m.id],
+      );
+  const arrival = acts[0];
   return {
     timeline,
     isFreeReturn: false,
@@ -720,6 +786,8 @@ export function computeMissionApply(
       ...buildMissionMeta(m, timeline, defaults),
       arcTimed,
       sunTarget: !isMoonMission && flyDestinationOf(m) === null,
+      ...(arrival ? { arrival } : {}),
+      ...(acts.length > 1 ? { laterArrivals: acts.slice(1) } : {}),
     },
     // Moon missions are 4-12 days vs Mars's 200+. Default 0.4 ×
     // gives a typical lunar phase ~1.5–2 s of playback so the
@@ -858,7 +926,14 @@ export function computeScenarioApply(s: LocalizedScenario): ScenarioApplyResult 
  */
 export const FLYBY_OFFSET_FRACTION = 0.95;
 
-export type PlanSelectionType = 'LANDING' | 'FLYBY';
+export type PlanSelectionType = 'ORBIT' | 'LANDING' | 'FLYBY';
+
+/** /plan's `?type=`: orbit, landing or flyby; anything else is an orbit, /plan's default (RFC-044).
+ *  An orbit flies one way like a landing; its arrival act is RFC-044 step 6. */
+export function planTypeFromParam(param: string | null): PlanSelectionType {
+  const t = (param ?? '').toUpperCase();
+  return t === 'LANDING' || t === 'FLYBY' ? t : 'ORBIT';
+}
 
 export interface PlanApplyDefaults {
   /** Fallback dv (km/s) — used as dv_total (dv_used stays null) since
@@ -875,11 +950,15 @@ export interface PlanFlightExtras {
   fleet_refs?: LoadedMission['fleet_refs'];
   dest?: Destination;
   targetMoon?: MoonMissionDestId;
+  /** Loops round the Sun first (RFC-045): the plan's family, none by default. */
+  family?: LoopFamily;
+  /** The Moon's launch site (RFC-046): the plan's, Kennedy by default. */
+  site?: MoonSiteId;
 }
 
 export interface PlanApplyResult {
   timeline: MissionTimeline;
-  /** FLYBY = free-return; LANDING = one-way. */
+  /** FLYBY = free-return; LANDING and ORBIT = one-way. */
   isFreeReturn: boolean;
   /** Always false — /plan flow is heliocentric only. */
   isMoonMission: false;
@@ -908,8 +987,8 @@ export interface PlanApplyResult {
  *   synthesised arr_day = dep + 2·tof (approximation — the
  *   porkchop solves outbound only). returnArc geometry adjusts to
  *   whatever Earth position arr_day picks out.
- * - LANDING = one-way: flyby_day at FLYBY_OFFSET_FRACTION·tof for
- *   the visual waypoint, arr_day = dep + tof for landing.
+ * - LANDING and ORBIT = one-way: flyby_day at FLYBY_OFFSET_FRACTION·tof for
+ *   the visual waypoint, arr_day = dep + tof for the arrival.
  */
 export function computePlanApply(
   dest: DestinationId,
@@ -920,18 +999,25 @@ export function computePlanApply(
   extras: PlanFlightExtras = {},
 ): PlanApplyResult {
   const isFlyby = type === 'FLYBY';
-  const flybyOffset = isFlyby ? tofDays : Math.floor(tofDays * FLYBY_OFFSET_FRACTION);
-  const arrOffset = isFlyby ? tofDays * 2 : tofDays;
+  // A flight with an arrival act knows its real arrival: the cruise arc runs to it (RFC-044 step 6).
+  // A moon trip, or a destination without loop charts, flies no loops (RFC-045 decision 2).
+  const family = extras.targetMoon ? NO_LOOPS : familyFor(dest, extras.family ?? NO_LOOPS);
+  const arrival = planArrivalSpec(dest, type, depDay, tofDays, extras.targetMoon, family);
+  // A flyby with an arrival act ends leaving the planet's sphere (decision 6): no return leg, which
+  // nothing in the plan priced. Other flybys keep the free return until their act lands.
+  const freeReturn = isFlyby && !arrival;
+  const flybyOffset = isFlyby || arrival ? tofDays : Math.floor(tofDays * FLYBY_OFFSET_FRACTION);
+  const arrOffset = freeReturn ? tofDays * 2 : tofDays;
   const timeline: MissionTimeline = {
     dep_day: depDay,
     flyby_day: depDay + flybyOffset,
     arr_day: depDay + arrOffset,
   };
-  const arcs = buildArcs(timeline, isFlyby, dest);
+  const arcs = buildArcs(timeline, freeReturn, dest, null, family);
   const destLabel = dest.charAt(0).toUpperCase() + dest.slice(1);
   return {
     timeline,
-    isFreeReturn: isFlyby,
+    isFreeReturn: freeReturn,
     isMoonMission: false,
     activeDestination: dest,
     outPts: arcs.out,
@@ -947,6 +1033,8 @@ export function computePlanApply(
       ...(extras.dest ? { dest: extras.dest } : {}),
       ...(extras.fleet_refs ? { fleet_refs: extras.fleet_refs } : {}),
       ...(extras.targetMoon ? { targetMoon: extras.targetMoon } : {}),
+      ...(arrival ? { arrival } : {}),
+      ...(family.loops > 0 ? { loopFamily: family } : {}),
       dv_total: defaults.dvFallback,
       dv_used: null,
       dep_label: `Day ${depDay}`,
@@ -955,8 +1043,8 @@ export function computePlanApply(
       timeline,
       isFromData: true,
     },
-    missionEvents: [],
-    appliedId: `plan-${extras.targetMoon ?? dest}-${type}`,
+    missionEvents: arrival ? planArrivalEvents(arrival, tofDays) : [],
+    appliedId: `plan-${extras.targetMoon ?? dest}-${type}${family.loops > 0 ? `-${familyKey(family)}` : ''}`,
   };
 }
 
@@ -967,7 +1055,7 @@ export function computePlanApply(
  */
 export interface MoonPlanApplyResult {
   timeline: MissionTimeline;
-  isFreeReturn: false;
+  isFreeReturn: boolean;
   isMoonMission: true;
   activeDestination: DestinationId;
   outPts: Vec2[];
@@ -983,37 +1071,98 @@ export interface MoonPlanApplyResult {
  * Pure /plan → /fly state for the geocentric Moon (ADR-085 · #308). Used when
  * /fly receives `?dest=moon&dep=N&tof=N` — the trip planned on /plan's
  * Earth→Moon porkchop becomes the cislunar trip /fly flies, so the two routes
- * stay consistent. One-way (LANDING): the porkchop TOF is the translunar
- * transit; a default parametric cislunar trajectory is built from dep + tof
- * (no per-mission `cislunar_profile` — this is a synthesised teaching flight).
+ * stay consistent. The porkchop TOF is the translunar transit; a default parametric cislunar
+ * trajectory is built from dep + tof (no per-mission `cislunar_profile`: a synthesised teaching
+ * flight). ORBIT goes into /plan's 100 km orbit (R_LLO); LANDING then descends as Chandrayaan-3's
+ * own film does ('orbit_and_land'); FLYBY is the free return TLI alone gives (Apollo 13's path):
+ * the pass at the TOF, then back to Earth, the flight twice as long.
  */
 export function computePlanApplyMoon(
+  type: PlanSelectionType,
   depDay: number,
   tofDays: number,
   defaults: PlanApplyDefaults,
   extras: PlanFlightExtras = {},
 ): MoonPlanApplyResult {
+  const landing = type === 'LANDING';
+  const freeReturn = type === 'FLYBY';
+  // /plan's days count from its grid's 2026-01-01; the scene clock (sim days) from 2000-01-01, and
+  // the Moon it draws is the real one on that date (RFC-046): the flight runs on the scene clock.
+  const simDep = depDay + HELIO_GRID_EPOCH_SIM_DAY;
+  // An orbit arrives at the END of the transit (tliEndMET = transit_days); a flyby's pass is put
+  // there too (events.arrival), not mid-transit, since the TOF is time-to-Moon.
+  // The site's planes, as the chart's cell solved them (RFC-046 decision 12): the parking orbit in
+  // the site's plane, 200 km up like the cell's, the coast in the transfer's.
+  const site = MOON_SITES[extras.site ?? DEFAULT_MOON_SITE];
+  const cell = geoTransferDv(depDay, tofDays, site);
+  const arrivalDay = simDep + tofDays;
+  const parkingAltKm = 200;
+  const parkingPole =
+    cell.feasible && cell.parkingPole
+      ? equatorialOfDateToScene(cell.parkingPole, arrivalDay)
+      : null;
+  // The launch window (decision 12): liftoff when the site lies under the parking plane, the TLI
+  // a turn or more later; the flight's clock starts at liftoff, the arrival the cell's.
+  const window =
+    parkingPole &&
+    planMoonLaunchWindow(
+      site,
+      parkingPole,
+      parkingEndPoint(parkingPole, moonEciPos(arrivalDay), parkingAltKm),
+      simDep,
+      arrivalDay,
+      parkingAltKm,
+    );
+  const planes =
+    parkingPole && cell.transferPole && cell.tliPosKm && cell.tliVelKms && cell.tofS
+      ? {
+          parkingPole,
+          transferPole: equatorialOfDateToScene(cell.transferPole, arrivalDay),
+          ...(window ? { sweepRad: window.sweepRad } : {}),
+          // the costed Lambert transfer, drawn as it was solved (equator of date -> scene is a
+          // rotation, so the conic is the same)
+          coast: {
+            r1: equatorialOfDateToScene(cell.tliPosKm, arrivalDay),
+            v1: equatorialOfDateToScene(cell.tliVelKms, arrivalDay),
+            tofS: cell.tofS,
+          },
+        }
+      : undefined;
+  const launchDay = window ? window.launchDay : simDep;
   const timeline: MissionTimeline = {
-    dep_day: depDay,
-    flyby_day: depDay + tofDays,
-    arr_day: depDay + tofDays,
+    dep_day: launchDay,
+    flyby_day: arrivalDay,
+    arr_day: simDep + (freeReturn ? 2 * tofDays : tofDays),
   };
-  // `type: 'orbit'` (not the default 'flyby') so a one-way LANDING trip places
-  // the lunar arrival at the END of the transit (tliEndMET = transit_days) and
-  // renders a lunar orbit — a 'flyby' default puts the pass mid-mission, wrong
-  // for a trip whose TOF is time-to-Moon (review fix).
   const cislunarTrajectory = buildCislunarTrajectory(
-    { lunar_arrival: { type: 'orbit', altitude_km: 110 } },
     {
-      dep_day_sim: depDay,
-      transit_days: tofDays,
-      is_return_trip: false,
+      parking_orbit: {
+        altitude_km: parkingAltKm,
+        inclination_deg: cell.feasible ? cell.inclinationDeg : site.latDeg,
+      },
+      lunar_arrival: {
+        type: freeReturn ? 'flyby' : landing ? 'orbit_and_land' : 'orbit',
+        altitude_km: 100,
+        periselene_km: 100,
+      },
+    },
+    {
+      dep_day_sim: launchDay,
+      transit_days: arrivalDay - launchDay,
+      is_return_trip: freeReturn,
+      events: {
+        ...(window ? { tli: window.tliDay - launchDay } : {}),
+        arrival: arrivalDay - launchDay,
+        // a free return is home when the film ends (MET counts from liftoff)
+        ...(freeReturn ? { earthReturn: timeline.arr_day - launchDay } : {}),
+      },
+      planes,
     },
   );
-  const { outPts, retPts } = buildCislunarArcs(timeline, false);
+  const { outPts, retPts } = buildCislunarArcs(timeline, freeReturn);
   return {
     timeline,
-    isFreeReturn: false,
+    isFreeReturn: freeReturn,
     isMoonMission: true,
     activeDestination: missionDestToHeliocentricDestinationId('MOON') ?? ('mars' as DestinationId),
     outPts,
@@ -1021,20 +1170,26 @@ export function computePlanApplyMoon(
     cislunarTrajectory,
     interplanetaryTrajectory: null,
     missionMeta: {
-      name: 'EARTH → MOON · LANDING',
+      name: `EARTH → MOON · ${type}`,
       vehicle: extras.vehicle ?? '—',
       payload: extras.payload ?? '—',
       ...(extras.dest ? { dest: extras.dest } : {}),
-      ...(extras.fleet_refs ? { fleet_refs: extras.fleet_refs } : {}),
+      // the site the flight launches from (its pad named and modelled), beside the plan's rocket
+      fleet_refs: [
+        ...(extras.fleet_refs ?? []).filter((r) => r.role !== 'launch-site'),
+        { id: site.catalogId, role: 'launch-site' as const },
+      ],
+      ...(landing ? { lunarLander: poweredLander('moon') } : {}),
       dv_total: defaults.dvFallback,
       dv_used: null,
       dep_label: `Day ${depDay}`,
-      arr_label: `Day ${depDay + tofDays}`,
-      arrival_days: tofDays,
+      ...(window ? { planLaunchUtcMs: SIM_DAY_EPOCH_MS + launchDay * 86_400_000 } : {}),
+      arr_label: `Day ${depDay + (timeline.arr_day - simDep)}`,
+      arrival_days: timeline.arr_day - launchDay,
       timeline,
       isFromData: true,
     },
     missionEvents: [],
-    appliedId: 'plan-moon-landing',
+    appliedId: `plan-moon-${type}`,
   };
 }

@@ -360,7 +360,10 @@ export function cardForPlanet(
       label: m.card_stat_diameter(),
       value: `${phys.diameterKm.toLocaleString('en-US')} KM`,
     });
-    stats.push({ label: m.card_stat_gravity(), value: `${phys.surfaceGravityG} G` });
+    stats.push({
+      label: m.card_stat_gravity(),
+      value: `${Number(phys.surfaceGravityG.toPrecision(3))} G`,
+    });
   }
   // rotPeriod is in Earth days — hours reads better for fast rotators
   // (Mars 24.6 H), days for the slow ones (Venus 243 D).

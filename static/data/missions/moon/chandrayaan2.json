@@ -81,7 +81,7 @@
       "edl_system": "powered",
       "entry_velocity_km_s": 1.683,
       "edl_duration_s": 924,
-      "touchdown_velocity_ms": 174.51
+      "touchdown_velocity_ms": 174.44
     },
     "totals": {
       "total_dv_km_s": 3.5,

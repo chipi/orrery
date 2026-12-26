@@ -10,6 +10,8 @@
  * Positions are heliocentric ecliptic J2000, AU, [X, Y, Z].
  */
 
+import { AU_TO_KM } from '$lib/physics/util/constants';
+
 export type V3 = readonly [number, number, number];
 
 /** [JD, X, Y, Z] samples, ascending (static/data/fly-trajectories/hyakutake.json). */
@@ -18,7 +20,7 @@ export type CometTrack = readonly (readonly [number, number, number, number])[];
 /** The fast solar wind over the Sun's high latitudes, inside ESA's "300-800 km/sec"
  *  (https://www.cosmos.esa.int/web/ulysses/the-ulysses-mission). */
 export const FAST_WIND_KMS = 750;
-const AU_KM = 149_597_870.7;
+const AU_KM = AU_TO_KM;
 /** Days of released gas drawn: at 750 km/s, 10 days carry it 4.3 AU, past Ulysses. */
 export const TAIL_AGE_DAYS = 10;
 

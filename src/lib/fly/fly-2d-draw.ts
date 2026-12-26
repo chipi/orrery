@@ -1,5 +1,5 @@
 import * as m from '$lib/paraglide/messages';
-import { A_MOON_KM, moonEciPos } from '$lib/orbital/cislunar/cislunar-geometry';
+import { A_MOON_KM, moonEciPos, moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
 import {
   destinationPos,
   earthPos,
@@ -327,7 +327,13 @@ export function drawPlanView(
     input.cislunarTrajectory != null &&
     input.cislunarTrajectory.phases.length > 0;
 
-  if (useCislunar2D && input.cislunarTrajectory) {
+  // Not before the flight's Moon has loaded (RFC-046).
+  if (
+    useCislunar2D &&
+    input.cislunarTrajectory &&
+    moonSceneReady(input.simDay) &&
+    moonSceneReady(input.arcTimeline.flyby_day)
+  ) {
     // ADR-058: 2D Moon-mission view rendered from the cislunar
     // trajectory (ECI km), mirroring the 3D cislunar scene. Earth
     // at canvas centre, Moon orbit ring at scale, phase-coloured
@@ -532,7 +538,8 @@ export function drawPlanView(
     const eLive = earthPos(input.simDay);
     const mLive = moonHelioPos(input.simDay);
     const eAnchor = input.outPts.length > 0 ? input.outPts[0] : eLive;
-    const mAnchor = input.outPts.length > 0 ? input.outPts[input.outPts.length - 1] : mLive;
+    const mAnchor =
+      input.outPts.length > 0 ? input.outPts[input.outPts.length - 1] : (mLive ?? eLive);
     // LAUNCH anchor ring (where Earth was at depDay).
     ctx.beginPath();
     ctx.arc(...P(eAnchor), 14, 0, Math.PI * 2);
@@ -561,20 +568,22 @@ export function drawPlanView(
     ctx.fillStyle = '#4b9cd3'; // a3-keep: trajectory phase / Earth identity colour, palette review at the end
     ctx.fill();
     label(m.nav_earth(), ex + 11, ey + 3);
-    // Live Moon — halo + disc.
-    const [mx, my] = P(mLive);
-    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 10);
-    mg.addColorStop(0, 'rgba(220,220,220,0.5)');
-    mg.addColorStop(1, 'rgba(220,220,220,0)');
-    ctx.beginPath();
-    ctx.arc(mx, my, 10, 0, Math.PI * 2);
-    ctx.fillStyle = mg;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(mx, my, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#dddddd';
-    ctx.fill();
-    label(m.nav_moon(), mx + 9, my + 3);
+    // Live Moon — halo + disc (skipped until the Moon's decade is loaded).
+    if (mLive) {
+      const [mx, my] = P(mLive);
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 10);
+      mg.addColorStop(0, 'rgba(220,220,220,0.5)');
+      mg.addColorStop(1, 'rgba(220,220,220,0)');
+      ctx.beginPath();
+      ctx.arc(mx, my, 10, 0, Math.PI * 2);
+      ctx.fillStyle = mg;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(mx, my, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#dddddd';
+      ctx.fill();
+      label(m.nav_moon(), mx + 9, my + 3);
+    }
   } else {
     // Heliocentric: live Earth + the active destination orbit the Sun as the spacecraft
     // flies; the launch / arrival anchors stay pinned to outPts[0]

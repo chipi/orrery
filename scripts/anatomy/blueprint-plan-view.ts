@@ -9,7 +9,7 @@
  * Plan view: planet orbits as circles at their mean distance; Earth at launch and each planet at
  * its encounter placed at its J2000 heliocentric ecliptic longitude from the site's JPL
  * Keplerian-elements ephemeris; each cruise leg the prograde Lambert conic between those
- * positions over the real time of flight (src/lib/physics/transfer/conic-leg.ts). Distance from the Sun is
+ * positions over the real time of flight (src/lib/physics/transfer/lambert.ts). Distance from the Sun is
  * drawn ∝ √r so the inner legs stay readable; every angle is true. A mission whose inner loops
  * the √r map crams (Cassini's Venus–Venus–Earth) gets a true-scale detail panel bottom left of
  * centre, and its inner events are labelled only there. The image model then redraws the sheet
@@ -22,7 +22,8 @@ import {
   orbitalPlanePosition,
   type PlanetId,
 } from '../../src/lib/physics/ephemeris';
-import { lambertLeg } from '../../src/lib/physics/transfer/conic-leg';
+import { lambert, propagateConic } from '../../src/lib/physics/transfer/lambert';
+import { MU_SUN_AU3_D2 } from '../../src/lib/physics/util/constants';
 
 /** Osculating heliocentric ecliptic J2000 elements (JPL SBDB): a AU, angles degrees, epoch JD. */
 interface Elements {
@@ -511,7 +512,7 @@ const pos = m.events.map((e) => {
   return { ...e, p, jd };
 });
 
-// Cruise legs as sampled Lambert conics, in AU. conic-leg works in the x–z plane: ecliptic y → z.
+// Cruise legs as sampled Lambert conics, in AU, in the ecliptic plane.
 const path: P[] = [];
 for (let i = 0; i < pos.length - 1; i++) {
   const a = pos[i]!;
@@ -555,11 +556,13 @@ for (let i = 0; i < pos.length - 1; i++) {
     path.push(...leg.pts);
     continue;
   }
-  const leg = lambertLeg({ x: a.p.x, z: a.p.y }, { x: b.p.x, z: b.p.y }, tof, 5e-3);
-  if (!leg) throw new Error(`no Lambert leg ${a.label} → ${b.label}`);
+  const r1 = { x: a.p.x, y: a.p.y, z: 0 };
+  const sol = lambert(r1, { x: b.p.x, y: b.p.y, z: 0 }, tof, MU_SUN_AU3_D2);
+  if (!sol) throw new Error(`no Lambert leg ${a.label} → ${b.label}`);
+  const leg = propagateConic(r1, sol.v1, MU_SUN_AU3_D2);
   for (let k = 0; k <= 300; k++) {
     const q = leg((tof * k) / 300);
-    path.push({ x: q.x, y: q.z });
+    path.push({ x: q.x, y: q.y });
   }
 }
 const lonOf = (p: P) => (((Math.atan2(p.y, p.x) * 180) / Math.PI + 360) % 360).toFixed(0);

@@ -3,7 +3,7 @@
   "seo_title": "Enciclopedia di scienza spaziale: orbite, razzi, pianeti",
   "seo_description": "175 articoli chiari su meccanica orbitale, trasferimenti, propulsione, fasi di missione, esopianeti e vita nello spazio, con diagrammi interattivi.",
   "intro_paragraphs": [
-    "Benvenuto. Questa è la parte di Orrery dove i pulsanti smettono di essere magia. Ogni etichetta nell'HUD, ogni contorno colorato nel porkchop, ogni marcatore di accensione sulla traiettoria — questa sezione spiega da dove proviene. Leggila come un fumetto: i diagrammi fanno la maggior parte del lavoro, e ogni termine in corsivo è un collegamento che puoi seguire tanto in profondità quanto desideri.",
+    "Benvenuto. Questa è la parte di Orrery in cui i pulsanti smettono di essere magia. Ogni etichetta dell'HUD, ogni cella colorata del porkchop, ogni indicatore di accensione sulla traiettoria: questa sezione spiega da dove nasce. Leggila come un fumetto: i diagrammi fanno gran parte del lavoro, e ogni termine in corsivo è un link che puoi seguire fin dove vuoi.",
     "Costruiremo insieme un razzo. Non uno letterale — Orrery è un simulatore — ma la stessa catena di decisioni che un vero team di volo prende, nell'ordine in cui le prenderebbe. Alla fine saprai perché le finestre di lancio per Marte capitano ogni 26 mesi e ogni mese per la Luna, perché esiste una traiettoria di ritorno libero, e perché la spinta è la parte più economica di una missione mentre il carburante è l'intera battaglia."
   ],
   "chapters": [
@@ -38,7 +38,7 @@
       "paragraphs": [
         "Robert Heinlein lo scrisse: \"Una volta in orbita, sei a metà strada per ovunque nel sistema solare.\" Non stava scherzando. Raggiungere l'orbita terrestre bassa costa ~9,4 km/s di ∆v. Andare da lì a Marte costa altri ~3,6 km/s. La parte più difficile è già alle tue spalle.",
         "La rotta interplanetaria più economica è un [trasferimento di Hohmann](transfers/hohmann-transfer): un'ellisse che appena sfiora l'orbita della Terra a un'estremità e l'orbita della destinazione all'altra. Due accensioni, niente carburante sprecato. Per Marte ci vogliono ~8,5 mesi. Lento, ma ottimale.",
-        "Vuoi andare più veloce? Risolvi un [problema di Lambert](transfers/lambert-problem) — scegli la data di partenza e il tempo di transito, e Lambert ti dà l'unica [ellisse di trasferimento](transfers/transfer-ellipse) che li collega. È esattamente ciò che fa la schermata [/plan](app:/plan) di Orrery, diecimila volte in parallelo, per disegnare un grafico porkchop.",
+        "Vuoi andare più veloce? Risolvi un [problema di Lambert](transfers/lambert-problem): scegli la data di partenza e il tempo di transito, e Lambert ti restituisce l'unica [ellisse di trasferimento](transfers/transfer-ellipse) che le collega. È ciò che fa Orrery per ogni cella di un grafico porkchop: circa undicimila problemi di Lambert per ogni grafico, risolti in 3D al momento della compilazione del sito, così che [/plan](app:/plan) si apra già con la risposta.",
         "Hai bisogno di andare ancora più lontano? Ruba velocità a un pianeta. Una [fionda gravitazionale](transfers/gravity-assist) sfrutta un sorvolo per cambiare traiettoria a costo zero di carburante — Voyager 2 ne ha usate quattro per raggiungere Nettuno. L'intero sistema solare si cuce insieme come [coniche raccordate](transfers/patched-conics): una serie di archi di [sezioni coniche](transfers/conic-sections) passati di mano in mano tra zone di influenza gravitazionale come testimoni in una staffetta."
       ]
     },
@@ -49,7 +49,7 @@
       "diagram_caption": "Un porkchop. Ogni contorno è ∆v costante; il lobo è quando la natura rende Marte economico.",
       "paragraphs": [
         "La Terra e Marte non stanno fermi. La Terra corre attorno al Sole ogni 365 giorni, Marte ogni 687. La loro geometria relativa si ripete solo ogni ~26 mesi — e per la maggior parte di quei mesi i pianeti sono troppo distanti, dalla parte sbagliata del Sole, per essere raggiunti a basso costo. La progettazione di una missione parte da un calendario, non da un razzo.",
-        "Il [grafico porkchop](porkchop/what-is-a-porkchop) è il modo in cui gli ingegneri vedono tutto questo. Data di partenza lungo [un asse](porkchop/departure-axis), [tempo di volo](porkchop/tof-axis) lungo l'altro, ∆v come [mappa di calore a colori](porkchop/dv-heatmap). Le zone convenienti appaiono come lobi ovali — le finestre di lancio. Fuori dal lobo: rosso, costoso, impossibile con i razzi attuali. [Leggere i contorni](porkchop/contour-reading) è metà del lavoro di un esperto di dinamica del volo.",
+        "Il [grafico porkchop](porkchop/what-is-a-porkchop) è il modo in cui gli ingegneri vedono tutto questo. La data di partenza lungo [un asse](porkchop/departure-axis), il [tempo di volo](porkchop/tof-axis) lungo l'altro, il ∆v come [mappa di calore a colori](porkchop/dv-heatmap). Compaiono zone economiche, spesso come una coppia di lobi, un Tipo I rapido e un Tipo II più lungo: le finestre di lancio. Al di fuori di esse: rosso, costoso, impossibile con i razzi attuali. [Leggere le curve di livello](porkchop/contour-reading) è metà del lavoro di un esperto di dinamica del volo.",
         "Due termini tecnici che vedrai ovunque: [C3](propulsion/c3) è l'energia di lancio di cui il tuo razzo ha bisogno per lasciare il pozzo gravitazionale della Terra. [V∞](propulsion/v-infinity) (\"v-infinito\") è la tua velocità relativa alla destinazione nel momento in cui arrivi. Entrambi provengono direttamente dalla matematica del porkchop."
       ]
     },
@@ -110,7 +110,7 @@
       "paths": [
         "/plan"
       ],
-      "text": "Scegli una destinazione, scegli un anno di lancio, vedi il porkchop. Il lobo è dove si nascondono i trasferimenti di Hohmann."
+      "text": "Scegli una destinazione, guarda il porkchop e confrontalo con quello della NASA e del JPL."
     },
     {
       "paths": [

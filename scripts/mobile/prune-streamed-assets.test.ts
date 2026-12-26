@@ -78,6 +78,43 @@ describe('prune-streamed-assets (MOBILE=1)', () => {
     expect(existsSync(path.join(b, 'data/entity-thumbs.json'))).toBe(false);
     expect(existsSync(path.join(b, 'data/credit-thumbs.json'))).toBe(true); // /credits fetches it
   });
+
+  it("streams /plan's loop-transfer grids, keeps the single-revolution ones (RFC-045)", () => {
+    const b = seed(dir);
+    mkdirSync(path.join(b, 'data/porkchop'), { recursive: true });
+    for (const f of [
+      'earth-to-venus.json',
+      'earth-to-venus-1l.json',
+      'earth-to-mars-2h.json',
+      'earth-to-moon.json',
+      'earth-to-moon-baikonur.json',
+    ])
+      writeFileSync(path.join(b, 'data/porkchop', f), '{}');
+    run(dir, true);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-venus.json'))).toBe(true);
+    // the Moon chart: Kennedy's on the device, the other sites streamed (RFC-046)
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-moon.json'))).toBe(true);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-moon-baikonur.json'))).toBe(false);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-venus-1l.json'))).toBe(false);
+    expect(existsSync(path.join(b, 'data/porkchop/earth-to-mars-2h.json'))).toBe(false);
+  });
+
+  it("keeps the Moon's 2000–2049 decades on the device, streams the rest (RFC-046)", () => {
+    const b = seed(dir);
+    mkdirSync(path.join(b, 'data/ephemeris'), { recursive: true });
+    for (const d of [1900, 1990, 2000, 2040, 2050, 2090])
+      writeFileSync(path.join(b, `data/ephemeris/moon-${d}.json`), '{}');
+    run(dir, true);
+    const has = (d: number) => existsSync(path.join(b, `data/ephemeris/moon-${d}.json`));
+    expect([1900, 1990, 2000, 2040, 2050, 2090].map(has)).toEqual([
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+    ]);
+  });
 });
 
 describe('prune-streamed-assets (MOBILE=1) star pages', () => {

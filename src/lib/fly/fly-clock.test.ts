@@ -261,3 +261,28 @@ describe('jumpToMet', () => {
     expect(small.cine.cutStartedAt).toBe(0);
   });
 });
+
+describe('the arrival band on the master bar (RFC-044 step 6)', () => {
+  const tl = makeTimeline(0, 292, 0.15, 0, 0, undefined, { arrivalScrubberFraction: 0.2 });
+  it('a scrub into the band seeks the arrival act; the act maps back onto it', () => {
+    expect(masterScrubTarget(0.9, tl, false)).toEqual({
+      phase: 'arrival',
+      arrivalU: expect.closeTo(0.5, 9),
+      act: 0,
+    });
+    expect(masterScrubTarget(0.4, tl, false).phase).toBe('cruise');
+    const u = masterScrubFraction({
+      timeline: tl,
+      live: 'arrival',
+      arrivalU: 0.5,
+      launchT: 0,
+      descentT: 0,
+      launchDurationS: 0,
+      cruiseDays: 292,
+      coastMetDays: 0,
+      simDay: 0,
+      depDay: 0,
+    });
+    expect(u).toBeCloseTo(0.9, 9);
+  });
+});

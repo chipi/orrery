@@ -16,7 +16,7 @@ import { createNarrowAngleView, NARROW_ANGLE_LAYER } from '$lib/three/narrow-ang
 import { createSunStar } from '$lib/three/sun-star';
 import { advanceMissionT, type LaunchCoastWarp } from '$lib/orbital/launch-coast-warp';
 import type { PlayClock } from '$lib/fly/fly-clock';
-import { moonEciPos } from '$lib/orbital/cislunar/cislunar-geometry';
+import { moonEciPos, moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
 import { BODY_MASS_KG, gravityAccel, logScaleLength } from '$lib/orbit-overlays';
 import {
   buildFdPhaseMarkerScreens,
@@ -69,7 +69,7 @@ import {
 import { flybySlowmoSpeed } from '$lib/orbital/flyby-shot-schedule';
 import { cruisePace, PACED_CRUISE } from '$lib/fly/cruise-pace';
 import { EARTHRISE_BEFORE_D, earthriseSpeed } from '$lib/orbital/cislunar/earthrise-shot';
-import { cislunarSunDir, earthTurn, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
+import { cislunarSunDir, earthAxes, SIM_DAY_EPOCH_MS } from '$lib/orbital/cislunar/cislunar-sun';
 import { flyVelocitySon } from '$lib/sensory/sonify/fly-velocity';
 import { gyro } from '$lib/sensory/device-orientation';
 import { integrateEarthCoastPreview, sampleForwardArc } from '$lib/fly/fly-frame-coast';
@@ -109,6 +109,7 @@ import type { FlyUpdaters } from '$lib/three/fly-updaters';
 import type { createFlySceneHost } from '$lib/three/fly-scene-host';
 import { TEXTURE_2D } from './texture-canvas';
 import { createPlan2dState, drawPlanView } from '$lib/fly/fly-2d-draw';
+import { AU_TO_KM } from '$lib/physics/util/constants';
 
 /**
  * `/fly` per-frame runner (RFC-036 WS-B/1b — scene-host teardown).
@@ -215,6 +216,18 @@ export interface FlyFrameBridge {
   readonly showLaunch: boolean;
   readonly showCoast: boolean;
   readonly showDescent: boolean;
+  /** The planet-centred arrival act is on screen (RFC-044 step 6): the cruise clock holds. */
+  readonly showArrival: boolean;
+  /** The flight ends in the planet-centred arrival act, not the epilogue tableau. */
+  readonly hasArrivalAct: boolean;
+  /** The sim day the craft crosses the destination's sphere of influence (the act's start), or null. */
+  readonly arrivalStartDay: number | null;
+  /** Where a mid-film arrival act ends and the cruise flies on (decision 16); null otherwise. */
+  readonly arrivalEndDay: number | null;
+  /** The in-orbit tour after the arrival act (Juno, Cassini, Galileo; RFC-044 6g), once loaded, and
+   *  the day it takes over from (the act's end). */
+  readonly tourView: import('./fly-tour-view').TourView | null;
+  readonly tourFromDay: number;
   /** An act is ending: draw under it this frame (cruise-cover.ts `createHandoff`). */
   readonly cruiseHandoff: boolean;
   readonly openingActive: boolean;
@@ -316,6 +329,10 @@ const CRUISE_SPRITE_SCALE = 2.5;
 const HERO_SHOWCASE_YAW = 0.6;
 const HERO_SHOWCASE_PITCH = 0.35;
 const HERO_BUILDER_YAW = 0.75;
+// Scratch for the craft glyph's on-screen radius (the phase markers' clearance), reused per frame.
+const craftBox = new THREE.Box3();
+const craftSphere = new THREE.Sphere();
+const craftEdge = new THREE.Vector3();
 /** The sprite glyph is mostly transparent margin: it needs a larger share than a model. */
 const HERO_SPRITE_FRAME_FRAC = 0.3;
 /** The Sun's drawn angular radius (rad) in the look-back past the last encounter. */
@@ -327,9 +344,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let cislunarSunLight: THREE.Object3D | null = null;
   let cislunarEarth: THREE.Object3D | null = null;
   let cislunarAmbient: THREE.AmbientLight | null = null;
-  const earthSpinQ = new THREE.Quaternion();
-  const EARTH_FLIP_Q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);
-  const earthTiltAxis = new THREE.Vector3();
+  const earthX = new THREE.Vector3();
+  const earthY = new THREE.Vector3();
+  const earthZ = new THREE.Vector3();
+  const earthBasis = new THREE.Matrix4();
   // The montage camera's own eased transform. Eased from what the cruise pipeline wrote that frame,
   // the glide never built up: it settled 22% of the way to the shot each frame, so a hero stood
   // off its designed frame (storyboard 10: a backlit Mercury shown half-lit, the ship lost).
@@ -337,7 +355,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   const montageLook = new THREE.Vector3();
   // The flyby the montage camera last framed: a new flyby, or a return to the montage, cuts.
   let montageFlybyMet: number | null = null;
-  const Y_AXIS = new THREE.Vector3(0, 1, 0);
   const still = createStillGate();
   const stillKey: number[] = [];
   const pokeStill = () => still.poke(performance.now());
@@ -420,6 +437,12 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
   let narrowView: ReturnType<typeof createNarrowAngleView> | null = null;
   let balloonView: ReturnType<typeof createBalloonView> | null = null;
   let passView: ReturnType<typeof createMoonPassView> | null = null;
+  /** The planet-centred tour is on screen (RFC-044 6g): after the act, before the film's end. */
+  const inTour = () =>
+    bridge.tourView != null &&
+    !bridge.showArrival &&
+    bridge.simDay >= bridge.tourFromDay &&
+    bridge.simDay <= bridge.tourView.endDay;
   let cometTail: ReturnType<typeof createCometTail> | null = null;
   let impactFlashes: ReturnType<typeof createImpactFlashes> | null = null;
   let releaseDrift: ReturnType<typeof createReleaseDrift> | null = null;
@@ -713,6 +736,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       !cinematicFreeze &&
       !bridge.showLaunch &&
       !bridge.showDescent &&
+      !bridge.showArrival &&
       !bridge.showCoast &&
       !bridge.earthCoast
     ) {
@@ -758,7 +782,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // At arrival, a landing mission enters the descent act instead of
       // looping the cruise — closing the flight circle (RFC-034 §9).
       const due = bridge.descentProfile ? bridge.descentDue : null;
-      if (due) {
+      const arrivalAt = bridge.arrivalStartDay;
+      const pastAct = bridge.arrivalEndDay != null && bridge.simDay >= bridge.arrivalEndDay;
+      if (arrivalAt != null && bridge.simDay >= arrivalAt && !pastAct && !bridge.showArrival) {
+        // The craft crosses the sphere of influence: the planet-centred act takes over.
+        bridge.simDay = arrivalAt;
+        dispatchPhase({ type: 'startArrival' });
+      } else if (due) {
         if (due === 'splashdown') {
           bridge.simDay = bridge.arcTimeline.arr_day;
           bridge.enterSplashdown();
@@ -970,7 +1000,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         bridge.retPts,
       ).pos;
       const auPerDay = Math.hypot(p1.x - p0.x, p1.z - p0.z) / 0.5;
-      flyVelocitySon.update((auPerDay * 1.495978707e8) / 86400);
+      flyVelocitySon.update((auPerDay * AU_TO_KM) / 86400);
     }
     flyCam.updateCam();
     // Montage override (#371) — when a flyby shot is active, snap the
@@ -1069,11 +1099,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       sunCore.visible = true;
       earthOrbitLine.visible = true;
       helioHandles.setDestinationOrbitVisible(false);
-      moonMesh.visible = true;
       const ePos = earthPos(bridge.simDay);
       const mPos = moonHelioPos(bridge.simDay);
+      // skipped until the Moon's decade is loaded (never another Moon)
+      moonMesh.visible = mPos !== null;
       earthMesh.position.set(ePos.x * SCALE_3D, (ePos.y ?? 0) * SCALE_3D, ePos.z * SCALE_3D);
-      moonMesh.position.set(mPos.x * SCALE_3D, (mPos.y ?? 0) * SCALE_3D, mPos.z * SCALE_3D);
+      if (mPos)
+        moonMesh.position.set(mPos.x * SCALE_3D, (mPos.y ?? 0) * SCALE_3D, mPos.z * SCALE_3D);
       // Track Moon's orbit ring to Earth's heliocentric position so
       // it stays centred on Earth as both drift around the Sun.
       if (moonOrbitRing && moonOrbitRing.visible) {
@@ -1495,7 +1527,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // after the arrival (Lucy past Eurybates, New Horizons at Arrokoth) holds it off while
     // its window is on, and a scrub into one clears it.
     const isOneWayHelioEnd = !bridge.isMoonMission && bridge.retPts.length < 2;
-    if (phaseNow === 'arrived' && isOneWayHelioEnd) {
+    if (phaseNow === 'arrived' && bridge.hasArrivalAct) {
+      // The cruise has reached the destination: the planet-centred act takes over (RFC-044 step
+      // 6), in place of the Sun-centred tableau.
+      if (!bridge.showArrival) dispatchPhase({ type: 'startArrival' });
+    } else if (phaseNow === 'arrived' && isOneWayHelioEnd) {
       if (flyCam.postArrivalActive) {
         bridge.epilogueBlackOpacity = 0;
         bridge.epilogueStartedAt = 0;
@@ -1762,8 +1798,8 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       // km.
       const auPerScene = 1 / SCALE_3D;
       const dEarthScene = scWorld.distanceTo(earthWorld);
-      const dEarthKm = dEarthScene * auPerScene * 149_597_870.7;
-      const dSunKm = scWorld.length() * auPerScene * 149_597_870.7;
+      const dEarthKm = dEarthScene * auPerScene * AU_TO_KM;
+      const dSunKm = scWorld.length() * auPerScene * AU_TO_KM;
 
       // Gravity acceleration (m/s²) — same units as physics; log
       // scale collapses the wide dynamic range into visible arrows.
@@ -1823,7 +1859,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         centripetalArrow.setDirection(dirSun);
         // Length proxy via Sun-gravity acceleration so the arrow
         // size mirrors the curvature of the trajectory at this r.
-        const aSun2 = gravityAccel(BODY_MASS_KG.sun, scWorld.length() * (149_597_870.7 / SCALE_3D));
+        const aSun2 = gravityAccel(BODY_MASS_KG.sun, scWorld.length() * (AU_TO_KM / SCALE_3D));
         centripetalArrow.setLength(logScaleLength(aSun2, 1.2, 14, 1e-6, 10), 0.7, 0.4);
       }
     }
@@ -1925,7 +1961,13 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     // space (visible because the camera is also looking at origin).
     // Hide them entirely for Moon missions — Earth + Moon meshes
     // already mark the start/end of the cislunar trajectory.
-    if (bridge.view === '3d' && bridge.container) {
+    // Not before the flight's Moon has loaded (RFC-046): the frames while it loads skip it.
+    if (
+      bridge.view === '3d' &&
+      bridge.container &&
+      moonSceneReady(bridge.simDay) &&
+      moonSceneReady(bridge.arcTimeline.flyby_day)
+    ) {
       // Per-frame cislunar updates.
       const moonPos = moonEciPos(bridge.simDay);
       // The Sun on the flight's real date, so the Moon and Earth show that day's phases.
@@ -1948,16 +1990,16 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         cislunarAmbient.intensity = flyCam.crewViewActive
           ? CISLUNAR_AMBIENT_CREW
           : CISLUNAR_AMBIENT;
-      // Earth turned to its hour: the face the Sun stood over that day toward the Sun.
+      // Earth on its real axis, turned to its hour (the face the Sun stood over toward the Sun).
       cislunarEarth ??= cislunarScene.getObjectByName('cislunar-earth') ?? null;
       if (cislunarEarth) {
-        const sd = cislunarSunDir(bridge.simDay, realDay);
-        const { spinRad, tiltRad } = earthTurn(realDay, bridge.simDay);
-        earthSpinQ.setFromAxisAngle(Y_AXIS, spinRad);
-        cislunarEarth.quaternion
-          .setFromAxisAngle(earthTiltAxis.set(-sd.z, 0, sd.x).normalize(), tiltRad)
-          .multiply(earthSpinQ)
-          .multiply(EARTH_FLIP_Q);
+        const { north, greenwich } = earthAxes(realDay, bridge.simDay);
+        earthX.set(greenwich.x, greenwich.y, greenwich.z);
+        earthY.set(north.x, north.y, north.z);
+        earthZ.crossVectors(earthX, earthY);
+        cislunarEarth.quaternion.setFromRotationMatrix(
+          earthBasis.makeBasis(earthX, earthY, earthZ),
+        );
       }
       if (cislunarMoonMeshRef) {
         cislunarMoonMeshRef.position.set(
@@ -2410,6 +2452,9 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           beats: flightBeats(bridge.mission.id ?? ''),
           metS,
         });
+      } else if (inTour()) {
+        // Juno, Cassini, Galileo after their arrival act: the planet-centred tour (RFC-044 6g).
+        bridge.tourView!.render(renderer, camera.aspect, bridge.simDay);
       } else if (narrowFov != null) {
         // The craft's narrow-angle camera (Voyager 1's Pale Blue Dot): its own layer, no bloom
         // to smear the dot.
@@ -2497,21 +2542,35 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       });
       // A flyby or the craft-led cruise holds a close frame: the arc's phase markers (launch,
       // separation) are clutter there and sat cut at the screen edge on a phone (review call 7).
+      // The planet-centred tour draws its own scene: the cruise's markers would float over it.
       const closeFrame =
-        bridge.viewMode === 'heliocentric' &&
-        ((flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) || flyCam.cruiseShot !== null);
+        inTour() ||
+        (bridge.viewMode === 'heliocentric' &&
+          ((flyCam.lastHelioSubPhase?.startsWith('flyby-') ?? false) ||
+            flyCam.cruiseShot !== null));
       // In the Earth–Moon view a marker never sits over the craft, and none show in the crew's
       // own view (Earthrise).
-      let craftPx: { x: number; y: number } | null = null;
+      let craftPx: { x: number; y: number; halfPx: number } | null = null;
       if (bridge.viewMode === 'cislunar' && bridge.container) {
         const craft = cislunarScene.getObjectByName('cislunar-craft');
         if (craft?.visible) {
+          const w = bridge.container.clientWidth;
+          const h = bridge.container.clientHeight;
           const v = craft.position.clone().project(cislunarCamera);
-          if (v.z < 1)
+          if (v.z < 1) {
+            // the glyph's radius on screen: its bounding sphere's edge, projected beside it
+            craftBox.setFromObject(craft).getBoundingSphere(craftSphere);
+            craftEdge
+              .setFromMatrixColumn(cislunarCamera.matrixWorld, 0)
+              .multiplyScalar(craftSphere.radius)
+              .add(craft.position)
+              .project(cislunarCamera);
             craftPx = {
-              x: ((v.x + 1) / 2) * bridge.container.clientWidth,
-              y: ((1 - v.y) / 2) * bridge.container.clientHeight,
+              x: ((v.x + 1) / 2) * w,
+              y: ((1 - v.y) / 2) * h,
+              halfPx: Math.abs(craftEdge.x - v.x) * (w / 2),
             };
+          }
         }
       }
       if (pmScreens && !closeFrame && !flyCam.crewViewActive)
@@ -2546,10 +2605,11 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       });
       // A beat drawn in its own scene (the balloon, a moon or small body, a plunge) shows none of
       // the cruise's markers: they would sit over a picture they do not belong to.
-      const ownScene = ['balloon', 'moon_pass', 'plunge'].includes(
-        frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day)?.sight ??
-          '',
-      );
+      const ownScene =
+        ['balloon', 'moon_pass', 'plunge'].includes(
+          frameBeatAt(bridge.mission.id ?? '', bridge.simDay - bridge.arcTimeline.dep_day)?.sight ??
+            '',
+        ) || inTour();
       if (msScreens && ownScene) bridge.milestoneScreens = [];
       else if (msScreens)
         bridge.milestoneScreens = focusMilestones(msScreens, {

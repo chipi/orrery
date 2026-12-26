@@ -2,7 +2,7 @@
  * /fly phase controller (RFC-036 WS-A · #440).
  *
  * The pure, framework-agnostic state machine for the /fly flight acts —
- * opening → ascent → coast → cruise → descent → recovery. Extracted from the
+ * opening → ascent → coast → cruise → arrival → descent → recovery. Extracted from the
  * scattered `showLaunch`/`showCoast`/`showDescent`/`showRecovery`/`openingActive`
  * booleans in `+page.svelte` so the routing that this session kept debugging by
  * hand (crewed-mission earth-orbit routing, deep-links, scrub→act) is a single
@@ -17,7 +17,7 @@
 
 /** The active flight act. `cruise` is the interplanetary/cislunar transfer scene
  *  (viewMode selects which); `opening` is the pre-flight title overlay. */
-export type FlyAct = 'opening' | 'ascent' | 'coast' | 'cruise' | 'descent' | 'recovery';
+export type FlyAct = 'opening' | 'ascent' | 'coast' | 'cruise' | 'arrival' | 'descent' | 'recovery';
 
 /** Which Science-Lens layer set the panel offers (opening/cruise/recovery all
  *  read as the cruise segment, matching the legacy `flySegment` derivation). */
@@ -29,7 +29,7 @@ export type DescentBody = 'moon' | 'mars' | 'venus' | 'earth' | null;
 
 /** Scrubber bands `scrubberToPoint` can resolve to. `cruise` resolves to the
  *  coast act for Tier-1 earth-orbit missions, else the interplanetary cruise. */
-export type ScrubPhase = 'ascent' | 'descent' | 'cruise';
+export type ScrubPhase = 'ascent' | 'descent' | 'cruise' | 'arrival';
 
 /** Mission capabilities the controller reads. Set by the page whenever they
  *  change (mission load, async profile load, deep-link parse). */
@@ -42,6 +42,10 @@ export interface FlightPhaseInputs {
   earthCoast: boolean;
   /** The mission's descent profile has finished loading (async). */
   descentAvailable: boolean;
+  /** The flight has an arrival act mid-film: when it ends, the cruise plays on (decision 16). */
+  arrivalFliesOn?: boolean;
+  /** The flight has a planet-centred arrival act (RFC-044 step 6). */
+  arrivalAvailable: boolean;
   /** The descent target body, for the touchdown branch. */
   descentBody: DescentBody;
   /** Parsed deep-link params (`?launch=1` / `?descent=1`, mission id match). */
@@ -57,6 +61,7 @@ export interface FlightPhaseState {
   showLaunch: boolean;
   showCoast: boolean;
   showDescent: boolean;
+  showArrival: boolean;
   showRecovery: boolean;
   showCruise: boolean;
   segment: FlySegment;
@@ -71,6 +76,8 @@ export type FlightPhaseEvent =
   | { type: 'coastComplete' } // CoastScene onComplete / coast auto-cross → descent
   | { type: 'startDescent' } // deep-link / lander arrival / coastComplete
   | { type: 'touchdown' } // DescentScene onComplete (earth → recovery)
+  | { type: 'startArrival' } // the craft crosses the destination's sphere of influence
+  | { type: 'arrivalComplete'; landing: boolean } // ArrivalScene onComplete (a lander → descent)
   | { type: 'closeRecovery' } // user dismisses the recovery card
   | { type: 'returnComplete' } // the way-home scene (a lunar landing's second half) ends → cruise
   | { type: 'skipOpening' } // user skips the opening overlay
@@ -94,6 +101,7 @@ export function deriveFlightPhaseState(act: FlyAct, inputs: FlightPhaseInputs): 
     showLaunch: act === 'ascent',
     showCoast: act === 'coast',
     showDescent: act === 'descent',
+    showArrival: act === 'arrival',
     showRecovery: act === 'recovery',
     showCruise: act === 'cruise',
     segment: segmentFor(act),
@@ -138,6 +146,12 @@ export function reduceFlyAct(
     case 'coastComplete':
     case 'startDescent':
       return inputs.descentAvailable ? 'descent' : act;
+    case 'startArrival':
+      return inputs.arrivalAvailable ? 'arrival' : act;
+    case 'arrivalComplete':
+      // A lander goes on to its descent; an orbiter or a flyby ends on the act's closing frame.
+      if (event.landing && inputs.descentAvailable) return 'descent';
+      return inputs.arrivalFliesOn ? 'cruise' : act;
     case 'touchdown':
       // earth rests on the recovery card; moon/mars/venus navigate to a surface
       // route (the page does the goto — the controller just stops driving descent).
@@ -147,6 +161,7 @@ export function reduceFlyAct(
     case 'scrubTo':
       if (event.phase === 'ascent') return 'ascent';
       if (event.phase === 'descent') return 'descent';
+      if (event.phase === 'arrival') return inputs.arrivalAvailable ? 'arrival' : 'cruise';
       // cruise band: earth-orbit missions render it as the coast act.
       return inputs.earthCoast ? 'coast' : 'cruise';
   }

@@ -15,6 +15,7 @@
  *
  */
 
+import { V_EARTH_EQUATOR_KMS } from '$lib/physics/ascent/azimuth';
 import {
   bodyAngleFromVerticalRad,
   type AscentEvent,
@@ -1202,8 +1203,6 @@ export function buildDirectorPlan(inp: DirectorInputs): DirectorPlan {
 
 // ─── Pose ───────────────────────────────────────────────────────────────────
 
-/** Earth's surface speed at the equator (km/s). */
-const EQUATOR_SPEED_KMS = 0.4651;
 /** The drawn pad tower is 1.18 vehicle lengths (1.416 km) tall; the body stays vertical until
  *  its base is above it, plus a margin. */
 export const TOWER_CLEAR_ALT_KM = 1.416 + 0.1;
@@ -1216,7 +1215,7 @@ const TILT_BLEND_KM = 3;
  * the first seconds a vertical rise. Dev-rig only: the physics, the HUD and /fly stay inertial.
  */
 export function groundRelative(s: AscentState, latDeg: number): AscentState {
-  const v = EQUATOR_SPEED_KMS * Math.cos(latDeg * D2R);
+  const v = V_EARTH_EQUATOR_KMS * Math.cos(latDeg * D2R);
   const t = Math.max(0, s.t);
   // The pad's speed is subtracted for the whole flight: fading it out made the ground path
   // swing sideways at 15-35 s while the body still pointed up (a visible crab).

@@ -19,6 +19,25 @@
       ]
     },
     {
+      "id": "jpl-horizons-moon",
+      "name": "NASA JPL · Horizons (the Moon, 1900–2100)",
+      "catalog": "JPL Horizons on-line ephemeris system — the Moon's (301) geocentric state vectors, ecliptic of J2000 (ICRF), UT, 1900–2100, 6-hourly, fitted as Chebyshev segments",
+      "version": "snapshot",
+      "category": "planetary-model",
+      "description": "The Moon everywhere in Orrery, from 1900 to 2100: its position and velocity round the Earth, from JPL's Horizons system, fitted to 16-day pieces and kept within about 0.3 km of Horizons. The sky view, the Lab's Moon cards, the Moon chart in /plan and the Moon missions in /fly all read this one Moon.",
+      "source_url": "https://ssd.jpl.nasa.gov/horizons/",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
+      "license_rationale": "JPL/NASA reference data is US-Government public domain (same basis as the Physics Lab constants entry).",
+      "used_on": [
+        "explore",
+        "fly",
+        "plan",
+        "lab",
+        "moon"
+      ]
+    },
+    {
       "id": "jpl-keplerian-elements",
       "name": "NASA JPL · Planetary positions (Keplerian elements)",
       "catalog": "JPL Solar System Dynamics — approximate positions of the planets, Keplerian elements (Standish)",
@@ -90,6 +109,111 @@
       "license_rationale": "LL2 terms: free use, attribution encouraged but not mandatory. Always cited regardless, per Orrery editorial discipline.",
       "used_on": [
         "missions"
+      ]
+    },
+    {
+      "id": "nasa-glenn-mars-handbook",
+      "name": "NASA Glenn · Earth-to-Mars mission opportunities handbook",
+      "catalog": "Burke L. M., Falck R. D. and McGuire M. L. 2010, Interplanetary Mission Design Handbook: Earth-to-Mars Mission Opportunities 2026 to 2045, NASA/TM-2010-216764 (NASA Glenn Research Center)",
+      "category": "planetary-model",
+      "description": "NASA's published porkchop plots for every Earth-to-Mars launch opportunity from 2026 to 2045, with each window's lowest launch energy (C3) and lowest arrival speed, for Type I and Type II transfers. /plan's References tab sets the 2026 and 2028 windows beside Orrery's own 3D solution at the same dates (they agree within 0.1 %), and the Physics Lab's porkchop card marks them. The 2035, 2037 and 2039 tables are left out: they do not match a direct transfer between their printed dates.",
+      "source_url": "https://ntrs.nasa.gov/citations/20100037210",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA technical-memorandum and JPL reference data are US-Government public domain; only the published numbers are used.",
+      "used_on": [
+        "plan",
+        "lab"
+      ]
+    },
+    {
+      "id": "jpl-sbdb-mission-design",
+      "name": "NASA JPL · Small-Body Mission Design",
+      "catalog": "NASA/JPL Solar System Dynamics, Small-Body Database Mission Design API (mode M: Earth-departure porkchop plots for an asteroid or comet)",
+      "category": "planetary-model",
+      "description": "JPL's own porkchop calculator for asteroids and comets. For Bennu, Ceres, Vesta and Psyche, /plan's References tab lists, per launch year, the transfers with the lowest launch energy and the lowest arrival speed that JPL's tool finds, beside Orrery's 3D solution at the same dates (they agree within about 1 %). One row (Bennu, 2027, lowest arrival speed) is not compared: no direct transfer between its dates matches it.",
+      "source_url": "https://ssd-api.jpl.nasa.gov/doc/mdesign.html",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "JPL Solar System Dynamics API output is US-Government public domain; only the published numbers are used.",
+      "used_on": [
+        "plan"
+      ]
+    },
+    {
+      "id": "ula-mission-booklets",
+      "name": "ULA · Atlas V mission overview booklets (Mars missions)",
+      "catalog": "United Launch Alliance, Atlas V mission overview booklets for Mars Science Laboratory (2011), MAVEN (2013), InSight (2018) and Mars 2020 (2020)",
+      "category": "planetary-model",
+      "description": "The launch energy (C3) each Mars mission was launched to, from the rocket maker's own mission booklets. /plan's References tab compares Orrery's 3D solution at each mission's launch and arrival dates with it: four flown direct transfers to Mars.",
+      "source_url": "https://www.ulalaunch.com/missions",
+      "license_short": "Facts-only",
+      "license_url": "https://www.ulalaunch.com/",
+      "license_rationale": "Only the published launch energies are used; the booklets themselves are not reproduced.",
+      "used_on": [
+        "plan",
+        "lab"
+      ]
+    },
+    {
+      "id": "moon-launch-site-limits",
+      "name": "Launch-site azimuths and parking-orbit planes (the Moon chart)",
+      "catalog": "NASA MSFC, Apollo 10 (AS-505) Saturn V Technical Information Summary (1970); ILS, Proton Launch System Mission Planner's Guide, Rev. 7 (2009), §2; ISRO, LVM3-M4 / Chandrayaan-3 mission brochure (2023); JAXA, H-IIA F17 launch plan (Akatsuki, 2010) and XRISM media kit (2023); RussianSpaceWeb, Luna-Glob (Luna-25) flight (2023); Orbital Radar, Wenchang spaceport",
+      "category": "planetary-model",
+      "description": "The orbit planes each launch site can reach. They set the Δv that /plan's Earth → Moon porkchop shows for a launch from that site: from Kennedy, the Saturn V's flight azimuths of 72° to 108° (NASA, Apollo 10); from Baikonur, Proton's standard inclinations of 51.5°, 64.8° and 72.6° (ILS); from Wenchang, inclinations from about 19° to beyond polar (Orbital Radar). For Sriharikota, Tanegashima and Vostochny no primary source for a range was found (only single missions' azimuths and secondary figures), so the chart sets no limit there: any plane from due east (the site's latitude) to polar. The planes their Moon missions flew are cited as checks: 21.3° for Chandrayaan-3 (ISRO), 30.0° in JAXA's launch plan for the Venus probe Akatsuki and 31° for XRISM and SLIM (JAXA), 51.7° for Luna 25 (RussianSpaceWeb). Vostochny's and Wenchang's figures come from secondary sources, and /plan marks them as such. The latitudes and longitudes are the launch-site catalogue's.",
+      "source_url": "https://ntrs.nasa.gov/citations/19700015780",
+      "license_short": "Facts-only",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "Only the published azimuths and inclinations are used; the documents themselves are not reproduced.",
+      "used_on": [
+        "plan",
+        "fly",
+        "lab"
+      ]
+    },
+    {
+      "id": "apollo11-flight-figures",
+      "name": "NASA · Apollo flight figures (Apollo 8–17)",
+      "catalog": "NASA MSC Internal Note 70-FM-20, \"The Apollo 11 Adventure\" (1970); NASA SP-4029, Apollo by the Numbers (Orloff 2000): each mission's Timeline and Lunar Orbit Phase tables",
+      "category": "planetary-model",
+      "description": "Apollo 11's flown burns and times: its trans-lunar injection (10,441 ft/s) and first lunar-orbit insertion (2,918 ft/s), and the mission clock of each; and, from Apollo by the Numbers, the trans-lunar injection and lunar-orbit insertion times and the insertion burn of Apollo 8, 10, 12 and 14–17. /plan's References tab sets them beside the Moon chart's cell from Kennedy at each flight's own dates, and the Physics Lab's cislunar card marks Apollo 11's.",
+      "source_url": "https://www.ibiblio.org/apollo/NARA-SW/TheApollo11Adventure.pdf",
+      "license_short": "PD-USGov",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA mission documents are US-Government public domain; only the published numbers are used.",
+      "used_on": [
+        "plan",
+        "lab"
+      ]
+    },
+    {
+      "id": "magellan-loop-transfer",
+      "name": "NASA PDS and JPL DESCANSO · Magellan's loop transfer",
+      "catalog": "NASA Planetary Data System, Magellan mission catalog (MGN-V-RSS-1-BSR-V1); Imbriale (ed.), Spaceborne Antennas for Planetary Exploration, JPL DESCANSO series 8 (2006), §5.1",
+      "category": "planetary-model",
+      "description": "Magellan's launch and arrival dates, its Type IV transfer and its one and a half turns round the Sun. /plan's References tab sets Orrery's 1-loop transfer at those dates beside them.",
+      "source_url": "https://pds-geosciences.wustl.edu/mgn/mgn-v-rss-1-bsr-v1/mg_2312/catalog/mission.cat",
+      "license_short": "Facts-only",
+      "license_url": "https://descanso.jpl.nasa.gov/monograph/series8/Descanso8_05.pdf",
+      "license_rationale": "Only dates and the transfer type are used; neither document is reproduced.",
+      "used_on": [
+        "plan"
+      ]
+    },
+    {
+      "id": "izzo-2015-lambert",
+      "name": "Izzo · Revisiting Lambert's problem (2015)",
+      "catalog": "Izzo D. 2015, \"Revisiting Lambert's problem\", Celestial Mechanics and Dynamical Astronomy 121, 1–15 (doi:10.1007/s10569-014-9587-y)",
+      "category": "planetary-model",
+      "description": "The method Orrery's one Lambert solver follows: given two positions and the time between them, the orbit that joins them. It computes /plan's launch windows in 3D, the Physics Lab's porkchop and transfer formulas, and the coasting arcs /fly draws between real positions.",
+      "source_url": "https://doi.org/10.1007/s10569-014-9587-y",
+      "license_short": "Facts-only",
+      "license_url": "https://doi.org/10.1007/s10569-014-9587-y",
+      "license_rationale": "The published algorithm is implemented from the paper; no text or figures are reproduced.",
+      "used_on": [
+        "plan",
+        "lab",
+        "fly"
       ]
     },
     {

@@ -25,6 +25,7 @@
   import { pickScienceLinks } from '$lib/science-links';
   import ScienceChip from './ScienceChip.svelte';
   import WhyPopover from './WhyPopover.svelte';
+  import { circularSpeed } from '$lib/physics/mechanics/orbits';
   import { MU_SUN_AU3_YR2, AU_PER_YR_TO_KMS, AU_TO_KM } from '$lib/fly-physics-constants';
   import type { ScienceTabId } from '$types/science';
   import { dataLoadFailed } from '$lib/data/core';
@@ -116,7 +117,7 @@
   let perihelion = $derived(planet ? planet.a * (1 - planet.e) : 0);
   let aphelion = $derived(planet ? planet.a * (1 + planet.e) : 0);
   let meanVelKms = $derived(
-    planet ? Math.sqrt(MU_SUN_AU3_YR2 * (2 / planet.a - 1 / planet.a)) * AU_PER_YR_TO_KMS : 0,
+    planet ? circularSpeed(planet.a, MU_SUN_AU3_YR2) * AU_PER_YR_TO_KMS : 0,
   );
   let speedRatio = $derived(planet ? (1 + planet.e) / (1 - planet.e) : 1);
   let orbitShape = $derived(

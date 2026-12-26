@@ -51,9 +51,9 @@ const TIMELINES: Record<string, Row[]> = {
     { event: 'max-Q', type: 'max_q', real: 51, tol: 10 },
     // OMS-2 cutoff 273:11:52:48.2 = T+2208 s, the end of the direct insertion (a silent SECO).
     { event: 'OMS-2 cutoff', type: 'seco', real: 2208, tol: 40 },
-    // OMS-2 ignition 273:11:50:50 = T+2110 s (same report). The MECO altitude is the one free
-    // value: STS-68's is unpublished, so 105 km is calibrated to these two OMS-2 times (the generic
-    // TD0358A figure, 109.7 km, lit OMS-2 at 2081 s).
+    // OMS-2 ignition 273:11:50:50 = T+2110 s (same report). STS-68's MECO altitude is unpublished;
+    // the profile flies the generic TD0358A figure, 109.7 km, which lights OMS-2 at 2103 s in the US
+    // 1976 air (it lit at 2081 s in the old exponential, when 105 km was calibrated instead).
     {
       event: 'OMS-2 ignition (MECO altitude calibrated)',
       type: 'insertion_burn',

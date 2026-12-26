@@ -34,7 +34,7 @@
     },
     {
       "type": "prose",
-      "md": "The alignment affects not just the outbound leg but the return. A crew arriving at Mars will wait at least 14 to 18 months for the planets to cycle back into a return window — which is why a minimum-duration Mars mission, with a six-to-nine month outbound coast, a surface stay of 14 to 18 months, and a six-to-nine month return, runs to roughly 900 days total. Three years, round trip, as a floor. Engineers call the plots that map launch windows and transit times \"porkchop plots\" — contour maps of [delta-v](/essays/delta-v) cost against departure and arrival date that look, with some imagination, like the cut they are named for. The cheap valleys in those plots are the windows. The expensive ridges between them are the months when no reasonable mission can fly. The window runs the mission, not the other way around."
+      "md": "The alignment affects not just the outbound leg but the return. A crew arriving at Mars will wait at least 14 to 18 months for the planets to cycle back into a return window — which is why a minimum-duration Mars mission, with a six-to-nine month outbound coast, a surface stay of 14 to 18 months, and a six-to-nine month return, runs to roughly 900 days total. Three years, round trip, as a floor. Engineers call the plots that map launch windows and transit times \"porkchop plots\" — contour maps of [delta-v](/essays/delta-v) cost against departure and arrival date that look, with some imagination, like the cut they are named for. The cheap valleys in those plots are the windows. The wide expensive regions between them are the months when no reasonable mission can fly. The window runs the mission, not the other way around."
     },
     {
       "type": "prose",

@@ -1,3 +1,5 @@
+import { eccentricAnomaly } from '$lib/physics/ephemeris/kepler';
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 /**
  * Pure maths for the Earth-orbit coast view (fly-leo-coast-scene.ts): the orbit ring of an
  * eccentric orbit (OTV-7's 323 x 38,838 km) and how big the craft is on screen, with the marker
@@ -13,8 +15,6 @@ export interface RingPoint {
   z: number;
 }
 
-const R_EARTH_KM = 6371;
-
 /** The craft's model is scaled by this against its fitted size in the scene (see the coast scene). */
 export const CRAFT_ENLARGEMENT = 460;
 
@@ -27,17 +27,6 @@ export function eccentricity(perigeeKm: number, apogeeKm: number): number {
   const rp = R_EARTH_KM + Math.min(perigeeKm, apogeeKm);
   const ra = R_EARTH_KM + Math.max(perigeeKm, apogeeKm);
   return (ra - rp) / (ra + rp);
-}
-
-/** Kepler's equation M = E - e sin E, by Newton's method. */
-export function eccentricAnomaly(meanAnomaly: number, e: number): number {
-  let E = e < 0.8 ? meanAnomaly : Math.PI;
-  for (let i = 0; i < 30; i++) {
-    const d = (E - e * Math.sin(E) - meanAnomaly) / (1 - e * Math.cos(E));
-    E -= d;
-    if (Math.abs(d) < 1e-12) break;
-  }
-  return E;
 }
 
 /**

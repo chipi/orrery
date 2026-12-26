@@ -261,7 +261,11 @@ export function descentPlayClock(summary: DescentSummary | null): PlayClock | nu
 /** Where the live phase sits, as the inputs `masterScrubFraction` needs. */
 export interface MasterScrubInputs {
   timeline: JourneyTimeline;
-  live: 'ascent' | 'descent' | 'coast' | 'cruise';
+  live: 'ascent' | 'descent' | 'coast' | 'cruise' | 'arrival';
+  /** The arrival act's progress 0..1 (live 'arrival'). */
+  arrivalU?: number;
+  /** Which arrival act is playing (Dawn has two). */
+  arrivalAct?: number;
   launchT: number;
   descentT: number;
   /** Real ascent duration (the scrubber's ascent slice), seconds. */
@@ -288,6 +292,17 @@ export function masterScrubFraction(i: MasterScrubInputs): number {
           ascentT: i.launchDurationS,
           cruiseMetDays: i.cruiseDays,
           descentT: Math.max(0, i.descentT),
+        },
+        i.timeline,
+      );
+    case 'arrival':
+      return pointToScrubber(
+        {
+          phase: 'arrival',
+          ascentT: i.launchDurationS,
+          cruiseMetDays: i.cruiseDays,
+          arrivalU: i.arrivalU ?? 0,
+          arrivalAct: i.arrivalAct ?? 0,
         },
         i.timeline,
       );
@@ -321,6 +336,7 @@ export function cruiseTickPercent(metDays: number, arcTotalDays: number, seam: n
 export type MasterScrubTarget =
   | { phase: 'ascent'; launchT: number }
   | { phase: 'descent'; descentT: number }
+  | { phase: 'arrival'; arrivalU: number; act: number }
   | { phase: 'coast'; coastMetDays: number }
   | { phase: 'cruise'; cruiseMetDays: number };
 
@@ -336,6 +352,8 @@ export function masterScrubTarget(
   const pt = scrubberToPoint(u, timeline);
   if (pt.phase === 'ascent') return { phase: 'ascent', launchT: pt.ascentT };
   if (pt.phase === 'descent') return { phase: 'descent', descentT: pt.descentT ?? 0 };
+  if (pt.phase === 'arrival')
+    return { phase: 'arrival', arrivalU: pt.arrivalU ?? 0, act: pt.arrivalAct ?? 0 };
   if (earthCoast) return { phase: 'coast', coastMetDays: pt.cruiseMetDays };
   return { phase: 'cruise', cruiseMetDays: pt.cruiseMetDays };
 }

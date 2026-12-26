@@ -1,4 +1,11 @@
 <script lang="ts">
+  import { moonDecadeFor } from '$lib/physics/ephemeris/moon-horizons';
+  import { parseMoonSite } from '$lib/physics/transfer/moon-launch-sites';
+  import { moonSceneReady } from '$lib/orbital/cislunar/cislunar-geometry';
+  import { simDayDate } from '$lib/orbital/cislunar/cislunar-sun';
+  import { ensureMoon } from '$lib/data/moon';
+  import { julianDay } from '$lib/physics/ephemeris/time';
+  import { EPOCH_JD as MOON_GRID_EPOCH_JD } from '$lib/physics/transfer/lambert-geocentric-grid.constants';
   import { onMount, onDestroy, tick, untrack } from 'svelte';
   import { page } from '$app/state';
   import { base } from '$app/paths';
@@ -49,8 +56,11 @@
     flyDestinationOf,
     flyHudTargetAt,
     landingDay,
+    planLander,
     landsMidFilm,
     orbitInsertionDay,
+    planTypeFromParam,
+    type PlanSelectionType,
   } from '$lib/fly-mission-apply';
   import { resolveRocketHandoff } from '$lib/plan/rocket-handoff';
   import {
@@ -209,6 +219,16 @@
   import type { Mission, MissionEvent } from '$types/mission';
   import type { LocalizedScenario } from '$types/scenario';
   import * as m from '$lib/paraglide/messages';
+  import { parseFamily } from '$lib/physics/transfer/loops';
+  import { familyLabel } from '$lib/plan/loop-label';
+  import BeatCaption from '$lib/components/BeatCaption.svelte';
+  import InsertionCallout from '$lib/components/InsertionCallout.svelte';
+  import {
+    arrivalActDays,
+    arrivalUAtDay,
+    poweredDescentStartMs,
+    type ArrivalSpec,
+  } from '$lib/fly/arrival-spec';
   import Chip from '$lib/components/Chip.svelte';
   import PlayPauseIcon from '$lib/components/icons/PlayPauseIcon.svelte';
   import ChipGroup from '$lib/components/ChipGroup.svelte';
@@ -259,9 +279,11 @@
     integrateDescent,
     type DescentProfile,
     type EDLPhaseKind,
+    type DescentBody,
   } from '$lib/physics/descent/descent-physics';
   import {
     makeTimeline,
+    pointToScrubber,
     formatAscentClock,
     formatDescentClock,
     ASCENT_SPEED_MULTIPLIERS,
@@ -303,7 +325,12 @@
   import defaultScenarioOverlay from '$i18nSrc/en-US/scenarios/orrery-1.json';
   import { dataLoadFailed } from '$lib/data/core';
   import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
+  import { ensureFlyArrivals } from '$lib/data/fly-arrivals';
+  import { catalogTour } from '$lib/fly/catalog-arrivals';
+  import { bodyTextureName } from '$lib/three/body-texture-name';
+  import { EQUATORIAL_RADIUS_KM, type ArrivalPlanet } from '$lib/physics/transfer/planet-constants';
   import { flyTrajectoryPath } from '$lib/data/interstellar';
+  import { MOON_ORBIT_RADIUS_KM } from '$lib/physics/util/constants';
 
   const FLEET_ROLE_LABEL: Record<string, () => string> = {
     launcher: m.fly_opening_role_launcher,
@@ -428,6 +455,7 @@
   const showLaunch = $derived(flyAct === 'ascent');
   const showCoast = $derived(flyAct === 'coast');
   const showDescent = $derived(flyAct === 'descent');
+  const showArrival = $derived(flyAct === 'arrival');
   const showRecovery = $derived(flyAct === 'recovery');
   // A load in flight (a ?mission= link before its JSON lands) re-arms the opening when it applies,
   // so the opening on screen until then belongs to the default scenario: a SKIP there was undone
@@ -446,6 +474,8 @@
         launchAvailable,
         earthCoast: !!earthCoast,
         descentAvailable: descentProfile != null || wingedProfile != null,
+        arrivalAvailable: mission.arrival != null,
+        arrivalFliesOn,
         // The controller only distinguishes earth (→ recovery card) from the
         // surface-route bodies (page does the goto); collapse anything wider
         // (e.g. a gas-giant descentProfile.body) to null.
@@ -623,6 +653,12 @@
   let launchUtcFor: string | null = null;
   $effect(() => {
     const id = mission?.id;
+    // A /plan flight: its launch window's liftoff, no launch entry to look up.
+    if (requestedFlightLoaded && !id) {
+      launchUtcFor = null;
+      launchUtcMs = mission?.planLaunchUtcMs ?? null;
+      return;
+    }
     if (!requestedFlightLoaded || !id || id === launchUtcFor) return;
     launchUtcFor = id;
     // A previous mission's instant must not light this one.
@@ -819,7 +855,8 @@
   let splashdownProfile = $state<DescentProfile | null>(null);
   let splashdownActive = $state(false);
   $effect(() => {
-    const id = mission.id;
+    // A /plan landing flies its reference lander's descent (RFC-044 step 6d, decision 10).
+    const id = mission.id ?? planLander(mission)?.missionId;
     splashdownActive = false;
     if (!hasDescentProfile(id)) {
       missionDescentProfile = null;
@@ -828,7 +865,7 @@
     }
     void loadDescentProfile(id, fetch, base)
       .then((p) => {
-        if (mission.id === id) {
+        if ((mission.id ?? planLander(mission)?.missionId) === id) {
           missionDescentProfile = p;
           // A return leg already flying (?leg=return) keeps the descent act on the capsule.
           if (!untrack(() => splashdownActive)) descentProfile = p;
@@ -1067,7 +1104,8 @@
     descentProfile
       ? {
           name: mission.name,
-          agency: mission.agency ?? mission.agency_full ?? '',
+          // A /plan landing names the catalog lander it flies.
+          agency: planLander(mission)?.name ?? mission.agency ?? mission.agency_full ?? '',
           body: descentProfile.body,
           siteId: descentProfile.siteId,
           // An estimated landing point (no source gives it) is not printed as if it were known.
@@ -1093,7 +1131,12 @@
       // A probe inside a film that runs on (Galileo's into Jupiter, Huygens onto Titan): the cruise
       // resumes past the landing, the way a lunar film resumes after its way home.
       wayHomeDone = true;
-      simDay = landed + 0.001;
+      // A probe released at the insertion (Galileo's) lands inside the arrival act's span: the
+      // cruise resumes where the act ends, not back into it.
+      simDay =
+        arrivalFliesOn && arrivalSpan && landed < arrivalSpan.end
+          ? arrivalSpan.end
+          : landed + 0.001;
       camSnapUntil = performance.now() + 300;
       dispatchPhase({ type: 'returnComplete' });
       isPlaying = true;
@@ -1289,6 +1332,92 @@
   };
   const INITIAL_ARCS = buildArcs(INITIAL_TIMELINE, true);
   let arcTimeline: MissionTimeline = $state({ ...INITIAL_TIMELINE });
+  // The act starts where the craft crosses the destination's sphere of influence; its periapsis is
+  // the cruise's arrival day (RFC-044 step 6).
+  // A film's arrival acts in order (Dawn has two) and the one the clock is at: the latest to start
+  // by now. A scrub into a band sets the clock to that act's start, so the act follows.
+  const arrivalActs = $derived(
+    mission.arrival ? [mission.arrival, ...(mission.laterArrivals ?? [])] : [],
+  );
+  const actSpans = $derived(arrivalActs.map((a) => arrivalActDays(a, arcTimeline.arr_day)));
+  const actIndex = $derived(
+    Math.max(
+      0,
+      actSpans.findLastIndex((s) => s.start <= simDay + 1e-9),
+    ),
+  );
+  const activeArrival = $derived(arrivalActs[actIndex]);
+  // The film's last act stops at the body (not a flyby act): the HUD and the CAPCOM wall name the
+  // flight by it, not by its destination alone.
+  const flightArrives = $derived(
+    arrivalActs.length > 0 && arrivalActs[arrivalActs.length - 1].input.kind !== 'flyby',
+  );
+  // Juno, Cassini, Galileo: the planet-centred tour after the act (RFC-044 step 6g), loaded with
+  // the film.
+  let tourView = $state.raw<import('$lib/three/fly-tour-view').TourView | null>(null);
+  // One load per mission, shared with the cruise warm-up, which links the tour's shaders while the
+  // opening card is up (RFC-042).
+  const tourLoads = new Map<string, Promise<import('$lib/three/fly-tour-view').TourView | null>>();
+  function loadTour(id: string | undefined, body: ArrivalPlanet | undefined) {
+    const tour = catalogTour(id);
+    if (!id || !tour || !body) return Promise.resolve(null);
+    let load = tourLoads.get(id);
+    if (!load) {
+      load = Promise.all([
+        import('$lib/three/fly-tour-view'),
+        fetch(`${base}/data/${tour.path}`).then((r) => {
+          if (!r.ok) throw new Error(`${tour.path}: ${r.status}`);
+          return r.json();
+        }),
+      ])
+        .then(([mod, data]) =>
+          mod.createTourView({
+            data,
+            radiusKm: EQUATORIAL_RADIUS_KM[body],
+            textureUrl: `${base}/textures/2k_${bodyTextureName(body)}.jpg`,
+            rings: tour.rings,
+          }),
+        )
+        .catch((e) => {
+          dataLoadFailed(e);
+          return null;
+        });
+      tourLoads.set(id, load);
+    }
+    return load;
+  }
+  $effect(() => {
+    const id = mission.id;
+    tourView = null;
+    void loadTour(id, mission.arrival?.body).then((v) => {
+      if (mission.id === id) tourView = v;
+    });
+  });
+  // Dawn's acts fly their positions as flown (decision 18), fetched with the act.
+  const arrivalSpecReady = (spec: ArrivalSpec): Promise<ArrivalSpec> =>
+    spec.spiral && !spec.spiral.data
+      ? import('$lib/fly/spiral-path').then((sp) => sp.withSpiralData(spec, fetch, base))
+      : Promise.resolve(spec);
+  const arrivalSpan = $derived(actSpans[actIndex] ?? null);
+  const arrivalStartDay = $derived(arrivalSpan?.start ?? null);
+  // A catalog film that flies on after its first orbit (Juno, Cassini): the act sits mid-film
+  // (decision 16) and the cruise resumes where it ends.
+  const arrivalFliesOn = $derived(
+    arrivalSpan != null && activeArrival?.catalog != null && arrivalSpan.end < arcTimeline.arr_day,
+  );
+  let arrivalU = $state(0);
+  // Any way the cruise clock reaches the crossing (playing, a wall pip's jump, a scrub) hands the
+  // flight to the arrival act, from its start; past the act's end the film flies on.
+  $effect(() => {
+    if (flyAct !== 'cruise' || !arrivalSpan || simDay < arrivalSpan.start) return;
+    if (arrivalFliesOn && simDay >= arrivalSpan.end) return;
+    const start = arrivalSpan.start;
+    untrack(() => {
+      simDay = start;
+      arrivalU = 0;
+      dispatchPhase({ type: 'startArrival' });
+    });
+  });
   let isFreeReturn = $state(true);
   let activeDestination = $state<DestinationId>('mars');
   // Follow-up: secondary-flyby destinationMesh swap. Some missions
@@ -1312,6 +1441,7 @@
     'helio-flyby': m.fly_traj_type_helio_flyby,
     'helio-free-return': m.fly_traj_type_helio_free_return,
     'helio-hohmann': m.fly_traj_type_helio_hohmann,
+    'helio-transfer': m.fly_traj_type_helio_transfer,
     'helio-orbit': m.fly_traj_type_helio_orbit,
   };
   let trajectoryTypeLabel = $derived(
@@ -1322,9 +1452,13 @@
         isMoonMission,
         isFreeReturn,
         activeDestination,
+        arrives: flightArrives,
+        loops: mission.loopFamily?.loops,
       })
     ](),
   );
+  /** A loop transfer's family under the trajectory type (RFC-045): "1 loop · lower orbit". */
+  let loopFamilyLabel = $derived(mission.loopFamily ? familyLabel(mission.loopFamily) : null);
   let outPts: Vec2[] = $state(INITIAL_ARCS.out);
   let retPts: Vec2[] = $state(INITIAL_ARCS.ret);
 
@@ -1907,14 +2041,29 @@
   // pill. ESC + backdrop close. Lives in the regime-panel z-stack at
   // zIndex=28 so the cinematic stays uninterrupted underneath.
   let phasePanelOpen = $state(false);
+  // The tour is on screen: after the act, before the film's end (the frame runner's own test).
+  const tourNow = $derived(
+    tourView != null &&
+      !showArrival &&
+      arrivalSpan != null &&
+      simDay >= arrivalSpan.end &&
+      simDay <= tourView.endDay,
+  );
+  const tourState = $derived(tourNow && tourView ? tourView.stateAt(simDay) : null);
+  const fmtKm = (km: number) =>
+    km >= 1e6
+      ? m.fly_hud_mkm({ value: (km / 1e6).toFixed(2) })
+      : m.fly_tour_km({ value: Math.round(km).toLocaleString() });
   let phaseLabel = $derived(
-    phase === 'pre-launch'
-      ? m.fly_phase_pre_launch()
-      : phase === 'outbound'
-        ? m.fly_phase_outbound()
-        : phase === 'return'
-          ? m.fly_phase_return()
-          : m.fly_phase_arrived(),
+    tourNow
+      ? m.fly_phase_in_orbit()
+      : phase === 'pre-launch'
+        ? m.fly_phase_pre_launch()
+        : phase === 'outbound'
+          ? m.fly_phase_outbound()
+          : phase === 'return'
+            ? m.fly_phase_return()
+            : m.fly_phase_arrived(),
   );
 
   // GH #107 — science chip on the HUD phase pill.
@@ -1964,7 +2113,7 @@
   // (the spacecraft co-orbits with Earth around the Sun during the
   // transit), and (b) scale fake-AU → real AU when displaying
   // FROM EARTH + signal delay. FROM MARS is hidden in Moon-mode.
-  const MOON_FAKE_TO_REAL_AU = 384_400 / AU_TO_KM / (MOON_VISUAL_DISTANCE / SCALE_3D);
+  const MOON_FAKE_TO_REAL_AU = MOON_ORBIT_RADIUS_KM / AU_TO_KM / (MOON_VISUAL_DISTANCE / SCALE_3D);
   let scR = $derived(isMoonMission ? R_EARTH_AU : Math.hypot(scState.pos.x, scState.pos.z));
   // The body the HUD measures to: the mission's own target (a /plan selection is its
   // activeDestination). Null for Moon mode and for missions /fly has no body for (Sun
@@ -2300,6 +2449,8 @@
       isMoonMission,
       isFreeReturn,
       activeDestination,
+      arrives: flightArrives,
+      loops: mission.loopFamily?.loops,
     }),
   );
   let wallLabGoal = $derived(labGoalFor(wallTrajectoryKind, mission.dest));
@@ -2354,8 +2505,9 @@
   // JOI…). Shown as a callout in the arrival window for missions that go into
   // orbit (an authored orbit_insertion_dv) rather than land.
   let orbitInsertion = $derived(
-    descentProfile
-      ? null // landers descend; they don't capture into orbit
+    // Landers descend, they don't capture into orbit; an arrival act shows the burn itself.
+    descentProfile || mission.arrival
+      ? null
       : resolveOrbitInsertion(mission.dest, mission.flight?.arrival?.orbit_insertion_dv_km_s),
   );
   /** A few-day cislunar flight gets a one-day insertion window, not the cruise's five. */
@@ -2472,7 +2624,8 @@
   let coastAscentFrac = $derived(coastAscentFraction(!!earthCoast, coastDurationDays));
   let masterTimeline: JourneyTimeline = $derived(
     makeTimeline(
-      ascentBarS,
+      // No launch act (a plan flight without a rocket): no ascent slice on the bar.
+      launchProfile ? ascentBarS : 0,
       // Earth-orbit missions: the "cruise" act IS the orbit-coast, so its duration
       // is the on-orbit time (days). Interplanetary: the transfer arc.
       earthCoast ? Math.max(0.01, coastDurationDays) : Math.max(1, arcTotalDays),
@@ -2484,9 +2637,36 @@
       descentProfile ? 0.2 : 0,
       // An L2 cruise plays in log time; its band follows, so the bar moves at the play speed.
       earthCoast?.l2 ? L2_PACE_DAYS : undefined,
+      // The planet-centred arrival act's band, between the cruise and any descent (RFC-044 step 6).
+      {
+        arrivalScrubberFraction: mission.arrival ? 0.2 : 0,
+        arrivalActs: actSpans.map((s) => ({
+          startDays: s.start - arcTimeline.dep_day,
+          endDays: s.end - arcTimeline.dep_day,
+        })),
+      },
     ),
   );
   let hasLaunchAct = $derived(!!launchProfile);
+  // The bar is banded (ascent, cruise, arrival, descent) once the flight has an act besides the
+  // cruise; a plan flight without a rocket still gets its arrival band.
+  let bandedBar = $derived(hasLaunchAct || mission.arrival != null);
+  // Where the arrival band starts on the bar: the cruise's end.
+  // Where each arrival act's band starts on the bar.
+  let arrivalBandStarts = $derived(
+    arrivalActs.map((_, k) =>
+      pointToScrubber(
+        {
+          phase: 'arrival',
+          ascentT: masterTimeline.ascentDurationS,
+          cruiseMetDays: 0,
+          arrivalU: 0,
+          arrivalAct: k,
+        },
+        masterTimeline,
+      ),
+    ),
+  );
   // Ascent real-time × pills · descent real-time × pills · cruise day/s pills —
   // swapped at each seam.
   let speedPills = $derived(
@@ -2503,7 +2683,17 @@
   let masterU = $derived(
     masterScrubFraction({
       timeline: masterTimeline,
-      live: showLaunch ? 'ascent' : showDescent ? 'descent' : showCoast ? 'coast' : 'cruise',
+      live: showLaunch
+        ? 'ascent'
+        : showDescent
+          ? 'descent'
+          : showArrival
+            ? 'arrival'
+            : showCoast
+              ? 'coast'
+              : 'cruise',
+      arrivalU,
+      arrivalAct: actIndex,
       launchT: toAscentBar(launchT),
       descentT: toDescentBar(descentT),
       launchDurationS: ascentBarS,
@@ -2515,7 +2705,7 @@
   );
   // The value the scrubber input + fill render: the master fraction once a
   // launch act exists, else the plain cruise progress (unchanged).
-  let scrubValue = $derived(hasLaunchAct ? masterU : Math.max(0, Math.min(1, arcProgress)));
+  let scrubValue = $derived(bandedBar ? masterU : Math.max(0, Math.min(1, arcProgress)));
   // The marker row on the bar (UXD-042): ascent beats, cruise milestones and stages, descent
   // beats, one row. Positions come from the same clock map the bar scrubs with; ticks closer
   // than 10 px on the measured track collapse into the first. The ascent beats are the flight
@@ -2524,7 +2714,7 @@
   let journeyRow = $derived(
     declutterMarkers(
       journeyMarkers({
-        timeline: hasLaunchAct ? masterTimeline : null,
+        timeline: bandedBar ? masterTimeline : null,
         arcTotalDays,
         ascentBeats: launchSummaryFly
           ? withoutOwnBeats(
@@ -2570,7 +2760,7 @@
       missionEvents,
       (metDays) =>
         eventPct(metDays, {
-          timeline: hasLaunchAct ? masterTimeline : null,
+          timeline: bandedBar ? masterTimeline : null,
           arcTotalDays,
           ...(earthCoast
             ? { coast: { insertDays: coastInsertMetS / 86_400, coastDays: coastDurationDays } }
@@ -2609,6 +2799,18 @@
   $effect(() => () => clearTimeout(noteCaptionTimer));
   function seekPip(pip: EventPip<MissionEvent>) {
     const metDays = Math.max(0, pip.events[0].met);
+    // An event the arrival act plays (JOI) opens the act at that moment of its own clock.
+    const day = arcTimeline.dep_day + metDays;
+    const k = actSpans.findIndex((s) => day >= s.start && day < s.end);
+    if (k >= 0) {
+      isPlaying = false;
+      applyScrubTarget({
+        phase: 'arrival',
+        arrivalU: arrivalUAtDay(arrivalActs[k], day, arcTimeline.arr_day),
+        act: k,
+      });
+      return;
+    }
     // A seek lands on the note, so the film never passes it: a click on a note shows its caption.
     const note = pip.events.find((e) => e.kind === 'note');
     if (note) showNoteCaption(note);
@@ -2685,6 +2887,13 @@
       // Scrubbing into the tail enters the descent act at the scrubbed EDL time.
       dispatchPhase({ type: 'scrubTo', phase: 'descent' });
       descentT = fromDescentBar(target.descentT);
+    } else if (target.phase === 'arrival') {
+      // Scrubbing into the arrival band enters (or seeks) the planet-centred act.
+      // The act's own start on the clock picks which act plays (Dawn's Vesta or Ceres).
+      const s = actSpans[target.act];
+      if (s) simDay = s.start;
+      dispatchPhase({ type: 'scrubTo', phase: 'arrival' });
+      arrivalU = target.arrivalU;
     } else if (target.phase === 'coast') {
       // Cruise band of a Tier-1 Earth-orbit flight = the orbit-coast act (the
       // reducer maps the cruise band → coast when earthCoast is set).
@@ -2773,6 +2982,10 @@
     // a mission swap mid-flight discards the in-flight load.
     if (mission.id) {
       void loadOpeningAssets(mission.id, mission.fleet_refs ?? [], mission.vehicle ?? null);
+    } else {
+      // A /plan Moon flight names the site it launches from (RFC-046 decision 12).
+      const site = (mission.fleet_refs ?? []).filter((r) => r.role === 'launch-site');
+      if (site.length > 0) void loadOpeningAssets('', site, null);
     }
   }
 
@@ -2789,9 +3002,9 @@
     // untrack: this runs from effects; reading page reactively here would
     // re-fire them on every page mutation (see the URL-sync effect below).
     const locale = untrack(() => localeFromPage(page));
-    // Mission hero — first image in the gallery.
+    // Mission hero — first image in the gallery (none for a /plan flight).
     try {
-      const gallery = await getMissionGallery(missionId);
+      const gallery = missionId ? await getMissionGallery(missionId) : [];
       if (myLoadId !== openingLoadId) return;
       openingMissionHeroUrl = gallery[0] ?? null;
     } catch {
@@ -3172,7 +3385,7 @@
 
   function applyPlanSelection(
     dest: DestinationId,
-    type: 'LANDING' | 'FLYBY',
+    type: PlanSelectionType,
     depDay: number,
     tofDays: number,
     extras?: PlanFlightExtras,
@@ -3180,8 +3393,13 @@
     applyPlanSelectionToPage(flyApplyCtx, dest, type, depDay, tofDays, extras);
   }
 
-  function applyPlanSelectionMoon(depDay: number, tofDays: number, extras?: PlanFlightExtras) {
-    applyPlanSelectionMoonToPage(flyApplyCtx, depDay, tofDays, extras);
+  function applyPlanSelectionMoon(
+    type: PlanSelectionType,
+    depDay: number,
+    tofDays: number,
+    extras?: PlanFlightExtras,
+  ) {
+    applyPlanSelectionMoonToPage(flyApplyCtx, type, depDay, tofDays, extras);
   }
 
   /** What /plan hands /fly besides the arc (UXD-042): the destination enum, the moon a
@@ -3190,6 +3408,7 @@
   async function planFlightExtras(
     resolved: PlanFlightDestination,
     rocketParam: string | null,
+    massKg: number | null = null,
   ): Promise<PlanFlightExtras> {
     const extras: PlanFlightExtras = { dest: resolved.missionDest };
     if (resolved.kind === 'planet' && resolved.targetMoon) extras.targetMoon = resolved.targetMoon;
@@ -3201,8 +3420,36 @@
     const profile = launcher
       ? await loadLaunchProfile(launcher.id, fetch, base, launcher.name).catch(() => null)
       : null;
-    if (profile) extras.payload = genericPayloadLine(m.fly_payload_generic(), profile.payloadKg);
+    // /plan's payload (its rocket check's mass) names the payload; the ascent still integrates the
+    // profile's own mass until the arrival act (RFC-044 step 6).
+    const payloadKg = massKg ?? profile?.payloadKg ?? null;
+    if (payloadKg !== null) extras.payload = genericPayloadLine(m.fly_payload_generic(), payloadKg);
     return extras;
+  }
+
+  // The scene reads the Moon at the clock's day and at the timeline's reference day (the frames'
+  // moon-local offset): either can lie outside the decades a flight loaded first (Juno's clock
+  // scrubbed into its tour; its reference day in 2024), so each loads when needed, and the frames
+  // skip the Moon until it has (RFC-046). Keyed on the decades, not the days: the clock moves every
+  // frame, its decade rarely.
+  let clockMoonDecade = $derived(moonDecadeFor(julianDay(simDayDate(simDay))));
+  let refMoonDecade = $derived(moonDecadeFor(julianDay(simDayDate(arcTimeline.flyby_day))));
+  $effect(() => {
+    void clockMoonDecade;
+    void refMoonDecade;
+    untrack(() => {
+      for (const day of [simDay, arcTimeline.flyby_day])
+        if (!moonSceneReady(day)) void ensureMoon(julianDay(simDayDate(day))).catch(dataLoadFailed);
+    });
+  });
+
+  /** The Moon (RFC-046) for a flight's dates and for the scene clock's present day: the apply
+   *  reads the Moon once at the old clock (the camera reset) before the clock moves. */
+  function ensureMoonForFlight(jd0: number, jd1: number): Promise<void> {
+    return Promise.all([ensureMoon(jd0, jd1), ensureMoon(julianDay(simDayDate(simDay)))]).then(
+      () => undefined,
+      dataLoadFailed,
+    );
   }
 
   async function loadMissionFromUrl(url: URL): Promise<void> {
@@ -3226,7 +3473,12 @@
     const tofParam = url.searchParams.get('tof');
     const myLoadId = ++currentLoadId;
     // Small-body targets and Pluto sit on JPL Horizons orbits: fetched data, needed before any apply.
-    await ensureHorizonsOrbits().catch(dataLoadFailed);
+    // The catalog orbiters' arrival conics (6e): without them a film ends as before, so a failed
+    // fetch is reported, not fatal.
+    await Promise.all([
+      ensureHorizonsOrbits().catch(dataLoadFailed),
+      ensureFlyArrivals().catch(dataLoadFailed),
+    ]);
 
     // /plan-driven entry: dep + tof set (no mission). dest is
     // optional — /plan omits it when the user picked the default
@@ -3240,20 +3492,37 @@
       const tofDays = Number(tofParam);
       const validPlanParams = Number.isFinite(depDay) && Number.isFinite(tofDays) && tofDays > 0;
       if (resolved && validPlanParams) {
-        const extras = await planFlightExtras(resolved, url.searchParams.get('rocket'));
+        const massParam = Number(url.searchParams.get('mass'));
+        const extras = await planFlightExtras(
+          resolved,
+          url.searchParams.get('rocket'),
+          Number.isFinite(massParam) && massParam > 0 ? massParam : null,
+        );
+        // A loop transfer (RFC-045); computePlanApply drops it where loops are not charted.
+        if (resolved.kind !== 'moon')
+          extras.family = parseFamily(
+            url.searchParams.get('loops'),
+            url.searchParams.get('branch'),
+          );
+        // The Moon's launch site (RFC-046), Kennedy when absent.
+        else extras.site = parseMoonSite(url.searchParams.get('site'));
+        // The Moon on the flight's dates (RFC-046): the cislunar scene, the Sun's light, the descent.
+        await ensureMoonForFlight(
+          MOON_GRID_EPOCH_JD + depDay - 1,
+          MOON_GRID_EPOCH_JD + depDay + tofDays + 400,
+        );
         if (myLoadId !== currentLoadId) return; // newer load superseded us
         if (resolved.kind === 'moon') {
-          applyPlanSelectionMoon(depDay, tofDays, extras);
+          applyPlanSelectionMoon(planTypeFromParam(typeParam), depDay, tofDays, extras);
         } else {
-          const type: 'LANDING' | 'FLYBY' = typeParam === 'FLYBY' ? 'FLYBY' : 'LANDING';
-          applyPlanSelection(resolved.dest, type, depDay, tofDays, extras);
+          applyPlanSelection(resolved.dest, planTypeFromParam(typeParam), depDay, tofDays, extras);
         }
         return;
       }
       // A heliocentric body /plan does not list (a hand-written /fly URL): its own arc, no rocket.
       const bare = (destParam || 'mars') as DestinationId;
       if (Object.prototype.hasOwnProperty.call(DESTINATIONS, bare) && validPlanParams) {
-        applyPlanSelection(bare, typeParam === 'FLYBY' ? 'FLYBY' : 'LANDING', depDay, tofDays);
+        applyPlanSelection(bare, planTypeFromParam(typeParam), depDay, tofDays);
         return;
       }
     }
@@ -3296,6 +3565,11 @@
       const m = await getMission(id, dest, locale);
       if (myLoadId !== currentLoadId) return;
       if (m) {
+        // The Moon on the mission's dates (RFC-046), launch to arrival and 400 days on.
+        const launchJd = julianDay(new Date(m.departure_date));
+        if (Number.isFinite(launchJd))
+          await ensureMoonForFlight(launchJd - 1, launchJd + (m.transit_days ?? 0) + 400);
+        if (myLoadId !== currentLoadId) return;
         // Optional: load the iconic-mission trajectory.json (the same
         // labeled-waypoints file /explore's PATHS layer uses). When
         // present, computeMissionApply uses a Catmull-Rom spline
@@ -3645,6 +3919,8 @@
             v.before?.();
             await warmShaders(renderer, v.scene, v.camera, { target: null, mode });
           }
+          const tour = await loadTour(mission.id, mission.arrival?.body);
+          if (tour) await warmShaders(renderer, tour.scene, tour.camera, { target: null, mode });
         })
         .catch(() => undefined)
         .finally(() => {
@@ -4120,6 +4396,25 @@
       get showCoast() {
         return showCoast;
       },
+      get showArrival() {
+        return showArrival;
+      },
+      get hasArrivalAct() {
+        // A film that flies on ends on its own epilogue, years after its act.
+        return mission.arrival != null && !arrivalFliesOn;
+      },
+      get arrivalStartDay() {
+        return arrivalStartDay;
+      },
+      get tourView() {
+        return tourView;
+      },
+      get tourFromDay() {
+        return arrivalSpan?.end ?? Infinity;
+      },
+      get arrivalEndDay() {
+        return arrivalFliesOn && arrivalSpan ? arrivalSpan.end : null;
+      },
       get showDescent() {
         return showDescent;
       },
@@ -4398,6 +4693,54 @@
       onComplete={() => actExit.run(() => dispatchPhase({ type: 'touchdown' }))}
     />
   {/await}
+{:else if showArrival && activeArrival}
+  {#await Promise.all( [import('$lib/components/ArrivalScene.svelte'), arrivalSpecReady(activeArrival)] ) then [{ default: ArrivalScene }, spec]}
+    <ArrivalScene
+      {spec}
+      missionName={mission.name}
+      {hudHidden}
+      bind:u={arrivalU}
+      bind:playing={isPlaying}
+      onComplete={(entrySpeedKms) => {
+        // A landing: the reference lander's descent at the trip's own entry speed (decision 4).
+        const ref = missionDescentProfile;
+        const lander = activeArrival?.lander;
+        const body = (activeArrival?.moon?.id ?? activeArrival?.body) as DescentBody | undefined;
+        let landing = false;
+        if (lander?.kind === 'entry' && ref && entrySpeedKms != null) {
+          descentProfile = {
+            ...ref,
+            entryState: { ...ref.entryState, velocityMs: entrySpeedKms * 1000 },
+          };
+          landing = true;
+        } else if (lander?.kind === 'powered' && !lander.noLanding && ref && body) {
+          // Chandrayaan-3's descent at this body (decision 11): its gravity, its orbital speed; no
+          // known site, so the coordinates are not printed.
+          descentProfile = {
+            ...ref,
+            body,
+            landingSiteEstimated: true,
+            entryState: { ...ref.entryState, velocityMs: poweredDescentStartMs(body) },
+          };
+          landing = true;
+        }
+        if (!landing && lander?.kind === 'touch' && ref && body) {
+          // A touch-and-go (decision 5): OSIRIS-REx at Bennu as flown; Hayabusa2 at Phobos or Deimos.
+          descentProfile = ref.body === body ? ref : { ...ref, body, landingSiteEstimated: true };
+          landing = true;
+        }
+        if (!landing && activeArrival?.releases && ref) {
+          // The probe the orbiter carried (Beagle 2) enters next, on its own profile.
+          descentProfile = ref;
+          landing = true;
+        }
+        if (landing) descentT = 0;
+        // A film that flies on picks the cruise up where the act ends (decision 16).
+        if (!landing && arrivalFliesOn && arrivalSpan) simDay = arrivalSpan.end;
+        dispatchPhase({ type: 'arrivalComplete', landing });
+      }}
+    />
+  {/await}
 {:else if showDescent && descentProfile && descentDossier}
   {#await loadDescentScene() then { default: DescentScene }}
     <DescentScene
@@ -4438,25 +4781,32 @@
 <!-- Orbit-insertion beat (RFC-034 §12) — an orbiter's capture burn at arrival,
      the mirror of the launch injection burn. Top-center amber callout. -->
 {#if oiBeatActive && orbitInsertion && !hudHidden}
-  <div class="oi-callout" class:firing={oiFiring}>
-    <div class="oi-tag">{orbitInsertion.tag}</div>
-    <div class="oi-label">{hudLabel(orbitInsertion.label)}</div>
-    <div class="oi-status">
-      {oiStage === 'burn'
+  <InsertionCallout
+    tag={orbitInsertion.tag}
+    label={hudLabel(orbitInsertion.label)}
+    firing={oiFiring}
+    status={`${
+      oiStage === 'burn'
         ? m.hud_capture_burn()
         : oiStage === 'captured'
           ? m.hud_on_orbit()
-          : m.hud_approach()}{oiBurn ? ` · ${oiBurn.engine}` : ''}{oiBurn?.durationS != null
+          : m.hud_approach()
+    }${oiBurn ? ` · ${oiBurn.engine}` : ''}${
+      oiBurn?.durationS != null
         ? ` · ${m.earth_period_min({ value: Math.round(oiBurn.durationS / 60) })}`
-        : ''}{orbitInsertion.dvKms != null
+        : ''
+    }${
+      orbitInsertion.dvKms != null
         ? ` · Δv ${m.mp_flight_unit_kms({ value: orbitInsertion.dvKms.toFixed(2) })}`
-        : ''}<ScienceChip
+        : ''
+    }`}
+  >
+    {#snippet after()}<ScienceChip
         tab="mission-phases"
         section="aerobraking"
         label={m.chip_label_aerobraking()}
-      />
-    </div>
-  </div>
+      />{/snippet}
+  </InsertionCallout>
 {/if}
 
 {#snippet flyDebugContent()}
@@ -4753,7 +5103,11 @@
       </span>
       <span class="mh-row">
         <span>{m.fly_hud_met_value({ day: Math.round(met).toString() })}</span>
-        <span>{m.fly_hud_kms({ value: (cisRange?.speedKms ?? heliocentricKms).toFixed(2) })}</span>
+        <span
+          >{m.fly_hud_kms({
+            value: (tourState?.speedKms ?? cisRange?.speedKms ?? heliocentricKms).toFixed(2),
+          })}</span
+        >
         <span
           >{m.fly_hud_mkm({
             value: distFromEarthMkm < 1 ? distFromEarthMkm.toFixed(2) : distFromEarthMkm.toFixed(0),
@@ -4966,10 +5320,7 @@
     </div>
   {/if}
   {#if flybyBeatEvent?.note && !epilogueActive}
-    <p class="beat-caption" data-testid="fly-beat-caption">
-      {#if flybyBeatEvent.label}<b>{flybyBeatEvent.label}</b>{/if}
-      {flybyBeatEvent.note}
-    </p>
+    <BeatCaption label={flybyBeatEvent.label ?? null} note={flybyBeatEvent.note} />
   {/if}
 
   <!-- #82 epilogue caption — "MISSION FLIGHT PATH · CASSINI-HUYGENS" -->
@@ -5245,7 +5596,12 @@
       {/if}
       <div class="hud-row">
         <span class="hud-key">{m.fly_hud_trajectory()}</span>
-        <span class="hud-val">{trajectoryTypeLabel}</span>
+        <span class="hud-val"
+          >{trajectoryTypeLabel}{#if loopFamilyLabel}<span
+              class="hud-val-sub"
+              data-testid="fly-loop-family">{loopFamilyLabel}</span
+            >{/if}</span
+        >
       </div>
       <div class="hud-row">
         <span class="hud-key">{m.fly_hud_vehicle()}</span>
@@ -5276,16 +5632,20 @@
 
     <!-- Navigation HUD (left stack, below identity) -->
     <aside class="hud hud-navigation" aria-label={m.fly_panel_navigation()}>
-      <div class="hud-row">
-        <span class="hud-key"
-          >{m.fly_hud_velocity()}<ScienceChip
-            tab="orbits"
-            section="vis-viva"
-            label={m.chip_label_vis_viva()}
-          /></span
-        >
-        <span class="hud-val">{m.fly_hud_kms({ value: heliocentricKms.toFixed(2) })}</span>
-      </div>
+      <!-- In orbit the Sun-centred speed and the distance to the planet (its altitude) give way to
+           the tour's rows. -->
+      {#if !tourState}
+        <div class="hud-row">
+          <span class="hud-key"
+            >{m.fly_hud_velocity()}<ScienceChip
+              tab="orbits"
+              section="vis-viva"
+              label={m.chip_label_vis_viva()}
+            /></span
+          >
+          <span class="hud-val">{m.fly_hud_kms({ value: heliocentricKms.toFixed(2) })}</span>
+        </div>
+      {/if}
       <div class="hud-row">
         <span class="hud-key"
           >{m.fly_hud_dist_earth()}<ScienceChip
@@ -5304,7 +5664,45 @@
           >
         </span>
       </div>
-      {#if distFromTargetMkm !== null}
+      {#if tourState && mission.arrival}
+        <!-- In orbit (RFC-044 step 6g): the craft's orbit round the planet, from JPL Horizons. -->
+        <div class="hud-row" data-testid="tour-orbit">
+          <span class="hud-key">{m.fly_tour_orbit()}</span>
+          <span class="hud-val"
+            >{m.fly_tour_orbit_value({
+              n: String(tourState.orbit),
+              total: String(tourState.orbits),
+            })}</span
+          >
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">{m.fly_arrival_row_period()}</span>
+          <span class="hud-val">{m.fly_tour_days({ value: tourState.periodDays.toFixed(1) })}</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">{m.fly_tour_altitude()}</span>
+          <span class="hud-val">{fmtKm(tourState.altKm)}</span>
+        </div>
+        <div class="hud-row">
+          <span class="hud-key">{m.fly_tour_speed()}</span>
+          <span class="hud-val"
+            >{m.fly_hud_kms({ value: tourState.speedKms.toFixed(2) })}<span class="hud-val-sub"
+              >&nbsp;·&nbsp;{m.fly_tour_speed_rel({
+                body: destinationLabel(mission.arrival.body),
+              })}</span
+            ></span
+          >
+        </div>
+        {#if tourState.toPeriapsisDays != null}
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_tour_next_periapsis()}</span>
+            <span class="hud-val"
+              >{m.fly_tour_days({ value: tourState.toPeriapsisDays.toFixed(1) })}</span
+            >
+          </div>
+        {/if}
+      {/if}
+      {#if distFromTargetMkm !== null && !tourState}
         <div class="hud-row">
           <span class="hud-key">{m.hud_from_target()}</span>
           <span class="hud-val"
@@ -5411,34 +5809,39 @@
       </aside>
     {/if}
 
-    <!-- Systems HUD (bottom-right) -->
-    <aside class="hud hud-systems" aria-label={m.fly_panel_systems()}>
-      {#if mission.dv_used != null && dvRemaining != null}
-        <div class="hud-row">
-          <span class="hud-key">{m.fly_hud_dv_used()}</span>
-          <span class="hud-val">{m.fly_hud_kms({ value: mission.dv_used.toFixed(2) })}</span>
-        </div>
-        <div class="hud-row">
-          <span class="hud-key">{m.fly_hud_dv_remaining()}</span>
-          <span class="hud-val accent">{m.fly_hud_kms({ value: dvRemaining.toFixed(2) })}</span>
-        </div>
-        <div class="dv-bar" aria-hidden="true">
-          <div
-            class="dv-fill"
-            style:width="{Math.min(
-              100,
-              (mission.dv_used / Math.max(0.01, mission.dv_total)) * 100,
-            )}%"
-          ></div>
-        </div>
-      {/if}
-      <div class="hud-row">
-        <span class="hud-key">{m.fly_hud_eta()}</span>
-        <span class="hud-val"
-          >{m.fly_hud_eta_value({ day: Math.round(hudEtaDays).toString() })}</span
-        >
-      </div>
-    </aside>
+    <!-- Systems HUD (bottom-right); in orbit with no Δv record it has nothing left to show. -->
+    {#if !tourState || (mission.dv_used != null && dvRemaining != null)}
+      <aside class="hud hud-systems" aria-label={m.fly_panel_systems()}>
+        {#if mission.dv_used != null && dvRemaining != null}
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_hud_dv_used()}</span>
+            <span class="hud-val">{m.fly_hud_kms({ value: mission.dv_used.toFixed(2) })}</span>
+          </div>
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_hud_dv_remaining()}</span>
+            <span class="hud-val accent">{m.fly_hud_kms({ value: dvRemaining.toFixed(2) })}</span>
+          </div>
+          <div class="dv-bar" aria-hidden="true">
+            <div
+              class="dv-fill"
+              style:width="{Math.min(
+                100,
+                (mission.dv_used / Math.max(0.01, mission.dv_total)) * 100,
+              )}%"
+            ></div>
+          </div>
+        {/if}
+        <!-- The arrival's ETA is past once the craft is in orbit (the tour). -->
+        {#if !tourState}
+          <div class="hud-row">
+            <span class="hud-key">{m.fly_hud_eta()}</span>
+            <span class="hud-val"
+              >{m.fly_hud_eta_value({ day: Math.round(hudEtaDays).toString() })}</span
+            >
+          </div>
+        {/if}
+      </aside>
+    {/if}
 
     <!-- Live spacecraft state card — Phase J.4 fly-hover. Lens +
          'hover' layer gated. Sits as the bottom-most left-rail panel
@@ -5448,7 +5851,7 @@
   </div>
 
   <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame. -->
-  {#if !(showLaunch || showCoast || showDescent || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
+  {#if !(showLaunch || showCoast || showDescent || showArrival || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
     <a
       class="fly-source"
       href={localHref('/credits#src-data-catalogues')}
@@ -5465,7 +5868,7 @@
     bind:this={scrubberEl}
     class:cinematic-hidden={inCinematicHeldBeat}
     class:way-home-hidden={wayHome || deploying || coastDocking || wingedActive}
-    class:launch-active={showLaunch || showCoast || showDescent}
+    class:launch-active={showLaunch || showCoast || showDescent || showArrival}
     aria-label={m.fly_scrub_label()}
   >
     <!-- Paused, the chip takes the accent: a stopped film says where to press. -->
@@ -5491,13 +5894,27 @@
       <div class="scrub-visual" aria-hidden="true">
         <div class="scrub-fill" style="width: {scrubValue * 100}%"></div>
       </div>
+      {#if bandedBar && masterTimeline.arrivalScrubberFraction > 0}
+        <!-- The planet-centred arrival acts' slices of the bar (RFC-044 step 6, decisions 8, 16). -->
+        {#each arrivalBandStarts as start, k (k)}
+          <div
+            class="arrival-band"
+            class:on={showArrival && actIndex === k}
+            class:many={arrivalBandStarts.length > 1}
+            data-testid="arrival-band"
+            style="left: {start * 100}%; width: {masterTimeline.arrivalScrubberFraction * 100}%"
+          >
+            <span>{m.fly_fd_marker_arrival()}</span>
+          </div>
+        {/each}
+      {/if}
       <input
         type="range"
         min="0"
         max="1"
         step="0.001"
         value={scrubValue}
-        oninput={hasLaunchAct ? onMasterScrub : onScrub}
+        oninput={bandedBar ? onMasterScrub : onScrub}
         onpointerdown={onScrubStart}
         onpointerup={onScrubEnd}
         onpointercancel={onScrubEnd}
@@ -5827,7 +6244,9 @@
           filmDays={wallFilmDays}
           reachDays={wallReachDays}
           {launchUtcMs}
-          trajectoryLabel={trajectoryTypeLabel}
+          trajectoryLabel={loopFamilyLabel
+            ? `${trajectoryTypeLabel} · ${loopFamilyLabel}`
+            : trajectoryTypeLabel}
           labGoal={wallLabGoal}
           labTitle={wallLabGoal ? (LAB_MAP_TITLE[wallLabGoal]?.() ?? null) : null}
           getMapInput={wallMapInput}
@@ -5928,55 +6347,6 @@
   .seam-fade.snap {
     transition: none;
   }
-  .oi-callout {
-    position: fixed;
-    top: 74px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 60;
-    text-align: center;
-    padding: 8px 20px;
-    border: 1px solid rgba(255, 190, 74, 0.45);
-    border-radius: 6px;
-    background: rgba(20, 12, 4, 0.6);
-    backdrop-filter: blur(6px);
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .oi-callout.firing {
-    border-color: rgba(255, 190, 74, 0.9);
-    box-shadow: 0 0 24px rgba(255, 160, 40, 0.4);
-    animation: oi-pulse 1.1s ease-in-out infinite;
-  }
-  @keyframes oi-pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 18px rgba(255, 160, 40, 0.3);
-    }
-    50% {
-      box-shadow: 0 0 30px rgba(255, 180, 60, 0.55);
-    }
-  }
-  .oi-tag {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 4px;
-    color: #ffcf6a;
-    line-height: 1;
-  }
-  .oi-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #ffe0b0;
-    margin-top: 3px;
-  }
-  .oi-status {
-    font-size: var(--size-label);
-    letter-spacing: 2px;
-    color: #ffbe7a;
-    margin-top: 3px;
-  }
-
   /* Follow-up 5 — cislunar hero-events panel in the debug PAGE tab. */
   .cislunar-hero-debug {
     display: flex;
@@ -6381,39 +6751,12 @@
     color: rgba(207, 228, 255, 0.75);
   }
   /* A film's subtitle: the lower third, as on the coast, kept when the HUD is hidden. */
-  .beat-caption {
-    position: fixed;
-    left: 50%;
-    bottom: 96px;
-    transform: translateX(-50%);
-    width: min(560px, calc(100vw - 32px));
-    margin: 0;
-    padding: 6px 12px;
-    border-radius: 6px;
-    background: rgba(3, 8, 18, 0.55);
-    font-size: 13px;
-    line-height: 1.45;
-    text-align: center;
-    color: rgba(234, 250, 255, 0.88);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    pointer-events: none;
-    z-index: 200;
-    animation: beat-in 1.2s ease both;
-  }
-  .beat-caption b {
-    display: block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: #d8f59a;
-  }
   @keyframes beat-in {
     from {
       opacity: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .beat-caption,
     .beat-title {
       animation: none;
     }
@@ -7263,6 +7606,14 @@
     text-align: left;
     overflow-wrap: anywhere;
   }
+  /* A loop transfer's family under its trajectory type (RFC-045, round 1). */
+  .hud-val-sub {
+    display: block;
+    color: var(--color-state);
+    font-weight: 400;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .hud-val.dim {
     color: var(--color-text-label);
     font-weight: 400;
@@ -7579,6 +7930,39 @@
     pointer-events: none;
     z-index: 1;
     overflow: hidden;
+  }
+  .arrival-band {
+    position: absolute;
+    top: 50%;
+    height: 6px;
+    margin-top: -3px;
+    z-index: 1;
+    pointer-events: none;
+    border-left: 1px solid rgba(255, 190, 74, 0.6);
+    background: rgba(255, 190, 74, 0.14);
+  }
+  .arrival-band.on {
+    background: rgba(255, 190, 74, 0.3);
+  }
+  /* Right-aligned: the band's start carries the wall's pips and their numbers. */
+  .arrival-band span {
+    position: absolute;
+    right: 4px;
+    bottom: 9px;
+    font-size: var(--size-label);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffcf8a;
+    white-space: nowrap;
+  }
+  /* A phone's bar is too short for two labels (Dawn's Vesta and Ceres): the playing act's only. */
+  @media (max-width: 640px) {
+    .arrival-band.many span {
+      display: none;
+    }
+    .arrival-band.many.on span {
+      display: inline;
+    }
   }
   .scrub-fill {
     height: 100%;

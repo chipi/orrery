@@ -11,13 +11,12 @@
  */
 
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
+import { circularSpeed, visViva } from '$lib/physics/mechanics/orbits';
 import {
   AU_PER_YR_TO_KMS,
   AU_TO_KM,
   C_LIGHT_KM_S,
   MOON_BEZIER_CTRL_OFFSET,
-  MOON_ORBITAL_PERIOD_DAYS,
-  MOON_VISUAL_DISTANCE,
   MU_SUN_AU3_YR2,
 } from '$lib/fly-physics-constants';
 
@@ -50,9 +49,9 @@ export function heliocentricSpeed(rAu: number, aTransferAu: number): number {
     // 5.43 km/s, which IS Neptune's mean orbital speed — coincidentally
     // sensible for any outer-system flyby observer). Beats the NaN UX
     // and preserves the "stylised, not simulator" framing of the HUD.
-    return Math.sqrt(MU_SUN_AU3_YR2 / rAu) * AU_PER_YR_TO_KMS;
+    return circularSpeed(rAu, MU_SUN_AU3_YR2) * AU_PER_YR_TO_KMS;
   }
-  return Math.sqrt(MU_SUN_AU3_YR2 * radicand) * AU_PER_YR_TO_KMS;
+  return visViva(rAu, aTransferAu, MU_SUN_AU3_YR2) * AU_PER_YR_TO_KMS;
 }
 
 // ─── Distance helpers ───────────────────────────────────────────────
@@ -115,19 +114,6 @@ export function dvRemaining(total: number, used: number): number {
 }
 
 // ─── Moon-mode arcs ────────────────────────────────────────────────
-
-/**
- * Moon position at a given MET (days), in /fly Moon-mode scene
- * coordinates. Earth sits at origin; the Moon orbits at
- * MOON_VISUAL_DISTANCE units, sweeping CCW with sidereal period.
- */
-export function moonPositionAtMet(metDays: number): Vec2 {
-  const angle = ((metDays % MOON_ORBITAL_PERIOD_DAYS) / MOON_ORBITAL_PERIOD_DAYS) * Math.PI * 2;
-  return {
-    x: Math.cos(angle) * MOON_VISUAL_DISTANCE,
-    z: Math.sin(angle) * MOON_VISUAL_DISTANCE,
-  };
-}
 
 /**
  * Outbound quadratic-Bezier arc from Earth (origin) to a Moon

@@ -9,6 +9,7 @@
  * (− earth).
  */
 import { centuriesSinceJ2000, DEG } from './time';
+import { eccentricAnomaly } from './kepler';
 
 export type PlanetId =
   'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune';
@@ -50,21 +51,16 @@ const ELEMENTS: Record<PlanetId, number[]> = {
   ],
 };
 
+/** Whether this ephemeris has the body: Earth and the seven planets. Pluto and the small bodies
+ *  are on JPL Horizons orbits instead (horizons-orbits.ts), fetched data. */
+export function isAnalyticPlanet(id: string): id is PlanetId {
+  return Object.hasOwn(ELEMENTS, id);
+}
+
 export interface Vec3 {
   x: number;
   y: number;
   z: number;
-}
-
-/** Solve Kepler's equation E − e·sinE = M (all radians) by Newton iteration. */
-function solveKepler(mRad: number, e: number): number {
-  let eAnom = mRad + e * Math.sin(mRad);
-  for (let i = 0; i < 8; i++) {
-    const dE = (eAnom - e * Math.sin(eAnom) - mRad) / (1 - e * Math.cos(eAnom));
-    eAnom -= dE;
-    if (Math.abs(dE) < 1e-9) break;
-  }
-  return eAnom;
 }
 
 /** Wrap degrees to [-180, 180). */
@@ -117,7 +113,7 @@ export function semiMajorAxisAu(id: PlanetId): number {
  */
 export function heliocentric(id: PlanetId, jd: number): Vec3 {
   const o = orbitAt(id, jd);
-  return o.at(solveKepler(o.meanAnomaly, o.e));
+  return o.at(eccentricAnomaly(o.meanAnomaly, o.e));
 }
 
 /**

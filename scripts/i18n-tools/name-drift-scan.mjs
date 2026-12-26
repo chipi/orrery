@@ -16,6 +16,7 @@ const NAME_PROBLEM = /^names (translated|changed) or missing/;
 // Reviewed exceptions, "<file>:<field>": the name there is not the vehicle/mission.
 const ALLOW = new Set([
   'messages:plan_destination_psyche', // the asteroid 16 Psyche (a body: native form), not the mission
+  'messages:lab_body_psyche', // the same asteroid, the Lab porkchop's destination
   'messages:fleet_lineup_landmark_columbus', // Christopher Columbus's monument (Colón, Kolumbus …), not the ISS module
   'programs/hayabusa.json:the_land.1.md', // "Peregrine Falcon" (hayabusa), not the Peregrine lander
   // "Vega" the star and the Soviet Vega 1/2 probes (ru Вега, zh 韦加号), not the Vega launcher

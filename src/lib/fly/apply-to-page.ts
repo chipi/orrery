@@ -175,11 +175,12 @@ export function applyPlanSelectionToPage(
  */
 export function applyPlanSelectionMoonToPage(
   ctx: FlyApplyContext,
+  type: PlanSelectionType,
   depDay: number,
   tofDays: number,
   extras?: PlanFlightExtras,
 ): void {
-  const r = computePlanApplyMoon(depDay, tofDays, ctx.planDefaults, extras);
+  const r = computePlanApplyMoon(type, depDay, tofDays, ctx.planDefaults, extras);
   ctx.setArcTimeline(r.timeline);
   ctx.setIsFreeReturn(r.isFreeReturn);
   ctx.setActiveDestination(r.activeDestination);

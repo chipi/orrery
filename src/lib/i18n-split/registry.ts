@@ -56,18 +56,37 @@ function loadPiece(locale: string, id: string): Promise<void> {
   return p;
 }
 
+/** The route map of this page's build is gone: a deploy since the page loaded removed it. */
+export class RouteMapGoneError extends Error {
+  constructor() {
+    super('i18n route map: HTTP 404');
+    this.name = 'RouteMapGoneError';
+  }
+}
+
 function loadRouteMap(locale: string): Promise<RouteMap> {
   let map = routeMaps.get(locale);
   if (!map) {
-    map = fetch(`${assetBase}/_app/immutable/i18n/${locale}/routes.${version}.json`).then((r) => {
-      if (!r.ok) throw new Error(`i18n route map: HTTP ${r.status}`);
-      return r.json() as Promise<RouteMap>;
-    });
+    map = fetch(`${assetBase}/_app/immutable/i18n/${locale}/routes.${version}.json`).then(
+      (r) => {
+        if (r.status === 404) throw new RouteMapGoneError();
+        if (!r.ok) throw new Error(`i18n route map: HTTP ${r.status}`);
+        return r.json() as Promise<RouteMap>;
+      },
+      (e: unknown) => {
+        // The browser's own wording ("Failed to fetch", "Load failed") names no file.
+        throw new Error(`i18n route map: ${e instanceof Error ? e.message : String(e)}`, {
+          cause: e,
+        });
+      },
+    );
     map.catch(() => routeMaps.delete(locale));
     routeMaps.set(locale, map);
   }
   return map;
 }
+
+export { loadRouteMap as _loadRouteMapForTests };
 
 /** Loads the current locale's messages for a route (its static and lazy chunks). */
 export async function loadMessagesFor(routeId: string | null, locale = getLocale()): Promise<void> {

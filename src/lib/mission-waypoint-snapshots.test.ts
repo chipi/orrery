@@ -108,7 +108,7 @@ const MOON_SNAPSHOTS: CislunarSnapshot[] = [
   { slug: 'change6', dest: 'moon', firstMet: 0, lastMetMin: 52.9, lastMetMax: 53.1, count: 109 },
   { slug: 'clementine', dest: 'moon', firstMet: 0, lastMetMin: 26.2, lastMetMax: 26.4, count: 80 },
   { slug: 'lro', dest: 'moon', firstMet: 0, lastMetMin: 5.2, lastMetMax: 5.3, count: 60 },
-  { slug: 'luna16', dest: 'moon', firstMet: 0, lastMetMin: 15.9, lastMetMax: 16.1, count: 85 },
+  { slug: 'luna16', dest: 'moon', firstMet: 0, lastMetMin: 15.9, lastMetMax: 16.1, count: 86 },
   { slug: 'luna17', dest: 'moon', firstMet: 0, lastMetMin: 7.3, lastMetMax: 7.4, count: 73 },
   { slug: 'luna21', dest: 'moon', firstMet: 0, lastMetMin: 8.3, lastMetMax: 8.5, count: 88 },
   { slug: 'luna24', dest: 'moon', firstMet: 0, lastMetMin: 12.9, lastMetMax: 13.1, count: 95 },

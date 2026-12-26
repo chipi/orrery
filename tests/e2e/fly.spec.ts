@@ -685,9 +685,11 @@ test.describe('/fly — narrow layout never overlaps chrome', () => {
             .parentElement!.getBoundingClientRect();
           return { x: r.x, y: r.y, w: r.width, h: r.height };
         });
-        const clock = await visibleBox(page, '.launch .met');
+        const clock = await visibleBox(page, '.launch .act-met');
         const clockBox = await page.evaluate(() => {
-          const r = document.querySelector('.launch .met')!.parentElement!.getBoundingClientRect();
+          const r = document
+            .querySelector('.launch .act-met')!
+            .parentElement!.getBoundingClientRect();
           return { x: r.x, y: r.y, w: r.width, h: r.height };
         });
         expect(clock).not.toBeNull();

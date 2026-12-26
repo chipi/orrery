@@ -15,8 +15,14 @@
  * Returns `null` for unparseable input — caller falls back to the
  * scenario's hardcoded dep_day.
  */
-const EPOCH_MS = Date.UTC(2000, 0, 1); // 2000-01-01T00:00:00Z
+import { SIM_DAY_0_JD, SIM_DAY_EPOCH_MS } from '$lib/physics/util/constants';
+
 const MS_PER_DAY = 86_400_000;
+
+/** Julian Date of a simulation day (day 0 = 2000-01-01T00:00Z). */
+export const simDayToJd = (simDay: number): number => SIM_DAY_0_JD + simDay;
+/** Simulation day of a Julian Date. */
+export const jdToSimDay = (jd: number): number => jd - SIM_DAY_0_JD;
 
 export function dateToSimDay(date: string | undefined): number | null {
   if (!date) return null;
@@ -27,5 +33,5 @@ export function dateToSimDay(date: string | undefined): number | null {
   const [, y, mo, d] = m;
   const ms = Date.UTC(Number(y), Number(mo) - 1, Number(d));
   if (Number.isNaN(ms)) return null;
-  return Math.round((ms - EPOCH_MS) / MS_PER_DAY);
+  return Math.round((ms - SIM_DAY_EPOCH_MS) / MS_PER_DAY);
 }

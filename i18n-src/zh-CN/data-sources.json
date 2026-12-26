@@ -29,6 +29,7 @@
   "mcconnachie-2012": "本星系群星系以及 M33 内星团和星云的距离，取自 McConnachie 2012。两个麦哲伦云及其中的天体使用食双星距离（见 “Magellanic Cloud distances”）。",
   "jpl-keplerian-elements": "JPL 用于行星位置的近似开普勒根数（Standish）。/explore 用这些根数把每颗行星放在所示日期它真实所在的位置，位于其真实的椭圆轨道上。/fly 和 /plan 同样用这些根数在三维中放置行星，/plan 的发射窗口在这些位置之间求解；物理实验室也用这些根数计算。",
   "jpl-horizons-sun": "/explore 中标志性任务的飞行轨道取自 Horizons 重建的探测器位置：从 Pioneer 10 到 JUICE 共 14 个探测器，每次飞掠都在真实日期，并标出每个探测器今天的位置。Horizons 未收录的 Giotto、Vega 1 和 2 以及 Venera 13，则经过它们所遇行星和彗星的 Horizons 位置绘制。矮行星、彗星和小行星以及奥陌陌也沿 Horizons 轨道运动（1970 年至 2040 年间每两年一份各天体轨道根数的快照），冥王星则沿其 Horizons 轨道运动。/fly 让从 Pioneer 10 到 Europa Clipper 的 23 个探测器沿同样的 Horizons 位置飞行（截至今天为跟踪重建的位置，仍在飞行的探测器此后为计划轨道）；Horizons 未收录的任务则在任务日期、沿所访问天体真实位置之间的无动力二体（兰伯特）弧段飞行。2026 年每一天的太阳视位置（赤经/赤纬），取自 JPL 的 Horizons 系统（DE441），以快照形式保存。深空天体的“天空中”标签读取它，找出天体高度至少 20° 且太阳在地平线下 18° 以上的月份，以及持续多少小时。月份范围已与四个地点的 Horizons 表和美国海军天文台的天文导航服务核对。",
+  "jpl-horizons-moon": "Orrery 中所有涉及月球的内容，时间范围为 1900 至 2100 年：其绕地球运行的位置与速度均取自 JPL 的 Horizons 系统，按 16 天一段进行拟合，并使误差保持在 Horizons 数值的约 0.3 千米以内。天空视图、实验室的月球卡片、/plan 中的月球图表，以及 /fly 中的月球任务，都读取这同一个月球数据。",
   "jpl-planetary-parameters": "JPL 的行星物理参数表（大小、质量、自转与表面数值），在科学文章的行星统计数据中被引用。",
   "jpl-satellite-parameters": "JPL 的行星卫星轨道根数与物理参数，在科学文章中被引用，用于卫星的轨道和大小以及希尔球数值。",
   "lroc-nac-traverses": "LRO 相机团队根据窄角相机（NAC）影像绘出的路线：Apollo 15 和 16、Lunokhod 1 和 2 以及玉兔二号。Orrery 将其简化后绘制在月面视图中。",
@@ -44,5 +45,12 @@
   "milky-way-bar-lucey-2023": "示意图中棒半长范围的较短一端：约 3.5 kpc，来自 APOGEE DR17 与 Gaia eDR3 中约 21 万颗恒星的轨道；棒的末端有延伸至 4.8 kpc 的恒星密度超出区。其他方法最大可得约 5 kpc（Wegg et al. 2015）。",
   "local-volume-distance-papers": "/explore 中本星系板、室女座超星系团和拉尼亚凯亚各层级里的星系群与星系团所依据的已发表距离（红巨星分支顶端、表面亮度涨落和红移距离，每个结构一篇论文），以及定义本星系板并给出其大小（宽约 10 Mpc，McCall 2014）的论文和关于本超星系团的论文。名称和类型来自 NASA/IPAC NED；每个层级的布局均为手绘。",
   "laniakea-tully-2014": "拉尼亚凯亚层级：把超星系团定义为共同流动的吸引盆地，其大小（直径 12,000 km/s，约 160 Mpc）、名称和焦点（巨引源），均来自 Cosmicflows-2 的速度场。层级内的位置为手绘。",
-  "cosmic-web-structure-papers": "/explore 宇宙网层级中各结构所依据的论文：Sloan Great Wall（Gott et al. 2005，中位距离 310 Mpc）、Shapley Concentration（Proust et al. 2006）、Horologium-Reticulum Supercluster（Fleenor et al. 2005）和 Boötes Void（Kirshner et al. 1981）。该层级是手绘的网络拓扑示意图，而不是地图；只从论文中取用了大致距离。其他结构的名称来自 NASA/IPAC NED。"
+  "cosmic-web-structure-papers": "/explore 宇宙网层级中各结构所依据的论文：Sloan Great Wall（Gott et al. 2005，中位距离 310 Mpc）、Shapley Concentration（Proust et al. 2006）、Horologium-Reticulum Supercluster（Fleenor et al. 2005）和 Boötes Void（Kirshner et al. 1981）。该层级是手绘的网络拓扑示意图，而不是地图；只从论文中取用了大致距离。其他结构的名称来自 NASA/IPAC NED。",
+  "izzo-2015-lambert": "Orrery 的一个 Lambert 求解器所遵循的方法：给定两个位置以及它们之间的时间间隔，求出连接这两点的轨道。它用于计算 /plan 中的三维发射窗口、Physics Lab 中的 猪排图与转移公式，以及 /fly 在真实位置之间绘制的滑行段。",
+  "jpl-sbdb-mission-design": "JPL 自己的小行星与彗星 猪排图计算器。对于贝努、谷神星、灶神星和灵神星（Psyche），/plan 的 “参考资料”标签页按发射年份列出该 JPL 工具找到的、发射能量最低和到达速度最低的转移方案，并与 Orrery 在相同日期下的三维解并列对照（两者相差约 1%以内）。其中一行（贝努，2027 年，到达速度最低）未作对照：其日期之间没有与之匹配的直接转移。",
+  "nasa-glenn-mars-handbook": "NASA 公布的 猪排图，涵盖 2026 至 2045 年间每一个地球至火星的发射机会，并给出各发射窗口的最低发射能量（C3）与最低到达速度，适用于 I 型和 II 型转移。/plan 的 “参考资料”标签页将 2026 年和 2028 年的窗口与 Orrery 在相同日期下的三维解并列对照（两者相差在 0.1% 以内），Physics Lab 的 猪排图卡片也对这两个窗口做了标注。2035、2037 和 2039 年的表格未收录在内：其所列日期之间没有与之匹配的直接转移。",
+  "ula-mission-booklets": "各次火星任务发射时所对应的发射能量（C3），数据取自火箭制造商自身的任务手册。/plan 的 “参考资料”标签页将 Orrery 在每次任务发射日期与到达日期下的三维解与之并列对照：共四次已执行的直接转移至火星的任务。",
+  "magellan-loop-transfer": "Magellan号的发射日期与抵达日期、它的 IV 型转移轨道，以及它绕太阳飞行的一圈半。/plan 的“参考资料”标签页在其旁边列出 Orrery 在这些日期求得的绕 1 圈转移。",
+  "moon-launch-site-limits": "各发射场能够抵达的轨道平面。这些数值决定了 /plan 中地月转移“窗口图”（porkchop）针对每个发射场所显示的速度增量：肯尼迪航天中心的土星五号飞行方位角为 72° 至 108°（NASA，Apollo 10）；拜科努尔的质子号标准轨道倾角为 51.5°、64.8° 和 72.6°（ILS）；文昌的轨道倾角约为 19° 至超过极轨（Orbital Radar）。对于萨迪什·达万、种子岛和东方港，未能找到可靠的一手来源给出范围（只有个别任务的方位角和二手数据），因此图表在这些发射场不设限制：任何从正东（即该发射场纬度处）到极轨的平面均可。其月球任务所飞越的轨道平面作为校验列出：Chandrayaan-3（月船三号）为 21.3°（ISRO），日本宇宙航空研究开发机构（JAXA）发射计划中金星探测器“暁”（Akatsuki）为 30.0°，XRISM 与 SLIM 为 31°（JAXA），月球25号为 51.7°（RussianSpaceWeb）。东方港和文昌的数值来自二手来源，/plan 已将其标注为此类。纬度与经度取自发射场目录。",
+  "apollo11-flight-figures": "Apollo 11 实际执行的点火及其时间：地月转移入轨（10,441 ft/s）和第一次近月制动入轨（2,918 ft/s），以及各自的任务时刻；另据《Apollo by the Numbers》，Apollo 8、10、12 及 14–17 的地月转移入轨与近月制动入轨时刻，以及制动入轨的点火量。/plan 的“参考资料”标签页把它们与各次飞行自身日期下、从肯尼迪出发的月球图表单元格并列对照，物理实验室的“地月转移（地球→月球）”卡片标出了 Apollo 11 的数值。"
 }

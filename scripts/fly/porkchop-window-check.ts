@@ -24,10 +24,11 @@ const wrap = (a: number) =>
 
 for (const d of dests) {
   const pk = JSON.parse(readFileSync(`static/data/porkchop/earth-to-${d}.json`, 'utf8')) as {
-    grid: number[][];
+    grids: { FLYBY: (number | null)[][] };
     dep_range_days: [number, number];
   };
-  const g = pk.grid;
+  // The flyby grid is the departure burn alone: its valleys are the launch windows.
+  const g = pk.grids.FLYBY.map((row) => row.map((v) => v ?? Infinity));
   const W = g[0]!.length;
   const [a, b] = pk.dep_range_days;
   const col = Array.from({ length: W }, (_, i) => Math.min(...g.map((r) => r[i]!)));

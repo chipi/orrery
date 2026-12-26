@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { openPlanSheet } from './_helpers/plan-sheet';
 
-test('porkchop refreshes when destination changes', async ({ page, isMobile }) => {
+test('porkchop refreshes when destination changes', async ({ page }) => {
   await page.goto('/plan');
   await page.waitForLoadState('networkidle');
   // Wait for the porkchop canvas to be in the DOM with non-zero
@@ -42,29 +42,27 @@ test('porkchop refreshes when destination changes', async ({ page, isMobile }) =
   const marsUrl = page.url();
   const marsSelect = await page.locator('select.dest-select').inputValue();
 
-  // Click a cell so the right-panel rocket section renders. Wait for
-  // the rocket figure to materialise instead of a fixed 500ms.
+  // Click a cell so the right-panel readout renders. Wait for the burns
+  // instead of a fixed 500ms.
   const canvasBox = await canvas.boundingBox();
   if (canvasBox) {
     await page.mouse.click(
       canvasBox.x + canvasBox.width * 0.4,
       canvasBox.y + canvasBox.height * 0.7,
     );
-    // On a portrait phone the panel is a bottom sheet (operator 2026-11-23): the photo is inside
+    // On a portrait phone the panel is a bottom sheet (operator 2026-11-23): the readout is inside
     // it, so open it from its handle first. A landscape phone keeps the side panel (no handle).
     await openPlanSheet(page);
-    await page.locator('figure.rocket-photo').waitFor({ state: 'visible', timeout: 5_000 });
+    await page.getByTestId('plan-burns').waitFor({ state: 'visible', timeout: 5_000 });
   }
 
-  // Rocket image must render at the figure's 16:9 aspect ratio (the
-  // right-panel flex column was squashing it to ~2px tall before the
-  // flex-shrink: 0 fix on .rocket-photo).
-  const rocketFigHeight = await page.evaluate(() => {
-    const fig = document.querySelector('figure.rocket-photo') as HTMLElement | null;
-    return fig?.clientHeight ?? 0;
+  // The panel's flex column must not squash its parts (it once squashed a figure to ~2 px tall
+  // before the flex-shrink: 0 fix): the burns keep their rows.
+  const burnsHeight = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid="plan-burns"]') as HTMLElement | null;
+    return el?.clientHeight ?? 0;
   });
-  // Not squashed: 16:9 in the desktop column, the 72 px strip in the phone sheet.
-  expect(rocketFigHeight).toBeGreaterThan(isMobile ? 60 : 100);
+  expect(burnsHeight).toBeGreaterThan(60);
 
   // Switch destination + wait for the porkchop hash to actually change
   // — replaces the older fixed waitForTimeout(2500) that was tuned to

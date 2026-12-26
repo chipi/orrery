@@ -15,6 +15,8 @@
   } from '$lib/physics/descent/descent-physics';
   import { formatDescentAltitude } from '$lib/orbital/descent-hud';
   import ScienceChip from '$lib/components/ScienceChip.svelte';
+  import TelemetryConsole from '$lib/components/TelemetryConsole.svelte';
+  import TelemetryGroup from '$lib/components/TelemetryGroup.svelte';
   import TelemetryStrip, { stripSeries, type StripPt } from '$lib/components/TelemetryStrip.svelte';
   import * as m from '$lib/paraglide/messages';
 
@@ -62,18 +64,14 @@
   const alt = $derived(formatDescentAltitude(state.altKm));
 </script>
 
-<div class="console" data-testid="descent-telemetry">
-  <div class="console-title">{m.hud_telemetry()}</div>
-
+<TelemetryConsole title={m.hud_telemetry()} testid="descent-telemetry">
   {#if hasRetro}
-    <section class="group">
-      <header class="ghead">
-        {m.hud_group_propulsion()}<ScienceChip
+    <TelemetryGroup heading={m.hud_group_propulsion()}>
+      {#snippet chip()}<ScienceChip
           tab="mission-phases"
           section="propulsive-landing"
           label={m.chip_label_propulsive_landing()}
-        />
-      </header>
+        />{/snippet}
       {#if propPct !== null}
         <div class="reservoir">
           <span class="rlabel">{m.hud_propellant()}</span>
@@ -86,17 +84,15 @@
         <span class="sub">{m.hud_retro()}</span>
         <b class="val">{firing ? `${(state.thrustN / 1000).toFixed(1)} kN` : '—'}</b>
       </div>
-    </section>
+    </TelemetryGroup>
   {/if}
 
-  <section class="group">
-    <header class="ghead">
-      {m.fly_hud_trajectory()}<ScienceChip
+  <TelemetryGroup heading={m.fly_hud_trajectory()}>
+    {#snippet chip()}<ScienceChip
         tab="mission-phases"
         section="terminal-velocity"
         label={m.chip_label_terminal_velocity()}
-      />
-    </header>
+      />{/snippet}
     <TelemetryStrip
       label={m.earth_panel_alt()}
       pts={altPts}
@@ -111,16 +107,14 @@
       color="var(--color-accent-hover)"
       value={`${state.velocityMs.toFixed(0)} ${m.hud_unit_ms()}`}
     />
-  </section>
+  </TelemetryGroup>
 
-  <section class="group">
-    <header class="ghead">
-      {m.hud_group_loads()}<ScienceChip
+  <TelemetryGroup heading={m.hud_group_loads()}>
+    {#snippet chip()}<ScienceChip
         tab="mission-phases"
         section="entry-heating"
         label={m.chip_label_entry_heating()}
-      />
-    </header>
+      />{/snippet}
     <TelemetryStrip
       label={m.hud_decel()}
       pts={decelPts}
@@ -144,44 +138,10 @@
         value={`${Math.round((state.aeroHeatFlux / heatPeak) * 100)}%`}
       />
     {/if}
-  </section>
-</div>
+  </TelemetryGroup>
+</TelemetryConsole>
 
 <style>
-  /* The launch console's look (LaunchTelemetry): no panel, no rail, a soft dark halo. */
-  .console {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    width: 250px;
-    padding: 2px 0 2px 14px;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    color: #eaf3ff;
-    text-shadow:
-      0 0 2px rgba(0, 0, 0, 0.95),
-      0 0 8px rgba(0, 0, 0, 0.75),
-      0 0 18px rgba(0, 0, 0, 0.45);
-  }
-  .console-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 15px;
-    letter-spacing: 2px;
-    color: var(--color-state);
-    padding-bottom: 8px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-state) 20%, transparent);
-  }
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .ghead {
-    display: flex;
-    align-items: baseline;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #cfe0f2;
-  }
   .sub {
     font-size: var(--size-label);
     letter-spacing: 1px;

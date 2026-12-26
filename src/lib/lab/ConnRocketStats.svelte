@@ -53,8 +53,7 @@
             <span class="crs__name">{r.name ?? r.id}</span>
             <span class="crs__stats">
               {fmtT(r.payload_to_leo_kg)}
-              {t('lab.conn.r-leo')} · Iₛₚ {r.isp_s} s · Δv
-              {r.delta_v_capability_km_s.toFixed(1)} km/s
+              {t('lab.conn.r-leo')} · Iₛₚ {r.isp_s} s
             </span>
             <span class="crs__go" aria-hidden="true">→</span>
           </a>

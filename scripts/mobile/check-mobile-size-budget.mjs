@@ -66,12 +66,16 @@
  *
  * 2026-12-16 re-baseline 88 → 90 MB (operator go: "Yes!"): CI measured 88.0 MB on d916084eaf4, the
  * 0.9.14 CAPCOM wall's local maps and the ADR-107 event text (1,579 newly translated fields).
+ *
+ * 2026-12-23 re-baseline 90 → 92 MB (operator go: "Stream loops + 92 MB"): CI measured 91.4 MB on
+ * fb0fe2dc299 and 94.7 on 52615dd4662. RFC-044's per-type /plan grids (+2.2 MB, three grids a
+ * file) stay on-device so /plan works offline; RFC-045's 16 loop grids (3.4 MB) stream instead.
  */
 import { statSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
 const BUILD = path.resolve(process.cwd(), 'build');
-const BUDGET_MB = 90;
+const BUDGET_MB = 92;
 
 if (process.env.MOBILE !== '1') {
   console.log('[size-budget] MOBILE != 1 — skipping (browser build is not budgeted).');

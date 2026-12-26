@@ -11,11 +11,12 @@ import { propagate, type EciVec } from './propagate';
 import { lookAngle, type LookAngle } from './look-angles';
 import { stationTle, type StationId } from './stations';
 import type { Tle } from './tle';
+import { R_EARTH_EQ_KM } from '../util/constants';
 
 export type { StationId } from './stations';
 export { STATION_IDS } from './stations';
 
-const RE = 6378.137;
+const RE = R_EARTH_EQ_KM;
 const DEG = Math.PI / 180;
 
 /** Where a satellite (given its TLE) appears in the sky for an observer. */

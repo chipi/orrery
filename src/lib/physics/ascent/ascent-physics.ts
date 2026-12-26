@@ -19,16 +19,17 @@
  */
 
 import {
-  ATM_SCALE_HEIGHT_M,
   G0,
   KARMAN_LINE_M,
   MU_EARTH_M3_S2,
   N_PER_KN,
   R_EARTH_M,
-  SEA_LEVEL_DENSITY_KGM3,
   SEA_LEVEL_PRESSURE_PA,
 } from './ascent-physics-constants';
 // PEG guidance controller now lives in the kernel SYSTEMS layer (ADR-0037).
+import { visViva } from '../mechanics/orbits';
+import { V_EARTH_EQUATOR_KMS } from './azimuth';
+import { ATM_PROFILE, interpAtm } from '../descent/descent-atmosphere-tables';
 import { PEG, pegSolve, pegPitchRad, timeToApoapsisS, type PegState } from '../systems/peg';
 import {
   GUIDANCE,
@@ -149,7 +150,7 @@ export function mecoTargetState(m: MecoTarget): { speed: number; vh: number; vr:
   const ra = R_EARTH_M + m.apogeeAltM;
   const rp = R_EARTH_M + m.perigeeAltM;
   const a = (ra + rp) / 2;
-  const speed = Math.sqrt(MU_EARTH_M3_S2 * (2 / r - 1 / a));
+  const speed = visViva(r, a, MU_EARTH_M3_S2);
   const vh = Math.sqrt(2 * MU_EARTH_M3_S2 * ((ra * rp) / (ra + rp))) / r; // h / r
   const vr = Math.sqrt(Math.max(0, speed * speed - vh * vh));
   return { speed, vh, vr };
@@ -481,19 +482,24 @@ export interface AscentSummary {
 
 // ─── Atmosphere + gravity ───────────────────────────────────────────
 
-/** Fraction of sea-level pressure at altitude — ρ/ρ₀ ≡ p/p₀ for an isothermal model. */
+// One Earth atmosphere (audit C7, operator F5): the ascent flies the US Standard Atmosphere 1976
+// table the descent and entry fly (descent-atmosphere-tables.ts), not its own single exponential,
+// which ran 2-5x too dense from 30 to 80 km.
+const EARTH_ATM = ATM_PROFILE.earth!;
+
+/** Fraction of sea-level pressure at altitude (US 1976). */
 export function pressureRatio(altM: number): number {
-  return Math.exp(-Math.max(0, altM) / ATM_SCALE_HEIGHT_M);
+  return ambientPressure(altM) / SEA_LEVEL_PRESSURE_PA;
 }
 
-/** Air density (kg·m⁻³) at altitude — single-exponential US-Std-1976 approximation. */
+/** Air density (kg·m⁻³) at altitude (US 1976). */
 export function airDensity(altM: number): number {
-  return SEA_LEVEL_DENSITY_KGM3 * pressureRatio(altM);
+  return interpAtm(EARTH_ATM, Math.max(0, altM), 1);
 }
 
-/** Ambient pressure (Pa) at altitude. */
+/** Ambient pressure (Pa) at altitude (US 1976). */
 export function ambientPressure(altM: number): number {
-  return SEA_LEVEL_PRESSURE_PA * pressureRatio(altM);
+  return interpAtm(EARTH_ATM, Math.max(0, altM), 2);
 }
 
 /** Local gravitational acceleration (m·s⁻²): g = µ / (R⊕ + h)². */
@@ -782,13 +788,13 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
   const cd = profile.cd ?? 0.3;
 
   // Earth-rotation launch credit (the missing physics — #416). The pad rotates
-  // eastward at 465.1·cos(lat) m/s; every published stage-Δv budget closes
+  // eastward at 465.1·cos(lat) m/s (V_EARTH_EQUATOR_KMS, the /plan sites' too); every published stage-Δv budget closes
   // BECAUSE of this free velocity, and it's the reason equatorial sites exist
   // (Kourou at 5.2° gets the most). The vehicle starts with it, and the
   // co-rotating atmosphere means drag acts on air-RELATIVE speed, not inertial.
   // The plane is the launch azimuth's: only the downrange share counts, negative for a launch
   // west of north (a retrograde sun-synchronous orbit). Absent = due east.
-  const EARTH_SURFACE_SPEED_EQ_MS = 465.1;
+  const EARTH_SURFACE_SPEED_EQ_MS = V_EARTH_EQUATOR_KMS * 1000;
   const siteLatRad = ((profile.launchSite?.lat ?? 28.5) * Math.PI) / 180;
   const azRad = ((profile.launchAzimuthDeg ?? 90) * Math.PI) / 180;
   const siteSpeed = EARTH_SURFACE_SPEED_EQ_MS * Math.cos(siteLatRad) * Math.sin(azRad);

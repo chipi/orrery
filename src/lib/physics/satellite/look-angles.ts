@@ -6,11 +6,12 @@
  */
 import { gmstRad } from '../ephemeris/time';
 import type { EciVec } from './propagate';
+import { R_EARTH_EQ_KM } from '../util/constants';
 
 // WGS84 ellipsoid — geodetic observer model. Flattening matters near the poles
 // (a spherical Earth mislocates the observer by up to ~21 km at 90° latitude,
 // tilting close-satellite look-angles); altitude refines it further.
-const WGS84_A = 6378.137; // equatorial radius, km
+const WGS84_A = R_EARTH_EQ_KM; // equatorial radius, km
 const WGS84_F = 1 / 298.257223563; // flattening
 const WGS84_E2 = WGS84_F * (2 - WGS84_F); // first eccentricity squared
 const DEG = 180 / Math.PI;

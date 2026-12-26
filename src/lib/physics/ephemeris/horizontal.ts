@@ -8,13 +8,14 @@
  */
 import { centuriesSinceJ2000, lstRad, meanObliquityRad } from './time';
 import type { Vec3 } from './planets';
+import { R_EARTH_EQ_KM, AU_TO_KM } from '../util/constants';
 
 // Equatorial radius (WGS-84), AU — for the topocentric parallax-in-altitude term.
 // Equatorial (not the 6371 km mean radius the /fly globe render uses) because
 // parallax is largest for an observer on the equatorial bulge; the ≈7 km
 // difference is itself ≈0.06% of the ≈0.95° lunar parallax, but equatorial is
 // the correct choice here (M5 nit — the 6371 vs 6378 split is intentional).
-const EARTH_RADIUS_AU = 6378.137 / 149_597_870.7;
+const EARTH_RADIUS_AU = R_EARTH_EQ_KM / AU_TO_KM;
 
 // IAU general precession in longitude, linear term (arcsec per Julian century).
 // The equinox regresses ~50.29″/yr along the ecliptic, so a fixed direction's
@@ -30,8 +31,8 @@ const GENERAL_PRECESSION_ARCSEC_PER_CENTURY = 5028.796;
  * rotating it about the ecliptic pole (+z) through the accumulated general
  * precession in longitude (M1). At 2026 this is ≈0.36°, growing ≈0.014°/yr —
  * small, but the dominant frame error once obliquity + sidereal time are already
- * of-date. Bodies whose source model is ALREADY ecliptic-of-date (the Schlyter
- * Moon) must NOT be passed through this — they are correct as-is.
+ * of-date. Bodies already given in the ecliptic of date (the Moon from `geocentricMoon`, which
+ * precesses the Horizons Moon itself) must NOT be passed through this again.
  */
 export function precessEclipticJ2000ToDate(vec: Vec3, jd: number): Vec3 {
   const theta =
@@ -97,14 +98,35 @@ export interface Horizontal {
   azimuthDeg: number;
 }
 
-/** Geocentric ecliptic rectangular (AU) → equatorial RA/Dec at Julian Day jd. */
-export function eclipticToEquatorial(vec: Vec3, jd: number): Equatorial {
+/** Ecliptic of date → equator of date, rectangular (any unit): turned about x by the mean
+ *  obliquity at Julian Day jd. */
+export function eclipticToEquatorialVec(vec: Vec3, jd: number): Vec3 {
   const eps = meanObliquityRad(jd);
   const ce = Math.cos(eps);
   const se = Math.sin(eps);
-  const xq = vec.x;
-  const yq = vec.y * ce - vec.z * se;
-  const zq = vec.y * se + vec.z * ce;
+  return { x: vec.x, y: vec.y * ce - vec.z * se, z: vec.y * se + vec.z * ce };
+}
+
+/** The inverse of `eclipticToEquatorialVec`: equator of date → ecliptic of date. */
+export function equatorialToEclipticVec(vec: Vec3, jd: number): Vec3 {
+  const eps = meanObliquityRad(jd);
+  const ce = Math.cos(eps);
+  const se = Math.sin(eps);
+  return { x: vec.x, y: vec.y * ce + vec.z * se, z: -vec.y * se + vec.z * ce };
+}
+
+/** The inverse of `precessEclipticJ2000ToDate`: ecliptic of date → ecliptic of J2000. */
+export function precessEclipticDateToJ2000(vec: Vec3, jd: number): Vec3 {
+  const theta =
+    ((GENERAL_PRECESSION_ARCSEC_PER_CENTURY * centuriesSinceJ2000(jd)) / 3600) * (Math.PI / 180);
+  const c = Math.cos(theta);
+  const s = Math.sin(theta);
+  return { x: vec.x * c + vec.y * s, y: -vec.x * s + vec.y * c, z: vec.z };
+}
+
+/** Geocentric ecliptic rectangular (AU) → equatorial RA/Dec at Julian Day jd. */
+export function eclipticToEquatorial(vec: Vec3, jd: number): Equatorial {
+  const { x: xq, y: yq, z: zq } = eclipticToEquatorialVec(vec, jd);
   return {
     raRad: Math.atan2(yq, xq),
     decRad: Math.atan2(zq, Math.hypot(xq, yq)),

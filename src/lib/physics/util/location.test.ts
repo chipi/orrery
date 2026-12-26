@@ -3,9 +3,9 @@ import { locationModel, rotationVelocityKms } from './location';
 import { MU_EARTH_KM3_S2, MU_MOON_KM3_S2 } from './constants';
 
 describe('locationModel', () => {
-  it('Earth: g ≈ 9.807, R = 6371 km, measured µ, equatorial rotation ≈ 0.465 km/s', () => {
+  it('Earth: g ≈ 9.798 (μ/R_eq²), R = 6371 km, measured µ, equatorial rotation ≈ 0.465 km/s', () => {
     const earth = locationModel('earth')!;
-    expect(earth.gMs2).toBeCloseTo(9.807, 2);
+    expect(earth.gMs2).toBeCloseTo(9.798, 2);
     expect(earth.rKm).toBeCloseTo(6371, 0);
     expect(earth.muKm3s2).toBe(MU_EARTH_KM3_S2); // measured override, not derived
     expect(earth.equatorialRotationKms).toBeCloseTo(0.465, 2);

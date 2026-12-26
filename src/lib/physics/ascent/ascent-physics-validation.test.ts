@@ -75,7 +75,9 @@ describe('Falcon 9 ascent — published-milestone validation (S2)', () => {
     // Gravity loss dominates (~1-2 km/s), drag is small, steering smaller.
     expect(s.losses.gravityKms).toBeGreaterThan(0.5);
     expect(s.losses.gravityKms).toBeLessThan(2.5);
-    expect(s.losses.dragKms).toBeGreaterThan(0.02);
+    // US 1976 air (audit C7, operator 2026-12-25): this sample measures 17.6 m/s (21.2 under the old
+    // single exponential, 2-5x too dense above 30 km); the floor still catches drag switched off.
+    expect(s.losses.dragKms).toBeGreaterThan(0.01);
     expect(s.losses.dragKms).toBeLessThan(0.6);
     expect(s.losses.steeringKms).toBeGreaterThanOrEqual(0);
     // Closed-loop insertion guidance (#415 Track 1) holds altitude by pointing

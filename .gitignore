@@ -134,3 +134,6 @@ docker-compose.override.yml
 
 # npm run data:sheet (generated, read-only)
 data-sheet/
+
+# Horizons tour replies (RFC-044 6g): tens of MB, re-fetched by scripts/fly/horizons-tours.ts
+scripts/data/horizons/raw/tour/

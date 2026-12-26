@@ -10,7 +10,7 @@
   "body_paragraphs": [
     "Imagina que estás en una órbita circular alrededor del Sol y quieres alcanzar una más alta — digamos, de la Tierra a Marte. La forma más económica es una transferencia de Hohmann: una elipse cuyo perihelio roza tu órbita inicial y cuyo afelio roza la de destino. Dos encendidos del motor te llevan allí. Uno en el perihelio para salir de la órbita terrestre y entrar en la elipse. Otro en el afelio para circularizar en la órbita de destino.",
     "Es el camino de impulso fijo más económico, pero también el más lento. De la Tierra a Marte, una transferencia de Hohmann tarda unos 259 días. ¿Quieres ir más rápido? Impulsa con más fuerza y vuela una elipse alargada con mayor velocidad en el perihelio. La V∞ de llegada aumenta, el encendido de entrada en el destino es mayor y tu coste total de ∆v sube abruptamente.",
-    "En el porkchop de `/plan` de Orrery lo verás directamente: hay una cuenca tranquila de celdas verde azulado alrededor de la ventana de Hohmann natural, cada 26 meses para Marte, y contornos cada vez más costosos a medida que te acercas a tiempos de tránsito más cortos."
+    "En el diagrama porkchop de `/plan` de Orrery lo verás directamente: una cuenca serena de celdas de un azul frío cada 26 meses para Marte, con sus transferencias más baratas muy cercanas a la de Hohmann (unas semanas más rápidas o más lentas, porque la órbita real de Marte es elíptica y está inclinada), y celdas cada vez más costosas a medida que te acercas a tiempos de tránsito más cortos."
   ],
   "diagram_caption": "Órbita terrestre (interior) · órbita de Marte (exterior) · elipse de transferencia de Hohmann con el perihelio en la Tierra y el afelio en Marte."
 }

@@ -1,4 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { fieldShown } from '$lib/physics/spec';
+import { geoTransferDv } from '$lib/physics/transfer/lambert-geocentric';
+import { MOON_SITES, MOON_SITE_IDS } from '$lib/physics/transfer/moon-launch-sites';
+import { beforeAll, describe, it, expect } from 'vitest';
 import type { FormulaDef, Registry } from '$lib/physics/spec';
 import { REGISTRY } from '$lib/physics/registry';
 import {
@@ -117,6 +120,15 @@ describe('S4 · validate-REJECT boundary (never clamp)', () => {
 });
 
 describe('S4 · callTool returns the kernel result verbatim + localized companions', () => {
+  // Every tool at its defaults, once for both checks below (each ran the whole registry: 6.8 s
+  // against the 5 s default under coverage, the entry cards fly the descent integrator).
+  let defaultsCalls: { def: FormulaDef; call: ReturnType<typeof callTool> }[] = [];
+  beforeAll(() => {
+    defaultsCalls = [...REGISTRY.values()].map((def) => ({
+      def,
+      call: callTool(REGISTRY, def.id, {}, tEn, resolveInjected),
+    }));
+  });
   it('the full tool surface is exactly the registry — 64 tools, ids ≡ keys (H · #464)', () => {
     const tools = deriveTools(REGISTRY, { t: tEn }); // no domain filter — gate lifted
     expect(tools.length).toBe(REGISTRY.size);
@@ -124,8 +136,9 @@ describe('S4 · callTool returns the kernel result verbatim + localized companio
   });
 
   it('a defaults-only call on EVERY tool computes without throwing (H · #464 gate lift)', () => {
-    for (const def of REGISTRY.values()) {
-      const { result, localized } = callTool(REGISTRY, def.id, {}, tEn, resolveInjected);
+    expect(defaultsCalls.length).toBe(REGISTRY.size);
+    for (const { def, call } of defaultsCalls) {
+      const { result, localized } = call;
       expect(result.assumptions).toBeInstanceOf(Array);
       expect(result.status.ok === true || typeof result.status === 'object').toBe(true);
       if (result.status.ok) {
@@ -142,8 +155,8 @@ describe('S4 · callTool returns the kernel result verbatim + localized companio
   });
 
   it('kernel-emitted figures are fidelity computed — passed through untouched', () => {
-    for (const def of REGISTRY.values()) {
-      const { result } = callTool(REGISTRY, def.id, {}, tEn, resolveInjected);
+    for (const { call } of defaultsCalls) {
+      const { result } = call;
       if (result.figure) expect(result.figure.provenance.fidelity).toBe('computed');
     }
   });
@@ -231,5 +244,114 @@ describe('S4 · fixture: injected + serverCap branches', () => {
     expect(() => callTool(FIXTURE_REGISTRY, 'fixture-injected', {}, tEn, () => ({}))).toThrow(
       InjectedInputUnavailableError,
     );
+  });
+});
+
+describe('RFC-043 · the porkchop tool carries its references', () => {
+  it('says it is 3D and names its references in the description', () => {
+    const tool = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn }).find(
+      (x) => x.name === 'porkchop',
+    )!;
+    expect(tool.description).toContain('3D');
+    expect(tool.description).toContain('references');
+    expect(tool.description).toContain('NASA/TM-2010-216764');
+  });
+
+  it('returns NASA Glenn’s 2026 optima beside the kernel’s own, within 0.1 %', () => {
+    const { result } = callTool(REGISTRY, 'porkchop', { destination: 'mars', window: '2026' }, tEn);
+    const refs = result.references ?? [];
+    expect(refs.length).toBe(3);
+    for (const r of refs) {
+      expect(r.source).toBe('R36');
+      for (const c of r.compared) expect(Math.abs(c.deltaPct)).toBeLessThan(0.1);
+    }
+  });
+
+  it('returns the flown Mars 2020 launch for the 2020 window', () => {
+    const { result } = callTool(REGISTRY, 'porkchop', { destination: 'mars', window: '2020' }, tEn);
+    expect(result.references?.map((r) => r.mission)).toEqual(['Mars 2020']);
+  });
+
+  it('takes loops and branch (RFC-045): Venus 2028 with one loop on the lower orbit', () => {
+    const tool = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn }).find(
+      (x) => x.name === 'porkchop',
+    )!;
+    expect(tool.inputSchema.properties.loops.enum).toEqual(['0', '1', '2']);
+    expect(tool.inputSchema.properties.branch.enum).toEqual(['lower', 'higher']);
+    const direct = callTool(REGISTRY, 'porkchop', { destination: 'venus', window: '2028' }, tEn);
+    const loop = callTool(
+      REGISTRY,
+      'porkchop',
+      { destination: 'venus', window: '2028', loops: '1', branch: 'lower' },
+      tEn,
+    );
+    // The loop chart reads its own axis: flights longer than any direct one.
+    expect(loop.result.values.bestTofDay.value).toBeGreaterThan(
+      direct.result.values.bestTofDay.value + 100,
+    );
+    expect(loop.result.values.minC3.value).toBeLessThan(15);
+  });
+
+  it('refuses loops where none are charted', () => {
+    const { result } = callTool(REGISTRY, 'porkchop', { destination: 'jupiter', loops: '1' }, tEn);
+    expect(result.status).toMatchObject({ ok: false });
+  });
+});
+
+describe('RFC-044 · the mission and rocket-lift tools', () => {
+  it('are tools, with the model in the description', () => {
+    const tools = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn });
+    const mission = tools.find((x) => x.name === 'mission-dv')!;
+    expect(mission.description).toContain('200 km Earth parking orbit');
+    expect(tools.find((x) => x.name === 'rocket-lift')!.description).toContain('NTRS 20200001750');
+  });
+
+  it('price a Mars orbit at NASA’s 2026 dates as /plan does', () => {
+    const { result } = callTool(
+      REGISTRY,
+      'mission-dv',
+      { destination: 'mars', type: 'ORBIT', departIso: '2026-10-31', tofDays: 292 },
+      tEn,
+    );
+    expect(result.status.ok).toBe(true);
+    expect(result.values.totalKms.value).toBeCloseTo(4.4, 2);
+  });
+});
+
+describe('the cislunar tool takes the launch site (RFC-046 decision 8)', () => {
+  it('a closed enum of the six sites, Kennedy by default; Baikonur costs more than Kennedy', () => {
+    const tool = deriveTools(REGISTRY, { domains: ['transfer'], t: tEn }).find(
+      (x) => x.name === 'cislunar-transfer',
+    )!;
+    const site = tool.inputSchema.properties.site;
+    expect(site.enum).toEqual([...MOON_SITE_IDS]);
+    expect(site.default).toBe('kennedy');
+    const def = REGISTRY.get('cislunar-transfer')!;
+    const tli = (s: string) => def.compute({ site: s }).values.tliKms.value;
+    // the Moon chart's own cell from each site on the card's day
+    expect(tli('kennedy')).toBeCloseTo(
+      geoTransferDv(0, def.compute({}).values.tofDays.value, MOON_SITES.kennedy).tli,
+      12,
+    );
+    expect(tli('baikonur')).not.toBe(tli('kennedy'));
+    expect(validateCall(def, { site: 'cape-canaveral' }).ok).toBe(false);
+  });
+
+  it('the card shows the site only for the minimum-energy transfer, the one that reads it', () => {
+    const site = REGISTRY.get('cislunar-transfer')!.inputs.find((f) => f.key === 'site')!;
+    expect(fieldShown(site, { trajectory: 'min-energy' })).toBe(true);
+    for (const t of ['free-return', 'free-return-kennedy', 'free-return-apollo11'])
+      expect(fieldShown(site, { trajectory: t }), t).toBe(false);
+  });
+
+  it('the minimum-energy transfer follows the departure date (it sat on 2026-01-01)', () => {
+    const def = REGISTRY.get('cislunar-transfer')!;
+    const at = def.compute({ departIso: '2027-03-15' }).values;
+    const day = (Date.UTC(2027, 2, 15) - Date.UTC(2026, 0, 1)) / 86_400_000;
+    expect(at.tliKms.value).toBeCloseTo(
+      geoTransferDv(day, at.tofDays.value, MOON_SITES.kennedy).tli,
+      12,
+    );
+    expect(at.tliKms.value).not.toBeCloseTo(def.compute({}).values.tliKms.value, 6);
   });
 });

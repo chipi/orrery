@@ -15,29 +15,14 @@
  *   - Sea-level pressure/density + scale height: US Standard Atmosphere 1976
  */
 
-/** Standard gravity (m·s⁻²) — the g₀ in Isp·g₀, NOT local gravity. */
-export const G0 = 9.80665;
-
-/** Earth gravitational parameter (m³·s⁻²) — EGM96. */
-export const MU_EARTH_M3_S2 = 3.986004418e14;
-
-/** Earth mean radius (m) — IUGG volumetric mean. */
-export const R_EARTH_M = 6_371_000;
+/** Standard gravity (m·s⁻²), Earth μ (m³·s⁻²) and mean radius (m): the kernel's one definition. */
+export { G0, MU_EARTH_M3_S2, R_EARTH_M } from '../util/constants';
 
 /** Sea-level atmospheric pressure (Pa) — US Std Atmosphere 1976. */
 export const SEA_LEVEL_PRESSURE_PA = 101_325;
 
 /** Sea-level air density (kg·m⁻³) — US Std Atmosphere 1976. */
 export const SEA_LEVEL_DENSITY_KGM3 = 1.225;
-
-/**
- * Atmospheric scale height (m). A single-exponential isothermal model
- * ρ(h) = ρ₀·exp(−h/H) is used for S1 — accurate enough for dynamic
- * pressure (Max-Q) and drag-loss bookkeeping through the troposphere/
- * stratosphere where the vehicle spends its aerodynamic phase. A
- * piecewise US-Std-1976 table is a later refinement (RFC-034 §10).
- */
-export const ATM_SCALE_HEIGHT_M = 8_500;
 
 /**
  * Karman-line altitude (m) — nominal edge of the atmosphere. Above it

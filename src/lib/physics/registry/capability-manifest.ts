@@ -48,6 +48,9 @@ export const DOMAIN_CAPABILITIES: Record<FormulaDef['domain'], CapabilityRow> = 
  * includes the id, or pins it via presetInputs (the mechanical check in the
  * test). The pending fan-out is the A8 block (#524).
  */
+/** Reached by a /plan landing's descent on /fly (RFC-044 step 6d), not by a Lab goal. */
+const PLAN_LANDING_ONLY = '/plan landing on /fly only (RFC-044 step 6d)';
+
 export const DESCENT_BODY_CAPABILITIES: Record<DescentBody, CapabilityRow> = {
   moon: { status: 'covered' },
   mars: { status: 'covered' },
@@ -61,6 +64,18 @@ export const DESCENT_BODY_CAPABILITIES: Record<DescentBody, CapabilityRow> = {
   ryugu: { status: 'covered' }, // touch-small-world (P5 · #529 — MINERVA hop)
   bennu: { status: 'covered' }, // touch-small-world (P5 · #529 — TAG escape, fail-honest)
   eros: { status: 'covered' }, // touch-small-world (P5 · #529 — NEAR landing)
+  io: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  europa: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  ganymede: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  callisto: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  enceladus: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  triton: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  pluto: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  ceres: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  vesta: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  psyche: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  phobos: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
+  deimos: { status: 'excluded', rationale: PLAN_LANDING_ONLY },
 };
 
 /** The release-exit view: capabilities still awaiting their pulling goal. */

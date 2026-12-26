@@ -1,16 +1,15 @@
 /** "Choose an orbit" formulas: regimes, geostationary altitude, signal latency, sun-synchronous, frozen orbit, coverage, launch azimuth. */
+import { azimuthForInclination } from '../ascent/azimuth';
 import type { FormulaDef, FormulaResult, Vec2, Quantity } from '../spec';
 import { EQUATORIAL_RADIUS_KM, REFERENCE_CASES } from '../reference-cases';
 import { logSpace } from '../util/log-space';
 import { circularVelocityKms, orbitalPeriodS } from '../mechanics/orbits';
 import { locationModel } from '../util/location';
-import { MU_EARTH_KM3_S2, R_EARTH_KM } from '../util/constants';
+import { MU_EARTH_KM3_S2, R_EARTH_KM, R_EARTH_EQ_KM } from '../util/constants';
 import { ORBIT_BODY_IDS, SIDEREAL_DAY_MIN } from './shared';
 
 /** Earth's second zonal harmonic (oblateness) and its reference equatorial radius (km). */
 const J2_EARTH = 0.00108263;
-
-const R_EARTH_EQ_KM = 6378.137;
 
 /** Node-precession target for a sun-synchronous orbit: 360° per tropical year (rad/s). */
 const SOLAR_NODE_RATE_RAD_S = (2 * Math.PI) / (365.2422 * 86400);
@@ -546,7 +545,7 @@ export const constellationCoverage: FormulaDef<{ altitudeKm: number; minElevatio
 /**
  * Launch azimuth (G10 — the bridge back to Family A). You can't reach just any orbit from just
  * any pad: the inclination can't be lower than your launch latitude, and the compass heading is
- * fixed by cos(azimuth) = cos i / cos φ. Launch due east (azimuth 90°) and you get an inclination
+ * fixed by sin(azimuth) = cos i / cos φ (`ascent/azimuth.ts`). Launch due east (azimuth 90°) and you get an inclination
  * equal to your latitude — the cheapest orbit, which is why the ISS (51.6°) is served from
  * Baikonur's 46° and Cape's 28°. A sun-synchronous orbit is retrograde (i > 90°), so its azimuth
  * points SOUTH — which is exactly why SSO missions launch southward down the California coast.
@@ -567,7 +566,7 @@ export const launchAzimuth: FormulaDef<{
   domain: 'ascent',
   tier: 4,
   prereqs: ['launch-site'],
-  latex: '\\cos A = \\cos i / \\cos\\varphi',
+  latex: '\\sin A = \\cos i / \\cos\\varphi',
   inputs: [
     {
       key: 'launchLatitudeDeg',
@@ -598,9 +597,8 @@ export const launchAzimuth: FormulaDef<{
         assumptions: ['lab.assume.non-rotating-launch'],
       } satisfies FormulaResult;
     }
-    const phi = (launchLatitudeDeg * Math.PI) / 180;
-    const cosA = Math.cos((targetInclinationDeg * Math.PI) / 180) / Math.cos(phi);
-    if (Math.abs(cosA) > 1) {
+    const azimuth = azimuthForInclination(launchLatitudeDeg, targetInclinationDeg);
+    if (azimuth === null) {
       // inclination below the launch latitude — unreachable without a costly plane change.
       const values: Record<string, Quantity> = {};
       return {
@@ -609,11 +607,10 @@ export const launchAzimuth: FormulaDef<{
         assumptions: ['lab.assume.non-rotating-launch'],
       } satisfies FormulaResult;
     }
-    const azimuth = (Math.acos(cosA) * 180) / Math.PI;
     const points: Vec2[] = [];
     for (let iDeg = Math.ceil(launchLatitudeDeg); iDeg <= 145.001; iDeg += 2) {
-      const c = Math.cos((iDeg * Math.PI) / 180) / Math.cos(phi);
-      if (Math.abs(c) <= 1) points.push({ x: iDeg, y: (Math.acos(c) * 180) / Math.PI });
+      const a = azimuthForInclination(launchLatitudeDeg, iDeg);
+      if (a !== null) points.push({ x: iDeg, y: a });
     }
     return {
       values: { azimuthDeg: { value: azimuth, units: 'deg' } },

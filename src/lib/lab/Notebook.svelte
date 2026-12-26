@@ -25,6 +25,7 @@
   import { stationTleBlock } from '$lib/physics/satellite/stations';
   import { resolveStationTleBlock } from '$lib/satellite';
   import { recomputeNotebook, type CellComputed } from './notebook';
+  import { moonOnDemand } from './moon-on-demand.svelte';
   import {
     encodeNotebook,
     decodeNotebook,
@@ -40,9 +41,12 @@
   import { illustrationFor } from './illustration';
   import { composeReportCard, downloadBlob, type ReportCardLine } from './report-card';
   import { assetUrl } from '$lib/asset-url';
-  import { getFlightMap, renderFlightMap } from './flight-maps';
+  import { getFlightMap, getFlyMission, renderFlightMap } from './flight-maps';
   import { getLocale } from '$lib/paraglide/runtime';
   import { dataLoadFailed } from '$lib/data/core';
+  import { ensureHorizonsOrbits } from '$lib/data/horizons-orbits';
+  import { horizonsOrbitsLoaded } from '$lib/physics/ephemeris/horizons-orbits';
+  import { cardIdSuffix } from './card-id';
 
   type Props = {
     goal: Goal;
@@ -124,12 +128,33 @@
       .catch(dataLoadFailed);
   });
 
-  // The whole notebook recomputes on any input edit — trivially cheap for M1.
-  const computed = $derived(recomputeNotebook(cells, REGISTRY, injectedInputs));
+  // The small bodies' porkchops need JPL's Horizons orbits (a 74 KB file): fetched once a porkchop
+  // card is on the page, then the notebook recomputes with them.
+  let horizonsReady = $state(horizonsOrbitsLoaded());
+  $effect(() => {
+    if (horizonsReady || !cells.some((c) => c.formulaId === 'porkchop')) return;
+    ensureHorizonsOrbits().then(() => (horizonsReady = true), dataLoadFailed);
+  });
+
+  // The whole notebook recomputes on any input edit — trivially cheap for M1. A card whose date
+  // needs a Moon decade not yet loaded shows as loading; the decade loads, then it recomputes.
+  const moon = moonOnDemand(dataLoadFailed);
+  const needMoon = new Set<number>();
+  const computed = $derived.by(() => {
+    void horizonsReady;
+    void moon.version;
+    needMoon.clear();
+    return recomputeNotebook(cells, REGISTRY, injectedInputs, needMoon);
+  });
+  $effect(() => {
+    void computed;
+    moon.request(needMoon);
+  });
 
   /** The capstone/milestone GRAND HERO — a whole-mission flight map, shown atop the notebook. */
   const flightMapData = $derived(restored ? null : getFlightMap(goal.id));
   const flightMap = $derived(flightMapData ? renderFlightMap(flightMapData, t, getLocale()) : null);
+  const flyMission = $derived(flightMap ? getFlyMission(goal.id) : null);
 
   // First client load: an incoming ?nb= share link overrides the goal seed and
   // becomes a custom notebook. Post-hydration so SSR and first render agree. We do
@@ -364,6 +389,8 @@
         };
       case 'compute-error':
         return { ...base, message: t('lab.blocked.compute-error') };
+      case 'loading':
+        return { ...base, message: t('lab.blocked.loading-moon') };
       case 'unknown-formula':
         return { ...base, message: t('lab.ui.unknown-formula', { id: state.formulaId }) };
     }
@@ -447,6 +474,7 @@
         onInput={(key, value) => setInput(i, key, value)}
         referenceCase={cell.referenceCase}
         flownCases={cell.flownCases}
+        idSuffix={cardIdSuffix(cells, i)}
       />
     </div>
   {/if}
@@ -568,6 +596,11 @@
       <figure class="nb__flightmap">
         <FlightMapCanvas flight={flightMap} translate={t} stepHref={(s) => `#nb-step-${s}`} />
       </figure>
+      {#if flyMission}
+        <a class="nb__fly" href={localHref(`/fly?mission=${flyMission.mission}`)}>
+          {t('lab.map.fly-it', { mission: flyMission.name })}
+        </a>
+      {/if}
       <!-- The map's events as readable text, open at every width (the map's annotations are
            small even at full size); the keyboard and screen-reader path to the lesson-step
            links. -->
@@ -959,6 +992,16 @@
   .nb__ev-step {
     color: var(--color-gold);
     min-height: 24px;
+  }
+  .nb__fly {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 0.5rem;
+    color: var(--color-gold);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
   }
   /* A step reached from the map flashes once (no motion when the reader asks for none). */
   .nb__step:target {

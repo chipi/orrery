@@ -197,23 +197,37 @@ export function buildPhaseMarkerScreens(
 /** A phase marker's footprint around its point (px): the dot and the label box to its right,
  *  grown by the craft's own half-size on screen. */
 const MARKER_CLEAR = { left: 70, right: 230, up: 70, down: 70 };
+/** The dot's own half-size plus a margin (px; the dot is 8 px, PhaseMarkerLabel.svelte). */
+const DOT_HALF = 8;
+/** The craft's half-size on screen when the frame does not measure it (px). */
+const CRAFT_HALF_DEFAULT = 20;
 
-/** Markers whose footprint would cover the craft step aside (onScreen false): a burn's marker
- *  sits where the craft just was, so in a close frame its label lay over the subject. */
+/** Keep the craft clear of the phase markers: a burn's marker sits where the craft just was, so
+ *  in a close frame its label lay over the subject. A marker whose label box would cover the
+ *  craft keeps its dot and loses its label; only one whose dot would sit on the craft steps aside
+ *  (onScreen false). Stepping the whole marker aside for its label emptied the overlay on a phone
+ *  at launch, where every early marker sits near the craft at Earth (operator, 2026-12-26). */
 export function clearOfCraft(
   screens: PhaseMarkerRenderState[],
-  craft: { x: number; y: number } | null,
+  craft: { x: number; y: number; halfPx?: number } | null,
 ): PhaseMarkerRenderState[] {
   if (!craft) return screens;
+  // the dot steps aside where it would touch the craft glyph, whatever size the frame draws it
+  const dotClear = DOT_HALF + (craft.halfPx ?? CRAFT_HALF_DEFAULT);
   return screens.map((m) => {
+    if (!m.screen.onScreen) return m;
     const dx = craft.x - m.screen.x;
     const dy = craft.y - m.screen.y;
-    const covers =
+    if (Math.abs(dx) < dotClear && Math.abs(dy) < dotClear)
+      return { ...m, screen: { ...m.screen, onScreen: false } };
+    const labelCovers =
       dx > -MARKER_CLEAR.left &&
       dx < MARKER_CLEAR.right &&
       dy > -MARKER_CLEAR.up &&
       dy < MARKER_CLEAR.down;
-    return covers && m.screen.onScreen ? { ...m, screen: { ...m.screen, onScreen: false } } : m;
+    return labelCovers && m.reveal.labelVisible
+      ? { ...m, reveal: { ...m.reveal, labelVisible: false } }
+      : m;
   });
 }
 

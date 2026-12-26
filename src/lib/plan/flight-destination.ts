@@ -4,7 +4,7 @@ import {
   type DestinationId,
   type MoonMissionDestId,
 } from '$lib/physics/transfer/lambert-grid.constants';
-import { MOONS } from '$lib/moon-transfer.constants';
+import { MOONS } from '$lib/physics/transfer/moon-transfer.constants';
 import { isPlanDestination } from './destinations';
 
 /**
@@ -44,7 +44,10 @@ export function resolvePlanFlightDestination(id: string): PlanFlightDestination 
 }
 
 /** The flight title for a planetary-moon plan: the moon is the target, the host the route. */
-export function moonFlightName(moon: MoonMissionDestId, type: 'LANDING' | 'FLYBY'): string {
+export function moonFlightName(
+  moon: MoonMissionDestId,
+  type: 'ORBIT' | 'LANDING' | 'FLYBY',
+): string {
   const host = MOONS.find((m) => m.id === moon)!.host;
   return `EARTH → ${moon.toUpperCase()} via ${host.toUpperCase()} · ${type}`;
 }

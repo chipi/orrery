@@ -1,6 +1,7 @@
 import { eclipticToScene } from '$lib/scale';
 import smallBodiesData from '$data/small-bodies.json';
 import { horizonsOrbitPoints, horizonsPosition } from '$lib/physics/ephemeris/horizons-orbits';
+import { JD_UNIX_EPOCH } from '$lib/physics/util/constants';
 
 // Small bodies: dwarf planets, comets, the one known interstellar
 // visitor. Clickable on the 2D view since v0.x.x — same data drives
@@ -25,7 +26,7 @@ export type SmallBody = {
 export const SMALL_BODIES: SmallBody[] = smallBodiesData.bodies as SmallBody[];
 export const smallBodyById = new Map(SMALL_BODIES.map((b) => [b.id, b]));
 
-const jdOf = (ms: number) => ms / 86_400_000 + 2440587.5;
+const jdOf = (ms: number) => ms / 86_400_000 + JD_UNIX_EPOCH;
 const toPoint = ([x, y, z]: [number, number, number]) => ({ x, y, z });
 
 /** A body on its Horizons orbit (the snapshot nearest `epochMs`), in scene units. Pluto too:

@@ -1,4 +1,5 @@
-import { R_EARTH_KM } from '$lib/orbital/cislunar/cislunar-geometry';
+import {} from '$lib/orbital/cislunar/cislunar-geometry';
+import { R_EARTH_EQ_KM, MU_EARTH_KM3_S2 } from '$lib/physics/util/constants';
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 
 /**
@@ -34,7 +35,7 @@ export function sampleForwardArc(outPts: Vec2[], t: number, scale: number): Floa
 }
 
 /** Earth's gravitational parameter (km³/s²). */
-const MU_EARTH = 398600.4418;
+const MU_EARTH = MU_EARTH_KM3_S2;
 /** Integration steps × step-seconds → the preview horizon (200 × 600 s = ~33 h). */
 const COAST_STEPS = 200;
 const COAST_DT = 600;
@@ -43,7 +44,7 @@ const COAST_DT = 600;
  * Cislunar coast preview: integrate the Earth-centric state `(p0, v)` forward under
  * two-body gravity (Moon gravity ignored — Tier-1 simplification, valid outside the
  * lunar SoI) via explicit Euler, dropping a point each step, scaled by
- * `scaleCislunar`. Stops early on Earth collision (`|r| < R_EARTH_KM`); the buffer
+ * `scaleCislunar`. Stops early on Earth collision (`|r| < R_EARTH_EQ_KM`); the buffer
  * is still full length (trailing points stay at the last integrated position = 0).
  * Byte-identical to the inline integrator.
  */
@@ -64,7 +65,7 @@ export function integrateEarthCoastPreview(
   verts[2] = rz * scaleCislunar;
   for (let i = 1; i <= COAST_STEPS; i++) {
     const rMag = Math.hypot(rx, ry, rz);
-    if (rMag < R_EARTH_KM) break; // collided
+    if (rMag < R_EARTH_EQ_KM) break; // collided
     const a = -MU_EARTH / (rMag * rMag * rMag);
     rvx += a * rx * COAST_DT;
     rvy += a * ry * COAST_DT;

@@ -21,6 +21,7 @@
   import WhyPopover from './WhyPopover.svelte';
   import type { ScienceTabId } from '$types/science';
   import { dataLoadFailed } from '$lib/data/core';
+  import { R_EARTH_KM } from '$lib/physics/util/constants';
 
   // LEARN folds into SCIENCE — Phase 4 cleanup, less crowded tab strip.
   // 2026-06-21 — SCIENCE tab removed. Chips → overview bottom;
@@ -66,7 +67,7 @@
 
   // Derived presentation values (no source of truth lives here).
   let solarMassesEarth = $derived(sun ? sun.mass_kg / 5.972e24 : 0);
-  let radiusEarth = $derived(sun ? sun.radius_km / 6371 : 0);
+  let radiusEarth = $derived(sun ? sun.radius_km / R_EARTH_KM : 0);
   let luminositySolar = $derived(sun ? sun.luminosity_w / 3.828e26 : 0);
   let remainingGyr = $derived(sun ? Math.max(0, 10 - sun.age_gyr) : 0);
 

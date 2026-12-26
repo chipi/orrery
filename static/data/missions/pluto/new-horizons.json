@@ -717,7 +717,9 @@
     },
     "launch": {
       "vehicle_stage": "STAR 48B (third stage)",
-      "departure": "stage-then-kick"
+      "departure": "stage-then-kick",
+      "mass_at_tli_kg": 478,
+      "source": "NASA Science, New Horizons mission page: launch mass 1,054 lb (478 kg), 2006-01-19"
     }
   }
 }

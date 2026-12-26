@@ -11,7 +11,7 @@
   "arrival_date": "2030-04-11",
   "transit_days": 2005,
   "vehicle": "Falcon Heavy",
-  "payload": "6065 kg (largest spacecraft NASA has ever launched for a planetary mission; 100-m² solar arrays for outer-system power)",
+  "payload": "About 5,800 kg at launch (largest spacecraft NASA has ever launched for a planetary mission; 100-m² solar arrays for outer-system power)",
   "delta_v": "~3.5 km/s (with Mars + Earth gravity assists)",
   "data_quality": "good",
   "credit": "© NASA / JPL-Caltech / APL — public domain. Designed for 49 Europa flybys after Jupiter orbit insertion. Investigates Europa's habitability: confirms ice-shell thickness, characterizes the subsurface ocean, maps surface composition.",
@@ -47,7 +47,7 @@
     "launch": {
       "vehicle_stage": "Falcon Heavy second stage",
       "c3_km2_s2": 41.7,
-      "mass_at_tli_kg": 6065,
+      "mass_at_tli_kg": 5800,
       "source": "NASA Europa Clipper Press Kit (2024-10); Pappalardo et al. (2024)"
     },
     "cruise": {

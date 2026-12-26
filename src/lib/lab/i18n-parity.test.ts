@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { REGISTRY, defaultInputs } from '$lib/physics/registry';
 import { GOALS } from '$lib/physics/registry/goals';
@@ -205,6 +205,12 @@ function collectAllKeys(): string[] {
 }
 
 describe('lab i18n · resolver key parity', () => {
+  // Every card's compute at its defaults, once for the file (CI ran it three times, 10.2 s under
+  // coverage, and the first test passed 5 s): the tests below read the same keys.
+  let allKeys: string[] = [];
+  beforeAll(() => {
+    allKeys = collectAllKeys();
+  });
   it('the generated lab table holds exactly the en-US lab_* messages', () => {
     const want = Object.keys(en)
       .filter((k) => k.startsWith('lab_'))
@@ -216,12 +222,12 @@ describe('lab i18n · resolver key parity', () => {
   });
 
   it('every key the lab UI can reach is a lab.* key (the table holds no others)', () => {
-    const other = collectAllKeys().filter((k) => !k.startsWith('lab.'));
+    const other = allKeys.filter((k) => !k.startsWith('lab.'));
     expect(other, `non-lab keys reach t(): ${other.join(', ')}`).toEqual([]);
   });
 
   it('every registry/goal/figure lab.* key resolves to an authored en-US message', () => {
-    const missing = collectAllKeys().filter((k) => !resolves(k));
+    const missing = allKeys.filter((k) => !resolves(k));
     expect(
       missing,
       `unauthored lab keys (would render raw to the user): ${missing.join(', ')}`,
@@ -248,7 +254,7 @@ describe('lab i18n · resolver key parity', () => {
       'sr-Cyrl',
       'zh-CN',
     ];
-    const keys = collectAllKeys();
+    const keys = allKeys;
     const gaps: string[] = [];
     for (const locale of locales) {
       const bundle = JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8')) as Record<

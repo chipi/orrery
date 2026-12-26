@@ -7,6 +7,11 @@
 // those directions orthographically onto the tangent plane at the constellation's
 // mean direction, then normalize to a padded unit box preserving aspect.
 
+import * as v3 from '$lib/physics/util/vec3';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { tcross: cross, tdot: dot } = v3;
+
 export type Vec2 = readonly [number, number];
 type Vec3 = readonly [number, number, number];
 
@@ -22,12 +27,6 @@ export interface FinderProjection {
 function normalize([x, y, z]: Vec3): Vec3 {
   const len = Math.hypot(x, y, z) || 1;
   return [x / len, y / len, z / len];
-}
-function cross(a: Vec3, b: Vec3): Vec3 {
-  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-}
-function dot(a: Vec3, b: Vec3): number {
-  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 /**

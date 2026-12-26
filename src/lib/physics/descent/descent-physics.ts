@@ -81,7 +81,20 @@ export type DescentBody =
   | 'itokawa'
   | 'ryugu'
   | 'bennu'
-  | 'eros';
+  | 'eros'
+  // The airless bodies a /plan landing reaches (RFC-044 step 6d): flown on /fly, not in a Lab goal.
+  | 'io'
+  | 'europa'
+  | 'ganymede'
+  | 'callisto'
+  | 'enceladus'
+  | 'triton'
+  | 'pluto'
+  | 'ceres'
+  | 'vesta'
+  | 'psyche'
+  | 'phobos'
+  | 'deimos';
 
 /**
  * The physical behaviour of one EDL phase. Determines defaults for the
@@ -319,6 +332,10 @@ export interface DescentState {
   massKg: number;
   /** Retro thrust (N); 0 in aerodynamic/coast phases. For the forces lens. */
   thrustN: number;
+  /** The thrust's tilt from the local vertical (rad; positive leaning back against the motion):
+   *  the guided burn's along-path brake and across-path hold, at the flight-path angle. 0 with the
+   *  engine off. The descent scene draws the craft at it (audit C4). */
+  thrustTiltRad: number;
   /** Aerodynamic drag (N). For the forces lens. */
   dragN: number;
   /** Active EDL phase index. */
@@ -397,6 +414,9 @@ export interface DescentSummary {
   touchdownSuccess: boolean;
   /** Ground distance flown from the entry interface to touchdown (km). */
   landingDownrangeKm: number;
+  /** The guided burns' Δv (m·s⁻¹): the thrust's acceleration integrated over the burn (the Lab's
+   *  powered-descent card reads it). */
+  retroDvMs: number;
   /** For a guided entry (targetDownrangeKm set): the bank the computer solved, and whether the
    *  target sat inside the reachable footprint. Undefined for an unguided (full-lift-up) descent. */
   guidance?: { entryBankCos: number; targetReachable: boolean };
@@ -573,6 +593,7 @@ export function integrateDescent(
   let phaseIndex = 0;
   let phaseStartT = 0;
   let propUsed = 0;
+  let retroDvMs = 0;
   let t = 0;
 
   // Flight-path angle γ (rad below horizontal), the 2-DOF state (#419). Seeded
@@ -619,6 +640,7 @@ export function integrateDescent(
 
   // Force locals for the current instant — updated each step, read by makeState.
   let curThrustN = 0;
+  let curTiltRad = 0;
   let curDragN = 0;
   let curDecelG = 0;
   // Which flight computer flies this step (systems/): none, the landing throttle, or the entry
@@ -660,6 +682,7 @@ export function integrateDescent(
       decelG: curDecelG,
       massKg: mass,
       thrustN: curThrustN,
+      thrustTiltRad: curTiltRad,
       dragN: curDragN,
       phaseIndex,
       phaseKind: phase.kind,
@@ -752,10 +775,19 @@ export function integrateDescent(
       const acrossAccel = Math.max(0, (g - (v * v) / (bodyRadiusM + h)) * cosGamma);
       const thrustAccel = Math.hypot(alongAccel, acrossAccel);
       const thrustN = propUsed < propTotal ? mass * thrustAccel : 0; // engine out if tanks dry
+      if (thrustN > 0) retroDvMs += thrustAccel * dt;
       // No propellant → guidance can't hold: the vehicle falls under gravity and drag (it
       // used to hold its speed, so an engine-out crash like Schiaparelli's hit far too slow).
       if (thrustN <= 0) v = Math.max(0, vPrev + (g * sinG - drag / Math.max(1, mass)) * dt);
       curThrustN = thrustN;
+      // thrust = along·(−v̂) + across·n̂ in the (horizontal, up) plane, v̂ γ below the horizontal
+      curTiltRad =
+        thrustN > 0
+          ? Math.atan2(
+              alongAccel * cosGamma - acrossAccel * sinG,
+              alongAccel * sinG + acrossAccel * cosGamma,
+            )
+          : 0;
       curDragN = thrustN > 0 ? 0 : drag;
       curDecelG = thrustN / (mass * G0);
       if (thrustN > 0 && phase.ispS) {
@@ -785,6 +817,7 @@ export function integrateDescent(
       const effDrag = 0.5 * rho * vNext * vNext * cdA;
       v = vNext;
       curThrustN = 0;
+      curTiltRad = 0;
       curDragN = effDrag;
       curDecelG = effDrag / (mass * G0);
 
@@ -978,6 +1011,7 @@ export function integrateDescent(
     touchdownVelocityMs,
     touchdownSuccess: touchdownVelocityMs <= survivable,
     landingDownrangeKm: downrange / 1000,
+    retroDvMs,
   };
 }
 
@@ -1174,6 +1208,7 @@ export function sampleDescentAt(states: DescentState[], t: number): DescentState
     decelG: lerp(a.decelG, b.decelG),
     massKg: lerp(a.massKg, b.massKg),
     thrustN: lerp(a.thrustN, b.thrustN),
+    thrustTiltRad: lerp(a.thrustTiltRad, b.thrustTiltRad),
     dragN: lerp(a.dragN, b.dragN),
     phaseIndex: f < 0.5 ? a.phaseIndex : b.phaseIndex,
     phaseKind: f < 0.5 ? a.phaseKind : b.phaseKind,

@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import {
   craftScreenFraction,
-  eccentricAnomaly,
   eccentricity,
   keplerRing,
   markerOpacity,
   markerWorldSize,
 } from './coast-craft';
+import { eccentricAnomaly } from '$lib/physics/ephemeris/kepler';
 
 const R = 6371;
 

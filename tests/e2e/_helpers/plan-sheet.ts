@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 /**
  * On a phone /plan's panel is a bottom sheet (operator 2026-11-23): closed, it shows the picked
- * window, the budget bar and FLY MISSION; the rest (vehicle picker, pin, primer) needs it open,
+ * window, the chosen rocket, the total and Fly; the rest (burns, rocket check, pin, primer) needs it open,
  * and open it covers the chart. Sets it open or closed from its handle; a no-op on desktop, where
  * the handle is hidden.
  */

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   STREAM_ORIGIN,
+  resolveDataOrigin,
   resolveAssetOrigin,
   resolveStreamedUrl,
   resolveLocaleBundleOrigin,
@@ -80,5 +81,24 @@ describe('bound public API (browser build, __MOBILE__ === false)', () => {
     expect(streamedUrl('/images/x.jpg')).toBe('/images/x.jpg');
     expect(localeBundleOrigin('de')).toBe('');
     expect(localeBundleOrigin('en-US')).toBe('');
+  });
+});
+
+describe('resolveDataOrigin (RFC-045 loop grids)', () => {
+  it('streams a loop grid on the device, keeps every other data file local', () => {
+    expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '')).toBe(STREAM_ORIGIN);
+    expect(resolveDataOrigin('porkchop/earth-to-venus.json', true, '')).toBe('');
+    expect(resolveDataOrigin('porkchop/earth-to-moon.json', true, '')).toBe('');
+    expect(resolveDataOrigin('porkchop/earth-to-moon-wenchang.json', true, '')).toBe(STREAM_ORIGIN);
+    expect(resolveDataOrigin('rockets.json', true, '/b')).toBe('/b');
+    expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', false, '/b')).toBe('/b');
+    expect(resolveDataOrigin('porkchop/earth-to-venus-1l.json', true, '', true)).toBe('');
+  });
+
+  it("streams the Moon's decades outside 2000–2049 on the device (RFC-046)", () => {
+    for (const d of [1900, 1990, 2050, 2090])
+      expect(resolveDataOrigin(`ephemeris/moon-${d}.json`, true, '')).toBe(STREAM_ORIGIN);
+    for (const d of [2000, 2020, 2040])
+      expect(resolveDataOrigin(`ephemeris/moon-${d}.json`, true, '')).toBe('');
   });
 });

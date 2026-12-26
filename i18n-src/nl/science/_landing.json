@@ -3,7 +3,7 @@
   "seo_title": "Ruimtewetenschap-encyclopedie: banen, raketten, planeten",
   "seo_description": "175 begrijpelijke artikelen over baanmechanica, transfers, voortstuwing, missiefasen, exoplaneten en leven in de ruimte, met interactieve diagrammen.",
   "intro_paragraphs": [
-    "Welkom. Dit is het deel van Orrery waar de knoppen geen magie meer zijn. Elk label in de HUD, elke gekleurde contourlijn in de porkchop, elke ontstekingsmarkering op de baan — dit onderdeel legt uit waar het vandaan komt. Lees het als een stripverhaal: de diagrammen doen het meeste werk, en elke term in cursief is een link die je zo diep kunt volgen als je wilt.",
+    "Welkom. Dit is het deel van Orrery waar de knoppen ophouden met magie te zijn. Elk label in de HUD, elke gekleurde cel in de porkchop, elke ontstekingsmarkering op het traject — in dit onderdeel lees je waar het vandaan komt. Lees het als een stripboek: de diagrammen doen het meeste werk, en elke cursief gezette term is een link die je zo diep volgt als je maar wilt.",
     "We gaan samen een raket bouwen. Geen echte — Orrery is een simulator — maar wel dezelfde keten van beslissingen die een echt vluchtteam neemt, in de volgorde waarin zij ze nemen. Aan het eind weet je waarom lanceervensters voor Mars om de 26 maanden voorkomen en voor de Maan elke maand, waarom een free-return-baan bestaat, en waarom stuwkracht het goedkoopste onderdeel van een missie is en brandstof het hele gevecht."
   ],
   "chapters": [
@@ -38,7 +38,7 @@
       "paragraphs": [
         "Robert Heinlein schreef het: \"Zodra je in een baan bent, ben je halverwege naar overal in het zonnestelsel.\" Hij grapte niet. Het bereiken van een lage aardbaan kost ~9,4 km/s aan ∆v. Van daaruit naar Mars gaan kost nog eens ~3,6 km/s. Het moeilijkste deel ligt al achter je.",
         "De goedkoopste interplanetaire route is een [Hohmann-transferbaan](transfers/hohmann-transfer): een ellips die de baan van de Aarde aan het ene uiteinde net raakt en die van de bestemming aan het andere. Twee ontstekingen, geen verspilde brandstof. Naar Mars duurt het ~8,5 maanden. Langzaam, maar optimaal.",
-        "Wil je sneller gaan? Los een [Lambert-probleem](transfers/lambert-problem) op — kies je vertrekdatum en je reistijd, en Lambert vertelt je de unieke [transferellips](transfers/transfer-ellipse) die ze verbindt. Dat is precies wat Orrery's [/plan](app:/plan)-scherm doet, tienduizend keer parallel, om een porkchop-grafiek te tekenen.",
+        "Wil je sneller? Los dan een [probleem van Lambert](transfers/lambert-problem) op: kies je vertrekdatum en je reistijd, en Lambert geeft je de unieke [transferellips](transfers/transfer-ellipse) die beide met elkaar verbindt. Dat doet Orrery voor elke cel van een porkchopplot: zo'n elfduizend lambertproblemen per diagram, in 3D opgelost wanneer de site wordt gebouwd, zodat [/plan](app:/plan) meteen met het antwoord opent.",
         "Moet je nog verder? Steel snelheid van een planeet. Een [zwaartekrachtassistentie](transfers/gravity-assist) gebruikt een voorbijvlucht om je baan te veranderen zonder brandstofkosten — Voyager 2 gebruikte er vier om Neptunus te bereiken. Het hele zonnestelsel wordt aan elkaar gestikt als [aaneengeschakelde kegelsneden](transfers/patched-conics): een reeks bogen van [kegelsneden](transfers/conic-sections), doorgegeven tussen zwaartekrachtgebieden als estafettestokjes in een estafetteloop."
       ]
     },
@@ -49,7 +49,7 @@
       "diagram_caption": "Een porkchop. Elke contour is een lijn van gelijke ∆v; de lob is het moment waarop de natuur Mars goedkoop maakt.",
       "paragraphs": [
         "De Aarde en Mars blijven niet stilstaan. De Aarde racet elke 365 dagen rond de Zon, Mars elke 687. Hun relatieve geometrie herhaalt zich alleen om de ~26 maanden — en de meeste van die maanden staan de planeten te ver uit elkaar, aan de verkeerde kanten van de Zon, om goedkoop te bereiken. Missieontwerp begint met een kalender, niet met een raket.",
-        "De [porkchop-plot](porkchop/what-is-a-porkchop) is hoe ingenieurs dit in beeld brengen. Vertrekdatum langs [de ene as](porkchop/departure-axis), [vliegtijd](porkchop/tof-axis) langs de andere, ∆v als [heatmap in kleur](porkchop/dv-heatmap). Goedkope zones verschijnen als ovale lobben — de lanceervensters. Buiten de lob: rood, duur, onmogelijk met de huidige raketten. [De contouren lezen](porkchop/contour-reading) is het halve werk van een vluchtdynamicus.",
+        "De [porkchopplot](porkchop/what-is-a-porkchop) is de manier waarop ingenieurs dit zien. Langs de [ene as](porkchop/departure-axis) de vertrekdatum, langs de andere de [vluchttijd](porkchop/tof-axis), en ∆v als [kleurenheatmap](porkchop/dv-heatmap). Er verschijnen goedkope zones, vaak als een paar lobben: een snelle type I en een langzamere type II — de lanceervensters. Daarbuiten: rood, duur, onmogelijk met de raketten van nu. [Het lezen van de contouren](porkchop/contour-reading) is het halve werk van een vluchtdynamicus.",
         "Twee technische termen die je overal ziet: [C3](propulsion/c3) is de lanceerenergie die je raket nodig heeft om de zwaartekrachtput van de Aarde te verlaten. [V∞](propulsion/v-infinity) (\"v-oneindig\") is je snelheid ten opzichte van de bestemming op het moment dat je aankomt. Beide komen rechtstreeks uit de porkchop-wiskunde."
       ]
     },
@@ -110,7 +110,7 @@
       "paths": [
         "/plan"
       ],
-      "text": "Kies een bestemming, kies een lanceerjaar, zie de porkchop. De lob is waar Hohmann-transfers zich verbergen."
+      "text": "Kies een bestemming, bekijk de porkchop en vergelijk hem met die van NASA en JPL zelf."
     },
     {
       "paths": [

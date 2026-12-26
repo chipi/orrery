@@ -24,6 +24,7 @@
  * NOT fall back to the input default — a verdict computed from a default under a
  * red upstream would be a fake green.
  */
+import { MoonNotLoaded } from '$lib/physics/ephemeris/moon';
 import type { FormulaResult, Registry } from '$lib/physics/spec';
 
 /** A wire: pull `output` of an earlier cell (by index) into `toInput`. */
@@ -69,6 +70,7 @@ export type CellComputed =
       wiredKeys: string[];
     }
   | { status: 'compute-error'; formulaId: string; wiredKeys: string[] }
+  | { status: 'loading'; formulaId: string; wiredKeys: string[] }
   | { status: 'unknown-formula'; formulaId: string };
 
 type WireProblem =
@@ -91,6 +93,8 @@ export function recomputeNotebook(
   cells: Cell[],
   registry: Registry,
   injected?: Record<string, number | string>,
+  /** Collects the dates whose Moon a formula needed before its decade was loaded (RFC-046). */
+  needMoon?: Set<number>,
 ): CellComputed[] {
   const out: CellComputed[] = [];
 
@@ -182,7 +186,13 @@ export function recomputeNotebook(
     let result: FormulaResult;
     try {
       result = def.compute(resolved);
-    } catch {
+    } catch (err) {
+      // The Moon for this date is not loaded yet: the caller loads it and computes again.
+      if (err instanceof MoonNotLoaded) {
+        needMoon?.add(err.jd);
+        out.push({ status: 'loading', formulaId: cell.formulaId, wiredKeys });
+        continue;
+      }
       // An out-of-domain input (e.g. an unknown body id — bodyGravityMs2 throws)
       // must degrade to an honest cell state, never crash the whole notebook.
       out.push({ status: 'compute-error', formulaId: cell.formulaId, wiredKeys });

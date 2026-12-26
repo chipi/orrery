@@ -175,6 +175,10 @@
           0.3
         ]
       ]
+    },
+    "launch": {
+      "mass_at_tli_kg": 3625,
+      "source": "NASA/JPL Juno Launch Press Kit (Aug 2011), Quick Facts p. 6: 3,625 kg total at launch (1,593 kg spacecraft, 1,280 kg fuel, 752 kg oxidizer)"
     }
   }
 }

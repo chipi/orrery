@@ -11,7 +11,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { destinationPos } from '../../../../src/lib/physics/transfer/mission-arc';
 import { dateToSimDay } from '../../../../src/lib/sim-day';
 import type { DestinationId } from '../../../../src/lib/physics/transfer/lambert-grid.constants';
-import { lambertLeg } from '../../../../src/lib/physics/transfer/conic-leg';
+import { lambert, propagateConic } from '../../../../src/lib/physics/transfer/lambert';
+import { MU_SUN_AU3_D2 } from '../../../../src/lib/physics/util/constants';
 import { loadHorizonsOrbitsFromDisk } from '../../../../src/lib/physics/ephemeris/horizons-orbits-disk';
 
 loadHorizonsOrbitsFromDisk();
@@ -27,8 +28,14 @@ const wp: number[][] = m.flight.interplanetary_profile.waypoints_helio_au;
 
 const start = wp.reduce((best, w) => (Math.abs(w[0] - dsm2) < Math.abs(best[0] - dsm2) ? w : best));
 const end = destinationPos(dep + arrMet, 'didymos' as DestinationId);
-const leg = lambertLeg({ x: start[1], z: start[3] }, { x: end.x, z: end.z }, arrMet - start[0]);
-if (!leg) throw new Error('no Lambert solution for the retargeted leg');
+const r1 = { x: start[1], y: start[3], z: 0 };
+const sol = lambert(r1, { x: end.x, y: end.z, z: 0 }, arrMet - start[0], MU_SUN_AU3_D2);
+if (!sol) throw new Error('no Lambert solution for the retargeted leg');
+const orbit = propagateConic(r1, sol.v1, MU_SUN_AU3_D2);
+const leg = (t: number) => {
+  const q = orbit(t);
+  return { x: q.x, z: q.y };
+};
 
 const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 let moved = 0;

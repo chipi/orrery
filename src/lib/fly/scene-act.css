@@ -1,0 +1,168 @@
+/*
+ * The chrome of /fly's self-clocked scene acts: the way home (ReturnScene), the Shuttle deploy
+ * (DeployScene) and the winged return (WingedReturnScene). The title and live line top left, the
+ * MET top right with "compressed", the beat's label, the act's own beat timeline and Skip. One
+ * stylesheet for the three (they were three copies); an act's root carries `scene-act`. A scene's
+ * own rules start with its root class (`.deploy .scrim`) so they win over these whatever the order.
+ */
+.scene-act {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #eaf2ff;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  z-index: 200;
+}
+.scene-act .stage {
+  position: absolute;
+  inset: 0;
+}
+.scene-act .stage.unpainted {
+  opacity: 0;
+}
+.scene-act .scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 6, 14, 0.62) 0px, transparent 150px),
+    linear-gradient(0deg, rgba(3, 6, 14, 0.62) 0px, transparent 130px);
+}
+.scene-act .blackout {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+.scene-act.hud-hidden .header,
+.scene-act.hud-hidden .timeline {
+  opacity: 0;
+}
+.scene-act .header {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  transition: opacity 0.3s ease;
+}
+.scene-act .mission {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.scene-act .sub {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9fc6ff;
+  text-transform: uppercase;
+}
+.scene-act .live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #6fd6ff;
+}
+.scene-act .clock {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  text-align: right;
+  transition: opacity 0.3s ease;
+}
+.scene-act .met-label {
+  margin-right: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9fc6ff;
+}
+.scene-act .met {
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.scene-act .compressed {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #f0d8bf;
+}
+/* Which camera this is: scene content, so it stays when the HUD is hidden. */
+.scene-act .caption {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.scene-act .beat-label {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #f4f8ff;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}
+.scene-act .timeline {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 30px;
+  height: 10px;
+  transition: opacity 0.3s ease;
+}
+.scene-act .track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+  background: rgba(159, 198, 255, 0.25);
+}
+.scene-act .fill {
+  height: 100%;
+  background: #6fd6ff;
+}
+.scene-act .tick {
+  position: absolute;
+  top: 1px;
+  width: 1px;
+  height: 8px;
+  background: rgba(159, 198, 255, 0.55);
+}
+.scene-act .skip {
+  position: absolute;
+  right: 22px;
+  bottom: 52px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #f0d8bf;
+  background: rgba(10, 20, 34, 0.85);
+  border: 1px solid rgba(216, 168, 130, 0.5);
+  border-radius: 5px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.scene-act .skip:hover {
+  background: rgba(216, 168, 130, 0.25);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .scene-act .met {
+    font-size: 17px;
+  }
+  .scene-act .skip {
+    bottom: 84px;
+  }
+}

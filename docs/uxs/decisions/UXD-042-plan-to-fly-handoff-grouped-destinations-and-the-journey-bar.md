@@ -33,3 +33,13 @@ A plan opened in Fly carried four things (`dest`, `type`, `dep`, `tof`) and neve
 Unit: the rocket mapping (13 ids, three differing, unknown), destination resolution (22 ids, nine moons to their hosts, Europa on Jupiter), the registry guard (`resolveLauncher(undefined, '—') === null`, red before the fix), the payload line, the plan apply with and without a handoff, the groups (5, 22, each once), the marker positions with and without a descent tail, the declutter at 216 and 1109 px. E2E: `tests/e2e/plan-to-fly.spec.ts` (desktop-chromium, mobile-chromium, mobile-landscape-chromium): a Plan click with Falcon Heavy shows the rocket and "Generic spacecraft · 6065 kg"; START WITH LAUNCH mounts the launch scene; ascent markers exist and seek; `?launch=1` works for Jupiter and the Moon; no rocket means no launch button; Europa, Phobos, Titan and Triton name the moon and not the demo.
 
 Not checked: a launch from a plan flight to the end (the warp into the cruise at the plan's departure day, the Moon's cislunar hand-in) was seen to start, not watched through; Ariane 6 flies the generic profile; the 14-locale widths of the group labels were not measured in a browser; no descent marker was exercised on a plan flight (there is none), the descent row is covered by the unit test only.
+
+## Amendment · 2026-12-22 (RFC-044, [ADR-109](../../adr/ADR-109.md))
+
+The hand-off's URL (`dest`, `type`, `dep`, `tof`, `rocket`) and the destination groups are unchanged. What a /plan flight shows at its end changes:
+
+- A /plan flight now ends in the planet-centred arrival act, not at the planet's centre on the Sun-centred tableau. ORBIT captures into /plan's first orbit; LANDING enters and continues into the destination's reference lander's descent act; FLYBY passes at 1.1 radii and leaves.
+- **Superseded:** "A moon flight has the host planet's arc, not a multi-leg flight". A moon flight is two legs: the host planet's frame to the moon's orbit, then the moon's frame for the insertion and one turn of its orbit. The moon is placed to be there at the meeting, and a caption says so.
+- The Moon plan flight follows `?type` (it was titled LANDING whatever the type); its FLYBY is the free return.
+- The journey bar gets an ARRIVAL band after the cruise.
+- **Superseded:** G-5a, "a plan LANDING flight ends at arrival". A plan LANDING continues into the reference lander's descent act. The landers are Curiosity at Mars, Venera 13 at Venus, Huygens at Titan, Chandrayaan-3 at the Moon and airless bodies, OSIRIS-REx at Bennu and Hayabusa2 at Phobos and Deimos. Where the lander cannot land (Mercury, Ganymede), the act ends in orbit with a caption.

@@ -20,6 +20,7 @@
  * the answer — thick air (Earth) nearly lands you on a chute alone, no air (Moon)
  * forces an all-powered descent, thin air (Mars) leaves you needing a big supplement.
  */
+import { REFERENCE_CASES } from '../reference-cases';
 import type { Goal } from '../spec';
 
 /**
@@ -393,6 +394,12 @@ export const getToMars: Goal = {
     { formulaId: 'launch-window', narrativeKey: 'lab.goal.gtm.window' },
     // The real launch-window optimizer: the porkchop plot, run on the kernel's Lambert solver.
     { formulaId: 'porkchop', narrativeKey: 'lab.goal.gtm.porkchop' },
+    // Why the chart has a ridge: NASA's worked 2028 window, a Type II launch (RFC-043 §6.2).
+    {
+      formulaId: 'porkchop',
+      narrativeKey: 'lab.goal.gtm.ridge',
+      presetInputs: { window: '2028' },
+    },
     {
       formulaId: 'delta-v-margin',
       narrativeKey: 'lab.goal.gtm.verdict',
@@ -416,6 +423,71 @@ export const getToMars: Goal = {
       { labelKey: 'lab.conn.gtm.atlas', href: '/fleet?id=atlas-v', agency: 'ULA' },
       { labelKey: 'lab.conn.gtm.program', href: '/programs/mars-rovers', agency: 'NASA' },
       { labelKey: 'lab.conn.gtm.planning', href: '/plan' },
+    ],
+  },
+};
+
+/**
+ * "Reach Europa" (RFC-044 decision 2, both verdicts by the operator): the direct trip's cost on
+ * its cheapest date, then two honest failures that explain why Europa Clipper and JUICE fly
+ * gravity-assist tours. The rocket: Falcon Heavy cannot send Clipper's 5,800 kg to the direct
+ * trip's C3 of 79 (SLS Block 1 can; Clipper was first planned on SLS, straight to Jupiter). The
+ * spacecraft: Clipper's whole
+ * tank (2,750 kg of propellant, NASA press kit; Isp 300 s assumed) buys ~1.9 km/s, the Europa
+ * insertion alone needs ~5.4.
+ */
+export const reachEuropa: Goal = {
+  id: 'reach-europa',
+  titleKey: 'lab.goal.reach-europa.title',
+  descriptionKey: 'lab.goal.reach-europa.desc',
+  family: 'spaceflight',
+  tier: 6,
+  prereqs: ['get-to-mars'],
+  path: [
+    {
+      formulaId: 'mission-dv',
+      narrativeKey: 'lab.goal.re.direct',
+      presetInputs: {
+        destination: 'europa',
+        type: 'ORBIT',
+        departIso: '2028-12-28',
+        tofDays: 1000,
+      },
+    },
+    {
+      formulaId: 'rocket-lift',
+      narrativeKey: 'lab.goal.re.falcon',
+      presetInputs: { rocket: 'falcon-heavy', massKg: 5800 },
+      wiresFrom: [{ fromStep: 0, output: 'c3', toInput: 'c3' }],
+    },
+    {
+      formulaId: 'rocket-lift',
+      narrativeKey: 'lab.goal.re.sls',
+      presetInputs: { rocket: 'sls-block-1', massKg: 5800 },
+      wiresFrom: [{ fromStep: 0, output: 'c3', toInput: 'c3' }],
+    },
+    {
+      formulaId: 'tsiolkovsky',
+      narrativeKey: 'lab.goal.re.tank',
+      presetInputs: { ispS: 300, m0Kg: 5800, mfKg: 3050 },
+    },
+    {
+      formulaId: 'delta-v-margin',
+      narrativeKey: 'lab.goal.re.verdict',
+      wiresFrom: [
+        { fromStep: 3, output: 'deltaV', toInput: 'capacityKms' },
+        { fromStep: 0, output: 'arriveKms', toInput: 'requiredKms' },
+      ],
+    },
+  ],
+  connection: {
+    whyKey: 'lab.conn.re.why',
+    rockets: ['falcon-heavy', 'sls-block-1'],
+    hookKey: 'lab.conn.re.hook',
+    links: [
+      { labelKey: 'lab.conn.re.clipper', href: '/fly?mission=europa-clipper', agency: 'NASA' },
+      { labelKey: 'lab.conn.re.juice', href: '/fly?mission=juice', agency: 'ESA' },
+      { labelKey: 'lab.conn.re.plan', href: '/plan?dest=europa' },
     ],
   },
 };
@@ -487,14 +559,15 @@ export const landOnMars: Goal = {
  * A8 "land on Venus" (#526 · P2) — the anti-Mars. Mars EDL is a knife-edge because the
  * atmosphere is too THIN to stop you; Venus flips every constraint: an atmosphere ~90×
  * Earth's surface pressure brakes an ~11.2 km/s direct entry (Venera-13) at over a
- * hundred g (documented Venera entries flew typically 65–80° steep — Venera-8 at 77°,
- * Venera-4 at 80° — and survived), the entry corridor is enormous, and drag alone lands
+ * hundred g (R53: the early Venera dove steeply, Venera 4 at 78° and Venera 8 at 77°, at 450–500 g;
+ * Venera 9–14 entered at about 20°, at 130–170 g), the entry corridor is wide, and drag alone lands
  * you — Venera-13 JETTISONED its parachute at ~47–50 km and fell the last ~hour on its
  * aeroshell disc, touching down near 7–8 m/s. The enemy is not the landing; it is the
  * ~460 °C surface that limits a lander's life to about an hour (Venera-13: 127 min vs a
  * 32-min design life). Science-reviewed 2026-09-02. Kernel check: entry-heating
- * 11.2 km/s @ 65°, H=15.9 km → ~134 g peak; terminal-velocity venus/760 kg/3.2 m² →
- * 6.6 m/s; corridor ~85° wide.
+ * 11.2 km/s @ 65°, H=15.9 km → ~134 g peak (Allen–Eggers; the steep early dive); the
+ * corridor card flies Venera 13's entry (R53: 19.5°, β 387 kg/m²) → 151 g, corridor 8.1°–22.0°
+ * at 170 g (2026-12-25); terminal-velocity venus/760 kg/3.2 m² → 6.6 m/s.
  */
 export const landOnVenus: Goal = {
   id: 'land-on-venus',
@@ -514,12 +587,12 @@ export const landOnVenus: Goal = {
       formulaId: 'entry-corridor',
       narrativeKey: 'lab.goal.lov.corridor',
       presetInputs: {
-        entryVelocityKms: 11.2,
-        flightPathAngleDeg: 65,
-        gLimit: 160,
-        scaleHeightKm: 15.9,
-        bodyRadiusKm: 6052,
-        surfaceGravityMs2: 8.87,
+        body: 'venus',
+        // Venera 13 (R53): 11.2 km/s at -18 to -21 deg, beta 387 kg/m2, 138-167 g flown
+        entryVelocityKms: REFERENCE_CASES.venera13.values.entrySpeed.value,
+        flightPathAngleDeg: -REFERENCE_CASES.venera13.values.entryAngle.value,
+        ballisticCoeff: REFERENCE_CASES.venera13.values.ballisticCoeff.value,
+        gLimit: 170,
       },
     },
     {
@@ -635,12 +708,10 @@ export const probeJupiter: Goal = {
       formulaId: 'entry-corridor',
       narrativeKey: 'lab.goal.pj.corridor',
       presetInputs: {
+        body: 'jupiter',
         entryVelocityKms: 47.4,
         flightPathAngleDeg: 8.6,
         gLimit: 250,
-        scaleHeightKm: 27,
-        bodyRadiusKm: 71492,
-        surfaceGravityMs2: 24.79,
       },
     },
     {
@@ -1337,8 +1408,8 @@ export const apolloRoundTrip: Goal = {
     {
       // entry-steering runs a real 2-DOF lifting entry at the 11 km/s lunar-return speed and MEASURES
       // the survivable-corridor WIDTH ballistic vs lifting — the honest climax (lift widens the
-      // knife-edge corridor several times). NOT entry-corridor (ballistic-only: at 11 km/s it reads a 0°-wide
-      // corridor / ~35 g, which would say the crew died — true for ballistic, wrong as the story).
+      // knife-edge corridor several times). NOT entry-corridor (ballistic-only: at 11 km/s its flown
+      // corridor is under a degree, the sliver lift widens; the steering card tells the whole story).
       formulaId: 'entry-steering',
       narrativeKey: 'lab.goal.art.entry',
       // Apollo CM L/D 0.3 at Apollo 11's flown 6.48° (R3), a 60° held bank (a model setting), 12 g
@@ -1389,6 +1460,7 @@ export const GOALS: ReadonlyMap<string, Goal> = new Map<string, Goal>([
   [landingComputer.id, landingComputer],
   [entryComputer.id, entryComputer],
   [apolloRoundTrip.id, apolloRoundTrip],
+  [reachEuropa.id, reachEuropa],
 ]);
 
 /**

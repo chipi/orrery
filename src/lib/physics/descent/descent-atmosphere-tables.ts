@@ -106,23 +106,32 @@ const JUPITER: readonly AtmRow[] = [
  *  by Public Domain Aeronautical Software, https://www.pdas.com/bigtables.html (Table 1, geometric
  *  altitude). The single 8.5 km exponential it replaces was ~3.5× too dense at 60 km and ~16× at
  *  100 km, so every entry decelerated too high and the lunar-return first pulse read 1–1.7 g over
- *  the flown peak (docs/research/sources/2026-11-25-earth-atmosphere-finding.md). */
+ *  the flown peak (docs/research/sources/2026-11-25-earth-atmosphere-finding.md). The standard's
+ *  layer bases are rows too (computed from its layer equations, matching the tabulated rows to five
+ *  figures), so the log-linear interpolation bends where the air does: on the 5 km grid alone the
+ *  tropopause sat at 10 km and every ascent's max-Q snapped to it (audit C7, 2026-12-25). */
 const EARTH: readonly AtmRow[] = [
-  [0, 1.225, 1.0132e5],
+  [0, 1.225, 1.01325e5],
   [5_000, 7.3643e-1, 5.4048e4],
   [10_000, 4.1351e-1, 2.65e4],
+  [11_019, 3.6392e-1, 2.2632e4], // the tropopause (layer base, 11 km geopotential)
   [15_000, 1.9476e-1, 1.2112e4],
   [20_000, 8.891e-2, 5.5293e3],
+  [20_063, 8.8035e-2, 5.4749e3], // layer base, 20 km geopotential
   [25_000, 4.0084e-2, 2.5492e3],
   [30_000, 1.841e-2, 1.197e3],
+  [32_162, 1.3225e-2, 8.6802e2], // layer base, 32 km geopotential
   [35_000, 8.4634e-3, 5.7459e2],
   [40_000, 3.9957e-3, 2.8714e2],
   [45_000, 1.9663e-3, 1.491e2],
+  [47_350, 1.4275e-3, 1.1091e2], // the stratopause (layer base, 47 km geopotential)
   [50_000, 1.0269e-3, 7.9779e1],
+  [51_412, 8.616e-4, 6.6939e1], // layer base, 51 km geopotential
   [55_000, 5.681e-4, 4.2525e1],
   [60_000, 3.0968e-4, 2.1959e1],
   [65_000, 1.6321e-4, 1.093e1],
   [70_000, 8.2829e-5, 5.2209],
+  [71_802, 6.4211e-5, 3.9564], // layer base, 71 km geopotential
   [75_000, 3.9921e-5, 2.3881],
   [80_000, 1.8458e-5, 1.0525],
   [85_000, 8.2195e-6, 4.4568e-1],

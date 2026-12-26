@@ -22,6 +22,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { JD_UNIX_EPOCH } from '../../src/lib/physics/util/constants';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const DATA = resolve(ROOT, 'static/data/trajectories');
@@ -81,7 +82,7 @@ mkdirSync(rawDir, { recursive: true });
 const only = args.filter((a) => !a.startsWith('--'));
 
 const dayOf = (d: string) => (/^\d{4}-\d{2}$/.test(d) ? `${d}-15` : d);
-const jdOf = (d: string) => Date.parse(`${dayOf(d)}T12:00:00Z`) / 86_400_000 + 2_440_587.5;
+const jdOf = (d: string) => Date.parse(`${dayOf(d)}T12:00:00Z`) / 86_400_000 + JD_UNIX_EPOCH;
 const round = (v: number) => Math.round(v * 10_000) / 10_000;
 
 async function horizons(params: Record<string, string>, rawName: string): Promise<string> {
@@ -237,7 +238,7 @@ for (const id of ids) {
       id,
     );
     for (const [jd, x, y, z] of s.rows) {
-      const date = new Date((jd - 2_440_587.5) * 86_400_000).toISOString().slice(0, 10);
+      const date = new Date((jd - JD_UNIX_EPOCH) * 86_400_000).toISOString().slice(0, 10);
       next.push({ date, x, y, z });
     }
     for (const { w, i } of labelled) {
@@ -279,7 +280,7 @@ for (const id of ids) {
       for (let s = 1; s < n; s++) {
         const t = s / n;
         const v = interp(a.v, b.v, t);
-        const date = new Date((ja + (jb - ja) * t - 2_440_587.5) * 86_400_000)
+        const date = new Date((ja + (jb - ja) * t - JD_UNIX_EPOCH) * 86_400_000)
           .toISOString()
           .slice(0, 10);
         next.push({ date, x: v[0], y: v[1], z: v[2] });

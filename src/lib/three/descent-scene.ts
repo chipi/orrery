@@ -52,6 +52,7 @@ import { buildSmallBody, type SmallBodyId } from '$lib/three/small-body-shapes';
 import type { FlightPhaseScene, ForceKey } from '$lib/three/flight-phase-scene';
 import { blueMoonRcs } from './showcase/blue-moon-mk2';
 import { TEXTURE_2D } from './texture-canvas';
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 
 /** Body mean radius (km, scene units). */
 const SMALL_BODIES = new Set<DescentBody>(['comet_67p', 'itokawa', 'ryugu', 'bennu', 'eros']);
@@ -65,18 +66,30 @@ const SNOW_SITES = new Set(['voskhod-2']);
 const PHILAE_M = 1;
 
 const R_BODY_KM: Record<DescentBody, number> = {
-  moon: 1737.4,
-  mars: 3389.5,
-  venus: 6051.8,
-  titan: 2574.7,
-  earth: 6371,
-  jupiter: 69911,
-  mercury: 2439.7,
-  comet_67p: 1.72,
-  itokawa: 0.165,
-  ryugu: 0.448,
-  bennu: 0.245,
-  eros: 8.42,
+  moon: R_BODY_M.moon / 1000,
+  mars: R_BODY_M.mars / 1000,
+  venus: R_BODY_M.venus / 1000,
+  titan: R_BODY_M.titan / 1000,
+  earth: R_BODY_M.earth / 1000,
+  jupiter: R_BODY_M.jupiter / 1000,
+  mercury: R_BODY_M.mercury / 1000,
+  comet_67p: R_BODY_M.comet_67p / 1000,
+  itokawa: R_BODY_M.itokawa / 1000,
+  ryugu: R_BODY_M.ryugu / 1000,
+  bennu: R_BODY_M.bennu / 1000,
+  eros: R_BODY_M.eros / 1000,
+  io: R_BODY_M.io / 1000,
+  europa: R_BODY_M.europa / 1000,
+  ganymede: R_BODY_M.ganymede / 1000,
+  callisto: R_BODY_M.callisto / 1000,
+  enceladus: R_BODY_M.enceladus / 1000,
+  triton: R_BODY_M.triton / 1000,
+  pluto: R_BODY_M.pluto / 1000,
+  ceres: R_BODY_M.ceres / 1000,
+  vesta: R_BODY_M.vesta / 1000,
+  psyche: R_BODY_M.psyche / 1000,
+  phobos: R_BODY_M.phobos / 1000,
+  deimos: R_BODY_M.deimos / 1000,
 };
 
 /** Per-body sky/atmosphere grading — inverse of the ascent "blue → black". */
@@ -88,6 +101,12 @@ interface SkyConfig {
   rim?: { color: number; opacity: number };
 }
 const JUPITER_DEEP = new THREE.Color('#2a1608');
+const AIRLESS_SKY: SkyConfig = {
+  high: new THREE.Color('#03040a'),
+  low: new THREE.Color('#05060c'),
+  stars: true,
+  fadeKm: 5,
+};
 const SKY: Record<DescentBody, SkyConfig> = {
   moon: {
     high: new THREE.Color('#03040a'),
@@ -171,6 +190,19 @@ const SKY: Record<DescentBody, SkyConfig> = {
     stars: true,
     fadeKm: 2,
   },
+  // The airless bodies a /plan landing reaches: black sky to the horizon, as the Moon's.
+  io: AIRLESS_SKY,
+  europa: AIRLESS_SKY,
+  ganymede: AIRLESS_SKY,
+  callisto: AIRLESS_SKY,
+  enceladus: AIRLESS_SKY,
+  triton: AIRLESS_SKY,
+  pluto: AIRLESS_SKY,
+  ceres: AIRLESS_SKY,
+  vesta: AIRLESS_SKY,
+  psyche: AIRLESS_SKY,
+  phobos: AIRLESS_SKY,
+  deimos: AIRLESS_SKY,
 };
 
 /** Rendered lander length (km, world units) — exaggerated so it reads against
@@ -232,7 +264,6 @@ const DEG_RAD = Math.PI / 180;
 /** Earth is drawn this far off (km): its true 384 000 km is past the far plane; scaled to keep
  *  its true angular size. */
 const SKY_EARTH_KM = 60_000;
-const R_EARTH_KM = 6371;
 
 /**
  * Earth in the lunar sky (W8 G3): at its true angular size, lit by the Sun from the true direction
@@ -1246,31 +1277,11 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
   let shotKind: DescentShotKind = 'wide';
   let activePhaseKind = 'ballistic_entry';
 
-  // Powered-descent attitude on an airless body: the lander points its engine along its
-  // thrust, which tilts from vertical by the horizontal braking it must do against the
-  // vertical support it needs (gravity less the orbital relief of its horizontal speed). An
-  // Apollo LM brakes almost horizontally from 1.7 km/s and pitches upright only near the
-  // ground. From the trajectory itself when the caller passes the state a moment earlier
-  // (`prior`), so a scrub shows the attitude of the moment shown; else from successive frames
-  // (held across a jump — the 20 s-before-touchdown frame kept the braking tilt, operator
-  // 2026-11-23).
+  // Powered-descent attitude on an airless body: the lander leans its engine back against its
+  // motion by the kernel's thrust tilt for the state shown (DescentState.thrustTiltRad: the burn's
+  // brake along the path and its hold across it), so a scrub shows the attitude of that moment.
   let tiltRad = 0;
-  let prevT: number | null = null;
-  let prevVh = 0;
-  let prevVd = 0;
   const airless = body === 'moon' || body === 'eros';
-  const tiltFrom = (a: DescentState, b: DescentState, dt: number): number => {
-    const vhOf = (x: DescentState) =>
-      Math.sqrt(Math.max(0, x.velocityMs * x.velocityMs - x.velDownMs * x.velDownMs));
-    const g = bodyGravity(b.altM, body);
-    const vh = vhOf(b);
-    const aH = Math.max(0, (vhOf(a) - vh) / dt);
-    const aV = Math.max(
-      0.05,
-      g - (vh * vh) / (R_BODY_M[body] + b.altM) + (a.velDownMs - b.velDownMs) / dt,
-    );
-    return Math.atan2(aH, aV);
-  };
   // W8 G2: the sun casts the craft's shadow on the ground (the shadow shot, the landed hold). One
   // small shadow camera follows the shadow (sunShadowFrame) rather than one map over the whole
   // landing region, whose texels would be larger than the craft. Plumes, glows and the dust are
@@ -1304,7 +1315,7 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
     }
   };
 
-  const setState = (s: DescentState, prior?: DescentState): void => {
+  const setState = (s: DescentState, _prior?: DescentState): void => {
     frame++;
     activePhaseKind = s.phaseKind;
     // An airbag ball's last BALL_SCALE_ALT_M (the bridle cut, the fall, the hops) are drawn at the
@@ -1327,25 +1338,8 @@ export function createDescentScene(opts: DescentSceneOptions): DescentScene {
       contactShadow.visible = contactMat.opacity > 0.01;
     }
     vehicle.scale.setScalar(craftK);
-    const vd = s.velDownMs;
-    const vh = Math.sqrt(Math.max(0, s.velocityMs * s.velocityMs - vd * vd));
-    if (airless && s.phaseKind === 'powered_retro' && s.altM > 0 && prior && s.t - prior.t > 0.5) {
-      tiltRad = tiltFrom(prior, s, s.t - prior.t);
-    } else if (airless && s.phaseKind === 'powered_retro' && s.altM > 0) {
-      const dt = prevT == null ? 0 : s.t - prevT;
-      if (dt > 0 && dt < 5) {
-        const g = bodyGravity(s.altM, body);
-        const aH = Math.max(0, (prevVh - vh) / dt);
-        const aV = Math.max(0.05, g - (vh * vh) / (R_BODY_M[body] + s.altM) + (prevVd - vd) / dt);
-        const target = Math.atan2(aH, aV);
-        tiltRad += (target - tiltRad) * Math.min(1, dt * 0.5);
-      }
-    } else if (s.altM <= 0 || s.phaseKind !== 'powered_retro') {
-      tiltRad = 0;
-    }
-    prevT = s.t;
-    prevVh = vh;
-    prevVd = vd;
+    // the kernel's thrust tilt for this state (DescentState.thrustTiltRad; audit C4)
+    tiltRad = airless && s.phaseKind === 'powered_retro' && s.altM > 0 ? s.thrustTiltRad : 0;
     vehicle.rotation.z = airless ? tiltRad : 0;
     // A lander that ended tipped over (SLIM, nose-down): it tips about its base over 3 s after contact.
     const tip = END_TIP_RAD[opts.siteId];

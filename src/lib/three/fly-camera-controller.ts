@@ -15,11 +15,11 @@ import type { MissionTimeline, Vec2 } from '$lib/physics/transfer/mission-arc';
 import type { LoadedMission } from '$lib/fly-mission-apply';
 import {
   A_MOON_KM,
-  R_EARTH_KM,
   R_MOON_KM,
   moonEciPos,
   type CislunarTrajectory,
 } from '$lib/orbital/cislunar/cislunar-geometry';
+import { R_EARTH_EQ_KM } from '$lib/physics/util/constants';
 import { R_EARTH_AU, type DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 import type { CislunarSceneHandles } from '$lib/three/fly-cislunar-scene';
 import { SCALE_3D, SUN_SCENE_RADIUS, cameraDistanceFor } from '$lib/fly-scene-constants';
@@ -883,7 +883,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       // (the previous behaviour) clipped Moon out of view as it
       // orbited around behind the camera.
       const ePos = earthPos(deps.getSimDay());
-      const mPos = moonHelioPos(deps.getSimDay());
+      const mPos = moonHelioPos(deps.getSimDay()) ?? ePos;
       camTarget.set(((ePos.x + mPos.x) / 2) * SCALE_3D, 0, ((ePos.z + mPos.z) / 2) * SCALE_3D);
     } else {
       updateHelioAutoZoomTargets();
@@ -1045,7 +1045,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
   // around any body in future passes (Mars orbit for Curiosity, etc.).
   const WIDE_DISTANCE = A_MOON_KM * SCALE_CISLUNAR * 1.8; // ~69u
   const LUNAR_CLOSEUP_DISTANCE = R_MOON_KM * SCALE_CISLUNAR * 20; // ~3.5u
-  const EARTH_CLOSEUP_DISTANCE = R_EARTH_KM * SCALE_CISLUNAR * 25; // ~16u
+  const EARTH_CLOSEUP_DISTANCE = R_EARTH_EQ_KM * SCALE_CISLUNAR * 25; // ~16u
   // LUNAR_PHASE_TYPES + EARTH_PHASE_TYPES now live in
   // $lib/orbital/cislunar-camera-target alongside the dispatcher
   // they gate; exported there so any other consumer can use the
@@ -1303,7 +1303,7 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
       };
       const earthScene = { x: 0, y: 0, z: 0 };
       const rMoon = R_MOON_KM * SCALE_CISLUNAR;
-      const rEarth = R_EARTH_KM * SCALE_CISLUNAR;
+      const rEarth = R_EARTH_EQ_KM * SCALE_CISLUNAR;
       craftShot = craftLedCoastShot(
         { x: scX * SCALE_CISLUNAR, y: scY * SCALE_CISLUNAR, z: scZ * SCALE_CISLUNAR },
         toMoon ? moonScene : earthScene,
@@ -1401,8 +1401,17 @@ export function createFlyCameraController(deps: FlyCameraDeps) {
     // Spacecraft sprite stays a constant on-screen angular size by
     // scaling inversely with camera distance. At wide (camR=WIDE)
     // scale=1; closer→smaller world-units sprite → same screen size.
+    // The 3D model follows this scale (fly-cislunar-reactive.ts).
     const spriteScale = Math.max(0.08, cislunarCamR / WIDE_DISTANCE);
-    cislunarSpacecraft.scale.set(spriteScale, spriteScale, 1);
+    cislunarSpacecraft.userData.modelScale = spriteScale;
+    // The craft-led coast shot's long lens would blow the glyph up to fill the view (a /plan
+    // Moon flight has no model to cover it): there the glyph keeps the wide frame's size.
+    const glyphScale = craftShot
+      ? (cislunarCamera.position.distanceTo(cislunarSpacecraft.position) *
+          Math.tan((fov * Math.PI) / 360)) /
+        (WIDE_DISTANCE * Math.tan((CISLUNAR_FOV * Math.PI) / 360))
+      : spriteScale;
+    cislunarSpacecraft.scale.set(glyphScale, glyphScale, 1);
   };
   updateCam();
   updateCislunarCam();

@@ -54,4 +54,10 @@ describe('trajectoryType', () => {
       trajectoryType({ ...base, earthCoast: null, dest: 'SUN', activeDestination: 'jupiter' }),
     ).toBe('helio-flyby');
   });
+
+  it('a flight whose arrival act stops at a giant is not a flyby (Juno, a /plan ORBIT; RFC-044)', () => {
+    const jupiter = { ...base, earthCoast: null, dest: 'JUPITER', activeDestination: 'jupiter' };
+    expect(trajectoryType({ ...jupiter, arrives: true })).toBe('helio-hohmann');
+    expect(trajectoryType({ ...jupiter, arrives: false })).toBe('helio-flyby');
+  });
 });

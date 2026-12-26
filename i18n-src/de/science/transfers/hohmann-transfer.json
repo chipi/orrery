@@ -10,7 +10,7 @@
   "body_paragraphs": [
     "Stell dir vor, du bist auf einer Kreisbahn um die Sonne und willst auf eine höhere — sagen wir von der Erde zum Mars. Am günstigsten gelingt das mit einem Hohmann-Transfer: einer Ellipse, deren Perihel deine Startbahn berührt und deren Aphel die Zielbahn. Zwei Triebwerkszündungen bringen dich dorthin. Eine im Perihel, um die Erdbahn zu verlassen und auf die Ellipse zu wechseln. Eine im Aphel, um in die Zielbahn einzuschwenken.",
     "Es ist der günstigste Weg mit kurzen, impulsiven Zündungen, aber auch der langsamste. Von der Erde zum Mars dauert ein Hohmann-Transfer etwa 259 Tage. Schneller? Dann zünde stärker und fliege eine gestreckte Ellipse mit höherer Geschwindigkeit im Perihel. Das Ankunfts-V∞ steigt, die Bremszündung am Ziel wird größer, und die ∆v-Gesamtkosten klettern steil.",
-    "Im Porkchop-Diagramm von Orrery unter `/plan` siehst du das direkt: Um das natürliche Hohmann-Fenster, das beim Mars alle 26 Monate wiederkehrt, liegt ein ruhiges Becken kühler türkisfarbener Zellen, und je kürzer die Flugzeit, desto teurer werden die Konturen."
+    "Im Porkchop-Diagramm unter `/plan` auf Orrery sehen Sie das unmittelbar: Für den Mars liegt alle 26 Monate ein ruhiges Becken aus kühlen blauen Zellen, dessen günstigste Transfers nahe am Hohmann-Transfer liegen (einige Wochen schneller oder langsamer, weil die tatsächliche Umlaufbahn des Mars elliptisch und geneigt ist), und je weiter Sie in Richtung kürzerer Flugzeiten gehen, desto kostspieliger werden die Zellen."
   ],
   "diagram_caption": "Erdumlaufbahn (innen) · Marsumlaufbahn (außen) · Hohmann-Transferellipse mit dem Perihel an der Erde und dem Aphel am Mars."
 }

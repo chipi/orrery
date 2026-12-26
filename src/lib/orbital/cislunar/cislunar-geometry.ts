@@ -9,15 +9,32 @@
  * Tier 2 (published) interpolates pre-supplied waypoints. The
  * dispatch lives in buildCislunarTrajectory().
  */
+import {
+  MOON_SIDEREAL_PERIOD_DAYS,
+  MOON_ORBIT_RADIUS_KM as A_MOON_KM,
+  MU_EARTH_KM3_S2,
+  R_EARTH_EQ_KM,
+  R_MOON_KM,
+} from '$lib/physics/util/constants';
+import { moonState } from '$lib/physics/ephemeris/moon-horizons';
+import { propagateConic } from '$lib/physics/transfer/lambert';
+import { SIM_DAY_0_JD } from '$lib/physics/ephemeris/bodies';
+import * as v3 from '$lib/physics/util/vec3';
+import {
+  equatorialToEclipticVec,
+  precessEclipticDateToJ2000,
+} from '$lib/physics/ephemeris/horizontal';
+import { MoonNotLoaded } from '$lib/physics/ephemeris/moon';
 import { sampleSplineAcrossWaypoints } from '$lib/trajectory-spline';
 
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { dot: dot3 } = v3;
+
 // ─── Constants (Earth-Moon system) ─────────────────────────────
-export const MU_EARTH_KM3_S2 = 398600.4418;
-export const MU_MOON_KM3_S2 = 4902.800066;
-export const R_EARTH_KM = 6378.137;
-export const R_MOON_KM = 1737.4;
-export const A_MOON_KM = 384400;
-export const T_MOON_DAYS = 27.321661;
+// the kernel's definitions (physics/util/constants): the equatorial radius, and the Moon's radius and orbit
+export { R_MOON_KM, A_MOON_KM };
+/** The schematic waypoint frame's lunar month: the sidereal month (kernel). */
+export const T_MOON_DAYS = MOON_SIDEREAL_PERIOD_DAYS;
 
 // ─── Types ────────────────────────────────────────────────────
 export type Vec3Km = { x: number; y: number; z: number };
@@ -82,6 +99,18 @@ export interface BuildCislunarOptions {
    *  these instead of fixed fractions of `transit_days` (Apollo 11 reached the Moon at day 4 with
    *  its LOI event at 3.13). `arrival` = LOI, descent start or landing (or the swing-by). */
   events?: { tli?: number; arrival?: number; tei?: number; earthReturn?: number };
+  /** The planes a /plan flight's model solved (RFC-046 decision 12), unit poles in scene axes
+   *  (`equatorialOfDateToScene`): the parking orbit ends at the TLI point opposite the Moon at
+   *  arrival and the coast is flown in the transfer's plane. Without them, the schematic ring. */
+  planes?: {
+    parkingPole: Vec3Km;
+    transferPole: Vec3Km;
+    /** The parking orbit's sweep to the TLI point from over the launch site (its window). */
+    sweepRad?: number;
+    /** The costed transfer in scene axes: the TLI point, the velocity after the burn (km, km/s)
+     *  and its time of flight (s), drawn with the kernel's propagateConic (audit K3). */
+    coast: { r1: Vec3Km; v1: Vec3Km; tofS: number };
+  };
 }
 
 /** Phase-boundary times from a mission's flight events (for BuildCislunarOptions.events). */
@@ -111,18 +140,116 @@ export function cislunarEventTimes(
   return { tli, arrival, tei, earthReturn };
 }
 
-// ─── Moon ephemeris (Tier 1 approximation) ─────────────────────
-/** Moon's ECI position at simulation day. Circular orbit in the
- *  x/z plane (Y=ecliptic-north). The reference phase at sim_day=0
- *  is arbitrary — only relative geometry matters for the cislunar
- *  view. A future revision could anchor to JPL DE440 for true phase
- *  but that's outside Tier 1 scope. */
+// ─── Moon ephemeris ────────────────────────────────────────────
+/** sim-day 0: 2000-01-01T00:00Z (sim-day.ts), as a Julian Day (UT). */
+
+/** The J2000 ecliptic in the scene's axes: y is ecliptic SOUTH (the scene's north is −y, the Moon
+ *  running from +x toward +z, clockwise seen from +y), so (x, y, z) → (x, −z, y), a rotation. */
+export function eclipticToScene(v: Vec3Km): Vec3Km {
+  return { x: v.x, y: -v.z, z: v.y };
+}
+
+/** A vector in Earth's equatorial frame of date at a sim day (the Earth→Moon cell's frame,
+ *  `moonEquatorialKm`) in the scene's axes: back to the ecliptic of date, then of J2000. */
+export function equatorialOfDateToScene(v: Vec3Km, sim_day: number): Vec3Km {
+  const jd = SIM_DAY_0_JD + sim_day;
+  return eclipticToScene(precessEclipticDateToJ2000(equatorialToEclipticVec(v, jd), jd));
+}
+
+/** The Moon at a sim day in the scene's axes (km, km/s): the app's one Moon, JPL Horizons'
+ *  (RFC-046), on the real date. Throws MoonNotLoaded before its decade is loaded. */
+export function moonSceneState(sim_day: number): { pos: Vec3Km; vel: Vec3Km } {
+  const jd = SIM_DAY_0_JD + sim_day;
+  const s = moonState(jd);
+  if (!s) throw new MoonNotLoaded(jd);
+  return { pos: eclipticToScene(s.pos), vel: eclipticToScene(s.vel) };
+}
+
+/** The schematic Moon of the stored waypoint data at `met` days after departure (km): the frame
+ *  the ingest writes and `waypointOnRealMoon` reads, a circle of A_MOON_KM in the x-z plane. */
+export function schematicMoon(met: number): Vec3Km {
+  const th = (2 * Math.PI * met) / T_MOON_DAYS;
+  return { x: Math.cos(th) * A_MOON_KM, y: 0, z: Math.sin(th) * A_MOON_KM };
+}
+
+/** Whether the Moon is loaded for a sim day: a frame drawn before it skips the Moon, never draws
+ *  another one. */
+export function moonSceneReady(sim_day: number): boolean {
+  return moonState(SIM_DAY_0_JD + sim_day) !== null;
+}
+
+/** The Moon's geocentric position at a sim day, scene axes, km (`moonSceneState`). */
 export function moonEciPos(sim_day: number): Vec3Km {
-  const angle = (sim_day / T_MOON_DAYS) * 2 * Math.PI;
+  return moonSceneState(sim_day).pos;
+}
+
+/**
+ * A stored waypoint (`flight.cislunar_profile.waypoints_km`) on the real Moon. The data is kept in
+ * the schematic Earth-Moon frame the ingest writes (scripts/cislunar/horizons-frame.ts
+ * `toSchematicFrame`; generate-hybrid-waypoints.ts): departure at sim-day 0, a circular Moon of
+ * radius A_MOON_KM at angle 2π·MET/T_MOON_DAYS. Its coordinates in that Moon's rotating frame (x
+ * toward the Moon, y along its motion, z = x × y) are laid on the real Moon's rotating frame at
+ * departure + MET and scaled by the real Earth-Moon distance (RFC-046 decision 9): the same path
+ * relative to the Moon, with its real direction, tilt and distance.
+ */
+export function waypointOnRealMoon(
+  [met, x, y, z]: [number, number, number, number],
+  dep_day_sim: number,
+): Vec3Km {
+  return onRealMoonFrame(x, y, z, (2 * Math.PI * met) / T_MOON_DAYS, dep_day_sim + met, false);
+}
+
+/**
+ * A generated hold's sample (a craft parked round a fixed point `c`, the Moon of some MET of the
+ * generator's) on the real Moon: the live Moon plus the sample's offset from `c`, turned from the
+ * schematic frame at `c`'s direction onto the real Moon's frame of the sample's date.
+ */
+export function holdSampleOnRealMoon(
+  [met, x, y, z]: [number, number, number, number],
+  c: { cx: number; cy: number; cz: number },
+  dep_day_sim: number,
+): Vec3Km {
+  const th = Math.atan2(c.cz, c.cx);
+  return onRealMoonFrame(x - c.cx, y - c.cy, z - c.cz, th, dep_day_sim + met, true);
+}
+
+/** Schematic-frame coordinates at schematic angle `th`, laid on the real Moon's rotating frame on
+ *  sim day `day` and scaled by its distance; `fromMoon` adds them to the Moon (an offset). */
+function onRealMoonFrame(
+  x: number,
+  y: number,
+  z: number,
+  th: number,
+  day: number,
+  fromMoon: boolean,
+): Vec3Km {
+  const c = Math.cos(th);
+  const s = Math.sin(th);
+  // schematic basis: xs = (c, 0, s), ys = (−s, 0, c), zs = xs × ys = (0, −1, 0)
+  const a = x * c + z * s;
+  const b = -x * s + z * c;
+  const n = -y;
+  const { pos: m, vel: v } = moonSceneState(day);
+  const rM = Math.hypot(m.x, m.y, m.z);
+  const xr = { x: m.x / rM, y: m.y / rM, z: m.z / rM };
+  const h = {
+    x: m.y * v.z - m.z * v.y,
+    y: m.z * v.x - m.x * v.z,
+    z: m.x * v.y - m.y * v.x,
+  };
+  const rh = Math.hypot(h.x, h.y, h.z);
+  const zr = { x: h.x / rh, y: h.y / rh, z: h.z / rh };
+  const yr = {
+    x: zr.y * xr.z - zr.z * xr.y,
+    y: zr.z * xr.x - zr.x * xr.z,
+    z: zr.x * xr.y - zr.y * xr.x,
+  };
+  const k = rM / A_MOON_KM;
+  const o = fromMoon ? m : { x: 0, y: 0, z: 0 };
   return {
-    x: Math.cos(angle) * A_MOON_KM,
-    y: 0,
-    z: Math.sin(angle) * A_MOON_KM,
+    x: o.x + k * (a * xr.x + b * yr.x + n * zr.x),
+    y: o.y + k * (a * xr.y + b * yr.y + n * zr.y),
+    z: o.z + k * (a * xr.z + b * yr.z + n * zr.z),
   };
 }
 
@@ -136,7 +263,7 @@ export function parkingOrbit(
   revs: number,
   steps: number,
 ): Vec3Km[] {
-  const r = R_EARTH_KM + altitude_km;
+  const r = R_EARTH_EQ_KM + altitude_km;
   const inc = (inclination_deg * Math.PI) / 180;
   const total_sweep = revs * 2 * Math.PI;
   const pts: Vec3Km[] = [];
@@ -151,6 +278,94 @@ export function parkingOrbit(
     });
   }
   return pts;
+}
+
+/** Where a /plan flight's parking orbit ends: the point of its plane nearest the TLI point (the
+ *  TLI point itself when the plane holds it), on the parking radius. */
+export function parkingEndPoint(pole: Vec3Km, moonAtArrival: Vec3Km, altitude_km: number): Vec3Km {
+  const t = tliPointFor(moonAtArrival, altitude_km);
+  const u = inPlaneUnit(t, pole);
+  const r = Math.hypot(t.x, t.y, t.z);
+  return { x: u.x * r, y: u.y * r, z: u.z * r };
+}
+
+/** The unit direction of `v` projected into the plane of unit `pole`. */
+export function inPlaneUnit(v: Vec3Km, pole: Vec3Km): Vec3Km {
+  const d = dot3(v, pole);
+  const p = { x: v.x - d * pole.x, y: v.y - d * pole.y, z: v.z - d * pole.z };
+  const m = Math.hypot(p.x, p.y, p.z);
+  return { x: p.x / m, y: p.y / m, z: p.z / m };
+}
+
+/** The TLI point of a /plan flight: opposite the Moon at arrival, on the parking orbit (the
+ *  180° transfer the Earth→Moon cell solves). */
+function tliPointFor(moonAtArrival: Vec3Km, altitude_km: number): Vec3Km {
+  const r = R_EARTH_EQ_KM + altitude_km;
+  const m = Math.hypot(moonAtArrival.x, moonAtArrival.y, moonAtArrival.z);
+  return {
+    x: (-moonAtArrival.x / m) * r,
+    y: (-moonAtArrival.y / m) * r,
+    z: (-moonAtArrival.z / m) * r,
+  };
+}
+
+/**
+ * A circular parking orbit in the plane of `pole`, prograde about it, `revs` turns ending at the
+ * point of that plane nearest `target` (the TLI point; the point itself when the plane holds it).
+ */
+export function parkingOrbitTo(
+  altitude_km: number,
+  pole: Vec3Km,
+  target: Vec3Km,
+  revs: number,
+  steps: number,
+): Vec3Km[] {
+  const r = R_EARTH_EQ_KM + altitude_km;
+  const e1 = inPlaneUnit(target, pole);
+  // along the motion at e1: pole × e1
+  const e2 = {
+    x: pole.y * e1.z - pole.z * e1.y,
+    y: pole.z * e1.x - pole.x * e1.z,
+    z: pole.x * e1.y - pole.y * e1.x,
+  };
+  const sweep = revs * 2 * Math.PI;
+  const pts: Vec3Km[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const nu = -sweep + (sweep * i) / steps;
+    const c = Math.cos(nu) * r;
+    const s = Math.sin(nu) * r;
+    pts.push({ x: c * e1.x + s * e2.x, y: c * e1.y + s * e2.y, z: c * e1.z + s * e2.z });
+  }
+  return pts;
+}
+
+/** A /plan flight's coast: from the TLI point in the transfer's plane; where the parking orbit
+ *  ends short of it (the site's plane below the Moon's), the burn's plane change is the step
+ *  from the parking orbit's last point. */
+function coastFromTli(
+  parkingEnd: Vec3Km,
+  moonAtArrival: Vec3Km,
+  periselene_km: number,
+  coast: { r1: Vec3Km; v1: Vec3Km; tofS: number },
+): Vec3Km[] {
+  // The Lambert arc aims at the Moon's centre (a patched conic); it is drawn to the arrival
+  // orbit's radius, where the lunar phase takes over.
+  const at = propagateConic(coast.r1, coast.v1, MU_EARTH_KM3_S2);
+  const stopKm = R_MOON_KM + periselene_km;
+  const steps = 192;
+  const pts: Vec3Km[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const p = at((coast.tofS * i) / steps);
+    pts.push(p);
+    if (
+      i > 0 &&
+      Math.hypot(p.x - moonAtArrival.x, p.y - moonAtArrival.y, p.z - moonAtArrival.z) <= stopKm
+    )
+      break;
+  }
+  const tli = pts[0];
+  const gap = Math.hypot(parkingEnd.x - tli.x, parkingEnd.y - tli.y, parkingEnd.z - tli.z);
+  return gap > 1 ? [parkingEnd, ...pts] : pts;
 }
 
 /** Translunar coast as a Keplerian ellipse with Earth at one focus.
@@ -353,8 +568,8 @@ export function spiralEarth(
   // Default 0 = +x axis. Without this, the spiral always terminates
   // at azimuth 0 regardless of where the Moon is, forcing tli_coast
   // to arc halfway around Earth to reach it.
-  const rStart = R_EARTH_KM + startAltitude_km;
-  const rEnd = R_EARTH_KM + endApogee_km;
+  const rStart = R_EARTH_EQ_KM + startAltitude_km;
+  const rEnd = R_EARTH_EQ_KM + endApogee_km;
   const pts: Vec3Km[] = [];
   const totalSweep = burnCount * 2 * Math.PI + endAzimuth;
   for (let i = 0; i <= steps; i++) {
@@ -431,6 +646,7 @@ export function keplerianArcEarthFocus(p1: Vec3Km, p2: Vec3Km, steps: number): V
   const a = (r1 + r2) / 2;
   if (r1 < 1e-9 || r2 < 1e-9) return linear(p1, p2, steps);
 
+  const e1: Vec3Km = { x: p1.x / r1, y: p1.y / r1, z: p1.z / r1 };
   const nx = p1.y * p2.z - p1.z * p2.y;
   const ny = p1.z * p2.x - p1.x * p2.z;
   const nz = p1.x * p2.y - p1.y * p2.x;
@@ -438,7 +654,6 @@ export function keplerianArcEarthFocus(p1: Vec3Km, p2: Vec3Km, steps: number): V
   if (nMag < 1e-6) return linear(p1, p2, steps);
   const unitN: Vec3Km = { x: nx / nMag, y: ny / nMag, z: nz / nMag };
 
-  const e1: Vec3Km = { x: p1.x / r1, y: p1.y / r1, z: p1.z / r1 };
   const e2: Vec3Km = {
     x: unitN.y * e1.z - unitN.z * e1.y,
     y: unitN.z * e1.x - unitN.x * e1.z,
@@ -565,7 +780,9 @@ export function buildCislunarTrajectory(
 
   const parkingAlt = profile?.parking_orbit?.altitude_km ?? 185;
   const parkingInc = profile?.parking_orbit?.inclination_deg ?? 28.5;
-  const parkingRevs = profile?.parking_orbit?.revs ?? 1.5;
+  const parkingRevs = opts.planes?.sweepRad
+    ? opts.planes.sweepRad / (2 * Math.PI)
+    : (profile?.parking_orbit?.revs ?? 1.5);
   const periselene = profile?.lunar_arrival?.periselene_km ?? 110;
   const lunarAlt = profile?.lunar_arrival?.altitude_km ?? periselene;
   const lunarInc = profile?.lunar_arrival?.inclination_deg ?? 0;
@@ -587,7 +804,13 @@ export function buildCislunarTrajectory(
     // spiral so it terminates at the Moon's azimuth (otherwise tli_coast
     // has to arc halfway around Earth to bridge the gap).
     const moonAzimuth = Math.atan2(moonAtFlyby.z, moonAtFlyby.x);
-    const spiralPts = spiralEarth(parkingAlt, A_MOON_KM - R_EARTH_KM - 10000, 5, 192, moonAzimuth);
+    const spiralPts = spiralEarth(
+      parkingAlt,
+      A_MOON_KM - R_EARTH_EQ_KM - 10000,
+      5,
+      192,
+      moonAzimuth,
+    );
     const spiralEndMET = transit_days * 0.5;
     phases.push({
       type: 'spiral_earth',
@@ -598,7 +821,15 @@ export function buildCislunarTrajectory(
     metCursor = spiralEndMET;
     lastPoint = spiralPts[spiralPts.length - 1];
   } else {
-    const parkingPts = parkingOrbit(parkingAlt, parkingInc, parkingRevs, 96);
+    const parkingPts = opts.planes
+      ? parkingOrbitTo(
+          parkingAlt,
+          opts.planes.parkingPole,
+          tliPointFor(moonAtFlyby, parkingAlt),
+          parkingRevs,
+          Math.ceil(64 * parkingRevs),
+        )
+      : parkingOrbit(parkingAlt, parkingInc, parkingRevs, 96);
     // Bumped 0.04 → 0.10 of transit_days so the parking phase plays for
     // enough real-time at default simSpeed for the Earth close-up zoom
     // transition to read. Still a small fraction of total mission time.
@@ -622,7 +853,10 @@ export function buildCislunarTrajectory(
   // tli_coast continues to its original end.
   const flybyMET = okArrival ?? Math.min(transit_days * 0.5, Math.max(0.5, transit_days - 0.5));
   const flybyDuration = Math.min(1.0, transit_days * 0.2);
-  const tliCoastPts = translunarCoast(lastPoint, moonAtFlyby, periselene, 192);
+  const tliCoastPts =
+    opts.planes && translunarType !== 'spiral'
+      ? coastFromTli(lastPoint, moonAtFlyby, periselene, opts.planes.coast)
+      : translunarCoast(lastPoint, moonAtFlyby, periselene, 192);
   const tliEndMET =
     arrivalType === 'flyby' ? Math.max(metCursor, flybyMET - flybyDuration / 2) : arrivalMET;
   phases.push({
@@ -777,7 +1011,7 @@ export function buildCislunarTrajectory(
   const buildReentryPoint = (apogee: Vec3Km): Vec3Km => {
     const apogeeAzimuth = Math.atan2(apogee.z, apogee.x);
     const returnAzimuth = apogeeAzimuth + (150 * Math.PI) / 180;
-    const reentryR = R_EARTH_KM + 120;
+    const reentryR = R_EARTH_EQ_KM + 120;
     return {
       x: Math.cos(returnAzimuth) * reentryR,
       y: 0,
@@ -823,6 +1057,38 @@ export function buildCislunarTrajectory(
   };
 }
 
+/**
+ * The data's holds: runs of 3+ consecutive stored samples (schematic frame) at one point. A lunar
+ * orbit sampled every ~2 h moves ±~2,000 km between samples (Apollo 11's stay), so near the Moon
+ * (> 300,000 km from Earth) consecutive samples within 5,000 km count as the same hold; elsewhere
+ * within 10 km.
+ */
+function findHolds(
+  waypoints: Array<[number, number, number, number]>,
+): Array<{ start: number; end: number }> {
+  const IDENTICAL_TOL_KM = 10;
+  const LUNAR_HOLD_TOL_KM = 5000;
+  const MIN_RUN = 3;
+  const holds: Array<{ start: number; end: number }> = [];
+  let curStart = 0;
+  for (let i = 1; i < waypoints.length; i++) {
+    const [, x, y, z] = waypoints[i];
+    const [, px, py, pz] = waypoints[i - 1];
+    const tol =
+      Math.hypot(x, y, z) > 300000 && Math.hypot(px, py, pz) > 300000
+        ? LUNAR_HOLD_TOL_KM
+        : IDENTICAL_TOL_KM;
+    const same = Math.abs(x - px) < tol && Math.abs(y - py) < tol && Math.abs(z - pz) < tol;
+    if (!same) {
+      if (i - curStart >= MIN_RUN) holds.push({ start: curStart, end: i - 1 });
+      curStart = i;
+    }
+  }
+  if (waypoints.length - curStart >= MIN_RUN)
+    holds.push({ start: curStart, end: waypoints.length - 1 });
+  return holds;
+}
+
 function buildFromWaypoints(
   waypoints: Array<[number, number, number, number]>,
   dep_day_sim: number,
@@ -830,13 +1096,8 @@ function buildFromWaypoints(
   published = false,
   timesFlown = false,
 ): CislunarTrajectory {
-  // The waypoints are generated with the departure at sim-day 0 (generate-hybrid-waypoints.ts)
-  // and the Moon model is a circular orbit, so the flight on its real departure day is the same
-  // flight turned by the Moon's phase then. Unturned, the craft flew to where the Moon was not
-  // (Apollo 11: 92° away) and no landing was ever recognised.
-  const phase = (2 * Math.PI * dep_day_sim) / T_MOON_DAYS;
-  const cosP = Math.cos(phase);
-  const sinP = Math.sin(phase);
+  // The waypoints are kept in the schematic Earth-Moon frame (departure at sim-day 0, a circular
+  // Moon); each is laid on the real Moon at its real date (waypointOnRealMoon, RFC-046).
   // Climbing or falling faster than 25 km/s between two samples cannot be flown (Earth escape
   // is 11): older generator output clamped its last samples back to the Moon after splashdown.
   // Cut the list there. Radial speed, not distance: a lunar stay is held at the arrival-day
@@ -852,9 +1113,33 @@ function buildFromWaypoints(
       break;
     }
   }
-  waypoints = waypoints
-    .slice(0, end)
-    .map(([t, x, y, z]) => [t, x * cosP - z * sinP, y, x * sinP + z * cosP]);
+  // A hold (the data's run of near-identical samples: a craft parked at the Moon) is found in the
+  // stored coordinates; the generator parks the craft at the flyby-day Moon (MET transit_days), so
+  // its samples are read against that Moon and each laid on the real Moon at its own date: the
+  // parked craft rides the live Moon.
+  // A published path (JPL Horizons, toSchematicFrame) is written sample by sample against the
+  // Moon of its own date, holds included. A generated hold parks the craft round a fixed point,
+  // where the Moon was at whatever MET the generator chose (Luna 16: its LOI, MET 5): its samples
+  // are the Moon plus their offset from the hold's centre, laid on the real Moon's frame by the
+  // centre's direction (holdSampleOnRealMoon), as the circle drew them.
+  const raw = waypoints.slice(0, end);
+  const holds = published ? [] : findHolds(raw);
+  const inHold: Array<{ cx: number; cy: number; cz: number } | null> = raw.map(() => null);
+  for (const h of holds) {
+    const n = h.end - h.start + 1;
+    const c = { cx: 0, cy: 0, cz: 0 };
+    for (let i = h.start; i <= h.end; i++) {
+      c.cx += raw[i][1] / n;
+      c.cy += raw[i][2] / n;
+      c.cz += raw[i][3] / n;
+    }
+    for (let i = h.start; i <= h.end; i++) inHold[i] = c;
+  }
+  waypoints = raw.map((w, i) => {
+    const c = inHold[i];
+    const p = c ? holdSampleOnRealMoon(w, c, dep_day_sim) : waypointOnRealMoon(w, dep_day_sim);
+    return [w[0], p.x, p.y, p.z];
+  });
   const points: Vec3Km[] = waypoints.map(([, x, y, z]) => ({ x, y, z }));
 
   // First pass — per-waypoint distance to Moon (just for
@@ -896,36 +1181,7 @@ function buildFromWaypoints(
   // surface stay, AND TEI — earlier "pick the longest" approach
   // missed the LOI hero for Apollo 17 because surface-stay was
   // longer than LOI.
-  // A lunar orbit sampled every ~2 h moves ±~2,000 km between samples (Apollo 11's stay), so a
-  // 10 km tolerance missed it and the craft stayed put while the Moon moved on. Near the Moon
-  // (> 300,000 km from Earth) consecutive samples within 5,000 km count as the same hold;
-  // elsewhere the old 10 km rule stands.
-  const IDENTICAL_TOL_KM = 10;
-  const LUNAR_HOLD_TOL_KM = 5000;
-  const MIN_RUN = 3;
-  interface HoldRun {
-    start: number;
-    end: number;
-  }
-  const holds: HoldRun[] = [];
-  let curStart = 0;
-  for (let i = 1; i < waypoints.length; i++) {
-    const [, x, y, z] = waypoints[i];
-    const [, px, py, pz] = waypoints[i - 1];
-    const tol =
-      Math.hypot(x, y, z) > 300000 && Math.hypot(px, py, pz) > 300000
-        ? LUNAR_HOLD_TOL_KM
-        : IDENTICAL_TOL_KM;
-    const same = Math.abs(x - px) < tol && Math.abs(y - py) < tol && Math.abs(z - pz) < tol;
-    if (!same) {
-      if (i - curStart >= MIN_RUN) holds.push({ start: curStart, end: i - 1 });
-      curStart = i;
-    }
-  }
-  if (waypoints.length - curStart >= MIN_RUN) {
-    holds.push({ start: curStart, end: waypoints.length - 1 });
-  }
-
+  // The holds were found in the stored coordinates above (findHolds).
   if (holds.length > 0) {
     const moonAtFlyby = moonEciPos(dep_day_sim + transit_days);
     // Surface contact only when closest_approach was logged at the
@@ -950,21 +1206,15 @@ function buildFromWaypoints(
       const { start: lo, end: hi } = holds[h];
       // lunar_flyby / descent are MOON_LOCAL_PHASE_TYPES — caller
       // hard-codes moonRefPos = moonEciPos(flyby_day = dep + transit_days).
-      // Points = moonAtFlyby + the waypoint's offset from the hold's centre, so the sample rides
-      // the live Moon AND keeps the lunar orbit the generator drew (110 km up for Apollo). Pinned
-      // to the centre, the craft sat inside the Moon for the whole stay, never seen.
-      const centre = { x: 0, y: 0, z: 0 };
-      for (let i = lo; i <= hi; i++) {
-        centre.x += points[i].x / (hi - lo + 1);
-        centre.y += points[i].y / (hi - lo + 1);
-        centre.z += points[i].z / (hi - lo + 1);
-      }
+      // Points = moonAtFlyby + the sample's offset from the live Moon at its own date, so it rides
+      // the Moon AND keeps the lunar orbit the generator drew (110 km up for Apollo).
       const lunarLocalPoints: Vec3Km[] = [];
       for (let i = lo; i <= hi; i++) {
+        const m = moonEciPos(dep_day_sim + waypoints[i][0]);
         lunarLocalPoints.push({
-          x: moonAtFlyby.x + points[i].x - centre.x,
-          y: moonAtFlyby.y + points[i].y - centre.y,
-          z: moonAtFlyby.z + points[i].z - centre.z,
+          x: moonAtFlyby.x + points[i].x - m.x,
+          y: moonAtFlyby.y + points[i].y - m.y,
+          z: moonAtFlyby.z + points[i].z - m.z,
         });
       }
       phases.push({

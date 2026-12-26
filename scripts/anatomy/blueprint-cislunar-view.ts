@@ -17,7 +17,8 @@
  */
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { R_EARTH_KM, R_MOON_KM, A_MOON_KM } from '../../src/lib/orbital/cislunar/cislunar-geometry';
+import { R_MOON_KM, A_MOON_KM } from '../../src/lib/orbital/cislunar/cislunar-geometry';
+import { R_EARTH_EQ_KM } from '../../src/lib/physics/util/constants';
 
 interface Cfg {
   file: string;
@@ -69,7 +70,7 @@ const fmt = (pts: P[]) => pts.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).
 // Figure-eight, km along the Earth–Moon line: x runs from the perigee behind Earth (−rP) to the
 // far turn behind the Moon (D + rL); y = h·sin 2s crosses the line midway. s ∈ [0, π] is the
 // outbound leg, [π, 2π] the return.
-const rP = R_EARTH_KM + parkingKm;
+const rP = R_EARTH_EQ_KM + parkingKm;
 const rL = R_MOON_KM + periseleneKm;
 const xMin = -rP;
 const xMax = A_MOON_KM + rL;

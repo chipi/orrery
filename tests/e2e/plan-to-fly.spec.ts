@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { openPlanSheet } from './_helpers/plan-sheet';
+import { dismissFlyOpening } from './_helpers/hud-expand';
 
 /**
  * /plan → /fly handoff (slice G1, UXD-042): the rocket chosen on /plan reaches /fly as
@@ -7,9 +8,9 @@ import { openPlanSheet } from './_helpers/plan-sheet';
  * `?launch=1` does), the play bar carries one marker row for the whole journey that seeks, and
  * a planetary-moon plan flies its host planet's arc and names the moon (no ORRERY DEMO).
  *
- * The Mars FLYBY cell and Falcon Heavy are chosen so the Δv budget holds (Falcon Heavy
- * 9.4 km/s, the cheapest Mars flyby cell 5.5 km/s): FLY MISSION is only enabled for a viable
- * pick. The mission type is set with the chip, then the rocket (a type change re-suggests one).
+ * The Mars FLYBY cell and Falcon Heavy are chosen from the rocket check (RFC-044): Falcon Heavy
+ * lifts Mariner 4's mass to that cell's C3. The mission type is set with the chip, then the rocket
+ * (a type change picks again).
  */
 
 async function pickMarsFlybyFalconHeavy(page: Page): Promise<void> {
@@ -18,41 +19,45 @@ async function pickMarsFlybyFalconHeavy(page: Page): Promise<void> {
   await page.getByRole('radio', { name: /FLYBY/i }).click();
   const panel = page.getByRole('complementary', { name: /Mission summary/i });
   await openPlanSheet(page);
-  await expect(panel.locator('select')).toBeVisible({ timeout: 20_000 });
-  await panel.locator('select').selectOption('falcon-heavy');
+  await panel.locator('[data-rocket="falcon-heavy"] input').check({ timeout: 20_000 });
 }
 
 async function planToFly(page: Page): Promise<void> {
   await pickMarsFlybyFalconHeavy(page);
   const panel = page.getByRole('complementary', { name: /Mission summary/i });
-  const fly = panel.getByRole('button', { name: /FLY MISSION/i });
+  const fly = panel.getByRole('button', { name: /FLY IT ON FALCON HEAVY\s*$/i });
   await expect(fly).toBeEnabled({ timeout: 20_000 });
   await fly.click();
   await expect(page).toHaveURL(/\/fly\?/);
 }
 
 test.describe('/plan keeps and hands over the chosen rocket', () => {
-  test('the pick stays in /plan’s own URL (a reload keeps it) and rides the FLY MISSION link', async ({
+  test('the pick stays in /plan’s own URL (a reload keeps it) and rides the Fly link; a Lab rocket not in the check is named', async ({
     page,
   }) => {
-    // The Moon: any rocket has the Δv for it, so a reload cannot change viability.
     await page.goto('/plan?dest=moon&dep=312.39&tof=5.33&rocket=h3');
     await expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
     const panel = page.getByRole('complementary', { name: /Mission summary/i });
-    await expect(panel.locator('select')).toHaveValue('h3', { timeout: 20_000 });
     await openPlanSheet(page);
-    await panel.locator('select').selectOption('pslv-xl');
-    await expect(page).toHaveURL(/rocket=pslv-xl/);
+    await expect(panel.getByTestId('plan-rocket-check')).toContainText('H3 is not in the check', {
+      timeout: 20_000,
+    });
+    await panel.locator('[data-rocket="falcon-heavy"] input').check();
+    await expect(page).toHaveURL(/rocket=falcon-heavy(&|$)/);
     await page.reload();
     await expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
-    await expect(panel.locator('select')).toHaveValue('pslv-xl', { timeout: 20_000 });
-    const fly = panel.getByRole('button', { name: /FLY MISSION/i });
+    await openPlanSheet(page);
+    await expect(panel.locator('[data-rocket="falcon-heavy"] input')).toBeChecked({
+      timeout: 20_000,
+    });
+    const fly = panel.getByRole('button', { name: /FLY IT ON FALCON HEAVY\s*$/i });
     await expect(fly).toBeEnabled({ timeout: 20_000 });
     await fly.click();
-    await expect(page).toHaveURL(/\/fly\?dest=moon.*rocket=pslv-xl/);
-    await expect(page.locator('.opening-stat-val').filter({ hasText: 'PSLV-XL' })).toHaveCount(1, {
-      timeout: 30_000,
-    });
+    await expect(page).toHaveURL(/\/fly\?dest=moon.*rocket=falcon-heavy/);
+    await expect(page.locator('.opening-stat-val').filter({ hasText: 'Falcon Heavy' })).toHaveCount(
+      1,
+      { timeout: 30_000 },
+    );
   });
 
   test('the destination select has five groups and the 22 destinations', async ({ page }) => {
@@ -80,10 +85,10 @@ test.describe('/fly after /plan', () => {
   }) => {
     await planToFly(page);
 
-    // The opening card: vehicle and payload, no dashes.
+    // The opening card: vehicle and /plan's payload (a Mars flyby's default, Mariner 4), no dashes.
     const stats = page.locator('.opening-stat-val');
     await expect(stats.filter({ hasText: 'Falcon Heavy' })).toHaveCount(1, { timeout: 30_000 });
-    await expect(stats.filter({ hasText: 'Generic spacecraft · 6065 kg' })).toHaveCount(1);
+    await expect(stats.filter({ hasText: 'Generic spacecraft · 261 kg' })).toHaveCount(1);
     await expect(stats.filter({ hasText: /^—$/ })).toHaveCount(0);
 
     // START WITH LAUNCH is a working button for a plan flight.
@@ -127,6 +132,47 @@ test.describe('/fly after /plan', () => {
   test('?launch=1 starts the launch for the Moon plan flight too', async ({ page }) => {
     await page.goto('/fly?dest=moon&type=landing&dep=312&tof=5.33&rocket=sls-block-1&launch=1');
     await expect(page.locator('[data-testid="launch-scene"]')).toBeVisible({ timeout: 30_000 });
+  });
+
+  test('the Moon plan flight’s craft-led coast keeps the craft glyph small', async ({ page }) => {
+    // A plan flight has no craft model; under the coast shot's long lens the glyph, sized for the
+    // wide frame's lens, filled the view as a red disc: ~587,000 red pixels at 1440 × 900, paused
+    // mid-coast (MET 1.8 d), against ~120 (the glyph and the flight map's craft dot) once fixed.
+    await page.goto('/fly?dest=moon&type=orbit&dep=9000&tof=4');
+    const scrub = page.locator('input.scrub');
+    await expect(scrub).toBeAttached({ timeout: 30_000 });
+    // On touch the opening card holds the film; clear it, then pause where the bar offers it.
+    await dismissFlyOpening(page);
+    const pause = page.getByRole('button', { name: /pause/i }).first();
+    if (await pause.isVisible().catch(() => false)) await pause.click();
+    await scrub.evaluate((el: HTMLInputElement) => {
+      el.value = '0.45';
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(page.getByTestId('fly-render-state')).toHaveAttribute('data-met', /^[12]\./);
+    const redPixels = async () => {
+      const png = await page.screenshot();
+      return page.evaluate(async (b64) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${b64}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        const d = ctx.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4)
+          if (d[i] > 120 && d[i] - d[i + 1] > 60 && d[i] - d[i + 2] > 50) n++;
+        return n;
+      }, png.toString('base64'));
+    };
+    // The disc showed within a few frames of the shot; sample across several seconds.
+    for (let k = 0; k < 4; k++) {
+      await page.waitForTimeout(2_000);
+      expect(await redPixels()).toBeLessThan(5_000);
+    }
   });
 
   test('with no rocket there is no launch to offer (no dead button)', async ({ page }) => {

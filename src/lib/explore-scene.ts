@@ -13,6 +13,7 @@ import { heliocentric, orbitPath, type PlanetId } from '$lib/physics/ephemeris/p
 import { julianDay } from '$lib/physics/ephemeris/time';
 import { horizonsOrbitPath, horizonsOrbitPosition } from '$lib/explore/small-bodies';
 import { eclipticToScene } from '$lib/scale';
+import { MOON_SIDEREAL_PERIOD_DAYS } from '$lib/physics/util/constants';
 export { eclipticToScene };
 
 // ─── Public data types ──────────────────────────────────────────────────────
@@ -114,7 +115,7 @@ export const PLANETS: PlanetVisual[] = [
         texture: '2k_moon.jpg',
         sizeUnits: 0.9,
         orbitUnits: 24,
-        periodDays: 27.32,
+        periodDays: MOON_SIDEREAL_PERIOD_DAYS,
         inclDeg: 5.14,
       },
     ],

@@ -40,6 +40,21 @@ describe('waterfallScene', () => {
     expect(s.axisMax).toBeGreaterThanOrEqual(Math.max(s.available, s.needed, s.refTotal));
   });
 
+  it('a budget has a gain; costs alone are a sum of burns, never a shortfall', () => {
+    expect(
+      waterfallScene([
+        { labelKey: 'a', dv: 8, kind: 'gain' },
+        { labelKey: 'b', dv: 9, kind: 'cost' },
+      ]).budget,
+    ).toBe(true);
+    expect(
+      waterfallScene([
+        { labelKey: 'leave', dv: 6.4, kind: 'cost' },
+        { labelKey: 'moi', dv: 5.4, kind: 'cost' },
+      ]).budget,
+    ).toBe(false);
+  });
+
   it('a negative segment draws as nothing rather than a bar hanging below zero', () => {
     const s = waterfallScene([{ labelKey: 'x', dv: -2, kind: 'cost' }]);
     expect(s.bars[0]).toMatchObject({ from: 0, to: 0 });

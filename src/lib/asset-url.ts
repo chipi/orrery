@@ -63,6 +63,24 @@ export function resolveLocaleBundleOrigin(
   return mobile && locale !== defaultLocale ? STREAM_ORIGIN : localBase;
 }
 
+/** Data files the mobile build streams rather than ships (pruned by
+ *  scripts/mobile/prune-streamed-assets.mjs): /plan's loop-transfer grids (RFC-045), the Moon
+ *  chart's five non-default launch sites, and the Moon's decades outside 2000–2049 (RFC-046
+ *  decisions 5 and 10). */
+export const STREAMED_DATA =
+  /^(porkchop\/earth-to-[a-z]+-[12][lh]|porkchop\/earth-to-moon-[a-z]+|ephemeris\/moon-(19\d\d|20[5-9]\d))\.json$/;
+
+/** Origin for a `/data/<path>` file: the stream origin for a streamed data file under mobile at
+ *  device runtime, else the local base (build-time prerender stays local, as for the bundles). */
+export function resolveDataOrigin(
+  path: string,
+  mobile: boolean,
+  localBase: string,
+  ssr: boolean = false,
+): string {
+  return mobile && !ssr && STREAMED_DATA.test(path) ? STREAM_ORIGIN : localBase;
+}
+
 // ─── Public API (bound to the build) ─────────────────────────────────────
 
 /**
@@ -100,6 +118,11 @@ export function streamedUrl(url: string): string {
  * default locale stays on-device so the app is fully usable offline from
  * install; the other 13 locales are pruned and streamed under mobile.
  */
+/** Origin for a `/data/<path>` file (`resolveDataOrigin`, bound to the build). */
+export function dataOrigin(path: string): string {
+  return resolveDataOrigin(path, __MOBILE__, base, import.meta.env.SSR);
+}
+
 export function localeBundleOrigin(locale: string): string {
   // `import.meta.env.SSR` is a compile-time constant, so the on-device client
   // bundle keeps the streaming path (the ssr branch tree-shakes away there);

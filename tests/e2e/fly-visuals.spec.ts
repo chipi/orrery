@@ -12,7 +12,8 @@ const FLIGHTS = {
   mars: '/fly?type=landing&dep=9800&tof=210',
   jupiter: '/fly?dest=jupiter&type=flyby&dep=9900&tof=900',
   pluto: '/fly?dest=pluto&type=flyby&dep=9900&tof=4500',
-  moon: '/fly?dest=moon&type=landing&dep=9800&tof=4',
+  // An orbit, not a landing: a landing leaves the cruise for Chandrayaan-3's descent at arrival.
+  moon: '/fly?dest=moon&type=orbit&dep=9800&tof=4',
   europa: '/fly?dest=europa&type=landing&dep=9900&tof=1500',
 } as const;
 

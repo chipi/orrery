@@ -22,6 +22,13 @@ import {
 } from '../util/constants';
 import { geocentricMoon } from '../ephemeris/moon';
 import { geocentricSun } from '../ephemeris/planets';
+import { precessEclipticJ2000ToDate } from '../ephemeris/horizontal';
+import { meanObliquityRad } from '../ephemeris/time';
+import * as v3 from '../util/vec3';
+import { circularSpeed } from '../mechanics/orbits';
+
+// bound once: vitest's module transform makes each imported call a property read (vec3.ts)
+const { tcross: cross, tdot: dot, tlen: norm, tsub: sub, tunit: unit } = v3;
 
 export interface FreeReturnTargets {
   /** Circular parking-orbit radius (km). */
@@ -85,32 +92,16 @@ const GUESS_APOGEE_RATIO = 1.35;
 /** Weighs the entry-angle miss against the perilune miss in the solve (km per degree). */
 const KM_PER_DEG = 30;
 
-const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: V3, b: V3): V3 => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
-const norm = (a: V3): number => Math.hypot(a[0], a[1], a[2]);
-const unit = (a: V3): V3 => {
-  const n = norm(a);
-  return [a[0] / n, a[1] / n, a[2] / n];
-};
-
 function moonKm(jd: number): V3 {
   const { pos } = geocentricMoon(jd);
   return [pos.x * AU_TO_KM, pos.y * AU_TO_KM, pos.z * AU_TO_KM];
 }
 
-/** The Sun in the Moon model's axes (km): J2000 ecliptic turned by the precession in longitude
- *  (1.397° a century, IAU 1976 general precession) to the ecliptic of date. */
+/** The Sun in the Moon model's axes (km): the J2000 ecliptic precessed to the ecliptic of date
+ *  (the kernel's precession). */
 function sunKm(jd: number): V3 {
-  const s = geocentricSun(jd);
-  const a = (((jd - 2_451_545) / 36_525) * 1.397 * Math.PI) / 180;
-  const c = Math.cos(a);
-  const n = Math.sin(a);
-  return [(c * s.x - n * s.y) * AU_TO_KM, (n * s.x + c * s.y) * AU_TO_KM, s.z * AU_TO_KM];
+  const s = precessEclipticJ2000ToDate(geocentricSun(jd), jd);
+  return [s.x * AU_TO_KM, s.y * AU_TO_KM, s.z * AU_TO_KM];
 }
 
 /** A body on a grid from the injection date, with a cubic Hermite in between (km, s). */
@@ -160,14 +151,9 @@ interface Frame {
 const ARRIVAL_GUESS_D = 3;
 const INCLINED_AIM_D = [2.7, 3];
 
-/** The obliquity of date: IAU 1976, 23.4393° − 0.0130°·T (T in Julian centuries from J2000). */
-function obliquityRad(jd: number): number {
-  return ((23.4393 - (0.013 * (jd - 2_451_545)) / 36_525) * Math.PI) / 180;
-}
-
 /** The angle between a plane (normal `n`, ecliptic of date) and the equator of date (deg). */
 function toEquatorDeg(n: V3, jd: number): number {
-  const eps = obliquityRad(jd);
+  const eps = meanObliquityRad(jd);
   const z = n[1] * Math.sin(eps) + n[2] * Math.cos(eps);
   return (Math.acos(Math.min(1, Math.abs(z))) * 180) / Math.PI;
 }
@@ -178,7 +164,7 @@ function toEquatorDeg(n: V3, jd: number): number {
  * equator than the inclination reaches.
  */
 function inclinedFrame(d: V3, m0: V3, incDeg: number, jd: number, branch: 0 | 1): Frame | null {
-  const eps = obliquityRad(jd);
+  const eps = meanObliquityRad(jd);
   const ce = Math.cos(eps);
   const se = Math.sin(eps);
   const [dx, dy, dz] = [d[0], d[1] * ce - d[2] * se, d[1] * se + d[2] * ce];
@@ -361,6 +347,9 @@ export function solveFreeReturn(T: FreeReturnTargets): FreeReturnSolve {
   return first ?? { ...solveIn(T, moon, sun, moonPlane), ok: false };
 }
 
+/** Newton starts tried from the lead scan before a plane is given up on. */
+const START_LEADS = 4;
+
 /** Shoot for the targets with the parking orbit in plane `F`. */
 function solveIn(
   T: FreeReturnTargets,
@@ -373,19 +362,38 @@ function solveIn(
   const periT = R_MOON_KM + T.periluneAltKm;
   const ra = norm(m0) * GUESS_APOGEE_RATIO;
   let v = Math.sqrt((2 * MU_EARTH_KM3_S2 * ra) / (r0 * (r0 + ra)));
-  // the lead that brings the closest pass that still comes home
-  let lead = Math.PI / 2;
-  let best = Infinity;
+  const v0 = v;
+  // the leads that bring the closest passes that still come home, best first, 3° apart: Newton
+  // starts from each in turn, since one can sit where it stalls (2026-01-15 against the JPL
+  // Horizons Moon, RFC-046: the 1° scan's best pass was 150 km out)
+  const scan: { L: number; miss: number }[] = [];
   for (let deg = 100; deg <= 170; deg += 1) {
     const L = (deg * Math.PI) / 180;
-    const r = fly(T, moon, sun, F, v, L, false);
+    const r = fly(T, moon, sun, F, v0, L, false);
     if (!Number.isFinite(returnMiss(r, T))) continue;
-    const miss = Math.abs(r.periR - periT);
-    if (miss < best) {
-      best = miss;
-      lead = L;
-    }
+    scan.push({ L, miss: Math.abs(r.periR - periT) });
   }
+  scan.sort((p, q) => p.miss - q.miss);
+  const starts: { L: number; miss: number }[] = [];
+  for (const c of scan)
+    if (
+      starts.length < START_LEADS &&
+      starts.every((o) => Math.abs(o.L - c.L) >= (3 * Math.PI) / 180)
+    )
+      starts.push(c);
+  if (starts.length === 0) starts.push({ L: Math.PI / 2, miss: Infinity });
+  // the pass moves ~2,000 km a degree of lead: each start is refined to 0.05° before Newton
+  const refine = (c: { L: number; miss: number }): number => {
+    let best = c;
+    for (let k = -20; k <= 20; k += 1) {
+      const L = c.L + (k * 0.05 * Math.PI) / 180;
+      const r = fly(T, moon, sun, F, v0, L, false);
+      if (!Number.isFinite(returnMiss(r, T))) continue;
+      const miss = Math.abs(r.periR - periT);
+      if (miss < best.miss) best = { L, miss };
+    }
+    return best.L;
+  };
   // Newton on (v, lead): a central-difference Jacobian, the step capped and halved until the miss
   // shrinks (the return moves ~10 km per mm/s of injection speed)
   const f = (vv: number, ll: number): [number, number] => {
@@ -394,39 +402,54 @@ function solveIn(
   };
   const size = (a: number, b: number): number =>
     Number.isFinite(a) && Number.isFinite(b) ? Math.hypot(a, b) : Infinity;
-  let [e1m, e2m] = f(v, lead);
-  for (let it = 0; it < 40 && size(e1m, e2m) > 0.2; it += 1) {
-    const hv = 2e-6;
-    const hl = 2e-7;
-    const [a1, a2] = f(v + hv, lead);
-    const [c1, c2] = f(v - hv, lead);
-    const [b1, b2] = f(v, lead + hl);
-    const [d1, d2] = f(v, lead - hl);
-    const J00 = (a1 - c1) / (2 * hv);
-    const J01 = (b1 - d1) / (2 * hl);
-    const J10 = (a2 - c2) / (2 * hv);
-    const J11 = (b2 - d2) / (2 * hl);
-    const det = J00 * J11 - J01 * J10;
-    if (!Number.isFinite(det) || Math.abs(det) < 1e-12) break;
-    let dv = (J11 * e1m - J01 * e2m) / det;
-    let dl = (-J10 * e1m + J00 * e2m) / det;
-    // no more than 5 m/s or 0.5° a step
-    const s = Math.min(1, 0.005 / Math.abs(dv || 1e-12), 0.0087 / Math.abs(dl || 1e-12));
-    dv *= s;
-    dl *= s;
-    const was = size(e1m, e2m);
-    let k = 1;
-    let next = f(v - dv, lead - dl);
-    while (size(next[0], next[1]) >= was && k > 1 / 64) {
-      k /= 2;
-      next = f(v - dv * k, lead - dl * k);
+  const newton = (vStart: number, lStart: number) => {
+    let vv = vStart;
+    let ll = lStart;
+    let [e1, e2] = f(vv, ll);
+    for (let it = 0; it < 40 && size(e1, e2) > 0.2; it += 1) {
+      const hv = 2e-6;
+      const hl = 2e-7;
+      const [a1, a2] = f(vv + hv, ll);
+      const [c1, c2] = f(vv - hv, ll);
+      const [b1, b2] = f(vv, ll + hl);
+      const [d1, d2] = f(vv, ll - hl);
+      const J00 = (a1 - c1) / (2 * hv);
+      const J01 = (b1 - d1) / (2 * hl);
+      const J10 = (a2 - c2) / (2 * hv);
+      const J11 = (b2 - d2) / (2 * hl);
+      const det = J00 * J11 - J01 * J10;
+      if (!Number.isFinite(det) || Math.abs(det) < 1e-12) break;
+      let dv = (J11 * e1 - J01 * e2) / det;
+      let dl = (-J10 * e1 + J00 * e2) / det;
+      // no more than 5 m/s or 0.5° a step
+      const sc = Math.min(1, 0.005 / Math.abs(dv || 1e-12), 0.0087 / Math.abs(dl || 1e-12));
+      dv *= sc;
+      dl *= sc;
+      const was = size(e1, e2);
+      let k = 1;
+      let next = f(vv - dv, ll - dl);
+      while (size(next[0], next[1]) >= was && k > 1 / 64) {
+        k /= 2;
+        next = f(vv - dv * k, ll - dl * k);
+      }
+      // stalled: no step shrinks the miss from here
+      if (size(next[0], next[1]) >= was) break;
+      vv -= dv * k;
+      ll -= dl * k;
+      [e1, e2] = next;
     }
-    // stalled: no step shrinks the miss, so this plane has no free return to find
-    if (size(next[0], next[1]) >= was) break;
-    v -= dv * k;
-    lead -= dl * k;
-    [e1m, e2m] = next;
+    return { vv, ll, e1, e2 };
+  };
+  const converged = (n: { e1: number; e2: number }) => Math.abs(n.e1) <= 1 && Math.abs(n.e2) <= 0.3;
+  let pick = newton(v0, refine(starts[0]));
+  for (const c of starts.slice(1)) {
+    if (converged(pick)) break;
+    const n = newton(v0, refine(c));
+    if (converged(n) || size(n.e1, n.e2) < size(pick.e1, pick.e2)) pick = n;
   }
+  v = pick.vv;
+  const lead = pick.ll;
+  const [e1m, e2m] = [pick.e1, pick.e2];
   const run = fly(T, moon, sun, F, v, lead, true);
   const half = fly(T, moon, sun, F, v, lead, false, 2);
   const ok = Number.isFinite(run.gammaDeg) && Math.abs(e1m) <= 1 && Math.abs(e2m) <= 0.3;
@@ -452,7 +475,7 @@ function solveIn(
   return {
     ok,
     injectionKms: v,
-    injectionDvKms: v - Math.sqrt(MU_EARTH_KM3_S2 / r0),
+    injectionDvKms: v - circularSpeed(r0, MU_EARTH_KM3_S2),
     leadDeg: ((((lead * 180) / Math.PI) % 360) + 360) % 360,
     periluneAltKm: run.periR - R_MOON_KM,
     entryAngleDeg: run.gammaDeg,

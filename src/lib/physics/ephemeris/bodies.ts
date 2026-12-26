@@ -5,25 +5,15 @@
  *
  * Time is the app's simulation day: days from 2000-01-01 00:00 (JD 2451544.5).
  */
-import { heliocentric, orbitPath, type PlanetId, type Vec3 } from './planets';
+import { heliocentric, isAnalyticPlanet, orbitPath, type Vec3 } from './planets';
 import { horizonsOrbitPoints, horizonsPosition } from './horizons-orbits';
+import { SIM_DAY_0_JD } from '../util/constants';
 
-export const SIM_DAY_0_JD = 2451544.5;
-
-const PLANETS = new Set<string>([
-  'mercury',
-  'venus',
-  'earth',
-  'mars',
-  'jupiter',
-  'saturn',
-  'uranus',
-  'neptune',
-]);
+export { SIM_DAY_0_JD };
 
 export function bodyPosition(id: string, simDay: number): Vec3 {
   const jd = SIM_DAY_0_JD + simDay;
-  return PLANETS.has(id) ? heliocentric(id as PlanetId, jd) : horizonsPosition(id, jd);
+  return isAnalyticPlanet(id) ? heliocentric(id, jd) : horizonsPosition(id, jd);
 }
 
 /** Velocity (AU/day) by central difference over ±0.05 day. */
@@ -37,5 +27,5 @@ export function bodyVelocity(id: string, simDay: number): Vec3 {
 /** The body's orbit as it stands on `simDay`, `n` + 1 points. */
 export function bodyOrbit(id: string, simDay: number, n = 256): Vec3[] {
   const jd = SIM_DAY_0_JD + simDay;
-  return PLANETS.has(id) ? orbitPath(id as PlanetId, jd, n) : horizonsOrbitPoints(id, jd, n);
+  return isAnalyticPlanet(id) ? orbitPath(id, jd, n) : horizonsOrbitPoints(id, jd, n);
 }

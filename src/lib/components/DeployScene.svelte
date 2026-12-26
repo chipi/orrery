@@ -14,6 +14,7 @@
   import { onMount, onDestroy } from 'svelte';
   import * as THREE from 'three';
   import * as m from '$lib/paraglide/messages';
+  import '$lib/fly/scene-act.css';
   import { base } from '$app/paths';
   import { createAscentRenderer, type AscentRenderer } from '$lib/three/ascent-renderer';
   import { createAnimateLoop, type AnimateLoop } from '$lib/three/animate-loop';
@@ -440,7 +441,7 @@
 </script>
 
 <div
-  class="deploy"
+  class="deploy scene-act"
   class:hud-hidden={hudHidden}
   data-testid="deploy-scene"
   role="region"
@@ -476,151 +477,10 @@
 </div>
 
 <style>
-  .stage.unpainted {
-    opacity: 0;
-  }
-  .deploy {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    color: #eaf2ff;
-    font-family: var(--font-mono, 'Space Mono', monospace);
-    z-index: 200;
-  }
-  .stage {
-    position: absolute;
-    inset: 0;
-  }
-  .scrim {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(3, 6, 14, 0.62) 0px, transparent 150px),
-      linear-gradient(0deg, rgba(3, 6, 14, 0.62) 0px, transparent 130px);
-  }
-  .blackout {
-    position: absolute;
-    inset: 0;
-    background: #000;
-    pointer-events: none;
-  }
-  .deploy.hud-hidden .header,
-  .deploy.hud-hidden .timeline {
-    opacity: 0;
-  }
-  .header {
-    position: absolute;
-    top: 18px;
-    left: 22px;
-    transition: opacity 0.3s ease;
-  }
-  .mission {
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
-  .sub {
-    margin-top: 4px;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #9fc6ff;
-    text-transform: uppercase;
-  }
-  .live-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: #6fd6ff;
-  }
-  .clock {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    text-align: right;
-    transition: opacity 0.3s ease;
-  }
-  .met-label {
-    margin-right: 8px;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: #9fc6ff;
-  }
-  .met {
-    font-size: 22px;
-    letter-spacing: 2px;
-    font-variant-numeric: tabular-nums;
-  }
-  .compressed {
-    display: block;
-    margin-top: 4px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #f0d8bf;
-  }
-  .beat-label {
-    position: absolute;
-    left: 50%;
-    bottom: 54px;
-    transform: translateX(-50%);
-    max-width: 90vw;
-    text-align: center;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #f4f8ff;
-    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-  }
-  .timeline {
-    position: absolute;
-    left: 22px;
-    right: 22px;
-    bottom: 30px;
-    height: 10px;
-    transition: opacity 0.3s ease;
-  }
-  .track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 4px;
-    height: 2px;
-    background: rgba(159, 198, 255, 0.25);
-  }
-  .fill {
-    height: 100%;
-    background: #6fd6ff;
-  }
-  .tick {
-    position: absolute;
-    top: 1px;
-    width: 1px;
-    height: 8px;
-    background: rgba(159, 198, 255, 0.55);
-  }
-  .skip {
-    position: absolute;
-    right: 22px;
-    bottom: 52px;
-    font-family: inherit;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #f0d8bf;
-    background: rgba(10, 20, 34, 0.85);
-    border: 1px solid rgba(216, 168, 130, 0.5);
-    border-radius: 5px;
-    padding: 8px 14px;
-    cursor: pointer;
-  }
-  .skip:hover {
-    background: rgba(216, 168, 130, 0.25);
-    color: #fff;
-  }
+  /* The chrome is the scene acts' (fly/scene-act.css); on a phone the beat's label sits higher,
+     and the dark band reaches up behind it. */
   @media (max-width: 640px) {
-    /* the caption sits higher on a phone: the dark band reaches up behind it */
-    .scrim {
+    .deploy .scrim {
       background:
         linear-gradient(180deg, rgba(3, 6, 14, 0.62) 0px, transparent 150px),
         linear-gradient(
@@ -630,14 +490,8 @@
           transparent 240px
         );
     }
-    .met {
-      font-size: 17px;
-    }
-    .beat-label {
+    .deploy .beat-label {
       bottom: 120px;
-    }
-    .skip {
-      bottom: 84px;
     }
   }
 </style>

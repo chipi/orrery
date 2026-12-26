@@ -297,6 +297,21 @@ describe('traces (OTLP)', () => {
 });
 
 describe('errors (GlitchTip via @sentry/node)', () => {
+  it('sends nothing for plain requests: the health checks made 2,880 posts a day per server', async () => {
+    const gt = await sink();
+    const dsn = gt.url.replace('http://', 'http://publickey@') + '/31';
+    initObservability(base({ sentryDsn: dsn }), () => {});
+    const web = await app(() => '/health');
+    for (let i = 0; i < 5; i++) await web.get('/health');
+    await web.close();
+    await shutdownObservability();
+    // Neither sessions nor client reports of request spans the SDK dropped (no Sentry tracing here):
+    // one of each a minute was prod's 2 posts a minute per server.
+    expect(gt.hits.filter((h) => h.body.includes('{"type":"sessions"'))).toHaveLength(0);
+    expect(gt.hits.filter((h) => h.body.includes('{"type":"client_report"'))).toHaveLength(0);
+    await gt.close();
+  });
+
   it('sends an envelope with the service tag and no request headers or user', async () => {
     const gt = await sink();
     const dsn = gt.url.replace('http://', 'http://publickey@') + '/31';

@@ -12,6 +12,7 @@
 import { integrateDescent, type DescentProfile, type DescentSummary } from './descent-physics';
 import { expandDescentProfile } from './descent-profile-registry';
 import { holdsLiftUpThroughPulse, RANGE_CONTROL } from '../systems/entry-guidance';
+import { REFERENCE_CASES } from '../reference-cases';
 
 /** Entry interface: Apollo's 400,000 ft (NASA MSC Internal Note 70-FM-20, R3). */
 export const ENTRY_ALT_M = 400_000 * 0.3048;
@@ -28,6 +29,13 @@ export const ENTRY_SIM_MAX_STEPS = ENTRY_SIM_MAX_T_S / ENTRY_SIM_DT_S; // 28_000
 /** The kernel's range-control bisection count (`integrateGuidedDescent`), for the budget pin. */
 export const ENTRY_BISECTION_ITERS = RANGE_CONTROL.bisectionIters;
 
+/**
+ * The Apollo command module's ballistic coefficient (kg/m²) as /fly's Apollo 11 entry flies it:
+ * the entry mass from the mission report (5,486 kg) over the drag area the profile estimates
+ * (17.7 m²). The one capsule the Lab's entry cards fly (it was 400 in two of them).
+ */
+export const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
+
 // Only the ballistic coefficient reaches the entry; the mass is a placeholder the ratio fixes.
 const MASS_KG = 1000;
 
@@ -38,7 +46,32 @@ export interface CapsuleEntry {
   liftToDrag: number;
   /** m/(Cd·A), kg·m⁻². */
   ballisticCoeff: number;
+  /** Where (default Earth): a body with a sourced entry interface (CORRIDOR_BODIES). */
+  body?: CorridorBody;
 }
+
+/**
+ * The bodies a capsule entry can be flown into for its corridor (audit C8): each with a mission's
+ * entry interface (Earth, Apollo's 400,000 ft, R3; Venus, the Pioneer Venus probes' 200 km, R31;
+ * Jupiter, the Galileo probe's 450 km above the 1-bar level, R32), and the height below which the
+ * entry no longer skips (Earth's: the capsule's chute handoff; the others: where the atmosphere is
+ * dense enough to capture, 60 km above the reference level, the Lab card's floor).
+ */
+export type CorridorBody = 'earth' | 'venus' | 'jupiter';
+export const CORRIDOR_BODIES: Record<
+  CorridorBody,
+  { interfaceAltM: number; capturedBelowKm: number }
+> = {
+  earth: { interfaceAltM: ENTRY_ALT_M, capturedBelowKm: 10 },
+  venus: {
+    interfaceAltM: REFERENCE_CASES.pioneerVenus.values.entryInterfaceAlt.value * 1000,
+    capturedBelowKm: 60,
+  },
+  jupiter: {
+    interfaceAltM: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt.value * 1000,
+    capturedBelowKm: 60,
+  },
+};
 
 export interface EntrySample {
   altKm: number;
@@ -63,6 +96,33 @@ function profileOf(
   targetDownrangeKm?: number,
   entryGuidance?: 'apollo-cmc',
 ): DescentProfile {
+  const body = e.body ?? 'earth';
+  if (body !== 'earth') {
+    // the hypersonic entry alone, to the height below which it is captured
+    const b = CORRIDOR_BODIES[body];
+    return {
+      siteId: 'lab',
+      missionId: 'lab',
+      body,
+      landingSite: { lat: 0, lon: 0 },
+      entryState: {
+        altitudeM: b.interfaceAltM,
+        velocityMs: e.entryVelocityMs,
+        flightPathAngleDeg: e.entryAngleDeg,
+      },
+      entryMassKg: MASS_KG,
+      entryCdA: MASS_KG / e.ballisticCoeff,
+      liftToDragRatio: e.liftToDrag,
+      dynamicGamma: true,
+      phases: [
+        {
+          kind: 'ballistic_entry',
+          endTrigger: { type: 'altitude_m', value: b.capturedBelowKm * 1000 - 1 },
+        },
+      ],
+      source_tier: 'generic',
+    };
+  }
   return expandDescentProfile({
     missionId: 'lab',
     siteId: 'lab',
@@ -92,13 +152,15 @@ const RUN_OPTS = {
   stopAtEntryEnd: true,
 } as const;
 
-// The entry ends at chute deploy (the archetype's 8 km); a run still above this at its end never
-// came down: it skimmed off without dipping below the skip-detection height, a skip all the same.
-const CAPTURED_BELOW_KM = 10;
+// The entry ends at chute deploy (Earth: the archetype's 8 km) or at its body's capture height; a
+// run still above CORRIDOR_BODIES' height at its end never came down: it skimmed off without
+// dipping below it, a skip all the same.
 
-function toRun(s: DescentSummary, cosBank: number): EntryRun {
+function toRun(s: DescentSummary, cosBank: number, body: CorridorBody = 'earth'): EntryRun {
   const end = s.states[s.states.length - 1];
-  const skipped = s.events.some((ev) => ev.type === 'skip_out') || end.altKm > CAPTURED_BELOW_KM;
+  const skipped =
+    s.events.some((ev) => ev.type === 'skip_out') ||
+    end.altKm > CORRIDOR_BODIES[body].capturedBelowKm;
   let trajectory = s.states.map((st) => ({
     altKm: Math.max(0, st.altKm),
     speedKms: st.velocityMs / 1000,
@@ -124,6 +186,7 @@ export function flyEntry(e: CapsuleEntry, bankCos = 1, sampleDtS = 1): EntryRun 
   return toRun(
     integrateDescent(profileOf(e), { ...RUN_OPTS, sampleDtS, entryBankCos: bankCos }),
     bankCos,
+    e.body,
   );
 }
 
@@ -131,14 +194,38 @@ export function flyEntry(e: CapsuleEntry, bankCos = 1, sampleDtS = 1): EntryRun 
  * The survivable entry-angle corridor: from the shallowest angle that does not skip out, flown
  * lift-down (the capsule holds itself in), to the steepest whose peak g stays within the limit,
  * flown lift-up (it pulls out of the dive). A lift-free capsule has one attitude for both edges.
- * Both edges are bisected on the angle to 0.01° over 1°–15°; null when no angle survives.
+ * Both edges are bisected on the angle to 0.01° over 1°–89°; null when no angle survives.
  */
+type Corridor = { shallowDeg: number | null; steepDeg: number | null; widthDeg: number };
+// The corridor does not depend on the entry angle, so the Lab card re-renders on an angle drag
+// without flying ~30 entries again; a handful of entries covers one card's other inputs.
+const corridorCache = new Map<string, Corridor>();
+const CORRIDOR_CACHE_MAX = 16;
+
 export function entryCorridor(opts: {
   entryVelocityMs: number;
   liftToDrag: number;
   ballisticCoeff: number;
   gLimitG: number;
-}): { shallowDeg: number | null; steepDeg: number | null; widthDeg: number } {
+  body?: CorridorBody;
+}): Corridor {
+  const key = [
+    opts.entryVelocityMs,
+    opts.liftToDrag,
+    opts.ballisticCoeff,
+    opts.gLimitG,
+    opts.body ?? 'earth',
+  ].join('|');
+  const hit = corridorCache.get(key);
+  if (hit) return hit;
+  const c = flyCorridor(opts);
+  if (corridorCache.size >= CORRIDOR_CACHE_MAX)
+    corridorCache.delete(corridorCache.keys().next().value!);
+  corridorCache.set(key, c);
+  return c;
+}
+
+function flyCorridor(opts: Parameters<typeof entryCorridor>[0]): Corridor {
   const run = (a: number, u: number): EntryRun =>
     toRun(
       integrateDescent(profileOf({ ...opts, entryAngleDeg: a }), {
@@ -147,12 +234,16 @@ export function entryCorridor(opts: {
         entryBankCos: u,
       }),
       u,
+      opts.body,
     );
+  // 1°–89°: a steep probe entry (Venus at 65°) needs the whole range; 14 halvings keep the
+  // 0.01° the old 1°–15° range had
   const bisect = (ok: (a: number) => boolean, okHigh: boolean): number | null => {
     let lo = 1;
-    let hi = 15;
-    if (ok(lo) === ok(hi)) return ok(lo) ? (okHigh ? lo : hi) : null;
-    for (let i = 0; i < 11; i += 1) {
+    let hi = 89;
+    const okLo = ok(lo);
+    if (okLo === ok(hi)) return okLo ? (okHigh ? lo : hi) : null;
+    for (let i = 0; i < 14; i += 1) {
       const mid = (lo + hi) / 2;
       if (ok(mid) === okHigh) hi = mid;
       else lo = mid;

@@ -307,6 +307,11 @@ export function gazetteer() {
     // a mission of the Pioneer program, named only inside programs/pioneer.json (not a top-level
     // name the walk below reads); every locale's program page keeps it in Latin
     'Pioneer Venus',
+    // launcher configurations named only by the escape curves (src/lib/physics/ascent), which
+    // /plan and the Lab list in Latin like the fleet's own names
+    'Ariane 62',
+    'Ariane 64',
+    'Soyuz-ST',
   ]);
   const root = path.resolve(import.meta.dirname, '../../i18n-src/en-US');
   const skipDirs = new Set([

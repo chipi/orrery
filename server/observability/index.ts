@@ -189,6 +189,17 @@ export function initObservability(
       skipOpenTelemetrySetup: true,
       registerEsmLoaderHooks: false,
       sendDefaultPii: false,
+      // Nothing per request: with a release set, the default http integration counted every request
+      // (the 30 s Docker health checks above all) as a session and posted a `sessions` summary a
+      // minute, plus a `client_report` a minute of the request spans it made and dropped (no Sentry
+      // tracing here). 2 posts a minute, 2,880 a day per server, all dropped by GlitchTip.
+      integrations: [
+        Sentry.httpIntegration({
+          trackIncomingRequestsAsSessions: false,
+          disableIncomingRequestSpans: true,
+        }),
+      ],
+      sendClientReports: false,
       beforeSend(event) {
         // No headers, cookies, bodies or user identity ever leave the process.
         if (event.request) {

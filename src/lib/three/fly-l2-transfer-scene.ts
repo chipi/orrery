@@ -39,8 +39,8 @@ import {
   type OrbitSize,
 } from '$lib/orbital/l2-transfer';
 import { TEXTURE_2D } from './texture-canvas';
+import { R_EARTH_KM } from '$lib/physics/util/constants';
 
-const R_EARTH_KM = 6371;
 const R_MOON_KM = 1737;
 const FOV = 46;
 /** The camera's distance from the craft in the close shots (km; the model is enlarged to match). */

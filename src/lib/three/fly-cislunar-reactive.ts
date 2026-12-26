@@ -379,7 +379,10 @@ export function buildCislunarReactiveOverlays(
       if (!moon.geometry.boundingSphere) moon.geometry.computeBoundingSphere();
       const moonR = moon.geometry.boundingSphere?.radius ?? 1;
       const cap = moonR * moon.scale.x * 0.25;
-      craftModel.scale.setScalar(Math.min(cislunarSpacecraft.scale.x * 0.8, cap));
+      const glyphScale =
+        (cislunarSpacecraft.userData.modelScale as number | undefined) ??
+        cislunarSpacecraft.scale.x;
+      craftModel.scale.setScalar(Math.min(glyphScale * 0.8, cap));
       _craftDir.set(b.x - a.x, b.y - a.y, b.z - a.z);
       if (_craftDir.lengthSq() > 0)
         craftModel.quaternion.setFromUnitVectors(_craftUp, _craftDir.normalize());

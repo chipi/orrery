@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Orrery 0.9.12 Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a mission-control checklist — summary strip, then one block per group in plan order. */
+  :root {
+    --bg: #f5f6fa;
+    --panel: #ffffff;
+    --line: #dfe2ec;
+    --fg: #161a2b;
+    --muted: #5d6480;
+    --accent: #4b5fc7;
+    --done: #1f7a4d;
+    --done-bg: #e3f3ea;
+    --prog: #9a5b00;
+    --prog-bg: #fdf0db;
+    --next: #4b5fc7;
+    --next-bg: #e7eafb;
+    --wait: #7a3fa0;
+    --wait-bg: #f1e6f8;
+    --later: #5d6480;
+    --later-bg: #eceef4;
+    --display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+    --body: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #070914; --panel: #0e1224; --line: #222842; --fg: #e8eaf4; --muted: #9aa1c0; --accent: #889fe7;
+      --done: #6fd39f; --done-bg: #10291d; --prog: #f2b45a; --prog-bg: #2d2010; --next: #889fe7; --next-bg: #161d3d;
+      --wait: #d3a3f0; --wait-bg: #26163a; --later: #9aa1c0; --later-bg: #181c30; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #070914; --panel: #0e1224; --line: #222842; --fg: #e8eaf4; --muted: #9aa1c0; --accent: #889fe7;
+    --done: #6fd39f; --done-bg: #10291d; --prog: #f2b45a; --prog-bg: #2d2010; --next: #889fe7; --next-bg: #161d3d;
+    --wait: #d3a3f0; --wait-bg: #26163a; --later: #9aa1c0; --later-bg: #181c30; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; display: grid; gap: 28px; }
+  header { display: grid; gap: 6px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 64px); line-height: 0.95; letter-spacing: 0.02em; margin: 0; text-wrap: balance; }
+  .lede { margin: 0; max-width: 65ch; color: var(--muted); }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; }
+  .tile b { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tile span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .tile.done b { color: var(--done); } .tile.prog b { color: var(--prog); } .tile.next b { color: var(--next); } .tile.wait b { color: var(--wait); }
+  section { display: grid; gap: 10px; }
+  h2 { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: 0.04em; margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  h2 small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+  .note { margin: 0; color: var(--muted); font-size: 14px; max-width: 75ch; }
+  .rows { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .row { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: start; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .id { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); padding-top: 1px; }
+  .what { min-width: 0; display: grid; gap: 3px; }
+  .what strong { font-weight: 600; }
+  .what p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .what code { font-family: var(--mono); font-size: 12.5px; }
+  .pill { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.done { color: var(--done); background: var(--done-bg); }
+  .pill.prog { color: var(--prog); background: var(--prog-bg); }
+  .pill.next { color: var(--next); background: var(--next-bg); }
+  .pill.wait { color: var(--wait); background: var(--wait-bg); }
+  .pill.later { color: var(--later); background: var(--later-bg); }
+  .cut { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--prog); }
+  .cut::before, .cut::after { content: ""; flex: 1; border-top: 1px dashed var(--prog); }
+  footer { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr auto; }
+    .id { grid-column: 1 / -1; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Arc branch tech-debt/0.9.12 · local commits only, not pushed</div>
+    <h1>Orrery 0.9.12</h1>
+    <p class="lede">What is done, what is in progress and what is ahead, in the agreed order. Source of truth: <code>docs/wip/2026-11-21-0.9.12-plan.md</code>. Updated 2026-11-29.</p>
+  </header>
+
+  <div class="summary" aria-label="Totals">
+    <div class="tile done"><b>27</b><span>Done</span></div>
+    <div class="tile prog"><b>0</b><span>In progress</span></div>
+    <div class="tile next"><b>5</b><span>Ahead</span></div>
+    <div class="tile wait"><b>9</b><span>Waiting on you or a date</span></div>
+  </div>
+
+  <section>
+    <h2>Done <small>17 rows · checkpoint commits on the branch</small></h2>
+    <div class="rows">
+      <div class="row"><div class="id">B1</div><div class="what"><strong>Way-home and splashdown leftovers</strong><p>(a) Apollo 12's stable II and back, Apollo 14's fouled main; (b) Apollo 15's collapsing chute on camera; (g) the docking close-up holds both craft, the subsatellite shot from the sunlit side; (d) OSIRIS-REx: no error, 22:08 UTC is the confirmation on Earth; (f) rover-TV shots get the GCTA colour-TV look; (e) SIM bay booms at the boom engineers' lengths; (c) Earth entries fly the 1976 standard atmosphere, estimated inputs refitted per flight: Apollo maxima within 8% of flown (were 10–27% high), splashdowns 3–9% early; Apollo 8 flies its flown range, no skip (your call). (g) last: Apollo 15 and 17 dock with their own approach shots. <code>21b94def973</code> <code>8af7dbe1acd</code> <code>c797b2d81b3</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">B2</div><div class="what"><strong>Two prod GlitchTip issues</strong><p>ResizeObserver loop notice filtered, with a test. "Load failed" was a visitor leaving mid-fetch (nginx served it 200): no change. <code>1aaddd8a02b</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">B3</div><div class="what"><strong>Lowercase-locale and old-image 404s</strong><p>nginx 301 for /zh-cn → /zh-CN (and pt-BR, sr-Cyrl), with a validate-prod check; poster download names redirect to the poster. <code>1aaddd8a02b</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F1</div><div class="what"><strong>Scale picker top-left at every scale</strong><p>Solar System matches the other scales; HUD row starts right of it. UXD-021 amended. <code>8019f539e40</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F2</div><div class="what"><strong>Footer no longer floats over desktop pages</strong><p>Content pages end with the strip in the flow; the nine 3D scenes keep it floating; ISS/Tiangong TIMELINE clears it. UXS-013 amended. <code>4b1eaf260ed</code> <code>8ce3cccac20</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F3</div><div class="what"><strong>Deep-sky pick keeps the scene</strong><p>No full-frame photo; the selection behaves like a star (picker, INDEX, back). <code>a2e65385b33</code> <code>448517ff74f</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F4</div><div class="what"><strong>Fleet Missions tab count line</strong><p>Shown only when some rows are not links ("5 missions · 2 in the catalogue"). <code>4c7550cc6c3</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F5</div><div class="what"><strong>Starship Flight 5 has its ship</strong><p>The nose cone was hidden by a duplicate ship treated as a capsule. <code>9c2d97142d8</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F7</div><div class="what"><strong>Every landing keeps its craft in frame on desktop</strong><p>Audited all 85 descents at desktop and phone size. The camera now backs off until the lander sits above the play bar. Left: airbag landers' last seconds and Luna 9 on phone. <code>808dd346073</code> <code>bb9e711cfbf</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">Pass 2</div><div class="what"><strong>Descent pass 2: already shipped in 0.9.11</strong><p>Slice 1, booster landings and the redo list landed on the 0.9.11 branch; the docs were never updated. Re-checked on screen: SLIM, Curiosity fine; Gemini fixed (below).</p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">Gemini</div><div class="what"><strong>Gemini hangs under its riser, framed whole</strong><p>The two-point reposition swung the capsule off to one side and out of frame; it now tilts about its centre, with the bridle legs drawn. <code>1060cb8dcb6</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F6</div><div class="what"><strong>/fly dossier DESTINATION</strong><p>Showed the arrival date on every mission; now the destination name in 14 languages. <code>9a28ded1380</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W13</div><div class="what"><strong>Falcon Heavy demo and the Roadster</strong><p>Falcon Heavy's first flight, the Roadster with Starman, both side boosters home together. <code>05960d4afcb</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W10</div><div class="what"><strong>Shuttle deploys</strong><p>Hubble, Compton and Chandra leave the Shuttle's bay, on the arm and on the IUS. <code>025fb40dd8a</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W9</div><div class="what"><strong>Earth-orbit dockings, one crew per station</strong><p>Crew Dragon Demo-2 to the ISS (with the Soyuz, two Progress and HTV-9 there that day), Soyuz TM-31 to Zvezda's aft port, Shenzhou 12 to Tianhe, Soyuz T-15 round the lone Mir core, STS-71 Atlantis up the R-bar to Kristall with Soyuz TM-21 on Kvant-1. Apollo–Soyuz not done. <code>c31f35c9206</code> <code>b2d48250cd2</code> <code>6aa1f910e25</code> <code>49cf9a0319f</code> <code>a92ead82305</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">WV</div><div class="what"><strong>Real-user Web Vitals for the Hub (your ask via homelab)</strong><p>Umami measures page speed itself (one switch on its script): load time, response to taps and clicks, layout jumps, for every page view, kept apart from bounce and visit time so neither moves. No new package. Checked on the dev site: a page left after 4 s still records. Privacy page says so, 14 languages. The Hub reads it once 0.9.12 is deployed; tell homelab then. Found on the way: Umami 3 counts visit time from page views only (one-page visits show 0 s); your call: pages clicked through is the measure, time on one page is not. Most single-page visits are bots, for later. <code>0ba306f6a47</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W11</div><div class="what"><strong>Level-of-detail standard; Tiangong and Mir, one model each</strong><p>Standard signed off. Tiangong: one model for /tiangong, AR and the Shenzhou 12 docking, merged per module. Mir: one model by date for the new /mir page (Atlantis docked as the default scene), AR, T-15 and STS-71; science review applied, 14 locales reviewed. Budgets raised on your go: /mir 230, /tiangong 220. Skylab page not started. <code>6fe3846a378</code> <code>11590e9e3b6</code> <code>a92ead82305</code> <code>477f7757c77</code> <code>96be7e6290a</code></p></div><span class="pill done">Done</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Now <small>F12 closed; W14 and W12 done; release prep next</small></h2>
+    <div class="rows">
+      <div class="row"><div class="id">W3</div><div class="what"><strong>ISS: one model, by date</strong><p>Sourced from NASA and checked by a science review. Built in metres: truss 94 m (was 139 m), P6 on Z1 until 2007, 8 iROSAs on the right wings and dates, PMA-3's six moves, Bishop, BEAM on its real port, Starliner for its 2024 stay only, Pirs until Nauka. /iss, the blueprint, AR, the line-up and the Demo-2 and TM-31 dockings draw it; 237 draw calls (budget 450). The model loads with the 3D view; budgets on your go: /iss 210, lazy 80. Module panel figures corrected to NASA's (17 values); ISS and Tiangong UI text retranslated in 7 locales. Left: the one flaky e2e on /explore Ceres to watch. <code>914c8dcdc87</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F8</div><div class="what"><strong>Adaptive clock: faster when little changes</strong><p>Phase 1: launches 2–4 min → 30–48 s, lunar landings ~4.5 → ~1 min, Venus 23 → 1.5 min, the liftoff and the event beats unchanged; Earth entries capped at 35 s (your call). Phase 2: the scrubber bands laid out by watching time (with W6 call 4). Left: your look at it. <code>a197279bd30</code> <code>8af7dbe1acd</code> <code>7dd6812f356</code></p></div><span class="pill you">You</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ahead <small>in order · W8 and F12 in 0.9.12; A11Y, D9, W7 and W4 are 0.9.13 (cut-line of 2026-11-25)</small></h2>
+    <div class="rows">
+      <div class="row"><div class="id">W6</div><div class="what"><strong>/fly camera, cuts and flow review</strong><p>All seven calls in: craft-led cislunar coast, one phone-framing rule, seam fades, the bar laid out by watching time, dormant paths removed, launch HUD recedes on desktop, descent defects fixed. The Apollo return legs fly the real 2.5 days (conic in flown time). The iconic flyby review: all 13 calls done (asteroid and comet passes, flybys after arrival, the burn plume, the HUD jump, Sun-side looks, one rock look, craft-led cruise, label rules). /fly e2e: desktop 198 passed, mobile 61 passed. <code>7dd6812f356</code> <code>8e8686e4a0a</code> <code>3939bdabb43</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W8</div><div class="what"><strong>Cinematic match to your references</strong><p>Next. One reference at a time: a list of candidate shots (each of your batch-1 references mapped to the /fly moment it belongs to and what exists today) goes to you before anything is built, then side-by-side sheets for sign-off.</p></div><span class="pill next">Group 3</span></div>
+      <div class="row"><div class="id">W5</div><div class="what"><strong>Cruise craft review</strong><p>All four groups: cruise craft merged by material (16,183 → 2,823 meshes); Artemis on Orion, Apollo 10–17 CSM docked on the LM, landers stowed; Starship as the ship; Viking, Mars 2/3, Tianwen-1 on their orbiters; twelve new cruise stacks (MSL, MER, Pathfinder, Phoenix, InSight, Schiaparelli on the TGO, Chang'e 5/6, Chandrayaan-3, Luna 9), sizes sourced. Open: Chang'e 5/6 and Chandrayaan-3 geometry estimated (none published). Unreachable stand-ins removed (/fly back under budget, 344 KB); /colophon cruise thumbnails show what /fly draws. Gate: build within budget, /fly e2e desktop 198 and mobile 61 passed. <code>2fb5f80d7c9</code> <code>789687e5ab7</code> <code>53a2edeef8b</code> <code>10c2248531e</code> <code>0e9979a5439</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F10</div><div class="what"><strong>Private Moon landers, failures included</strong><p>Hakuto-R M1, ispace M2 Resilience, Peregrine, Blue Ghost M1, IM-2 Athena, plus an IM-1 descent: missions, fleet cards, models, Moon sites and stories, descents; /colophon lists the new lander models. Left: a phone framing check of the new descents. <code>242813e74b4</code> <code>2875fffe708</code> <code>dc5f05a3d04</code> <code>db6f186545e</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F11</div><div class="what"><strong>European launchers</strong><p>Ten cards in 14 languages, science-reviewed: Vega, Vega C, Miura 1, RFA One, Maia, Latitude, then SR75 and ICEYE with artist-impression heroes on your waiver. Spectrum has no free picture at all, so its hero is Orrery's own render of a new Spectrum model, credited to Orrery under MIT. Open for you: every card says "PHOTO:" over its picture, renders and impressions too; fleet pages ignore the hero crop the cards use. <code>cb2793076e2</code> <code>45254dd4bd7</code> <code>46a82bc05a2</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">F12</div><div class="what"><strong>/explore look pass, the Solar System first</strong><p>Built in five steps, each shown before and after on the <a href="https://claude.ai/artifact/ViWkX9WhfRArC4XXkrx9ir">F12 look-pass page</a>. 1: sharp at first sight (antialiasing, full resolution from the first frame, a pixel budget). 2: a smooth corona, ringlets on Saturn, quieter small-body orbits, a deeper sky. 3: no grid behind the outer scales; separate glows on Laniakea, the cosmic web and the Milky Way. Cinematic 1: a low camera, the ecliptic below centre, a slow idle drift (held while the pointer moves), a vignette, dark navy instead of black. Cinematic 2: eased camera moves, one light streak on the Sun, a rim on each planet's lit edge. Checked with you: zooming into Earth, Moon, Mars or Venus does not switch to the world page (UXD-028, your 13 November call); the "Go to" and "Back to Explore" chips work, all 8 round trips. Fixed on the way: the phone back chip had become a bare &lsaquo; arrow, now "Back to Explore" in words; on a landscape phone the top HUD row ran 16 px over an open side panel (already there before this work). Gates: /explore e2e desktop 210 passed; worlds-link and panel-overlap specs pass on phone, landscape and desktop; unit 1305 passed. Closed on your look, 29 November. <code>f15a158f596</code> <code>54c71d50e7b</code> <code>06658ce589c</code> <code>bbcf19c0b22</code> <code>911d3f8d617</code> <code>d992058cd05</code> <code>d68a5f0a5b9</code> <code>10d05132ab8</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W14</div><div class="what"><strong>Observatories on /fly: Roman, SPHEREx, JWST, Euclid, Gaia, Spektr-RG, Hitomi, XMM-Newton</strong><p>Both flights built. SPHEREx: Vandenberg to a 650 km polar orbit it stays in, PUNCH ring left on the stage. Roman: Falcon Heavy from LC-39A, side boosters back to LZ-2 and LZ-40, separation at T+31:30, then a new L2 transfer view: Earth-centred, Moon placed by date, 1.5 million km to scale, path and halo labelled schematic, insertion shown as planned for 8 December. 14 languages, 3 NASA photos, card, science-review fixes applied. Open: the scrubber's coast band is linear in days; side-booster cutoff modelled at 183 s, not ~144 s; black dashes on the Earth at separation (also on Psyche); card fixes are C7. Then JWST (Ariane 5, Kourou), Euclid (Falcon 9, booster on A Shortfall of Gravitas) and Gaia (Soyuz/Fregat, Kourou ELS) on the L2 view: halo or Lissajous loop at its published size, dated-only burns shown as ~T+N d, 14 languages, 9 photos, cards, science-review fixes applied. The L2 view is now drawn like the other /fly cruises (cruise star field, trajectory blue, diamonds at the corrections, thick lines, the craft's own model in every shot). Agreed with you to close W14 with Spektr-RG (L2), Hitomi, XMM-Newton and Planck + Herschel (L2, one launch). The rest of the observatory gap (IXPE, XRISM, WISE, CHEOPS, NuSTAR, Einstein Probe, SVOM; Kepler, Spitzer, TESS and L1 need new views) is kept for a later release, listed in the W14 plan. Spektr-RG done: Proton from Baikonur to L2, hero is a photo of its model. Hitomi done: H-IIA to a 575 km orbit, the coast counts down to its breakup on 26 March 2016 (JAXA's final estimate, about 01:37 UTC); science-review fixes applied. XMM-Newton done: Ariane 5 from Kourou, released at T+29 min, 40 days on its 7,000 x 114,000 km, 48 h orbit to the EPIC cameras' first views; the coast camera got high-orbit shots (whole ellipse from above, close shots with Earth behind the craft); hero is the full-size mock-up at ESOC (no free photo of the flight unit exists). Planck + Herschel moved to a later release with the rest of the observatory gap (your call). <code>5899c7b06d0</code> <code>739f33d9744</code> <code>7b92753d08e</code> <code>d2506ed2d54</code> <code>fc62c513272</code> <code>876a340466b</code> <code>e3f923f4d71</code> <code>11b4dd5e66e</code> <code>690bde4235c</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">W12</div><div class="what"><strong>Winged returns: Shuttle, Buran, X-37B</strong><p>Shuttle returns (STS-1, STS-31, STS-37, STS-71, STS-93) and the X-37B's seven (OTV-1 to OTV-7) land on their real runways. Each lands at its real time in the real light: the Sun at the runway at touchdown, so STS-93 and OTV-1, -5, -6, -7 land at night, OTV-2 at dawn. On final you see the runway from the cockpit (the X-37B's nose camera), with the craft from beside it in a corner view; cameras at the runway take the flare, touchdown and rollout on long lenses. Runways drawn like the real ones: FAA markings, numbers, overruns with chevrons, edge and approach lights (ALSF-2 with its running flashers), the SLF's canals, forest and lagoons, Edwards' lakebed and mountains, Vandenberg's hills and the Pacific. The X-37B model rebuilt from the landing photos (the old one was half the body's height). X-37B approach not published: no airspeed on its HUD, times "~". Science review applied (STS-71's time was the wheel stop; true headings added). Buran 1K1 flies whole: an Energia launch from buran.ru's cyclogram (Block A off at 144.6 s, MECO at 466.55 s, then its own ODU burn of 66.7 m/s to orbit), two revolutions, and a landing on Yubileyniy runway 24 (sourced; 06 was the estimate) under the real 550 m overcast, with its right-hand turn onto final, the runway's own marks and three drag chutes on the rollout. Mission page in 14 locales with the 1988 souvenir sheet and the flown orbiter's tail. Close-out (operator 2026-11-29): Shuttle drag chutes drawn for STS-71 and Chandra at the mission reports' deploy and jettison times (40 ft, white with a red band, from the STS-71 photo); Buran's chutes measured from the 1K1 landing film (three pale cruciform canopies about 4 m across, drifting downwind; the BTS-02 analogue's were red); Yubileyniy's touchdown strips measured on satellite imagery (748-770 m, 22 x 3 m, matching buran.ru); the overcast's colours sampled from a landing-day photo. Still estimated: the diamond's size, the centre-line dashes, fog; chute values +-25 %. Baikonur Site 110 launch-site card: both pads, 14 locales, three pictures (both pads in 2017, one pad in 2023, the site under construction from a KH-7 satellite in 1966), satellite tiles on /earth; the four N1 launches and Buran's now point at it, with their rockets (Polyus 1987 now shows Energia too). Science review: the 3 July 1969 N1 fell back at about 23 s, not 12 s (fixed). Open for you: a Polyus page (Energia's other flight, Site 250), offered, no answer yet. Gates: build, coverage, validate-data, /fly winged and /earth pad e2e on desktop and phone (120 passed). Not pushed. <code>3df65883817</code> <code>c5f7d6a3a16</code> <code>5a9e03d49d7</code> <code>36117d5e3b0</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">A11Y</div><div class="what"><strong>The a11y backlog</strong><p>Check each item in code first, then fix.</p></div><span class="pill later">0.9.13</span></div>
+      <div class="row"><div class="id">D9</div><div class="what"><strong>Impeccable review of the whole site</strong></div><span class="pill later">0.9.13</span></div>
+      <div class="row"><div class="id">W7</div><div class="what"><strong>Flight lengths for 18 Earth-orbit missions</strong></div><span class="pill later">0.9.13</span></div>
+      <div class="row"><div class="id">W4</div><div class="what"><strong>Assess NASA's Eyes on the Solar System</strong></div><span class="pill later">0.9.13</span></div>
+    </div>
+  </section>
+
+  <div class="cut">0.9.12 cut-line · everything above ships in 0.9.12</div>
+
+  <section>
+    <h2>Waiting <small>on you, or on a date</small></h2>
+    <div class="rows">
+      <div class="row"><div class="id">F9</div><div class="what"><strong>Cinematic references</strong><p>Your film stills and mission photos are logged in the references doc; more batches when you send them.</p></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">L7</div><div class="what"><strong>GlitchTip test-build noise, final week check</strong><p>Checked 28 November: only two issues in the window (4U, 4V), both from real visitors, no test-build noise.</p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">C4</div><div class="what"><strong>Museum rows</strong><p>Your answers to the five open questions.</p></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">R2</div><div class="what"><strong>Streamed 3D tiles</strong><p>Your decision on #652 (a new dependency).</p></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">C7</div><div class="what"><strong>Card fixes</strong><p>The URL wraps at its slashes, mixed-case names keep their case, renders are credited as IMAGE not PHOTO (14 languages), and mission and fleet pages use the reviewed hero crop. All cards re-rendered. Open: the SPHEREx page title still shows SPHEREX. <code>ca74a09f21e</code></p></div><span class="pill done">Done</span></div>
+      <div class="row"><div class="id">C6</div><div class="what"><strong>Observability outage drill</strong><p>A go for which telemetry path to take down.</p></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">L60</div><div class="what"><strong>iOS App Store round</strong></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">A2</div><div class="what"><strong>Search Console and Baidu</strong></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">A4</div><div class="what"><strong>Deploy rollback by release tag</strong></div><span class="pill wait">You</span></div>
+      <div class="row"><div class="id">IndexNow</div><div class="what"><strong>Per-release submission</strong><p>After the 0.9.12 deploy, on your go.</p></div><span class="pill wait">You</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Release <small>last, after every fix has landed</small></h2>
+    <p class="note">Full e2e on desktop, mobile and landscape projects (including the specs touched by B3 and F1–F4, not run yet: explore-hud, explore-phone-stack, explore-level-card, footer-dock, landing, landing-first-screen, credits, fleet-missions-view, and any spec that waits on a launch or descent length, which F8 changed), preflight with coverage, then the PR, merge, deploy, verify on prod, tag and Release, IndexNow. Merge, deploy, tag and IndexNow each need your go.</p>
+  </section>
+
+  <footer>Updated 2026-11-29 evening (F12 closed on your look; W12 closed; Web Vitals done; W8 and F8 wait on you) · local commits only, not pushed · republished as rows close</footer>
+</div>
+
+</body></html>

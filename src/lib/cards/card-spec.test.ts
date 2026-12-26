@@ -301,7 +301,7 @@ describe('cardForPlanet', () => {
 
   it('formats physical stats from PLANET_STATS + orbital elements', () => {
     expect(spec.stats.find((s) => s.label === 'DIAMETER')?.value).toBe('6,779 KM');
-    expect(spec.stats.find((s) => s.label === 'GRAVITY')?.value).toBe('0.38 G');
+    expect(spec.stats.find((s) => s.label === 'GRAVITY')?.value).toBe('0.379 G'); // μ/R_eq² (audit C7)
     expect(spec.stats.find((s) => s.label === 'DAY')?.value).toBe('24.6 H');
     expect(spec.stats.find((s) => s.label === 'YEAR')?.value).toBe('687 D');
   });

@@ -11,10 +11,12 @@
  * draw Y as up; an orbit size's in-ecliptic semi-axis (`y`) therefore lies on Z.
  */
 
+import { MOON_ORBIT_RADIUS_KM } from '$lib/physics/util/constants';
+
 export type Vec3 = [number, number, number];
 
 /** Mean Earth–Moon distance, km. */
-export const MOON_ORBIT_KM = 384_400;
+export const MOON_ORBIT_KM = MOON_ORBIT_RADIUS_KM;
 
 /** Halo semi-axes, km: schematic, chosen larger than the Moon's orbit as NASA describes. */
 export const HALO_SCHEMATIC_KM = { y: 700_000, z: 400_000 } as const;

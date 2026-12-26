@@ -1,7 +1,8 @@
 import type { FormulaResult, Quantity } from '../spec';
+import { EARTH_SIDEREAL_DAY_S } from '../util/constants';
 
 /** Sidereal day (one rotation vs the stars), minutes — the ground-track drift clock for G9. */
-export const SIDEREAL_DAY_MIN = 1436.068;
+export const SIDEREAL_DAY_MIN = EARTH_SIDEREAL_DAY_S / 60;
 
 // Primaries a learner can orbit — resolved through the ONE launch-location model
 // (radius + µ + rotation from PLANET_STATS), so the orbital formulas run on any

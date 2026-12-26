@@ -1,3 +1,5 @@
+import { MOON_SITES } from './transfer/moon-launch-sites';
+import { PORKCHOP_REFERENCES } from './porkchop-references';
 import { describe, expect, it } from 'vitest';
 import {
   APOLLO11_ASCENT,
@@ -26,6 +28,8 @@ describe('reference cases', () => {
       ...all().map(([, , v]) => v.source),
       ...APOLLO11_ASCENT.map((p) => p.source),
       EQUATORIAL_RADIUS_SOURCE,
+      ...PORKCHOP_REFERENCES.flatMap((r) => [r.source, ...(r.dateSource ? [r.dateSource] : [])]),
+      ...Object.values(MOON_SITES).map((site) => site.source),
     ]);
     for (const id of Object.keys(REF_SOURCES)) expect(used.has(id as never), id).toBe(true);
   });

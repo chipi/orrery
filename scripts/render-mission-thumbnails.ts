@@ -45,16 +45,14 @@ import {
   transferControlPoints,
   type Vec3,
 } from '../src/lib/orbital/l2-transfer';
-import {
-  A_MOON_KM,
-  R_EARTH_KM,
-  R_MOON_KM,
-  moonEciPos,
-} from '../src/lib/orbital/cislunar/cislunar-geometry';
+import { A_MOON_KM, R_MOON_KM, moonEciPos } from '../src/lib/orbital/cislunar/cislunar-geometry';
+import { R_EARTH_EQ_KM } from '../src/lib/physics/util/constants';
 import { LUNAR_LOCAL_PHASE_TYPES } from '../src/lib/three/fly-cislunar-overlays';
 import { loadHorizonsOrbitsFromDisk } from '../src/lib/physics/ephemeris/horizons-orbits-disk';
+import { loadMoonFromDisk } from '../src/lib/physics/ephemeris/moon-horizons-disk';
 
 loadHorizonsOrbitsFromDisk();
+loadMoonFromDisk();
 
 export const THUMB_W = 736;
 export const THUMB_H = 414;
@@ -342,7 +340,7 @@ function cislunarScene(m: MissionRec): Scene {
   }
   scene.rings.push({ pts: ring, body: 'moon' });
   scene.fit.push(...ring);
-  scene.discs.push({ p: { x: 0, y: 0 }, r: R_EARTH_KM * k * 3.5, color: BODY.earth });
+  scene.discs.push({ p: { x: 0, y: 0 }, r: R_EARTH_EQ_KM * k * 3.5, color: BODY.earth });
   scene.fit.push({ x: 0, y: 0 });
   if (moonAt) {
     scene.discs.push({ p: moonAt, r: R_MOON_KM * k * 7, color: BODY.moon });

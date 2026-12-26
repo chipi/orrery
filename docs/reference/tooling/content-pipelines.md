@@ -228,10 +228,17 @@ precision, builds stable ids.
 ### `npm run precompute-porkchops`
 
 **Command** — `npm run precompute-porkchops` (`scripts/precompute-porkchops.ts`)
-**What** — ADR-016/026/028. Pre-computes Lambert porkchop grids for 9 destinations (Mercury → Pluto,
-Ceres) → `static/data/porkchop/earth-to-<id>.json`, so `/plan` first paint never spawns a worker.
+**What** — ADR-016/026/028/108. Pre-computes the porkchop grids for 22 destinations: 12 heliocentric
+bodies (Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Ceres, Vesta, Psyche, Bennu),
+Earth→Moon and 9 moon trips (Phobos, Deimos, Io, Europa, Ganymede, Callisto, Titan, Enceladus,
+Triton) → `static/data/porkchop/earth-to-<id>.json` (Earth→Moon also from five more launch sites,
+`earth-to-moon-<site>.json`, ADR-111), 112 × 100 cells over 1,460 departure days from
+2026-01-01. `/plan` downloads them and computes no grid in the browser. Cells are the unclamped Δv
+from the kernel's `lambert` (Izzo, 3D), `null` where no transfer exists; each file carries `model`
+(`'3d'`) and `solver: 'izzo'`, and
+validates against `static/data/schemas/porkchop.schema.json`.
 **When** — **Build prereq** (auto-chained into `npm run build`).
-**Gotchas** — Idempotent — the Lambert solver is deterministic and output is rounded before
+**Gotchas** — Idempotent — the kernel's Lambert solver is deterministic and output is rounded before
 serialising, so re-runs produce identical bytes. Grids are committed for offline capability.
 **State** — healthy.
 
@@ -340,7 +347,7 @@ in that frame. Ends `audit-cislunar: N mission(s) flagged`.
 <mission.json>`, which now times the phases from the flight's events) or editing Moon events.
 **State** — healthy (2026-11-03: 0 flagged, was 22).
 
-## /fly flight paths — generate (`scripts/generate-fly-trajectory.ts`, `scripts/lib/conic-leg.ts`)
+## /fly flight paths — generate (`scripts/generate-fly-trajectory.ts`)
 
 **Command** — `npx tsx scripts/generate-fly-trajectory.ts <id>…` → `static/data/fly-trajectories/<id>.json`,
 then add the id to `FLY_TRAJECTORY_IDS` (`src/lib/data/interstellar.ts`; `fly-trajectories.test.ts`
@@ -350,8 +357,8 @@ waypoint at launch, at each flyby / arrival of a body `/fly` knows (`labelToPlan
 between them:
 - with the body, after an orbit insertion or arrival at the same body (NEAR at Eros, Dawn at Ceres);
 - on the coasting conic between the two encounters in the flown time when it is under one
-  revolution — Lambert's problem by p-iteration, ellipse or escape hyperbola, checked by
-  propagation (`conic-leg.ts`, `conic-leg.test.ts`);
+  revolution — the kernel's `lambert` (Izzo, ADR-108), checked by its `propagateConic`
+  (`scripts/lib/conic-leg.ts` is gone);
 - else (resonant multi-revolution legs, ion-propulsion cruises) the coasting estimate.
 
 A leg gets a point per ~15 days and at least one per 8° of arc (Mercury-resonant loops were

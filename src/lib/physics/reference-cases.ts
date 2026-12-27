@@ -656,7 +656,7 @@ export const ascentPointSi = (
  */
 export const EQUATORIAL_RADIUS_SOURCE = 'R16' satisfies RefSourceId;
 // The kernel's tables (audit, 2026-12-25: this was a second copy of the same R16 numbers); Earth is
-// the kernel's 6,378.137 km (R16 prints 6,378.1366, 0.4 m apart).
+// the kernel's 6,378.1366 km, R16's own value (it was WGS-84's 6,378.137 until 0.9.16).
 export const EQUATORIAL_RADIUS_KM: Readonly<Record<string, number>> = {
   ...PLANET_EQUATORIAL_RADIUS_KM,
   earth: R_EARTH_EQ_KM,

@@ -35,9 +35,10 @@ export const MU_MOON_KM3_S2 = 4902.800066;
 export const R_EARTH_M = 6_371_000; // IUGG mean (volumetric) radius
 /** Earth mean radius (km) = R_EARTH_M / 1000. */
 export const R_EARTH_KM = 6371;
-/** Earth's equatorial radius (km, WGS-84): where the bulge matters (rotation speed, parallax,
- *  geostationary height, parking orbits). */
-export const R_EARTH_EQ_KM = 6378.137;
+/** Earth's equatorial radius (km): where the bulge matters (rotation speed, parallax,
+ *  geostationary height, parking orbits). The value the app cites (R16, JPL SSD, from the IAU/IAG
+ *  Working Group report, Archinal et al. 2018); WGS-84's 6,378.137 km is 0.4 m larger. */
+export const R_EARTH_EQ_KM = 6378.1366;
 /** Earth's sidereal day (s): one turn against the stars. */
 export const EARTH_SIDEREAL_DAY_S = 86_164.0905;
 /** Standard gravity g₀ (m/s²) — the reference for Isp and Earth-relative weights. */

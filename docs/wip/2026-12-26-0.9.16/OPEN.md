@@ -106,3 +106,14 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   would settle whether the excess is real.
   Searched 2026-12-27: the VV25 launch kit gives event times only (P120C +2:22, Zefiro 40 +4:32,
   fairing +5:04, Zefiro 9 +7:08), no altitudes, speeds or first AVUM+ cutoff; VV12's likewise.
+- **Launch-site ranges and flown lunar Δv (RFC-046), searched again 2026-12-27.** Report:
+  [launch-site-sources-2026-12-27.md](launch-site-sources-2026-12-27.md). No primary allowed-azimuth
+  range for Sriharikota, Tanegashima or Vostochny: agency kits give single-mission azimuths only
+  (ISRO 104–140°, JAXA H3 90–90.8°); the PSLV Issue 4 manual (Scribd), an H3 manual and JAXA's 2010
+  release were not found online; the LVM3-M3 "138°" lead stays unverified. Wenchang: 90–175°,
+  quoted from Xichang centre's deputy director in a 2016 China Youth Daily report reprinted on
+  cast.cn, so second-hand, and the page could not be opened here (TLS); against the model's due
+  east to polar it would cap the inclination at about 85° instead of 90°, so the model is unchanged.
+  Flown TLI Δv: none primary for Artemis I (NASA gives 22,600 mph at TLI cutoff, a speed; ESA's
+  blog the planned 2,802 m/s), Chang'e 5 or the Luna missions. Unread lead: Lavochkin's Luna 16
+  page (laspace.ru).

@@ -137,3 +137,25 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   "fixed bank" is the range-targeting constant-bank solve and reaches its (mostly estimated)
   target; the peaks run high from the estimated targets and entry states, not from a missing
   controller.
+
+## Status after items 2–13 (2026-12-27)
+
+Done: item 2 (Mars and Titan in the entry corridor), 3 (true moon phases, capped), 4 and 5 (Earth
+radius, scripts audit), 9 (Apollo 14 explained by its PAD), 10 and 11. Item 8 grew into Earth's
+rotation in the descent integrator (ADR-088 amendment) and the predictor-corrector (RFC-047).
+
+Open from that work:
+- **Chang'e 5's first pulse** reads 5.86 g against 4.98 flown (+18 %, band opened): after its
+  initial roll the predictor flies one bank, and Chang'e's own law is unpublished. Its L/D 0.35 is
+  above the published trim 0.2–0.25.
+- **Shenzhou's 4 g** (CAST) is unreachable at L/D 0.2 (5.25 g at any angle): the drag/L/D model,
+  not the guidance.
+- **Artemis I and II** stay on the CMC stand-in until the predictor is validated for Orion.
+- **Six Earth profiles fly without rotation** (no inclination found): Artemis II, Hayabusa 2, Luna
+  16 and 24, Freedom 7, Liberty Bell 7.
+- **The low-orbit capsules' peaks** still run above flown (Gemini VII 5.36 vs 4.5 g with sourced
+  state and target; Soyuz and Dragon on estimated targets).
+- **Lunar first pulses** read 4–18 % below flown (drag model; Apollo 14 the outlier, explained by
+  its PAD).
+- **Gate runs not done:** production build (route budgets: /lab, /fly, /explore grew), full e2e on
+  the three projects.

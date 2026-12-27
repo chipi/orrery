@@ -125,3 +125,15 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   NASA's range-targeting law (primary); peak g is a result. Dragon: nothing primary. Owner's
   choice: research each Gemini flight's planned landing point before building (running), then
   build for Shenzhou and Gemini; Soyuz and Dragon keep the fixed bank.
+- **Gemini targets found; Earth entries mix two speed frames (found 2026-12-27).** Report:
+  [gemini-targets-2026-12-27.md](gemini-targets-2026-12-27.md): planned and actual landing points
+  for IV, V, VI-A, VII, VIII, X, XII; 400,000 ft states for VI-A, VII, VIII, X; flown peaks IV 7.7,
+  V 6.4–7.1, VII 4.5, VIII 5.34–5.41, X 5.5–6.1, XII 6.2–6.4 g. Their tabulated speeds are
+  Earth-relative (Gemini VIII 7.441 km/s; a post-retro entry at 400,000 ft moves about 7.85 km/s
+  inertially, less Earth's 0.41 km/s eastward at 28.8°), not inertial as the report labels them.
+  The descent integrator has no Earth rotation, one speed for drag and for the orbital terms, and
+  the Earth profiles mix frames: Gemini VI-A and VII carry 7.43 km/s (relative), the other LEO
+  capsules 7.82 km/s and Apollo its inertial entry speeds. Measured 2026-12-27: every LEO capsule's
+  "fixed bank" is the range-targeting constant-bank solve and reaches its (mostly estimated)
+  target; the peaks run high from the estimated targets and entry states, not from a missing
+  controller.

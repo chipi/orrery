@@ -171,7 +171,19 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
       raw.body === 'earth' &&
       raw.archetype !== 'EARTH_STARSHIP_RETURN' &&
       (raw.liftToDragRatio ?? 0) > 0 &&
-      raw.entryState.velocityMs < 9000
+      raw.entryState.velocityMs < 9000 &&
+      // a rolling entry flies no vertical lift: checked against its flown peak below
+      !raw.entryRolling
+    );
+  });
+
+  it('Gemini IV, a rolling entry after its computer failed, reads near its flown 7.7 g (±15 %)', () => {
+    const { s } = flight('gemini4');
+    expectInRange(
+      s.peakDecel.g,
+      7.7 * 0.85,
+      7.7 * 1.15,
+      'gemini4 rolling-entry peak (7.7 g flown)',
     );
   });
 
@@ -388,8 +400,18 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
     'skylab-4',
   ]);
   // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835;
-  // Apollo 10: 1,295; Apollo 13: 1,250 n mi).
-  const SOURCED_RANGE = new Set(['apollo7', 'apollo8', 'apollo9', 'apollo10', 'apollo13']);
+  // Apollo 10: 1,295; Apollo 13: 1,250 n mi); Gemini VI-A, VII and VIII's range to target at
+  // 400,000 ft from their mission reports (0.9.16).
+  const SOURCED_RANGE = new Set([
+    'apollo7',
+    'apollo8',
+    'apollo9',
+    'apollo10',
+    'apollo13',
+    'gemini6a',
+    'gemini7',
+    'gemini8',
+  ]);
   const profiles = [...DESCENT_MISSION_IDS].filter((id) => {
     if (!existsSync(profilePath(id))) return false;
     const raw = loadRaw(id);

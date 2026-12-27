@@ -896,14 +896,18 @@ export function integrateDescent(
             const xToGoM = (profile.targetDownrangeKm ?? 0) * 1000 - downrange;
             // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
             const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
+            // With Earth's rotation the CMC works inertially, as the real one did: inertial speed,
+            // and the range to where the Earth-fixed target will be when it lands, the target
+            // carried along the track at the air's speed over the remaining flight (range over
+            // ground speed).
+            const tToGoS = Math.max(0, xToGoM) / Math.max(v * cosG, 300);
+            const xToGoInertialM = xToGoM + airAlong(0) * tToGoS;
             const cmd = cmc.step({
-              // Air-relative speed: the target and the downrange it steers on are Earth-fixed, so
-              // the loop stays consistent in the rotating frame.
-              vFps: v * ftS,
+              vFps: inertialSpeed(v, gammaRad, h) * ftS,
               rdotFps: -v * sinG * ftS,
               // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
               dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
-              rangeToGoNmi: (xToGoM / bodyRadiusM) * CMC_UNITS.NMI_PER_RAD,
+              rangeToGoNmi: (xToGoInertialM / bodyRadiusM) * CMC_UNITS.NMI_PER_RAD,
               latAngRad: -rightM / bodyRadiusM,
             });
             cmcRollDeg = cmd.rollDeg;

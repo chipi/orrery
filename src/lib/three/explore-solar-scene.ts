@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { JD_UNIX_EPOCH } from '$lib/physics/util/constants';
+import { moonOrbitSense, moonOrbitalLongitude } from '$lib/physics/ephemeris/moon-phases';
+import { MOON_JUMP_DAYS, followMoonPhase, moonMaxStep } from '$lib/three/moon-phase-follow';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
@@ -96,7 +99,6 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
     PLANET_LOD_OUT_RATIO,
     sampleOrbitPoints,
     SMALL_BODIES,
-    DAYS_PER_YEAR,
   } = deps;
   // Belt geometry helper — fills a Float32 position buffer with `count`
   // particles uniformly distributed across an annulus between `inner`
@@ -212,9 +214,10 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
      *  in the per-frame loop so the rings only reveal alongside the
      *  spin axis + atmospheric halo. */
     orbitLine: THREE.LineLoop;
-    /** Per-frame angular phase (radians) — incremented from simT
-     *  scaled by 1 / periodDays. */
-    angle: number;
+    /** On-screen orbital angle (radians): heads for the moon's true orbital longitude on the sim
+     *  date at no more than the calm cap (moon-phase-follow.ts); null until first placed. */
+    angle: number | null;
+    lastJd: number | null;
     /** Cached inclination radians so the per-frame loop avoids the
      *  per-call deg→rad multiply. */
     inclRad: number;
@@ -520,11 +523,9 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
         def: s,
         mesh: satMesh,
         orbitLine,
-        // Initial angle deterministically spread by id-hash so
-        // multiple moons around a single parent don't pile up at
-        // phase 0 when the page first loads.
-        angle:
-          ([...s.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % 360) * (Math.PI / 180),
+        // Placed on its true orbital longitude at the first frame (updateSatellites).
+        angle: null,
+        lastJd: null,
         inclRad,
       };
     });
@@ -975,25 +976,27 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
   }
 
   /**
-   * Per-frame satellite motion — advances each moon's angular phase
-   * at its real sidereal rate (scaled by the global simT clock) and
-   * positions the mesh on a circle of radius `orbitUnits` inclined
-   * by `inclRad`. Skipped entirely on planets with no satellites.
-   * Cheap: at most a handful of trig ops per frame per moon.
+   * Per-frame satellite motion: each moon heads for its true orbital longitude at the sim date
+   * (`simMs`) at no more than the calm cap, the same rule as /fly (moon-phase-follow.ts), and sits
+   * on a circle of radius `orbitUnits` inclined by `inclRad`. Scene x is ecliptic X and scene z
+   * ecliptic Y, so the angle from +x toward +z is the longitude. Under reduced motion a moon is
+   * only placed (at first and after a jump of the date), never animated.
    */
-  function updateSatellites(dt: number): void {
-    if (deps.getReducedMotion() || deps.getSimPaused()) return;
-    // Same per-second time-compression as the planets (#351 Layer 1):
-    // simSpeed days/sec → years/sec, so moons stay phase-locked to the
-    // planet clock at every speed and freeze together on pause.
-    const yrPerSec = deps.getSimSpeed() / DAYS_PER_YEAR;
+  function updateSatellites(dt: number, simMs: number): void {
+    const jd = JD_UNIX_EPOCH + simMs / 86_400_000;
+    const still = deps.getReducedMotion();
     for (const obj of planetObjs) {
       if (obj.satellites.length > 0) {
         for (const s of obj.satellites) {
-          // Sidereal rate — the moon's angular velocity scales as
-          // 1 / periodDays so a sidereal month plays out in the same
-          // compressed window as the parent's orbital year.
-          s.angle += (dt * yrPerSec * (2 * Math.PI)) / s.def.periodDays;
+          const jump = s.lastJd !== null && Math.abs(jd - s.lastJd) > MOON_JUMP_DAYS;
+          s.lastJd = jd;
+          s.angle = followMoonPhase(
+            s.angle,
+            moonOrbitalLongitude(s.def.id, jd),
+            still ? 0 : moonMaxStep(s.def.periodDays, dt),
+            moonOrbitSense(s.def.id),
+            jump,
+          );
           const ca = Math.cos(s.angle);
           const sa = Math.sin(s.angle);
           const ci = Math.cos(s.inclRad);

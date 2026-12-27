@@ -426,14 +426,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
     FLYBY_PEAK_DAYS,
     SCALE_CISLUNAR,
   } = refs;
-  // Wall-clock seconds accumulator that drives decorative moon orbits.
-  // Advances at real dt (NOT dt × simSpeed) and only while the sim is
-  // actually playing — see the gated increment in onFrame. Decoupling
-  // moon motion from simSpeed stops the strobe at high speeds (Phobos's
-  // 0.32 d period at 7 d/s was ~22 rev/s); gating it on the same
-  // play/freeze predicate as simDay keeps the moons held still during
-  // the peak-hold hero beat so the composed frame stays composed.
-  let moonDriftSec = 0;
   let narrowView: ReturnType<typeof createNarrowAngleView> | null = null;
   let balloonView: ReturnType<typeof createBalloonView> | null = null;
   let passView: ReturnType<typeof createMoonPassView> | null = null;
@@ -729,6 +721,10 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         startDescent();
       }
     }
+    // The decorative moons head for their true positions on the sim date at a calm cap, paused
+    // or playing; they hold still only through a cinematic freeze, so a composed frame stays
+    // composed (moon-phase-follow.ts).
+    const moonDtS = cinematicFreeze ? 0 : dt;
     if (
       bridge.isPlaying &&
       !bridge.shadersWarming &&
@@ -800,10 +796,6 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
       } else if (bridge.simDay > bridge.arcTimeline.arr_day + 30) {
         bridge.simDay = bridge.arcTimeline.dep_day;
       }
-      // Moon orbits advance in real wall-clock time, decoupled from
-      // simSpeed, so they read as a calm drift at any play speed
-      // instead of strobing. Frozen alongside simDay during holds.
-      moonDriftSec += dt;
     }
     // Cinematic cruise motion — three subtle, slow oscillations
     // layered on top of each other so the camera never feels static
@@ -1145,7 +1137,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         'earth',
         ePos.x * SCALE_3D,
         ePos.z * SCALE_3D,
-        moonDriftSec,
+        { simDay: bridge.simDay, dtS: moonDtS },
         eY,
       );
       // Context planets — per-frame position updates for any non-
@@ -1168,7 +1160,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
           planetId,
           p.x * SCALE_3D,
           p.z * SCALE_3D,
-          moonDriftSec,
+          { simDay: bridge.simDay, dtS: moonDtS },
           pY,
         );
       }
@@ -1180,7 +1172,7 @@ export function createFlyFrameRunner(bridge: FlyFrameBridge, refs: FlyFrameRefs)
         bridge.activeDestination,
         mPos.x * SCALE_3D,
         mPos.z * SCALE_3D,
-        moonDriftSec,
+        { simDay: bridge.simDay, dtS: moonDtS },
         mY,
       );
       // Active destination — its Hill sphere lives in the same

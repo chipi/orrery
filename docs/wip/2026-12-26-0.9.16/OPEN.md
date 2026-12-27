@@ -8,6 +8,8 @@ its decisions: ADR-108 to ADR-112.
 
 ## Start here (handoff from the 0.9.15 session)
 
+**Done 2026-12-27:** `npm ci` run; the 0.9.15 worktree and local branch deleted (checked unused first).
+
 This worktree is fresh: run `npm ci` first (no node_modules yet). Branch `tech-debt/0.9.16`
 from `ffb83a44eaf`. One PR for the batch, at the end.
 
@@ -21,6 +23,8 @@ The operator's order (2026-12-26): **1. PEG's erratic loft, 2. prod containers w
 3. the flaky e2e tests, 4. the small leftover.** Each is below with what is known.
 
 ## 1. The Lab's ascent-guidance card: PEG's lowest pitch flips (first)
+
+**Done 2026-12-27:** PEG freezes its steering near the orbit gate and the card reports the loft's peak altitude (`1275bde1a32`); the lofted stage's circularising altitude is latched at takeover (`636d1de2233`).
 
 The card (`src/lib/physics/registry/ascent.ts`, `ascentGuidance`, input `upperThrustKN` 150-320,
 default **210**, was 220) flies `integrateAscent` on `buildGenericProfile('peg-demo')` with
@@ -50,6 +54,8 @@ e2e pin: `tests/e2e/lab-figures.spec.ts` "the guidance figure" expects
 
 ## 2. Prod containers without swap
 
+**Done in code 2026-12-27:** `memswap_limit` set (`2afb6a9d8e2`).
+
 Homelab's audit (2026-12-26): in `compose/docker-compose.prod.yml` no service sets
 `memswap_limit`, so each may swap as much again as its memory limit. cAdvisor on svc-1 at about
 11:55Z: orrery-lab-api 384M limit, 23M swap in use; orrery-mcp 384M, 33M; orrery-web 192M, 6M.
@@ -57,6 +63,8 @@ Infra sets `memswap_limit = mem_limit` on its own services. A change to the prod
 deploy-pipeline change: the operator's go for the change itself, then a deploy (its own go).
 
 ## 3. Flaky e2e tests (all passed on retry; none in code 0.9.15 changed)
+
+**Done 2026-12-27:** the lightbox test taps again if its first tap is swallowed (`410cd11d232`); the mission is looked for inside its own panel (`b976550439f`); `fly-launch.spec.ts:105` was the phone opening card growing under the tap, fixed by holding it full height from the first frame (`2ba3e7d5a59`). Not re-run: the e2e (close-out gates).
 
 - `tests/e2e/universe-panels.spec.ts:168` "black holes (MW3, Q1) › the hero opens the lightbox":
   first-try failures on mobile and landscape in the 0.9.15 release e2e (click, no `.lightbox`
@@ -74,12 +82,16 @@ deploy-pipeline change: the operator's go for the change itself, then a deploy (
 
 ## 4. Small leftover
 
+**Done 2026-12-27:** `fly-arrivals.json` regenerated (`c5e047a30b6`).
+
 `static/data/fly-arrivals.json`'s `_doc` sentence is stale: `scripts/fly/horizons-arrival-conics.ts`
 changed it in `d3c06dfe36a` and the data was never regenerated. `npx tsx
 scripts/fly/horizons-arrival-conics.ts` (from the committed raw cache, no network) rewrites it;
 every number came out identical on 2026-12-26, only `_doc` differs.
 
 ## Carried from 0.9.15 (see its OPEN.md for detail)
+
+**Done 2026-12-27:** the unsourced values (Apollo CM drag area from NASA TN D-5399, Galileo's angle, the Apollo 11 powered-descent Δv), the launch-site leads (searched again, `a823cef9ca0`), ADR-112's items (corridor, moons, radii, scripts audit). Left: the route budgets, measured by the close-out gates.
 
 The science review's unsourced values (the Apollo CM's 17.7 m² drag area, Galileo's −8.6°, the
 2.1336 km/s powered descent); the three launch sites' primary-source leads; ADR-112's not-done
@@ -117,7 +129,7 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   Flown TLI Δv: none primary for Artemis I (NASA gives 22,600 mph at TLI cutoff, a speed; ESA's
   blog the planned 2,802 m/s), Chang'e 5 or the Luna missions. Unread lead: Lavochkin's Luna 16
   page (laspace.ru).
-- **Entry guidance for the low-orbit capsules (item 8; ADR-088's deferred predictor-corrector).**
+- **[Resolved: ADR-088 amendment, ADR-113] Entry guidance for the low-orbit capsules (item 8; ADR-088's deferred predictor-corrector).**
   Sources first (owner's go 2026-12-27): report
   [entry-guidance-sources-2026-12-27.md](entry-guidance-sources-2026-12-27.md). Shenzhou: CAST's
   4 g design entry limit, L/D ~0.2, bank modulation tracking a standard trajectory (primary).
@@ -125,7 +137,7 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   NASA's range-targeting law (primary); peak g is a result. Dragon: nothing primary. Owner's
   choice: research each Gemini flight's planned landing point before building (running), then
   build for Shenzhou and Gemini; Soyuz and Dragon keep the fixed bank.
-- **Gemini targets found; Earth entries mix two speed frames (found 2026-12-27).** Report:
+- **[Resolved: ADR-088 amendment, ADR-113] Gemini targets found; Earth entries mix two speed frames (found 2026-12-27).** Report:
   [gemini-targets-2026-12-27.md](gemini-targets-2026-12-27.md): planned and actual landing points
   for IV, V, VI-A, VII, VIII, X, XII; 400,000 ft states for VI-A, VII, VIII, X; flown peaks IV 7.7,
   V 6.4–7.1, VII 4.5, VIII 5.34–5.41, X 5.5–6.1, XII 6.2–6.4 g. Their tabulated speeds are

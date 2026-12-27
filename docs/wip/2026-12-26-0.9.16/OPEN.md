@@ -85,3 +85,18 @@ The science review's unsourced values (the Apollo CM's 17.7 m² drag area, Galil
 2.1336 km/s powered descent); the three launch sites' primary-source leads; ADR-112's not-done
 items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatorial radii,
 `scripts/` not audited); the route budgets' headroom (/plan 75.8 of 77 KB, mobile 91.8 of 92 MB).
+
+## New items (2026-12-27)
+
+- **Sea-level ratings for Vega's solid stages.** P80, Zefiro 23, P120C and Zefiro 40 carry only a
+  vacuum thrust and Isp, so the model flies them at vacuum ratings from the pad. Find sourced
+  sea-level thrust and Isp (or nozzle exit data) and set `thrustSlKN` / `ispSlS`. Measured effect
+  of an assumed 10 % sea-level loss on the first stage: about -24 m/s and -34 km at Zefiro 9
+  separation (Vega), so it is not what moves the AVUM cutoffs below.
+- **Per-flight state data for VV12 and VV25.** The PEG fix removed a runaway climb that had hidden
+  these stacks' excess energy; Vega's AVUM first cutoff is now 709 s (VV12 kit: 997 s), Vega C's
+  876 s (the manual's typical flight: 1,090 s; VV25's own is not printed), Proton's Briz-M 942 s
+  (960-1,019 s). The three rows are `it.todo` known gaps in `launch-timeline.test.ts`. The model
+  reaches Zefiro 9 separation about 220 m/s fast against the manual's typical flight, which is not
+  the flight it flies. A flight's own altitude and speed at Zefiro 9 separation or AVUM cutoff
+  would settle whether the excess is real.

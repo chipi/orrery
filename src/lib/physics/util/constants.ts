@@ -39,6 +39,8 @@ export const R_EARTH_KM = 6371;
  *  geostationary height, parking orbits). The value the app cites (R16, JPL SSD, from the IAU/IAG
  *  Working Group report, Archinal et al. 2018); WGS-84's 6,378.137 km is 0.4 m larger. */
 export const R_EARTH_EQ_KM = 6378.1366;
+/** Earth's oblateness J2 (dimensionless): the nodal and apsidal drift of an orbit (EGM96/WGS-84). */
+export const J2_EARTH = 1.08263e-3;
 /** Earth's sidereal day (s): one turn against the stars. */
 export const EARTH_SIDEREAL_DAY_S = 86_164.0905;
 /** Standard gravity g₀ (m/s²) — the reference for Isp and Earth-relative weights. */

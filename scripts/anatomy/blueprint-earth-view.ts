@@ -16,11 +16,12 @@ import {
   R_EARTH_EQ_KM,
   MU_EARTH_KM3_S2,
   JD_UNIX_EPOCH,
+  J2_EARTH,
 } from '../../src/lib/physics/util/constants';
 
 const RAD = Math.PI / 180;
 const RE = R_EARTH_EQ_KM; // km
-const J2 = 1.08263e-3;
+const J2 = J2_EARTH;
 const MU = MU_EARTH_KM3_S2; // km³/s²
 
 interface Mark {

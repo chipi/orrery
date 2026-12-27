@@ -93,6 +93,10 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   sea-level thrust and Isp (or nozzle exit data) and set `thrustSlKN` / `ispSlS`. Measured effect
   of an assumed 10 % sea-level loss on the first stage: about -24 m/s and -34 km at Zefiro 9
   separation (Vega), so it is not what moves the AVUM cutoffs below.
+  Searched 2026-12-27: no primary sea-level value (Avio's P80 and Vega C pages and the P120C
+  test-firing releases give one Isp, 278.5-280 s, with no sea-level/vacuum split); the only
+  sea-level thrust found, P80 2,261 kN, is RussianSpaceWeb's (secondary). Nozzle exit data would
+  let it be derived.
 - **Per-flight state data for VV12 and VV25.** The PEG fix removed a runaway climb that had hidden
   these stacks' excess energy; Vega's AVUM first cutoff is now 709 s (VV12 kit: 997 s), Vega C's
   876 s (the manual's typical flight: 1,090 s; VV25's own is not printed), Proton's Briz-M 942 s
@@ -100,3 +104,5 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   reaches Zefiro 9 separation about 220 m/s fast against the manual's typical flight, which is not
   the flight it flies. A flight's own altitude and speed at Zefiro 9 separation or AVUM cutoff
   would settle whether the excess is real.
+  Searched 2026-12-27: the VV25 launch kit gives event times only (P120C +2:22, Zefiro 40 +4:32,
+  fairing +5:04, Zefiro 9 +7:08), no altitudes, speeds or first AVUM+ cutoff; VV12's likewise.

@@ -94,7 +94,8 @@ Evidence gathered on 2026-12-26 after the table above. Nothing has been applied 
 - P3 (owner, 2026-12-26): Chang'e 5 and 6 panoramas kept under the new `fair-use-agency` label; Chang'e 3's mosaic dropped (Moon panoramas now 29). The `CNSA-EDU` allowlist entry stays only for unshipped Mars/fleet configs; its rationale was not rewritten.
 - P2 (owner, 2026-12-26): 1,613 Commons rows without a recorded page id re-read from Commons (per-row diff: p2-commons-diff.csv). 1,567 verified and applied (581 author fixes with the same licence, 511 licence changes, 99 of them public domain → CC BY/BY-SA); Eris and Haumea → PD-NASA; "Attribution" and "No known copyright restrictions" added to the allowlist (12 rows); 14 untagged NASA/JPL Photojournal rows → PD-NASA; Luna 17 panorama (English Wikipedia non-free) → fair-use-agency, credited Roscosmos.
 - SVG/PDF follow-up (owner, 2026-12-27): of 8 slots recorded as an SVG or PDF, 3 are real drawings, relabelled from Commons (voskhod-11a57/01–02 Attribution "GW_Simulations"; shenzhou/02 CC BY-SA 3.0, Jon C after Craigboy). 5 were photos with the wrong source; image-find-source.mjs found 4 (luna-16/02 Joris Wegner CC BY-SA 4.0, luna-16/03 Bembmv CC BY-SA 3.0, luna-16/04 Stolbovsky CC BY 4.0, beresheet/04 TaBaZzz CC BY-SA 4.0), applied with backfill-provenance-commons.ts; progress-m/01 not found (179 candidates) and dropped. The science diagrams under static/images/science/ with SVG sources were already verified.
-- Open: Hera (below); P5 (optional).
+- P5 (owner, 2026-12-27): option 1 — the 27 LROC website rows keep their images, credited “NASA/GSFC/Intuitive Machines” as the current LROC terms ask (was Arizona State University, from the 2026-11-09 terms). Rebuilding them from the public-domain PDS frames is planned later, with the private picture store.
+- Open: Hera and the other slots on the alternatives list (below).
 
 ### Images that need a free alternative
 

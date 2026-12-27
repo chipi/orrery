@@ -33,7 +33,7 @@ describe('LROC provenance: PDS vs website (2026-11-09 terms)', () => {
     const e = build(WEB);
     expect(e.license_short).toBe('LROC-EDU');
     expect(e.license_url).toBe(LROC_TERMS_URL);
-    expect(e.author).toBe('NASA/GSFC/Arizona State University');
+    expect(e.author).toBe('NASA/GSFC/Intuitive Machines');
     expect(e.license_rationale).not.toMatch(/17 U\.S\.C/);
   });
 });

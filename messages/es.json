@@ -4712,12 +4712,14 @@
   "fly_computer_name_entry_lift_up": "Entrada: sustentación arriba",
   "fly_computer_name_entry_range": "Entrada: control de alcance",
   "fly_computer_name_landing_throttle": "Empuje de aterrizaje",
+  "fly_computer_name_predictor": "Entrada: predictor-corrector",
   "fly_computer_line_pitch_table": "En el aire denso de abajo el cohete sigue una tabla de cabeceo fijada antes del lanzamiento: una inclinación fija en función del tiempo que mantiene el giro suave.",
   "fly_computer_line_closed_loop": "Por encima del aire denso el computador gobierna desde el propio estado del cohete: enciende a lo largo de la velocidad para elevar el punto más alto de la órbita y luego mantiene la altura para redondearla.",
   "fly_computer_line_peg": "Esta etapa superior es demasiado débil para mantener su altura, así que el computador resuelve el resto del encendido cada segundo y gobierna el ángulo que alcanza la órbita objetivo a medida que se agota el combustible.",
   "fly_computer_line_entry_lift_up": "Al volver de la Luna, la cápsula mantiene primero su sustentación apuntando directamente hacia arriba, para no sumergirse demasiado hondo ni demasiado rápido.",
   "fly_computer_line_entry_range": "El computador hace girar la cápsula al ángulo de alabeo que calculó, alargando o acortando el vuelo para que descienda sobre su objetivo.",
   "fly_computer_line_landing_throttle": "El computador ajusta el motor en cada instante para que la velocidad de descenso baje con la altura, y el módulo de aterrizaje llegue despacio en lugar de estrellarse o quedarse sin combustible.",
+  "fly_computer_line_predictor": "Cada pocos segundos, el computador vuela por adelantado el resto de la entrada en su propio modelo y elige el ángulo de alabeo que hace descender la cápsula sobre su objetivo.",
   "fly_computer_name_ballistic": "nada, una caída balística",
   "fly_computer_line_ballistic": "Esta cápsula no tiene sustentación que hacer rodar ni nada a bordo que la gobierne: una vez que entra, solo el aire fija su trayectoria y cuánto frena.",
   "fly_return_leg_home": "Llevar la cápsula a casa",
@@ -4936,5 +4938,6 @@
   "fly_arrival_cap_station": "Manteniéndose a {dist} km de la superficie de {body}, como hizo Hayabusa2 en Ryugu.",
   "fly_arrival_cap_station_orex": "Manteniéndose a {dist} km de la superficie de {body}, más o menos donde OSIRIS-REx entró en órbita por primera vez.",
   "fly_arrival_cap_touch_flown": "Después, el toque y despegue de {lander} en {body}, como se voló.",
-  "fly_arrival_cap_touch_next": "A continuación, la maniobra de contacto y despegue del {lander} al tocar Ryugu, realizada con la gravedad de {body}. Ningún módulo de aterrizaje ha aterrizado aquí todavía."
+  "fly_arrival_cap_touch_next": "A continuación, la maniobra de contacto y despegue del {lander} al tocar Ryugu, realizada con la gravedad de {body}. Ningún módulo de aterrizaje ha aterrizado aquí todavía.",
+  "fly_computer_short_predictor": "Predictor"
 }

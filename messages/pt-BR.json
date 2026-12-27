@@ -4712,12 +4712,14 @@
   "fly_computer_name_entry_lift_up": "Entrada: sustentação para cima",
   "fly_computer_name_entry_range": "Entrada: controle de alcance",
   "fly_computer_name_landing_throttle": "Empuxo de pouso",
+  "fly_computer_name_predictor": "Entrada: preditor-corretor",
   "fly_computer_line_pitch_table": "No ar denso lá embaixo o foguete segue uma tabela de arfagem definida antes do lançamento: uma inclinação fixa em função do tempo que mantém a curva suave.",
   "fly_computer_line_closed_loop": "Acima do ar denso o computador comanda a partir do próprio estado do foguete: queima ao longo da velocidade para elevar o ponto mais alto da órbita e depois mantém a altura para arredondá-la.",
   "fly_computer_line_peg": "Este estágio superior é fraco demais para manter a altura, então o computador resolve o restante da queima a cada segundo e comanda o ângulo que alcança a órbita-alvo à medida que o combustível acaba.",
   "fly_computer_line_entry_lift_up": "Na volta da Lua, a cápsula mantém primeiro a sustentação apontada diretamente para cima, para não mergulhar fundo demais nem rápido demais.",
   "fly_computer_line_entry_range": "O computador gira a cápsula até o ângulo de rolagem que calculou, esticando ou encurtando o voo para que ela desça sobre o alvo.",
   "fly_computer_line_landing_throttle": "O computador ajusta o motor a cada instante para que a velocidade de descida diminua com a altura, e o módulo de pouso chegue devagar em vez de colidir ou ficar sem combustível.",
+  "fly_computer_line_predictor": "A cada poucos segundos, o computador voa adiante o resto da entrada no seu próprio modelo e escolhe o ângulo de rolagem que faz a cápsula descer sobre o alvo.",
   "fly_computer_name_ballistic": "nada, uma queda balística",
   "fly_computer_line_ballistic": "Esta cápsula não tem sustentação para rolar nem nada a bordo para conduzi-la: depois que entra, só o ar define sua trajetória e o quanto ela freia.",
   "fly_return_leg_home": "Trazer a cápsula para casa",
@@ -4936,5 +4938,6 @@
   "fly_arrival_cap_station": "Mantendo-se a {dist} km da superfície de {body}, como a Hayabusa2 fez em Ryugu.",
   "fly_arrival_cap_station_orex": "Mantendo-se a {dist} km da superfície de {body}, aproximadamente onde a OSIRIS-REx entrou em órbita pela primeira vez.",
   "fly_arrival_cap_touch_flown": "Em seguida, o toque e decolagem do {lander} em {body}, conforme executado.",
-  "fly_arrival_cap_touch_next": "Em seguida, o toque-e-decolagem do {lander} ao tocar Ryugu, realizado sob a gravidade de {body}. Nenhum módulo de pouso ainda pousou aqui."
+  "fly_arrival_cap_touch_next": "Em seguida, o toque-e-decolagem do {lander} ao tocar Ryugu, realizado sob a gravidade de {body}. Nenhum módulo de pouso ainda pousou aqui.",
+  "fly_computer_short_predictor": "Preditor"
 }

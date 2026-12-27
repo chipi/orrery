@@ -4712,12 +4712,14 @@
   "fly_computer_name_entry_lift_up": "再入：升力向上",
   "fly_computer_name_entry_range": "再入：航程控制",
   "fly_computer_name_landing_throttle": "着陆推力",
+  "fly_computer_name_predictor": "再入：预测校正",
   "fly_computer_line_pitch_table": "在稠密的低层大气中，火箭遵循发射前设定的俯仰程序表：随时间固定的倾角，让转弯保持平缓。",
   "fly_computer_line_closed_loop": "在稠密大气之上，计算机依据火箭自身的状态操控：沿速度方向点火，抬高轨道的最高点，然后保持高度，把轨道修圆。",
   "fly_computer_line_peg": "这级上面级太弱，无法保持高度，所以计算机每秒钟重新求解剩余的点火过程，并在燃料耗尽的过程中操控能到达目标轨道的角度。",
   "fly_computer_line_entry_lift_up": "从月球返回时，返回舱先让升力一直指向正上方，以免下潜得过深过快。",
   "fly_computer_line_entry_range": "计算机把返回舱滚转到它解出的倾侧角，拉长或缩短飞行，让它落在目标上。",
   "fly_computer_line_landing_throttle": "计算机时刻调整发动机，使下降速度随高度降低，让着陆器缓缓抵达，而不是坠毁或耗尽燃料。",
+  "fly_computer_line_predictor": "计算机每隔几秒就在自己的模型里把剩下的再入提前飞一遍，选出让返回舱落在目标上的倾侧角。",
   "fly_computer_name_ballistic": "无，弹道坠落",
   "fly_computer_line_ballistic": "这艘返回舱没有可滚转的升力，舱上也没有任何东西来操纵它：一旦进入，路径和减速的强度完全由空气决定。",
   "fly_return_leg_home": "把返回舱带回家",
@@ -4936,5 +4938,6 @@
   "fly_arrival_cap_station": "与{body}表面相距{dist} 公里悬停，如同Hayabusa2在龙宫小行星上的悬停。",
   "fly_arrival_cap_station_orex": "与{body}表面相距{dist} 公里悬停，大致是 OSIRIS-REx 最初环绕它的轨道位置。",
   "fly_arrival_cap_touch_flown": "接下来是{lander}在{body}上的触地即起，按实际飞行情况。",
-  "fly_arrival_cap_touch_next": "接下来是{lander}在触及龙宫时进行的触地即离（touch-and-go）机动，飞行时受{body}的引力影响。此处迄今尚无着陆器着陆。"
+  "fly_arrival_cap_touch_next": "接下来是{lander}在触及龙宫时进行的触地即离（touch-and-go）机动，飞行时受{body}的引力影响。此处迄今尚无着陆器着陆。",
+  "fly_computer_short_predictor": "预测校正"
 }

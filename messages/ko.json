@@ -4712,12 +4712,14 @@
   "fly_computer_name_entry_lift_up": "진입: 양력 위",
   "fly_computer_name_entry_range": "진입: 거리 제어",
   "fly_computer_name_landing_throttle": "착륙 스로틀",
+  "fly_computer_name_predictor": "진입: 예측-보정",
   "fly_computer_line_pitch_table": "짙은 아래쪽 공기 속에서 로켓은 발사 전에 정해 둔 피치 표를 따릅니다. 시간에 따라 고정된 기울기로 선회를 완만하게 유지합니다.",
   "fly_computer_line_closed_loop": "짙은 공기 위에서는 컴퓨터가 로켓 자신의 상태를 바탕으로 조종합니다. 속도 방향으로 연소해 궤도의 최고점을 올린 뒤, 고도를 유지해 궤도를 둥글게 다듬습니다.",
   "fly_computer_line_peg": "이 상단은 고도를 유지하기에는 너무 약해서, 컴퓨터가 매초 남은 연소를 다시 풀고 연료가 떨어지는 동안 목표 궤도에 닿는 각도를 조종합니다.",
   "fly_computer_line_entry_lift_up": "달에서 돌아올 때 캡슐은 먼저 양력을 곧게 위로 향하게 유지해, 너무 깊고 너무 빠르게 파고들지 않게 합니다.",
   "fly_computer_line_entry_range": "컴퓨터는 자신이 풀어낸 뱅크각으로 캡슐을 굴려, 비행을 늘리거나 줄여 목표 지점에 내려앉게 합니다.",
   "fly_computer_line_landing_throttle": "컴퓨터는 매 순간 엔진을 조절해 하강 속도가 고도에 따라 줄어들게 하고, 착륙선이 추락하거나 연료가 바닥나는 대신 천천히 도착하게 합니다.",
+  "fly_computer_line_predictor": "컴퓨터는 몇 초마다 자신의 모델 안에서 남은 진입을 미리 비행해 보고, 캡슐을 목표 지점에 내려앉게 할 뱅크각을 고릅니다.",
   "fly_computer_name_ballistic": "없음, 탄도 낙하",
   "fly_computer_line_ballistic": "이 캡슐에는 굴릴 양력도, 조종할 장치도 실려 있지 않습니다. 진입하고 나면 공기만이 경로와 감속의 세기를 정합니다.",
   "fly_return_leg_home": "캡슐을 지구로 귀환시키기",
@@ -4936,5 +4938,6 @@
   "fly_arrival_cap_station": "{body} 표면에서 {dist} km 떨어져 위치를 유지합니다. Hayabusa2가 류구에서 그랬듯이.",
   "fly_arrival_cap_station_orex": "{body} 표면에서 {dist} km 떨어져 위치를 유지합니다. OSIRIS-REx가 처음 궤도를 돌았던 곳과 거의 같습니다.",
   "fly_arrival_cap_touch_flown": "다음은 {body}에서 실제로 비행한 {lander}의 터치앤고 기동입니다.",
-  "fly_arrival_cap_touch_next": "다음은 류구에 닿았던 {lander}의 터치앤고 기동으로, {body}의 중력 속에서 수행되었습니다. 아직 이곳에 착륙한 착륙선은 없습니다."
+  "fly_arrival_cap_touch_next": "다음은 류구에 닿았던 {lander}의 터치앤고 기동으로, {body}의 중력 속에서 수행되었습니다. 아직 이곳에 착륙한 착륙선은 없습니다.",
+  "fly_computer_short_predictor": "예측-보정"
 }

@@ -38,9 +38,14 @@ function flight(id: string): { raw: RawDescentProfile; s: DescentSummary } {
 const modeStart = (s: DescentSummary, mode: string): number | undefined =>
   s.states.find((x) => x.guidanceMode === mode)?.t;
 
-/** The two deceleration pulses, split where the computer starts its coast (KEPLER). */
+/** The two deceleration pulses, split where the capsule leaves the air (its skip-out), whichever
+ *  computer flies it (the CMC's KEPLER starts there too). */
 function pulses(s: DescentSummary): [number, number] {
-  const split = modeStart(s, 'kepler')!;
+  // Artemis I's skip apogee (87.6 km) stays under the 105 km skip-out line: its coast mode, then
+  const split =
+    s.events.find((e) => e.type === 'skip_out')?.t ??
+    modeStart(s, 'kepler') ??
+    modeStart(s, 'predict-coast')!;
   const first = Math.max(...s.states.filter((x) => x.t < split).map((x) => x.decelG));
   const second = Math.max(
     ...s.states.filter((x) => x.t > split && x.altKm > 15).map((x) => x.decelG),
@@ -128,7 +133,12 @@ describe('all three skip entries', () => {
       expect(s.states.every((x) => Number.isFinite(x.altKm) && Number.isFinite(x.decelG))).toBe(
         true,
       );
-      for (const mode of ['upcontrol', 'kepler', 'final']) expect(modeStart(s, mode)).toBeDefined();
+      // the CMC's programs, or the predictor-corrector's phases (RFC-047)
+      const predictor = s.states.some((x) => x.guidanceMode === 'predict');
+      const modes = predictor
+        ? ['predict', 'predict-coast', 'predict-final']
+        : ['upcontrol', 'kepler', 'final'];
+      for (const mode of modes) expect(modeStart(s, mode), `${id} ${mode}`).toBeDefined();
     },
   );
 });

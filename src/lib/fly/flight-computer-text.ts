@@ -24,6 +24,7 @@ export const FLIGHT_COMPUTER_NAME: Record<FlightComputerId, () => string> = {
   'change-coast': m.fly_computer_name_change_coast,
   'change-second-entry': m.fly_computer_name_change_second_entry,
   'landing-throttle': m.fly_computer_name_landing_throttle,
+  predictor: m.fly_computer_name_predictor,
   ballistic: m.fly_computer_name_ballistic,
   parachutes: m.fly_computer_name_parachutes,
 };
@@ -47,6 +48,7 @@ export const FLIGHT_COMPUTER_LINE: Record<FlightComputerId, () => string> = {
   'change-coast': m.fly_computer_line_change_coast,
   'change-second-entry': m.fly_computer_line_change_second_entry,
   'landing-throttle': m.fly_computer_line_landing_throttle,
+  predictor: m.fly_computer_line_predictor,
   ballistic: m.fly_computer_line_ballistic,
   parachutes: m.fly_computer_line_parachutes,
 };
@@ -70,4 +72,5 @@ export const FLIGHT_COMPUTER_SHORT: Partial<Record<FlightComputerId, () => strin
   'change-first-entry': m.fly_computer_short_change_first_entry,
   'change-coast': m.fly_computer_short_change_coast,
   'change-second-entry': m.fly_computer_short_change_second_entry,
+  predictor: m.fly_computer_short_predictor,
 };

@@ -19,7 +19,7 @@
   "entryInclinationDeg": 45,
   "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 6520,
-  "entryGuidance": "apollo-cmc",
+  "entryGuidance": "predictor-corrector",
   "entryComputerNames": "change",
   "survivableTouchdownMs": 13,
   "params": {
@@ -53,6 +53,16 @@
     {
       "l": "Model settings: the landing point is not published, so the banner's seat (Wulanhua, 41.52 N, 111.68 E) stands in; the capsule diameter and CD are not published, so the drag area 2.5 m2 is a model setting (ADR-105); the main canopy (about 50 m2, CE-6 report, the same capsule) opens at a modelled 8 km; its drag area 28.5 m2 is derived from the 13 m/s landing limit at 300 kg (2mg / rho v^2 = 28.42, rounded up to stay under it); the 2 m2 drogue's drag area 1.2 m2 is an estimate",
       "u": "http://paper.people.com.cn/rmrb/html/2024-06/26/nw.D110000renmrb_20240626_1-08.htm"
+    }
+  ],
+  "entryBankSchedule": [
+    {
+      "tS": 0,
+      "cos": 1
+    },
+    {
+      "tS": 44,
+      "cos": 0.63681
     }
   ]
 }

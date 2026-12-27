@@ -303,7 +303,12 @@ export interface DescentProfile {
   entrySpeedFrame?: 'inertial' | 'relative';
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104): the computer steers to
    *  `targetDownrangeKm` every 2 s from what it senses, instead of flying one pre-solved bank. */
-  entryGuidance?: 'apollo-cmc';
+  /** The bank a predictor-corrector commanded (RFC-047), baked at build time by
+   *  `scripts/descent/bake-entry-schedules.ts`: cos(bank) held from each `tS` (s after entry) to the
+   *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
+   *  acceleration; no guidance runs in the browser. */
+  entryBankSchedule?: { tS: number; cos: number }[];
+  entryGuidance?: 'apollo-cmc' | 'predictor-corrector';
   /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
    *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
   entryComputerNames?: 'orion' | 'change';
@@ -379,7 +384,12 @@ export interface DescentState {
 }
 
 /** The landing throttle (`powered-descent`), or the entry computer's hold or bank. */
-export type DescentGuidanceMode = EntryGuidanceMode | CmcGuidanceMode | 'throttle';
+/** Flying a predictor-corrector's baked bank schedule (RFC-047): `predict` before the first
+ *  skip-out (or for an entry that never skips), `predict-coast` above the air between the entries,
+ *  `predict-final` after the second entry. */
+export type PredictorGuidanceMode = 'predict' | 'predict-coast' | 'predict-final';
+export type DescentGuidanceMode =
+  EntryGuidanceMode | CmcGuidanceMode | 'throttle' | PredictorGuidanceMode;
 
 /** The Apollo CMC's programs past the initial roll (which reads as the lift-up hold). */
 export type CmcGuidanceMode = 'constant-drag' | 'upcontrol' | 'kepler' | 'final';
@@ -521,6 +531,12 @@ export interface DescentOptions {
   /** End the run with the entry: when the first phase ends (chute deploy) or at the first skip-out.
    *  For the Lab's entry sweeps, which read only the entry. */
   stopAtEntryEnd?: boolean;
+  /** End the run when the first phase ends (chute deploy), not at a skip-out: a predictor's
+   *  look-ahead (RFC-047). */
+  stopAtChute?: boolean;
+  /** Fly this commanded cos(bank) against time (s after entry), held from each point to the next,
+   *  in place of the profile's own schedule: the predictor's look-aheads (RFC-047). */
+  bankSchedule?: { tS: number; cos: number }[];
 }
 
 /** Default flight-path angle (deg below horizontal) for a phase. */
@@ -597,9 +613,11 @@ export function integrateDescent(
 ): DescentSummary {
   // Guided range-control entry (#29 · ADR-088): when a profile carries a target downrange, the
   // entry computer solves the constant bank angle that lands there before flying the trajectory.
+  const bankSchedule = opts.bankSchedule ?? profile.entryBankSchedule;
   if (
     (profile.targetDownrangeKm != null || profile.entryLoadLimitG != null) &&
     !profile.entryRolling &&
+    !bankSchedule &&
     opts.entryBankCos === undefined
   ) {
     return integrateGuidedDescent(profile, opts);
@@ -715,6 +733,8 @@ export function integrateDescent(
   let rollRateDps = 0;
   let cmcMode: DescentGuidanceMode = 'lift-up';
   let cmcFinal = false; // EGSW: the CMC has entered its final phase (P67)
+  let schedIdx = 0; // the bank schedule's current command (RFC-047)
+  let skippedOnce = false; // a skip-out has happened (the predictor's phase names)
   let cmcRelVel = false; // RELVELSW: the CMC has switched to Earth-relative velocity
   let headingRad = 0;
   let lateralM = 0;
@@ -749,7 +769,7 @@ export function integrateDescent(
       flightPathAngleDeg: gammaRad / DEG2RAD,
       downrangeKm: downrange / 1000,
       guidanceMode: curMode,
-      ...(cmc ? { entryRollDeg: cmcRollDeg } : {}),
+      ...(cmc || bankSchedule ? { entryRollDeg: cmcRollDeg } : {}),
     };
   };
 
@@ -899,8 +919,14 @@ export function integrateDescent(
         let bankCos = held ? 1 : entryBankCos;
         if (guidedEntry && isLiftingBody && !cmc) curMode = held ? 'lift-up' : 'range';
         latAccel = 0;
-        if (cmc && isLiftingBody) {
-          if (t >= nextCmcT) {
+        if ((cmc || bankSchedule) && isLiftingBody) {
+          if (bankSchedule) {
+            // the predictor's command at this time (RFC-047), the roll chasing it below
+            while (schedIdx + 1 < bankSchedule.length && bankSchedule[schedIdx + 1].tS <= t)
+              schedIdx++;
+            cmcRollDeg = Math.acos(Math.max(-1, Math.min(1, bankSchedule[schedIdx].cos))) / DEG2RAD;
+            cmcMode = lofted ? 'predict-coast' : skippedOnce ? 'predict-final' : 'predict';
+          } else if (cmc && t >= nextCmcT) {
             nextCmcT += CMC_ENTRY.cycleS;
             const ftS = 1 / 0.3048;
             const xToGoM = (profile.targetDownrangeKm ?? 0) * 1000 - downrange;
@@ -984,6 +1010,7 @@ export function integrateDescent(
       if (skipArmed && aboveSkip) {
         if (!lofted) {
           lofted = true;
+          skippedOnce = true;
           pushEvent('skip_out');
           if (opts.stopAtEntryEnd) {
             stoppedEarly = true;
@@ -1038,7 +1065,7 @@ export function integrateDescent(
       phase.endTrigger.type !== 'ground' &&
       triggerMet(phase.endTrigger, h, v, t - phaseStartT, bodyAmbientPressurePa(h, body))
     ) {
-      if (opts.stopAtEntryEnd && phaseIndex === 0) {
+      if ((opts.stopAtEntryEnd || opts.stopAtChute) && phaseIndex === 0) {
         stoppedEarly = true;
         break;
       }

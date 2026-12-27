@@ -4712,12 +4712,14 @@
   "fly_computer_name_entry_lift_up": "Rentrée : portance vers le haut",
   "fly_computer_name_entry_range": "Rentrée : contrôle de portée",
   "fly_computer_name_landing_throttle": "Poussée d'atterrissage",
+  "fly_computer_name_predictor": "Rentrée : prédicteur-correcteur",
   "fly_computer_line_pitch_table": "Dans l'air dense des basses couches, la fusée suit une table d'assiette fixée avant le lancement : une inclinaison fixe en fonction du temps qui garde le virage doux.",
   "fly_computer_line_closed_loop": "Au-dessus de l'air dense, le calculateur pilote d'après l'état propre de la fusée : il allume le moteur dans le sens de la vitesse pour relever le point haut de l'orbite, puis tient l'altitude pour l'arrondir.",
   "fly_computer_line_peg": "Cet étage supérieur est trop faible pour tenir son altitude : le calculateur résout donc le reste de l'allumage chaque seconde et oriente l'angle qui atteint l'orbite visée à mesure que le carburant s'épuise.",
   "fly_computer_line_entry_lift_up": "Au retour de la Lune, la capsule garde d'abord sa portance dirigée droit vers le haut, afin de ne pas plonger trop profond ni trop vite.",
   "fly_computer_line_entry_range": "Le calculateur fait rouler la capsule jusqu'à l'angle de gîte qu'il a calculé, allongeant ou raccourcissant le vol pour qu'elle retombe sur sa cible.",
   "fly_computer_line_landing_throttle": "Le calculateur règle le moteur à chaque instant pour que la vitesse de descente diminue avec l'altitude, et l'atterrisseur arrive doucement au lieu de s'écraser ou de manquer de carburant.",
+  "fly_computer_line_predictor": "Toutes les quelques secondes, le calculateur vole à l'avance le reste de la rentrée dans son propre modèle et choisit l'angle de gîte qui pose la capsule sur sa cible.",
   "fly_computer_name_ballistic": "rien, une chute balistique",
   "fly_computer_line_ballistic": "Cette capsule n'a pas de portance à faire rouler ni rien à bord pour la piloter : une fois entrée, l'air seul décide de sa trajectoire et de la force de son freinage.",
   "fly_return_leg_home": "Ramener la capsule sur Terre",
@@ -4936,5 +4938,6 @@
   "fly_arrival_cap_station": "Maintien à {dist} km de la surface de {body}, comme Hayabusa2 à Ryugu.",
   "fly_arrival_cap_station_orex": "Maintien à {dist} km de la surface de {body}, à peu près là où OSIRIS-REx s'est mis en orbite pour la première fois.",
   "fly_arrival_cap_touch_flown": "Ensuite, le contact et redécollage de {lander} sur {body}, tel qu'il a été effectué.",
-  "fly_arrival_cap_touch_next": "Ensuite, la prise de contact sans atterrissage de {lander} lors de son contact avec Ryugu, effectuée sous la gravité de {body}. Aucun atterrisseur ne s'est encore posé ici."
+  "fly_arrival_cap_touch_next": "Ensuite, la prise de contact sans atterrissage de {lander} lors de son contact avec Ryugu, effectuée sous la gravité de {body}. Aucun atterrisseur ne s'est encore posé ici.",
+  "fly_computer_short_predictor": "Prédicteur"
 }

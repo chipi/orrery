@@ -31,6 +31,8 @@ export type FlightComputerId =
   | 'change-coast'
   | 'change-second-entry'
   | 'landing-throttle'
+  // a predictor-corrector flying its baked bank schedule (RFC-047)
+  | 'predictor'
   // the contrast: a sample capsule falling home with nothing on board to steer it
   | 'ballistic'
   // under a canopy nothing steers: named so the HUD does not go quiet (D, 2026-12-10)
@@ -149,6 +151,12 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     labGoal: 'entry-computer',
     module: 'systems/apollo-entry-guidance',
   },
+  predictor: {
+    id: 'predictor',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/entry-predictor',
+  },
   'landing-throttle': {
     id: 'landing-throttle',
     science: { tab: 'mission-phases', section: 'propulsive-landing' },
@@ -191,6 +199,9 @@ const DESCENT: Record<DescentGuidanceMode, FlightComputerId> = {
   kepler: 'cmc-kepler',
   final: 'cmc-final',
   throttle: 'landing-throttle',
+  predict: 'predictor',
+  'predict-coast': 'predictor',
+  'predict-final': 'predictor',
 };
 
 /**
@@ -228,6 +239,10 @@ const SKIP_NAMES: Record<
     upcontrol: 'change-first-entry',
     kepler: 'change-coast',
     final: 'change-second-entry',
+    // the predictor-corrector (RFC-047) under the same phase names
+    predict: 'change-first-entry',
+    'predict-coast': 'change-coast',
+    'predict-final': 'change-second-entry',
   },
 };
 

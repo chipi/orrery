@@ -611,7 +611,12 @@ export interface RawDescentProfile {
   entrySpeedFrame?: 'inertial' | 'relative';
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104) instead of the constant-bank
    *  solve. Needs `targetDownrangeKm` and a positive L/D. */
-  entryGuidance?: 'apollo-cmc';
+  /** The bank a predictor-corrector commanded (RFC-047), baked at build time by
+   *  `scripts/descent/bake-entry-schedules.ts`: cos(bank) held from each `tS` (s after entry) to the
+   *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
+   *  acceleration; no guidance runs in the browser. */
+  entryBankSchedule?: { tS: number; cos: number }[];
+  entryGuidance?: 'apollo-cmc' | 'predictor-corrector';
   /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
    *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
   entryComputerNames?: 'orion' | 'change';
@@ -653,6 +658,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     liftToDragRatio: raw.liftToDragRatio,
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
+    ...(raw.entryBankSchedule ? { entryBankSchedule: raw.entryBankSchedule } : {}),
     ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),
     ...(raw.entryLoadLimitG != null ? { entryLoadLimitG: raw.entryLoadLimitG } : {}),
     ...(raw.entryRolling ? { entryRolling: true } : {}),

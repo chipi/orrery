@@ -28,7 +28,7 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "Apollo 13 Mission Report MSC-02680, Table 4-III(b) (PDF p.20), fourth midcourse correction row: entry interface flight-path angle \"-6.26\" deg, velocity \"36 210.9\" ft/sec (the best-estimate value, 36,210.6 ft/s and -6.269 deg, is the SP-4029 one below and is used); section 4 (PDF p.21): \"Landing occurred at 142:54:41 in the Pacific Ocean at 21 degrees 38.4 minutes south latitude and 165 degrees 21.7 minutes west longitude, which was about 1 mile from the target point\"; Table A-I (PDF p.143): \"Entry 12 361.4\" lb (5,607 kg); section 8.10 (PDF p.72): \"The guided entry was normal in all respects ... The first acceleration peak reached approximately 5g\"; \"the spacecraft remained in the stable I flotation attitude\". The report text (PDF p.19) says the third midcourse raised the angle \"to minus 6.52 degrees\", which disagrees with its own table (-6.24 / -6.26); the table and SP-4029 are used",
+      "l": "Apollo 13 Mission Report MSC-02680, Table 4-III(b) (PDF p.20), fourth midcourse correction row: entry interface flight-path angle \"-6.26\" deg, velocity \"36 210.9\" ft/sec (the best-estimate value, 36,210.6 ft/s and -6.269 deg, is the SP-4029 one below and is used); section 4 (PDF p.21): \"Landing occurred at 142:54:41 in the Pacific Ocean at 21 degrees 38.4 minutes south latitude and 165 degrees 21.7 minutes west longitude, which was about 1 mile from the target point\"; Table A-I (PDF p.143): \"Entry 12 361.4\" lb (5,607 kg); section 8.10 (PDF p.72): \"The guided entry was normal in all respects ... The first acceleration peak reached approximately 5g\"; \"the spacecraft remained in the stable I flotation attitude\". The report text (PDF p.19) says the third midcourse raised the angle \"to minus 6.52 degrees\", which disagrees with its own table (-6.24 / -6.26); the table and SP-4029 are used. Entry inclination 30.77° (Earth's rotation, 0.9.16): Apollo 13 Mission Report MSC-02680, Table 4-II: entry heading 77.21° at 28.23° S",
       "u": "https://ntrs.nasa.gov/api/citations/19710003598/downloads/19710003598.pdf"
     },
     {
@@ -42,10 +42,6 @@
     {
       "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
       "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
-    },
-    {
-      "l": "Entry inclination 30.77° (Earth's rotation, 0.9.16): Apollo 13 Mission Report MSC-02680, Table 4-II: entry heading 77.21° at 28.23° S",
-      "u": "https://ntrs.nasa.gov/api/citations/19710003598/downloads/19710003598.pdf"
     }
   ],
   "estimatedFields": [

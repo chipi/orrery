@@ -50,7 +50,7 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "Wikipedia: landed 17 September 2021, 05:34:09 UTC at the Dongfeng landing site, 41°37′42.7″N 100°04′28.2″E",
+      "l": "Wikipedia: landed 17 September 2021, 05:34:09 UTC at the Dongfeng landing site, 41°37′42.7″N 100°04′28.2″E. Entry inclination 41.4° (Earth's rotation, 0.9.16): Tiangong's orbit, Wikipedia infobox: 41.4° (second-hand)",
       "u": "https://en.wikipedia.org/wiki/Shenzhou_12"
     },
     {
@@ -60,10 +60,6 @@
     {
       "l": "Shenzhou: the re-entry module of every flight; the entry figures are the Shenzhou 1 profile's, not Shenzhou 12's own",
       "u": "https://en.wikipedia.org/wiki/Shenzhou_(spacecraft)"
-    },
-    {
-      "l": "Entry inclination 41.4° (Earth's rotation, 0.9.16): Tiangong's orbit, Wikipedia infobox: 41.4° (second-hand)",
-      "u": "https://en.wikipedia.org/wiki/Shenzhou_12"
     },
     {
       "l": "Maximum entry load 4 g: 神舟飞船返回舱采用半弹道直接再入方式……最大再入过载 4g (Ye Peijian et al., CAST, Scientia Sinica Technologica 45(3):229-238, 2015, p. 232); flown here as the entry's load limit in place of a range target (0.9.16)",

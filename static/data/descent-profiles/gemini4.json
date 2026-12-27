@@ -38,20 +38,12 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
-      "l": "Gemini IV Mission Report (MSC-G-R-65-3): 7.7 g; drogue 97:50:53 at 40,000 ft, main 97:52:11, landing 97:56:12",
+      "l": "Gemini IV Mission Report (MSC-G-R-65-3): 7.7 g; drogue 97:50:53 at 40,000 ft, main 97:52:11, landing 97:56:12. Entry inclination 32.53° (Earth's rotation, 0.9.16): Gemini IV Mission Report MSC-G-R-65-3, Table 4-III: inclination 32.53°. Rolling entry: the onboard computer failed, so Gemini IV flew an open-loop zero-lift rolling entry (Gemini IV Mission Report MSC-G-R-65-3); flown here at zero vertical lift, no range control (0.9.16)",
       "u": "https://ntrs.nasa.gov/api/citations/19670095754/downloads/19670095754.pdf"
     },
     {
       "l": "Estimated entry angle retuned 1.5° → 1.585° for the US Standard Atmosphere 1976 table (2026-11-25), and 1.585° → 1.624° for the Gemini drag area recalibrated to Apollo 4's flight-derived Cd 1.25 (2026-12-27), to the flown 7.7 g (Gemini IV Mission Report)",
       "u": "https://www.pdas.com/bigtables.html"
-    },
-    {
-      "l": "Entry inclination 32.53° (Earth's rotation, 0.9.16): Gemini IV Mission Report MSC-G-R-65-3, Table 4-III: inclination 32.53°",
-      "u": "https://ntrs.nasa.gov/api/citations/19670095754/downloads/19670095754.pdf"
-    },
-    {
-      "l": "Rolling entry: the onboard computer failed, so Gemini IV flew an open-loop zero-lift rolling entry (Gemini IV Mission Report MSC-G-R-65-3); flown here at zero vertical lift, no range control (0.9.16)",
-      "u": "https://ntrs.nasa.gov/api/citations/19670095754/downloads/19670095754.pdf"
     }
   ]
 }

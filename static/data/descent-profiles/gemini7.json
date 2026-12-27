@@ -36,7 +36,7 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
-      "l": "Gemini VII Mission Report (MSC-G-R-66-1): 4.5 g; drogue 330:29:30 at 50,000 ft, main 330:31:03 at 10,600 ft, landing 330:35:01; entry ~7,433 m/s, -1.40° (IBM reconstruction)",
+      "l": "Gemini VII Mission Report (MSC-G-R-66-1): 4.5 g; drogue 330:29:30 at 50,000 ft, main 330:31:03 at 10,600 ft, landing 330:35:01; entry ~7,433 m/s, -1.40° (IBM reconstruction). Entry at 400,000 ft (Earth-fixed, telemetry): 24,407.805 ft/s at -1.392°, range to target 1,776.4 nmi, bank command -60° (Gemini VII Mission Report MSC-G-R-66-1, Table 5.1.5-VIII, p. 5-36)",
       "u": "https://www.ibiblio.org/apollo/Documents/Gemini7MissionReport.pdf"
     },
     {
@@ -46,10 +46,6 @@
     {
       "l": "Entry inclination 28.89° (Earth's rotation, 0.9.16): NASA SP-4002, Appendix 1 Table A: inclination at retrofire 28.89°",
       "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
-    },
-    {
-      "l": "Entry at 400,000 ft (Earth-fixed, telemetry): 24,407.805 ft/s at -1.392°, range to target 1,776.4 nmi, bank command -60° (Gemini VII Mission Report MSC-G-R-66-1, Table 5.1.5-VIII, p. 5-36)",
-      "u": "https://www.ibiblio.org/apollo/Documents/Gemini7MissionReport.pdf"
     }
   ]
 }

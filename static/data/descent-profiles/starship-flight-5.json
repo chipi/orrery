@@ -35,7 +35,7 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "Starship Flight 5 (SpaceX's clock, liftoff at T+0:02): re-entry T+48:03, transonic 1:02:34, subsonic 1:03:43, landing flip 1:05:15, landing burn 1:05:20, splashdown 1:05:40 (SpaceX's timeline as Wikipedia carries it); trajectory -15 x 212 km x 26.2 deg, splash in the Indian Ocean (McDowell, JSR 838). docs/research/sources/2026-11-22-starship-flight-5-sourced.md. Lift-to-drag, Cd·A, the entry angle and the flip altitude are fitted to transonic 871 s, flip 1032 s and splashdown 1057 s after re-entry (model: 869, 1031, 1054); the landing burn is capped at three sea-level Raptors (~6.6 MN). The entry speed and the splash point are estimates: no source gives the coordinates, only the Indian Ocean.",
+      "l": "Starship Flight 5 (SpaceX's clock, liftoff at T+0:02): re-entry T+48:03, transonic 1:02:34, subsonic 1:03:43, landing flip 1:05:15, landing burn 1:05:20, splashdown 1:05:40 (SpaceX's timeline as Wikipedia carries it); trajectory -15 x 212 km x 26.2 deg, splash in the Indian Ocean (McDowell, JSR 838). docs/research/sources/2026-11-22-starship-flight-5-sourced.md. Lift-to-drag, Cd·A, the entry angle and the flip altitude are fitted to transonic 871 s, flip 1032 s and splashdown 1057 s after re-entry (model: 869, 1031, 1054); the landing burn is capped at three sea-level Raptors (~6.6 MN). The entry speed and the splash point are estimates: no source gives the coordinates, only the Indian Ocean.. Entry speed frame: the estimated 7,400 m/s matches the Earth-relative speed (vis-viva on JSR 838's -15 x 212 km x 26.2° trajectory gives about 7,820 m/s inertial at 120 km, less the air's 420 m/s along track), so it is flown as Earth-relative (0.9.16). Estimated L/D and entry angle refitted under Earth's rotation (0.9.16): L/D 0.5 -> 0.4 (the flip-to-transonic gap, 161 s on SpaceX's clock, fixes it) and 0.7° -> 1.69° (the flip at T+1:05:15); Cd·A 300 m² kept. Model: transonic 872 s, flip 1,032.6 s, splashdown 1,055.2 s after re-entry (flown 871, 1,032, 1,057)",
       "u": "https://planet4589.org/space/jsr/back/news.838.txt"
     },
     {
@@ -45,14 +45,6 @@
     {
       "l": "Entry inclination 26.2° (Earth's rotation, 0.9.16): Jonathan's Space Report 838 via Wikipedia: 26.2° (second-hand)",
       "u": "https://en.wikipedia.org/wiki/Starship_flight_test_5"
-    },
-    {
-      "l": "Entry speed frame: the estimated 7,400 m/s matches the Earth-relative speed (vis-viva on JSR 838's -15 x 212 km x 26.2° trajectory gives about 7,820 m/s inertial at 120 km, less the air's 420 m/s along track), so it is flown as Earth-relative (0.9.16)",
-      "u": "https://planet4589.org/space/jsr/back/news.838.txt"
-    },
-    {
-      "l": "Estimated L/D and entry angle refitted under Earth's rotation (0.9.16): L/D 0.5 -> 0.4 (the flip-to-transonic gap, 161 s on SpaceX's clock, fixes it) and 0.7° -> 1.69° (the flip at T+1:05:15); Cd·A 300 m² kept. Model: transonic 872 s, flip 1,032.6 s, splashdown 1,055.2 s after re-entry (flown 871, 1,032, 1,057)",
-      "u": "https://planet4589.org/space/jsr/back/news.838.txt"
     }
   ]
 }

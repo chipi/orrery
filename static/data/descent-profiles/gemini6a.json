@@ -36,7 +36,7 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
-      "l": "Gemini 6/7 re-entry reconstruction (IBM): 400,000 ft at ~7,430 m/s, -1.42°; drogue 50,000 ft, main 10,600 ft",
+      "l": "Gemini 6/7 re-entry reconstruction (IBM): 400,000 ft at ~7,430 m/s, -1.42°; drogue 50,000 ft, main 10,600 ft. Entry at 400,000 ft (Earth-fixed, telemetry): 24,389.179 ft/s at -1.422°, 28.822° N 260.481° E (IBM GT-7/6 Re-entry Mission Reconstruction Report 66-554-0040, Tables I-II, Supplemental Report 5 to MSC-G-R-66-2); target 3,204 km = great circle from there to the planned landing point 23.61° N 67.83° W (TRW Note 66 FMT-230, Table 9)",
       "u": "https://www.ibiblio.org/apollo/Documents/Gemini-6-7-PostFlightReports.pdf"
     },
     {
@@ -46,10 +46,6 @@
     {
       "l": "Entry inclination 28.89° (Earth's rotation, 0.9.16): NASA SP-4002, Appendix 1 Table A: inclination at retrofire 28.89°",
       "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
-    },
-    {
-      "l": "Entry at 400,000 ft (Earth-fixed, telemetry): 24,389.179 ft/s at -1.422°, 28.822° N 260.481° E (IBM GT-7/6 Re-entry Mission Reconstruction Report 66-554-0040, Tables I-II, Supplemental Report 5 to MSC-G-R-66-2); target 3,204 km = great circle from there to the planned landing point 23.61° N 67.83° W (TRW Note 66 FMT-230, Table 9)",
-      "u": "https://www.ibiblio.org/apollo/Documents/Gemini-6-7-PostFlightReports.pdf"
     }
   ]
 }

@@ -26,7 +26,7 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "Apollo 17 Mission Report JSC-07904 (Mar 1973): section 3.4, \"The command module entered the atmosphere 1200 miles from the landing point\"; SP-4029 timeline entry interface 301:38:38 (19:11:38 GMT 19 December 1972), drogues 301:46:22, mains 301:47:13, splashdown 301:51:59 (19:24:59 GMT; the MR prints 1925) at 17 deg 52.8 min S, 166 deg 6.6 min W (computer), 1.3 n.mi short of the target, USS Ticonderoga. Quote: \"The command module landed normally and remained in the stable I attitude.\" Command module weight after separation 13,152 lb (5,966 kg) is an OCR reading the mission-report scan does not confirm (landing weight 12,120 lb, SP-4029)",
+      "l": "Apollo 17 Mission Report JSC-07904 (Mar 1973): section 3.4, \"The command module entered the atmosphere 1200 miles from the landing point\"; SP-4029 timeline entry interface 301:38:38 (19:11:38 GMT 19 December 1972), drogues 301:46:22, mains 301:47:13, splashdown 301:51:59 (19:24:59 GMT; the MR prints 1925) at 17 deg 52.8 min S, 166 deg 6.6 min W (computer), 1.3 n.mi short of the target, USS Ticonderoga. Quote: \"The command module landed normally and remained in the stable I attitude.\" Command module weight after separation 13,152 lb (5,966 kg) is an OCR reading the mission-report scan does not confirm (landing weight 12,120 lb, SP-4029). Entry inclination 66.53° (Earth's rotation, 0.9.16): Apollo 17 Mission Report JSC-07904, Table 3-III: entry heading 156.53° at 0.71° N",
       "u": "https://ntrs.nasa.gov/api/citations/19730015117/downloads/19730015117.pdf"
     },
     {
@@ -40,10 +40,6 @@
     {
       "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
       "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
-    },
-    {
-      "l": "Entry inclination 66.53° (Earth's rotation, 0.9.16): Apollo 17 Mission Report JSC-07904, Table 3-III: entry heading 156.53° at 0.71° N",
-      "u": "https://ntrs.nasa.gov/api/citations/19730015117/downloads/19730015117.pdf"
     }
   ],
   "estimatedFields": [

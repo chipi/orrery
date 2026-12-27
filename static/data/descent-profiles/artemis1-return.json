@@ -36,7 +36,7 @@
   ],
   "provenance": [
     {
-      "l": "Rea, McNamara, Kane, Orion Artemis I Entry Performance, AAS 24-174 (NASA JSC, Feb 2024): Table 1 entry interface at 400,000 ft geodetic, inertial velocity 36,062.66 ft/s (10,991.9 m/s), inertial flight-path angle -5.66367 deg, range-to-target 3,176.65 n mi (5,883.16 km); skip apogee 287.4 kft (87.6 km); peak loads 4.05 g and 3.89 g (Fig. 10 callouts); PredGuid phases from EI: Up Control 102.5 s, Ballistic 256.5 s, Final 551.4 s; Table 4: drogue deployed at 22,273.99 ft (6,789 m), main at 6,352.48 ft (1,936 m), splashdown 27.34852 N, -118.10181; 'PredGuid builds on the heritage of Apollo's entry guidance algorithm'",
+      "l": "Rea, McNamara, Kane, Orion Artemis I Entry Performance, AAS 24-174 (NASA JSC, Feb 2024): Table 1 entry interface at 400,000 ft geodetic, inertial velocity 36,062.66 ft/s (10,991.9 m/s), inertial flight-path angle -5.66367 deg, range-to-target 3,176.65 n mi (5,883.16 km); skip apogee 287.4 kft (87.6 km); peak loads 4.05 g and 3.89 g (Fig. 10 callouts); PredGuid phases from EI: Up Control 102.5 s, Ballistic 256.5 s, Final 551.4 s; Table 4: drogue deployed at 22,273.99 ft (6,789 m), main at 6,352.48 ft (1,936 m), splashdown 27.34852 N, -118.10181; 'PredGuid builds on the heritage of Apollo's entry guidance algorithm'. Entry inclination 85.81° (Earth's rotation, 0.9.16): NASA AAS 24-174 (Rea et al.), Table 1: entry azimuth 4.654° at 25.828° S",
       "u": "https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf"
     },
     {
@@ -54,10 +54,6 @@
     {
       "l": "Bibb, Walker, Brauckmann & Robinson (NASA), Development of the Orion Crew Module Static Aerodynamic Database, Part I: Hypersonic (NTRS 20110013644): \"The spherical heatshield and conical backshell have been scaled to a maximum diameter of 198 in compared to Apollo's 154 in\" (section II.A). A scaled shape keeps its coefficients, so Cd·A = Apollo 4's flight-derived hypersonic Cd, about 1.25 (NASA TN D-5399), × π(5.029 m / 2)² = 24.83 m² (derived, an estimate)",
       "u": "https://ntrs.nasa.gov/api/citations/20110013644/downloads/20110013644.pdf"
-    },
-    {
-      "l": "Entry inclination 85.81° (Earth's rotation, 0.9.16): NASA AAS 24-174 (Rea et al.), Table 1: entry azimuth 4.654° at 25.828° S",
-      "u": "https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf"
     }
   ]
 }

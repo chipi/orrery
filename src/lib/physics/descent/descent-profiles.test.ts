@@ -276,7 +276,7 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
       // Apollo Flight Journal day 9, 211:45:34 and 215:19:55 GET), and the model sits 7 % under that
       // plan. With the TN D-5399 drag area (0.9.16) it reads 5.74 g (-15 %, was
       // -10.5 %); the band opened from 0.89 to 0.84, owner's go 2026-12-27. Earth's rotation (0.9.16)
-      // lowers every lift-up first pulse by another 1-3 % (less air-relative speed): Apollo 14 to
+      // lowers every lift-up first pulse by another 2-4 % (less air-relative speed): Apollo 14 to
       // 5.56 g (floor 0.82), Apollo 12 to 5.84 and Apollo 16 to 6.37 g (floor 0.88), owner's go
       // 2026-12-27.
       const low = id === 'apollo14-splashdown' ? 0.82 : 0.88;

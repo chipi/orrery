@@ -592,6 +592,15 @@ export interface RawDescentProfile {
    *  L/D, the entry computer solves the bank that lands here. MODEL ESTIMATE — declare in
    *  `estimatedFields`. Absent = full lift-up (open loop). */
   targetDownrangeKm?: number;
+  /** Earth only: the inclination (deg) to the equator of the orbit or return trajectory the vehicle
+   *  enters from. With it the entry flies Earth's rotation (0.9.16): drag, heating and dynamic
+   *  pressure on the air-relative speed, and the Coriolis term 2ω·cos i in the flight-path angle.
+   *  The air's speed along a ground track is ω·r·cos i at any latitude. Absent: no rotation. */
+  entryInclinationDeg?: number;
+  /** Frame of `entryState.velocityMs` and its angle when `entryInclinationDeg` is set: 'inertial'
+   *  (Apollo's tabulated entry speeds; the default) is converted to air-relative at the interface,
+   *  'relative' (Earth-fixed, as Gemini's reports tabulate) is flown as given. */
+  entrySpeedFrame?: 'inertial' | 'relative';
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104) instead of the constant-bank
    *  solve. Needs `targetDownrangeKm` and a positive L/D. */
   entryGuidance?: 'apollo-cmc';
@@ -636,6 +645,8 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     liftToDragRatio: raw.liftToDragRatio,
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
+    ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),
+    ...(raw.entrySpeedFrame ? { entrySpeedFrame: raw.entrySpeedFrame } : {}),
     ...(raw.entryComputerNames ? { entryComputerNames: raw.entryComputerNames } : {}),
     dynamicGamma: raw.dynamicGamma,
     retroPropellantKg: raw.retroPropellantKg,

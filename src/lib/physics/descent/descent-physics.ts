@@ -36,6 +36,7 @@ import {
   SURFACE_DENSITY_KGM3,
 } from './descent-physics-constants';
 import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
+import { EARTH_SIDEREAL_DAY_S } from '../util/constants';
 // Powered-descent throttle law now lives in the kernel SYSTEMS layer (ADR-087).
 import { poweredDescentThrottle } from '../systems/powered-descent';
 // Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
@@ -283,6 +284,15 @@ export interface DescentProfile {
    * lift-up.
    */
   targetDownrangeKm?: number;
+  /** Earth only: the inclination (deg) to the equator of the orbit or return trajectory the vehicle
+   *  enters from. With it the entry flies Earth's rotation (0.9.16): drag, heating and dynamic
+   *  pressure on the air-relative speed, and the Coriolis term 2ω·cos i in the flight-path angle.
+   *  The air's speed along a ground track is ω·r·cos i at any latitude. Absent: no rotation. */
+  entryInclinationDeg?: number;
+  /** Frame of `entryState.velocityMs` and its angle when `entryInclinationDeg` is set: 'inertial'
+   *  (Apollo's tabulated entry speeds; the default) is converted to air-relative at the interface,
+   *  'relative' (Earth-fixed, as Gemini's reports tabulate) is flown as given. */
+  entrySpeedFrame?: 'inertial' | 'relative';
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104): the computer steers to
    *  `targetDownrangeKm` every 2 s from what it senses, instead of flying one pre-solved bank. */
   entryGuidance?: 'apollo-cmc';
@@ -601,6 +611,24 @@ export function integrateDescent(
   // integrated while in a GAMMA_DYNAMICAL phase, else pinned to gammaDegFor each
   // step. `liftBonus` = L/D applied as a fraction of drag in the γ EOM.
   let gammaRad = gammaDegFor(profile.phases[0], profile) * DEG2RAD;
+  // Earth's rotation (0.9.16): the air moves at ω·r·cos i along the ground track, so the vehicle
+  // flies its air-relative speed (drag, heating, q) with the Coriolis term 2ω·cos i lifting it on a
+  // prograde track; the centrifugal ω²r terms (~0.03 m/s²) are left out. An inertial entry state is
+  // converted to air-relative here.
+  const rotOmegaCosI =
+    body === 'earth' && profile.entryInclinationDeg != null
+      ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg * DEG2RAD)) / EARTH_SIDEREAL_DAY_S
+      : 0;
+  const airAlong = (alt: number) => rotOmegaCosI * (R_BODY_M[body] + alt);
+  if (rotOmegaCosI !== 0 && profile.entrySpeedFrame !== 'relative') {
+    const vh = v * Math.cos(gammaRad) - airAlong(h);
+    const vd = v * Math.sin(gammaRad);
+    v = Math.hypot(vh, vd);
+    gammaRad = Math.atan2(vd, vh);
+  }
+  /** Inertial speed from the air-relative speed `vr` at angle `gam` and height `alt`. */
+  const inertialSpeed = (vr: number, gam: number, alt: number) =>
+    Math.hypot(vr * Math.cos(gam) + airAlong(alt), vr * Math.sin(gam));
   const liftBonus = profile.liftToDragRatio ?? 0;
   const hasLift = liftBonus > 0;
   // may the capsule climb (γ < 0) and skip: a lifting one always; a lift-free one only on request
@@ -851,7 +879,8 @@ export function integrateDescent(
             // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
             const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
             const cmd = cmc.step({
-              vFps: v * ftS,
+              // The CMC navigates in inertial velocity (the IMU's).
+              vFps: inertialSpeed(v, gammaRad, h) * ftS,
               rdotFps: -v * sinG * ftS,
               // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
               dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
@@ -876,7 +905,8 @@ export function integrateDescent(
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
           (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /
-          Math.max(v, 1);
+            Math.max(v, 1) -
+          2 * rotOmegaCosI;
         gammaRad += dGammaDt * dt;
         // A LIFTING entry may loft (γ<0 = climbing back up) — that IS the super-circular skip
         // (ADR-089), so don't floor it. A non-lifting capsule can't fly upward: floor γ at ~0.1°.
@@ -917,11 +947,18 @@ export function integrateDescent(
             stoppedEarly = true;
             break;
           }
-          coastEnergy = (v * v) / 2 - muBody / (bodyRadiusM + h); // enter the vacuum coast
+          // enter the vacuum coast; the energy is the inertial one
+          const vi = inertialSpeed(v, gammaRad, h);
+          coastEnergy = (vi * vi) / 2 - muBody / (bodyRadiusM + h);
         } else if (coastEnergy !== null) {
-          // Conserve energy: v = √(2·(E + μ/r)). Gravity is conservative, so the coast keeps E.
-          const vSq = 2 * (coastEnergy + muBody / (bodyRadiusM + h));
-          if (vSq > 0) v = Math.sqrt(vSq);
+          // Conserve energy: v = √(2·(E + μ/r)). Gravity is conservative, so the coast keeps E;
+          // with Earth's rotation, back to the air-relative speed along the same path angle.
+          const viSq = 2 * (coastEnergy + muBody / (bodyRadiusM + h));
+          if (viSq > 0) {
+            const w = airAlong(h) * Math.cos(gammaRad);
+            const a = airAlong(h);
+            v = -w + Math.sqrt(Math.max(0, w * w - a * a + viSq));
+          }
         }
       } else if (lofted && !aboveSkip) {
         // Fell back into the atmosphere — the second entry pulse begins; drag resumes.

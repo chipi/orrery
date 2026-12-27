@@ -82,7 +82,9 @@ direct-render tier or scene shows ACES + sRGB. Rules (guarded by `output-step-ru
 
 ## `/fly` helio scene — moons and the 2D canvas
 
-`fly-helio-scene.ts` owns the decorative moons (`MOON_SYSTEM`). The nine planetary-moon
+`fly-helio-scene.ts` owns the decorative moons (`MOON_SYSTEM`). Each heads for its true orbital
+longitude on the sim date (`physics/ephemeris/moon-phases.ts`) at no more than a calm cap
+(`moon-phase-follow.ts`, shared with `explore-solar-scene.ts`; ADR-112). The nine planetary-moon
 destinations load their `static/textures/2k_<id>.jpg` the first time they are shown or targeted
 (`moonTextures`, passed by `fly-scene-host.ts`); `setTargetMoon` highlights the one a plan flight
 names (`mission.targetMoon`). `fly-frame-runner.ts` `draw2d` is the 2D canvas; its line values, scale

@@ -93,7 +93,8 @@ Evidence gathered on 2026-12-26 after the table above. Nothing has been applied 
 - JAXA (owner, 2026-12-26): resizing and padding are not on JAXA's list of modifications, so the SLIM panorama and mmx/02 stay. mmx/02's square was a centre crop; it is now padded, and crop-variants pads listed slots (PAD_SQUARE_SLOTS). Credits read "Courtesy of JAXA". Not reviewed: the MMX mission mark in badge-provenance.json, also JAXA-OPEN.
 - P3 (owner, 2026-12-26): Chang'e 5 and 6 panoramas kept under the new `fair-use-agency` label; Chang'e 3's mosaic dropped (Moon panoramas now 29). The `CNSA-EDU` allowlist entry stays only for unshipped Mars/fleet configs; its rationale was not rewritten.
 - P2 (owner, 2026-12-26): 1,613 Commons rows without a recorded page id re-read from Commons (per-row diff: p2-commons-diff.csv). 1,567 verified and applied (581 author fixes with the same licence, 511 licence changes, 99 of them public domain → CC BY/BY-SA); Eris and Haumea → PD-NASA; "Attribution" and "No known copyright restrictions" added to the allowlist (12 rows); 14 untagged NASA/JPL Photojournal rows → PD-NASA; Luna 17 panorama (English Wikipedia non-free) → fair-use-agency, credited Roscosmos.
-- Open: 15 SVG/PDF rows (8 files) keep an agency-guessed licence (the builder skips Commons lookups for SVG/PDF; P1 did not cover that path); Hera (below); P5 (optional).
+- SVG/PDF follow-up (owner, 2026-12-27): of 8 slots recorded as an SVG or PDF, 3 are real drawings, relabelled from Commons (voskhod-11a57/01–02 Attribution "GW_Simulations"; shenzhou/02 CC BY-SA 3.0, Jon C after Craigboy). 5 were photos with the wrong source; image-find-source.mjs found 4 (luna-16/02 Joris Wegner CC BY-SA 4.0, luna-16/03 Bembmv CC BY-SA 3.0, luna-16/04 Stolbovsky CC BY 4.0, beresheet/04 TaBaZzz CC BY-SA 4.0), applied with backfill-provenance-commons.ts; progress-m/01 not found (179 candidates) and dropped. The science diagrams under static/images/science/ with SVG sources were already verified.
+- Open: Hera (below); P5 (optional).
 
 ### Images that need a free alternative
 
@@ -107,3 +108,4 @@ One list for every slot that lost, or will lose, its picture over rights. Each c
 | `missions/vostok-2` (old 05) | Titov, Khrushchev, Gagarin, 1961 | Deleted from Commons | Dropped 2026-12-26; look for a free 1961 Titov photo |
 | `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Dropped 2026-12-26. Owner: no replacement; the site keeps its orbital, regional and context views |
 | `missions/hera/01` | Hera in orbit (the gallery's only image) | Deleted from Commons | Find a replacement before removing (ESA publishes Hera images under CC BY-SA 3.0 IGO) |
+| `fleet-galleries/progress-m` (old 01) | A Soyuz launch in winter | Source unknown (recorded as an unrelated SVG; no match in 179 candidates) | Dropped 2026-12-27; look for a Progress-M launch photo |

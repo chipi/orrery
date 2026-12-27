@@ -4253,7 +4253,7 @@
       "scored_at": "2026-05-22T09:02:25.347Z",
       "scoring_cost_usd": 0.007476
     },
-    "/images/fleet-galleries/progress-m/02.jpg": {
+    "/images/fleet-galleries/progress-m/01.jpg": {
       "score": 9,
       "subject": "The Russian Mir space station photographed against a black space background, showing its full modular configuration with multiple docked modules, solar panels, and a Soyuz spacecraft attached.",
       "category": "orbital",
@@ -4262,14 +4262,14 @@
         "y": 0.5
       },
       "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/02.1x1.jpg"
+        "1x1": "/images/fleet-galleries/progress-m/01.1x1.jpg"
       },
       "rejected_by": null,
       "fallback": false,
       "scored_at": "2026-05-22T09:02:29.025Z",
       "scoring_cost_usd": 0.006441
     },
-    "/images/fleet-galleries/progress-m/03.jpg": {
+    "/images/fleet-galleries/progress-m/02.jpg": {
       "score": 9,
       "subject": "The Russian Mir space station photographed from Space Shuttle Atlantis in low Earth orbit, with Earth's blue limb and cloud cover visible in the background.",
       "category": "orbital",
@@ -4278,14 +4278,14 @@
         "y": 0.52
       },
       "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/03.1x1.jpg"
+        "1x1": "/images/fleet-galleries/progress-m/02.1x1.jpg"
       },
       "rejected_by": null,
       "fallback": false,
       "scored_at": "2026-05-22T09:02:32.304Z",
       "scoring_cost_usd": 0.005961
     },
-    "/images/fleet-galleries/progress-m/04.jpg": {
+    "/images/fleet-galleries/progress-m/03.jpg": {
       "score": 9,
       "subject": "Russian Mir space station photographed in orbit against the curved blue limb of Earth with cloud-covered ocean below.",
       "category": "orbital",
@@ -4294,7 +4294,7 @@
         "y": 0.45
       },
       "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/04.1x1.jpg"
+        "1x1": "/images/fleet-galleries/progress-m/03.1x1.jpg"
       },
       "rejected_by": null,
       "fallback": false,
@@ -11635,22 +11635,6 @@
       "fallback": false,
       "scored_at": "2026-05-24T01:03:29.284Z",
       "scoring_cost_usd": 0.007131
-    },
-    "/images/fleet-galleries/progress-m/01.jpg": {
-      "score": 1,
-      "subject": "Completely black image with no visible content or subject matter.",
-      "category": "other",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.5
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/01.1x1.jpg"
-      },
-      "rejected_by": "score-below-threshold",
-      "fallback": false,
-      "scored_at": "2026-05-24T01:03:32.496Z",
-      "scoring_cost_usd": 0.004821000000000001
     },
     "/images/fleet-galleries/r-7-vostok/03.jpg": {
       "score": 2,

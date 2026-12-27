@@ -150,7 +150,10 @@ Open from that work:
   above the published trim 0.2–0.25.
 - **Shenzhou's 4 g** (CAST) is unreachable at L/D 0.2 (5.25 g at any angle): the drag/L/D model,
   not the guidance.
-- **Artemis I and II** stay on the CMC stand-in until the predictor is validated for Orion.
+- **Artemis I and II: done** (ADR-113 amendment): PredGuid, the CMC with the numeric predictor
+  through the skip (Artemis I), its direct mode (Artemis II).
+- **Shenzhou and the predictor: decided, not built.** No landing range is published (searched twice);
+  a predictor aimed at the 3,000 km estimate would only reproduce it.
 - **Six Earth profiles fly without rotation** (no inclination found): Artemis II, Hayabusa 2, Luna
   16 and 24, Freedom 7, Liberty Bell 7.
 - **The low-orbit capsules' peaks** still run above flown (Gemini VII 5.36 vs 4.5 g with sourced

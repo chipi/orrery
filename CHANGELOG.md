@@ -15,6 +15,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 - **Earth entries fly Earth's rotation.** Drag, heating and dynamic pressure use the air-relative speed, with the Coriolis and centrifugal terms; 51 Earth profiles carry their entry inclination and speed frame. Lunar first pulses read 2–4 % lower; every lunar splashdown lands within 4 % of its flown time.
 - **The Apollo CMC targets the rotating landing point** as Comanche 055 did (Apollo 11 splashes down at 922 s against 929 flown).
 - **Chang'e 5 and 6 fly a predictor-corrector** (RFC-047), run at build time with its bank baked into the profile; /fly names the computer. Their first peak reads about 18 % above flown.
+- **Orion flies PredGuid**: Apollo's guidance with a numeric predictor through the skip, as NASA describes it. Artemis I reads 4.33 / 3.75 g (flown 4.05 / 3.89); Artemis II flies its direct entry (4.30 g, planned 3.9).
 - **Gemini VI-A, VII and VIII** fly their sourced 400,000 ft states and ranges to target; Gemini IV flies its rolling entry; Shenzhou carries CAST's 4 g load limit (not reachable at its L/D, flagged); Starship flight 5's estimates were refitted to SpaceX's timeline.
 - **Mars and Titan** join the Lab's entry corridor (Curiosity and Huygens as flown points); the legend says lifting or ballistic.
 - **The moons on /fly and /explore** sit where they really were on the sim date (a JPL Horizons fit, 1950–2100, within 2°) and drift calmly when the clock is fast.

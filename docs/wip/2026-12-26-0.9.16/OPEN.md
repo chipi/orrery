@@ -6,6 +6,14 @@ go), deployed (run 51974285898), `validate-prod` 77 passed / 0 failed with foote
 Its list, with the evidence behind each item: [0.9.15 OPEN.md](../2026-12-17-0.9.15/OPEN.md);
 its decisions: ADR-108 to ADR-112.
 
+## Close-out (scope locked 2026-12-27; waiting for a quiet machine)
+
+The work is done and committed locally on `tech-debt/0.9.16`, nothing pushed. Left: run
+`npm run close-out` when the machine is free (tooling, `preflight:full` with route budgets, cold
+lint, coverage, full e2e on the three projects; one table, logs in `.cache/close-out/`), tell
+anyone sharing the machine first, fix what it finds, then push and open the batch's one PR.
+Last green (2026-12-27): unit 751 files, 11,925 tests; svelte-check 0 errors; validate-data.
+
 ## Start here (handoff from the 0.9.15 session)
 
 **Done 2026-12-27:** `npm ci` run; the 0.9.15 worktree and local branch deleted (checked unused first).

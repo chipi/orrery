@@ -1356,9 +1356,14 @@ describe('systems · ascent guidance (PEG lofts the arc, via the real integrator
   it('PEG lofts the arc below the horizon and still reaches orbit', () => {
     const r = compute('ascent-guidance', { upperThrustKN: 220, targetOrbitAltKm: 200 });
     expect(r.status.ok).toBe(true);
-    // the signature of closed-loop PEG on a low-TWR stage: commanded pitch goes negative.
-    expect(r.values.minPitchDeg.value).toBeLessThan(0);
-    expect(r.values.minPitchDeg.value).toBeGreaterThan(-40); // sane loft, not inverted
+    // the signature of closed-loop PEG on a low-TWR stage: commanded pitch goes negative
+    // (powered flight only; the coast after cutoff holds its last attitude, which is not a command).
+    const fig0 = r.figure as { minPitchDeg: number };
+    expect(fig0.minPitchDeg).toBeLessThan(0);
+    expect(fig0.minPitchDeg).toBeGreaterThan(-40); // sane loft, not inverted
+    // the loft climbs well above the 200 km target before settling into orbit.
+    expect(r.values.loftPeakKm.value).toBeGreaterThan(200);
+    expect(r.values.loftPeakKm.value).toBeLessThan(400);
     // the open→closed handoff happens partway into the flight (after the atmosphere).
     expect(r.values.handoffTimeS.value).toBeGreaterThan(30);
     expect(r.values.handoffTimeS.value).toBeLessThan(r.values.burnTimeS.value);
@@ -1374,6 +1379,14 @@ describe('systems · ascent guidance (PEG lofts the arc, via the real integrator
     // the timeline has both regimes.
     expect(fig.samples.some((s) => !s.closedLoop)).toBe(true); // open-loop table phase
     expect(fig.samples.some((s) => s.closedLoop)).toBe(true); // closed-loop PEG phase
+  });
+
+  it("lower upper-stage thrust lofts higher (the goal's lesson), 150 → 320 kN", () => {
+    const peak = (kN: number) =>
+      compute('ascent-guidance', { upperThrustKN: kN, targetOrbitAltKm: 200 }).values.loftPeakKm
+        .value;
+    const peaks = [150, 180, 210, 240, 270, 300, 320].map(peak);
+    for (let i = 1; i < peaks.length; i++) expect(peaks[i]).toBeLessThan(peaks[i - 1]);
   });
 
   it('flying-computer is the first systems-family goal', () => {

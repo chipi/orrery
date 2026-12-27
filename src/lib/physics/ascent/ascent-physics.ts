@@ -1122,6 +1122,8 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       massKg: m,
       energy,
       apoapsisAltM,
+      perigeeAltM,
+      orbitGatePerigeeM: !directInsertion && !profile.injectionOrbit ? PERIGEE_TARGET_M : null,
       stageIndex,
       isFinalStage,
       coreThrustLitN: coreThrustLit,

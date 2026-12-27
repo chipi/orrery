@@ -534,7 +534,7 @@ test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
     await expect(fig.locator('.ff__readouts')).toContainText('1:23');
   });
 
-  test('the guidance figure: the handoff time, the dip below the horizon, and which steers when', async ({
+  test('the guidance figure: the handoff time, the loft peak, and which steers when', async ({
     page,
   }) => {
     await openLab(page, '/lab?goal=flying-computer');
@@ -542,7 +542,7 @@ test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Open→closed handoff T\+2:22\. Deepest lofted pitch -12\.4°/,
+      /Open→closed handoff T\+2:22\. Loft peak altitude 246 km/,
     );
     await fig.locator('.as-scrub').fill('60');
     await expect(fig.locator('.ff__readouts')).toContainText('Pitch table (open loop)');

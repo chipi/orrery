@@ -581,7 +581,8 @@ export type FigureSpec = FigureBase &
         }[];
         events: { type: string; t: number; pitchDeg: number }[];
         handoffTimeS: number; // when the open→closed handoff completes
-        minPitchDeg: number; // the deepest lofted dip (PEG below horizontal)
+        minPitchDeg: number; // the deepest commanded pitch of the powered closed-loop flight
+        loftPeakKm: number; // the highest point of the powered climb
         burnTimeS: number;
         reachedOrbit: boolean;
         karman?: { labelKey: string; altitudeKm: number; source: RefSourceId };

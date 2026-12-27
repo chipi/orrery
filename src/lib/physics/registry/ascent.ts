@@ -266,7 +266,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
     },
   ],
   outputs: [
-    { key: 'minPitchDeg', labelKey: 'lab.f.guidance.minpitch', units: 'deg' },
+    { key: 'loftPeakKm', labelKey: 'lab.f.guidance.loftpeak', units: 'km' },
     { key: 'handoffTimeS', labelKey: 'lab.f.guidance.handoff', units: 's' },
     { key: 'burnTimeS', labelKey: 'lab.f.guidance.burntime', units: 's' },
   ],
@@ -304,8 +304,15 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
         altKm: st.altKm,
         speedKms: st.speedKms,
       }));
-    const closed = s.states.filter((st) => st.altKm > HANDOFF_ALT_KM);
-    const minPitchDeg = closed.length ? Math.min(...closed.map((st) => deg(st.pitchRad))) : 90;
+    // Powered flight only: after cutoff the coast holds the last attitude, which is not a command
+    // (the card's old "deepest pitch" read that held attitude at the default, 0.9.16).
+    const poweredClosed = s.states.filter((st) => st.altKm > HANDOFF_ALT_KM && st.thrustN > 0);
+    const minPitchDeg = poweredClosed.length
+      ? Math.min(...poweredClosed.map((st) => deg(st.pitchRad)))
+      : 90;
+    // The loft: the highest point of the powered climb. Lower thrust lofts higher.
+    const powered = s.states.filter((st) => st.thrustN > 0);
+    const loftPeakKm = powered.length ? Math.max(...powered.map((st) => st.altKm)) : 0;
     const handoff = s.states.find((st) => st.altKm > HANDOFF_ALT_KM);
     const handoffTimeS = handoff ? handoff.t : s.totalDurationS;
     const nearest = (tt: number): (typeof s.states)[number] => {
@@ -320,7 +327,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
     }));
     return {
       values: {
-        minPitchDeg: { value: minPitchDeg, units: 'deg' },
+        loftPeakKm: { value: loftPeakKm, units: 'km' },
         handoffTimeS: { value: handoffTimeS, units: 's' },
         burnTimeS: { value: s.totalDurationS, units: 's' },
       },
@@ -338,6 +345,7 @@ export const ascentGuidance: FormulaDef<{ upperThrustKN: number; targetOrbitAltK
         events,
         handoffTimeS,
         minPitchDeg,
+        loftPeakKm,
         burnTimeS: s.totalDurationS,
         reachedOrbit: s.reachedOrbit,
         karman: KARMAN,

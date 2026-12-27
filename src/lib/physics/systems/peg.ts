@@ -28,6 +28,9 @@ export const PEG = {
   majorCycleS: 1,
   /** Freeze A,B when time-to-go drops below this — the 2×2 goes singular near burnout. */
   freezeTgoS: 8,
+  /** Freeze A,B when the integrator's orbit gate (a stable perigee) is this close. Wider than
+   *  `freezeTgoS`: PEG's solve already goes unsteady about 10 s before the gate cuts it off. */
+  gateFreezeS: 16,
   /** Cap |sin(pitch)| ≈ 30°. Above this the prograde (speed-building) component
    *  collapses (cos 0.5 → 87% of thrust wasted vertically) and a low-TWR stage
    *  pins itself up while not accelerating. A stage that can't hold with 30° of

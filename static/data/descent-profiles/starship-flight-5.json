@@ -9,11 +9,11 @@
   "entryState": {
     "altitudeM": 120000,
     "velocityMs": 7400,
-    "flightPathAngleDeg": 0.7
+    "flightPathAngleDeg": 1.69
   },
   "entryMassKg": 130000,
   "entryCdA": 300,
-  "liftToDragRatio": 0.5,
+  "liftToDragRatio": 0.4,
   "entryInclinationDeg": 26.2,
   "entrySpeedFrame": "relative",
   "retroPropellantKg": 15000,
@@ -48,6 +48,10 @@
     },
     {
       "l": "Entry speed frame: the estimated 7,400 m/s matches the Earth-relative speed (vis-viva on JSR 838's -15 x 212 km x 26.2° trajectory gives about 7,820 m/s inertial at 120 km, less the air's 420 m/s along track), so it is flown as Earth-relative (0.9.16)",
+      "u": "https://planet4589.org/space/jsr/back/news.838.txt"
+    },
+    {
+      "l": "Estimated L/D and entry angle refitted under Earth's rotation (0.9.16): L/D 0.5 -> 0.4 (the flip-to-transonic gap, 161 s on SpaceX's clock, fixes it) and 0.7° -> 1.69° (the flip at T+1:05:15); Cd·A 300 m² kept. Model: transonic 872 s, flip 1,032.6 s, splashdown 1,055.2 s after re-entry (flown 871, 1,032, 1,057)",
       "u": "https://planet4589.org/space/jsr/back/news.838.txt"
     }
   ]

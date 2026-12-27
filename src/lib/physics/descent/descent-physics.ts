@@ -714,6 +714,8 @@ export function integrateDescent(
   let rollDeg = 0;
   let rollRateDps = 0;
   let cmcMode: DescentGuidanceMode = 'lift-up';
+  let cmcFinal = false; // EGSW: the CMC has entered its final phase (P67)
+  let cmcRelVel = false; // RELVELSW: the CMC has switched to Earth-relative velocity
   let headingRad = 0;
   let lateralM = 0;
   let latAccel = 0;
@@ -904,14 +906,20 @@ export function integrateDescent(
             const xToGoM = (profile.targetDownrangeKm ?? 0) * 1000 - downrange;
             // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
             const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
-            // With Earth's rotation the CMC works inertially, as the real one did: inertial speed,
-            // and the range to where the Earth-fixed target will be when it lands, the target
-            // carried along the track at the air's speed over the remaining flight: the range over
-            // the mean ground speed still to come, about half the present one as the capsule slows.
-            const tToGoS = (2 * Math.max(0, xToGoM)) / Math.max(v * cosG, 300);
+            // With Earth's rotation the CMC works as Comanche 055 did (REENTRY_CONTROL, GETETA /
+            // SUBETA / UPDATERT): inertial speed until it falls below VS/2 ("SWITCH FROM INERTIAL TO
+            // RELATIVE VEL", RELVELSW, latched), and the target carried along by Earth's rate over a
+            // time to go of the range over that speed (THETAH·KT1/V), or in the final phase
+            // 1,000 s per radian of range (THETAH·KTETA, "1000X2PI").
+            const vInertial = inertialSpeed(v, gammaRad, h);
+            if (vInertial * ftS < CMC_ENTRY.vsatFps / 2) cmcRelVel = true;
+            const vCmc = cmcRelVel ? v : vInertial;
+            const tToGoS = cmcFinal
+              ? (1000 * Math.max(0, xToGoM)) / bodyRadiusM
+              : Math.max(0, xToGoM) / Math.max(vCmc, 1);
             const xToGoInertialM = xToGoM + airAlong(0) * tToGoS;
             const cmd = cmc.step({
-              vFps: inertialSpeed(v, gammaRad, h) * ftS,
+              vFps: vCmc * ftS,
               rdotFps: -v * sinG * ftS,
               // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
               dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
@@ -920,6 +928,7 @@ export function integrateDescent(
             });
             cmcRollDeg = cmd.rollDeg;
             cmcMode = CMC_MODE[cmd.phase];
+            if (cmd.phase === 'final' || cmd.phase === 'steering-off') cmcFinal = true;
           }
           curMode = cmcMode;
           const errDeg = ((((cmcRollDeg - rollDeg) % 360) + 540) % 360) - 180;

@@ -223,7 +223,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
     expect(s.events.some((e) => e.type === 'skip_out')).toBe(false);
     expect(s.guidance?.targetReachable).toBe(true);
     expect(s.touchdownSuccess).toBe(true);
-    expectInRange(s.peakDecel.g, 6.84 * 0.9, 6.84 * 1.1, 'apollo8 maximum g (6.84 flown)');
+    // 6.01 g with Earth's rotation (0.9.16): the air-relative entry meets less drag; the floor
+    // opened from 0.9 to 0.87 of flown, owner's go 2026-12-27.
+    expectInRange(s.peakDecel.g, 6.84 * 0.87, 6.84 * 1.1, 'apollo8 maximum g (6.84 flown)');
     const touch = s.events.find((e) => e.type === 'touchdown')!.t;
     expectInRange(touch, 869 * 0.9, 869 * 1.05, 'apollo8 splashdown (869 s flown)');
   });
@@ -231,8 +233,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // Apollo 11's guided entry against its postflight analysis (MSC, Feb 1970): first maximum
   // 6.73 g, minimum 0.48 g, second maximum 6.00 g, splashdown 929 s after entry interface. Every
   // input is sourced (L/D 0.282, range 2,772 km). Under the CMC's closed loop (ADR-104) the model
-  // flies UPCONTROL, as Apollo 11 did (P65), and reads 6.64 / 0.67 / 5.68 g, splashing down at 912 s
-  // (the fixed bank before it: 6.64 / 0.77 / 6.49 g, 879 s).
+  // flies UPCONTROL, as Apollo 11 did (P65); with Earth's rotation and Comanche 055's targeting
+  // (0.9.16) it reads 6.13 / 0.63 / 5.43 g, splashing down at 922 s (before: 6.64 / 0.67 / 5.68 g,
+  // 912 s).
   it('Apollo 11 flies lift-up through the first pulse, dips, pulses again and splashes on time', () => {
     const { s } = flight('apollo11-splashdown');
     const g = s.states.map((st) => st.decelG);
@@ -272,8 +275,11 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
       // own entry PAD predicted for the same entry ("Max g, 06.2; 36170, 6.39", corrected to 6.37,
       // Apollo Flight Journal day 9, 211:45:34 and 215:19:55 GET), and the model sits 7 % under that
       // plan. With the TN D-5399 drag area (0.9.16) it reads 5.74 g (-15 %, was
-      // -10.5 %); the band opened from 0.89 to 0.84, owner's go 2026-12-27.
-      const low = id === 'apollo14-splashdown' ? 0.84 : 0.9;
+      // -10.5 %); the band opened from 0.89 to 0.84, owner's go 2026-12-27. Earth's rotation (0.9.16)
+      // lowers every lift-up first pulse by another 1-3 % (less air-relative speed): Apollo 14 to
+      // 5.56 g (floor 0.82), Apollo 12 to 5.84 and Apollo 16 to 6.37 g (floor 0.88), owner's go
+      // 2026-12-27.
+      const low = id === 'apollo14-splashdown' ? 0.82 : 0.88;
       expectInRange(s.peakDecel.g, peak * low, peak * 1.1, `${id} first pulse (${peak} g flown)`);
       const touch = s.events.find((e) => e.type === 'touchdown')!.t;
       expectInRange(touch, splash * 0.9, splash * 1.05, `${id} splashdown (${splash} s flown)`);

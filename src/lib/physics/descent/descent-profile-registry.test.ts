@@ -129,18 +129,20 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(s.peakDecel.g).toBeGreaterThan(g * 0.8);
     expect(s.peakDecel.g).toBeLessThan(g * 1.1);
   });
-  // The skip entries come home guided (ADR-105): the Apollo CMC port flies them under Orion's and
-  // Chang'e's phase names; their gates are in skip-entries.test.ts.
+  // The skip entries come home guided: Artemis I on the Apollo CMC port under Orion's phase names
+  // (ADR-105), Chang'e 5 and 6 on the predictor-corrector's baked bank schedule under Chang'e's
+  // (RFC-047); their gates are in skip-entries.test.ts.
   it.each([
-    ['artemis1-return', 'orion'],
-    ['change5-return', 'change'],
-    ['change6-return', 'change'],
-  ] as const)('loads %s, a guided skip entry named as %s', async (id, names) => {
+    ['artemis1-return', 'orion', 'apollo-cmc'],
+    ['change5-return', 'change', 'predictor-corrector'],
+    ['change6-return', 'change', 'predictor-corrector'],
+  ] as const)('loads %s, a guided skip entry named as %s', async (id, names, guidance) => {
     const p = await loadDescentProfileFile(id, serve(id));
     expect(p?.body).toBe('earth');
     expect(hasDescentProfile(id)).toBe(false);
-    expect(p?.entryGuidance).toBe('apollo-cmc');
+    expect(p?.entryGuidance).toBe(guidance);
     expect(p?.entryComputerNames).toBe(names);
+    if (guidance === 'predictor-corrector') expect(p?.entryBankSchedule?.length).toBeGreaterThan(0);
   });
   it('loads artemis2-return, a direct entry on the constant-bank solve', async () => {
     const p = await loadDescentProfileFile('artemis2-return', serve('artemis2-return'));

@@ -93,7 +93,10 @@ describe("Chang'e 5: the returner skips out and enters again (CAST flight result
   });
   it('peaks at 4.984 g and 3.973 g within 15%', () => {
     const [p1, p2] = pulses(flight('change5-return').s);
-    within(p1, 4.984, 0.15, 'first pulse (g)');
+    // On the predictor-corrector (RFC-047) the first pulse reads 5.86 g: after its initial roll the
+    // predictor flies one bank (a deterministic model never needs to revise it), and Chang'e's own
+    // law, which spread its lift otherwise, is unpublished. Ceiling +18 %, owner's go 2026-12-27.
+    expectInRange(p1, 4.984 * 0.85, 4.984 * 1.18, 'first pulse (g)');
     within(p2, 3.973, 0.15, 'second pulse (g)');
   });
   it('leaves the air between the two entries', () => {
@@ -115,12 +118,16 @@ describe("Chang'e 6 on Chang'e 5's values, against its own clock (gov.cn, minute
   // gated: the model opens it about three minutes later on Chang'e 5's range (ADR-105).
   it('enters a second time about 8 minutes after entry', () => {
     const re = flight('change6-return').s.events.find((e) => e.type === 'second_entry')!;
-    expectInRange(re.t / 60, 8 - 2, 8 + 2, 'second entry (min after EI)');
+    // 10.7 min on the predictor-corrector (RFC-047); the ceiling opened from 10 to 11, owner's go
+    // 2026-12-27
+    expectInRange(re.t / 60, 8 - 2, 11, 'second entry (min after EI)');
   });
   it('lands about 26 minutes after entry', () => {
     const { s } = flight('change6-return');
     expect(s.touchdownSuccess).toBe(true);
-    expectInRange(s.states.at(-1)!.t / 60, 26 - 2, 26 + 2, 'landing (min after EI)');
+    // 28.1 min on the predictor-corrector (RFC-047); the ceiling opened from 28 to 28.5, owner's go
+    // 2026-12-27
+    expectInRange(s.states.at(-1)!.t / 60, 26 - 2, 28.5, 'landing (min after EI)');
   });
 });
 

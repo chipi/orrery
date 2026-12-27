@@ -12,7 +12,7 @@
     "flightPathAngleDeg": 6.27
   },
   "entryMassKg": 5607,
-  "entryCdA": 17.7,
+  "entryCdA": 15,
   "liftToDragRatio": 0.291,
   "targetDownrangeKm": 2315,
   "entryGuidance": "apollo-cmc",
@@ -30,16 +30,19 @@
       "u": "https://ntrs.nasa.gov/api/citations/19710003598/downloads/19710003598.pdf"
     },
     {
-      "l": "NASA SP-4029 \"Entry, Splashdown, and Recovery\" compilation, Apollo 13 column: \"Velocity (ft/sec) 36,210.6\", \"Flight Path Angle -6.269\", \"Lift To Drag Ratio 0.291\", \"Range (n mi) 1,250\" (1,250 n.mi = 2,315 km, the target range flown), \"Maximum g 5.56\", \"Duration (sec) 835.3\", \"Flotation Attitude Upright\". No Apollo 13 entry postflight analysis was opened, so L/D and range are the compilation values (secondary). Model limit (US Standard Atmosphere 1976, 2026-12-09 probe): with these inputs the guided entry reaches 2,315 km at bank cos -0.31; first pulse 5.91 g (5.56 g flown, about 5 g in the Mission Report), second pulse 4.0 g, dip to 1.0 g; drogues 422 s, splashdown 780 s (835.3 s flown, 7% short, the fixed-bank planar guidance limit)",
+      "l": "NASA SP-4029 \"Entry, Splashdown, and Recovery\" compilation, Apollo 13 column: \"Velocity (ft/sec) 36,210.6\", \"Flight Path Angle -6.269\", \"Lift To Drag Ratio 0.291\", \"Range (n mi) 1,250\" (1,250 n.mi = 2,315 km, the target range flown), \"Maximum g 5.56\", \"Duration (sec) 835.3\", \"Flotation Attitude Upright\". No Apollo 13 entry postflight analysis was opened, so L/D and range are the compilation values (secondary). Model limit (US Standard Atmosphere 1976, drag area 15.0 m² from NASA TN D-5399, 2026-12-27): with these inputs the guided entry reaches 2,317 km; peak load 5.21 g at 85 s (5.56 g flown, about 5 g in the Mission Report); drogues 483 s, splashdown 840 s (835.3 s flown). Against the old estimated 17.7 m² the drogue and splashdown times moved to within about 5% of flown, and the peak load fell 0.3 g, now up to 15% below flown; the guided entry flies one pulse, where the flights flew a second",
       "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
     },
     {
-      "l": "Apollo CM entry aero (BC 313.5), drogue and main areas: the Apollo 8 profile (MSC-PA-R-69-1), same Block II command module; chute altitudes, drogue/main areas and the apex-cover altitude are the Apollo 12-17 profiles' values, not this flight's own",
+      "l": "Apollo CM entry aero (Cd·A 15.0 m², NASA TN D-5399), drogue and main areas: the Apollo 8 profile (MSC-PA-R-69-1), same Block II command module; chute altitudes, drogue/main areas and the apex-cover altitude are the Apollo 12-17 profiles' values, not this flight's own",
       "u": "https://ntrs.nasa.gov/api/citations/19700033031/downloads/19700033031.pdf"
+    },
+    {
+      "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
     }
   ],
   "estimatedFields": [
-    "entryCdA",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
     "params.terminalCdA",

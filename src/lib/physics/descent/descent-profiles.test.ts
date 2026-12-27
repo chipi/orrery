@@ -153,10 +153,11 @@ describe('every descent profile expands + flies to its honest outcome', () => {
  * any of them fails here. A guided profile (targetDownrangeKm) must also actually reach its target.
  *
  * CALIBRATION (US Standard Atmosphere 1976, 2026-11-25): sourced L/D, real/geometry-derived drag
- * areas (Apollo BC 313.5), and the estimated entry angles or range targets fitted per flight. Apollo
- * 7 and 9 fly their flown SP-4029 ranges and read 3.3–3.7 g (flown 3.33/3.35); Gemini IV and XII
+ * areas (Apollo Cd·A 15.0 m², NASA TN D-5399; the others derived from their base diameters with the
+ * same Cd 1.25, 0.9.16), and the estimated entry angles or range targets fitted per flight. Apollo
+ * 7 and 9 fly their flown SP-4029 ranges and read 3.4–3.9 g (flown 3.33/3.35); Gemini IV and XII
  * their flown 7.7 and 6.3 g (Gemini IV's open-loop rolling entry was the hardest of the program);
- * the rest keep the 4.1–5.7 g they read before the switch (no flown peak found). Band [3, 8]
+ * the rest read 4.1–6.3 g (no flown peak found). Band [3, 8]
  * brackets them; a ballistic (lift-free) regression reads ~8.5 g or more and fails here.
  */
 describe('lifting re-entries fly the calibrated lifting band (all capsules)', () => {
@@ -238,9 +239,8 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // 0.309, 0.280, 0.290, 0.286, 0.290, range 1,250 / 1,234 / 1,184 / 1,190 / 1,190 n.mi. Flown: peak
   // 6.57, 6.76, 6.23, 7.19, 6.49 g, splashdown 846, 853, 778, 814, 801 s after entry. Under the CMC's
   // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 1% early to 4%
-  // late. Apollo 14's first pulse reads 6.05 g against 6.76 flown (−10.5%), the same lift-up pulse as
-  // before ADR-104; the fixed bank then passed on a 6.27 g second pulse that the flight did not
-  // have, so its band opens to −11%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
+  // late. Apollo 14's first pulse reads 5.74 g against 6.76 flown (−15%; −10.5% before the 0.9.16
+  // drag area), the same lift-up pulse as before ADR-104, so its band opens to −16%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
   // three-main flight the model flies is compared with 778 + 32 = 810 s.
   for (const [id, peak, splash] of [
     ['apollo12-splashdown', 6.57, 846],
@@ -255,7 +255,11 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   ] as const) {
     it(`${id} lands on target inside the corridor and near its flown time`, () => {
       const { s } = flight(id);
-      const low = id === 'apollo14-splashdown' ? 0.89 : 0.9;
+      // Apollo 14: a shallow entry (-6.370°) with a high flown peak (6.76 g, SP-4029; Shepard read
+      // 6.75 on board), which a lift-up first pulse cannot reproduce; its postflight bank history
+      // (MSC 04330) is not read. With the TN D-5399 drag area (0.9.16) it reads 5.74 g (-15 %, was
+      // -10.5 %); the band opened from 0.89 to 0.84, owner's go 2026-12-27.
+      const low = id === 'apollo14-splashdown' ? 0.84 : 0.9;
       expectInRange(s.peakDecel.g, peak * low, peak * 1.1, `${id} first pulse (${peak} g flown)`);
       const touch = s.events.find((e) => e.type === 'touchdown')!.t;
       expectInRange(touch, splash * 0.9, splash * 1.05, `${id} splashdown (${splash} s flown)`);
@@ -362,11 +366,20 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
   // are directly sourced.
   // Starship Flight 5: L/D fitted to its sourced timeline (no published value).
   const ESTIMATED_LD = new Set(['curiosity', 'perseverance', 'tianwen1', 'starship-flight-5']);
-  // Cd·A sourced only for the Apollo CM family (BC 313.5, NASA); estimated/tuned for everyone else.
+  // Cd·A sourced only for the Apollo CM family (NASA TN D-5399: Cd about 1.25 on 12.02 m², 0.9.16);
+  // estimated/tuned for everyone else.
   const SOURCED_CDA = new Set([
     'apollo7',
     'apollo8',
     'apollo9',
+    'apollo10',
+    'apollo11-splashdown',
+    'apollo12-splashdown',
+    'apollo13',
+    'apollo14-splashdown',
+    'apollo15-splashdown',
+    'apollo16-splashdown',
+    'apollo17-splashdown',
     'apollo-soyuz',
     'skylab-2',
     'skylab-3',

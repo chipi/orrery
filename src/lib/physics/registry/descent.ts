@@ -567,11 +567,12 @@ export const entryRangeControl: FormulaDef<{
 };
 
 /**
- * The bank the kernel's range control solves for Apollo 11's planned entry (85.37°), held here so
+ * The bank the kernel's range control solves for Apollo 11's planned entry (88.46° since the drag
+ * area became 15.0 m², 0.9.16; 85.37° before), held here so
  * a call flies two entries, not 30: with the solve inside, CI's runner took 2.1 s of CPU a call
  * against the 2 s compute budget. capsule-entry.test.ts pins it to the live solve.
  */
-export const APOLLO11_PLANNED_BANK_COS = 0.08064997941255557;
+export const APOLLO11_PLANNED_BANK_COS = 0.026841871440410916;
 
 /**
  * Fixed bank against closed loop (ADR-104). Apollo 11's flown entry (R3, R35), planned once for

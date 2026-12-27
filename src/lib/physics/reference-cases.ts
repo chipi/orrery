@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries; R54: the Galileo probe's entry angle)
+ * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries; R54: the Galileo probe's entry angle; R55: the Apollo command module's drag)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -234,6 +234,12 @@ export const REF_SOURCES = {
     url: 'https://ntrs.nasa.gov/api/citations/19970013722/downloads/19970013722.pdf',
     primary: true,
   },
+  R55: {
+    title:
+      'Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501), NASA TN D-5399 (Oct 1969): reference area 129.35 ft² (p.4); flight-derived drag coefficient, Fig. 18(c) and Fig. 13',
+    url: 'https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf',
+    primary: true,
+  },
   R52: {
     title:
       "NASA SP-4029, Apollo by the Numbers (Orloff, 2000): each mission's Timeline (translunar injection, lunar orbit insertion ignition, GMT) and Lunar Orbit Phase (LOI cutoff velocity change) tables, Apollo 8-17",
@@ -329,6 +335,16 @@ export const REFERENCE_CASES = {
       // "Landing Dynamics", PDF p.55)
       // Table 7-V, Lunar Orbit Maneuver Summary: "Powered descent initiation · Descent propulsion ·
       // 102:33:05 · 756.3 [s] · 6930 [ft/sec]" (R30, PDF p.119 of NASA's 50th-anniversary copy)
+      // The command module's drag (same Block I/II outer mould line as Apollo 4's CM-017):
+      // "reference area, 129.35 ft2" (R55, p.4), and the flight-derived hypersonic drag
+      // coefficient, about 1.25 (read from R55 Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13).
+      cmReferenceArea: {
+        value: 129.35 * 0.3048 * 0.3048,
+        unit: 'm2',
+        source: 'R55',
+        original: { value: 129.35, unit: 'ft2' },
+      },
+      cmHypersonicCd: { value: 1.25, unit: '', source: 'R55' },
       poweredDescentDv: {
         value: ft(6930),
         unit: 'km/s',

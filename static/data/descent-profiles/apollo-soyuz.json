@@ -12,7 +12,7 @@
     "flightPathAngleDeg": 1.5
   },
   "entryMassKg": 5560,
-  "entryCdA": 17.7,
+  "entryCdA": 15,
   "liftToDragRatio": 0.3,
   "targetDownrangeKm": 3725,
   "estimatedFields": [
@@ -38,6 +38,10 @@
     {
       "l": "ASTP Mission Evaluation Report (JSC-10607): entry 224:39:00 at 122 km; drogue 224:54:37 at 5,655 m (manual), main 224:55:17 at 2,180 m, landing 224:58:24",
       "u": "https://ntrs.nasa.gov/api/citations/19760023154/downloads/19760023154.pdf"
+    },
+    {
+      "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
     }
   ],
   "beats": [

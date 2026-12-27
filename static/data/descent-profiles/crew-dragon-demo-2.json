@@ -12,7 +12,7 @@
     "flightPathAngleDeg": 1.627
   },
   "entryMassKg": 7700,
-  "entryCdA": 15.5,
+  "entryCdA": 13.15,
   "liftToDragRatio": 0.18,
   "targetDownrangeKm": 2900,
   "estimatedFields": [

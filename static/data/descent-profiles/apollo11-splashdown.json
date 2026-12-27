@@ -12,7 +12,7 @@
     "flightPathAngleDeg": 6.48
   },
   "entryMassKg": 5486,
-  "entryCdA": 17.7,
+  "entryCdA": 15,
   "liftToDragRatio": 0.282,
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
@@ -28,7 +28,7 @@
       "u": "https://www.nasa.gov/wp-content/uploads/static/apollo50th/pdf/A11_MissionReport.pdf"
     },
     {
-      "l": "Apollo 11 Entry Postflight Analysis (MSC Mission Planning and Analysis Division, Feb 1970): hypersonic CM L/D 0.282 (reconstructed); relative range 1,497 n.mi (2,772 km) from entry to the target; lift-up held until the drag passed 1.426 g at 52 s, bank -180 deg after the first pulse; first maximum load factor 6.73 g at 82 s, minimum 0.48 g, second maximum 6.00 g. Model limit (US Standard Atmosphere 1976, 2026-11-25): with these inputs the model's first pulse is 6.6 g at 81 s (6.73 g flown), it dips to 0.8 g, second pulse 6.5 g; drogues 517 s (541 s flown), splashdown 879 s (929 s flown). The pulses are within 10% of flown; the entry runs short of the flown time, a limit of the fixed-bank planar guidance (on Apollo 11, the one flight with a published minimum, it lofts to 0.8 g between the pulses against the flown 0.48 g)",
+      "l": "Apollo 11 Entry Postflight Analysis (MSC Mission Planning and Analysis Division, Feb 1970): hypersonic CM L/D 0.282 (reconstructed); relative range 1,497 n.mi (2,772 km) from entry to the target; lift-up held until the drag passed 1.426 g at 52 s, bank -180 deg after the first pulse; first maximum load factor 6.73 g at 82 s, minimum 0.48 g, second maximum 6.00 g. Model limit (US Standard Atmosphere 1976, drag area 15.0 m² from NASA TN D-5399, 2026-12-27): with these inputs the model's first pulse is 6.33 g at 83 s (6.73 g flown), it dips to 0.72 g (0.48 g flown), second pulse 5.69 g (6.00 g flown); drogues 540 s (541 s flown), splashdown 902 s (929 s flown). Against the old estimated 17.7 m² the drogues and splashdown moved to within 3% of flown, and the first pulse fell 0.3 g, now 6% below flown",
       "u": "https://apollojournals.org/afj/ap11fj/pdf/19740072963_as11-entry-analysis-19700220.pdf"
     },
     {
@@ -46,10 +46,13 @@
     {
       "l": "NASA SP-4029, \"Entry, Splashdown, and Recovery\" table, Apollo 11 column: flotation attitude \"Inverted\" (stable II), uprighting time \"7.6\" minutes (realAfterS 456 s). When the capsule turned over is not given: drawn 3 s after splashdown",
       "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
+    },
+    {
+      "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
     }
   ],
   "estimatedFields": [
-    "entryCdA",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
     "params.terminalCdA",

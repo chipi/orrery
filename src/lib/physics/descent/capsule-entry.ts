@@ -31,10 +31,12 @@ export const ENTRY_BISECTION_ITERS = RANGE_CONTROL.bisectionIters;
 
 /**
  * The Apollo command module's ballistic coefficient (kg/m²) as /fly's Apollo 11 entry flies it:
- * the entry mass from the mission report (5,486 kg) over the drag area the profile estimates
- * (17.7 m²). The one capsule the Lab's entry cards fly (it was 400 in two of them).
+ * the entry mass from the mission report (5,486 kg) over the drag area, Cd·A = 15.0 m²: the
+ * Apollo 4 flight-derived hypersonic drag coefficient, about 1.25, on the 129.35 ft² (12.02 m²)
+ * reference area (NASA TN D-5399, R55). It was an estimated 17.7 m² before 0.9.16. The one capsule
+ * the Lab's entry cards fly (it was 400 in two of them).
  */
-export const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
+export const APOLLO_CM_BALLISTIC_COEFF = 5486 / 15.0;
 
 // Only the ballistic coefficient reaches the entry; the mass is a placeholder the ratio fixes.
 const MASS_KG = 1000;

@@ -60,7 +60,7 @@
   "panel_orbit_shape_highly": "the orbit is a very elongated ellipse",
   "panel_orbit_shape_notably": "the orbit is clearly elliptical",
   "mp_flight_label_dla": "declination of the launch asymptote (DLA), an orbital-mechanics term",
-  "lab_f_guidance_minpitch": "the lowest pitch angle reached on a lofted ascent trajectory",
+  "lab_f_guidance_loftpeak": "the highest altitude a lofted ascent trajectory reaches while the engine burns",
   "fly_hud_velocity": "heliocentric delta-v (speed relative to the Sun)",
   "lab_f_corridor_glimit": "the highest deceleration (in g) a crew can survive",
   "colophon_lab_illustrations": "illustrations used in the site's Physics Lab section (translate 'Physics Lab')",

@@ -117,3 +117,11 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   Flown TLI Δv: none primary for Artemis I (NASA gives 22,600 mph at TLI cutoff, a speed; ESA's
   blog the planned 2,802 m/s), Chang'e 5 or the Luna missions. Unread lead: Lavochkin's Luna 16
   page (laspace.ru).
+- **Entry guidance for the low-orbit capsules (item 8; ADR-088's deferred predictor-corrector).**
+  Sources first (owner's go 2026-12-27): report
+  [entry-guidance-sources-2026-12-27.md](entry-guidance-sources-2026-12-27.md). Shenzhou: CAST's
+  4 g design entry limit, L/D ~0.2, bank modulation tracking a standard trajectory (primary).
+  Soyuz: agency statements of a 4–5 g nominal descent only, no guidance law or target. Gemini:
+  NASA's range-targeting law (primary); peak g is a result. Dragon: nothing primary. Owner's
+  choice: research each Gemini flight's planned landing point before building (running), then
+  build for Shenzhou and Gemini; Soyuz and Dragon keep the fixed bank.

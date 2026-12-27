@@ -217,7 +217,12 @@ const sgn = (x: number) => (x < 0 ? -1 : 1);
  * `step` every `CMC_ENTRY.cycleS` seconds from the entry interface on. Pure apart from its own
  * state: no clock, no I/O.
  */
-export function createApolloEntryComputer(lad: number, opts: { gmaxFps2?: number } = {}) {
+export function createApolloEntryComputer(
+  lad: number,
+  /** `direct`: never skip; where HUNTEST would start UPCONTROL it hands to the final phase (Orion's
+   *  PredGuid on Artemis II, flown "without the skip entry", NTRS 20260006849). */
+  opts: { gmaxFps2?: number; direct?: boolean } = {},
+) {
   const K = CMC_ENTRY;
   const gmax = opts.gmaxFps2 ?? K.gmaxFps2;
   const ldcminr = lad * K.cos15;
@@ -442,7 +447,8 @@ export function createApolloEntryComputer(lad: number, opts: { gmaxFps2?: number
     const asp = askep + asp1 + aspup + aspdwn + asp3;
     const diff = asp - s.rangeToGoNmi / NMI_PER_RAD;
     if (Math.abs(diff) * NMI_PER_RAD - K.huntTolNmi < 0) {
-      upcontrl(); // GOTOUPSY
+      if (opts.direct) prefinal();
+      else upcontrl(); // GOTOUPSY
       return 'done';
     }
     if (!hind && diff >= 0) {

@@ -24,6 +24,11 @@ export interface BankCommand {
   tS: number;
   /** The commanded vertical lift fraction, cos(bank): +1 lift-up … −1 lift-down. */
   cos: number;
+  /** The signed roll (deg) when the command came from a guidance that reverses its bank (a baked
+   *  PredGuid flight): the replay then rolls through the reversals as the guidance did. */
+  rollDeg?: number;
+  /** The guidance phase that issued it (the CMC's names), for the HUD. */
+  mode?: string;
 }
 
 export interface PredictedFlight {
@@ -66,45 +71,7 @@ export function predictBankSchedule(
       flights++;
       return fly([...schedule, { tS: t, cos: u }]);
     };
-    const err = (f: PredictedFlight) => f.landingDownrangeKm - targetKm;
-    let best = at(uPrev);
-    let u = uPrev;
-    if (Math.abs(err(best)) > PREDICTOR.convergedKm) {
-      const lo = at(-1);
-      const hi = at(1);
-      const eLo = err(lo);
-      const eHi = err(hi);
-      if (Math.sign(eLo) === Math.sign(eHi)) {
-        // out of reach: the nearer edge
-        [u, best] = Math.abs(eLo) < Math.abs(eHi) ? [-1, lo] : [1, hi];
-      } else {
-        // Illinois, from the bracket narrowed by the previous answer when it lies inside it
-        let a = -1;
-        let fa = eLo;
-        let b = 1;
-        let fb = eHi;
-        const ePrev = err(best);
-        if (Math.sign(ePrev) === Math.sign(fa)) [a, fa] = [uPrev, ePrev];
-        else [b, fb] = [uPrev, ePrev];
-        let side = 0;
-        for (let i = 0; i < PREDICTOR.maxIters; i++) {
-          const c = (a * fb - b * fa) / (fb - fa);
-          const fc = at(c);
-          const ec = err(fc);
-          [u, best] = [c, fc];
-          if (Math.abs(ec) <= PREDICTOR.convergedKm) break;
-          if (Math.sign(ec) === Math.sign(fb)) {
-            [b, fb] = [c, ec];
-            if (side === -1) fa /= 2;
-            side = -1;
-          } else {
-            [a, fa] = [c, ec];
-            if (side === 1) fb /= 2;
-            side = 1;
-          }
-        }
-      }
-    }
+    const { u, best } = solveBankCos(at, (f) => f.landingDownrangeKm - targetKm, uPrev);
     schedule.push({ tS: t, cos: u });
     uPrev = u;
     last = best;
@@ -119,4 +86,52 @@ export function predictBankSchedule(
     targetReachable: Math.abs(last.landingDownrangeKm - targetKm) <= PREDICTOR.convergedKm,
     flights,
   };
+}
+
+/**
+ * One cycle's solve: the cos(bank) whose flight `at(u)` lands on target (`err` ≈ 0 within
+ * PREDICTOR.convergedKm). The previous answer first; then a bracket on [−1, 1] closed by the
+ * Illinois method (a skip entry's range is a cliff in cos(bank), on which an open secant bounces);
+ * a target out of reach takes the nearer edge. Shared by the Chang'e predictor and PredGuid's up
+ * control (`descent/entry-schedule-bake.ts`).
+ */
+export function solveBankCos<F>(
+  at: (u: number) => F,
+  err: (f: F) => number,
+  uPrev: number,
+): { u: number; best: F } {
+  let best = at(uPrev);
+  let u = uPrev;
+  if (Math.abs(err(best)) <= PREDICTOR.convergedKm) return { u, best };
+  const lo = at(-1);
+  const hi = at(1);
+  const eLo = err(lo);
+  const eHi = err(hi);
+  if (Math.sign(eLo) === Math.sign(eHi))
+    return Math.abs(eLo) < Math.abs(eHi) ? { u: -1, best: lo } : { u: 1, best: hi };
+  let a = -1;
+  let fa = eLo;
+  let b = 1;
+  let fb = eHi;
+  const ePrev = err(best);
+  if (Math.sign(ePrev) === Math.sign(fa)) [a, fa] = [uPrev, ePrev];
+  else [b, fb] = [uPrev, ePrev];
+  let side = 0;
+  for (let i = 0; i < PREDICTOR.maxIters; i++) {
+    const c = (a * fb - b * fa) / (fb - fa);
+    const fc = at(c);
+    const ec = err(fc);
+    [u, best] = [c, fc];
+    if (Math.abs(ec) <= PREDICTOR.convergedKm) break;
+    if (Math.sign(ec) === Math.sign(fb)) {
+      [b, fb] = [c, ec];
+      if (side === -1) fa /= 2;
+      side = -1;
+    } else {
+      [a, fa] = [c, ec];
+      if (side === 1) fb /= 2;
+      side = 1;
+    }
+  }
+  return { u, best };
 }

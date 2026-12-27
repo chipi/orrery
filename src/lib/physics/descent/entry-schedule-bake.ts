@@ -5,9 +5,10 @@
  */
 import { integrateDescent } from './descent-physics';
 import { expandDescentProfile, type RawDescentProfile } from './descent-profile-registry';
-import { CMC_ENTRY } from '../systems/apollo-entry-guidance';
+import { CMC_ENTRY, FINAL_REFERENCE } from '../systems/apollo-entry-guidance';
 import {
   predictBankSchedule,
+  solveBankCos,
   type BankCommand,
   type PredictedFlight,
 } from '../systems/entry-predictor';
@@ -26,6 +27,7 @@ export interface EntryScheduleBake {
 }
 
 export function bakeEntrySchedule(raw: RawDescentProfile): EntryScheduleBake {
+  if (raw.entryGuidance === 'predguid') return bakePredGuid(raw);
   // fly from the profile itself, never from a schedule already baked into it
   const profile = expandDescentProfile({ ...raw, entryBankSchedule: undefined });
   const fly = (schedule: BankCommand[]): PredictedFlight => {
@@ -66,4 +68,107 @@ export function bakeEntrySchedule(raw: RawDescentProfile): EntryScheduleBake {
     peakG: baked.peakDecel.g,
     initialRollEndS,
   };
+}
+
+/**
+ * Orion's PredGuid (AAS 24-174; ADR-113 amendment): the Apollo CMC's initial roll (limited to
+ * `entryInitialRollDeg`), energy management (HUNTEST, constant drag) and final phase, with a
+ * numeric predictor-corrector flying up control and the ballistic coast: each CMC cycle there it
+ * flies the rest of the entry ahead at a constant bank and solves the bank that lands on target.
+ * The roll commands of that flight, signed and with their phase, are the baked schedule.
+ */
+function bakePredGuid(raw: RawDescentProfile): EntryScheduleBake {
+  const profile = expandDescentProfile({
+    ...raw,
+    entryGuidance: 'apollo-cmc',
+    entryBankSchedule: undefined,
+  });
+  const target = raw.targetDownrangeKm ?? 0;
+  const toSchedule = (log: { tS: number; rollDeg: number; mode: string }[]): BankCommand[] =>
+    log.map((l) => ({
+      tS: l.tS,
+      cos: Math.cos((l.rollDeg * Math.PI) / 180),
+      rollDeg: l.rollDeg,
+      mode: l.mode,
+    }));
+  let flights = 0;
+  let uPrev = 0.5;
+  const predictor = (t: number, log: { tS: number; rollDeg: number; mode: string }[]) => {
+    const past = toSchedule(log);
+    // PredGuid's target (AAS 24-174): fly a constant bank to where the final phase takes over
+    // and land there on the final phase's reference (range to go at that speed); a look-ahead
+    // that never skips is judged by where it lands
+    const at = (u: number) => {
+      flights++;
+      const s = integrateDescent(profile, {
+        bankSchedule: [...past, { tS: t, cos: u }],
+        sampleDtS: 1e9,
+        stopAtFinalPhase: {
+          afterS: t,
+          exitFps2: CMC_ENTRY.q7fFps2,
+          enterFps2: CMC_ENTRY.q7fKdminFps2,
+        },
+      });
+      if (!s.stoppedAtFinalPhase) return s.landingDownrangeKm;
+      const last = s.states[s.states.length - 1];
+      return s.landingDownrangeKm + finalPhaseRangeNmi(last, raw.liftToDragRatio ?? 0) * 1.852;
+    };
+    const { u } = solveBankCos(at, (km) => km - target, uPrev);
+    uPrev = u;
+    return (Math.acos(Math.max(-1, Math.min(1, u))) * 180) / Math.PI;
+  };
+  const log: { tS: number; rollDeg: number; mode: string }[] = [];
+  integrateDescent(profile, { cmcPredictor: predictor, cmcCommandLog: log, sampleDtS: 1e9 });
+  const schedule: BankCommand[] = [];
+  for (const c of toSchedule(log)) {
+    const rollDeg = Number((c.rollDeg ?? 0).toFixed(3));
+    const prev = schedule[schedule.length - 1];
+    if (prev && prev.rollDeg === rollDeg && prev.mode === c.mode) continue;
+    schedule.push({
+      tS: Number(c.tS.toFixed(1)),
+      cos: Number(Math.cos((rollDeg * Math.PI) / 180).toFixed(COS_DECIMALS)),
+      rollDeg,
+      mode: c.mode,
+    });
+  }
+  const baked = integrateDescent(expandDescentProfile({ ...raw, entryBankSchedule: undefined }), {
+    bankSchedule: schedule,
+    sampleDtS: 1e9,
+  });
+  return {
+    schedule,
+    flights,
+    bakedKm: baked.landingDownrangeKm,
+    peakG: baked.peakDecel.g,
+    initialRollEndS: 0,
+  };
+}
+
+/**
+ * The range (nmi) the CMC's final phase predicts it will fly from a state, as it steers (P67):
+ * the reference range to go at that speed, corrected for the drag and the climb rate off the
+ * reference, R = R_ref + dR/dD (D − D_ref) + dR/dṘ (Ṙ − Ṙ_ref), interpolated in `FINAL_REFERENCE`
+ * (VREFER). The sensed drag includes the lift, as the PIPAs see it.
+ */
+function finalPhaseRangeNmi(
+  st: { velocityMs: number; dragN: number; massKg: number; flightPathAngleDeg: number },
+  liftToDrag: number,
+): number {
+  const vFps = st.velocityMs / 0.3048;
+  const dFps2 = ((st.dragN / Math.max(1, st.massKg)) * Math.hypot(1, liftToDrag)) / 0.3048;
+  const rdotFps = (-st.velocityMs * Math.sin((st.flightPathAngleDeg * Math.PI) / 180)) / 0.3048;
+  const ref = FINAL_REFERENCE;
+  const k = (key: 'rtogoNmi' | 'dRdD' | 'dRdRdot' | 'dRefFps2' | 'rdotRefFps') => {
+    if (vFps <= ref[0].vFps) return ref[0][key];
+    for (let i = 1; i < ref.length; i++) {
+      if (vFps <= ref[i].vFps) {
+        const f = (vFps - ref[i - 1].vFps) / (ref[i].vFps - ref[i - 1].vFps);
+        return ref[i - 1][key] + f * (ref[i][key] - ref[i - 1][key]);
+      }
+    }
+    return ref[ref.length - 1][key];
+  };
+  return (
+    k('rtogoNmi') + k('dRdD') * (dFps2 - k('dRefFps2')) + k('dRdRdot') * (rdotFps - k('rdotRefFps'))
+  );
 }

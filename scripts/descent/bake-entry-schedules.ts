@@ -22,7 +22,7 @@ let stale = 0;
 for (const f of readdirSync(DIR).sort()) {
   const path = `${DIR}/${f}`;
   const raw = JSON.parse(readFileSync(path, 'utf8')) as RawDescentProfile;
-  if (raw.entryGuidance !== 'predictor-corrector') continue;
+  if (raw.entryGuidance !== 'predictor-corrector' && raw.entryGuidance !== 'predguid') continue;
   const id = f.replace('.json', '');
   if (only.length && !only.includes(id)) continue;
   const t0 = performance.now();

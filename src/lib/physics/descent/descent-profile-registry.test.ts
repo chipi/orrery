@@ -129,11 +129,11 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(s.peakDecel.g).toBeGreaterThan(g * 0.8);
     expect(s.peakDecel.g).toBeLessThan(g * 1.1);
   });
-  // The skip entries come home guided: Artemis I on the Apollo CMC port under Orion's phase names
-  // (ADR-105), Chang'e 5 and 6 on the predictor-corrector's baked bank schedule under Chang'e's
-  // (RFC-047); their gates are in skip-entries.test.ts.
+  // The skip entries come home guided: Artemis I on PredGuid (the CMC with a numeric predictor in
+  // up control and the coast), Chang'e 5 and 6 on the predictor-corrector, both baked as a bank
+  // schedule (RFC-047, ADR-113); their gates are in skip-entries.test.ts.
   it.each([
-    ['artemis1-return', 'orion', 'apollo-cmc'],
+    ['artemis1-return', 'orion', 'predguid'],
     ['change5-return', 'change', 'predictor-corrector'],
     ['change6-return', 'change', 'predictor-corrector'],
   ] as const)('loads %s, a guided skip entry named as %s', async (id, names, guidance) => {
@@ -142,13 +142,15 @@ describe('loadDescentProfileFile: a second descent that is not a mission landing
     expect(hasDescentProfile(id)).toBe(false);
     expect(p?.entryGuidance).toBe(guidance);
     expect(p?.entryComputerNames).toBe(names);
-    if (guidance === 'predictor-corrector') expect(p?.entryBankSchedule?.length).toBeGreaterThan(0);
+    expect(p?.entryBankSchedule?.length).toBeGreaterThan(0);
   });
-  it('loads artemis2-return, a direct entry on the constant-bank solve', async () => {
+  it('loads artemis2-return, a direct entry on PredGuid (no skip), baked', async () => {
     const p = await loadDescentProfileFile('artemis2-return', serve('artemis2-return'));
     expect(p?.body).toBe('earth');
-    expect(p?.entryGuidance).toBeUndefined();
+    expect(p?.entryGuidance).toBe('predguid');
+    expect(p?.entryComputerNames).toBe('orion');
     expect(p?.targetDownrangeKm).toBe(3148);
+    expect(p?.entryBankSchedule?.length).toBeGreaterThan(0);
   });
   it('fails closed on a bad id, a missing file', async () => {
     expect(await loadDescentProfileFile('../secret', serve('x'))).toBeNull();

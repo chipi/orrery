@@ -615,8 +615,13 @@ export interface RawDescentProfile {
    *  `scripts/descent/bake-entry-schedules.ts`: cos(bank) held from each `tS` (s after entry) to the
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
-  entryBankSchedule?: { tS: number; cos: number }[];
-  entryGuidance?: 'apollo-cmc' | 'predictor-corrector';
+  entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
+  /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
+   *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
+  entryInitialRollDeg?: number;
+  /** The CMC never skips (Artemis II's direct entry). */
+  entryDirect?: boolean;
   /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
    *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
   entryComputerNames?: 'orion' | 'change';
@@ -659,6 +664,8 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
     ...(raw.entryBankSchedule ? { entryBankSchedule: raw.entryBankSchedule } : {}),
+    ...(raw.entryInitialRollDeg != null ? { entryInitialRollDeg: raw.entryInitialRollDeg } : {}),
+    ...(raw.entryDirect ? { entryDirect: true } : {}),
     ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),
     ...(raw.entryLoadLimitG != null ? { entryLoadLimitG: raw.entryLoadLimitG } : {}),
     ...(raw.entryRolling ? { entryRolling: true } : {}),

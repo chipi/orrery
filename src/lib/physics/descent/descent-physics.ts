@@ -307,8 +307,14 @@ export interface DescentProfile {
    *  `scripts/descent/bake-entry-schedules.ts`: cos(bank) held from each `tS` (s after entry) to the
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
-  entryBankSchedule?: { tS: number; cos: number }[];
-  entryGuidance?: 'apollo-cmc' | 'predictor-corrector';
+  entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
+  /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
+   *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
+  entryInitialRollDeg?: number;
+  /** The CMC never skips (Artemis II's direct entry): HUNTEST hands to the final phase where it
+   *  would start up control. */
+  entryDirect?: boolean;
   /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
    *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
   entryComputerNames?: 'orion' | 'change';
@@ -442,6 +448,8 @@ export interface DescentSummary {
   touchdownSuccess: boolean;
   /** Ground distance flown from the entry interface to touchdown (km). */
   landingDownrangeKm: number;
+  /** A PredGuid look-ahead ended where the CMC's final phase takes over (`stopAtFinalPhase`). */
+  stoppedAtFinalPhase?: boolean;
   /** The guided burns' Δv (m·s⁻¹): the thrust's acceleration integrated over the burn (the Lab's
    *  powered-descent card reads it). */
   retroDvMs: number;
@@ -536,7 +544,20 @@ export interface DescentOptions {
   stopAtChute?: boolean;
   /** Fly this commanded cos(bank) against time (s after entry), held from each point to the next,
    *  in place of the profile's own schedule: the predictor's look-aheads (RFC-047). */
-  bankSchedule?: { tS: number; cos: number }[];
+  bankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  /** Build time only (the PredGuid bake, RFC-047 / ADR-113): the bank magnitude (deg) the numeric
+   *  predictor commands in the CMC's up-control and ballistic phases, given the time and the
+   *  commands so far; null keeps the CMC's own. */
+  cmcPredictor?: (
+    tS: number,
+    log: { tS: number; rollDeg: number; mode: string }[],
+  ) => number | null;
+  /** Build time only (PredGuid's look-ahead): end the run where the CMC's final phase would take
+   *  over, after `afterS`: the aerodynamic acceleration has fallen below `exitFps2` (the skip) and
+   *  risen back above `enterFps2` (Q7F / Q7FKDMIN). `stoppedAtFinalPhase` reports it. */
+  stopAtFinalPhase?: { afterS: number; exitFps2: number; enterFps2: number };
+  /** Build time only: every CMC roll command is pushed here (signed, with its phase). */
+  cmcCommandLog?: { tS: number; rollDeg: number; mode: string }[];
 }
 
 /** Default flight-path angle (deg below horizontal) for a phase. */
@@ -724,7 +745,7 @@ export function integrateDescent(
   // a lateral offset (small-angle, flat: the target is taken to lie in the entry plane).
   const cmc =
     opts.closedLoopEntry === true && profile.targetDownrangeKm != null && liftBonus > 0
-      ? createApolloEntryComputer(liftBonus)
+      ? createApolloEntryComputer(liftBonus, { direct: profile.entryDirect === true })
       : null;
   let nextCmcT = 0;
   let cmcRollDeg = 0;
@@ -735,6 +756,8 @@ export function integrateDescent(
   let cmcFinal = false; // EGSW: the CMC has entered its final phase (P67)
   let schedIdx = 0; // the bank schedule's current command (RFC-047)
   let skippedOnce = false; // a skip-out has happened (the predictor's phase names)
+  let belowFinalExit = false; // PredGuid look-ahead: the drag has fallen below the skip level
+  let stoppedAtFinalPhase = false;
   let cmcRelVel = false; // RELVELSW: the CMC has switched to Earth-relative velocity
   let headingRad = 0;
   let lateralM = 0;
@@ -924,8 +947,16 @@ export function integrateDescent(
             // the predictor's command at this time (RFC-047), the roll chasing it below
             while (schedIdx + 1 < bankSchedule.length && bankSchedule[schedIdx + 1].tS <= t)
               schedIdx++;
-            cmcRollDeg = Math.acos(Math.max(-1, Math.min(1, bankSchedule[schedIdx].cos))) / DEG2RAD;
-            cmcMode = lofted ? 'predict-coast' : skippedOnce ? 'predict-final' : 'predict';
+            const cmdNow = bankSchedule[schedIdx];
+            cmcRollDeg =
+              cmdNow.rollDeg ?? Math.acos(Math.max(-1, Math.min(1, cmdNow.cos))) / DEG2RAD;
+            cmcMode = cmdNow.mode
+              ? (cmdNow.mode as DescentGuidanceMode)
+              : lofted
+                ? 'predict-coast'
+                : skippedOnce
+                  ? 'predict-final'
+                  : 'predict';
           } else if (cmc && t >= nextCmcT) {
             nextCmcT += CMC_ENTRY.cycleS;
             const ftS = 1 / 0.3048;
@@ -953,7 +984,20 @@ export function integrateDescent(
               latAngRad: -rightM / bodyRadiusM,
             });
             cmcRollDeg = cmd.rollDeg;
+            // Orion's PredGuid: its initial roll is limited to 15° (AAS 24-174), not lift-up
+            if (
+              (cmd.phase === 'initial-roll' || cmd.phase === 'pre-entry') &&
+              profile.entryInitialRollDeg != null &&
+              Math.abs(cmcRollDeg) < 90
+            )
+              cmcRollDeg = profile.entryInitialRollDeg;
+            // and its numeric predictor flies up control and the ballistic coast
+            if ((cmd.phase === 'upcontrol' || cmd.phase === 'kepler') && opts.cmcPredictor) {
+              const mag = opts.cmcPredictor(t, opts.cmcCommandLog ?? []);
+              if (mag != null) cmcRollDeg = (cmcRollDeg < 0 ? -1 : 1) * mag;
+            }
             cmcMode = CMC_MODE[cmd.phase];
+            opts.cmcCommandLog?.push({ tS: t, rollDeg: cmcRollDeg, mode: cmcMode });
             if (cmd.phase === 'final' || cmd.phase === 'steering-off') cmcFinal = true;
           }
           curMode = cmcMode;
@@ -984,6 +1028,16 @@ export function integrateDescent(
     }
 
     if (curDecelG > peakDecel.g) peakDecel = { t, g: curDecelG, altKm: h / 1000 };
+    if (opts.stopAtFinalPhase && t > opts.stopAtFinalPhase.afterS) {
+      const aeroFps2 = ((curDragN / Math.max(1, mass)) * Math.hypot(1, liftBonus)) / 0.3048;
+      if (aeroFps2 < opts.stopAtFinalPhase.exitFps2) belowFinalExit = true;
+      else if (belowFinalExit && aeroFps2 > opts.stopAtFinalPhase.enterFps2) {
+        stoppedEarly = true;
+        stoppedAtFinalPhase = true;
+        states.push(makeState());
+        break;
+      }
+    }
     const flux = Math.sqrt(rho) * v * v * v;
     if (flux > peakHeat.flux) peakHeat = { t, altKm: h / 1000, flux };
 
@@ -1117,6 +1171,7 @@ export function integrateDescent(
     touchdownVelocityMs,
     touchdownSuccess: touchdownVelocityMs <= survivable,
     landingDownrangeKm: downrange / 1000,
+    ...(stoppedAtFinalPhase ? { stoppedAtFinalPhase: true } : {}),
     retroDvMs,
   };
 }

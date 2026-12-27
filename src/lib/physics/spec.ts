@@ -710,7 +710,7 @@ export type FigureSpec = FigureBase &
         drag?: { inputKey: string; min: number; max: number; step: number };
       }
     | {
-        // The predictor-corrector's look-ahead (RFC-047): Chang'e 5's baked skip entry, and from one
+        // The predictor-corrector's look-ahead (RFC-047): Chang'e 5's or Artemis I's baked entry, and from one
         // instant the three whole flights the computer would predict at constant banks.
         kind: 'entry-predictor';
         targetKm: number;

@@ -16,7 +16,7 @@ import {
   ENTRY_ALT_M,
   APOLLO_CM_BALLISTIC_COEFF,
 } from '../descent/capsule-entry';
-import { change5Lookahead } from '../descent/change5-lookahead';
+import { entryLookahead, lookaheadSpan, type EntryFlightId } from '../descent/entry-lookahead';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
 import { REFERENCE_CASES } from '../reference-cases';
 
@@ -687,13 +687,15 @@ export const entryClosedLoop: FormulaDef<{ entryAngleErrDeg: number; liftToDragE
 };
 
 /**
- * The predictor-corrector's look-ahead (RFC-047). Chang'e 5's skip entry as the build-time
- * predictor flew it (lift up for the initial roll, then the one bank that lands on 6,520 km), and
- * from a chosen instant the three whole flights ahead the computer would predict at constant
- * banks: the chosen one, one more lift up, one more lift down. No predictor solve runs here (it
- * is ~2 s of work at the flight's own step); the three flights are the live part, ~50-250 ms.
+ * The predictor-corrector's look-ahead (RFC-047, ADR-113). Chang'e 5's skip entry as the
+ * build-time predictor flew it (lift up for the initial roll, then the one bank that lands on
+ * 6,520 km), or Artemis I as PredGuid flew it (the CMC's phases with a numeric predictor in up
+ * control and the coast; the look-ahead is offered only there), and from a chosen instant the three
+ * whole flights ahead at constant banks: the chosen one, one more lift up, one more lift down. No
+ * predictor solve runs here (it is ~2 s of work at the flight's own step); the three flights are
+ * the live part, ~50-250 ms.
  */
-export const entryPredictor: FormulaDef<{ instantS: number }> = {
+export const entryPredictor: FormulaDef<{ instantS: number; flight: string }> = {
   id: 'entry-predictor',
   titleKey: 'lab.f.entrypred.title',
   inWordsKey: 'lab.f.entrypred.in-words',
@@ -709,6 +711,17 @@ export const entryPredictor: FormulaDef<{ instantS: number }> = {
   latex:
     '\\text{find } \\cos\\phi \\text{ such that } x_{\\text{land}}(\\cos\\phi) = x_{\\text{target}}',
   inputs: [
+    {
+      key: 'flight',
+      labelKey: 'lab.f.entrypred.flight',
+      units: '',
+      kind: 'enum',
+      default: 'change5',
+      enumValues: [
+        { value: 'change5', labelKey: 'lab.f.entrypred.flight-change5' },
+        { value: 'artemis1', labelKey: 'lab.f.entrypred.flight-artemis1' },
+      ],
+    },
     {
       key: 'instantS',
       labelKey: 'lab.f.entrypred.instant',
@@ -727,16 +740,23 @@ export const entryPredictor: FormulaDef<{ instantS: number }> = {
     { key: 'downKm', labelKey: 'lab.f.entrypred.down-km', units: 'km' },
     { key: 'targetKm', labelKey: 'lab.f.rangectl.target', units: 'km' },
   ],
-  compute: ({ instantS }): FormulaResult => {
+  compute: ({ instantS, flight = 'change5' }): FormulaResult => {
     const assumptions = ['lab.assume.entry-predictor', 'lab.assume.us-std-atmosphere'];
-    if (!Number.isFinite(instantS) || instantS < 50 || instantS > 600) {
+    if (
+      (flight !== 'change5' && flight !== 'artemis1') ||
+      !Number.isFinite(instantS) ||
+      instantS < 50 ||
+      instantS > 600
+    ) {
       return {
         values: {},
         status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
         assumptions,
       } satisfies FormulaResult;
     }
-    const r = change5Lookahead(instantS);
+    // Orion's predictor flies only up control and the coast: an instant outside is held at its end
+    const r = entryLookahead(flight as EntryFlightId, instantS);
+    const span = lookaheadSpan(flight as EntryFlightId);
     return {
       values: {
         bankDeg: { value: r.bankDeg, units: 'deg' },
@@ -752,7 +772,7 @@ export const entryPredictor: FormulaDef<{ instantS: number }> = {
         provenance: { fidelity: 'computed', module: 'systems/entry-predictor' },
         assumptions,
         targetKm: r.targetKm,
-        instantS,
+        instantS: r.instantS,
         bankDeg: r.bankDeg,
         baked: r.baked,
         fan: [
@@ -760,7 +780,12 @@ export const entryPredictor: FormulaDef<{ instantS: number }> = {
           { role: 'chosen', flight: r.fan.chosen },
           { role: 'down', flight: r.fan.down },
         ],
-        drag: { inputKey: 'instantS', min: 50, max: 600, step: 10 },
+        drag: {
+          inputKey: 'instantS',
+          min: span.minS,
+          max: span.maxS,
+          step: flight === 'artemis1' ? 2 : 10,
+        },
       },
     } satisfies FormulaResult;
   },

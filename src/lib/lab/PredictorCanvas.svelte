@@ -1,9 +1,10 @@
 <!--
-  PredictorCanvas: the predictor-corrector's look-ahead (RFC-047). Chang'e 5's skip entry as flown
-  (solid), altitude against downrange on one range axis, with the target. From a chosen instant,
+  PredictorCanvas: the predictor-corrector's look-ahead (RFC-047). Chang'e 5's skip entry or
+  Artemis I's (PredGuid) as flown (solid), altitude against downrange on one range axis, with the target. From a chosen instant,
   three dashed flights ahead: the flights the computer would predict at one more lift up, the bank
   it chose and one more lift down, each landing short or long of the target (a landing past the axis
-  is an arrow at its edge); the chosen one lands on it. The legend below names each with its bank
+  is an arrow at its edge); Chang'e 5's chosen one lands on it, Artemis I's does not (PredGuid aims
+  at the hand-over to the final phase). The legend below names each with its bank
   and its miss. A slider moves the instant.
 -->
 <script lang="ts">

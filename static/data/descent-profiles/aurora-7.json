@@ -13,6 +13,8 @@
   },
   "entryMassKg": 1350,
   "entryCdA": 3,
+  "entryInclinationDeg": 32.55,
+  "entrySpeedFrame": "inertial",
   "estimatedFields": [
     "flightPathAngleDeg",
     "entryCdA",
@@ -37,12 +39,16 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "aurora-7 \u2014 NASA/NSSDCA",
+      "l": "aurora-7 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
       "l": "MA-7 report: 7.5 g, drogue ~25,500 ft 04:50:54, main ~9,500 ft 04:51:48, landing 04:55:57",
       "u": "https://ntrs.nasa.gov/api/citations/19620004691/downloads/19620004691.pdf"
+    },
+    {
+      "l": "Entry inclination 32.55° (Earth's rotation, 0.9.16): NASA SP-6, Results of the Second U.S. Manned Orbital Space Flight, Table 3-I: inclination 32.55°",
+      "u": "https://www.nasa.gov/wp-content/uploads/2026/01/ma07-tec.pdf"
     }
   ]
 }

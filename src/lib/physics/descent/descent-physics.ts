@@ -284,6 +284,14 @@ export interface DescentProfile {
    * lift-up.
    */
   targetDownrangeKm?: number;
+  /** The capsule's maximum entry load (g), from its program (Shenzhou: 4 g, CAST). With a range
+   *  target the solved bank is lifted until the peak stays under it (the target then given up);
+   *  without one the bank is solved so the peak meets it (0.9.16). */
+  entryLoadLimitG?: number;
+  /** A rolling entry (Gemini IV's open-loop roll after its computer failed): the capsule spins
+   *  through its bank, so its lift averages to nothing vertical: flown at cos(bank) = 0, no range
+   *  control (0.9.16). */
+  entryRolling?: boolean;
   /** Earth only: the inclination (deg) to the equator of the orbit or return trajectory the vehicle
    *  enters from. With it the entry flies Earth's rotation (0.9.16): drag, heating and dynamic
    *  pressure on the air-relative speed, and the Coriolis term 2ω·cos i in the flight-path angle.
@@ -429,7 +437,12 @@ export interface DescentSummary {
   retroDvMs: number;
   /** For a guided entry (targetDownrangeKm set): the bank the computer solved, and whether the
    *  target sat inside the reachable footprint. Undefined for an unguided (full-lift-up) descent. */
-  guidance?: { entryBankCos: number; targetReachable: boolean };
+  guidance?: {
+    entryBankCos: number;
+    targetReachable: boolean;
+    /** The bank was set by the capsule's load limit (`entryLoadLimitG`), not by a range target. */
+    loadLimited?: boolean;
+  };
 }
 
 // ─── Per-body atmosphere + gravity ──────────────────────────────────
@@ -584,10 +597,15 @@ export function integrateDescent(
 ): DescentSummary {
   // Guided range-control entry (#29 · ADR-088): when a profile carries a target downrange, the
   // entry computer solves the constant bank angle that lands there before flying the trajectory.
-  if (profile.targetDownrangeKm != null && opts.entryBankCos === undefined) {
+  if (
+    (profile.targetDownrangeKm != null || profile.entryLoadLimitG != null) &&
+    !profile.entryRolling &&
+    opts.entryBankCos === undefined
+  ) {
     return integrateGuidedDescent(profile, opts);
   }
-  const entryBankCos = opts.entryBankCos ?? 1; // full lift-up unless the range solve set a bank
+  // full lift-up unless a solve set a bank; a rolling entry's lift averages to nothing vertical
+  const entryBankCos = opts.entryBankCos ?? (profile.entryRolling ? 0 : 1);
   const holdLiftUp = opts.holdLiftUpThroughPulse === true;
   const dt = opts.dtS ?? 0.02;
   const sampleDt = opts.sampleDtS ?? 0.5;
@@ -879,8 +897,9 @@ export function integrateDescent(
             // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
             const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
             const cmd = cmc.step({
-              // The CMC navigates in inertial velocity (the IMU's).
-              vFps: inertialSpeed(v, gammaRad, h) * ftS,
+              // Air-relative speed: the target and the downrange it steers on are Earth-fixed, so
+              // the loop stays consistent in the rotating frame.
+              vFps: v * ftS,
               rdotFps: -v * sinG * ftS,
               // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
               dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
@@ -1075,11 +1094,44 @@ function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): 
   const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
-  const s = solveRangeControlBank(profile.targetDownrangeKm ?? 0, run);
-  return {
-    ...s.result,
-    guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
-  };
+  const limitG = profile.entryLoadLimitG;
+  if (profile.targetDownrangeKm != null) {
+    const s = solveRangeControlBank(profile.targetDownrangeKm, run);
+    if (limitG == null || s.result.peakDecel.g <= limitG) {
+      return {
+        ...s.result,
+        guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
+      };
+    }
+    return loadLimitedEntry(run, limitG, s.entryBankCos);
+  }
+  return loadLimitedEntry(run, limitG ?? Infinity, -1);
+}
+
+/** The bank that keeps an entry's peak at its load limit: the peak falls as the lift turns up, so
+ *  a bisection on cos(bank) between `fromCos` and full lift-up; full lift-up if even that is over. */
+function loadLimitedEntry(
+  run: (u: number) => DescentSummary,
+  limitG: number,
+  fromCos: number,
+): DescentSummary {
+  const top = run(1);
+  if (top.peakDecel.g >= limitG) {
+    return { ...top, guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
+  }
+  let lo = fromCos;
+  let hi = 1;
+  let res = top;
+  for (let i = 0; i < RANGE_CONTROL.bisectionIters; i += 1) {
+    const mid = (lo + hi) / 2;
+    const r = run(mid);
+    if (r.peakDecel.g > limitG) lo = mid;
+    else {
+      hi = mid;
+      res = r;
+    }
+  }
+  return { ...res, guidance: { entryBankCos: hi, targetReachable: false, loadLimited: true } };
 }
 
 /** The last hop of a bounce series (m): below this the ball reads as rolling. */

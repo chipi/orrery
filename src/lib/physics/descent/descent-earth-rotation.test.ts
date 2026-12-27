@@ -12,9 +12,18 @@ const raw = JSON.parse(
 ) as RawDescentProfile;
 // one bank, no range solve, so the cases differ only by the rotation
 const fly = (over: Partial<RawDescentProfile>) =>
-  integrateDescent(expandDescentProfile({ ...raw, targetDownrangeKm: undefined, ...over }), {
-    entryBankCos: 0.5,
-  });
+  integrateDescent(
+    expandDescentProfile({
+      ...raw,
+      targetDownrangeKm: undefined,
+      entryInclinationDeg: undefined,
+      entrySpeedFrame: undefined,
+      ...over,
+    }),
+    {
+      entryBankCos: 0.5,
+    },
+  );
 const OMEGA = (2 * Math.PI) / EARTH_SIDEREAL_DAY_S;
 const R = R_BODY_M.earth;
 

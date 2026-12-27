@@ -2,11 +2,20 @@
   "missionId": "starship-flight-5",
   "siteId": "starship-flight-5",
   "body": "earth",
-  "landingSite": { "lat": -11.5, "lon": 88.5 },
-  "entryState": { "altitudeM": 120000, "velocityMs": 7400, "flightPathAngleDeg": 0.7 },
+  "landingSite": {
+    "lat": -11.5,
+    "lon": 88.5
+  },
+  "entryState": {
+    "altitudeM": 120000,
+    "velocityMs": 7400,
+    "flightPathAngleDeg": 0.7
+  },
   "entryMassKg": 130000,
   "entryCdA": 300,
   "liftToDragRatio": 0.5,
+  "entryInclinationDeg": 26.2,
+  "entrySpeedFrame": "inertial",
   "retroPropellantKg": 15000,
   "estimatedFields": [
     "liftToDragRatio",
@@ -18,7 +27,11 @@
     "landingSite"
   ],
   "archetype": "EARTH_STARSHIP_RETURN",
-  "params": { "terminalHandoffAltM": 500, "brakingMaxThrustN": 6600000, "descentRateGain": 0.2 },
+  "params": {
+    "terminalHandoffAltM": 500,
+    "brakingMaxThrustN": 6600000,
+    "descentRateGain": 0.2
+  },
   "source_tier": "flagship",
   "provenance": [
     {
@@ -28,6 +41,10 @@
     {
       "l": "Estimated Cd·A retuned 280 → 300 m² for the US Standard Atmosphere 1976 table (2026-11-25), so the subsonic fall again meets SpaceX's landing flip (T+1:05:15) and splashdown (T+1:05:40)",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 26.2° (Earth's rotation, 0.9.16): Jonathan's Space Report 838 via Wikipedia: 26.2° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Starship_flight_test_5"
     }
   ]
 }

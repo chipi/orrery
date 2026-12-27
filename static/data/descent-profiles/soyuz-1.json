@@ -13,7 +13,13 @@
   },
   "entryMassKg": 2900,
   "entryCdA": 4.5,
-  "estimatedFields": ["flightPathAngleDeg", "entryCdA"],  "archetype": "EARTH_CAPSULE_REENTRY",
+  "entryInclinationDeg": 50.8,
+  "entrySpeedFrame": "inertial",
+  "estimatedFields": [
+    "flightPathAngleDeg",
+    "entryCdA"
+  ],
+  "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
     "chuteDeployAltM": 7000,
     "terminalHandoffAltM": 3000,
@@ -25,6 +31,10 @@
     {
       "l": "soyuz-1 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    },
+    {
+      "l": "Entry inclination 50.8° (Earth's rotation, 0.9.16): Wikipedia infobox: 50.8° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Soyuz_1"
     }
   ]
 }

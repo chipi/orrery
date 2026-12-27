@@ -13,6 +13,8 @@
   },
   "entryMassKg": 2460,
   "entryCdA": 5,
+  "entryInclinationDeg": 65.07,
+  "entrySpeedFrame": "inertial",
   "beats": [
     {
       "type": "eject",
@@ -46,6 +48,10 @@
     {
       "l": "Siddiqi, Challenge to Apollo (NASA SP-2000-4408): Vostok descent apparatus main chute at 2,500 m; Gagarin's load estimate ~10 g (calculated ~8 g)",
       "u": "https://history.nasa.gov/SP-4408pt1.pdf"
+    },
+    {
+      "l": "Entry inclination 65.07° (Earth's rotation, 0.9.16): TASS (1961) as reproduced by orbitalfocus.uk: 65°4′ (second-hand)",
+      "u": "https://orbitalfocus.uk/Diaries/Vostok/VostokTASS.php"
     }
   ]
 }

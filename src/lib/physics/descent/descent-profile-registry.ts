@@ -592,6 +592,14 @@ export interface RawDescentProfile {
    *  L/D, the entry computer solves the bank that lands here. MODEL ESTIMATE — declare in
    *  `estimatedFields`. Absent = full lift-up (open loop). */
   targetDownrangeKm?: number;
+  /** The capsule's maximum entry load (g), from its program (Shenzhou: 4 g, CAST). With a range
+   *  target the solved bank is lifted until the peak stays under it (the target then given up);
+   *  without one the bank is solved so the peak meets it (0.9.16). */
+  entryLoadLimitG?: number;
+  /** A rolling entry (Gemini IV's open-loop roll after its computer failed): the capsule spins
+   *  through its bank, so its lift averages to nothing vertical: flown at cos(bank) = 0, no range
+   *  control (0.9.16). */
+  entryRolling?: boolean;
   /** Earth only: the inclination (deg) to the equator of the orbit or return trajectory the vehicle
    *  enters from. With it the entry flies Earth's rotation (0.9.16): drag, heating and dynamic
    *  pressure on the air-relative speed, and the Coriolis term 2ω·cos i in the flight-path angle.
@@ -646,6 +654,8 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
     ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),
+    ...(raw.entryLoadLimitG != null ? { entryLoadLimitG: raw.entryLoadLimitG } : {}),
+    ...(raw.entryRolling ? { entryRolling: true } : {}),
     ...(raw.entrySpeedFrame ? { entrySpeedFrame: raw.entrySpeedFrame } : {}),
     ...(raw.entryComputerNames ? { entryComputerNames: raw.entryComputerNames } : {}),
     dynamicGamma: raw.dynamicGamma,

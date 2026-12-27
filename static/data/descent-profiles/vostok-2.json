@@ -13,6 +13,8 @@
   },
   "entryMassKg": 2460,
   "entryCdA": 5,
+  "entryInclinationDeg": 64.93,
+  "entrySpeedFrame": "inertial",
   "beats": [
     {
       "type": "eject",
@@ -42,6 +44,10 @@
     {
       "l": "vostok-2 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    },
+    {
+      "l": "Entry inclination 64.93° (Earth's rotation, 0.9.16): Pravda, 7 Aug 1961, JPL translation for NASA (Astronautics Information Translation 24): inclination 64°56′",
+      "u": "https://archive.org/download/nasa_techdoc_19650070800/19650070800.pdf"
     }
   ]
 }

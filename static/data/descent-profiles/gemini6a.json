@@ -7,16 +7,17 @@
     "lon": -67.8
   },
   "entryState": {
-    "altitudeM": 122000,
-    "velocityMs": 7430,
-    "flightPathAngleDeg": 1.42
+    "altitudeM": 121920,
+    "velocityMs": 7433.82,
+    "flightPathAngleDeg": 1.422
   },
   "entryMassKg": 2000,
   "entryCdA": 5.1,
   "liftToDragRatio": 0.19,
-  "targetDownrangeKm": 2368,
+  "entryInclinationDeg": 28.89,
+  "entrySpeedFrame": "relative",
+  "targetDownrangeKm": 3204,
   "estimatedFields": [
-    "targetDownrangeKm",
     "entryCdA",
     "parachuteCdA",
     "terminalCdA"
@@ -41,6 +42,14 @@
     {
       "l": "Estimated target range retuned 2225 → 2368 km for the US Standard Atmosphere 1976 table (2026-11-25), to the 4.38 g peak it flew before the switch",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 28.89° (Earth's rotation, 0.9.16): NASA SP-4002, Appendix 1 Table A: inclination at retrofire 28.89°",
+      "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
+    },
+    {
+      "l": "Entry at 400,000 ft (Earth-fixed, telemetry): 24,389.179 ft/s at -1.422°, 28.822° N 260.481° E (IBM GT-7/6 Re-entry Mission Reconstruction Report 66-554-0040, Tables I-II, Supplemental Report 5 to MSC-G-R-66-2); target 3,204 km = great circle from there to the planned landing point 23.61° N 67.83° W (TRW Note 66 FMT-230, Table 9)",
+      "u": "https://www.ibiblio.org/apollo/Documents/Gemini-6-7-PostFlightReports.pdf"
     }
   ]
 }

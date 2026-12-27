@@ -13,6 +13,8 @@
   },
   "entryMassKg": 2460,
   "entryCdA": 5,
+  "entryInclinationDeg": 65.0,
+  "entrySpeedFrame": "inertial",
   "beats": [
     {
       "type": "eject",
@@ -42,6 +44,10 @@
     {
       "l": "vostok-4 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    },
+    {
+      "l": "Entry inclination 65.0° (Earth's rotation, 0.9.16): Wikipedia infobox: 65.0° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Vostok_4"
     }
   ]
 }

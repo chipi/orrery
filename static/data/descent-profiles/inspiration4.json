@@ -14,6 +14,8 @@
   "entryMassKg": 7700,
   "entryCdA": 13.15,
   "liftToDragRatio": 0.18,
+  "entryInclinationDeg": 51.6,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 2900,
   "estimatedFields": [
     "targetDownrangeKm",
@@ -41,6 +43,10 @@
     {
       "l": "Estimated entry angle retuned 1.5° → 1.627° for the US Standard Atmosphere 1976 table (2026-11-25), to the 5.68 g peak it flew before the switch",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 51.6° (Earth's rotation, 0.9.16): Wikipedia/spacefacts: 51.6° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Inspiration4"
     }
   ]
 }

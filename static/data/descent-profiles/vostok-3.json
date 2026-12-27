@@ -13,6 +13,8 @@
   },
   "entryMassKg": 2460,
   "entryCdA": 5,
+  "entryInclinationDeg": 65.0,
+  "entrySpeedFrame": "inertial",
   "beats": [
     {
       "type": "eject",
@@ -46,6 +48,10 @@
     {
       "l": "Astronautix, Vostok 3: Nikolayev 'I pulled 8 to 9 G's on re-entry'",
       "u": "http://www.astronautix.com/v/vostok3.html"
+    },
+    {
+      "l": "Entry inclination 65.0° (Earth's rotation, 0.9.16): Wikipedia infobox: 65.0° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Vostok_3"
     }
   ]
 }

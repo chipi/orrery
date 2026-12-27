@@ -14,6 +14,8 @@
   "entryMassKg": 7700,
   "entryCdA": 13.15,
   "liftToDragRatio": 0.18,
+  "entryInclinationDeg": 51.6,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 2900,
   "estimatedFields": [
     "landingSite",
@@ -43,6 +45,10 @@
     {
       "l": "Entry interface at 122 km and the entry angle as the Inspiration4 profile (the angle tuned for the US Standard Atmosphere 1976 table, 2026-11-25)",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 51.6° (Earth's rotation, 0.9.16): NASA: the ISS's orbit, 51.6° (the station Demo-2 left)",
+      "u": "https://www.nasa.gov/reference/international-space-station/"
     }
   ]
 }

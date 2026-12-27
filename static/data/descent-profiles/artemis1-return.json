@@ -16,6 +16,8 @@
   "entryMassKg": 8800,
   "entryCdA": 24.83,
   "liftToDragRatio": 0.27,
+  "entryInclinationDeg": 85.81,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 5883.16,
   "entryGuidance": "apollo-cmc",
   "entryComputerNames": "orion",
@@ -52,6 +54,10 @@
     {
       "l": "Bibb, Walker, Brauckmann & Robinson (NASA), Development of the Orion Crew Module Static Aerodynamic Database, Part I: Hypersonic (NTRS 20110013644): \"The spherical heatshield and conical backshell have been scaled to a maximum diameter of 198 in compared to Apollo's 154 in\" (section II.A). A scaled shape keeps its coefficients, so Cd·A = Apollo 4's flight-derived hypersonic Cd, about 1.25 (NASA TN D-5399), × π(5.029 m / 2)² = 24.83 m² (derived, an estimate)",
       "u": "https://ntrs.nasa.gov/api/citations/20110013644/downloads/20110013644.pdf"
+    },
+    {
+      "l": "Entry inclination 85.81° (Earth's rotation, 0.9.16): NASA AAS 24-174 (Rea et al.), Table 1: entry azimuth 4.654° at 25.828° S",
+      "u": "https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf"
     }
   ]
 }

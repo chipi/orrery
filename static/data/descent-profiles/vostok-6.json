@@ -13,6 +13,8 @@
   },
   "entryMassKg": 2460,
   "entryCdA": 5,
+  "entryInclinationDeg": 65.09,
+  "entrySpeedFrame": "inertial",
   "beats": [
     {
       "type": "eject",
@@ -46,6 +48,10 @@
     {
       "l": "Astronautix, Vostok 6: Tereshkova 'I took 8 G's on reentry'",
       "u": "http://www.astronautix.com/v/vostok6.html"
+    },
+    {
+      "l": "Entry inclination 65.09° (Earth's rotation, 0.9.16): Wikipedia infobox: 65.09° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Vostok_6"
     }
   ]
 }

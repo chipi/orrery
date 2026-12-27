@@ -14,6 +14,8 @@
   "entryMassKg": 5486,
   "entryCdA": 15,
   "liftToDragRatio": 0.282,
+  "entryInclinationDeg": 39.93,
+  "entrySpeedFrame": "inertial",
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
     "chuteDeployAltM": 7300,
@@ -50,6 +52,10 @@
     {
       "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
       "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
+    },
+    {
+      "l": "Entry inclination 39.93° (Earth's rotation, 0.9.16): Apollo 11 Mission Report MSC-00171, Table 7-VII: entry heading 50.18° at 3.19° S",
+      "u": "https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf"
     }
   ],
   "estimatedFields": [

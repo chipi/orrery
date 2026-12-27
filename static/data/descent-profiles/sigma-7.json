@@ -13,6 +13,8 @@
   },
   "entryMassKg": 1350,
   "entryCdA": 3,
+  "entryInclinationDeg": 32.55,
+  "entrySpeedFrame": "inertial",
   "estimatedFields": [
     "flightPathAngleDeg",
     "entryCdA",
@@ -37,12 +39,16 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "sigma-7 \u2014 NASA/NSSDCA",
+      "l": "sigma-7 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
       "l": "MA-8 report: 7.6 g, drogue 39,400 ft 09:06:50, main 10,600 ft 09:08:12, landing 09:13:11",
       "u": "https://ntrs.nasa.gov/api/citations/19630002114/downloads/19630002114.pdf"
+    },
+    {
+      "l": "Entry inclination 32.55° (Earth's rotation, 0.9.16): NASA SP-12, Results of the Third U.S. Manned Orbital Space Flight, Table 2-I: inclination 32.55°",
+      "u": "https://www.nasa.gov/wp-content/uploads/2026/01/ma08-tec.pdf"
     }
   ]
 }

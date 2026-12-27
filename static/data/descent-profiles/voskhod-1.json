@@ -13,6 +13,8 @@
   },
   "entryMassKg": 2460,
   "entryCdA": 5,
+  "entryInclinationDeg": 64.7,
+  "entrySpeedFrame": "inertial",
   "estimatedFields": [
     "flightPathAngleDeg",
     "entryCdA",
@@ -29,8 +31,12 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "voskhod-1 \u2014 NASA/NSSDCA",
+      "l": "voskhod-1 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    },
+    {
+      "l": "Entry inclination 64.7° (Earth's rotation, 0.9.16): Wikipedia infobox: 64.7° (orbitalfocus.uk 64.9°) (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Voskhod_1"
     }
   ],
   "beats": [

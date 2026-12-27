@@ -14,9 +14,10 @@
   "entryMassKg": 3240,
   "entryCdA": 6.23,
   "liftToDragRatio": 0.2,
-  "targetDownrangeKm": 3000,
+  "entryInclinationDeg": 42.6,
+  "entrySpeedFrame": "inertial",
+  "entryLoadLimitG": 4,
   "estimatedFields": [
-    "targetDownrangeKm",
     "flightPathAngleDeg",
     "entryCdA",
     "beats.heatshield_sep",
@@ -53,6 +54,14 @@
     {
       "l": "Estimated entry angle retuned 1.5° → 1.594° for the US Standard Atmosphere 1976 table (2026-11-25), to the 4.91 g peak it flew before the switch",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 42.6° (Earth's rotation, 0.9.16): Wikipedia infobox: 42.6° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Shenzhou_1"
+    },
+    {
+      "l": "Maximum entry load 4 g: 神舟飞船返回舱采用半弹道直接再入方式……最大再入过载 4g (Ye Peijian et al., CAST, Scientia Sinica Technologica 45(3):229-238, 2015, p. 232); flown here as the entry's load limit in place of a range target (0.9.16)",
+      "u": "https://files.sciengine.com/pdfs/1674-7259/PEuFGC9Npur3LN6Ms.pdf"
     }
   ]
 }

@@ -167,8 +167,13 @@ test.describe('black holes (MW3, Q1)', () => {
 
   test('the hero opens the lightbox', async ({ page }) => {
     await open(page, '/explore?galaxy=sagittarius-a-star');
-    await panel(page).locator('.panel-hero-btn').click();
-    await expect(page.locator('.lightbox')).toBeVisible();
+    // A tap within 400 ms of the panel opening is ignored on purpose (it is the tap that opened
+    // the panel; UniversePanelBody). Measured: a click 158 ms after the hero appears opens
+    // nothing, one at 753 ms opens the lightbox. Tap again, as a viewer would, until it opens.
+    await expect(async () => {
+      await panel(page).locator('.panel-hero-btn').click();
+      await expect(page.locator('.lightbox')).toBeVisible({ timeout: 1_000 });
+    }).toPass({ timeout: 10_000 });
   });
 
   test('an open hole panel is a selection: ?galaxy= keeps it, Reset is live and closes it', async ({

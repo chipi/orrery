@@ -32345,7 +32345,7 @@
       "image_url": "https://global.jaxa.jp/press/2024/01/images/20240125-4_e_01.jpg",
       "license_short": "JAXA-OPEN",
       "license_url": "https://global.jaxa.jp/policy.html",
-      "license_rationale": "Japan Aerospace Exploration Agency publishes mission imagery (Hayabusa2, SLIM, MMX, ISAS planetary missions) under a permissive \"open data\" policy permitting non-commercial reuse with attribution. No formal Creative Commons label. Mirrors the CNSA-EDU / ISRO-EDU precedent. Canonical attribution: \"JAXA\" or mission-specific string (\"JAXA / SLIM Team\", \"JAXA / Sora-Q LEV-2\").",
+      "license_rationale": "JAXA website material may be used without permission for press, scientific research, educational and private use, credited \"Courtesy of JAXA\" (naming any co-owner). It may not be modified: trimming, cropping, recolouring and flipping are named. Orrery ships these images only resized or padded, never cropped or recoloured (its square thumbnails are padded, see PAD_SQUARE_SLOTS in scripts/vision/crop-variants.ts), and is non-commercial; commercial use needs JAXA's permission (JAXA site policy, read 2026-12-26).",
       "modifications": [
         "padded-to-4096x2048-equirectangular",
         "reencoded-jpeg-q88"
@@ -49675,7 +49675,7 @@
       "image_url": "https://www.mmx.jaxa.jp/images/top/craft_front.webp",
       "license_short": "JAXA-OPEN",
       "license_url": "https://global.jaxa.jp/policy.html",
-      "license_rationale": "Kaguya (SELENE) Terrain Camera imagery is produced by JAXA and published for non-commercial reuse with attribution under JAXA’s open-data policy; redistributed here as USGS Astrogeology Analysis Ready Data (cloud-optimized GeoTIFF). Attribution: JAXA / SELENE (Kaguya) Terrain Camera. Mirrors the JAXA-OPEN allowlist precedent.",
+      "license_rationale": "JAXA website material may be used without permission for press, scientific research, educational and private use, credited \"Courtesy of JAXA\" (naming any co-owner). It may not be modified: trimming, cropping, recolouring and flipping are named. Orrery ships these images only resized or padded, never cropped or recoloured (its square thumbnails are padded, see PAD_SQUARE_SLOTS in scripts/vision/crop-variants.ts), and is non-commercial; commercial use needs JAXA's permission (JAXA site policy, read 2026-12-26).",
       "modifications": [
         "downloaded-via-special-filepath",
         "reencoded-jpeg",
@@ -49698,7 +49698,7 @@
       "image_url": "https://www.mmx.jaxa.jp/images/top/craft_front.webp",
       "license_short": "JAXA-OPEN",
       "license_url": "https://global.jaxa.jp/policy.html",
-      "license_rationale": "Kaguya (SELENE) Terrain Camera imagery is produced by JAXA and published for non-commercial reuse with attribution under JAXA’s open-data policy; redistributed here as USGS Astrogeology Analysis Ready Data (cloud-optimized GeoTIFF). Attribution: JAXA / SELENE (Kaguya) Terrain Camera. Mirrors the JAXA-OPEN allowlist precedent.",
+      "license_rationale": "JAXA website material may be used without permission for press, scientific research, educational and private use, credited \"Courtesy of JAXA\" (naming any co-owner). It may not be modified: trimming, cropping, recolouring and flipping are named. Orrery ships these images only resized or padded, never cropped or recoloured (its square thumbnails are padded, see PAD_SQUARE_SLOTS in scripts/vision/crop-variants.ts), and is non-commercial; commercial use needs JAXA's permission (JAXA site policy, read 2026-12-26).",
       "modifications": [
         "downloaded-via-special-filepath",
         "reencoded-jpeg",

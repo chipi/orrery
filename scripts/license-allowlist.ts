@@ -282,10 +282,10 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
   },
   {
     short: 'CNSA-EDU',
-    display: 'CNSA imagery (educational fair-use)',
+    display: 'CNSA imagery (no published licence)',
     url: 'https://www.cnsa.gov.cn/english/',
     rationale:
-      'China National Space Administration publishes Tianwen-1 / Zhurong (Mars) and Chang’e (Moon) imagery on cnsa.gov.cn without a formal Creative Commons license. Standard practice across the planetary-science community (Planetary Society, academic publications, Xinhua redistribution) is editorial / educational reuse with full attribution. Orrery embeds with the canonical "CNSA / PEC" attribution string under this tag. Reused across #PD-mars (Zhurong panorama) and the upcoming #PC (Chang’e 2 regional + Chang’e lander panoramas). This entry is the deliberate precedent for non-Western agencies that publish imagery without formal CC licensing.',
+      "China National Space Administration publishes no licence for its imagery; its site asks anyone who wants to mirror or copy its information to obtain written permission first (cnsa.gov.cn, read 2026-12-26). No shipped image uses this label since 0.9.16: the Chang'e panoramas Orrery shows are labelled fair-use-agency. Kept for unshipped configs (the Zhurong panoramas, fleet curation), which need the same review before they ship.",
     requires_attribution: true,
     share_alike: false,
   },

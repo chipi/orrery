@@ -16,6 +16,7 @@ import {
   ENTRY_ALT_M,
   APOLLO_CM_BALLISTIC_COEFF,
 } from '../descent/capsule-entry';
+import { change5Lookahead } from '../descent/change5-lookahead';
 import { ENGINE_REGISTRY, getEngineMeta } from '../propulsion/engine-registry';
 import { REFERENCE_CASES } from '../reference-cases';
 
@@ -680,6 +681,86 @@ export const entryClosedLoop: FormulaDef<{ entryAngleErrDeg: number; liftToDragE
           source: a11.landingMiss.source,
         },
         drag: { inputKey: 'entryAngleErrDeg', min: -0.5, max: 0.5, step: 0.05 },
+      },
+    } satisfies FormulaResult;
+  },
+};
+
+/**
+ * The predictor-corrector's look-ahead (RFC-047). Chang'e 5's skip entry as the build-time
+ * predictor flew it (lift up for the initial roll, then the one bank that lands on 6,520 km), and
+ * from a chosen instant the three whole flights ahead the computer would predict at constant
+ * banks: the chosen one, one more lift up, one more lift down. No predictor solve runs here (it
+ * is ~2 s of work at the flight's own step); the three flights are the live part, ~50-250 ms.
+ */
+export const entryPredictor: FormulaDef<{ instantS: number }> = {
+  id: 'entry-predictor',
+  titleKey: 'lab.f.entrypred.title',
+  inWordsKey: 'lab.f.entrypred.in-words',
+  citationKey: 'mission-phases/skip-entry',
+  alsoScience: ['mission-phases/flight-computers'],
+  learnMore: {
+    url: 'https://en.wikipedia.org/wiki/Predictor%E2%80%93corrector_method',
+    source: 'wikipedia',
+  },
+  domain: 'descent',
+  tier: 5,
+  prereqs: ['entry-closed-loop'],
+  latex:
+    '\\text{find } \\cos\\phi \\text{ such that } x_{\\text{land}}(\\cos\\phi) = x_{\\text{target}}',
+  inputs: [
+    {
+      key: 'instantS',
+      labelKey: 'lab.f.entrypred.instant',
+      units: 's',
+      kind: 'number',
+      default: 60,
+      min: 50,
+      max: 600,
+      step: 10,
+    },
+  ],
+  outputs: [
+    { key: 'bankDeg', labelKey: 'lab.f.rangectl.bank', units: 'deg' },
+    { key: 'chosenKm', labelKey: 'lab.f.entrypred.chosen-km', units: 'km' },
+    { key: 'upKm', labelKey: 'lab.f.entrypred.up-km', units: 'km' },
+    { key: 'downKm', labelKey: 'lab.f.entrypred.down-km', units: 'km' },
+    { key: 'targetKm', labelKey: 'lab.f.rangectl.target', units: 'km' },
+  ],
+  compute: ({ instantS }): FormulaResult => {
+    const assumptions = ['lab.assume.entry-predictor', 'lab.assume.us-std-atmosphere'];
+    if (!Number.isFinite(instantS) || instantS < 50 || instantS > 600) {
+      return {
+        values: {},
+        status: { ok: false, reasonKey: 'lab.f.escape.err-input' },
+        assumptions,
+      } satisfies FormulaResult;
+    }
+    const r = change5Lookahead(instantS);
+    return {
+      values: {
+        bankDeg: { value: r.bankDeg, units: 'deg' },
+        chosenKm: { value: r.fan.chosen.landedKm, units: 'km' },
+        upKm: { value: r.fan.up.landedKm, units: 'km' },
+        downKm: { value: r.fan.down.landedKm, units: 'km' },
+        targetKm: { value: r.targetKm, units: 'km' },
+      },
+      status: { ok: true },
+      assumptions,
+      figure: {
+        kind: 'entry-predictor',
+        provenance: { fidelity: 'computed', module: 'systems/entry-predictor' },
+        assumptions,
+        targetKm: r.targetKm,
+        instantS,
+        bankDeg: r.bankDeg,
+        baked: r.baked,
+        fan: [
+          { role: 'up', flight: r.fan.up },
+          { role: 'chosen', flight: r.fan.chosen },
+          { role: 'down', flight: r.fan.down },
+        ],
+        drag: { inputKey: 'instantS', min: 50, max: 600, step: 10 },
       },
     } satisfies FormulaResult;
   },

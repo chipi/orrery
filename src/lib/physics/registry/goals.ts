@@ -1349,6 +1349,7 @@ export const entryComputer: Goal = {
     { formulaId: 'entry-steering', narrativeKey: 'lab.goal.sysentry.steer' },
     { formulaId: 'entry-range-control', narrativeKey: 'lab.goal.sysentry.range' },
     { formulaId: 'entry-closed-loop', narrativeKey: 'lab.goal.sysentry.loop' },
+    { formulaId: 'entry-predictor', narrativeKey: 'lab.goal.sysentry.predictor' },
   ],
   connection: {
     whyKey: 'lab.conn.sysentry.why',

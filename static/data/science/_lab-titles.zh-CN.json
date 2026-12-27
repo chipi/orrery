@@ -17,6 +17,7 @@
   "lab.f.engines.title": "发动机数量",
   "lab.f.entry.title": "再入加热",
   "lab.f.entryloop.title": "固定倾侧角还是闭环",
+  "lab.f.entrypred.title": "向前预飞，再选倾侧角",
   "lab.f.escverd.title": "逃逸判定",
   "lab.f.esteer.title": "再入升力操控（滚转控制）",
   "lab.f.frozen.title": "冻结轨道（临界倾角）",

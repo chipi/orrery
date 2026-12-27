@@ -1476,15 +1476,17 @@ describe('systems · re-entry lift steering (lift widens the corridor)', () => {
     expect(hi.liftWidthDeg).toBeGreaterThan(fig.liftWidthDeg);
   });
 
-  it('entry-computer is the third systems-family goal (corridor, range control, closed loop)', () => {
+  it('entry-computer is the third systems-family goal (corridor, range control, closed loop, predictor)', () => {
     const g = GOALS.get('entry-computer')!;
     expect(g.family).toBe('systems');
     // entry-steering (lift widens the corridor) → entry-range-control (steer to a target) →
-    // entry-closed-loop (a planned bank against the Apollo computer, ADR-104).
+    // entry-closed-loop (a planned bank against the Apollo computer, ADR-104) → entry-predictor
+    // (the predictor-corrector flies the entry ahead to pick its bank, RFC-047).
     expect(g.path.map((s) => s.formulaId)).toEqual([
       'entry-steering',
       'entry-range-control',
       'entry-closed-loop',
+      'entry-predictor',
     ]);
   });
 });

@@ -35,6 +35,7 @@
     "entry-steering",
     "entry-range-control",
     "entry-closed-loop",
+    "entry-predictor",
     "terminal-velocity",
     "soft-landing-check",
     "airbags-check",

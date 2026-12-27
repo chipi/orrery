@@ -125,6 +125,13 @@ export interface EntryLoopRun {
   trajectory: { tS: number; altKm: number; downrangeKm: number; g: number; cosBank: number }[];
 }
 
+/** One flight on the `entry-predictor` figure: a constant bank from the instant, its landing and path. */
+export interface EntryPredictorFlight {
+  bankDeg: number;
+  landedKm: number;
+  trajectory: { tS: number; altKm: number; downrangeKm: number }[];
+}
+
 export interface FormulaResult {
   /** keys ⊆ FormulaDef.outputs[].key always; ≡ when status.ok is true. */
   values: Record<string, Quantity>;
@@ -700,6 +707,19 @@ export type FigureSpec = FigureBase &
         closedLoop: EntryLoopRun;
         /** How far the flown entry landed from its target, for scale. */
         reference: { labelKey: string; missKm: number; source: string };
+        drag?: { inputKey: string; min: number; max: number; step: number };
+      }
+    | {
+        // The predictor-corrector's look-ahead (RFC-047): Chang'e 5's baked skip entry, and from one
+        // instant the three whole flights the computer would predict at constant banks.
+        kind: 'entry-predictor';
+        targetKm: number;
+        instantS: number;
+        /** The bank the computer chose (deg from lift-up). */
+        bankDeg: number;
+        baked: EntryPredictorFlight;
+        /** The three look-aheads, more lift up first; the chosen one is the baked flight. */
+        fan: { role: 'up' | 'chosen' | 'down'; flight: EntryPredictorFlight }[];
         drag?: { inputKey: string; min: number; max: number; step: number };
       }
     // Launch-window geometry (synodic) — the two coplanar circular orbits, the departure planet,

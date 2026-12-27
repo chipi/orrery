@@ -17,6 +17,7 @@
   "lab.f.engines.title": "Quantidade de motores",
   "lab.f.entry.title": "Aquecimento de entrada",
   "lab.f.entryloop.title": "Rolagem fixa ou malha fechada",
+  "lab.f.entrypred.title": "Voar à frente e então escolher a rolagem",
   "lab.f.escverd.title": "Veredicto de escape",
   "lab.f.esteer.title": "Direção por sustentação na reentrada (controle de rolagem)",
   "lab.f.frozen.title": "Órbita congelada (inclinação crítica)",

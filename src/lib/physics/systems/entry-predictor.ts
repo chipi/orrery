@@ -59,7 +59,7 @@ export function predictBankSchedule(
   const schedule: BankCommand[] = initialRollEndS > 0 ? [{ tS: 0, cos: 1 }] : [];
   let flights = 0;
   let uPrev = 1;
-  let last: PredictedFlight | null = null;
+  let last: PredictedFlight | undefined;
   let t = initialRollEndS;
   for (;;) {
     const at = (u: number): PredictedFlight => {

@@ -631,13 +631,21 @@ export function integrateDescent(
   let gammaRad = gammaDegFor(profile.phases[0], profile) * DEG2RAD;
   // Earth's rotation (0.9.16): the air moves at ω·r·cos i along the ground track, so the vehicle
   // flies its air-relative speed (drag, heating, q) with the Coriolis term 2ω·cos i lifting it on a
-  // prograde track; the centrifugal ω²r terms (~0.03 m/s²) are left out. An inertial entry state is
-  // converted to air-relative here.
+  // prograde track, and the centrifugal ω²·r·cos²φ outward (0.03 m/s², but near orbital speed
+  // ~3 % of what gravity nets over v²/r; φ taken as the landing latitude). An inertial entry state
+  // is converted to air-relative here.
   const rotOmegaCosI =
     body === 'earth' && profile.entryInclinationDeg != null
       ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg * DEG2RAD)) / EARTH_SIDEREAL_DAY_S
       : 0;
   const airAlong = (alt: number) => rotOmegaCosI * (R_BODY_M[body] + alt);
+  const omegaSq =
+    body === 'earth' && profile.entryInclinationDeg != null
+      ? ((2 * Math.PI) / EARTH_SIDEREAL_DAY_S) ** 2
+      : 0;
+  const cos2Lat = Math.cos(profile.landingSite.lat * DEG2RAD) ** 2;
+  /** The centrifugal acceleration outward (m/s²) at height `alt`. */
+  const centrifugalUp = (alt: number) => omegaSq * (R_BODY_M[body] + alt) * cos2Lat;
   if (rotOmegaCosI !== 0 && profile.entrySpeedFrame !== 'relative') {
     const vh = v * Math.cos(gammaRad) - airAlong(h);
     const vd = v * Math.sin(gammaRad);
@@ -845,7 +853,7 @@ export function integrateDescent(
       }
     } else {
       // Aerodynamic / ballistic: gravity component adds speed, drag sheds it.
-      const dvdt = g * sinG - drag / Math.max(1, mass);
+      const dvdt = (g - centrifugalUp(h)) * sinG - drag / Math.max(1, mass);
       let vNext = v + dvdt * dt;
       if (vNext < 0) vNext = 0;
       // A body decelerating under drag asymptotes to its terminal velocity and
@@ -898,9 +906,9 @@ export function integrateDescent(
             const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
             // With Earth's rotation the CMC works inertially, as the real one did: inertial speed,
             // and the range to where the Earth-fixed target will be when it lands, the target
-            // carried along the track at the air's speed over the remaining flight (range over
-            // ground speed).
-            const tToGoS = Math.max(0, xToGoM) / Math.max(v * cosG, 300);
+            // carried along the track at the air's speed over the remaining flight: the range over
+            // the mean ground speed still to come, about half the present one as the capsule slows.
+            const tToGoS = (2 * Math.max(0, xToGoM)) / Math.max(v * cosG, 300);
             const xToGoInertialM = xToGoM + airAlong(0) * tToGoS;
             const cmd = cmc.step({
               vFps: inertialSpeed(v, gammaRad, h) * ftS,
@@ -927,7 +935,9 @@ export function integrateDescent(
         }
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
-          (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /
+          ((g - centrifugalUp(h)) * cosG -
+            lift / Math.max(1, mass) -
+            (v * v * cosG) / (bodyRadiusM + h)) /
             Math.max(v, 1) -
           2 * rotOmegaCosI;
         gammaRad += dGammaDt * dt;

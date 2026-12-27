@@ -15,7 +15,7 @@
   "entryCdA": 300,
   "liftToDragRatio": 0.5,
   "entryInclinationDeg": 26.2,
-  "entrySpeedFrame": "inertial",
+  "entrySpeedFrame": "relative",
   "retroPropellantKg": 15000,
   "estimatedFields": [
     "liftToDragRatio",
@@ -45,6 +45,10 @@
     {
       "l": "Entry inclination 26.2° (Earth's rotation, 0.9.16): Jonathan's Space Report 838 via Wikipedia: 26.2° (second-hand)",
       "u": "https://en.wikipedia.org/wiki/Starship_flight_test_5"
+    },
+    {
+      "l": "Entry speed frame: the estimated 7,400 m/s matches the Earth-relative speed (vis-viva on JSR 838's -15 x 212 km x 26.2° trajectory gives about 7,820 m/s inertial at 120 km, less the air's 420 m/s along track), so it is flown as Earth-relative (0.9.16)",
+      "u": "https://planet4589.org/space/jsr/back/news.838.txt"
     }
   ]
 }

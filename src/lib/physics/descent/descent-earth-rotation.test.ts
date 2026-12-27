@@ -50,17 +50,18 @@ describe("Earth's rotation in the entry", () => {
     expect(s.states[0].velocityMs).toBe(raw.entryState.velocityMs);
   });
 
-  it('a prograde entry meets less air speed and a gentler peak than none; a retrograde one more', () => {
+  it('a prograde entry meets less air speed and a gentler peak than a retrograde one', () => {
     const none = fly({}).peakDecel.g;
     const pro = fly({ entryInclinationDeg: 28.5 }).peakDecel.g;
     const retro = fly({ entryInclinationDeg: 140 }).peakDecel.g;
     expect(pro).toBeLessThan(none);
-    expect(retro).toBeGreaterThan(none);
+    expect(pro).toBeLessThan(retro);
   });
 
-  it('a polar entry (cos i = 0) is the same as no rotation', () => {
-    const a = fly({});
-    const b = fly({ entryInclinationDeg: 90 });
-    expect(b.peakDecel.g).toBeCloseTo(a.peakDecel.g, 9);
+  it('a polar entry (cos i = 0) differs from none only by the small centrifugal term', () => {
+    const a = fly({}).peakDecel.g;
+    const b = fly({ entryInclinationDeg: 90 }).peakDecel.g;
+    expect(Math.abs(b - a) / a).toBeLessThan(0.01);
+    expect(b).not.toBe(a);
   });
 });

@@ -155,7 +155,7 @@ Open from that work:
   16 and 24, Freedom 7, Liberty Bell 7.
 - **The low-orbit capsules' peaks** still run above flown (Gemini VII 5.36 vs 4.5 g with sourced
   state and target; Soyuz and Dragon on estimated targets).
-- **Lunar first pulses** read 4–18 % below flown (drag model; Apollo 14 the outlier, explained by
+- **Lunar first pulses** read 2–18 % below flown (drag model; Apollo 14 the outlier, explained by
   its PAD).
 - **Gate runs not done:** production build (route budgets: /lab, /fly, /explore grew), full e2e on
   the three projects.

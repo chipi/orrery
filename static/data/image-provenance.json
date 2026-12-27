@@ -18159,46 +18159,6 @@
       "fetched_at": "2026-10-21T10:43:46.503Z"
     },
     {
-      "id": "7421e26d3731bd3b",
-      "path": "/images/fleet-galleries/mars6/02.webp",
-      "source_type": "wikimedia-commons",
-      "title": "File:Descent of Phoenix with a crater in the background taken by Mars Reconnaissance Orbiter.jpg",
-      "author": "NASA/Jet Propulsion Lab-Caltech/University of Arizona",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Descent_of_Phoenix_with_a_crater_in_the_background_taken_by_Mars_Reconnaissance_Orbiter.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Descent_of_Phoenix_with_a_crater_in_the_background_taken_by_Mars_Reconnaissance_Orbiter.jpg",
-      "license_short": "PD-NASA",
-      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
-      "modifications": [
-        "identified-by-image-match"
-      ],
-      "revid": null,
-      "pageid": 5567270,
-      "nasa_id": null,
-      "fetched_at": "2026-10-21T10:43:46.503Z"
-    },
-    {
-      "id": "97a4dede7e495128",
-      "path": "/images/fleet-galleries/mars6/03.webp",
-      "source_type": "wikimedia-commons",
-      "title": "File:Mars - Dunes 6.jpg",
-      "author": "Mariagat Włodek Głażewski",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Mars_-_Dunes_6.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Mars_-_Dunes_6.jpg",
-      "license_short": "CC-BY-SA-4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "license_rationale": "Reuse with attribution; derivatives under same license.",
-      "modifications": [
-        "identified-by-image-match"
-      ],
-      "revid": null,
-      "pageid": 82730539,
-      "nasa_id": null,
-      "fetched_at": "2026-10-21T10:43:46.503Z"
-    },
-    {
       "id": "e729a02a7b9a289e",
       "path": "/images/fleet-galleries/maven/01.webp",
       "source_type": "nasa-images-api",
@@ -45820,43 +45780,45 @@
       "id": "0b3292ab3044efd3",
       "path": "/images/missions/hera/01.1x1.jpg",
       "source_type": "wikimedia-commons",
-      "title": "File:Hera in orbit.jpg (artist's concept)",
-      "author": "ESA – Science Office",
+      "title": "File:ESA Hera mission approaches the Dimorphos asteroid.png (artist's concept)",
+      "author": "ESA & Science Office",
       "agency": "ESA",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Hera_in_orbit.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hera_in_orbit.jpg",
-      "license_short": "CC-BY-SA-3.0-IGO",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-      "license_rationale": "ESA imagery released under CC BY-SA 3.0 IGO; attribution to ESA – Science Office.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ESA_Hera_mission_approaches_the_Dimorphos_asteroid.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/ESA_Hera_mission_approaches_the_Dimorphos_asteroid.png",
+      "license_short": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0",
       "modifications": [
         "downloaded-via-commons",
-        "reencoded-webp"
+        "reencoded-webp",
+        "identified-by-image-match"
       ],
       "revid": null,
-      "pageid": null,
+      "pageid": 199524720,
       "nasa_id": null,
-      "fetched_at": "2026-07-10T13:07:12.951Z"
+      "fetched_at": "2026-12-27T07:30:32.101Z"
     },
     {
       "id": "d18323780971989d",
       "path": "/images/missions/hera/01.webp",
       "source_type": "wikimedia-commons",
-      "title": "File:Hera in orbit.jpg (artist's concept)",
-      "author": "ESA – Science Office",
+      "title": "File:ESA Hera mission approaches the Dimorphos asteroid.png (artist's concept)",
+      "author": "ESA & Science Office",
       "agency": "ESA",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Hera_in_orbit.jpg",
-      "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hera_in_orbit.jpg",
-      "license_short": "CC-BY-SA-3.0-IGO",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
-      "license_rationale": "ESA imagery released under CC BY-SA 3.0 IGO; attribution to ESA – Science Office.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ESA_Hera_mission_approaches_the_Dimorphos_asteroid.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/ESA_Hera_mission_approaches_the_Dimorphos_asteroid.png",
+      "license_short": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 3.0",
       "modifications": [
         "downloaded-via-commons",
-        "reencoded-webp"
+        "reencoded-webp",
+        "identified-by-image-match"
       ],
       "revid": null,
-      "pageid": null,
+      "pageid": 199524720,
       "nasa_id": null,
-      "fetched_at": "2026-07-10T13:07:12.951Z"
+      "fetched_at": "2026-12-27T07:30:32.101Z"
     },
     {
       "id": "9dd559bd750befe8",
@@ -55098,6 +55060,46 @@
       "pageid": 154823319,
       "nasa_id": null,
       "fetched_at": "2026-11-08T07:26:06.844Z"
+    },
+    {
+      "id": "0facf333c540f51e",
+      "path": "/images/missions/vostok-2/05.webp",
+      "source_type": "wikimedia-commons",
+      "title": "File:Moskau, Umzug auf der Okhotnyy Riad (1961).tif",
+      "author": "Comet Photo AG (Zürich)",
+      "agency": "Comet Photo AG (Zürich)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Moskau,_Umzug_auf_der_Okhotnyy_Riad_(1961).tif",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Moskau%2C_Umzug_auf_der_Okhotnyy_Riad_%281961%29.tif",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 176803606,
+      "nasa_id": null,
+      "fetched_at": "2026-12-27T07:30:33.385Z"
+    },
+    {
+      "id": "daa010275cd235c6",
+      "path": "/images/missions/vostok-2/05.1x1.jpg",
+      "source_type": "wikimedia-commons",
+      "title": "File:Moskau, Umzug auf der Okhotnyy Riad (1961).tif",
+      "author": "Comet Photo AG (Zürich)",
+      "agency": "Comet Photo AG (Zürich)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Moskau,_Umzug_auf_der_Okhotnyy_Riad_(1961).tif",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Moskau%2C_Umzug_auf_der_Okhotnyy_Riad_%281961%29.tif",
+      "license_short": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "license_rationale": "Creative Commons Attribution-Share Alike 4.0",
+      "modifications": [
+        "identified-by-image-match"
+      ],
+      "revid": null,
+      "pageid": 176803606,
+      "nasa_id": null,
+      "fetched_at": "2026-12-27T07:30:33.385Z"
     },
     {
       "id": "767fdf9aaee29d62",
@@ -96320,48 +96322,6 @@
       "fetched_at": "2026-11-01T19:24:07.658Z"
     },
     {
-      "id": "f83fb6a397a0f0ff",
-      "path": "/images/fleet-galleries/mars6/02.1x1.jpg",
-      "source_type": "wikimedia-commons",
-      "title": "File:Descent of Phoenix with a crater in the background taken by Mars Reconnaissance Orbiter.jpg",
-      "author": "NASA/Jet Propulsion Lab-Caltech/University of Arizona",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Descent_of_Phoenix_with_a_crater_in_the_background_taken_by_Mars_Reconnaissance_Orbiter.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Descent_of_Phoenix_with_a_crater_in_the_background_taken_by_Mars_Reconnaissance_Orbiter.jpg",
-      "license_short": "PD-NASA",
-      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
-      "modifications": [
-        "cropped-1x1",
-        "crop-verified-from-base"
-      ],
-      "revid": null,
-      "pageid": 5567270,
-      "nasa_id": null,
-      "fetched_at": "2026-10-21T10:43:46.503Z"
-    },
-    {
-      "id": "3354696660fc9b1b",
-      "path": "/images/fleet-galleries/mars6/03.1x1.jpg",
-      "source_type": "wikimedia-commons",
-      "title": "File:Mars - Dunes 6.jpg",
-      "author": "Mariagat Włodek Głażewski",
-      "agency": "Roscosmos",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Mars_-_Dunes_6.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Mars_-_Dunes_6.jpg",
-      "license_short": "CC-BY-SA-4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-      "license_rationale": "Reuse with attribution; derivatives under same license.",
-      "modifications": [
-        "cropped-1x1",
-        "crop-verified-from-base"
-      ],
-      "revid": null,
-      "pageid": 82730539,
-      "nasa_id": null,
-      "fetched_at": "2026-10-21T10:43:46.503Z"
-    },
-    {
       "id": "782f10411b499e2c",
       "path": "/images/fleet-galleries/maven/02.1x1.jpg",
       "source_type": "nasa-images-api",
@@ -108007,6 +107967,48 @@
       "pageid": 22853538,
       "nasa_id": null,
       "fetched_at": "2026-12-26T19:50:52.508Z"
+    },
+    {
+      "id": "e7d994f419042fc0",
+      "path": "/images/fleet-galleries/progress-m/04.webp",
+      "source_type": "nasa-images-api",
+      "title": "Progress M-65 (30P) arrives (iss017e017404)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/iss017e017404",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match",
+        "cropped-nasa-frame-id-strip"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "iss017e017404",
+      "fetched_at": "2026-12-27T07:30:34.955Z"
+    },
+    {
+      "id": "613fa3dabc3320da",
+      "path": "/images/fleet-galleries/progress-m/04.1x1.jpg",
+      "source_type": "nasa-images-api",
+      "title": "Progress M-65 (30P) arrives (iss017e017404)",
+      "author": "NASA/JSC",
+      "agency": "NASA",
+      "source_url": "https://images.nasa.gov/details/iss017e017404",
+      "image_url": null,
+      "license_short": "PD-NASA",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license_rationale": "NASA-produced media is generally not copyrighted (17 U.S.C. §105). Use is permitted; trademark + endorsement rules apply.",
+      "modifications": [
+        "identified-by-image-match",
+        "cropped-nasa-frame-id-strip"
+      ],
+      "revid": null,
+      "pageid": null,
+      "nasa_id": "iss017e017404",
+      "fetched_at": "2026-12-27T07:30:34.955Z"
     },
     {
       "id": "c9c353e2147dda55",
@@ -122550,41 +122552,41 @@
       "id": "cf312c443aec56e5",
       "path": "/images/fleet-galleries/hera/02.webp",
       "source_type": "wikimedia-commons",
-      "title": "File:Hera in orbit.jpg (artist's concept)",
-      "author": "ESA – Science Office",
+      "title": "File:Deimos Over Mars, Terra Sabaea - ESA Hera Mission (54386120493).jpg",
+      "author": "Andrea Luck",
       "agency": "ESA",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Hera_in_orbit.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hera_in_orbit.jpg",
-      "license_short": "CC-BY-SA-3.0-IGO",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
-      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Deimos_Over_Mars,_Terra_Sabaea_-_ESA_Hera_Mission_(54386120493).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Deimos_Over_Mars%2C_Terra_Sabaea_-_ESA_Hera_Mission_%2854386120493%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
       "modifications": [
         "identified-by-image-match"
       ],
       "revid": null,
-      "pageid": 90615536,
+      "pageid": 162087769,
       "nasa_id": null,
-      "fetched_at": "2026-11-26T18:29:10.300Z"
+      "fetched_at": "2026-12-27T07:30:34.665Z"
     },
     {
       "id": "b17f7997b6d41af7",
       "path": "/images/fleet-galleries/hera/02.1x1.jpg",
       "source_type": "wikimedia-commons",
-      "title": "File:Hera in orbit.jpg (artist's concept)",
-      "author": "ESA – Science Office",
+      "title": "File:Deimos Over Mars, Terra Sabaea - ESA Hera Mission (54386120493).jpg",
+      "author": "Andrea Luck",
       "agency": "ESA",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Hera_in_orbit.jpg",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hera_in_orbit.jpg",
-      "license_short": "CC-BY-SA-3.0-IGO",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en",
-      "license_rationale": "Creative Commons Attribution-Share Alike 3.0 igo",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Deimos_Over_Mars,_Terra_Sabaea_-_ESA_Hera_Mission_(54386120493).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Deimos_Over_Mars%2C_Terra_Sabaea_-_ESA_Hera_Mission_%2854386120493%29.jpg",
+      "license_short": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "license_rationale": "Creative Commons Attribution 2.0",
       "modifications": [
         "identified-by-image-match"
       ],
       "revid": null,
-      "pageid": 90615536,
+      "pageid": 162087769,
       "nasa_id": null,
-      "fetched_at": "2026-11-26T18:29:10.300Z"
+      "fetched_at": "2026-12-27T07:30:34.665Z"
     },
     {
       "id": "84cffcae40e4976a",

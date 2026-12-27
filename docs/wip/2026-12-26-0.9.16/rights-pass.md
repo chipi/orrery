@@ -95,7 +95,7 @@ Evidence gathered on 2026-12-26 after the table above. Nothing has been applied 
 - P2 (owner, 2026-12-26): 1,613 Commons rows without a recorded page id re-read from Commons (per-row diff: p2-commons-diff.csv). 1,567 verified and applied (581 author fixes with the same licence, 511 licence changes, 99 of them public domain → CC BY/BY-SA); Eris and Haumea → PD-NASA; "Attribution" and "No known copyright restrictions" added to the allowlist (12 rows); 14 untagged NASA/JPL Photojournal rows → PD-NASA; Luna 17 panorama (English Wikipedia non-free) → fair-use-agency, credited Roscosmos.
 - SVG/PDF follow-up (owner, 2026-12-27): of 8 slots recorded as an SVG or PDF, 3 are real drawings, relabelled from Commons (voskhod-11a57/01–02 Attribution "GW_Simulations"; shenzhou/02 CC BY-SA 3.0, Jon C after Craigboy). 5 were photos with the wrong source; image-find-source.mjs found 4 (luna-16/02 Joris Wegner CC BY-SA 4.0, luna-16/03 Bembmv CC BY-SA 3.0, luna-16/04 Stolbovsky CC BY 4.0, beresheet/04 TaBaZzz CC BY-SA 4.0), applied with backfill-provenance-commons.ts; progress-m/01 not found (179 candidates) and dropped. The science diagrams under static/images/science/ with SVG sources were already verified.
 - P5 (owner, 2026-12-27): option 1 — the 27 LROC website rows keep their images, credited “NASA/GSFC/Intuitive Machines” as the current LROC terms ask (was Arizona State University, from the 2026-11-09 terms). Rebuilding them from the public-domain PDS frames is planned later, with the private picture store.
-- Open: Hera and the other slots on the alternatives list (below).
+- Alternatives (owner, 2026-12-27): replacements added from map scripts/link-fixes/2026-12-27-rights-alternatives.json (replace-gallery-slots.ts); alt text in 14 locales written in the map. Nothing on the list is open.
 
 ### Images that need a free alternative
 
@@ -105,8 +105,8 @@ One list for every slot that lost, or will lose, its picture over rights. Each c
 
 | Slot | What it showed | Why it left | Status |
 |---|---|---|---|
-| `fleet-galleries/mars6` (old 03) | A HiRISE Mars pit (off-subject) | No licence on Commons | Dropped 2026-12-26; look for a Mars 6 image |
-| `missions/vostok-2` (old 05) | Titov, Khrushchev, Gagarin, 1961 | Deleted from Commons | Dropped 2026-12-26; look for a free 1961 Titov photo |
+| `fleet-galleries/mars6` (old 03) | A HiRISE Mars pit (off-subject) | No licence on Commons | Dropped 2026-12-26. No free Mars 6 image left unused on Commons; the two other off-subject images (Phoenix descent, Mars dunes) were dropped too (owner, 2026-12-27); the gallery keeps its one Mars 6 image |
+| `missions/vostok-2` (old 05) | Titov, Khrushchev, Gagarin, 1961 | Deleted from Commons | Replaced 2026-12-27: August 1961 Moscow parade honouring Titov (Comet Photo AG, CC BY-SA 4.0) |
 | `hotspots/moon/change3/tier3-pan` | Chang'e 3 surface panorama | Third-party mosaic, no licence | Dropped 2026-12-26. Owner: no replacement; the site keeps its orbital, regional and context views |
-| `missions/hera/01` | Hera in orbit (the gallery's only image) | Deleted from Commons | Find a replacement before removing (ESA publishes Hera images under CC BY-SA 3.0 IGO) |
-| `fleet-galleries/progress-m` (old 01) | A Soyuz launch in winter | Source unknown (recorded as an unrelated SVG; no match in 179 candidates) | Dropped 2026-12-27; look for a Progress-M launch photo |
+| `missions/hera/01` and `fleet-galleries/hera/02` | Hera in orbit (render) | Deleted from Commons | Replaced 2026-12-27: ESA's Hera approaching Dimorphos (CC BY-SA 3.0) as the mission hero; Hera's own image of Deimos over Mars (Andrea Luck, CC BY 2.0) in the fleet gallery |
+| `fleet-galleries/progress-m` (old 01) | A Soyuz launch in winter | Source unknown | Replaced 2026-12-27 by a new slot 04: Progress M-65 approaching the ISS (NASA, iss017e017404; frame-id strip cropped) |

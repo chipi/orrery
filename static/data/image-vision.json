@@ -31272,15 +31272,15 @@
     },
     "/images/fleet-galleries/hera/02.jpg": {
       "score": 8,
-      "subject": "Illustration of ESA's Hera spacecraft with two CubeSats and the Didymos asteroids, as imagined during the mission's study phase.",
-      "category": "spacecraft",
+      "subject": "Deimos against Mars, from Hera's own camera during its March 2025 Mars flyby, processed by Andrea Luck; replaces 'Hera in orbit.jpg', deleted from Commons (rights pass, 2026-12-27).",
+      "category": "orbital",
       "focal_point": {
-        "x": 0.72,
-        "y": 0.5
+        "x": 0.5,
+        "y": 0.35
       },
       "subject_match": true,
       "rejected_by": null,
-      "scored_at": "2026-11-26T18:29:10.514Z",
+      "scored_at": "2026-12-27T07:30:35.217Z",
       "scoring_cost_usd": 0
     },
     "/images/fleet-galleries/mmx/01.jpg": {
@@ -33140,6 +33140,45 @@
       "subject_match": true,
       "rejected_by": null,
       "scored_at": "2026-12-03T08:12:01.599Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hera/01.jpg": {
+      "score": 8,
+      "subject": "ESA artist's impression of the Hera spacecraft approaching the asteroid moonlet Dimorphos; replaces 'Hera in orbit.jpg', deleted from Commons (rights pass, 2026-12-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-27T07:30:35.208Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/vostok-2/05.jpg": {
+      "score": 8,
+      "subject": "August 1961, Moscow: the parade on Okhotny Ryad honouring Gherman Titov after Vostok 2; replaces the dropped slot 05 (deleted from Commons, rights pass 2026-12-27).",
+      "category": "people",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.62
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-27T07:30:35.287Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/progress-m/04.jpg": {
+      "score": 8,
+      "subject": "Progress M-65 (30P) approaching the ISS, 17 September 2008; replaces the dropped slot 01, whose source was unknown (rights pass, 2026-12-27).",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-27T07:30:35.321Z",
       "scoring_cost_usd": 0
     }
   }

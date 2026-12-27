@@ -1004,8 +1004,6 @@
     "/images/fleet-galleries/mars3-orbiter/04.jpg": "cd29bc896327065d",
     "/images/fleet-galleries/mars3-orbiter/05.jpg": "60c0d4712baec7d3",
     "/images/fleet-galleries/mars6/01.jpg": "382bd9a79a460739",
-    "/images/fleet-galleries/mars6/02.jpg": "59fda1a3a4291355",
-    "/images/fleet-galleries/mars6/03.jpg": "8eae31cce3c51c89",
     "/images/fleet-galleries/maven/01.jpg": "a5e6d3293c16c2e1",
     "/images/fleet-galleries/maven/02.jpg": "7971878634744ec9",
     "/images/fleet-galleries/maven/03.jpg": "c3a23078ccd6eb29",
@@ -2575,7 +2573,7 @@
     "/images/missions/hayabusa2/03.jpg": "8c9221565cb456fd",
     "/images/missions/hayabusa2/04.jpg": "662ce5869617196b",
     "/images/missions/hayabusa2/05.jpg": "cccc3633c98c6a71",
-    "/images/missions/hera/01.jpg": "52d3638cd31c8ce3",
+    "/images/missions/hera/01.jpg": "7ab5ca26532956a1",
     "/images/missions/hope-probe/01.jpg": "4b87b6da205247ad",
     "/images/missions/hope-probe/02.jpg": "5bacacf454a4628b",
     "/images/missions/hope-probe/03.jpg": "b2032d6f1c404bbf",
@@ -3641,7 +3639,7 @@
     "/images/fleet-galleries/escapade/01.jpg": "548e2d9a42a3795d",
     "/images/fleet-galleries/escapade/02.jpg": "b2fa6e5e7030a189",
     "/images/fleet-galleries/hera/01.jpg": "cccc3333cccc3133",
-    "/images/fleet-galleries/hera/02.jpg": "52d3638cd31c8ce3",
+    "/images/fleet-galleries/hera/02.jpg": "372313b199a9692d",
     "/images/fleet-galleries/mmx/01.jpg": "923e8643fbc4813b",
     "/images/fleet-galleries/mmx/02.jpg": "230e8879b6d1f0d5",
     "/images/missions/falcon-heavy-demo/01.jpg": "922b2c43da14bd6b",
@@ -3839,6 +3837,8 @@
     "/images/fleet-galleries/sentinel-1c/01.jpg": "9d0b0e3dc283783d",
     "/images/fleet-galleries/sentinel-1c/02.jpg": "87dbd84c3d3483a1",
     "/images/fleet-galleries/biomass/01.jpg": "792fc5b0866f3023",
-    "/images/fleet-galleries/biomass/02.jpg": "538b8badd45462a3"
+    "/images/fleet-galleries/biomass/02.jpg": "538b8badd45462a3",
+    "/images/missions/vostok-2/05.jpg": "460af65eb05b0d63",
+    "/images/fleet-galleries/progress-m/04.jpg": "3c64e62c861e3973"
   }
 }

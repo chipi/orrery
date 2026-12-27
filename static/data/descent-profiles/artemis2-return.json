@@ -14,7 +14,7 @@
     "flightPathAngleDeg": 5.64
   },
   "entryMassKg": 9800,
-  "entryCdA": 26.07,
+  "entryCdA": 24.83,
   "liftToDragRatio": 0.27,
   "targetDownrangeKm": 3148,
   "params": {
@@ -47,6 +47,10 @@
     {
       "l": "Model settings, as Artemis I's (ADR-105): L/D 0.27 (the program's predicted 0.25-0.27, NTRS 20160011319), drag area 26.07 m2 (CD 1.33 on 19.6 m2), the parachute drag areas; entry mass 9,800 kg, between the 9,299 kg nominal landed and 10,387 kg liftoff crew-module masses (NASA, Orion by the Numbers 2026). Entry angle not published: 5.64 degrees, the shallowest tried that reaches the 3,148 km range (5.5 lands 300-430 km short); with these settings the peak reads 4.30 g against the planned 3.9. Guidance: the constant-bank range solve (ADR-088), not the Apollo CMC port, which lofts this short entry to about 70 km and digs a 6-7 g second pulse (ADR-105, Artemis II amendment)",
       "u": "https://www.nasa.gov/wp-content/uploads/2026/01/orion-by-the-numbers-2026b.pdf"
+    },
+    {
+      "l": "Bibb, Walker, Brauckmann & Robinson (NASA), Development of the Orion Crew Module Static Aerodynamic Database, Part I: Hypersonic (NTRS 20110013644): \"The spherical heatshield and conical backshell have been scaled to a maximum diameter of 198 in compared to Apollo's 154 in\" (section II.A). A scaled shape keeps its coefficients, so Cd·A = Apollo 4's flight-derived hypersonic Cd, about 1.25 (NASA TN D-5399), × π(5.029 m / 2)² = 24.83 m² (derived, an estimate)",
+      "u": "https://ntrs.nasa.gov/api/citations/20110013644/downloads/20110013644.pdf"
     }
   ]
 }

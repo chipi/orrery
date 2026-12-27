@@ -14,7 +14,7 @@
     "flightPathAngleDeg": 5.66367
   },
   "entryMassKg": 8800,
-  "entryCdA": 26.07,
+  "entryCdA": 24.83,
   "liftToDragRatio": 0.27,
   "targetDownrangeKm": 5883.16,
   "entryGuidance": "apollo-cmc",
@@ -48,6 +48,10 @@
     {
       "l": "Parachute drag areas: the two 23 ft drogues (AAS 24-173) at an estimated 39 m2 together; the mains' 2,288 m2 derived from the 17 mph (7.6 m/s) splashdown at the 8,255 kg landed mass in sea-level air (2mg / rho v^2)",
       "u": "https://ntrs.nasa.gov/citations/20240001180"
+    },
+    {
+      "l": "Bibb, Walker, Brauckmann & Robinson (NASA), Development of the Orion Crew Module Static Aerodynamic Database, Part I: Hypersonic (NTRS 20110013644): \"The spherical heatshield and conical backshell have been scaled to a maximum diameter of 198 in compared to Apollo's 154 in\" (section II.A). A scaled shape keeps its coefficients, so Cd·A = Apollo 4's flight-derived hypersonic Cd, about 1.25 (NASA TN D-5399), × π(5.029 m / 2)² = 24.83 m² (derived, an estimate)",
+      "u": "https://ntrs.nasa.gov/api/citations/20110013644/downloads/20110013644.pdf"
     }
   ]
 }

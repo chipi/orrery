@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Azimut de lancement",
   "lab_f_azimuth_latitude": "Latitude du site de lancement",
   "lab_f_azimuth_inclination": "Inclinaison cible",
-  "lab_f_azimuth_azimuth": "Cap au compas pour le lancement",
+  "lab_f_azimuth_azimuth": "Cap au compas pour le lancement (Terre non tournante)",
   "lab_f_azimuth_err_unreachable": "Impossible d'atteindre une inclinaison inférieure à votre latitude sans un changement de plan coûteux.",
   "lab_axis_azimuth": "Azimut de lancement (°)",
   "lab_assume_non_rotating_launch": "Terre non tournante (ignore la rotation due à la vitesse du site de lancement)",

@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Azimut de lanzamiento",
   "lab_f_azimuth_latitude": "Latitud de la base de lanzamiento",
   "lab_f_azimuth_inclination": "Inclinación objetivo",
-  "lab_f_azimuth_azimuth": "Rumbo de brújula para el lanzamiento",
+  "lab_f_azimuth_azimuth": "Rumbo de brújula para el lanzamiento (Tierra sin rotación)",
   "lab_f_azimuth_err_unreachable": "No se puede alcanzar una inclinación inferior a tu latitud sin un costoso cambio de plano.",
   "lab_axis_azimuth": "Azimut de lanzamiento (°)",
   "lab_assume_non_rotating_launch": "Tierra sin rotación (ignora el giro por la velocidad del sitio de lanzamiento)",

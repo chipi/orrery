@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Азимут запуска",
   "lab_f_azimuth_latitude": "Широта места запуска",
   "lab_f_azimuth_inclination": "Целевое наклонение",
-  "lab_f_azimuth_azimuth": "Азимут на запуск",
+  "lab_f_azimuth_azimuth": "Азимут на запуск (невращающаяся Земля)",
   "lab_f_azimuth_err_unreachable": "Невозможно достичь наклонения ниже вашей широты без затратного изменения плоскости.",
   "lab_axis_azimuth": "Азимут запуска (°)",
   "lab_assume_non_rotating_launch": "Невращающаяся Земля (без учёта поворота от скорости стартовой площадки)",

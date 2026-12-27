@@ -505,7 +505,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_title: "Zwaartekrachtslinger-tocht",
   lab_f_assistchain_total: "Snelheid gewonnen uit de scheervluchten",
   lab_f_assistchain_vinf: "Vertrek-v∞ vanaf de Aarde",
-  lab_f_azimuth_azimuth: "Kompaskoers bij de lancering",
+  lab_f_azimuth_azimuth: "Kompaskoers bij de lancering (niet-roterende aarde)",
   lab_f_azimuth_err_unreachable: "Kan geen inclinatie onder je breedtegraad bereiken zonder een kostbare vlakwijziging.",
   lab_f_azimuth_in_words: "sin A = cos i / cos φ: om vanaf breedtegraad φ een inclinatie i te bereiken, richt je op azimut A (noordoost voor een prograde baan; precies oost, A = 90°, geeft i = φ). Je kunt niet lanceren naar een inclinatie die kleiner is dan je breedtegraad — de vergelijking zelf weigert dat (|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "Doelinclinatie",

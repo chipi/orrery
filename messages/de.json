@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Startazimut",
   "lab_f_azimuth_latitude": "Breitengrad des Startorts",
   "lab_f_azimuth_inclination": "Zielbahnneigung",
-  "lab_f_azimuth_azimuth": "Kompasskurs zum Start",
+  "lab_f_azimuth_azimuth": "Kompasskurs zum Start (nicht rotierende Erde)",
   "lab_f_azimuth_err_unreachable": "Eine Bahnneigung unter deiner geografischen Breite ist ohne teure Bahnebenenänderung nicht erreichbar.",
   "lab_axis_azimuth": "Startazimut (°)",
   "lab_assume_non_rotating_launch": "Nicht rotierende Erde (ignoriert die Geschwindigkeitsdrehung des Startorts)",

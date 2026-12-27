@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Launch azimuth",
   "lab_f_azimuth_latitude": "Launch-site latitude",
   "lab_f_azimuth_inclination": "Target inclination",
-  "lab_f_azimuth_azimuth": "Compass heading to launch",
+  "lab_f_azimuth_azimuth": "Compass heading to launch (non-rotating Earth)",
   "lab_f_azimuth_err_unreachable": "Cannot reach an inclination below your latitude without a costly plane change.",
   "lab_axis_azimuth": "Launch azimuth (°)",
   "lab_assume_non_rotating_launch": "Non-rotating Earth (ignores the launch-site velocity turn)",

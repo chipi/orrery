@@ -505,7 +505,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_title: "Tour de assistências gravitacionais",
   lab_f_assistchain_total: "Velocidade ganha nos sobrevoos",
   lab_f_assistchain_vinf: "v∞ de partida da Terra",
-  lab_f_azimuth_azimuth: "Rumo de bússola para o lançamento",
+  lab_f_azimuth_azimuth: "Rumo de bússola para o lançamento (Terra sem rotação)",
   lab_f_azimuth_err_unreachable: "Não é possível atingir uma inclinação abaixo da sua latitude sem uma custosa mudança de plano.",
   lab_f_azimuth_in_words: "sen A = cos i / cos φ: para atingir a inclinação i a partir da latitude φ, aponte para o azimute A (nordeste para uma órbita progradada; exatamente a leste, A = 90°, resulta em i = φ). Não é possível lançar para uma inclinação inferior à da sua latitude — a própria equação o impede (|sen A| ≤ 1).",
   lab_f_azimuth_inclination: "Inclinação alvo",

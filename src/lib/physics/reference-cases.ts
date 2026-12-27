@@ -648,7 +648,8 @@ export const ascentPointSi = (
 });
 
 /**
- * Equatorial radii (km) as printed in R16 (JPL SSD, Planetary Physical Parameters). A stationary
+ * Equatorial radii (km) as printed in R16 (JPL SSD, Planetary Physical Parameters, which attributes
+ * them to the IAU/IAG Working Group report, Archinal et al. 2018, Celest. Mech. Dyn. Astr. 130:22). A stationary
  * orbit's height is measured above the equator, so it subtracts this radius, not the mean radius
  * the body tables carry (Earth: 6,378.1366 against 6,371.0084 km; the 7 km difference is why
  * geostationary read 35,793 km instead of 35,786).

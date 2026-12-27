@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "발사 방위각",
   "lab_f_azimuth_latitude": "발사장 위도",
   "lab_f_azimuth_inclination": "목표 궤도 경사각",
-  "lab_f_azimuth_azimuth": "발사 방위각",
+  "lab_f_azimuth_azimuth": "발사 방위각 (비회전 지구)",
   "lab_f_azimuth_err_unreachable": "값비싼 궤도면 변경 없이는 위도보다 낮은 경사각에 도달할 수 없습니다.",
   "lab_axis_azimuth": "발사 방위각 (°)",
   "lab_assume_non_rotating_launch": "비회전 지구 (발사장 속도에 의한 방향 전환 무시)",

@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "发射方位角",
   "lab_f_azimuth_latitude": "发射场纬度",
   "lab_f_azimuth_inclination": "目标轨道倾角",
-  "lab_f_azimuth_azimuth": "发射罗盘航向",
+  "lab_f_azimuth_azimuth": "发射罗盘航向（非自转地球）",
   "lab_f_azimuth_err_unreachable": "不进行代价高昂的轨道面改变，就无法达到低于你所在纬度的倾角。",
   "lab_axis_azimuth": "发射方位角 (°)",
   "lab_assume_non_rotating_launch": "非自转地球（忽略发射场速度转向）",

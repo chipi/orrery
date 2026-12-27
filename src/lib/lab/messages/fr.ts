@@ -505,7 +505,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_title: "Tour d'assistances gravitationnelles",
   lab_f_assistchain_total: "Vitesse gagnée grâce aux survols",
   lab_f_assistchain_vinf: "v∞ de départ depuis la Terre",
-  lab_f_azimuth_azimuth: "Cap au compas pour le lancement",
+  lab_f_azimuth_azimuth: "Cap au compas pour le lancement (Terre non tournante)",
   lab_f_azimuth_err_unreachable: "Impossible d'atteindre une inclinaison inférieure à votre latitude sans un changement de plan coûteux.",
   lab_f_azimuth_in_words: "sin A = cos i / cos φ : pour atteindre l'inclinaison i depuis la latitude φ, visez l'azimut A (nord-est pour une orbite prograde ; plein est, A = 90°, donne i = φ). Impossible de lancer vers une inclinaison inférieure à votre latitude : l'équation elle-même s'y oppose (|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "Inclinaison cible",

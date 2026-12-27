@@ -505,7 +505,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_title: "Tour di fionde gravitazionali",
   lab_f_assistchain_total: "Velocità guadagnata dai sorvoli",
   lab_f_assistchain_vinf: "v∞ di partenza dalla Terra",
-  lab_f_azimuth_azimuth: "Rotta di lancio (bussola)",
+  lab_f_azimuth_azimuth: "Rotta di lancio (bussola, Terra non rotante)",
   lab_f_azimuth_err_unreachable: "Impossibile raggiungere un'inclinazione inferiore alla tua latitudine senza un costoso cambio di piano.",
   lab_f_azimuth_in_words: "sin A = cos i / cos φ: per raggiungere l'inclinazione i partendo dalla latitudine φ, punta all'azimut A (nord-est per un'orbita prograda; verso est esatto, A = 90°, si ottiene i = φ). Non si può effettuare un lancio verso un'inclinazione inferiore alla propria latitudine: lo impedisce l'equazione stessa (|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "Inclinazione di destinazione",

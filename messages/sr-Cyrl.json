@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Азимут лансирања",
   "lab_f_azimuth_latitude": "Географска ширина места лансирања",
   "lab_f_azimuth_inclination": "Циљни нагиб",
-  "lab_f_azimuth_azimuth": "Компасни курс за лансирање",
+  "lab_f_azimuth_azimuth": "Компасни курс за лансирање (неротирајућа Земља)",
   "lab_f_azimuth_err_unreachable": "Не може се достићи инклинација мања од ваше географске ширине без скупе промене равни.",
   "lab_axis_azimuth": "Азимут лансирања (°)",
   "lab_assume_non_rotating_launch": "Неротирајућа Земља (занемарује заокрет брзине лансирне тачке)",

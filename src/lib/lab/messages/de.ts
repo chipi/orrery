@@ -505,7 +505,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_title: "Swing-by-Tour",
   lab_f_assistchain_total: "Geschwindigkeitsgewinn aus den Vorbeiflügen",
   lab_f_assistchain_vinf: "Abflug-v∞ von der Erde",
-  lab_f_azimuth_azimuth: "Kompasskurs zum Start",
+  lab_f_azimuth_azimuth: "Kompasskurs zum Start (nicht rotierende Erde)",
   lab_f_azimuth_err_unreachable: "Eine Bahnneigung unter deiner geografischen Breite ist ohne teure Bahnebenenänderung nicht erreichbar.",
   lab_f_azimuth_in_words: "sin A = cos i / cos φ: Um von der Breite φ aus die Inklination i zu erreichen, wird das Azimut A angepeilt (Nordost für eine prograde Umlaufbahn; genau Ost, A = 90°, ergibt i = φ). Eine Inklination unterhalb der eigenen Breite lässt sich nicht anstreben – die Gleichung selbst verweigert es (|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "Zielbahnneigung",

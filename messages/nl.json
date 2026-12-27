@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Lanceerazimut",
   "lab_f_azimuth_latitude": "Breedtegraad van de lanceerplaats",
   "lab_f_azimuth_inclination": "Doelinclinatie",
-  "lab_f_azimuth_azimuth": "Kompaskoers bij de lancering",
+  "lab_f_azimuth_azimuth": "Kompaskoers bij de lancering (niet-roterende aarde)",
   "lab_f_azimuth_err_unreachable": "Kan geen inclinatie onder je breedtegraad bereiken zonder een kostbare vlakwijziging.",
   "lab_axis_azimuth": "Lanceerazimut (°)",
   "lab_assume_non_rotating_launch": "Niet-roterende aarde (negeert de snelheidsdraai van de lanceerlocatie)",

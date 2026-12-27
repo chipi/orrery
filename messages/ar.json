@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "سمت الإطلاق",
   "lab_f_azimuth_latitude": "خط عرض موقع الإطلاق",
   "lab_f_azimuth_inclination": "الميل المستهدف",
-  "lab_f_azimuth_azimuth": "اتجاه البوصلة للإطلاق",
+  "lab_f_azimuth_azimuth": "اتجاه البوصلة للإطلاق (أرض غير دوّارة)",
   "lab_f_azimuth_err_unreachable": "لا يمكن الوصول إلى ميل أقل من خط عرضك دون تغيير مستوٍ باهظ التكلفة.",
   "lab_axis_azimuth": "زاوية سمت الإطلاق (°)",
   "lab_assume_non_rotating_launch": "أرض غير دوّارة (تتجاهل دوران سرعة موقع الإطلاق)",

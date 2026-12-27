@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "Azimut di lancio",
   "lab_f_azimuth_latitude": "Latitudine del sito di lancio",
   "lab_f_azimuth_inclination": "Inclinazione di destinazione",
-  "lab_f_azimuth_azimuth": "Rotta di lancio (bussola)",
+  "lab_f_azimuth_azimuth": "Rotta di lancio (bussola, Terra non rotante)",
   "lab_f_azimuth_err_unreachable": "Impossibile raggiungere un'inclinazione inferiore alla tua latitudine senza un costoso cambio di piano.",
   "lab_axis_azimuth": "Azimut di lancio (°)",
   "lab_assume_non_rotating_launch": "Terra non rotante (ignora la virata di velocità del sito di lancio)",

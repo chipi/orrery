@@ -505,7 +505,7 @@ const messages: Record<string, string> = {
   lab_f_assistchain_title: "جولة المساعدة الجاذبية",
   lab_f_assistchain_total: "السرعة المكتسبة من التحليقات",
   lab_f_assistchain_vinf: "سرعة v∞ عند المغادرة من الأرض",
-  lab_f_azimuth_azimuth: "اتجاه البوصلة للإطلاق",
+  lab_f_azimuth_azimuth: "اتجاه البوصلة للإطلاق (أرض غير دوّارة)",
   lab_f_azimuth_err_unreachable: "لا يمكن الوصول إلى ميل أقل من خط عرضك دون تغيير مستوٍ باهظ التكلفة.",
   lab_f_azimuth_in_words: "sin A = cos i / cos φ: للوصول إلى الميل المداري i انطلاقًا من خط العرض φ، وجّه الصاروخ نحو السمت A (الشمال الشرقي في حالة المدار الأمامي؛ أما الشرق تمامًا، A = 90°، فيعطي i = φ). ولا يمكنك الإطلاق إلى ميل مداري أقل من خط عرضك — فالمعادلة نفسها ترفض ذلك (|sin A| ≤ 1).",
   lab_f_azimuth_inclination: "الميل المستهدف",

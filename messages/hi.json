@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "प्रक्षेपण दिगंश",
   "lab_f_azimuth_latitude": "प्रक्षेपण-स्थल अक्षांश",
   "lab_f_azimuth_inclination": "लक्ष्य झुकाव",
-  "lab_f_azimuth_azimuth": "प्रक्षेपण के लिए दिशासूचक शीर्षक",
+  "lab_f_azimuth_azimuth": "प्रक्षेपण के लिए दिशासूचक शीर्षक (अघूर्णी पृथ्वी)",
   "lab_f_azimuth_err_unreachable": "महँगा कक्षीय-तल परिवर्तन किए बिना आपके अक्षांश से कम झुकाव तक नहीं पहुँचा जा सकता।",
   "lab_axis_azimuth": "प्रक्षेपण दिगंश (°)",
   "lab_assume_non_rotating_launch": "अघूर्णी पृथ्वी (प्रक्षेपण-स्थल के वेग परिवर्तन की उपेक्षा करता है)",

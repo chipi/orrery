@@ -2888,7 +2888,7 @@
   "lab_f_azimuth_title": "打ち上げ方位角",
   "lab_f_azimuth_latitude": "打ち上げ地点の緯度",
   "lab_f_azimuth_inclination": "目標傾斜角",
-  "lab_f_azimuth_azimuth": "打ち上げ方位（コンパス）",
+  "lab_f_azimuth_azimuth": "打ち上げ方位（コンパス、非回転地球）",
   "lab_f_azimuth_err_unreachable": "軌道面変更の大きなコストをかけずに、緯度より低い傾斜角には到達できません。",
   "lab_axis_azimuth": "打ち上げ方位角（°）",
   "lab_assume_non_rotating_launch": "非回転地球（打ち上げ地点の速度による方向転換を無視）",

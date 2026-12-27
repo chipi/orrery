@@ -38,3 +38,26 @@ describe('PEG near the orbit gate', () => {
     expect(jumps).toEqual([]);
   });
 });
+
+describe('a lofted stage aimed above its loft', () => {
+  // The circularising altitude was re-read every step as max(target, apoapsis − 10 km): PEG
+  // pitched up, the apoapsis rose, the target rose with it, and a strong stage ran away to
+  // 500–770 km without making orbit (21 of these 63 cases, 0.9.16).
+  it('reaches orbit near its target, 300–400 km × 150–320 kN', () => {
+    const misses: string[] = [];
+    for (const km of [300, 340, 380, 400])
+      for (const kN of [150, 210, 270, 320]) {
+        const b = buildGenericProfile('peg-demo');
+        const s = integrateAscent({
+          ...b,
+          loftBoost: true,
+          targetOrbitAltM: km * 1000,
+          stages: [b.stages[0], { ...b.stages[1], thrustVacKN: kN }],
+        });
+        const end = s.states[s.states.length - 1].altKm;
+        if (!s.reachedOrbit || Math.abs(end - km) > 30)
+          misses.push(`${km} km × ${kN} kN: orbit ${s.reachedOrbit}, ends at ${end.toFixed(0)} km`);
+      }
+    expect(misses).toEqual([]);
+  });
+});

@@ -120,9 +120,12 @@ const ECCENTRIC_COAST: Record<
   energia: { apoKm: [240, 290], minPeriKm: 100 },
   // Vega and Vega C: the AVUM's first burn ends on an elliptical transfer orbit and a second burn
   // circularises (VV12 kit; Vega C user's manual: cutoff at 300 km and 7,885 m/s, about 300 x 680 km
-  // derived). The model's Zefiro 9 runs 0.25-0.4 km/s fast, so its transfer is 140 x 1,500-1,900 km.
-  vega: { apoKm: [1000, 2500] },
-  'vega-c': { apoKm: [1000, 2500] },
+  // derived). The model's transfer is 140 x 777 km (Vega) and 140 x 1,001 km (Vega C): the Zefiro
+  // 9 still runs a little fast. Before 0.9.16 it was 140 x 1,500-1,900 km, mostly PEG chasing its
+  // own rising apoapsis (the circularising altitude is now fixed when PEG takes over); owner's go
+  // to move the band, 2026-12-27.
+  vega: { apoKm: [600, 1500] },
+  'vega-c': { apoKm: [600, 1500] },
   // Spectrum flight 2: SECO-1 onto 180 x 500 km, circularised later (Isar mission updates).
   spectrum: { apoKm: [450, 600] },
 };

@@ -542,7 +542,7 @@ test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Open→closed handoff T\+2:22\. Loft peak altitude 246 km/,
+      /Open→closed handoff T\+2:22\. Loft peak altitude 248 km/,
     );
     await fig.locator('.as-scrub').fill('60');
     await expect(fig.locator('.ff__readouts')).toContainText('Pitch table (open loop)');

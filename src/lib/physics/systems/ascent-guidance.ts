@@ -145,6 +145,8 @@ export interface AscentGuidanceState {
   pegGatePrev: { t: number; perigeeAltM: number } | null;
   /** Latched once the orbit gate is inside PEG's freeze band: hold the coefficients to cutoff. */
   pegGateFrozen: boolean;
+  /** A lofted stage's circularising altitude, fixed when PEG takes over (m). */
+  pegCircAltM: number | null;
 }
 
 export function newAscentGuidanceState(): AscentGuidanceState {
@@ -155,6 +157,7 @@ export function newAscentGuidanceState(): AscentGuidanceState {
     pegLatched: false,
     pegGatePrev: null,
     pegGateFrozen: false,
+    pegCircAltM: null,
   };
 }
 
@@ -326,8 +329,12 @@ export function steerAscent(
     const mdot = coreThrustLit / ve;
     const maxBurnS = mdot > 0 ? remainingProp / mdot : 0;
     // A lofted stage circularises at the altitude it lofted to (its apoapsis),
-    // not the nominal low target it has already climbed past.
-    const circAltM = profile.loftBoost ? Math.max(targetAltM, apoapsisAltM - 10_000) : targetAltM;
+    // not the nominal low target it has already climbed past. Fixed when PEG takes over: read
+    // every step it chased its own climb (PEG pitches up, the apoapsis rises, the target rises),
+    // and a strong stage aimed above its loft ran away to 500-770 km and never made orbit.
+    if (profile.loftBoost && gs.pegCircAltM == null)
+      gs.pegCircAltM = Math.max(targetAltM, apoapsisAltM - 10_000);
+    const circAltM = profile.loftBoost ? (gs.pegCircAltM ?? targetAltM) : targetAltM;
     const rT = R_EARTH_M + circAltM;
     const vhT = circularSpeed(rT, MU_EARTH_M3_S2);
     const vhAbs = Math.abs(horizSpeed);

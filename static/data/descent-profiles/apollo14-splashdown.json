@@ -42,6 +42,10 @@
     {
       "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
       "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
+    },
+    {
+      "l": "Apollo 14 entry PAD (Apollo Flight Journal, day 9): CapCom McCandless, 211:45:34 GET, \"Max g, 06.2; 36170, 6.39\"; corrected at 215:19:55, \"gamma at 400,000 feet ... should be 6.37 vice 6.39\". The planned maximum was 6.2 g for the entry flown; the flight pulled 6.76 g (SP-4029), the model 5.74 g",
+      "u": "https://apollojournals.org/afj/ap14fj/33_day9_last_wakeup.html"
     }
   ],
   "estimatedFields": [

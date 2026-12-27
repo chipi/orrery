@@ -256,8 +256,10 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
     it(`${id} lands on target inside the corridor and near its flown time`, () => {
       const { s } = flight(id);
       // Apollo 14: a shallow entry (-6.370°) with a high flown peak (6.76 g, SP-4029; Shepard read
-      // 6.75 on board), which a lift-up first pulse cannot reproduce; its postflight bank history
-      // (MSC 04330) is not read. With the TN D-5399 drag area (0.9.16) it reads 5.74 g (-15 %, was
+      // 6.75 on board), which a lift-up first pulse cannot reproduce: the flight pulled more than its
+      // own entry PAD predicted for the same entry ("Max g, 06.2; 36170, 6.39", corrected to 6.37,
+      // Apollo Flight Journal day 9, 211:45:34 and 215:19:55 GET), and the model sits 7 % under that
+      // plan. With the TN D-5399 drag area (0.9.16) it reads 5.74 g (-15 %, was
       // -10.5 %); the band opened from 0.89 to 0.84, owner's go 2026-12-27.
       const low = id === 'apollo14-splashdown' ? 0.84 : 0.9;
       expectInRange(s.peakDecel.g, peak * low, peak * 1.1, `${id} first pulse (${peak} g flown)`);

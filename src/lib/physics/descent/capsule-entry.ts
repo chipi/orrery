@@ -55,11 +55,12 @@ export interface CapsuleEntry {
 /**
  * The bodies a capsule entry can be flown into for its corridor (audit C8): each with a mission's
  * entry interface (Earth, Apollo's 400,000 ft, R3; Venus, the Pioneer Venus probes' 200 km, R31;
- * Jupiter, the Galileo probe's 450 km above the 1-bar level, R32), and the height below which the
+ * Jupiter, the Galileo probe's 450 km above the 1-bar level, R32; Mars, MSL's 125 km, R56; Titan,
+ * Huygens's 1,270 km, R57), and the height below which the
  * entry no longer skips (Earth's: the capsule's chute handoff; the others: where the atmosphere is
  * dense enough to capture, 60 km above the reference level, the Lab card's floor).
  */
-export type CorridorBody = 'earth' | 'venus' | 'jupiter';
+export type CorridorBody = 'earth' | 'venus' | 'jupiter' | 'mars' | 'titan';
 export const CORRIDOR_BODIES: Record<
   CorridorBody,
   { interfaceAltM: number; capturedBelowKm: number }
@@ -72,6 +73,17 @@ export const CORRIDOR_BODIES: Record<
   jupiter: {
     interfaceAltM: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt.value * 1000,
     capturedBelowKm: 60,
+  },
+  // Mars and Titan (0.9.16, owner's choice): captured below their mission's own parachute height,
+  // Curiosity's ~11.9 km (R56) and Huygens's 157 km (R58); 60 km fits neither thin Mars nor
+  // Titan's extended air.
+  mars: {
+    interfaceAltM: REFERENCE_CASES.curiosity.values.entryInterfaceAlt.value * 1000,
+    capturedBelowKm: REFERENCE_CASES.curiosity.values.chuteDeployAlt.value,
+  },
+  titan: {
+    interfaceAltM: REFERENCE_CASES.huygens.values.entryInterfaceAlt.value * 1000,
+    capturedBelowKm: REFERENCE_CASES.huygens.values.pilotChuteAlt.value,
   },
 };
 

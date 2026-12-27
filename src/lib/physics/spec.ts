@@ -447,7 +447,14 @@ export type FigureSpec = FigureBase &
           skip: [number, number][];
           gLimit: [number, number][];
         };
-        reference?: { labelKey: string; angleDeg: number; speedKms: number; source: RefSourceId }[];
+        reference?: {
+          labelKey: string;
+          angleDeg: number;
+          speedKms: number;
+          source: RefSourceId;
+          /** A lifting entry (not a point of this ballistic model) or a ballistic one. */
+          lifting: boolean;
+        }[];
         drag?: { inputKey: string };
       }
     // Cislunar transfer (Earth→Moon, ECI frame) — the trans-lunar coast ellipse from a LEO

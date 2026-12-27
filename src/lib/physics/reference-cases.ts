@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries; R54: the Galileo probe's entry angle; R55: the Apollo command module's drag)
+ * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries; R54: the Galileo probe's entry angle; R55: the Apollo command module's drag; R56-R58: the Mars and Titan entries)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -238,6 +238,24 @@ export const REF_SOURCES = {
     title:
       'Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501), NASA TN D-5399 (Oct 1969): reference area 129.35 ft² (p.4); flight-derived drag coefficient, Fig. 18(c) and Fig. 13',
     url: 'https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf',
+    primary: true,
+  },
+  R56: {
+    title:
+      'Way, Davis & Shidner (NASA), Assessment of the Mars Science Laboratory Entry, Descent, and Landing Simulation (2013), NTRS 20130010129',
+    url: 'https://ntrs.nasa.gov/api/citations/20130010129/downloads/20130010129.pdf',
+    primary: true,
+  },
+  R57: {
+    title:
+      'Striepe, Blanchard, Kirsch & Fowler (NASA), Huygens Titan Probe Trajectory Reconstruction Using Traditional Methods and the Program to Optimize Simulated Trajectories II, AAS 07-226 (2007), Table 1',
+    url: 'https://ntrs.nasa.gov/api/citations/20070010747/downloads/20070010747.pdf',
+    primary: true,
+  },
+  R58: {
+    title:
+      'ESA Planetary Science Archive, Cassini-Huygens HASI mission profiles (HP-SSA-HASI-2-3-4-MISSION-V1.0)',
+    url: 'https://archives.esac.esa.int/psa/ftp//CASSINI-HUYGENS/HASI/HP-SSA-HASI-2-3-4-MISSION-V1.0/DATA/PROFILES/',
     primary: true,
   },
   R52: {
@@ -578,6 +596,49 @@ export const REFERENCE_CASES = {
       // angle of -8.6 deg ± 1.4 deg. We were well within the tolerance on both parameters." (R54,
       // p.136): the targeted angle and its tolerance, not a reconstruction.
       entryAngle: { value: -8.6, unit: 'deg', source: 'R54' },
+    },
+  },
+  // MSL's entry interface, 125 km, entered at 5,845.4 m/s and -15.474°, and its parachute at about
+  // 11.9 km above the landing site (R56).
+  curiosity: {
+    id: 'curiosity',
+    labelKey: 'lab.ref.curiosity',
+    date: '2012-08-06',
+    values: {
+      entryInterfaceAlt: { value: 125, unit: 'km', source: 'R56' },
+      entrySpeed: { value: 5.8454, unit: 'km/s', source: 'R56' },
+      entryAngle: { value: -15.474, unit: 'deg', source: 'R56' },
+      chuteDeployAlt: { value: 11.9, unit: 'km', source: 'R56' },
+    },
+  },
+  // Huygens: "After atmospheric interface at 1270 km" (R57); the speed and angle are computed from
+  // JPL's last entry-state estimate (R57 Table 1: position -3785.053, 366.623, -568.429 km; velocity
+  // 5.704492, 1.918924, 0.390306 km/s, inertial); the pilot chute fired at 157 km (R58).
+  huygens: {
+    id: 'huygens',
+    labelKey: 'lab.ref.huygens',
+    date: '2005-01-14',
+    values: {
+      entryInterfaceAlt: { value: 1270, unit: 'km', source: 'R57' },
+      entrySpeed: {
+        value: Math.hypot(5.704492, 1.918924, 0.390306),
+        unit: 'km/s',
+        source: 'R57',
+        computed: true,
+      },
+      entryAngle: {
+        value:
+          (Math.asin(
+            (-3785.053 * 5.704492 + 366.623 * 1.918924 + -568.429 * 0.390306) /
+              (Math.hypot(-3785.053, 366.623, -568.429) * Math.hypot(5.704492, 1.918924, 0.390306)),
+          ) *
+            180) /
+          Math.PI,
+        unit: 'deg',
+        source: 'R57',
+        computed: true,
+      },
+      pilotChuteAlt: { value: 157, unit: 'km', source: 'R58' },
     },
   },
   // The Atlas V 541 that launched Mars 2020: its "Flight Profile" table, T+ (hr:min:sec), up to

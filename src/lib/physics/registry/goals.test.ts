@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { REGISTRY } from './index';
 import { GOALS, NOT_A_GOAL_FORMULA } from './goals';
 import { stationTleBlock } from '../satellite/stations';
+import { REFERENCE_CASES } from '../reference-cases';
 
 /**
  * S2c coverage CI + wire integrity (Fable-5 rounds: bidirectional coverage,
@@ -531,6 +532,10 @@ describe('M-return · deorbit + entry heating', () => {
     expect(corridor.values.corridorWidthDeg.value).toBeLessThan(10);
     expect(corridor.values.peakDecelG.value).toBeGreaterThan(200);
     expect(corridor.values.peakDecelG.value).toBeLessThan(300);
+    // The entry flies the probe's targeted angle, -8.6° (R54), as a magnitude.
+    expect(g.path[1].presetInputs?.flightPathAngleDeg).toBe(
+      -REFERENCE_CASES.galileoProbe.values.entryAngle.value,
+    );
     // The entry: >200 g and an entry energy an order beyond any lunar return.
     const entry = run(1);
     expect(entry.status.ok).toBe(true);

@@ -2,7 +2,7 @@
  * Real missions as cited numbers, for the Lab figures to draw beside the kernel's own results
  * (lab-visuals proposals v2, house rule 3: every figure shows one real case). A value is either
  * read from its source as printed (`original` keeps the source's unit, e.g. ft/s) or computed here
- * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries)
+ * from such a value, and says which. Ids R1–R53 (R19, a secondary source, retired) are the reference ledger (R36–R45: the porkchop references, RFC-043 and RFC-045; R46–R51: the Moon chart's launch sites, RFC-046; R52: the Apollo lunar-orbit flights; R53: past Venus entries; R54: the Galileo probe's entry angle)
  * . Numbers only: no imagery from any
  * source is used (operator rule, 2026-12-07).
  */
@@ -228,6 +228,12 @@ export const REF_SOURCES = {
     url: 'https://ntrs.nasa.gov/api/citations/20120006657/downloads/20120006657.pdf',
     primary: false,
   },
+  R54: {
+    title:
+      'Dagarin, Taenaka & Stofel (Hughes, the probe builder, for NASA Ames), Galileo Probe Battery System, 1996 NASA Aerospace Battery Workshop, p.136 (NTRS 19970013722)',
+    url: 'https://ntrs.nasa.gov/api/citations/19970013722/downloads/19970013722.pdf',
+    primary: true,
+  },
   R52: {
     title:
       "NASA SP-4029, Apollo by the Numbers (Orloff, 2000): each mission's Timeline (translunar injection, lunar orbit insertion ignition, GMT) and Lunar Orbit Phase (LOI cutoff velocity change) tables, Apollo 8-17",
@@ -321,6 +327,14 @@ export const REFERENCE_CASES = {
       },
       // "1.7 ft/sec vertically", with 2.1 ft/s to the crew's left and negligible forward (R30,
       // "Landing Dynamics", PDF p.55)
+      // Table 7-V, Lunar Orbit Maneuver Summary: "Powered descent initiation · Descent propulsion ·
+      // 102:33:05 · 756.3 [s] · 6930 [ft/sec]" (R30, PDF p.119 of NASA's 50th-anniversary copy)
+      poweredDescentDv: {
+        value: ft(6930),
+        unit: 'km/s',
+        source: 'R30',
+        original: { value: 6930, unit: 'ft/s' },
+      },
       // powered descent: ignition GET 102:33:05.01 (R5) to "Landing on the surface occurred at
       // 102:45:39.9" (R30, "Landing Dynamics")
       poweredDescentToLanding: {
@@ -541,7 +555,14 @@ export const REFERENCE_CASES = {
     id: 'galileoProbe',
     labelKey: 'lab.ref.galileo-probe',
     date: '1995-12-07',
-    values: { entryInterfaceAlt: { value: 450, unit: 'km', source: 'R32' } },
+    values: {
+      entryInterfaceAlt: { value: 450, unit: 'km', source: 'R32' },
+      // "The Probe was released on a ballistic trajectory toward its target zone on Jupiter at
+      // 6.57 deg ± 0.5 deg north latitude near the night-day terminator with an entry flight path
+      // angle of -8.6 deg ± 1.4 deg. We were well within the tolerance on both parameters." (R54,
+      // p.136): the targeted angle and its tolerance, not a reconstruction.
+      entryAngle: { value: -8.6, unit: 'deg', source: 'R54' },
+    },
   },
   // The Atlas V 541 that launched Mars 2020: its "Flight Profile" table, T+ (hr:min:sec), up to
   // the first Centaur cutoff (R8, p.2; "All Values Approximate")

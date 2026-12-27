@@ -18,6 +18,7 @@ import {
 } from './mission-dv';
 import { GM_KM3_S2, sphereOfInfluenceKm } from './planet-constants';
 import { MOONS } from './moon-transfer.constants';
+import { REFERENCE_CASES } from '../reference-cases';
 import { MU_MOON_KM3_S2, R_MOON_KM } from '../util/constants';
 import { loadHorizonsOrbitsFromDisk } from '../ephemeris/horizons-orbits-disk';
 
@@ -109,6 +110,9 @@ describe('what a mission burns (RFC-044)', () => {
     );
     expect(run.touchdownSuccess).toBe(true);
     expect(run.retroDvMs / 1000).toBeCloseTo(MOON_POWERED_DESCENT_KMS, 3);
+    // and within 2 % of Apollo 11's flown 6,930 ft/s (Mission Report Table 7-V)
+    const flown = REFERENCE_CASES.apollo11.values.poweredDescentDv.value;
+    expect(Math.abs(MOON_POWERED_DESCENT_KMS / flown - 1)).toBeLessThan(0.02);
   });
 
   it('/plan’s capture ellipse: periapsis 1.1 radii, apoapsis a third of the sphere of influence', () => {

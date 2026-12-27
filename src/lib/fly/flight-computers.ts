@@ -119,13 +119,15 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     id: 'orion-up-control',
     science: { tab: 'mission-phases', section: 'skip-entry' },
     labGoal: 'entry-computer',
-    module: 'systems/apollo-entry-guidance',
+    // PredGuid's numeric predictor flies up control and the coast (AAS 24-174, ADR-113)
+    module: 'systems/entry-predictor',
   },
   'orion-ballistic': {
     id: 'orion-ballistic',
     science: { tab: 'mission-phases', section: 'skip-entry' },
     labGoal: 'entry-computer',
-    module: 'systems/apollo-entry-guidance',
+    // PredGuid's numeric predictor flies up control and the coast (AAS 24-174, ADR-113)
+    module: 'systems/entry-predictor',
   },
   'orion-final': {
     id: 'orion-final',
@@ -220,8 +222,9 @@ export function ascentComputer(s: {
   return FLIGHT_COMPUTERS[ASCENT[s.guidanceMode]];
 }
 
-// Orion's PredGuid phases (AAS 24-174) and Chang'e's skip phases, for the CMC programs that fly
-// them in the model (ADR-105). A mode with no entry here keeps its Apollo name.
+// Orion's PredGuid phases (AAS 24-174) and Chang'e's skip phases. Orion flies PredGuid: the CMC's
+// programs with a numeric predictor in up control and the coast (ADR-113); the modes are the
+// CMC's names, baked with each command. A mode with no entry here keeps its Apollo name.
 const SKIP_NAMES: Record<
   'orion' | 'change',
   Partial<Record<DescentGuidanceMode, FlightComputerId>>

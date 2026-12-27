@@ -64,15 +64,23 @@ describe('the predictor-corrector (RFC-047)', () => {
   });
 });
 
-describe("the baked schedules are the predictor's (staleness)", () => {
-  it("Chang'e 5's baked bank schedule is what the predictor flies today", () => {
-    const raw = JSON.parse(
-      readFileSync('static/data/descent-profiles/change5-return.json', 'utf8'),
-    ) as RawDescentProfile;
-    expect(raw.entryGuidance).toBe('predictor-corrector');
-    const r = bakeEntrySchedule(raw);
-    // stale: run `npx tsx scripts/descent/bake-entry-schedules.ts`
-    expect(r.schedule).toEqual(raw.entryBankSchedule);
-    expect(Math.abs(r.bakedKm - raw.targetDownrangeKm!)).toBeLessThan(10);
-  }, 120_000);
+describe("the baked schedules are the guidance's (staleness)", () => {
+  // stale: run `npx tsx scripts/descent/bake-entry-schedules.ts`
+  it.each([
+    ['change5-return', 'predictor-corrector'],
+    ['artemis1-return', 'predguid'],
+    ['artemis2-return', 'predguid'],
+  ] as const)(
+    "%s's baked bank schedule is what its guidance flies today (%s)",
+    (id, guidance) => {
+      const raw = JSON.parse(
+        readFileSync(`static/data/descent-profiles/${id}.json`, 'utf8'),
+      ) as RawDescentProfile;
+      expect(raw.entryGuidance).toBe(guidance);
+      const r = bakeEntrySchedule(raw);
+      expect(r.schedule).toEqual(raw.entryBankSchedule);
+      expect(Math.abs(r.bakedKm - raw.targetDownrangeKm!)).toBeLessThan(10);
+    },
+    120_000,
+  );
 });

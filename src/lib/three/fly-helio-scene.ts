@@ -25,6 +25,7 @@ import { isRockBody, rockGeometry } from '$lib/three/fly-rock';
 import { earthOrbitPath, orbitPath } from '$lib/physics/transfer/mission-arc';
 import { MOON_SIDEREAL_PERIOD_DAYS, SIM_DAY_0_JD } from '$lib/physics/util/constants';
 import { moonOrbitSense, moonOrbitalLongitude } from '$lib/physics/ephemeris/moon-phases';
+import { ensureMoonPhases } from '$lib/data/moon-phases';
 import { MOON_JUMP_DAYS, followMoonPhase, moonMaxStep } from '$lib/three/moon-phase-follow';
 
 /** One frame's clock for the decorative moons: the sim day and the wall-clock seconds since the
@@ -280,6 +281,8 @@ function buildDestinationMesh(style: DestinationStyle, map: THREE.Texture | null
 }
 
 export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
+  // the moons' true longitudes load after the scene; until then they drift (moon-phases)
+  void ensureMoonPhases().catch(() => {});
   const scene = new THREE.Scene();
   // The sky colour as the scene's background, not only the renderer's clear colour: the clear
   // value is converted once, for the screen, so the composer's linear target (medium tier and up)
@@ -757,6 +760,8 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     /** On-screen orbital angle (rad); null until first placed or after being hidden. */
     phase: number | null;
     lastSimDay: number | null;
+    /** Whether a true longitude has arrived (the fit table and the Moon's decade load late). */
+    placed: boolean;
   };
   const moonEntries: MoonEntry[] = [];
   const MOON_HIGHLIGHT_COLOR = 0x889fe7;
@@ -800,7 +805,15 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     );
     orbit.visible = false;
     scene.add(orbit);
-    moonEntries.push({ spec, mesh, orbit, textured: false, phase: null, lastSimDay: null });
+    moonEntries.push({
+      spec,
+      mesh,
+      orbit,
+      textured: false,
+      phase: null,
+      lastSimDay: null,
+      placed: false,
+    });
   }
   let moonsVisible = false;
   let moonsParent: string | null = null;
@@ -861,12 +874,16 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       const id = m.spec.name.toLowerCase();
       const jump = m.lastSimDay !== null && Math.abs(clock.simDay - m.lastSimDay) > MOON_JUMP_DAYS;
       m.lastSimDay = clock.simDay;
+      const target = moonOrbitalLongitude(id, SIM_DAY_0_JD + clock.simDay);
+      // the first true longitude puts the moon on it at once, not a capped crawl
+      const first = target !== null && !m.placed;
+      if (target !== null) m.placed = true;
       const phase = followMoonPhase(
         m.phase,
-        moonOrbitalLongitude(id, SIM_DAY_0_JD + clock.simDay),
+        target,
         moonMaxStep(m.spec.periodDays, clock.dtS),
         moonOrbitSense(id),
-        jump,
+        jump || first,
       );
       m.phase = phase;
       const x = parentX + Math.cos(phase) * m.spec.orbitUnits;

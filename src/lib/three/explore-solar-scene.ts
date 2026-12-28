@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { JD_UNIX_EPOCH } from '$lib/physics/util/constants';
 import { moonOrbitSense, moonOrbitalLongitude } from '$lib/physics/ephemeris/moon-phases';
+import { ensureMoonPhases } from '$lib/data/moon-phases';
 import { MOON_JUMP_DAYS, followMoonPhase, moonMaxStep } from '$lib/three/moon-phase-follow';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
@@ -88,6 +89,8 @@ export interface ExploreSolarSceneDeps {
 }
 
 export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
+  // the moons' true longitudes load after the scene; until then they drift (moon-phases)
+  void ensureMoonPhases().catch(() => {});
   const {
     scene,
     camera,
@@ -218,6 +221,8 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
      *  date at no more than the calm cap (moon-phase-follow.ts); null until first placed. */
     angle: number | null;
     lastJd: number | null;
+    /** Whether a true longitude has arrived (the fit table and the Moon's decade load late). */
+    placed: boolean;
     /** Cached inclination radians so the per-frame loop avoids the
      *  per-call deg→rad multiply. */
     inclRad: number;
@@ -526,6 +531,7 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
         // Placed on its true orbital longitude at the first frame (updateSatellites).
         angle: null,
         lastJd: null,
+        placed: false,
         inclRad,
       };
     });
@@ -990,12 +996,16 @@ export function createExploreSolarScene(deps: ExploreSolarSceneDeps) {
         for (const s of obj.satellites) {
           const jump = s.lastJd !== null && Math.abs(jd - s.lastJd) > MOON_JUMP_DAYS;
           s.lastJd = jd;
+          const target = moonOrbitalLongitude(s.def.id, jd);
+          // the first true longitude puts the moon on it at once, not a capped crawl
+          const first = target !== null && !s.placed;
+          if (target !== null) s.placed = true;
           s.angle = followMoonPhase(
             s.angle,
-            moonOrbitalLongitude(s.def.id, jd),
+            target,
             still ? 0 : moonMaxStep(s.def.periodDays, dt),
             moonOrbitSense(s.def.id),
-            jump,
+            jump || first,
           );
           const ca = Math.cos(s.angle);
           const sa = Math.sin(s.angle);

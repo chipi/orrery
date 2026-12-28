@@ -1,11 +1,26 @@
-import { describe, expect, it } from 'vitest';
-import { hasMoonPhase, moonOrbitSense, moonOrbitalLongitude } from './moon-phases';
+import { beforeAll, describe, expect, it } from 'vitest';
+import {
+  hasMoonPhase,
+  moonOrbitSense,
+  moonOrbitalLongitude,
+  moonPhasesLoaded,
+  registerMoonPhases,
+} from './moon-phases';
+import { MOON_PHASES } from './moon-phases.generated';
 import { moonState } from './moon-horizons';
 import check from './moon-phases.check.json';
 
 const wrapDeg = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
 
+it('places no table moon before the table is registered (the data layer loads it late)', () => {
+  expect(moonPhasesLoaded()).toBe(false);
+  expect(moonOrbitalLongitude('titan', 2451545)).toBeNull();
+  expect(moonOrbitSense('triton')).toBe(1);
+});
+
 describe('the moons along their orbits (JPL Horizons, 1950–2100)', () => {
+  beforeAll(() => registerMoonPhases(MOON_PHASES));
+
   it('every moon is within 2° of Horizons at times the fit did not use', () => {
     const entries = Object.entries(check as unknown as Record<string, [number, number][]>);
     expect(entries.length).toBe(16);

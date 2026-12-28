@@ -13,13 +13,16 @@
   },
   "entryMassKg": 1350,
   "entryCdA": 3,
+  "entryInclinationDeg": 31.9,
+  "entrySpeedFrame": "relative",
   "estimatedFields": [
     "velocityMs",
     "flightPathAngleDeg",
     "entryCdA",
     "parachuteCdA",
     "terminalCdA",
-    "beats.airbag_deploy"
+    "beats.airbag_deploy",
+    "entryInclinationDeg"
   ],
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
@@ -38,7 +41,7 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "freedom-7 \u2014 NASA/NSSDCA",
+      "l": "freedom-7 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
@@ -48,6 +51,10 @@
     {
       "l": "Entry speed at 122 km is not in the flight reports: estimated 1725 m/s (was 2300), the speed at which the unchanged entry angle gives the flown 11.0 g peak in the US Standard Atmosphere 1976 table (2026-11-25)",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 31.9° (0.9.17), derived, an estimate: no heading or launch azimuth for MR-3 was found. The great circle from LC-5 (28.4358 N, 80.5777 W) to the landing point NSSDCA gives (27° 13.7' N, 75° 53' W, secondary) leaves on an azimuth of 105.1°, so cos i = cos 28.44° × sin 105.1° gives i = 31.9° for the Earth-fixed ground-track plane. The fitted entry speed is flown as Earth-relative, as it was fitted without Earth's rotation.",
+      "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=MERCR3"
     }
   ]
 }

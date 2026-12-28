@@ -6,13 +6,32 @@ go), deployed (run 51974285898), `validate-prod` 77 passed / 0 failed with foote
 Its list, with the evidence behind each item: [0.9.15 OPEN.md](../2026-12-17-0.9.15/OPEN.md);
 its decisions: ADR-108 to ADR-112.
 
-## Close-out (scope locked 2026-12-27; waiting for a quiet machine)
+## Close-out: shipped 2026-12-28
 
-The work is done and committed locally on `tech-debt/0.9.16`, nothing pushed. Left: run
-`npm run close-out` when the machine is free (tooling, `preflight:full` with route budgets, cold
-lint, coverage, full e2e on the three projects; one table, logs in `.cache/close-out/`), tell
-anyone sharing the machine first, fix what it finds, then push and open the batch's one PR.
-Last green (2026-12-27): unit 751 files, 11,925 tests; svelte-check 0 errors; validate-data.
+0.9.16 is merged, deployed, tagged and released.
+
+- PR #684, squash-merged as `3512e536` (all 35 PR checks green: 30 success, 1 neutral, 4 skipped).
+- Main on `3512e536`: CI, CodeQL, native-build, mobile-e2e and docker-e2e (20 shards, run
+  52317318223) green.
+- Deploy run 52326635329: deploy and validate succeeded. `validate-prod` against
+  www.orrerylearn.com: `77 passed · 0 warn · 0 failed`, `footer version == package.json (v0.9.16)`;
+  a live chunk carries its Sentry debug id.
+- Tag `v0.9.16` on `3512e536`; Release https://github.com/chipi/orrery/releases/tag/v0.9.16.
+
+Fixed on the way (all on the PR): the close-out script builds with source maps; the moons' fit
+loads after the page (/explore back under budget); svelte-check null narrowing in `moon-phases.ts`;
+CodeQL's star-pages sanitiser; the Commons provenance code moved to
+`scripts/lib/commons-provenance.ts`, so the coverage floors hold again (lines 93.01 %); the entry
+predictor flies its baked flight once per flight.
+
+Gate changes, with the operator's go on 2026-12-28: route budgets /fly 428 KB and /lab 162 KB; the
+entry-predictor 400 ms bound skipped under coverage only.
+
+Timing tests that miss under heavy machine load (all pass alone and in CI): moon-transfer "Galilean
+gradient" (5,033 ms on one CI run, passed on re-run), free-return Apollo 11 (5.2 s), and the
+entry-predictor Lab budget (1,515 ms at load 54). Two tag pushes failed on these while other
+sessions' jobs held the machine at load 39–54; the third, at load 11, passed. Open for the
+operator: whether the free-return and moon-transfer tests get a measured timeout.
 
 ## Start here (handoff from the 0.9.15 session)
 

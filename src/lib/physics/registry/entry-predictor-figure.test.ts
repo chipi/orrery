@@ -13,6 +13,11 @@ import type { FigureSpec } from '../spec';
 // instant. Each look-ahead is a whole flight at the integrator's step, so a call is four flights.
 const compute = (instantS: number) => REGISTRY.get('entry-predictor')!.compute({ instantS });
 type Fig = Extract<FigureSpec, { kind: 'entry-predictor' }>;
+// The 400 ms bound is CPU time, which v8 coverage instrumentation inflates ~3-7x (Chang'e 5 at
+// 68-120 ms bare, 517-829 ms in the full coverage run, 2026-12-28). The coverage run
+// (ORRERY_COVERAGE, set by test:coverage) still computes and checks every result; the bare
+// `npm run test` that preflight runs checks the bound. Same pattern as server/mcp/compute-budget.
+const timed = !process.env.ORRERY_COVERAGE;
 
 describe('entry-predictor card', () => {
   it('computes ok and fills every output', () => {
@@ -70,7 +75,7 @@ describe('entry-predictor card', () => {
     const t0 = performance.now();
     compute(50);
     const ms = performance.now() - t0;
-    expect(ms).toBeLessThan(400);
+    if (timed) expect(ms).toBeLessThan(400);
   });
 
   it('keeps the figure small: paths thinned to 5 s, cut past twice the target range', () => {
@@ -216,7 +221,7 @@ describe('entry-predictor card, Artemis I', () => {
         return performance.now() - t0;
       }),
     );
-    expect(ms).toBeLessThan(400);
+    if (timed) expect(ms).toBeLessThan(400);
   });
 
   it('keeps the figure small', () => {

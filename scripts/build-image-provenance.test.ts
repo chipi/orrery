@@ -4,7 +4,7 @@ import {
   inferLicenseFromCuratedString,
   setPreviousManifestEntries,
   UNVERIFIED_LICENSE,
-} from './build-image-provenance.ts';
+} from './lib/commons-provenance.ts';
 import { isAllowedLicense } from './license-allowlist.ts';
 
 // The Glonass K1 photo is CC BY-SA 2.0 by a Flickr user; the agency-name guess

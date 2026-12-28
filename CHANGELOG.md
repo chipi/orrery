@@ -8,6 +8,18 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md). For locked architectural decisions, see [`docs/adr/`](docs/adr/).
 
+## [Unreleased]
+
+### Changed
+
+- **Entry peaks are the entry's own.** The model opens a parachute at once, so its opening read above the entry pulse; the peak a flown value or a load limit is compared with is now the entry phase's. Shenzhou holds CAST's 4 g on entry.
+- **Every Apollo command module flies the CMC**, Earth-orbit entries too: Apollo 7 reads 3.37 g and Apollo 9 3.25 g (flown 3.33 and 3.35); Skylab and Apollo-Soyuz follow.
+- **Chang'e 5 and 6** fly their entry speed in its sourced Earth-fixed frame at L/D 0.25: pulses 5.35 / 4.10 g against 4.98 / 3.97 flown (was +18 % on the first).
+- **Gemini** flies a drag area from NASA's flight-derived coefficient (TM X-58100), and Gemini III and XII their sourced entry states: VIII reads 5.89 g (flown 5.4), XII 5.35 g (6.2).
+- **Vega** flies VV12's own flown states, with sea-level ratings for P80 and Zefiro 23: Zefiro 9 separation at 216 km and 7,473 m/s against 213 km and 7,397 m/s flown.
+- **Freedom 7 and Hayabusa 2** fly Earth's rotation, on inclinations derived from their tracks.
+- **Smaller first loads:** /lab (−8 KB) and /plan (−7 KB) load their data directly; the mobile app streams the image credits with the images (86.4 of 92 MB).
+
 ## [0.9.16] — 2026-12-28
 
 ### Changed

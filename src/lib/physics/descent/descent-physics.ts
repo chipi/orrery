@@ -438,8 +438,12 @@ export interface DescentSummary {
   /** Beats in chronological order. */
   events: DescentEvent[];
   totalDurationS: number;
-  /** Peak felt deceleration. */
+  /** Peak felt deceleration over the whole descent, the parachute openings included. */
   peakDecel: { t: number; g: number; altKm: number };
+  /** Peak felt deceleration of the entry phase alone (phase 0, before the first parachute or
+   *  jettison): what a flown entry peak and an entry load limit describe. The model opens a canopy
+   *  at once, with no inflation time, so its opening can read above the entry pulse. */
+  entryPeakDecel: { t: number; g: number; altKm: number };
   /** Peak aero-heating proxy. */
   peakHeat: { t: number; altKm: number; flux: number };
   /** Speed at touchdown (m·s⁻¹). */
@@ -766,6 +770,7 @@ export function integrateDescent(
   const states: DescentState[] = [];
   const events: DescentEvent[] = [];
   let peakDecel = { t: 0, g: 0, altKm: h / 1000 };
+  let entryPeakDecel = { t: 0, g: 0, altKm: h / 1000 };
   let peakHeat = { t: 0, altKm: h / 1000, flux: 0 };
 
   const makeState = (): DescentState => {
@@ -1028,6 +1033,8 @@ export function integrateDescent(
     }
 
     if (curDecelG > peakDecel.g) peakDecel = { t, g: curDecelG, altKm: h / 1000 };
+    if (phaseIndex === 0 && curDecelG > entryPeakDecel.g)
+      entryPeakDecel = { t, g: curDecelG, altKm: h / 1000 };
     if (opts.stopAtFinalPhase && t > opts.stopAtFinalPhase.afterS) {
       const aeroFps2 = ((curDragN / Math.max(1, mass)) * Math.hypot(1, liftBonus)) / 0.3048;
       if (aeroFps2 < opts.stopAtFinalPhase.exitFps2) belowFinalExit = true;
@@ -1167,6 +1174,7 @@ export function integrateDescent(
     events,
     totalDurationS: states[states.length - 1].t,
     peakDecel,
+    entryPeakDecel,
     peakHeat,
     touchdownVelocityMs,
     touchdownSuccess: touchdownVelocityMs <= survivable,
@@ -1202,7 +1210,7 @@ function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): 
   const limitG = profile.entryLoadLimitG;
   if (profile.targetDownrangeKm != null) {
     const s = solveRangeControlBank(profile.targetDownrangeKm, run);
-    if (limitG == null || s.result.peakDecel.g <= limitG) {
+    if (limitG == null || s.result.entryPeakDecel.g <= limitG) {
       return {
         ...s.result,
         guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
@@ -1221,7 +1229,7 @@ function loadLimitedEntry(
   fromCos: number,
 ): DescentSummary {
   const top = run(1);
-  if (top.peakDecel.g >= limitG) {
+  if (top.entryPeakDecel.g >= limitG) {
     return { ...top, guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
   }
   let lo = fromCos;
@@ -1230,7 +1238,7 @@ function loadLimitedEntry(
   for (let i = 0; i < RANGE_CONTROL.bisectionIters; i += 1) {
     const mid = (lo + hi) / 2;
     const r = run(mid);
-    if (r.peakDecel.g > limitG) lo = mid;
+    if (r.entryPeakDecel.g > limitG) lo = mid;
     else {
       hi = mid;
       res = r;

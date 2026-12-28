@@ -189,7 +189,7 @@ function toRun(s: DescentSummary, cosBank: number, body: CorridorBody = 'earth')
   }
   return {
     outcome: skipped ? 'skip' : 'captured',
-    peakG: s.peakDecel.g,
+    peakG: s.entryPeakDecel.g,
     downrangeM: s.landingDownrangeKm * 1000,
     trajectory,
   };
@@ -284,7 +284,7 @@ export function solveEntryBankForRange(
   return {
     bankCos: s.guidance?.entryBankCos ?? 1,
     landedRangeM: s.landingDownrangeKm * 1000,
-    peakG: s.peakDecel.g,
+    peakG: s.entryPeakDecel.g,
     reachable: s.guidance?.targetReachable ?? false,
   };
 }

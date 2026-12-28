@@ -17,6 +17,7 @@
   "entryInclinationDeg": 34.63,
   "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 3398,
+  "entryGuidance": "apollo-cmc",
   "estimatedFields": [
     "parachuteCdA",
     "terminalCdA",
@@ -50,6 +51,10 @@
     {
       "l": "Entry inclination 34.63° (Earth's rotation, 0.9.16): Apollo 9 Mission Report MSC-PA-R-69-2, Table 7-IV: entry heading 99.26° at 33.52° N",
       "u": "https://www.ibiblio.org/apollo/Documents/A09_MissionReport.pdf"
+    },
+    {
+      "l": "Entry guidance (0.9.17): every Apollo command module flew the CMC's entry program, so this Earth-orbit entry flies the model's CMC port (ADR-104) as the lunar returns do; it flew a constant-bank range solve before (ADR-088), which read low against Apollo 7 and 9's flown peaks (3.09 and 3.21 g against 3.33 and 3.35).",
+      "u": "https://archive.org/details/apollo-9-mission-report"
     }
   ],
   "beats": [

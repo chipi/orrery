@@ -180,12 +180,25 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
   it('Gemini IV, a rolling entry after its computer failed, reads near its flown 7.7 g (±15 %)', () => {
     const { s } = flight('gemini4');
     expectInRange(
-      s.peakDecel.g,
+      s.entryPeakDecel.g,
       7.7 * 0.85,
       7.7 * 1.15,
       'gemini4 rolling-entry peak (7.7 g flown)',
     );
   });
+
+  // Apollo 7 and 9 fly the CMC from Earth orbit (0.9.17): flown 3.33 and 3.35 g (mission reports),
+  // read 3.37 and 3.25 g; the constant-bank solve read 3.09 and 3.21.
+  it.each([
+    ['apollo7', 3.33],
+    ['apollo9', 3.35],
+  ])(
+    '%s, an Apollo CM from Earth orbit on the CMC, peaks near its flown %s g (±15 %%)',
+    (id, g) => {
+      const { s } = flight(id);
+      expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);
+    },
+  );
 
   it('covers every authored lifting capsule (>=10)', () => {
     expect(liftingIds.length).toBeGreaterThanOrEqual(10);
@@ -195,7 +208,8 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
     it(`${id} rides its lift vector, peak-g in the lifting band`, () => {
       const raw = loadRaw(id);
       const { s } = flight(id);
-      expectInRange(s.peakDecel.g, 3, 8, `${id} lifting peak decel (g)`);
+      // the entry pulse: the model opens a canopy at once, so its opening is not compared (0.9.17)
+      expectInRange(s.entryPeakDecel.g, 3, 8, `${id} lifting peak decel (g)`);
       if (raw.targetDownrangeKm != null) {
         expect(s.guidance?.targetReachable).toBe(true);
         expectInRange(

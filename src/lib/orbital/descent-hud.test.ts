@@ -149,6 +149,7 @@ describe('descentGuidanceReadout', () => {
     events: [],
     totalDurationS: 0,
     peakDecel: { t: 0, g: 0, altKm: 0 },
+    entryPeakDecel: { t: 0, g: 0, altKm: 0 },
     peakHeat: { t: 0, altKm: 0, flux: 0 },
     touchdownVelocityMs: 0,
     touchdownSuccess: true,

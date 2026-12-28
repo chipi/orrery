@@ -17,6 +17,7 @@
   "entryInclinationDeg": 51.75,
   "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 3725,
+  "entryGuidance": "apollo-cmc",
   "estimatedFields": [
     "targetDownrangeKm",
     "flightPathAngleDeg",
@@ -48,6 +49,10 @@
     {
       "l": "Entry inclination 51.75° (Earth's rotation, 0.9.16): NASA JSC-09835, Apollo Soyuz Mission 5-Day Report (1975): Soyuz orbit 51.75°",
       "u": "https://ntrs.nasa.gov/api/citations/19760006056/downloads/19760006056.pdf"
+    },
+    {
+      "l": "Entry guidance (0.9.17): every Apollo command module flew the CMC's entry program, so this Earth-orbit entry flies the model's CMC port (ADR-104) as the lunar returns do; it flew a constant-bank range solve before (ADR-088), which read low against Apollo 7 and 9's flown peaks (3.09 and 3.21 g against 3.33 and 3.35).",
+      "u": "https://ntrs.nasa.gov/api/citations/19760023154/downloads/19760023154.pdf"
     }
   ],
   "beats": [

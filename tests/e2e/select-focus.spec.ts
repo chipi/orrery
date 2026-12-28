@@ -529,13 +529,16 @@ test.describe('/explore mission links and iconic rows', () => {
     const link = planet.locator('a.mission-link[href*="/missions?id="]').first();
     const before = page.url().split('?')[0];
     await link.click();
+    // Look inside the mission panel: page-wide, `.panel-hero` first matched the Mars panel's hero,
+    // hidden once the mission covers it, so the wait failed whenever the mission painted first.
+    await expect(panels(page)).toHaveCount(2, { timeout: 20_000 });
+    const mission = panels(page).last();
     await expect(
-      page.getByTestId('fly-mission-btn').or(page.locator('.panel-hero')).first(),
+      mission.getByTestId('fly-mission-btn').or(mission.locator('.panel-hero')).first(),
     ).toBeVisible({
       timeout: 20_000,
     });
     expect(page.url().split('?')[0], 'no navigation away from /explore').toBe(before);
-    await expect(panels(page)).toHaveCount(2);
     expect((await cam(page)).ringVisible, 'Mars stays selected').toBe(true);
   });
 

@@ -31,10 +31,12 @@ export const ENTRY_BISECTION_ITERS = RANGE_CONTROL.bisectionIters;
 
 /**
  * The Apollo command module's ballistic coefficient (kg/m²) as /fly's Apollo 11 entry flies it:
- * the entry mass from the mission report (5,486 kg) over the drag area the profile estimates
- * (17.7 m²). The one capsule the Lab's entry cards fly (it was 400 in two of them).
+ * the entry mass from the mission report (5,486 kg) over the drag area, Cd·A = 15.0 m²: the
+ * Apollo 4 flight-derived hypersonic drag coefficient, about 1.25, on the 129.35 ft² (12.02 m²)
+ * reference area (NASA TN D-5399, R55). It was an estimated 17.7 m² before 0.9.16. The one capsule
+ * the Lab's entry cards fly (it was 400 in two of them).
  */
-export const APOLLO_CM_BALLISTIC_COEFF = 5486 / 17.7;
+export const APOLLO_CM_BALLISTIC_COEFF = 5486 / 15.0;
 
 // Only the ballistic coefficient reaches the entry; the mass is a placeholder the ratio fixes.
 const MASS_KG = 1000;
@@ -53,11 +55,12 @@ export interface CapsuleEntry {
 /**
  * The bodies a capsule entry can be flown into for its corridor (audit C8): each with a mission's
  * entry interface (Earth, Apollo's 400,000 ft, R3; Venus, the Pioneer Venus probes' 200 km, R31;
- * Jupiter, the Galileo probe's 450 km above the 1-bar level, R32), and the height below which the
+ * Jupiter, the Galileo probe's 450 km above the 1-bar level, R32; Mars, MSL's 125 km, R56; Titan,
+ * Huygens's 1,270 km, R57), and the height below which the
  * entry no longer skips (Earth's: the capsule's chute handoff; the others: where the atmosphere is
  * dense enough to capture, 60 km above the reference level, the Lab card's floor).
  */
-export type CorridorBody = 'earth' | 'venus' | 'jupiter';
+export type CorridorBody = 'earth' | 'venus' | 'jupiter' | 'mars' | 'titan';
 export const CORRIDOR_BODIES: Record<
   CorridorBody,
   { interfaceAltM: number; capturedBelowKm: number }
@@ -70,6 +73,17 @@ export const CORRIDOR_BODIES: Record<
   jupiter: {
     interfaceAltM: REFERENCE_CASES.galileoProbe.values.entryInterfaceAlt.value * 1000,
     capturedBelowKm: 60,
+  },
+  // Mars and Titan (0.9.16, owner's choice): captured below their mission's own parachute height,
+  // Curiosity's ~11.9 km (R56) and Huygens's 157 km (R58); 60 km fits neither thin Mars nor
+  // Titan's extended air.
+  mars: {
+    interfaceAltM: REFERENCE_CASES.curiosity.values.entryInterfaceAlt.value * 1000,
+    capturedBelowKm: REFERENCE_CASES.curiosity.values.chuteDeployAlt.value,
+  },
+  titan: {
+    interfaceAltM: REFERENCE_CASES.huygens.values.entryInterfaceAlt.value * 1000,
+    capturedBelowKm: REFERENCE_CASES.huygens.values.pilotChuteAlt.value,
   },
 };
 

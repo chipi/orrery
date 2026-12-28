@@ -108,7 +108,9 @@ describe('getStarEntity', () => {
       src: '/images/stars/sirius/01.webp',
       full: '/images/stars/sirius/01.webp',
       position: '50% 35%',
-      credit: 'NASA, ESA, H. Bond (STScI), M. Barstow (University of Leicester)',
+      // The author line Commons gives (rights pass P2, 2026-12-26).
+      credit:
+        'NASA, H.E. Bond and E. Nelan (Space Telescope Science Institute, Baltimore, Md.); M. Barstow and M. Burleigh (University of Leicester, U.K.); and J.B. Holberg (University of Arizona)',
     });
     expect(sirius?.hero?.alt).toBeTruthy();
     expect(sirius?.hero?.fullWidth).toBeUndefined();

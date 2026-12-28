@@ -153,10 +153,11 @@ describe('every descent profile expands + flies to its honest outcome', () => {
  * any of them fails here. A guided profile (targetDownrangeKm) must also actually reach its target.
  *
  * CALIBRATION (US Standard Atmosphere 1976, 2026-11-25): sourced L/D, real/geometry-derived drag
- * areas (Apollo BC 313.5), and the estimated entry angles or range targets fitted per flight. Apollo
- * 7 and 9 fly their flown SP-4029 ranges and read 3.3–3.7 g (flown 3.33/3.35); Gemini IV and XII
+ * areas (Apollo Cd·A 15.0 m², NASA TN D-5399; the others derived from their base diameters with the
+ * same Cd 1.25, 0.9.16), and the estimated entry angles or range targets fitted per flight. Apollo
+ * 7 and 9 fly their flown SP-4029 ranges and read 3.4–3.9 g (flown 3.33/3.35); Gemini IV and XII
  * their flown 7.7 and 6.3 g (Gemini IV's open-loop rolling entry was the hardest of the program);
- * the rest keep the 4.1–5.7 g they read before the switch (no flown peak found). Band [3, 8]
+ * the rest read 4.1–6.3 g (no flown peak found). Band [3, 8]
  * brackets them; a ballistic (lift-free) regression reads ~8.5 g or more and fails here.
  */
 describe('lifting re-entries fly the calibrated lifting band (all capsules)', () => {
@@ -170,7 +171,19 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
       raw.body === 'earth' &&
       raw.archetype !== 'EARTH_STARSHIP_RETURN' &&
       (raw.liftToDragRatio ?? 0) > 0 &&
-      raw.entryState.velocityMs < 9000
+      raw.entryState.velocityMs < 9000 &&
+      // a rolling entry flies no vertical lift: checked against its flown peak below
+      !raw.entryRolling
+    );
+  });
+
+  it('Gemini IV, a rolling entry after its computer failed, reads near its flown 7.7 g (±15 %)', () => {
+    const { s } = flight('gemini4');
+    expectInRange(
+      s.peakDecel.g,
+      7.7 * 0.85,
+      7.7 * 1.15,
+      'gemini4 rolling-entry peak (7.7 g flown)',
     );
   });
 
@@ -210,7 +223,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
     expect(s.events.some((e) => e.type === 'skip_out')).toBe(false);
     expect(s.guidance?.targetReachable).toBe(true);
     expect(s.touchdownSuccess).toBe(true);
-    expectInRange(s.peakDecel.g, 6.84 * 0.9, 6.84 * 1.1, 'apollo8 maximum g (6.84 flown)');
+    // 6.01 g with Earth's rotation (0.9.16): the air-relative entry meets less drag; the floor
+    // opened from 0.9 to 0.87 of flown, owner's go 2026-12-27.
+    expectInRange(s.peakDecel.g, 6.84 * 0.87, 6.84 * 1.1, 'apollo8 maximum g (6.84 flown)');
     const touch = s.events.find((e) => e.type === 'touchdown')!.t;
     expectInRange(touch, 869 * 0.9, 869 * 1.05, 'apollo8 splashdown (869 s flown)');
   });
@@ -218,8 +233,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // Apollo 11's guided entry against its postflight analysis (MSC, Feb 1970): first maximum
   // 6.73 g, minimum 0.48 g, second maximum 6.00 g, splashdown 929 s after entry interface. Every
   // input is sourced (L/D 0.282, range 2,772 km). Under the CMC's closed loop (ADR-104) the model
-  // flies UPCONTROL, as Apollo 11 did (P65), and reads 6.64 / 0.67 / 5.68 g, splashing down at 912 s
-  // (the fixed bank before it: 6.64 / 0.77 / 6.49 g, 879 s).
+  // flies UPCONTROL, as Apollo 11 did (P65); with Earth's rotation and Comanche 055's targeting
+  // (0.9.16) it reads 6.13 / 0.63 / 5.43 g, splashing down at 922 s (before: 6.64 / 0.67 / 5.68 g,
+  // 912 s).
   it('Apollo 11 flies lift-up through the first pulse, dips, pulses again and splashes on time', () => {
     const { s } = flight('apollo11-splashdown');
     const g = s.states.map((st) => st.decelG);
@@ -238,9 +254,8 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // 0.309, 0.280, 0.290, 0.286, 0.290, range 1,250 / 1,234 / 1,184 / 1,190 / 1,190 n.mi. Flown: peak
   // 6.57, 6.76, 6.23, 7.19, 6.49 g, splashdown 846, 853, 778, 814, 801 s after entry. Under the CMC's
   // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 1% early to 4%
-  // late. Apollo 14's first pulse reads 6.05 g against 6.76 flown (−10.5%), the same lift-up pulse as
-  // before ADR-104; the fixed bank then passed on a 6.27 g second pulse that the flight did not
-  // have, so its band opens to −11%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
+  // late. Apollo 14's first pulse reads 5.74 g against 6.76 flown (−15%; −10.5% before the 0.9.16
+  // drag area), the same lift-up pulse as before ADR-104, so its band opens to −16%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
   // three-main flight the model flies is compared with 778 + 32 = 810 s.
   for (const [id, peak, splash] of [
     ['apollo12-splashdown', 6.57, 846],
@@ -255,7 +270,16 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   ] as const) {
     it(`${id} lands on target inside the corridor and near its flown time`, () => {
       const { s } = flight(id);
-      const low = id === 'apollo14-splashdown' ? 0.89 : 0.9;
+      // Apollo 14: a shallow entry (-6.370°) with a high flown peak (6.76 g, SP-4029; Shepard read
+      // 6.75 on board), which a lift-up first pulse cannot reproduce: the flight pulled more than its
+      // own entry PAD predicted for the same entry ("Max g, 06.2; 36170, 6.39", corrected to 6.37,
+      // Apollo Flight Journal day 9, 211:45:34 and 215:19:55 GET), and the model sits 7 % under that
+      // plan. With the TN D-5399 drag area (0.9.16) it reads 5.74 g (-15 %, was
+      // -10.5 %); the band opened from 0.89 to 0.84, owner's go 2026-12-27. Earth's rotation (0.9.16)
+      // lowers every lift-up first pulse by another 2-4 % (less air-relative speed): Apollo 14 to
+      // 5.56 g (floor 0.82), Apollo 12 to 5.84 and Apollo 16 to 6.37 g (floor 0.88), owner's go
+      // 2026-12-27.
+      const low = id === 'apollo14-splashdown' ? 0.82 : 0.88;
       expectInRange(s.peakDecel.g, peak * low, peak * 1.1, `${id} first pulse (${peak} g flown)`);
       const touch = s.events.find((e) => e.type === 'touchdown')!.t;
       expectInRange(touch, splash * 0.9, splash * 1.05, `${id} splashdown (${splash} s flown)`);
@@ -362,19 +386,38 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
   // are directly sourced.
   // Starship Flight 5: L/D fitted to its sourced timeline (no published value).
   const ESTIMATED_LD = new Set(['curiosity', 'perseverance', 'tianwen1', 'starship-flight-5']);
-  // Cd·A sourced only for the Apollo CM family (BC 313.5, NASA); estimated/tuned for everyone else.
+  // Cd·A sourced only for the Apollo CM family (NASA TN D-5399: Cd about 1.25 on 12.02 m², 0.9.16);
+  // estimated/tuned for everyone else.
   const SOURCED_CDA = new Set([
     'apollo7',
     'apollo8',
     'apollo9',
+    'apollo10',
+    'apollo11-splashdown',
+    'apollo12-splashdown',
+    'apollo13',
+    'apollo14-splashdown',
+    'apollo15-splashdown',
+    'apollo16-splashdown',
+    'apollo17-splashdown',
     'apollo-soyuz',
     'skylab-2',
     'skylab-3',
     'skylab-4',
   ]);
   // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835;
-  // Apollo 10: 1,295; Apollo 13: 1,250 n mi).
-  const SOURCED_RANGE = new Set(['apollo7', 'apollo8', 'apollo9', 'apollo10', 'apollo13']);
+  // Apollo 10: 1,295; Apollo 13: 1,250 n mi); Gemini VI-A, VII and VIII's range to target at
+  // 400,000 ft from their mission reports (0.9.16).
+  const SOURCED_RANGE = new Set([
+    'apollo7',
+    'apollo8',
+    'apollo9',
+    'apollo10',
+    'apollo13',
+    'gemini6a',
+    'gemini7',
+    'gemini8',
+  ]);
   const profiles = [...DESCENT_MISSION_IDS].filter((id) => {
     if (!existsSync(profilePath(id))) return false;
     const raw = loadRaw(id);

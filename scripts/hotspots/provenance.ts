@@ -163,7 +163,7 @@ export function buildCtxMosaicProvenanceEntry(input: {
  * layer. Source is the USGS Astrogeology ARD cloud-optimized GeoTIFF
  * of an individual JAXA/SELENE TC monoscopic observation (~6 m/px),
  * window-cropped to a ~16 km regional patch. JAXA imagery surfaced via
- * the JAXA-OPEN license precedent; the credits page groups these into a
+ * the ISAS-DATA licence (ISAS Data Policy); the credits page groups these into a
  * dedicated "JAXA · Kaguya TC" section via the `instrument` field.
  *
  * `spacecraft_id: 'kaguya'` deep-links the 📡 credit chip to the Kaguya
@@ -189,10 +189,10 @@ export function buildKaguyaTcProvenanceEntry(input: {
     agency: 'JAXA',
     source_url: input.sourceUrl,
     image_url: input.sourceUrl,
-    license_short: 'JAXA-OPEN',
-    license_url: 'https://global.jaxa.jp/policy.html',
+    license_short: 'ISAS-DATA',
+    license_url: 'https://www.isas.jaxa.jp/en/researchers/data-policy/',
     license_rationale:
-      'Kaguya (SELENE) Terrain Camera imagery is produced by JAXA and published for non-commercial reuse with attribution under JAXA’s open-data policy; redistributed here as USGS Astrogeology Analysis Ready Data (cloud-optimized GeoTIFF). Attribution: JAXA / SELENE (Kaguya) Terrain Camera. Mirrors the JAXA-OPEN allowlist precedent.',
+      'Kaguya (SELENE) science data are ISAS/JAXA open data: free of charge for commercial or non-commercial use, and may be copied, forwarded or modified, provided the origin is credited as "ISAS/JAXA" and any modification is stated (ISAS Data Policy). Redistributed here as crops of the USGS Astrogeology Analysis Ready Data.',
     modifications: [
       `cropped-${input.cropSize}x${input.cropSize}-around-site-coords`,
       'p2-p98-linear-stretch-to-8bit',
@@ -467,7 +467,7 @@ export function buildLinzProvenanceEntry(input: {
 
 export const LROC_TERMS_URL = 'https://lroc.im-ldi.com/about/terms';
 export const LROC_WEBSITE_RATIONALE =
-  'Image from the LROC website (Featured Image / Featured Site), not the public-domain PDS archive: copyrighted, but the LROC terms (lroc.im-ldi.com/about/terms, verified 2026-11-09) permit educational use by schools, museums and other organisations without prior permission when credited “NASA/GSFC/Arizona State University”. Orrery is a non-commercial educational site; commercial reuse needs LROC permission.';
+  'Image from the LROC website (Featured Image / Featured Site), not the public-domain PDS archive: copyrighted, but the LROC terms (lroc.im-ldi.com/about/terms, read 2026-12-26) permit educational use by schools, museums and other organisations without prior permission when credited “NASA/GSFC/Intuitive Machines”. Orrery is a non-commercial educational site; commercial reuse needs LROC permission.';
 
 /** PDS-archive products (pds.lroc.*) are public domain; everything else on the LROC site is copyrighted. */
 export function isLrocPdsUrl(sourceUrl: string): boolean {
@@ -500,7 +500,7 @@ export function buildLrocProvenanceEntry(input: {
     path: provenancePath,
     source_type: 'direct-agency',
     title: `LROC NAC ${input.productId} — patch centred at ${input.centerLat.toFixed(3)}°N ${input.centerLon.toFixed(3)}°E`,
-    author: pds ? 'NASA / GSFC / Arizona State University' : 'NASA/GSFC/Arizona State University',
+    author: pds ? 'NASA / GSFC / Arizona State University' : 'NASA/GSFC/Intuitive Machines',
     agency: 'NASA',
     source_url: input.sourceUrl,
     image_url: input.sourceUrl,
@@ -545,14 +545,24 @@ const PANORAMA_AGENCY: Record<PanoramaLicense, { agency: string; fromAllowlist: 
   'PD-NASA': { agency: 'NASA', fromAllowlist: false },
   'CC-BY-4.0': { agency: 'CNSA', fromAllowlist: false },
   'CNSA-EDU': { agency: 'CNSA', fromAllowlist: false },
+  'fair-use-agency': { agency: 'CNSA', fromAllowlist: true },
   'ISRO-EDU': { agency: 'ISRO', fromAllowlist: true },
+  'GODL-India': { agency: 'ISRO', fromAllowlist: true },
   'JAXA-OPEN': { agency: 'JAXA', fromAllowlist: true },
   'PD-Russia': { agency: 'Roscosmos', fromAllowlist: true },
   'SpaceIL-EDU': { agency: 'SpaceIL', fromAllowlist: true },
 };
 
 type PanoramaLicense =
-  'PD-NASA' | 'CNSA-EDU' | 'CC-BY-4.0' | 'ISRO-EDU' | 'JAXA-OPEN' | 'PD-Russia' | 'SpaceIL-EDU';
+  | 'PD-NASA'
+  | 'CNSA-EDU'
+  | 'fair-use-agency'
+  | 'CC-BY-4.0'
+  | 'ISRO-EDU'
+  | 'GODL-India'
+  | 'JAXA-OPEN'
+  | 'PD-Russia'
+  | 'SpaceIL-EDU';
 
 export function buildPanoramaProvenanceEntry(input: {
   siteId: string;
@@ -570,6 +580,8 @@ export function buildPanoramaProvenanceEntry(input: {
   outHeight?: number;
   /** Brightness multiplier applied to the source (see MarsPanoramaConfig.gain). */
   gain?: number;
+  /** Publisher, when the licence alone does not say (fair-use-agency covers CNSA and Soviet frames). */
+  agency?: string;
 }): ProvenanceEntry {
   const id = createHash('sha256').update(input.publicPath).digest('hex').slice(0, 16);
   // ISRO / JAXA / Soviet / SpaceIL sources take their licence URL and rationale
@@ -611,7 +623,7 @@ export function buildPanoramaProvenanceEntry(input: {
     source_type: sourceType,
     title: input.caption,
     author: input.attribution,
-    agency: PANORAMA_AGENCY[input.license].agency,
+    agency: input.agency ?? PANORAMA_AGENCY[input.license].agency,
     // For CC-BY-4.0 entries (e.g. Zhurong via Wikimedia Commons),
     // agency stays "CNSA" since that's who operated the rover; the
     // license tag carries the redistribution path. Identical to how

@@ -4463,7 +4463,7 @@ export function createExploreSceneHost(bridge: ExploreSceneHostBridge, deps: Exp
       if (bridge.view === '3d') {
         updateSunLod(camera.position.length());
         updatePlanetLods();
-        updateSatellites(dt);
+        updateSatellites(dt, simMs());
       }
 
       // #51 — don't draw the flat scene while an AR overlay covers the app. AR

@@ -718,6 +718,7 @@ export const probeJupiter: Goal = {
       formulaId: 'entry-heating',
       narrativeKey: 'lab.goal.pj.entry',
       flownCases: false,
+      // 8.6°: the probe's targeted entry angle, -8.6° ± 1.4° (REFERENCE_CASES.galileoProbe, R54)
       presetInputs: { entryVelocityKms: 47.4, flightPathAngleDeg: 8.6, scaleHeightKm: 27 },
     },
     {
@@ -1348,6 +1349,7 @@ export const entryComputer: Goal = {
     { formulaId: 'entry-steering', narrativeKey: 'lab.goal.sysentry.steer' },
     { formulaId: 'entry-range-control', narrativeKey: 'lab.goal.sysentry.range' },
     { formulaId: 'entry-closed-loop', narrativeKey: 'lab.goal.sysentry.loop' },
+    { formulaId: 'entry-predictor', narrativeKey: 'lab.goal.sysentry.predictor' },
   ],
   connection: {
     whyKey: 'lab.conn.sysentry.why',

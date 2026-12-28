@@ -64,10 +64,6 @@ export const ALLOWLIST: ReadonlySet<string> = new Set<string>([
   '1a31a493', // science/lunar-suits-aldrin.jpg ← fleet-galleries/a7l/01.jpg
   '2b05d1dd', // science/iva-suits-crew10.jpg ← fleet-galleries/crew-dragon-iva/01.jpg
   'bcee2891', // science/eva-suits-orlan.jpg ← fleet-galleries/orlan-mks/01.jpg
-  // ── hotspots/moon tier-3 pan = panorama-tier composite that
-  //    re-uses the mission's hero photo as its high-LOD source.
-  //    Same image, different LOD tier in the hotspot pipeline.
-  '48e655bc', // hotspots/moon/change3/tier3-pan.jpg ← missions/change3/01.jpg
   // ── luna9 has no distinct LROC detail, so the detail fetch fails
   //    over to a copy of its Kaguya TC regional crop (#361). Same
   //    image at two tiers (regional + detail) by design.

@@ -28,8 +28,9 @@ function insideBy(yaw: number, span: [number, number]): number {
 const marginFor = (span: [number, number]) => Math.min(35, 0.4 * width(span));
 
 describe('panorama opening view (W6)', () => {
-  it('finds the 30 panoramas', () => {
-    expect(panos).toHaveLength(30);
+  // 29 since Chang'e 3's unlicensed mosaic was dropped (rights pass, 2026-12-26).
+  it('finds the 29 panoramas', () => {
+    expect(panos).toHaveLength(29);
   });
 
   it('declares a span that is an arc of the circle, not all of it', () => {

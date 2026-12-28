@@ -12,8 +12,10 @@
     "flightPathAngleDeg": 6.37
   },
   "entryMassKg": 5762,
-  "entryCdA": 17.7,
+  "entryCdA": 15,
   "liftToDragRatio": 0.28,
+  "entryInclinationDeg": 40.47,
+  "entrySpeedFrame": "inertial",
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
     "chuteDeployAltM": 7300,
@@ -28,7 +30,7 @@
       "u": "https://apollojournals.org/afj/ap14fj/pdf/a14_mission-report.pdf"
     },
     {
-      "l": "NASA SP-4029 Apollo chronology, \"Entry, Splashdown, and Recovery\" compilation (Apollo 7-17): entry interface velocity, flight-path angle, lift-to-drag ratio, range to target, maximum g, entry-to-splashdown duration, splashdown position and CM weight. Apollo 14 column: \"Lift To Drag Ratio 0.280\", \"Range (n mi) 1,234\" (1,234 n.mi = 2,285 km), \"Maximum g 6.76\", \"Duration (sec) 852.8\", \"Velocity (ft/sec) 36,170.2\", \"Flight Path Angle -6.370\", splashdown 27.02 S 172.67 W. No Apollo 14 entry postflight analysis was found online (MSC IN 71-FM-102 is cited in MSC 04330 but not on NTRS), so L/D and range are the compilation values (secondary); no first/second load-factor split is published. Model limit (US Standard Atmosphere 1976, 2026-11-25): with these inputs the model's first pulse is 6 g at 83 s (6.76 g flown), it dips to 2 g, second pulse 6.3 g; drogues 424 s (503 s flown, 8 min 23 s), splashdown 776 s (853 s flown). The larger pulse is within 10% of the flown maximum g; the entry runs short of the flown time, a limit of the fixed-bank planar guidance (on Apollo 11, the one flight with a published minimum, it lofts to 0.8 g between the pulses against the flown 0.48 g)",
+      "l": "NASA SP-4029 Apollo chronology, \"Entry, Splashdown, and Recovery\" compilation (Apollo 7-17): entry interface velocity, flight-path angle, lift-to-drag ratio, range to target, maximum g, entry-to-splashdown duration, splashdown position and CM weight. Apollo 14 column: \"Lift To Drag Ratio 0.280\", \"Range (n mi) 1,234\" (1,234 n.mi = 2,285 km), \"Maximum g 6.76\", \"Duration (sec) 852.8\", \"Velocity (ft/sec) 36,170.2\", \"Flight Path Angle -6.370\", splashdown 27.02 S 172.67 W. No Apollo 14 entry postflight analysis was found online (MSC IN 71-FM-102 is cited in MSC 04330 but not on NTRS), so L/D and range are the compilation values (secondary); no first/second load-factor split is published. Model limit (US Standard Atmosphere 1976, drag area 15.0 m² from NASA TN D-5399, 2026-12-27): with these inputs the model's peak load is 5.74 g at 85 s (6.76 g flown); drogues 481 s (503 s flown, 8 min 23 s), splashdown 833 s (853 s flown). Against the old estimated 17.7 m² the drogue and splashdown times moved to within about 5% of flown, and the peak load fell 0.3 g, now up to 15% below flown; the guided entry flies one pulse, where the flights flew a second Since Earth's rotation joined the entry (0.9.16: drag on the air-relative speed, the Coriolis and centrifugal terms, the CMC targeting the rotating landing point as Comanche 055 did): peak load 5.56 g at 85 s; drogues 490 s, splashdown 843 s; 1.0 km from the target; the lift-up first pulse reads 2-4 % lower than before, the splashdowns within 4 % of flown.",
       "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
     },
     {
@@ -38,10 +40,21 @@
     {
       "l": "Apollo CM entry aero (L/D 0.3), drogue and main areas: the Apollo 8 profile (MSC-PA-R-69-1), same Block II command module",
       "u": "https://ntrs.nasa.gov/api/citations/19700033031/downloads/19700033031.pdf"
+    },
+    {
+      "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
+    },
+    {
+      "l": "Apollo 14 entry PAD (Apollo Flight Journal, day 9): CapCom McCandless, 211:45:34 GET, \"Max g, 06.2; 36170, 6.39\"; corrected at 215:19:55, \"gamma at 400,000 feet ... should be 6.37 vice 6.39\". The planned maximum was 6.2 g for the entry flown; the flight pulled 6.76 g (SP-4029), the model 5.74 g",
+      "u": "https://apollojournals.org/afj/ap14fj/33_day9_last_wakeup.html"
+    },
+    {
+      "l": "Entry inclination 40.47° (Earth's rotation, 0.9.16): Apollo 14 Mission Report MSC-04112, Table 6-III: entry heading 70.84° at 36.36° S (low-resolution scan)",
+      "u": "https://an.rsl.wustl.edu/apollo/data/A14/resources/A14_MissionReport.pdf"
     }
   ],
   "estimatedFields": [
-    "entryCdA",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
     "params.terminalCdA",

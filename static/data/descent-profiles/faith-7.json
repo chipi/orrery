@@ -13,13 +13,16 @@
   },
   "entryMassKg": 1350,
   "entryCdA": 3,
+  "entryInclinationDeg": 32.55,
+  "entrySpeedFrame": "inertial",
   "estimatedFields": [
     "flightPathAngleDeg",
     "entryCdA",
     "parachuteCdA",
     "terminalCdA",
     "terminalHandoffAltM",
-    "beats.airbag_deploy"
+    "beats.airbag_deploy",
+    "entryInclinationDeg"
   ],
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
@@ -38,12 +41,16 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "faith-7 \u2014 NASA/NSSDCA",
+      "l": "faith-7 — NASA/NSSDCA",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
       "l": "SP-45 (MA-9): drogue at 42,000 ft (34:14:31), main 34:16:03, landing 34:19:49 at 30 ft/s",
       "u": "https://ntrs.nasa.gov/api/citations/19630012071/downloads/19630012071.pdf"
+    },
+    {
+      "l": "Entry inclination 32.55° (Earth's rotation, 0.9.16): Estimate: Mercury's launch plane, MA-6/7/8's 32.54–32.55° (NASA results reports); MA-9's own not found",
+      "u": "https://www.nasa.gov/wp-content/uploads/2026/01/ma08-tec.pdf"
     }
   ]
 }

@@ -4686,20 +4686,6 @@
   "/images/fleet-galleries/mars6/01": [
     250
   ],
-  "/images/fleet-galleries/mars6/02": [
-    320,
-    1280,
-    1500
-  ],
-  "/images/fleet-galleries/mars6/03": [
-    320,
-    1280,
-    1920
-  ],
-  "/images/fleet-galleries/mars6/04": [
-    320,
-    965
-  ],
   "/images/fleet-galleries/maven/01": [
     320,
     640,
@@ -5241,18 +5227,13 @@
   ],
   "/images/fleet-galleries/progress-m/01": [
     320,
-    640,
-    1024
+    960
   ],
   "/images/fleet-galleries/progress-m/02": [
     320,
     960
   ],
   "/images/fleet-galleries/progress-m/03": [
-    320,
-    960
-  ],
-  "/images/fleet-galleries/progress-m/04": [
     320,
     960
   ],
@@ -8858,7 +8839,9 @@
   "/images/missions/hera/01": [
     320,
     640,
-    960
+    1280,
+    2048,
+    2500
   ],
   "/images/missions/hope-probe/01": [
     320,
@@ -10556,10 +10539,6 @@
     320,
     1280,
     1600
-  ],
-  "/images/missions/vostok-2/05": [
-    320,
-    927
   ],
   "/images/missions/vostok-3/01": [
     270
@@ -21395,8 +21374,7 @@
   "/images/fleet-galleries/hera/02": [
     320,
     1280,
-    2048,
-    2500
+    1500
   ],
   "/images/fleet-galleries/mmx/01": [
     320,
@@ -23019,6 +22997,18 @@
     3072
   ],
   "/images/anatomy-exploded/ixv": [
+    1280,
+    2048,
+    3072
+  ],
+  "/images/fleet-galleries/progress-m/04": [
+    320,
+    1280,
+    2048,
+    3072
+  ],
+  "/images/missions/vostok-2/05": [
+    320,
     1280,
     2048,
     3072

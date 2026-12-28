@@ -90,6 +90,8 @@ services:
     tmpfs: ['/tmp', '/run/nginx', '/var/lib/nginx/tmp', '/var/log/nginx']
     security_opt: ['no-new-privileges:true']
     mem_limit: 192m
+    # No swap beyond the memory limit (memswap = mem): an over-limit service is killed, not paged.
+    memswap_limit: 192m
     pids_limit: 256
     healthcheck:
       # busybox wget on alpine; accept any HTTP/ response line as proof
@@ -125,6 +127,8 @@ services:
     read_only: true
     tmpfs: ['/tmp']
     mem_limit: 384m
+    # No swap beyond the memory limit (memswap = mem): an over-limit service is killed, not paged.
+    memswap_limit: 384m
     pids_limit: 256
     depends_on:
       - lab-api
@@ -189,6 +193,8 @@ services:
     read_only: true
     tmpfs: ['/tmp']
     mem_limit: 384m
+    # No swap beyond the memory limit (memswap = mem): an over-limit service is killed, not paged.
+    memswap_limit: 384m
     pids_limit: 256
     ports:
       # Host loopback 8094 (was 8093): ADR-114 allocated 8093 to lab-api, but the
@@ -274,4 +280,6 @@ services:
     user: '${ORRERY_RUNNER_UID:-0}:${ORRERY_RUNNER_GID:-0}'
     # Limits: 14-day prod peak 175 MiB across all runs.
     mem_limit: 768m
+    # No swap beyond the memory limit (memswap = mem): an over-limit service is killed, not paged.
+    memswap_limit: 768m
     pids_limit: 512

@@ -185,6 +185,10 @@
       {
         "id": "entry-closed-loop",
         "titleKey": "lab.f.entryloop.title"
+      },
+      {
+        "id": "entry-predictor",
+        "titleKey": "lab.f.entrypred.title"
       }
     ],
     "goals": [
@@ -365,6 +369,10 @@
       {
         "id": "entry-steering",
         "titleKey": "lab.f.esteer.title"
+      },
+      {
+        "id": "entry-predictor",
+        "titleKey": "lab.f.entrypred.title"
       }
     ],
     "goals": [

@@ -20,6 +20,22 @@ describe('normaliseLicenseShortName', () => {
     }
   });
 
+  // Rights pass 2026-12-26: two Buran photos are GFDL 1.2 only on Commons.
+  it('reads GFDL 1.2 as the allowlisted GFDL-1.2, and no other GFDL version', () => {
+    expect(normaliseLicenseShortName('GFDL 1.2')).toBe('GFDL-1.2');
+    expect(normaliseLicenseShortName('GFDL-1.2')).toBe('GFDL-1.2');
+    expect(isAllowedLicense('GFDL-1.2')).toBe(true);
+    expect(isAllowedLicense(normaliseLicenseShortName('GFDL 1.3'))).toBe(false);
+  });
+
+  // Rights pass P2, 2026-12-26: free licences Commons accepts, taken as Commons states them.
+  it('reads the Commons "Attribution" and Flickr "No restrictions" licences', () => {
+    expect(normaliseLicenseShortName('Attribution')).toBe('Attribution');
+    expect(normaliseLicenseShortName('No restrictions')).toBe('No-known-restrictions');
+    expect(isAllowedLicense('Attribution')).toBe(true);
+    expect(isAllowedLicense('No-known-restrictions')).toBe(true);
+  });
+
   it('an unknown port keeps its real version, never 4.0', () => {
     expect(normaliseLicenseShortName('CC BY 3.0 nl')).toBe('CC-BY-3.0');
     expect(normaliseLicenseShortName('CC BY-SA 2.5 es')).toBe('CC-BY-SA-2.5');

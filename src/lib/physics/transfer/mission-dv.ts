@@ -153,7 +153,8 @@ export const MOON_PDI_ALT_KM = 15;
  * (integrateDescent, the one /fly lands with) flying Apollo 11's descent profile from the low point
  * of the descent orbit, gravity losses included. A constant so /plan carries the number and not
  * the integrator; mission-dv.test recomputes it with the integrator and holds the two together
- * (operator F2, 2026-12-25).
+ * (operator F2, 2026-12-25). Apollo 11's flown descent was 6,930 ft/s = 2.112 km/s (Mission Report
+ * Table 7-V, REFERENCE_CASES.apollo11.poweredDescentDv): the integrator flies 1.0 % more.
  */
 export const MOON_POWERED_DESCENT_KMS = 2.1336;
 

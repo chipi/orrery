@@ -5,6 +5,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
+  APOLLO_CM_BALLISTIC_COEFF,
   flyEntry,
   entryCorridor,
   solveEntryBankForRange,
@@ -95,7 +96,7 @@ describe('compareEntryComputers (fixed bank against the Apollo CMC, ADR-104)', (
     entryVelocityMs: a11.entrySpeed.value * 1000,
     entryAngleDeg: -a11.entryAngle.value,
     liftToDrag: a11.entryLiftToDrag.value,
-    ballisticCoeff: 5486 / 17.7,
+    ballisticCoeff: APOLLO_CM_BALLISTIC_COEFF,
   };
   const target = a11.entryRangeToTarget.value * 1000;
   const fly = (angleDeg: number, liftToDragPct = 0) =>

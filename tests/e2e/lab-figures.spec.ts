@@ -534,7 +534,7 @@ test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
     await expect(fig.locator('.ff__readouts')).toContainText('1:23');
   });
 
-  test('the guidance figure: the handoff time, the dip below the horizon, and which steers when', async ({
+  test('the guidance figure: the handoff time, the loft peak, and which steers when', async ({
     page,
   }) => {
     await openLab(page, '/lab?goal=flying-computer');
@@ -542,7 +542,7 @@ test.describe('/lab step 6 ascent strip chart (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Open→closed handoff T\+2:22\. Deepest lofted pitch -12\.4°/,
+      /Open→closed handoff T\+2:22\. Loft peak altitude 248 km/,
     );
     await fig.locator('.as-scrub').fill('60');
     await expect(fig.locator('.ff__readouts')).toContainText('Pitch table (open loop)');
@@ -621,26 +621,28 @@ test.describe('/lab step 8 entry corridor (2026-12-08)', () => {
     const img = fig.locator('[role="img"]');
     await expect(img).toHaveAttribute(
       'aria-label',
-      // flown through US 1976 air by the kernel (audit C8): the analytic card said none
-      /Corridor width 0\.795°/,
+      // flown through US 1976 air by the kernel (audit C8): the analytic card said none; 0.795° before
+      // the Apollo CM's drag area from TN D-5399 (Cd·A 15.0 m², BC 366 kg/m2)
+      /Corridor width 0\.773°/,
     );
     await expect(img).toHaveAttribute(
       'aria-label',
-      /Skips out < 5\.38°\. Over the g limit > 6\.17°/,
+      /Skips out < 5\.44°\. Over the g limit > 6\.21°/,
     );
     await fig.locator('.ec-scrub').fill('3');
     await expect(fig.locator('.ff__readouts')).toContainText('3°');
   });
 
-  test('Jupiter: a corridor 6.43° wide', async ({ page }) => {
+  test('Jupiter: a corridor 6.21° wide', async ({ page }) => {
     await openLab(page, '/lab?goal=probe-jupiter');
     const fig = page.locator('figure.ff:has(.ec-canvas)').first();
     await fig.scrollIntoViewIfNeeded();
     // 8.12° with the old unsourced 122 km entry height; cbd071508ca moved Jupiter's interface to
-    // the Galileo probe's 450 km above 1 bar (R32), which narrows the corridor
+    // the Galileo probe's 450 km above 1 bar (R32), which narrows the corridor; 6.43° before the card's
+    // capsule took TN D-5399's drag area
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Corridor width 6\.43°/,
+      /Corridor width 6\.21°/,
     );
   });
 });
@@ -653,10 +655,10 @@ test.describe('/lab step 8 entry range (2026-12-08)', () => {
     const img = fig.locator('[role="img"]');
     await expect(img).toHaveAttribute(
       'aria-label',
-      // the Apollo CM's 310 kg/m2 (was 400; audit C8)
-      /Commanded bank 76\.8°\. Peak deceleration 5\.58 g/,
+      // the Apollo CM's 366 kg/m2 from TN D-5399 (was 310, and 400 before audit C8)
+      /Commanded bank 79\.7°\. Peak deceleration 6\.18 g/,
     );
-    await expect(img).toHaveAttribute('aria-label', /Reachable 2,416 km–4,293 km/);
+    await expect(img).toHaveAttribute('aria-label', /Reachable 2,462 km–4,343 km/);
     await fig.locator('.er-scrub').fill('4500');
     await expect(img).toHaveAttribute('aria-label', /Unreachable/);
   });
@@ -671,9 +673,9 @@ test.describe('/lab step 8 entry steering (2026-12-08)', () => {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig.locator('[role="img"]')).toHaveAttribute(
       'aria-label',
-      /Lifting corridor width 2\.7°\. Ballistic corridor width 0\.784°\. Peak deceleration 8\.7 g/,
+      /Lifting corridor width 2\.69°\. Ballistic corridor width 0\.768°\. Peak deceleration 8\.28 g/,
     );
-    await expect(fig.locator('.ff__readouts')).toContainText('507 s'); // 310 kg/m2 (was 515 s at 400)
+    await expect(fig.locator('.ff__readouts')).toContainText('512 s'); // 366 kg/m2 from TN D-5399 (507 s at 310, 515 s at 400)
     await fig.locator('.st-scrub').fill('80');
     await expect(fig.locator('.ff__readouts')).toContainText('80 s');
   });
@@ -816,9 +818,10 @@ test.describe('/lab step 8 fixed bank against closed loop (ADR-104)', () => {
     const fig = page.locator('figure.ff:has(.el-canvas)').first();
     await fig.scrollIntoViewIfNeeded();
     const img = fig.locator('[role="img"]');
-    // the default error, a quarter degree shallow: 3,391 km long against 1.58 km
-    await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss \+3,391 km/);
-    await expect(img).toHaveAttribute('aria-label', /Apollo computer: miss \+1\.58 km/);
+    // the default error, a quarter degree shallow: 4,841 km long against 1.4 km (3,391 and 1.58
+    // before TN D-5399's drag area)
+    await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss \+4,841 km/);
+    await expect(img).toHaveAttribute('aria-label', /Apollo computer: miss \+1\.4 km/);
     // half a degree shallow: the fixed bank skips out
     await fig.locator('.el-scrub').fill('-0.5');
     await expect(img).toHaveAttribute('aria-label', /Fixed bank: miss Skips out/);

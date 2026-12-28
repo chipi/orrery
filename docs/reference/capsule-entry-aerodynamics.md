@@ -14,19 +14,22 @@
 
 | Capsule | L/D | Base Ø (m) | BC (kg·m⁻²) | Flown peak-g (LEO) | Flown peak-g (lunar) | Sources |
 |---|---|---|---|---|---|---|
-| **Apollo CM** | 0.30 | 3.91 | **313.5** (sourced) | ~3.3 g (Apollo 7) | ~6.5–8 g (skip) | [NASA aero][apollo-aero], [FAA/NASA][faa], [ASME][asme] |
-| **Soyuz DM** | 0.30 | 2.17 | ~530 (derived) | 3–4 g | ~8 g | [prokosmos (RU)][soyuz-ru], [kaketoustroeno (RU)][soyuz-ru2] |
-| **Shenzhou RV** | ≥0.20 | 2.52 | ~440 (derived) | ≤4 g (bank-steered, ~20° trim) | (skip design) | [Tencent explainer (CN)][sz-cn], [jdse skip-entry (CN)][sz-skip] |
-| **Crew Dragon** | 0.18 | 3.66 | ~500 (derived) | ~4 g | — | [Georgia Tech][gatech] |
-| **Gemini RM** | 0.19 | 2.28 | ~330 (derived) | ~5–8 g | — | [DTIC AD0856691][dtic-gemini] |
+| **Apollo CM** | 0.30 | 3.91 | **366** (sourced: Cd·A 15.0 m²) | ~3.3 g (Apollo 7) | ~6.5–8 g (skip) | [NASA TN D-5399][tnd5399], [FAA/NASA][faa], [ASME][asme] |
+| **Soyuz DM** | 0.30 | 2.17 | ~620 (derived) | 3–4 g | ~8 g | [prokosmos (RU)][soyuz-ru], [kaketoustroeno (RU)][soyuz-ru2] |
+| **Shenzhou RV** | ≥0.20 | 2.52 | ~520 (derived) | ≤4 g (bank-steered, ~20° trim) | (skip design) | [Tencent explainer (CN)][sz-cn], [jdse skip-entry (CN)][sz-skip] |
+| **Crew Dragon** | 0.18 | 3.66 | ~590 (derived) | ~4 g | — | [Georgia Tech][gatech] |
+| **Gemini RM** | 0.19 | 2.28 | ~390 (derived) | ~5–8 g | — | [DTIC AD0856691][dtic-gemini] |
 | **Mercury** (orbital) | 0 (ballistic) | 1.89 | — | ~7.8 g | — | [FAA/NASA][faa] |
 | **Mercury** (suborbital) | 0 (ballistic) | 1.89 | — | ~11 g (Redstone hop) | — | [FAA/NASA][faa] |
 | **Vostok / Voskhod** | 0 (ballistic) | 2.30 | — | ~8 g | — | [FAA/NASA][faa] |
 | **MSL / Curiosity** (Mars) | 0.24 | 4.5 | ~140 (Cd·A 24) | — | ~12 g (Mars entry) | [MSL guidance][msl-ntrs] |
 
 Notes:
-- **Apollo CM BC 313.5 kg·m⁻²** is directly sourced (NASA aero data, ref area 12.0 m², 3.91 m base
-  → Cd·A 17.7, Cd ≈ 1.47). This calibrates the blunt-body Cd used to *derive* the others' Cd·A
+- **Apollo CM Cd·A 15.0 m², BC 366 kg·m⁻²** (5,486 kg at Apollo 11's entry) is sourced from NASA
+  TN D-5399 (Hillje 1969, Apollo 4 flight data): reference area 129.35 ft² (12.02 m²) and a
+  flight-derived hypersonic drag coefficient of about 1.25 (read from its Fig. 18(c); 1.13–1.17 at
+  Mach 6, Fig. 13). Before 0.9.16 the model used BC 313.5 (Cd·A 17.7, Cd ≈ 1.47) from a ResearchGate
+  figure, not a NASA report. Cd 1.25 calibrates the blunt-body Cd used to *derive* the others' Cd·A
   from their published base diameters — those BCs are marked "derived" (model estimates).
 - **L/D is directly sourced for most lifting capsules** (see per-capsule links). Apollo & Soyuz share
   the 0.3 "offset-CG / headlight" value; Dragon is lowest at 0.18 (12° trim); Gemini 0.19;
@@ -70,6 +73,7 @@ Notes:
 - [dtic-gemini]: DTIC AD0856691 — Hypersonic Aerodynamic Characteristics of the Gemini Re-Entry Module — https://apps.dtic.mil/sti/tr/pdf/AD0856691.pdf
 
 [apollo-aero]: https://www.researchgate.net/figure/Aerodynamic-coefficients-for-Apollo-command-capsule-a-Drag-coefficient-b-Lift_fig16_268557220
+[tnd5399]: https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf
 [faa]: https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/avs/III.4.1.7_Returning_from_Space.pdf
 [asme]: https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/162-apollo-space-command-module.pdf
 [soyuz-ru]: https://prokosmos.ru/2025/11/28/kosmicheskij-korabl-soyuz

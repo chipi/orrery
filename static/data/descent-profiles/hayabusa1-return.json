@@ -16,6 +16,8 @@
   },
   "entryMassKg": 18,
   "entryCdA": 0.144,
+  "entryInclinationDeg": 34.61,
+  "entrySpeedFrame": "inertial",
   "params": {
     "chuteDeployAltM": 10000,
     "terminalHandoffAltM": 9900,
@@ -32,7 +34,7 @@
   ],
   "provenance": [
     {
-      "l": "Cassell et al., Hayabusa Re-entry: Trajectory Analysis and Observation Mission Design (NASA): Table 2 \"Altitude 201.9223 km ... Velocity (inertial) 12.0350 km/s; Flight Path Angle (inertial) -12.3545 deg\" at 13:51:11 UTC; \"the SRC is a blunted, 45 deg sphere cone\"",
+      "l": "Cassell et al., Hayabusa Re-entry: Trajectory Analysis and Observation Mission Design (NASA): Table 2 \"Altitude 201.9223 km ... Velocity (inertial) 12.0350 km/s; Flight Path Angle (inertial) -12.3545 deg\" at 13:51:11 UTC; \"the SRC is a blunted, 45 deg sphere cone\". Entry inclination 34.61° (Earth's rotation, 0.9.16): Cassell et al. (NASA Ames), Hayabusa Re-entry: Trajectory Analysis and Observation Mission Design, Table 2: inertial heading 112.07° at 27.36° S",
       "u": "https://ntrs.nasa.gov/api/citations/20110015027/downloads/20110015027.pdf"
     },
     {

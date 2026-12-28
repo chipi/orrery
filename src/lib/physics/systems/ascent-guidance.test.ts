@@ -28,6 +28,8 @@ function input(p: LaunchProfile, over: Partial<AscentGuidanceInput> = {}): Ascen
     massKg: 20_000,
     energy: -2.4e7,
     apoapsisAltM: 150_000,
+    perigeeAltM: -2_000_000,
+    orbitGatePerigeeM: 140_000,
     stageIndex: p.stages.length - 1,
     isFinalStage: true,
     coreThrustLitN: 100_000,

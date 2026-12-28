@@ -36,6 +36,7 @@ import {
   SURFACE_DENSITY_KGM3,
 } from './descent-physics-constants';
 import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
+import { EARTH_SIDEREAL_DAY_S } from '../util/constants';
 // Powered-descent throttle law now lives in the kernel SYSTEMS layer (ADR-087).
 import { poweredDescentThrottle } from '../systems/powered-descent';
 // Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
@@ -283,9 +284,37 @@ export interface DescentProfile {
    * lift-up.
    */
   targetDownrangeKm?: number;
+  /** The capsule's maximum entry load (g), from its program (Shenzhou: 4 g, CAST). With a range
+   *  target the solved bank is lifted until the peak stays under it (the target then given up);
+   *  without one the bank is solved so the peak meets it (0.9.16). */
+  entryLoadLimitG?: number;
+  /** A rolling entry (Gemini IV's open-loop roll after its computer failed): the capsule spins
+   *  through its bank, so its lift averages to nothing vertical: flown at cos(bank) = 0, no range
+   *  control (0.9.16). */
+  entryRolling?: boolean;
+  /** Earth only: the inclination (deg) to the equator of the orbit or return trajectory the vehicle
+   *  enters from. With it the entry flies Earth's rotation (0.9.16): drag, heating and dynamic
+   *  pressure on the air-relative speed, and the Coriolis term 2ω·cos i in the flight-path angle.
+   *  The air's speed along a ground track is ω·r·cos i at any latitude. Absent: no rotation. */
+  entryInclinationDeg?: number;
+  /** Frame of `entryState.velocityMs` and its angle when `entryInclinationDeg` is set: 'inertial'
+   *  (Apollo's tabulated entry speeds; the default) is converted to air-relative at the interface,
+   *  'relative' (Earth-fixed, as Gemini's reports tabulate) is flown as given. */
+  entrySpeedFrame?: 'inertial' | 'relative';
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104): the computer steers to
    *  `targetDownrangeKm` every 2 s from what it senses, instead of flying one pre-solved bank. */
-  entryGuidance?: 'apollo-cmc';
+  /** The bank a predictor-corrector commanded (RFC-047), baked at build time by
+   *  `scripts/descent/bake-entry-schedules.ts`: cos(bank) held from each `tS` (s after entry) to the
+   *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
+   *  acceleration; no guidance runs in the browser. */
+  entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
+  /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
+   *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
+  entryInitialRollDeg?: number;
+  /** The CMC never skips (Artemis II's direct entry): HUNTEST hands to the final phase where it
+   *  would start up control. */
+  entryDirect?: boolean;
   /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
    *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
   entryComputerNames?: 'orion' | 'change';
@@ -361,7 +390,12 @@ export interface DescentState {
 }
 
 /** The landing throttle (`powered-descent`), or the entry computer's hold or bank. */
-export type DescentGuidanceMode = EntryGuidanceMode | CmcGuidanceMode | 'throttle';
+/** Flying a predictor-corrector's baked bank schedule (RFC-047): `predict` before the first
+ *  skip-out (or for an entry that never skips), `predict-coast` above the air between the entries,
+ *  `predict-final` after the second entry. */
+export type PredictorGuidanceMode = 'predict' | 'predict-coast' | 'predict-final';
+export type DescentGuidanceMode =
+  EntryGuidanceMode | CmcGuidanceMode | 'throttle' | PredictorGuidanceMode;
 
 /** The Apollo CMC's programs past the initial roll (which reads as the lift-up hold). */
 export type CmcGuidanceMode = 'constant-drag' | 'upcontrol' | 'kepler' | 'final';
@@ -414,12 +448,19 @@ export interface DescentSummary {
   touchdownSuccess: boolean;
   /** Ground distance flown from the entry interface to touchdown (km). */
   landingDownrangeKm: number;
+  /** A PredGuid look-ahead ended where the CMC's final phase takes over (`stopAtFinalPhase`). */
+  stoppedAtFinalPhase?: boolean;
   /** The guided burns' Δv (m·s⁻¹): the thrust's acceleration integrated over the burn (the Lab's
    *  powered-descent card reads it). */
   retroDvMs: number;
   /** For a guided entry (targetDownrangeKm set): the bank the computer solved, and whether the
    *  target sat inside the reachable footprint. Undefined for an unguided (full-lift-up) descent. */
-  guidance?: { entryBankCos: number; targetReachable: boolean };
+  guidance?: {
+    entryBankCos: number;
+    targetReachable: boolean;
+    /** The bank was set by the capsule's load limit (`entryLoadLimitG`), not by a range target. */
+    loadLimited?: boolean;
+  };
 }
 
 // ─── Per-body atmosphere + gravity ──────────────────────────────────
@@ -498,6 +539,25 @@ export interface DescentOptions {
   /** End the run with the entry: when the first phase ends (chute deploy) or at the first skip-out.
    *  For the Lab's entry sweeps, which read only the entry. */
   stopAtEntryEnd?: boolean;
+  /** End the run when the first phase ends (chute deploy), not at a skip-out: a predictor's
+   *  look-ahead (RFC-047). */
+  stopAtChute?: boolean;
+  /** Fly this commanded cos(bank) against time (s after entry), held from each point to the next,
+   *  in place of the profile's own schedule: the predictor's look-aheads (RFC-047). */
+  bankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  /** Build time only (the PredGuid bake, RFC-047 / ADR-113): the bank magnitude (deg) the numeric
+   *  predictor commands in the CMC's up-control and ballistic phases, given the time and the
+   *  commands so far; null keeps the CMC's own. */
+  cmcPredictor?: (
+    tS: number,
+    log: { tS: number; rollDeg: number; mode: string }[],
+  ) => number | null;
+  /** Build time only (PredGuid's look-ahead): end the run where the CMC's final phase would take
+   *  over, after `afterS`: the aerodynamic acceleration has fallen below `exitFps2` (the skip) and
+   *  risen back above `enterFps2` (Q7F / Q7FKDMIN). `stoppedAtFinalPhase` reports it. */
+  stopAtFinalPhase?: { afterS: number; exitFps2: number; enterFps2: number };
+  /** Build time only: every CMC roll command is pushed here (signed, with its phase). */
+  cmcCommandLog?: { tS: number; rollDeg: number; mode: string }[];
 }
 
 /** Default flight-path angle (deg below horizontal) for a phase. */
@@ -574,10 +634,17 @@ export function integrateDescent(
 ): DescentSummary {
   // Guided range-control entry (#29 · ADR-088): when a profile carries a target downrange, the
   // entry computer solves the constant bank angle that lands there before flying the trajectory.
-  if (profile.targetDownrangeKm != null && opts.entryBankCos === undefined) {
+  const bankSchedule = opts.bankSchedule ?? profile.entryBankSchedule;
+  if (
+    (profile.targetDownrangeKm != null || profile.entryLoadLimitG != null) &&
+    !profile.entryRolling &&
+    !bankSchedule &&
+    opts.entryBankCos === undefined
+  ) {
     return integrateGuidedDescent(profile, opts);
   }
-  const entryBankCos = opts.entryBankCos ?? 1; // full lift-up unless the range solve set a bank
+  // full lift-up unless a solve set a bank; a rolling entry's lift averages to nothing vertical
+  const entryBankCos = opts.entryBankCos ?? (profile.entryRolling ? 0 : 1);
   const holdLiftUp = opts.holdLiftUpThroughPulse === true;
   const dt = opts.dtS ?? 0.02;
   const sampleDt = opts.sampleDtS ?? 0.5;
@@ -601,6 +668,32 @@ export function integrateDescent(
   // integrated while in a GAMMA_DYNAMICAL phase, else pinned to gammaDegFor each
   // step. `liftBonus` = L/D applied as a fraction of drag in the γ EOM.
   let gammaRad = gammaDegFor(profile.phases[0], profile) * DEG2RAD;
+  // Earth's rotation (0.9.16): the air moves at ω·r·cos i along the ground track, so the vehicle
+  // flies its air-relative speed (drag, heating, q) with the Coriolis term 2ω·cos i lifting it on a
+  // prograde track, and the centrifugal ω²·r·cos²φ outward (0.03 m/s², but near orbital speed
+  // ~3 % of what gravity nets over v²/r; φ taken as the landing latitude). An inertial entry state
+  // is converted to air-relative here.
+  const rotOmegaCosI =
+    body === 'earth' && profile.entryInclinationDeg != null
+      ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg * DEG2RAD)) / EARTH_SIDEREAL_DAY_S
+      : 0;
+  const airAlong = (alt: number) => rotOmegaCosI * (R_BODY_M[body] + alt);
+  const omegaSq =
+    body === 'earth' && profile.entryInclinationDeg != null
+      ? ((2 * Math.PI) / EARTH_SIDEREAL_DAY_S) ** 2
+      : 0;
+  const cos2Lat = Math.cos(profile.landingSite.lat * DEG2RAD) ** 2;
+  /** The centrifugal acceleration outward (m/s²) at height `alt`. */
+  const centrifugalUp = (alt: number) => omegaSq * (R_BODY_M[body] + alt) * cos2Lat;
+  if (rotOmegaCosI !== 0 && profile.entrySpeedFrame !== 'relative') {
+    const vh = v * Math.cos(gammaRad) - airAlong(h);
+    const vd = v * Math.sin(gammaRad);
+    v = Math.hypot(vh, vd);
+    gammaRad = Math.atan2(vd, vh);
+  }
+  /** Inertial speed from the air-relative speed `vr` at angle `gam` and height `alt`. */
+  const inertialSpeed = (vr: number, gam: number, alt: number) =>
+    Math.hypot(vr * Math.cos(gam) + airAlong(alt), vr * Math.sin(gam));
   const liftBonus = profile.liftToDragRatio ?? 0;
   const hasLift = liftBonus > 0;
   // may the capsule climb (γ < 0) and skip: a lifting one always; a lift-free one only on request
@@ -652,7 +745,7 @@ export function integrateDescent(
   // a lateral offset (small-angle, flat: the target is taken to lie in the entry plane).
   const cmc =
     opts.closedLoopEntry === true && profile.targetDownrangeKm != null && liftBonus > 0
-      ? createApolloEntryComputer(liftBonus)
+      ? createApolloEntryComputer(liftBonus, { direct: profile.entryDirect === true })
       : null;
   let nextCmcT = 0;
   let cmcRollDeg = 0;
@@ -660,6 +753,12 @@ export function integrateDescent(
   let rollDeg = 0;
   let rollRateDps = 0;
   let cmcMode: DescentGuidanceMode = 'lift-up';
+  let cmcFinal = false; // EGSW: the CMC has entered its final phase (P67)
+  let schedIdx = 0; // the bank schedule's current command (RFC-047)
+  let skippedOnce = false; // a skip-out has happened (the predictor's phase names)
+  let belowFinalExit = false; // PredGuid look-ahead: the drag has fallen below the skip level
+  let stoppedAtFinalPhase = false;
+  let cmcRelVel = false; // RELVELSW: the CMC has switched to Earth-relative velocity
   let headingRad = 0;
   let lateralM = 0;
   let latAccel = 0;
@@ -693,7 +792,7 @@ export function integrateDescent(
       flightPathAngleDeg: gammaRad / DEG2RAD,
       downrangeKm: downrange / 1000,
       guidanceMode: curMode,
-      ...(cmc ? { entryRollDeg: cmcRollDeg } : {}),
+      ...(cmc || bankSchedule ? { entryRollDeg: cmcRollDeg } : {}),
     };
   };
 
@@ -799,7 +898,7 @@ export function integrateDescent(
       }
     } else {
       // Aerodynamic / ballistic: gravity component adds speed, drag sheds it.
-      const dvdt = g * sinG - drag / Math.max(1, mass);
+      const dvdt = (g - centrifugalUp(h)) * sinG - drag / Math.max(1, mass);
       let vNext = v + dvdt * dt;
       if (vNext < 0) vNext = 0;
       // A body decelerating under drag asymptotes to its terminal velocity and
@@ -843,23 +942,63 @@ export function integrateDescent(
         let bankCos = held ? 1 : entryBankCos;
         if (guidedEntry && isLiftingBody && !cmc) curMode = held ? 'lift-up' : 'range';
         latAccel = 0;
-        if (cmc && isLiftingBody) {
-          if (t >= nextCmcT) {
+        if ((cmc || bankSchedule) && isLiftingBody) {
+          if (bankSchedule) {
+            // the predictor's command at this time (RFC-047), the roll chasing it below
+            while (schedIdx + 1 < bankSchedule.length && bankSchedule[schedIdx + 1].tS <= t)
+              schedIdx++;
+            const cmdNow = bankSchedule[schedIdx];
+            cmcRollDeg =
+              cmdNow.rollDeg ?? Math.acos(Math.max(-1, Math.min(1, cmdNow.cos))) / DEG2RAD;
+            cmcMode = cmdNow.mode
+              ? (cmdNow.mode as DescentGuidanceMode)
+              : lofted
+                ? 'predict-coast'
+                : skippedOnce
+                  ? 'predict-final'
+                  : 'predict';
+          } else if (cmc && t >= nextCmcT) {
             nextCmcT += CMC_ENTRY.cycleS;
             const ftS = 1 / 0.3048;
             const xToGoM = (profile.targetDownrangeKm ?? 0) * 1000 - downrange;
             // The target's offset right of the trajectory plane (m), then as the CMC's LATANG.
             const rightM = -lateralM * Math.cos(headingRad) - xToGoM * Math.sin(headingRad);
+            // With Earth's rotation the CMC works as Comanche 055 did (REENTRY_CONTROL, GETETA /
+            // SUBETA / UPDATERT): inertial speed until it falls below VS/2 ("SWITCH FROM INERTIAL TO
+            // RELATIVE VEL", RELVELSW, latched), and the target carried along by Earth's rate over a
+            // time to go of the range over that speed (THETAH·KT1/V), or in the final phase
+            // 1,000 s per radian of range (THETAH·KTETA, "1000X2PI").
+            const vInertial = inertialSpeed(v, gammaRad, h);
+            if (vInertial * ftS < CMC_ENTRY.vsatFps / 2) cmcRelVel = true;
+            const vCmc = cmcRelVel ? v : vInertial;
+            const tToGoS = cmcFinal
+              ? (1000 * Math.max(0, xToGoM)) / bodyRadiusM
+              : Math.max(0, xToGoM) / Math.max(vCmc, 1);
+            const xToGoInertialM = xToGoM + airAlong(0) * tToGoS;
             const cmd = cmc.step({
-              vFps: v * ftS,
+              vFps: vCmc * ftS,
               rdotFps: -v * sinG * ftS,
               // The PIPAs sense the whole aerodynamic acceleration, lift with drag.
               dFps2: (effDrag / Math.max(1, mass)) * Math.hypot(1, liftBonus) * ftS,
-              rangeToGoNmi: (xToGoM / bodyRadiusM) * CMC_UNITS.NMI_PER_RAD,
+              rangeToGoNmi: (xToGoInertialM / bodyRadiusM) * CMC_UNITS.NMI_PER_RAD,
               latAngRad: -rightM / bodyRadiusM,
             });
             cmcRollDeg = cmd.rollDeg;
+            // Orion's PredGuid: its initial roll is limited to 15° (AAS 24-174), not lift-up
+            if (
+              (cmd.phase === 'initial-roll' || cmd.phase === 'pre-entry') &&
+              profile.entryInitialRollDeg != null &&
+              Math.abs(cmcRollDeg) < 90
+            )
+              cmcRollDeg = profile.entryInitialRollDeg;
+            // and its numeric predictor flies up control and the ballistic coast
+            if ((cmd.phase === 'upcontrol' || cmd.phase === 'kepler') && opts.cmcPredictor) {
+              const mag = opts.cmcPredictor(t, opts.cmcCommandLog ?? []);
+              if (mag != null) cmcRollDeg = (cmcRollDeg < 0 ? -1 : 1) * mag;
+            }
             cmcMode = CMC_MODE[cmd.phase];
+            opts.cmcCommandLog?.push({ tS: t, rollDeg: cmcRollDeg, mode: cmcMode });
+            if (cmd.phase === 'final' || cmd.phase === 'steering-off') cmcFinal = true;
           }
           curMode = cmcMode;
           const errDeg = ((((cmcRollDeg - rollDeg) % 360) + 540) % 360) - 180;
@@ -875,8 +1014,11 @@ export function integrateDescent(
         }
         const lift = isLiftingBody ? liftBonus * drag * bankCos : 0; // L = (L/D)·D, bank-scaled
         const dGammaDt =
-          (g * cosG - lift / Math.max(1, mass) - (v * v * cosG) / (bodyRadiusM + h)) /
-          Math.max(v, 1);
+          ((g - centrifugalUp(h)) * cosG -
+            lift / Math.max(1, mass) -
+            (v * v * cosG) / (bodyRadiusM + h)) /
+            Math.max(v, 1) -
+          2 * rotOmegaCosI;
         gammaRad += dGammaDt * dt;
         // A LIFTING entry may loft (γ<0 = climbing back up) — that IS the super-circular skip
         // (ADR-089), so don't floor it. A non-lifting capsule can't fly upward: floor γ at ~0.1°.
@@ -886,6 +1028,16 @@ export function integrateDescent(
     }
 
     if (curDecelG > peakDecel.g) peakDecel = { t, g: curDecelG, altKm: h / 1000 };
+    if (opts.stopAtFinalPhase && t > opts.stopAtFinalPhase.afterS) {
+      const aeroFps2 = ((curDragN / Math.max(1, mass)) * Math.hypot(1, liftBonus)) / 0.3048;
+      if (aeroFps2 < opts.stopAtFinalPhase.exitFps2) belowFinalExit = true;
+      else if (belowFinalExit && aeroFps2 > opts.stopAtFinalPhase.enterFps2) {
+        stoppedEarly = true;
+        stoppedAtFinalPhase = true;
+        states.push(makeState());
+        break;
+      }
+    }
     const flux = Math.sqrt(rho) * v * v * v;
     if (flux > peakHeat.flux) peakHeat = { t, altKm: h / 1000, flux };
 
@@ -912,16 +1064,24 @@ export function integrateDescent(
       if (skipArmed && aboveSkip) {
         if (!lofted) {
           lofted = true;
+          skippedOnce = true;
           pushEvent('skip_out');
           if (opts.stopAtEntryEnd) {
             stoppedEarly = true;
             break;
           }
-          coastEnergy = (v * v) / 2 - muBody / (bodyRadiusM + h); // enter the vacuum coast
+          // enter the vacuum coast; the energy is the inertial one
+          const vi = inertialSpeed(v, gammaRad, h);
+          coastEnergy = (vi * vi) / 2 - muBody / (bodyRadiusM + h);
         } else if (coastEnergy !== null) {
-          // Conserve energy: v = √(2·(E + μ/r)). Gravity is conservative, so the coast keeps E.
-          const vSq = 2 * (coastEnergy + muBody / (bodyRadiusM + h));
-          if (vSq > 0) v = Math.sqrt(vSq);
+          // Conserve energy: v = √(2·(E + μ/r)). Gravity is conservative, so the coast keeps E;
+          // with Earth's rotation, back to the air-relative speed along the same path angle.
+          const viSq = 2 * (coastEnergy + muBody / (bodyRadiusM + h));
+          if (viSq > 0) {
+            const w = airAlong(h) * Math.cos(gammaRad);
+            const a = airAlong(h);
+            v = -w + Math.sqrt(Math.max(0, w * w - a * a + viSq));
+          }
         }
       } else if (lofted && !aboveSkip) {
         // Fell back into the atmosphere — the second entry pulse begins; drag resumes.
@@ -959,7 +1119,7 @@ export function integrateDescent(
       phase.endTrigger.type !== 'ground' &&
       triggerMet(phase.endTrigger, h, v, t - phaseStartT, bodyAmbientPressurePa(h, body))
     ) {
-      if (opts.stopAtEntryEnd && phaseIndex === 0) {
+      if ((opts.stopAtEntryEnd || opts.stopAtChute) && phaseIndex === 0) {
         stoppedEarly = true;
         break;
       }
@@ -1011,6 +1171,7 @@ export function integrateDescent(
     touchdownVelocityMs,
     touchdownSuccess: touchdownVelocityMs <= survivable,
     landingDownrangeKm: downrange / 1000,
+    ...(stoppedAtFinalPhase ? { stoppedAtFinalPhase: true } : {}),
     retroDvMs,
   };
 }
@@ -1038,11 +1199,44 @@ function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): 
   const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
-  const s = solveRangeControlBank(profile.targetDownrangeKm ?? 0, run);
-  return {
-    ...s.result,
-    guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
-  };
+  const limitG = profile.entryLoadLimitG;
+  if (profile.targetDownrangeKm != null) {
+    const s = solveRangeControlBank(profile.targetDownrangeKm, run);
+    if (limitG == null || s.result.peakDecel.g <= limitG) {
+      return {
+        ...s.result,
+        guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
+      };
+    }
+    return loadLimitedEntry(run, limitG, s.entryBankCos);
+  }
+  return loadLimitedEntry(run, limitG ?? Infinity, -1);
+}
+
+/** The bank that keeps an entry's peak at its load limit: the peak falls as the lift turns up, so
+ *  a bisection on cos(bank) between `fromCos` and full lift-up; full lift-up if even that is over. */
+function loadLimitedEntry(
+  run: (u: number) => DescentSummary,
+  limitG: number,
+  fromCos: number,
+): DescentSummary {
+  const top = run(1);
+  if (top.peakDecel.g >= limitG) {
+    return { ...top, guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
+  }
+  let lo = fromCos;
+  let hi = 1;
+  let res = top;
+  for (let i = 0; i < RANGE_CONTROL.bisectionIters; i += 1) {
+    const mid = (lo + hi) / 2;
+    const r = run(mid);
+    if (r.peakDecel.g > limitG) lo = mid;
+    else {
+      hi = mid;
+      res = r;
+    }
+  }
+  return { ...res, guidance: { entryBankCos: hi, targetReachable: false, loadLimited: true } };
 }
 
 /** The last hop of a bounce series (m): below this the ball reads as rolling. */

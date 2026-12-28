@@ -50,8 +50,18 @@ interface MoonPanoramaConfig {
   sourceUrl: string;
   sourceLabel: string;
   attribution: string;
+  /** Publisher, when the licence alone does not say (see buildPanoramaProvenanceEntry). */
+  agency?: string;
   license:
-    'PD-NASA' | 'CNSA-EDU' | 'CC-BY-4.0' | 'ISRO-EDU' | 'JAXA-OPEN' | 'PD-Russia' | 'SpaceIL-EDU';
+    | 'PD-NASA'
+    | 'CNSA-EDU'
+    | 'fair-use-agency'
+    | 'CC-BY-4.0'
+    | 'ISRO-EDU'
+    | 'GODL-India'
+    | 'JAXA-OPEN'
+    | 'PD-Russia'
+    | 'SpaceIL-EDU';
   srcAzimuthDeg: number;
   srcElevationTopDeg: number;
   srcElevationBottomDeg: number;
@@ -249,24 +259,8 @@ const PANORAMAS: MoonPanoramaConfig[] = [
   // best-available editorial substitute + honest caption — same
   // pattern as /mars's mars3 / beagle2 / schiaparelli.
 
-  {
-    siteId: 'change3',
-    // The release carries its title and mosaic credit in a strip under the image (#641).
-    maskRects: [[0, 0.915, 1, 1]],
-    sourceUrl: 'https://cdn.mos.cms.futurecdn.net/2UmRx9rkjZfauYdoQi8aAT.jpg',
-    sourceLabel: "Chang'e 3 1st Color Panorama (CNSA, Dec 2013)",
-    attribution: "CNSA / Chinanews / Ken Kremer / Marco Di Lorenzo · Chang'e 3 lander PCAM",
-    license: 'CNSA-EDU',
-    // 5084×744 ≈ 6.83:1 wide colour panorama. Treat as full 360° wrap
-    // — Yutu rover tracks visible across the frame.
-    srcAzimuthDeg: 360,
-    srcElevationTopDeg: 26,
-    srcElevationBottomDeg: 27,
-    caption:
-      "Chang'e 3 first colour panorama, Mare Imbrium / Bay of Rainbows. Yutu rover tracks " +
-      'cross the foreground; lander solar panels visible at edges. Captured Dec 15 2013, ' +
-      'PCAM stereo pair stitched by Marco Di Lorenzo. CNSA / Chang’e 3 mission team.',
-  },
+  // change3: the only colour panorama is a mosaic stitched by two private people with no
+  // licence; dropped (rights pass, 2026-12-26). The site keeps its orbital tiers.
   {
     siteId: 'change5',
     // CNSA + CLEP logos top right and a Weibo watermark at the bottom (#641).
@@ -278,7 +272,7 @@ const PANORAMAS: MoonPanoramaConfig[] = [
       'https://planetary.s3.amazonaws.com/web/assets/pictures/lunar-surface-pano-from-change-5.jpg',
     sourceLabel: "Chang'e 5 lunar surface panorama (CNSA, Dec 2020)",
     attribution: "CNSA / CLEP · Chang'e 5 lander panoramic camera",
-    license: 'CNSA-EDU',
+    license: 'fair-use-agency',
     // 15000×7947 ≈ 1.89:1. Forward-facing fan view (~200° azimuth)
     // showing lander deck, Mons Rümker terrain, and the gold-foil
     // thermal blanket. vFOV math: 200/1.89 ≈ 106° → 53+53.
@@ -298,7 +292,7 @@ const PANORAMAS: MoonPanoramaConfig[] = [
       'https://news.cgtn.com/news/2024-06-04/China-s-Chang-e-6-sends-back-images-from-the-far-side-of-the-moon-1u9v8l9xdUk/img/52549cd8b951460bb6fe186a2495c8fb/52549cd8b951460bb6fe186a2495c8fb.jpeg',
     sourceLabel: "Chang'e 6 first surface panorama (CNSA, June 2024)",
     attribution: "CNSA / CLEP · Chang'e 6 lander panoramic camera · via CGTN",
-    license: 'CNSA-EDU',
+    license: 'fair-use-agency',
     // 1600×841 ≈ 1.9:1 fan-shaped forward view, first far-side
     // sample-return surface frame ever. Transmitted via Queqiao-2 relay.
     srcAzimuthDeg: 180,
@@ -315,7 +309,7 @@ const PANORAMAS: MoonPanoramaConfig[] = [
       'https://upload.wikimedia.org/wikipedia/commons/a/aa/Chandrayaan-3_%E2%80%93_Image_of_Vikram_lander_on_lunar_surface_taken_by_Pragyan_rover_navcam_at_1104_IST%2C_30_August_2023_from_15_meters_away_%28with_text%29.webp',
     sourceLabel: 'Chandrayaan-3 Vikram lander by Pragyan rover navcam (ISRO, Aug 2023)',
     attribution: 'ISRO · Pragyan rover NavCam (LEOS/ISRO) · SAC/ISRO processing',
-    license: 'ISRO-EDU',
+    license: 'GODL-India',
     // 1125×1125 ≈ 1:1. Single Navcam frame of Vikram lander on lunar
     // surface from 15 m away. Not a full panorama — Pragyan navcam was
     // a stereo pair, not a 360° system. Treat as narrow forward view.
@@ -332,7 +326,8 @@ const PANORAMAS: MoonPanoramaConfig[] = [
     siteId: 'slim',
     sourceUrl: 'https://global.jaxa.jp/press/2024/01/images/20240125-4_e_01.jpg',
     sourceLabel: 'SLIM imaged by Sora-Q LEV-2 (JAXA, Jan 2024)',
-    attribution: 'JAXA / TOMY / Sony Group / Doshisha University · Sora-Q (LEV-2) MBC',
+    attribution:
+      'Courtesy of JAXA/TOMY/Sony Group Corporation/Doshisha University · Sora-Q (LEV-2)',
     license: 'JAXA-OPEN',
     // 640×480 ≈ 1.33:1. Single frame from Sora-Q hopper showing SLIM
     // lander on its nose at Shioli crater. Sora-Q is an 8 cm hopper,
@@ -352,7 +347,9 @@ const PANORAMAS: MoonPanoramaConfig[] = [
     sourceUrl: 'https://upload.wikimedia.org/wikipedia/en/8/86/Lk101.jpg',
     sourceLabel: 'Lunokhod 1 surface panorama (USSR, 1970)',
     attribution: 'Soviet Academy of Sciences · Lunokhod 1 vidicon TV camera',
-    license: 'PD-Russia',
+    // English Wikipedia holds this file as non-free (fair use); rights pass 2026-12-26.
+    license: 'fair-use-agency',
+    agency: 'Roscosmos',
     // 651×153 ≈ 4.25:1 wide horizon view — rover deck + tracks across
     // Mare Imbrium. Real surface panorama from Lunokhod 1's vidicon
     // panoramic scanner. Soviet pre-1973 work, PD-Russia.
@@ -482,6 +479,7 @@ export async function fetchMoonPanoramas(args: Args): Promise<void> {
         sourceUrl: r.cfg.sourceUrl,
         attribution: r.cfg.attribution,
         license: r.cfg.license,
+        agency: r.cfg.agency,
         caption: r.cfg.caption,
         outWidth: r.cfg.outWidth,
         outHeight: r.cfg.outHeight,

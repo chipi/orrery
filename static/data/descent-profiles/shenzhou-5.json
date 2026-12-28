@@ -12,11 +12,12 @@
     "flightPathAngleDeg": 1.594
   },
   "entryMassKg": 3240,
-  "entryCdA": 7.33,
+  "entryCdA": 6.23,
   "liftToDragRatio": 0.2,
-  "targetDownrangeKm": 3000,
+  "entryInclinationDeg": 42.4,
+  "entrySpeedFrame": "inertial",
+  "entryLoadLimitG": 4,
   "estimatedFields": [
-    "targetDownrangeKm",
     "flightPathAngleDeg",
     "entryMassKg",
     "entryCdA",
@@ -54,6 +55,14 @@
     {
       "l": "Entry state, mass, L/D 0.2 and parachute areas as the Shenzhou 1 profile (same descent module class); Shenzhou 5's own entry mass, entry angle and range were not found (the mission record notes that no CMSE page gives a mass)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    },
+    {
+      "l": "Entry inclination 42.4° (Earth's rotation, 0.9.16): Wikipedia infobox: 42.4° (second-hand)",
+      "u": "https://en.wikipedia.org/wiki/Shenzhou_5"
+    },
+    {
+      "l": "Maximum entry load 4 g: 神舟飞船返回舱采用半弹道直接再入方式……最大再入过载 4g (Ye Peijian et al., CAST, Scientia Sinica Technologica 45(3):229-238, 2015, p. 232); flown here as the entry's load limit in place of a range target (0.9.16)",
+      "u": "https://files.sciengine.com/pdfs/1674-7259/PEuFGC9Npur3LN6Ms.pdf"
     }
   ]
 }

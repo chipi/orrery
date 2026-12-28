@@ -141,10 +141,24 @@ export interface AscentGuidanceState {
   coasting: boolean;
   /** Latched once the heuristic altitude-hold saturates (a too-weak final stage). */
   pegLatched: boolean;
+  /** Perigee at PEG's last solve, to time the orbit gate. */
+  pegGatePrev: { t: number; perigeeAltM: number } | null;
+  /** Latched once the orbit gate is inside PEG's freeze band: hold the coefficients to cutoff. */
+  pegGateFrozen: boolean;
+  /** A lofted stage's circularising altitude, fixed when PEG takes over (m). */
+  pegCircAltM: number | null;
 }
 
 export function newAscentGuidanceState(): AscentGuidanceState {
-  return { peg: null, pegSolveT: -Infinity, coasting: false, pegLatched: false };
+  return {
+    peg: null,
+    pegSolveT: -Infinity,
+    coasting: false,
+    pegLatched: false,
+    pegGatePrev: null,
+    pegGateFrozen: false,
+    pegCircAltM: null,
+  };
 }
 
 /** What the integrator knows at this step, as the guidance computer reads it. */
@@ -164,6 +178,11 @@ export interface AscentGuidanceInput {
   /** Specific orbital energy (J·kg⁻¹) and the osculating apoapsis altitude (m). */
   energy: number;
   apoapsisAltM: number;
+  /** The osculating perigee altitude (m); -Infinity on an unbound arc. */
+  perigeeAltM: number;
+  /** The perigee at which the integrator's orbit gate cuts the final stage (m), or null when the
+   *  burn ends otherwise (an apogee raise, a direct insertion). */
+  orbitGatePerigeeM: number | null;
   stageIndex: number;
   isFinalStage: boolean;
   /** Core and strap-on thrust if lit (N). */
@@ -310,8 +329,12 @@ export function steerAscent(
     const mdot = coreThrustLit / ve;
     const maxBurnS = mdot > 0 ? remainingProp / mdot : 0;
     // A lofted stage circularises at the altitude it lofted to (its apoapsis),
-    // not the nominal low target it has already climbed past.
-    const circAltM = profile.loftBoost ? Math.max(targetAltM, apoapsisAltM - 10_000) : targetAltM;
+    // not the nominal low target it has already climbed past. Fixed when PEG takes over: read
+    // every step it chased its own climb (PEG pitches up, the apoapsis rises, the target rises),
+    // and a strong stage aimed above its loft ran away to 500-770 km and never made orbit.
+    if (profile.loftBoost && gs.pegCircAltM == null)
+      gs.pegCircAltM = Math.max(targetAltM, apoapsisAltM - 10_000);
+    const circAltM = profile.loftBoost ? (gs.pegCircAltM ?? targetAltM) : targetAltM;
     const rT = R_EARTH_M + circAltM;
     const vhT = circularSpeed(rT, MU_EARTH_M3_S2);
     const vhAbs = Math.abs(horizSpeed);
@@ -340,12 +363,28 @@ export function steerAscent(
       pitch = s.lastPitchRad; // hold attitude, engine dark
       mode = 'peg-coast';
     } else {
+      // The orbit gate cuts the engine on a stable perigee, before PEG's own circularising
+      // cutoff, so PEG's time-to-go never reaches the freeze band and it re-solved into the
+      // last seconds, flipping between its pitch limits. Time the gate from the perigee's
+      // rise since the last solve, and freeze there too.
+      if (
+        !gs.pegGateFrozen &&
+        s.orbitGatePerigeeM != null &&
+        Number.isFinite(s.perigeeAltM) &&
+        gs.pegGatePrev &&
+        t > gs.pegGatePrev.t
+      ) {
+        const rate = (s.perigeeAltM - gs.pegGatePrev.perigeeAltM) / (t - gs.pegGatePrev.t);
+        if (rate > 0 && (s.orbitGatePerigeeM - s.perigeeAltM) / rate < PEG.gateFreezeS)
+          gs.pegGateFrozen = true;
+      }
       // Major cycle: re-solve unless inside the near-burnout freeze band (the
       // 2×2 goes singular as tgo → 0 — hold the last coefficients).
-      const frozen = gs.peg?.ok === true && gs.peg.tgo < PEG.freezeTgoS;
+      const frozen = gs.peg?.ok === true && (gs.peg.tgo < PEG.freezeTgoS || gs.pegGateFrozen);
       if (!frozen && (t - gs.pegSolveT >= PEG.majorCycleS || !gs.peg?.ok)) {
         gs.peg = pegSolve(r, velUp, vhAbs, a, ve, g, rT, vhT, maxBurnS, gs.peg);
         gs.pegSolveT = t;
+        if (Number.isFinite(s.perigeeAltM)) gs.pegGatePrev = { t, perigeeAltM: s.perigeeAltM };
       }
       pitch = gs.peg?.ok ? pegPitchRad(gs.peg, t - gs.pegSolveT) : Math.atan2(velUp, vhAbs);
       engineOn = true;

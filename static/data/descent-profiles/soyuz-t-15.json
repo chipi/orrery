@@ -12,8 +12,10 @@
     "flightPathAngleDeg": 1.578
   },
   "entryMassKg": 2900,
-  "entryCdA": 5.44,
+  "entryCdA": 4.62,
   "liftToDragRatio": 0.3,
+  "entryInclinationDeg": 51.6,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 3000,
   "estimatedFields": [
     "beats.engine_cutoff",
@@ -45,6 +47,10 @@
     {
       "l": "Soyuz: the descent module of every flight; the entry figures are the Soyuz 11 profile's, not this landing's own",
       "u": "https://en.wikipedia.org/wiki/Soyuz_(spacecraft)"
+    },
+    {
+      "l": "Entry inclination 51.6° (Earth's rotation, 0.9.16): Mir's orbit, 51.6° (NASA NSSDCA statement, read as a search snippet)",
+      "u": "https://www.nasa.gov/reference/international-space-station/"
     }
   ],
   "beats": [

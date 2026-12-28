@@ -28,6 +28,22 @@ describe('buildPanoramaProvenanceEntry agency + licence (0.9.8)', () => {
     expect(entry('PD-Russia').license_rationale).not.toContain('China National Space');
   });
 
+  it('credits a fair-use panorama to the agency the config names', () => {
+    const luna = buildPanoramaProvenanceEntry({
+      siteId: 'luna17',
+      publicPath: '/images/hotspots/moon/luna17/tier3-pan.jpg',
+      sourceLabel: 'label',
+      sourceUrl: 'https://upload.wikimedia.org/wikipedia/en/8/86/Lk101.jpg',
+      attribution: 'someone',
+      license: 'fair-use-agency',
+      agency: 'Roscosmos',
+      caption: 'caption',
+    });
+    expect(luna.agency).toBe('Roscosmos');
+    expect(luna.license_short).toBe('fair-use-agency');
+    expect(luna.license_url).toContain('copyright.gov');
+  });
+
   it('keeps CNSA and NASA wording unchanged', () => {
     expect(entry('CNSA-EDU').license_url).toBe('https://www.cnsa.gov.cn/english/');
     expect(entry('PD-NASA').license_rationale).toContain('17 U.S.C. §105');

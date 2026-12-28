@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import type { MoonClock } from '$lib/three/fly-helio-scene';
 import type { Vec2 } from '$lib/physics/transfer/mission-arc';
 import type { CislunarTrajectory, CislunarProfile } from '$lib/orbital/cislunar/cislunar-geometry';
 import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
@@ -71,7 +72,7 @@ export interface HelioUpdater {
     parent: DestinationId | 'earth',
     parentX: number,
     parentZ: number,
-    simDay: number,
+    clock: MoonClock,
   ): void;
   /** Swap the spacecraft glyph for the active mission's recognisable
    *  3D silhouette. Iconic missions (Cassini, Voyager 1/2, Galileo,

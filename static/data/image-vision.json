@@ -4253,7 +4253,7 @@
       "scored_at": "2026-05-22T09:02:25.347Z",
       "scoring_cost_usd": 0.007476
     },
-    "/images/fleet-galleries/progress-m/02.jpg": {
+    "/images/fleet-galleries/progress-m/01.jpg": {
       "score": 9,
       "subject": "The Russian Mir space station photographed against a black space background, showing its full modular configuration with multiple docked modules, solar panels, and a Soyuz spacecraft attached.",
       "category": "orbital",
@@ -4262,14 +4262,14 @@
         "y": 0.5
       },
       "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/02.1x1.jpg"
+        "1x1": "/images/fleet-galleries/progress-m/01.1x1.jpg"
       },
       "rejected_by": null,
       "fallback": false,
       "scored_at": "2026-05-22T09:02:29.025Z",
       "scoring_cost_usd": 0.006441
     },
-    "/images/fleet-galleries/progress-m/03.jpg": {
+    "/images/fleet-galleries/progress-m/02.jpg": {
       "score": 9,
       "subject": "The Russian Mir space station photographed from Space Shuttle Atlantis in low Earth orbit, with Earth's blue limb and cloud cover visible in the background.",
       "category": "orbital",
@@ -4278,14 +4278,14 @@
         "y": 0.52
       },
       "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/03.1x1.jpg"
+        "1x1": "/images/fleet-galleries/progress-m/02.1x1.jpg"
       },
       "rejected_by": null,
       "fallback": false,
       "scored_at": "2026-05-22T09:02:32.304Z",
       "scoring_cost_usd": 0.005961
     },
-    "/images/fleet-galleries/progress-m/04.jpg": {
+    "/images/fleet-galleries/progress-m/03.jpg": {
       "score": 9,
       "subject": "Russian Mir space station photographed in orbit against the curved blue limb of Earth with cloud-covered ocean below.",
       "category": "orbital",
@@ -4294,7 +4294,7 @@
         "y": 0.45
       },
       "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/04.1x1.jpg"
+        "1x1": "/images/fleet-galleries/progress-m/03.1x1.jpg"
       },
       "rejected_by": null,
       "fallback": false,
@@ -11635,22 +11635,6 @@
       "fallback": false,
       "scored_at": "2026-05-24T01:03:29.284Z",
       "scoring_cost_usd": 0.007131
-    },
-    "/images/fleet-galleries/progress-m/01.jpg": {
-      "score": 1,
-      "subject": "Completely black image with no visible content or subject matter.",
-      "category": "other",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.5
-      },
-      "variants": {
-        "1x1": "/images/fleet-galleries/progress-m/01.1x1.jpg"
-      },
-      "rejected_by": "score-below-threshold",
-      "fallback": false,
-      "scored_at": "2026-05-24T01:03:32.496Z",
-      "scoring_cost_usd": 0.004821000000000001
     },
     "/images/fleet-galleries/r-7-vostok/03.jpg": {
       "score": 2,
@@ -22866,20 +22850,6 @@
       "scored_at": "2026-06-23T20:30:59.624Z",
       "scoring_cost_usd": 0.007449000000000001
     },
-    "/images/hotspots/moon/change3/tier3-pan.jpg": {
-      "score": 6,
-      "subject": "360-degree color panorama mosaic from China's Chang'e-3 lunar lander showing the lander hardware, Yutu rover, and surrounding Mare Imbrium terrain on the Moon's surface.",
-      "category": "surface",
-      "focal_point": {
-        "x": 0.5,
-        "y": 0.52
-      },
-      "variants": {},
-      "rejected_by": null,
-      "fallback": false,
-      "scored_at": "2026-06-23T20:31:04.753Z",
-      "scoring_cost_usd": 0.008475
-    },
     "/images/hotspots/moon/change4/tier2-lroc.jpg": {
       "score": 6,
       "subject": "Lunar Reconnaissance Orbiter Camera (LROC) overhead view of the lunar surface with arrows pointing to a small spacecraft or lander on the Moon, with a 50-meter scale bar.",
@@ -31302,15 +31272,15 @@
     },
     "/images/fleet-galleries/hera/02.jpg": {
       "score": 8,
-      "subject": "Illustration of ESA's Hera spacecraft with two CubeSats and the Didymos asteroids, as imagined during the mission's study phase.",
-      "category": "spacecraft",
+      "subject": "Deimos against Mars, from Hera's own camera during its March 2025 Mars flyby, processed by Andrea Luck; replaces 'Hera in orbit.jpg', deleted from Commons (rights pass, 2026-12-27).",
+      "category": "orbital",
       "focal_point": {
-        "x": 0.72,
-        "y": 0.5
+        "x": 0.5,
+        "y": 0.35
       },
       "subject_match": true,
       "rejected_by": null,
-      "scored_at": "2026-11-26T18:29:10.514Z",
+      "scored_at": "2026-12-27T07:30:35.217Z",
       "scoring_cost_usd": 0
     },
     "/images/fleet-galleries/mmx/01.jpg": {
@@ -33170,6 +33140,45 @@
       "subject_match": true,
       "rejected_by": null,
       "scored_at": "2026-12-03T08:12:01.599Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/hera/01.jpg": {
+      "score": 8,
+      "subject": "ESA artist's impression of the Hera spacecraft approaching the asteroid moonlet Dimorphos; replaces 'Hera in orbit.jpg', deleted from Commons (rights pass, 2026-12-27).",
+      "category": "render",
+      "focal_point": {
+        "x": 0.62,
+        "y": 0.5
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-27T07:30:35.208Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/missions/vostok-2/05.jpg": {
+      "score": 8,
+      "subject": "August 1961, Moscow: the parade on Okhotny Ryad honouring Gherman Titov after Vostok 2; replaces the dropped slot 05 (deleted from Commons, rights pass 2026-12-27).",
+      "category": "people",
+      "focal_point": {
+        "x": 0.4,
+        "y": 0.62
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-27T07:30:35.287Z",
+      "scoring_cost_usd": 0
+    },
+    "/images/fleet-galleries/progress-m/04.jpg": {
+      "score": 8,
+      "subject": "Progress M-65 (30P) approaching the ISS, 17 September 2008; replaces the dropped slot 01, whose source was unknown (rights pass, 2026-12-27).",
+      "category": "spacecraft",
+      "focal_point": {
+        "x": 0.55,
+        "y": 0.45
+      },
+      "subject_match": true,
+      "rejected_by": null,
+      "scored_at": "2026-12-27T07:30:35.321Z",
       "scoring_cost_usd": 0
     }
   }

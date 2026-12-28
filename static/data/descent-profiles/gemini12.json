@@ -9,11 +9,13 @@
   "entryState": {
     "altitudeM": 122000,
     "velocityMs": 7820,
-    "flightPathAngleDeg": 1.575
+    "flightPathAngleDeg": 1.613
   },
   "entryMassKg": 2000,
-  "entryCdA": 6,
+  "entryCdA": 5.1,
   "liftToDragRatio": 0.19,
+  "entryInclinationDeg": 28.87,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 2800,
   "estimatedFields": [
     "targetDownrangeKm",
@@ -40,8 +42,12 @@
       "u": "https://www.ibiblio.org/apollo/Documents/Gemini12MissionReport.pdf"
     },
     {
-      "l": "Estimated entry angle retuned 1.5° → 1.575° for the US Standard Atmosphere 1976 table (2026-11-25), to the flown 6.2-6.4 g (Gemini XII Mission Report)",
+      "l": "Estimated entry angle retuned 1.5° → 1.575° for the US Standard Atmosphere 1976 table (2026-11-25), and 1.575° → 1.613° for the Gemini drag area recalibrated to Apollo 4's flight-derived Cd 1.25 (2026-12-27), to the flown 6.2-6.4 g (Gemini XII Mission Report)",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 28.87° (Earth's rotation, 0.9.16): NASA SP-4002, Appendix 1 Table A: inclination at retrofire 28.87°",
+      "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
     }
   ]
 }

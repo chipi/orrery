@@ -1,6 +1,6 @@
 {
   "name": "orrery",
-  "version": "0.9.15",
+  "version": "0.9.16",
   "description": "Browser-based solar system explorer + Mars / lunar mission simulator. Real Keplerian orbital mechanics, real missions from Luna 9 to Artemis II, fully static SPA.",
   "homepage": "https://www.orrerylearn.com/",
   "repository": {
@@ -110,6 +110,7 @@
     "lab-api:dev": "node scripts/workspace/with-env.mjs --default LAB_PORT=8093 --default 'LAB_ISSUER=http://localhost:${LAB_PORT}' --default 'LAB_STATE_PATH=${CHECKOUT}/.lab-api-state/state.json' --default 'LAB_ALLOWLIST_PATH=${CHECKOUT}/.lab-api-state/allowlist.json' -- tsx server/lab-api/main.ts",
     "lab-api:build": "node scripts/build-lab-api-server.mjs",
     "preflight": "node scripts/with-lock.mjs preflight -- node scripts/preflight-smart.mjs",
+    "close-out": "node scripts/with-lock.mjs close-out -- node scripts/close-out-gates.mjs",
     "preflight:coverage": "npm run preflight && npm run test:coverage",
     "ci": "npm run preflight",
     "cleanup": "bash scripts/cleanup-worktree.sh",

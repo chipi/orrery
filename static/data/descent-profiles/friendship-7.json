@@ -13,6 +13,8 @@
   },
   "entryMassKg": 1350,
   "entryCdA": 3,
+  "entryInclinationDeg": 32.54,
+  "entrySpeedFrame": "inertial",
   "estimatedFields": [
     "flightPathAngleDeg",
     "entryCdA",
@@ -41,12 +43,16 @@
       "u": "https://ntrs.nasa.gov/citations/19620007576"
     },
     {
-      "l": "Mercury-Atlas 6 (Friendship 7) \u2014 NASA",
+      "l": "Mercury-Atlas 6 (Friendship 7) — NASA",
       "u": "https://www.nasa.gov/mission/mercury-atlas-6-friendship-7/"
     },
     {
       "l": "MA-6 report (TM-10605): 7.7 g, drogue at ~30,000 ft 04:49:17, main 04:50:11 (planned 10,000 ft), landing 04:55:23",
       "u": "https://ntrs.nasa.gov/api/citations/19930074071/downloads/19930074071.pdf"
+    },
+    {
+      "l": "Entry inclination 32.54° (Earth's rotation, 0.9.16): NASA, Results of the First U.S. Manned Orbital Space Flight, Table 6-I: inclination 32.54°",
+      "u": "https://www.nasa.gov/wp-content/uploads/2026/01/ma06-tec.pdf"
     }
   ]
 }

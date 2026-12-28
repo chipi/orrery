@@ -17,6 +17,7 @@
   "lab.f.engines.title": "엔진 수",
   "lab.f.entry.title": "진입 가열",
   "lab.f.entryloop.title": "고정 뱅크각인가 폐루프인가",
+  "lab.f.entrypred.title": "먼저 날아 본 뒤 뱅크각을 고르기",
   "lab.f.escverd.title": "탈출 판정",
   "lab.f.esteer.title": "재진입 양력 조종 (뱅크 제어)",
   "lab.f.frozen.title": "동결 궤도 (임계 경사각)",

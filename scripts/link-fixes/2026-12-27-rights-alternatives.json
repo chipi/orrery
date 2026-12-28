@@ -1,0 +1,98 @@
+{
+  "missions/hera/01": {
+    "source": "commons",
+    "id": "ESA Hera mission approaches the Dimorphos asteroid.png",
+    "agency": "ESA",
+    "focal": [0.62, 0.5],
+    "category": "render",
+    "subject": "ESA artist's impression of the Hera spacecraft approaching the asteroid moonlet Dimorphos; replaces 'Hera in orbit.jpg', deleted from Commons (rights pass, 2026-12-27).",
+    "alt": {
+      "en-US": "Artist's impression of ESA's Hera spacecraft, its two solar wings spread, approaching the boulder-strewn surface of the asteroid moonlet Dimorphos against a starry sky",
+      "ar": "تصوّر فني لمسبار Hera التابع لوكالة ESA، بجناحيه الشمسيين مفرودين، وهو يقترب من سطح القمير الكويكبي ديمورفوس المغطّى بالصخور، على خلفية سماء مرصّعة بالنجوم",
+      "de": "Künstlerische Darstellung der ESA-Raumsonde Hera mit ausgebreiteten Solarflügeln beim Anflug auf die mit Felsbrocken übersäte Oberfläche des Asteroidenmondes Dimorphos vor einem Sternenhimmel",
+      "es": "Ilustración artística de la sonda Hera de la ESA, con sus dos alas solares desplegadas, acercándose a la superficie cubierta de rocas de la pequeña luna asteroidal Dimorfo sobre un cielo estrellado",
+      "fr": "Vue d'artiste de la sonde Hera de l'ESA, ses deux ailes solaires déployées, s'approchant de la surface jonchée de blocs rocheux de la petite lune d'astéroïde Dimorphos, sur fond de ciel étoilé",
+      "hi": "ESA के Hera अंतरिक्ष यान की कलात्मक परिकल्पना, अपने दोनों सौर पंख फैलाए, तारों भरे आकाश की पृष्ठभूमि में क्षुद्रग्रह के छोटे चंद्रमा डिमॉर्फ़ोस की चट्टानों से भरी सतह के पास पहुँचता हुआ",
+      "it": "Rappresentazione artistica della sonda Hera dell'ESA, con le due ali solari dispiegate, in avvicinamento alla superficie disseminata di massi della piccola luna asteroidale Dimorphos, su un cielo stellato",
+      "ja": "ESAの探査機Heraの想像図。2枚の太陽電池翼を広げ、星空を背に、岩塊が散らばる小惑星の衛星ディモルフォスの表面に接近している",
+      "ko": "ESA의 탐사선 Hera를 그린 상상도. 두 장의 태양전지판을 펼친 채 별이 가득한 하늘을 배경으로, 바위로 뒤덮인 소행성 위성 디모르포스의 표면에 다가가고 있다",
+      "nl": "Artistieke impressie van ESA's ruimtesonde Hera, met beide zonnevleugels uitgeklapt, die nadert tot het met rotsblokken bezaaide oppervlak van het planetoïdemaantje Dimorphos tegen een sterrenhemel",
+      "pt-BR": "Concepção artística da sonda Hera da ESA, com as duas asas solares abertas, aproximando-se da superfície coberta de rochas da pequena lua asteroidal Dimorfo, contra um céu estrelado",
+      "ru": "Рисунок художника: аппарат Hera агентства ESA с раскрытыми солнечными крыльями приближается к усеянной валунами поверхности Диморфа, маленького спутника астероида, на фоне звёздного неба",
+      "sr-Cyrl": "Уметнички приказ летелице Hera агенције ESA, раширених соларних крила, како прилази каменитој површи Диморфа, малог месеца астероида, на звезданој позадини",
+      "zh-CN": "ESA 的 Hera 探测器艺术想象图：两侧太阳能翼展开，在繁星点点的天空下接近布满巨石的小行星卫星迪莫弗斯的表面"
+    }
+  },
+  "fleet-galleries/hera/02": {
+    "source": "commons",
+    "id": "Deimos Over Mars, Terra Sabaea - ESA Hera Mission (54386120493).jpg",
+    "agency": "ESA",
+    "focal": [0.5, 0.35],
+    "category": "orbital",
+    "subject": "Deimos against Mars, from Hera's own camera during its March 2025 Mars flyby, processed by Andrea Luck; replaces 'Hera in orbit.jpg', deleted from Commons (rights pass, 2026-12-27).",
+    "alt": {
+      "en-US": "Mars's small moon Deimos, a dark irregular body, seen against the orange, cratered surface of Mars in an image from Hera's flyby of Mars in March 2025",
+      "ar": "قمر المريخ الصغير ديموس، جسم داكن غير منتظم الشكل، على خلفية سطح المريخ البرتقالي المليء بالفوهات، في صورة من تحليق مسبار Hera بالقرب من المريخ في مارس 2025",
+      "de": "Der kleine Marsmond Deimos, ein dunkler, unregelmäßig geformter Körper, vor der orangefarbenen, verkraterten Marsoberfläche, aufgenommen beim Vorbeiflug der Raumsonde Hera am Mars im März 2025",
+      "es": "La pequeña luna marciana Deimos, un cuerpo oscuro e irregular, sobre la superficie anaranjada y llena de cráteres de Marte, en una imagen del sobrevuelo de Marte de la sonda Hera en marzo de 2025",
+      "fr": "Deimos, la petite lune de Mars, un corps sombre et irrégulier, devant la surface orangée et cratérisée de Mars, sur une image prise lors du survol de Mars par la sonde Hera en mars 2025",
+      "hi": "मंगल का छोटा चंद्रमा डीमॉस, एक गहरा अनियमित पिंड, मंगल की नारंगी, क्रेटरों से भरी सतह की पृष्ठभूमि में; मार्च 2025 में Hera यान के मंगल के पास से गुज़रने के दौरान ली गई तस्वीर",
+      "it": "La piccola luna di Marte Deimos, un corpo scuro e irregolare, sullo sfondo della superficie arancione e craterizzata di Marte, in un'immagine del sorvolo di Marte della sonda Hera a marzo 2025",
+      "ja": "火星のオレンジ色のクレーターだらけの地表を背にした、暗く不規則な形の小さな衛星ダイモス。2025年3月の探査機Heraによる火星フライバイで撮影された画像",
+      "ko": "주황빛의 크레이터투성이 화성 표면을 배경으로 한, 어둡고 불규칙한 모양의 작은 위성 데이모스. 2025년 3월 탐사선 Hera가 화성을 근접 비행하며 촬영한 영상",
+      "nl": "Het kleine Marsmaantje Deimos, een donker, onregelmatig gevormd lichaam, tegen het oranje, met kraters bezaaide oppervlak van Mars, in een opname van de scheervlucht van Hera langs Mars in maart 2025",
+      "pt-BR": "A pequena lua marciana Deimos, um corpo escuro e irregular, contra a superfície alaranjada e cheia de crateras de Marte, em uma imagem do sobrevoo de Marte pela sonda Hera em março de 2025",
+      "ru": "Маленький спутник Марса Деймос, тёмное тело неправильной формы, на фоне оранжевой, покрытой кратерами поверхности Марса; снимок сделан во время пролёта аппарата Hera мимо Марса в марте 2025 года",
+      "sr-Cyrl": "Мали Марсов месец Деимос, тамно тело неправилног облика, наспрам наранџасте површи Марса прекривене кратерима, на снимку са прелета летелице Hera поред Марса у марту 2025.",
+      "zh-CN": "火星的小卫星火卫二是一个形状不规则的暗色天体，背景是布满陨石坑的橙色火星表面；图像摄于 2025 年 3 月 Hera 探测器飞掠火星期间"
+    }
+  },
+  "missions/vostok-2/05": {
+    "source": "commons",
+    "id": "Moskau, Umzug auf der Okhotnyy Riad (1961).tif",
+    "agency": "Comet Photo AG (Zürich)",
+    "focal": [0.4, 0.62],
+    "category": "people",
+    "subject": "August 1961, Moscow: the parade on Okhotny Ryad honouring Gherman Titov after Vostok 2; replaces the dropped slot 05 (deleted from Commons, rights pass 2026-12-27).",
+    "alt": {
+      "en-US": "Black-and-white photograph: a crowd with flags and a large portrait of Gherman Titov fills Okhotny Ryad in Moscow during the parade honouring Vostok 2's cosmonaut, August 1961; a row of giant portraits hangs on the building behind",
+      "ar": "صورة بالأبيض والأسود: حشد يحمل أعلامًا وصورة كبيرة لغيرمان تيتوف يملأ شارع أوخوتني رياد في موسكو خلال الاستعراض الذي أُقيم تكريمًا لرائد فضاء Vostok 2، أغسطس 1961؛ وعلى المبنى خلفهم صف من الصور الضخمة",
+      "de": "Schwarzweißfoto: Eine Menschenmenge mit Fahnen und einem großen Porträt German Titows füllt den Ochotny Rjad in Moskau bei der Parade zu Ehren des Kosmonauten von Vostok 2, August 1961; am Gebäude dahinter hängt eine Reihe riesiger Porträts",
+      "es": "Fotografía en blanco y negro: una multitud con banderas y un gran retrato de Guermán Titov llena la calle Ojotni Riad de Moscú durante el desfile en honor del cosmonauta de la Vostok 2, agosto de 1961; en el edificio del fondo cuelga una fila de retratos gigantes",
+      "fr": "Photographie en noir et blanc : une foule portant des drapeaux et un grand portrait de Guerman Titov remplit la rue Okhotny Riad à Moscou lors du défilé en l'honneur du cosmonaute de Vostok 2, en août 1961 ; une rangée de portraits géants est accrochée au bâtiment derrière",
+      "hi": "श्वेत-श्याम तस्वीर: अगस्त 1961 में Vostok 2 के अंतरिक्ष यात्री के सम्मान में निकली परेड के दौरान झंडों और गेर्मन तितोव के बड़े चित्र के साथ मॉस्को की ओखोत्नी र्याद सड़क पर उमड़ी भीड़; पीछे की इमारत पर विशाल चित्रों की एक कतार टँगी है",
+      "it": "Fotografia in bianco e nero: una folla con bandiere e un grande ritratto di Gherman Titov riempie la via Ochotnyj Rjad a Mosca durante la parata in onore del cosmonauta della Vostok 2, agosto 1961; sull'edificio dietro è appesa una fila di ritratti giganti",
+      "ja": "白黒写真。1961年8月、Vostok 2の宇宙飛行士をたたえるパレードで、旗とゲルマン・チトフの大きな肖像を掲げた群衆がモスクワのオホートヌイ・リャドを埋め尽くす。背後の建物には巨大な肖像画が並んでいる",
+      "ko": "흑백 사진. 1961년 8월, Vostok 2의 우주비행사를 기리는 행진 중 깃발과 게르만 티토프의 대형 초상화를 든 군중이 모스크바 오호트니랴트 거리를 가득 메우고 있다. 뒤편 건물에는 거대한 초상화들이 줄지어 걸려 있다",
+      "nl": "Zwart-witfoto: een menigte met vlaggen en een groot portret van German Titov vult de Ochotny Rjad in Moskou tijdens de parade ter ere van de kosmonaut van Vostok 2, augustus 1961; aan het gebouw erachter hangt een rij reusachtige portretten",
+      "pt-BR": "Fotografia em preto e branco: uma multidão com bandeiras e um grande retrato de Guerman Titov ocupa a rua Okhotny Riad, em Moscou, durante o desfile em homenagem ao cosmonauta da Vostok 2, agosto de 1961; uma fileira de retratos gigantes pende do prédio ao fundo",
+      "ru": "Чёрно-белая фотография: толпа с флагами и большим портретом Германа Титова заполняет Охотный Ряд в Москве во время шествия в честь космонавта «Востока-2», август 1961 года; на здании позади висит ряд огромных портретов",
+      "sr-Cyrl": "Црно-бела фотографија: маса са заставама и великим портретом Германа Титова испуњава Охотни Рјад у Москви током парада у част космонаута летелице Vostok 2, август 1961; на згради иза виси низ огромних портрета",
+      "zh-CN": "黑白照片：1961年8月，在纪念 Vostok 2 宇航员的游行中，举着旗帜和格尔曼·季托夫巨幅肖像的人群挤满了莫斯科的猎人商行街；后方建筑上挂着一排巨幅肖像"
+    }
+  },
+  "fleet-galleries/progress-m/04": {
+    "source": "nasa",
+    "id": "iss017e017404",
+    "agency": "NASA",
+    "focal": [0.55, 0.45],
+    "category": "spacecraft",
+    "subject": "Progress M-65 (30P) approaching the ISS, 17 September 2008; replaces the dropped slot 01, whose source was unknown (rights pass, 2026-12-27).",
+    "alt": {
+      "en-US": "The uncrewed Progress M-65 cargo ship, solar panels spread and docking probe forward, approaches the International Space Station against black space, 17 September 2008",
+      "ar": "سفينة الشحن غير المأهولة Progress M-65، بألواحها الشمسية المفرودة وذراع الالتحام في المقدمة، تقترب من محطة الفضاء الدولية على خلفية الفضاء الأسود، 17 سبتمبر 2008",
+      "de": "Der unbemannte Frachter Progress M-65 nähert sich mit ausgebreiteten Solarpaneelen und vorgestrecktem Andockstift vor dem schwarzen Weltraum der Internationalen Raumstation, 17. September 2008",
+      "es": "El carguero no tripulado Progress M-65, con los paneles solares desplegados y la sonda de acoplamiento al frente, se acerca a la Estación Espacial Internacional sobre el negro del espacio, 17 de septiembre de 2008",
+      "fr": "Le cargo inhabité Progress M-65, panneaux solaires déployés et sonde d'amarrage en avant, s'approche de la Station spatiale internationale sur le fond noir de l'espace, 17 septembre 2008",
+      "hi": "17 सितंबर 2008 को काले अंतरिक्ष की पृष्ठभूमि में अंतर्राष्ट्रीय अंतरिक्ष स्टेशन की ओर बढ़ता बिना चालक दल वाला Progress M-65 मालवाहक, जिसके सौर पैनल फैले हैं और डॉकिंग छड़ आगे की ओर है",
+      "it": "La nave cargo senza equipaggio Progress M-65, con i pannelli solari aperti e la sonda di aggancio in avanti, si avvicina alla Stazione Spaziale Internazionale sullo sfondo nero dello spazio, 17 settembre 2008",
+      "ja": "2008年9月17日、太陽電池パネルを広げ、ドッキング用プローブを前に向けて、黒い宇宙を背景に国際宇宙ステーションへ接近する無人の補給船Progress M-65",
+      "ko": "2008년 9월 17일, 태양전지판을 펼치고 도킹 프로브를 앞으로 내민 채 검은 우주를 배경으로 국제우주정거장에 접근하는 무인 화물선 Progress M-65",
+      "nl": "Het onbemande vrachtschip Progress M-65 nadert met uitgeklapte zonnepanelen en de koppelpen naar voren het Internationaal Ruimtestation tegen de zwarte ruimte, 17 september 2008",
+      "pt-BR": "O cargueiro não tripulado Progress M-65, com os painéis solares abertos e a sonda de acoplamento à frente, aproxima-se da Estação Espacial Internacional contra o negro do espaço, 17 de setembro de 2008",
+      "ru": "Беспилотный грузовой корабль «Прогресс М-65» с раскрытыми солнечными батареями и выдвинутым вперёд стыковочным штырём приближается к Международной космической станции на фоне чёрного космоса, 17 сентября 2008 года",
+      "sr-Cyrl": "Теретни брод без посаде Progress M-65, раширених соларних панела и са механизмом за пристајање окренутим напред, прилази Међународној свемирској станици на црној позадини свемира, 17. септембар 2008.",
+      "zh-CN": "2008年9月17日，无人驾驶的 Progress M-65 货运飞船展开太阳能电池板、对接探杆朝前，在漆黑的太空背景下接近国际空间站"
+    }
+  }
+}

@@ -592,9 +592,36 @@ export interface RawDescentProfile {
    *  L/D, the entry computer solves the bank that lands here. MODEL ESTIMATE — declare in
    *  `estimatedFields`. Absent = full lift-up (open loop). */
   targetDownrangeKm?: number;
+  /** The capsule's maximum entry load (g), from its program (Shenzhou: 4 g, CAST). With a range
+   *  target the solved bank is lifted until the peak stays under it (the target then given up);
+   *  without one the bank is solved so the peak meets it (0.9.16). */
+  entryLoadLimitG?: number;
+  /** A rolling entry (Gemini IV's open-loop roll after its computer failed): the capsule spins
+   *  through its bank, so its lift averages to nothing vertical: flown at cos(bank) = 0, no range
+   *  control (0.9.16). */
+  entryRolling?: boolean;
+  /** Earth only: the inclination (deg) to the equator of the orbit or return trajectory the vehicle
+   *  enters from. With it the entry flies Earth's rotation (0.9.16): drag, heating and dynamic
+   *  pressure on the air-relative speed, and the Coriolis term 2ω·cos i in the flight-path angle.
+   *  The air's speed along a ground track is ω·r·cos i at any latitude. Absent: no rotation. */
+  entryInclinationDeg?: number;
+  /** Frame of `entryState.velocityMs` and its angle when `entryInclinationDeg` is set: 'inertial'
+   *  (Apollo's tabulated entry speeds; the default) is converted to air-relative at the interface,
+   *  'relative' (Earth-fixed, as Gemini's reports tabulate) is flown as given. */
+  entrySpeedFrame?: 'inertial' | 'relative';
   /** Fly the entry on the Apollo CMC's closed-loop guidance (ADR-104) instead of the constant-bank
    *  solve. Needs `targetDownrangeKm` and a positive L/D. */
-  entryGuidance?: 'apollo-cmc';
+  /** The bank a predictor-corrector commanded (RFC-047), baked at build time by
+   *  `scripts/descent/bake-entry-schedules.ts`: cos(bank) held from each `tS` (s after entry) to the
+   *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
+   *  acceleration; no guidance runs in the browser. */
+  entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
+  /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
+   *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
+  entryInitialRollDeg?: number;
+  /** The CMC never skips (Artemis II's direct entry). */
+  entryDirect?: boolean;
   /** Whose names the HUD gives the CMC's programs on a skip entry (ADR-105): Orion's PredGuid
    *  phases or Chang'e's skip phases. The guidance flown is the same; only the names change. */
   entryComputerNames?: 'orion' | 'change';
@@ -636,6 +663,13 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     liftToDragRatio: raw.liftToDragRatio,
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
+    ...(raw.entryBankSchedule ? { entryBankSchedule: raw.entryBankSchedule } : {}),
+    ...(raw.entryInitialRollDeg != null ? { entryInitialRollDeg: raw.entryInitialRollDeg } : {}),
+    ...(raw.entryDirect ? { entryDirect: true } : {}),
+    ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),
+    ...(raw.entryLoadLimitG != null ? { entryLoadLimitG: raw.entryLoadLimitG } : {}),
+    ...(raw.entryRolling ? { entryRolling: true } : {}),
+    ...(raw.entrySpeedFrame ? { entrySpeedFrame: raw.entrySpeedFrame } : {}),
     ...(raw.entryComputerNames ? { entryComputerNames: raw.entryComputerNames } : {}),
     dynamicGamma: raw.dynamicGamma,
     retroPropellantKg: raw.retroPropellantKg,

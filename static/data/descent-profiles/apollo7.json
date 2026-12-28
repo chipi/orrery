@@ -12,8 +12,10 @@
     "flightPathAngleDeg": 2.072
   },
   "entryMassKg": 5560,
-  "entryCdA": 17.7,
+  "entryCdA": 15,
   "liftToDragRatio": 0.3,
+  "entryInclinationDeg": 30.02,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 2952,
   "estimatedFields": [
     "parachuteCdA",
@@ -41,6 +43,14 @@
     {
       "l": "NASA SP-4029, \"Entry, Splashdown, and Recovery\" table, Apollo 7 column: flotation attitude \"Inverted\" (stable II), uprighting time \"12.0\" minutes (realAfterS 720 s). When the capsule turned over is not given: drawn 3 s after splashdown. Entry range 1,594 n mi (2,952 km), the target range flown",
       "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
+    },
+    {
+      "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
+    },
+    {
+      "l": "Entry inclination 30.02° (Earth's rotation, 0.9.16): Apollo 7 Mission Report MSC-PA-R-68-15, Table 3-VI: entry heading 87.47° at 29.92° N",
+      "u": "https://www.ibiblio.org/apollo/Documents/A07_MissionReport.pdf"
     }
   ],
   "beats": [

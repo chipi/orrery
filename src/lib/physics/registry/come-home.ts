@@ -274,7 +274,7 @@ export const reentryCorridor: FormulaDef<{
       units: '',
       kind: 'body',
       default: 'earth',
-      bodyIds: ['earth', 'venus', 'jupiter'],
+      bodyIds: ['earth', 'venus', 'mars', 'jupiter', 'titan'],
     },
     {
       key: 'entryVelocityKms',
@@ -282,7 +282,7 @@ export const reentryCorridor: FormulaDef<{
       units: 'km/s',
       kind: 'number',
       default: 11, // a lunar return — where the corridor bites
-      min: 6,
+      min: 4, // Mars entries run from about 5.5 km/s (Curiosity 5.85, R56)
       max: 60,
       step: 0.1,
     },
@@ -395,10 +395,13 @@ export const reentryCorridor: FormulaDef<{
     const pathOf = (r: typeof run): [number, number][] =>
       r.trajectory.map((p) => [p.downrangeKm, p.altKm] as [number, number]);
     const entrySource = (
-      { earth: 'R3', venus: 'R31', jupiter: 'R32' } as const satisfies Record<
-        CorridorBody,
-        RefSourceId
-      >
+      {
+        earth: 'R3',
+        venus: 'R31',
+        jupiter: 'R32',
+        mars: 'R56',
+        titan: 'R57',
+      } as const satisfies Record<CorridorBody, RefSourceId>
     )[b];
 
     return {
@@ -437,12 +440,14 @@ export const reentryCorridor: FormulaDef<{
                   angleDeg: -REFERENCE_CASES.apollo11.values.entryAngle.value,
                   speedKms: REFERENCE_CASES.apollo11.values.entrySpeed.value,
                   source: REFERENCE_CASES.apollo11.values.entryAngle.source,
+                  lifting: true,
                 },
                 {
                   labelKey: REFERENCE_CASES.artemis1.labelKey,
                   angleDeg: -REFERENCE_CASES.artemis1.values.entryAngle.value,
                   speedKms: REFERENCE_CASES.artemis1.values.entrySpeed.value,
                   source: REFERENCE_CASES.artemis1.values.entryAngle.source,
+                  lifting: true,
                 },
               ]
             : b === 'venus'
@@ -452,9 +457,28 @@ export const reentryCorridor: FormulaDef<{
                     angleDeg: -REFERENCE_CASES.venera13.values.entryAngle.value,
                     speedKms: REFERENCE_CASES.venera13.values.entrySpeed.value,
                     source: REFERENCE_CASES.venera13.values.entryAngle.source,
+                    lifting: false,
                   },
                 ]
-              : undefined,
+              : // Mars: Curiosity, a lifting entry (like Earth's, not a point of this model);
+                // Titan: Huygens, a ballistic probe, so a point of it
+                b === 'mars' || b === 'titan'
+                ? [
+                    {
+                      labelKey: REFERENCE_CASES[b === 'mars' ? 'curiosity' : 'huygens'].labelKey,
+                      angleDeg:
+                        -REFERENCE_CASES[b === 'mars' ? 'curiosity' : 'huygens'].values.entryAngle
+                          .value,
+                      speedKms:
+                        REFERENCE_CASES[b === 'mars' ? 'curiosity' : 'huygens'].values.entrySpeed
+                          .value,
+                      source:
+                        REFERENCE_CASES[b === 'mars' ? 'curiosity' : 'huygens'].values.entryAngle
+                          .source,
+                      lifting: b === 'mars',
+                    },
+                  ]
+                : undefined,
         drag: { inputKey: 'flightPathAngleDeg' },
       },
     } satisfies FormulaResult;

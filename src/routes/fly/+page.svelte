@@ -6858,6 +6858,18 @@
       calc(100dvh - 2 * max(var(--nav-height) + 8px, var(--fly-bar-clear, 0px) + 8px))
     );
   }
+  /* On a phone the card takes its full height from the first frame, with the actions at its
+     bottom. It used to grow as the title and story filled in (314 → 607 px over about 1.5 s,
+     re-centring as it went), carrying the buttons down 77 px: a tap aimed at the proceed
+     button landed on SKIP TO LANDING (fly-launch.spec.ts:105, docker-e2e mobile). */
+  @media (max-width: 600px) {
+    .opening-stack {
+      height: min(
+        92vh,
+        calc(100dvh - 2 * max(var(--nav-height) + 8px, var(--fly-bar-clear, 0px) + 8px))
+      );
+    }
+  }
   /* Title — hero image LEFT, text cluster RIGHT (2026-06-15 user
      direction). Stacks back to column on viewports too narrow to
      comfortably fit both side-by-side.
@@ -7130,7 +7142,9 @@
       align-self: stretch;
       flex-direction: column;
       align-items: center;
-      margin: 0 -28px -20px;
+      /* auto on top: the column sits at the bottom of the full-height card (above) from the first
+         frame, before the story fills in. */
+      margin: auto -28px -20px;
       padding: 14px 28px 20px;
       background: rgb(7, 10, 19);
       box-shadow: 0 -14px 14px rgba(7, 10, 19, 0.85);

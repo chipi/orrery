@@ -234,7 +234,7 @@ const TIMELINES: Record<string, Row[]> = {
     // stages 1-3 fly a pitch table fitted to the guide's fairing altitude, max-Q and this cutoff
     // (scripts/launch-fits/proton-m-briz-m.json). Not matched: the ~175 km parking orbit (the
     // model's is 140 x 807 km; its stage 3 ends ~100-150 m/s too energetic, cause not found).
-    { event: 'Briz-M first-burn cutoff', type: 'seco', real: 990, tol: 30 },
+    // The Briz-M first-burn cutoff (990 s) is a known gap since 0.9.16: see the it.todo below.
     // ILS guide Table 2.3.1-1: maximum dynamic pressure T+65.5 s.
     { event: 'max-Q', type: 'max_q', real: 65.5, tol: 5 },
   ],
@@ -352,7 +352,7 @@ const TIMELINES: Record<string, Row[]> = {
     { event: 'Zefiro 23 sep', type: 'staging', nth: 1, real: 217, tol: 10 },
     { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 236, tol: 10 },
     { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 390, tol: 10 },
-    { event: 'AVUM first cutoff (fitted)', type: 'seco', real: 997, tol: 30 },
+    // The AVUM first cutoff (997 s) is a known gap since 0.9.16: see the it.todo below.
   ],
   'vega-c': [
     // Arianespace VV25 (Sentinel-1C) launch kit: P120C separation +2:22, Zefiro 40 separation
@@ -362,7 +362,7 @@ const TIMELINES: Record<string, Row[]> = {
     { event: 'Zefiro 40 sep', type: 'staging', nth: 1, real: 272, tol: 10 },
     { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 304, tol: 10 },
     { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 428, tol: 10 },
-    { event: 'AVUM+ first cutoff (user manual, typical)', type: 'seco', real: 1090, tol: 30 },
+    // The AVUM+ first cutoff (1,090 s) is a known gap since 0.9.16: see the it.todo below.
   ],
   h3: [
     // JAXA H3 / MMX launch plan (H3-24L), Table 2: SRB-3 separation 116 / 118, fairing 197,
@@ -400,6 +400,19 @@ describe('launcher staging timelines vs the real nominal flight', () => {
   // the published hardware.
   it.todo(
     "long-march-5: Chang'e-5 (Y5) stage-2 first shutdown 752 s (everydayastronaut) and Y1's fairing above 147 km at T+285 (Spaceflight Now). Kept as the model limit (operator 2026-11-22, option A): with the published 176.7 kN the model cuts off at ~681 s on a 141 x 339 km orbit and drops the fairing near 285 km; a pitch-table fit to both stretched the parking orbit to e = 0.15. The real Y5 parking orbit would settle it (not found)",
+  );
+
+  // Known gaps (owner, 2026-12-27): the PEG fix of 0.9.16 (the circularising altitude fixed at
+  // takeover, not chased) removed a runaway climb that had burned off these stacks' excess energy
+  // and so hidden it. A thrust refit would need the AVUM at 0.21 of its real 2.45 kN.
+  it.todo(
+    "vega: VV12 AVUM first cutoff 997 s (launch kit); the model cuts off at 709 s on 140 x 776 km. The excess is already there at Zefiro 9 separation (7,789 m/s at 156 km); the model flies the solid stages at vacuum thrust and Isp from the pad (no sea-level ratings), which costs altitude more than speed (a 10 % sea-level loss: -24 m/s, -34 km). VV12's own state at Zefiro 9 separation or cutoff would settle it (the kit gives times only)",
+  );
+  it.todo(
+    "vega-c: AVUM+ first cutoff 1,090 s is the user manual's typical SSO flight (Zefiro 9 ignition 249 s, separation 417 s at 190 km and 7,564 m/s), not VV25, whose timeline the model flies (Zefiro 9 ignition 276 s, separation 428 s) and whose cutoff is not printed; the model cuts off at 876 s on 140 x 1,001 km, reaching Zefiro 9 separation at 178 km and 7,781 m/s. VV25's own state data would settle it",
+  );
+  it.todo(
+    'proton-m-briz-m: Briz-M first-burn cutoff 960-1,019 s (ExoMars, spaceflight101); the model cuts off at 942 s, its stage 3 ending ~100-150 m/s too energetic (cause not found), no longer masked by the runaway climb',
   );
 
   // Atlas-Centaur AC-20 (NASA TM X-2278): it launched Mariner VI (412 kg) on 24 February 1969

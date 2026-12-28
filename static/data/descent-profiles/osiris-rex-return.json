@@ -16,6 +16,8 @@
   },
   "entryMassKg": 55,
   "entryCdA": 0.77,
+  "entryInclinationDeg": 43.95,
+  "entrySpeedFrame": "inertial",
   "params": {
     "chuteDeployAltM": 1500,
     "terminalHandoffAltM": 1400,
@@ -28,7 +30,8 @@
     "entryCdA",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
-    "params.terminalCdA"
+    "params.terminalCdA",
+    "entryInclinationDeg"
   ],
   "provenance": [
     {
@@ -38,6 +41,10 @@
     {
       "l": "Entry altitude 125 km from the 6503.142 km radius less an Earth radius of 6378 km (the paper does not state its radius); entryCdA 0.77 m² = an estimated Cd 1.5 on the 0.81 m diameter of the review table (secondary); the chute drag areas are estimates from the canopy sizes",
       "u": "https://arxiv.org/pdf/2310.01629"
+    },
+    {
+      "l": "Entry inclination 43.95° (Earth's rotation, 0.9.16): Estimate: the bearing from the entry point to the landing site (64.8°) at 37.33° N; entry point from NASA AAS 24-058 (Wibben et al.), heading not printed",
+      "u": "https://ntrs.nasa.gov/api/citations/20240000803/downloads/OREx_ER_Entry_Targeting_Strategy_and_Man_Perf_v3.pdf"
     }
   ]
 }

@@ -54,6 +54,36 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     share_alike: false,
   },
   {
+    // Commons photos released under GFDL 1.2 only (the Buran photos, rights pass 2026-12-26).
+    short: 'GFDL-1.2',
+    display: 'GNU Free Documentation License 1.2',
+    url: 'https://www.orrerylearn.com/licenses/GFDL-1.2.txt',
+    rationale:
+      "Copying and modifying are allowed, commercially or not, if every copy carries the licence, the author's notice and the list of changes, and modified versions stay under GFDL 1.2. The full licence text ships with the site and the repository at static/licenses/GFDL-1.2.txt; the author, source and changes are in the provenance record and on /credits.",
+    requires_attribution: true,
+    share_alike: true,
+  },
+  {
+    // Commons Template:Attribution: any use, provided the copyright holder is credited.
+    short: 'Attribution',
+    display: 'Free use with attribution (Wikimedia Commons "Attribution")',
+    url: 'https://commons.wikimedia.org/wiki/Template:Attribution',
+    rationale:
+      "The copyright holder allows anyone to use the file for any purpose, provided the copyright holder is properly attributed. Licence as stated on the file's Wikimedia Commons page.",
+    requires_attribution: true,
+    share_alike: false,
+  },
+  {
+    // Flickr Commons: institutions publish archive photos with "no known copyright restrictions".
+    short: 'No-known-restrictions',
+    display: 'No known copyright restrictions (Flickr Commons)',
+    url: 'https://www.flickr.com/commons/usage/',
+    rationale:
+      'Published by a cultural or government institution through Flickr Commons as having no known copyright restrictions; accepted by Wikimedia Commons. The source institution is credited.',
+    requires_attribution: false,
+    share_alike: false,
+  },
+  {
     short: 'PD-NASA',
     display: 'NASA media (public domain)',
     url: 'https://www.nasa.gov/nasa-brand-center/images-and-media/',
@@ -252,10 +282,10 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
   },
   {
     short: 'CNSA-EDU',
-    display: 'CNSA imagery (educational fair-use)',
+    display: 'CNSA imagery (no published licence)',
     url: 'https://www.cnsa.gov.cn/english/',
     rationale:
-      'China National Space Administration publishes Tianwen-1 / Zhurong (Mars) and Chang’e (Moon) imagery on cnsa.gov.cn without a formal Creative Commons license. Standard practice across the planetary-science community (Planetary Society, academic publications, Xinhua redistribution) is editorial / educational reuse with full attribution. Orrery embeds with the canonical "CNSA / PEC" attribution string under this tag. Reused across #PD-mars (Zhurong panorama) and the upcoming #PC (Chang’e 2 regional + Chang’e lander panoramas). This entry is the deliberate precedent for non-Western agencies that publish imagery without formal CC licensing.',
+      "China National Space Administration publishes no licence for its imagery; its site asks anyone who wants to mirror or copy its information to obtain written permission first (cnsa.gov.cn, read 2026-12-26). No shipped image uses this label since 0.9.16: the Chang'e panoramas Orrery shows are labelled fair-use-agency. Kept for unshipped configs (the Zhurong panoramas, fleet curation), which need the same review before they ship.",
     requires_attribution: true,
     share_alike: false,
   },
@@ -273,16 +303,26 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     display: 'LROC website images (copyrighted; educational use permitted with credit)',
     url: 'https://lroc.im-ldi.com/about/terms',
     rationale:
-      'The LROC PDS archive is public domain, but images on the LROC website (Featured Images, Featured Sites, curated products, downloads, non-PDS interfaces) are copyrighted. The LROC terms encourage and permit educational use by schools, museums and other organisations without prior permission when cited “NASA/GSFC/Arizona State University”; commercial use needs permission. Orrery is a non-commercial open-source educational site. Terms verified 2026-11-09.',
+      'The LROC PDS archive is public domain, but images on the LROC website (Featured Images, Featured Sites, curated products, downloads, non-PDS interfaces) are copyrighted. The LROC terms encourage and permit educational use by schools, museums and other organisations without prior permission when cited “NASA/GSFC/Intuitive Machines” (the LROC science office moved from Arizona State University); commercial use needs permission. Orrery is a non-commercial open-source educational site. Terms read 2026-12-26.',
+    requires_attribution: true,
+    share_alike: false,
+  },
+  {
+    // JAXA science data (Kaguya/SELENE) released under the ISAS Data Policy (read 2026-12-26).
+    short: 'ISAS-DATA',
+    display: 'ISAS/JAXA open science data (ISAS Data Policy)',
+    url: 'https://www.isas.jaxa.jp/en/researchers/data-policy/',
+    rationale:
+      'Kaguya (SELENE) science data are ISAS/JAXA open data: free of charge for commercial or non-commercial use, and may be copied, forwarded or modified, provided the origin is credited as "ISAS/JAXA" and any modification is stated (ISAS Data Policy). Redistributed here as crops of the USGS Astrogeology Analysis Ready Data.',
     requires_attribution: true,
     share_alike: false,
   },
   {
     short: 'JAXA-OPEN',
-    display: 'JAXA imagery (open distribution)',
+    display: 'JAXA website material (JAXA site policy)',
     url: 'https://global.jaxa.jp/policy.html',
     rationale:
-      'Japan Aerospace Exploration Agency publishes mission imagery (Hayabusa2, SLIM, MMX, ISAS planetary missions) under a permissive "open data" policy permitting non-commercial reuse with attribution. No formal Creative Commons label. Mirrors the CNSA-EDU / ISRO-EDU precedent. Canonical attribution: "JAXA" or mission-specific string ("JAXA / SLIM Team", "JAXA / Sora-Q LEV-2").',
+      'JAXA website material may be used without permission for press, scientific research, educational and private use, credited "Courtesy of JAXA" (naming any co-owner). It may not be modified: trimming, cropping, recolouring and flipping are named. Orrery ships these images only resized or padded, never cropped or recoloured (its square thumbnails are padded, see PAD_SQUARE_SLOTS in scripts/vision/crop-variants.ts), and is non-commercial; commercial use needs JAXA\'s permission (JAXA site policy, read 2026-12-26).',
     requires_attribution: true,
     share_alike: false,
   },
@@ -301,6 +341,16 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     url: 'https://bjj.mmedia.is/acknow.html',
     rationale:
       'Björn Jónsson processes NASA PDS public-domain imaging data (Voyager + Galileo SSI etc.) into ready-to-use equirectangular planetary maps. The source data is PD-NASA; his processing is publicly available with attribution per the site policy ("e.g. created by Björn Jónsson or something equivalent"). Used for the /explore Galilean-moon textures (#287 Slice B) since Solar System Scope doesn\'t publish maps for the outer-system bodies.',
+    requires_attribution: true,
+    share_alike: false,
+  },
+  {
+    // CNSA lander panoramas (Chang'e 5, 6): no licence exists; fair use, owner decision 2026-12-26.
+    short: 'fair-use-agency',
+    display: 'Agency image without a licence (fair use)',
+    url: 'https://www.copyright.gov/title17/92chap1.html#107',
+    rationale:
+      'Surface panorama from a CNSA lander camera, shown under fair use (17 U.S.C. §107): non-commercial, educational, factual mission imagery that CNSA publishes without any licence and does not sell. CNSA offers no licence for reuse; copying from its site needs written permission. Shown on Orrery only and not offered for reuse (owner decision, rights pass 2026-12-26). A rightsholder who objects can open an issue on the repository and the image is removed.',
     requires_attribution: true,
     share_alike: false,
   },
@@ -374,10 +424,10 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     // editorial copy authored by maintainers). Not used for redistributed
     // imagery; only valid in `text-sources.json`.
     short: 'Orrery-Original',
-    display: 'Original prose by Orrery maintainers (MIT-licensed alongside source)',
-    url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+    display: 'Original prose by Orrery maintainers (CC BY 4.0)',
+    url: 'https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md',
     rationale:
-      'Written by the Orrery maintainers and released under the project MIT license. Reuse permitted under MIT terms.',
+      'Written by the Orrery maintainers and licensed under CC BY 4.0 (CONTENT-LICENSE.md). Reuse permitted with credit.',
     requires_attribution: true,
     share_alike: false,
   },
@@ -385,10 +435,10 @@ export const LICENSE_ALLOWLIST: readonly LicenseAllowlistEntry[] = [
     // An Orrery rendering of one of its own 3D models, used as a hero only where no free
     // photograph or artist impression exists (Isar Spectrum, operator 2026-11-27).
     short: 'Orrery-Render',
-    display: 'Rendering by Orrery from its own 3D model (MIT-licensed alongside source)',
-    url: 'https://github.com/chipi/orrery/blob/main/LICENSE',
+    display: 'Rendering by Orrery from its own 3D model (CC BY 4.0)',
+    url: 'https://github.com/chipi/orrery/blob/main/CONTENT-LICENSE.md',
     rationale:
-      'Rendered by Orrery from a model in its own source code and released under the project MIT license. Reuse permitted under MIT terms.',
+      'Rendered by Orrery from a model in its own source code and licensed under CC BY 4.0 (CONTENT-LICENSE.md). Reuse permitted with credit.',
     requires_attribution: true,
     share_alike: false,
   },
@@ -421,6 +471,14 @@ export function normaliseLicenseShortName(raw: string): string {
   const cleaned = untagged.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
   if (!cleaned) return raw;
   switch (cleaned) {
+    case 'GFDL 1.2':
+    case 'GFDL-1.2':
+      return 'GFDL-1.2';
+    case 'ATTRIBUTION':
+      return 'Attribution';
+    case 'NO RESTRICTIONS':
+    case 'NO KNOWN COPYRIGHT RESTRICTIONS':
+      return 'No-known-restrictions';
     case 'PUBLIC DOMAIN':
     case 'PD':
       return 'PD-Old';

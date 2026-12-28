@@ -31,6 +31,8 @@ export type FlightComputerId =
   | 'change-coast'
   | 'change-second-entry'
   | 'landing-throttle'
+  // a predictor-corrector flying its baked bank schedule (RFC-047)
+  | 'predictor'
   // the contrast: a sample capsule falling home with nothing on board to steer it
   | 'ballistic'
   // under a canopy nothing steers: named so the HUD does not go quiet (D, 2026-12-10)
@@ -117,13 +119,15 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     id: 'orion-up-control',
     science: { tab: 'mission-phases', section: 'skip-entry' },
     labGoal: 'entry-computer',
-    module: 'systems/apollo-entry-guidance',
+    // PredGuid's numeric predictor flies up control and the coast (AAS 24-174, ADR-113)
+    module: 'systems/entry-predictor',
   },
   'orion-ballistic': {
     id: 'orion-ballistic',
     science: { tab: 'mission-phases', section: 'skip-entry' },
     labGoal: 'entry-computer',
-    module: 'systems/apollo-entry-guidance',
+    // PredGuid's numeric predictor flies up control and the coast (AAS 24-174, ADR-113)
+    module: 'systems/entry-predictor',
   },
   'orion-final': {
     id: 'orion-final',
@@ -148,6 +152,12 @@ export const FLIGHT_COMPUTERS: Record<FlightComputerId, FlightComputer> = {
     science: { tab: 'mission-phases', section: 'skip-entry' },
     labGoal: 'entry-computer',
     module: 'systems/apollo-entry-guidance',
+  },
+  predictor: {
+    id: 'predictor',
+    science: { tab: 'mission-phases', section: 'skip-entry' },
+    labGoal: 'entry-computer',
+    module: 'systems/entry-predictor',
   },
   'landing-throttle': {
     id: 'landing-throttle',
@@ -191,6 +201,9 @@ const DESCENT: Record<DescentGuidanceMode, FlightComputerId> = {
   kepler: 'cmc-kepler',
   final: 'cmc-final',
   throttle: 'landing-throttle',
+  predict: 'predictor',
+  'predict-coast': 'predictor',
+  'predict-final': 'predictor',
 };
 
 /**
@@ -209,8 +222,9 @@ export function ascentComputer(s: {
   return FLIGHT_COMPUTERS[ASCENT[s.guidanceMode]];
 }
 
-// Orion's PredGuid phases (AAS 24-174) and Chang'e's skip phases, for the CMC programs that fly
-// them in the model (ADR-105). A mode with no entry here keeps its Apollo name.
+// Orion's PredGuid phases (AAS 24-174) and Chang'e's skip phases. Orion flies PredGuid: the CMC's
+// programs with a numeric predictor in up control and the coast (ADR-113); the modes are the
+// CMC's names, baked with each command. A mode with no entry here keeps its Apollo name.
 const SKIP_NAMES: Record<
   'orion' | 'change',
   Partial<Record<DescentGuidanceMode, FlightComputerId>>
@@ -228,6 +242,10 @@ const SKIP_NAMES: Record<
     upcontrol: 'change-first-entry',
     kepler: 'change-coast',
     final: 'change-second-entry',
+    // the predictor-corrector (RFC-047) under the same phase names
+    predict: 'change-first-entry',
+    'predict-coast': 'change-coast',
+    'predict-final': 'change-second-entry',
   },
 };
 

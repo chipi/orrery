@@ -334,7 +334,10 @@
       ctx.fillStyle = r.textDim;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(t('lab.fig.flown-with-lift'), inner.x, y);
+      const heading = refs.every((ref) => ref.lifting)
+        ? 'lab.fig.flown-with-lift'
+        : 'lab.fig.flown-ballistic';
+      ctx.fillText(t(heading), inner.x, y);
       y += 16;
       for (const ref of refs) {
         ctx.fillStyle = r.cool;

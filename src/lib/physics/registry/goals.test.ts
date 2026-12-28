@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { REGISTRY } from './index';
 import { GOALS, NOT_A_GOAL_FORMULA } from './goals';
 import { stationTleBlock } from '../satellite/stations';
+import { REFERENCE_CASES } from '../reference-cases';
 
 /**
  * S2c coverage CI + wire integrity (Fable-5 rounds: bidirectional coverage,
@@ -531,6 +532,10 @@ describe('M-return · deorbit + entry heating', () => {
     expect(corridor.values.corridorWidthDeg.value).toBeLessThan(10);
     expect(corridor.values.peakDecelG.value).toBeGreaterThan(200);
     expect(corridor.values.peakDecelG.value).toBeLessThan(300);
+    // The entry flies the probe's targeted angle, -8.6° (R54), as a magnitude.
+    expect(g.path[1].presetInputs?.flightPathAngleDeg).toBe(
+      -REFERENCE_CASES.galileoProbe.values.entryAngle.value,
+    );
     // The entry: >200 g and an entry energy an order beyond any lunar return.
     const entry = run(1);
     expect(entry.status.ok).toBe(true);
@@ -1356,9 +1361,14 @@ describe('systems · ascent guidance (PEG lofts the arc, via the real integrator
   it('PEG lofts the arc below the horizon and still reaches orbit', () => {
     const r = compute('ascent-guidance', { upperThrustKN: 220, targetOrbitAltKm: 200 });
     expect(r.status.ok).toBe(true);
-    // the signature of closed-loop PEG on a low-TWR stage: commanded pitch goes negative.
-    expect(r.values.minPitchDeg.value).toBeLessThan(0);
-    expect(r.values.minPitchDeg.value).toBeGreaterThan(-40); // sane loft, not inverted
+    // the signature of closed-loop PEG on a low-TWR stage: commanded pitch goes negative
+    // (powered flight only; the coast after cutoff holds its last attitude, which is not a command).
+    const fig0 = r.figure as { minPitchDeg: number };
+    expect(fig0.minPitchDeg).toBeLessThan(0);
+    expect(fig0.minPitchDeg).toBeGreaterThan(-40); // sane loft, not inverted
+    // the loft climbs well above the 200 km target before settling into orbit.
+    expect(r.values.loftPeakKm.value).toBeGreaterThan(200);
+    expect(r.values.loftPeakKm.value).toBeLessThan(400);
     // the open→closed handoff happens partway into the flight (after the atmosphere).
     expect(r.values.handoffTimeS.value).toBeGreaterThan(30);
     expect(r.values.handoffTimeS.value).toBeLessThan(r.values.burnTimeS.value);
@@ -1374,6 +1384,14 @@ describe('systems · ascent guidance (PEG lofts the arc, via the real integrator
     // the timeline has both regimes.
     expect(fig.samples.some((s) => !s.closedLoop)).toBe(true); // open-loop table phase
     expect(fig.samples.some((s) => s.closedLoop)).toBe(true); // closed-loop PEG phase
+  });
+
+  it("lower upper-stage thrust lofts higher (the goal's lesson), 150 → 320 kN", () => {
+    const peak = (kN: number) =>
+      compute('ascent-guidance', { upperThrustKN: kN, targetOrbitAltKm: 200 }).values.loftPeakKm
+        .value;
+    const peaks = [150, 180, 210, 240, 270, 300, 320].map(peak);
+    for (let i = 1; i < peaks.length; i++) expect(peaks[i]).toBeLessThan(peaks[i - 1]);
   });
 
   it('flying-computer is the first systems-family goal', () => {
@@ -1458,15 +1476,17 @@ describe('systems · re-entry lift steering (lift widens the corridor)', () => {
     expect(hi.liftWidthDeg).toBeGreaterThan(fig.liftWidthDeg);
   });
 
-  it('entry-computer is the third systems-family goal (corridor, range control, closed loop)', () => {
+  it('entry-computer is the third systems-family goal (corridor, range control, closed loop, predictor)', () => {
     const g = GOALS.get('entry-computer')!;
     expect(g.family).toBe('systems');
     // entry-steering (lift widens the corridor) → entry-range-control (steer to a target) →
-    // entry-closed-loop (a planned bank against the Apollo computer, ADR-104).
+    // entry-closed-loop (a planned bank against the Apollo computer, ADR-104) → entry-predictor
+    // (the predictor-corrector flies the entry ahead to pick its bank, RFC-047).
     expect(g.path.map((s) => s.formulaId)).toEqual([
       'entry-steering',
       'entry-range-control',
       'entry-closed-loop',
+      'entry-predictor',
     ]);
   });
 });

@@ -23,7 +23,14 @@ import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants
 import { SCALE_3D, SUN_SCENE_RADIUS } from '$lib/fly-scene-constants';
 import { isRockBody, rockGeometry } from '$lib/three/fly-rock';
 import { earthOrbitPath, orbitPath } from '$lib/physics/transfer/mission-arc';
-import { MOON_SIDEREAL_PERIOD_DAYS } from '$lib/physics/util/constants';
+import { MOON_SIDEREAL_PERIOD_DAYS, SIM_DAY_0_JD } from '$lib/physics/util/constants';
+import { moonOrbitSense, moonOrbitalLongitude } from '$lib/physics/ephemeris/moon-phases';
+import { ensureMoonPhases } from '$lib/data/moon-phases';
+import { MOON_JUMP_DAYS, followMoonPhase, moonMaxStep } from '$lib/three/moon-phase-follow';
+
+/** One frame's clock for the decorative moons: the sim day and the wall-clock seconds since the
+ *  last frame. */
+export type MoonClock = { simDay: number; dtS: number };
 
 /**
  * Static heliocentric-scene builder. Extracted from
@@ -196,12 +203,13 @@ export interface HelioSceneHandles {
   setMoonsVisible: (visible: boolean, parent?: string) => void;
   /** Update moon meshes + orbit-ring centres for one parent planet.
    *  Component calls this each frame for every planet whose moons
-   *  should track. Phase angle = simDay × 2π / periodDays. */
+   *  should track. Each moon heads for its true orbital longitude on the sim date at no more than
+   *  a calm on-screen rate (`moon-phase-follow.ts`). */
   updateMoonsForParent: (
     parent: DestinationId | 'earth',
     parentX: number,
     parentZ: number,
-    simDay: number,
+    clock: MoonClock,
     parentY?: number,
   ) => void;
   /** Highlight the moon a plan flight targets (lowercase name, `europa`) or clear it with null:
@@ -273,6 +281,8 @@ function buildDestinationMesh(style: DestinationStyle, map: THREE.Texture | null
 }
 
 export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
+  // the moons' true longitudes load after the scene; until then they drift (moon-phases)
+  void ensureMoonPhases().catch(() => {});
   const scene = new THREE.Scene();
   // The sky colour as the scene's background, not only the renderer's clear colour: the clear
   // value is converted once, for the screen, so the composer's linear target (medium tier and up)
@@ -621,16 +631,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
   // /explore satellites pattern (PRD-026, GH #287 Slice D) compressed
   // to /fly's smaller per-planet body radii. Each moon is a small
   // textureless coloured sphere; each orbit is a thin line loop
-  // centred on the parent planet. Positions update per frame from a
-  // wall-clock drift phase (see updateMoonsForParent). Hidden by
+  // centred on the parent planet. Positions update per frame toward the moon's true orbital
+  // longitude on the sim date, at a calm capped rate (see updateMoonsForParent). Hidden by
   // default; toggled on by setMoonsVisible (gated via the science-lens
   // "moons" layer in the calling component).
   //
-  // Wall-clock seconds that map to one real orbital day of moon drift.
-  // Picked so the fastest moon (Phobos, 0.32 d) takes ~10 s per scene
-  // revolution — a calm, readable drift rather than the old simSpeed-
-  // coupled strobe. Relative speeds are preserved linearly.
-  const MOON_SCENE_SECONDS_PER_DAY = 31.25;
   type MoonSpec = {
     parent: DestinationId | 'earth';
     name: string;
@@ -752,6 +757,11 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     mesh: THREE.Mesh;
     orbit: THREE.LineLoop;
     textured: boolean;
+    /** On-screen orbital angle (rad); null until first placed or after being hidden. */
+    phase: number | null;
+    lastSimDay: number | null;
+    /** Whether a true longitude has arrived (the fit table and the Moon's decade load late). */
+    placed: boolean;
   };
   const moonEntries: MoonEntry[] = [];
   const MOON_HIGHLIGHT_COLOR = 0x889fe7;
@@ -795,7 +805,15 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     );
     orbit.visible = false;
     scene.add(orbit);
-    moonEntries.push({ spec, mesh, orbit, textured: false });
+    moonEntries.push({
+      spec,
+      mesh,
+      orbit,
+      textured: false,
+      phase: null,
+      lastSimDay: null,
+      placed: false,
+    });
   }
   let moonsVisible = false;
   let moonsParent: string | null = null;
@@ -823,40 +841,51 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
     }
     applyMoonVisibility();
   }
-  /** Update every moon's position + orbit-ring centre for the given
-   *  parent-planet world position + a wall-clock drift phase. Component
-   *  calls this once per frame for each parent (Earth + every context
-   *  planet). Phase is driven by `driftSec` — real wall-clock seconds
-   *  the caller accumulates ONLY while the sim plays (decoupled from
-   *  simSpeed) — so the moons read as a calm drift at any play speed
-   *  instead of strobing, and hold still during cinematic freezes.
-   *  Per-moon offset keeps them from all aligning at drift 0. */
+  /** Update every moon's position + orbit-ring centre for the given parent-planet world
+   *  position. Called once per frame for each parent (Earth + every context planet) with the sim
+   *  day and the frame's wall-clock seconds (0 through a cinematic freeze): each moon heads for
+   *  its true orbital longitude at no more than the calm cap, so nothing strobes at speed and the
+   *  moons sit where they really were when the clock is slow or paused. */
   function updateMoonsForParent(
     parent: DestinationId | 'earth',
     parentX: number,
     parentZ: number,
-    driftSec: number,
+    clock: MoonClock,
     parentY = 0,
   ): void {
-    if (!moonsVisible && targetMoonName === null) return;
+    if (!moonsVisible && targetMoonName === null) {
+      for (const m of moonEntries) if (m.spec.parent === parent) m.phase = null;
+      return;
+    }
     for (const m of moonEntries) {
       if (m.spec.parent !== parent) continue;
-      if (!moonsVisible && !isTargetMoon(m)) continue;
+      if (!moonsVisible && !isTargetMoon(m)) {
+        m.phase = null;
+        continue;
+      }
       m.orbit.position.set(parentX, parentY, parentZ);
       // Inclination-tilt the orbit ring around the X axis so it
       // visibly diverges from the ecliptic.
       m.orbit.rotation.x = (m.spec.inclDeg * Math.PI) / 180;
-      // Moon mesh: ride the orbit at the current phase angle. One scene
-      // revolution = periodDays × MOON_SCENE_SECONDS_PER_DAY wall-clock
-      // seconds, so real relative speeds are preserved (Io still laps
-      // Callisto) but compressed into a calm range: Phobos ~10 s/rev,
-      // Iapetus barely drifts. Nothing strobes, nothing is dead-static.
-      const sceneSecondsPerRev = m.spec.periodDays * MOON_SCENE_SECONDS_PER_DAY;
-      const phase =
-        (driftSec / sceneSecondsPerRev) * Math.PI * 2 +
-        // Deterministic per-moon offset so a fresh load doesn't
-        // line every moon up at phase 0.
-        m.spec.name.charCodeAt(0) * 0.37;
+      // Moon mesh: toward its true orbital longitude on the sim date, never faster than the calm
+      // cap (Phobos ~10 s a turn, relative speeds kept), on it at once after a jump of the date.
+      // Scene x is ecliptic X and scene z ecliptic Y, so the angle from +x toward +z is the
+      // longitude.
+      const id = m.spec.name.toLowerCase();
+      const jump = m.lastSimDay !== null && Math.abs(clock.simDay - m.lastSimDay) > MOON_JUMP_DAYS;
+      m.lastSimDay = clock.simDay;
+      const target = moonOrbitalLongitude(id, SIM_DAY_0_JD + clock.simDay);
+      // the first true longitude puts the moon on it at once, not a capped crawl
+      const first = target !== null && !m.placed;
+      if (target !== null) m.placed = true;
+      const phase = followMoonPhase(
+        m.phase,
+        target,
+        moonMaxStep(m.spec.periodDays, clock.dtS),
+        moonOrbitSense(id),
+        jump || first,
+      );
+      m.phase = phase;
       const x = parentX + Math.cos(phase) * m.spec.orbitUnits;
       const z = parentZ + Math.sin(phase) * m.spec.orbitUnits;
       m.mesh.position.set(x, parentY, z);

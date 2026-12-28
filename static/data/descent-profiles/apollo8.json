@@ -12,8 +12,10 @@
     "flightPathAngleDeg": 6.5
   },
   "entryMassKg": 5560,
-  "entryCdA": 17.7,
+  "entryCdA": 15,
   "liftToDragRatio": 0.3,
+  "entryInclinationDeg": 37.22,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 2393,
   "entryGuidance": "apollo-cmc",
   "archetype": "EARTH_CAPSULE_REENTRY",
@@ -26,16 +28,20 @@
   "source_tier": "flagship",
   "provenance": [
     {
-      "l": "Apollo 8 Mission Report (NASA MSC-PA-R-69-1) — entry interface 36,221 ft/s (11.04 km/s), −6.48° FPA; entry aero L/D 0.3 + BC 313.5 (Apollo CM)",
+      "l": "Apollo 8 Mission Report (NASA MSC-PA-R-69-1) — entry interface 36,221 ft/s (11.04 km/s), −6.48° FPA; entry aero L/D 0.3 (Apollo CM; drag area from NASA TN D-5399)",
       "u": "https://www.nasa.gov/history/afj/ap08fj/"
     },
     {
-      "l": "Apollo 8 Mission Report (MSC-PA-R-69-1): entry 146:46:12.8 at 36,217 ft/s, -6.50°; 6.84 g; drogue 146:54:47.8, main 146:55:38.9, landing 147:00:42",
+      "l": "Apollo 8 Mission Report (MSC-PA-R-69-1): entry 146:46:12.8 at 36,217 ft/s, -6.50°; 6.84 g; drogue 146:54:47.8, main 146:55:38.9, landing 147:00:42. Entry inclination 37.22° (Earth's rotation, 0.9.16): Apollo 8 Mission Report MSC-PA-R-69-1, Table 5-V: entry heading 121.57° at 20.83° N",
       "u": "https://ntrs.nasa.gov/api/citations/19700033031/downloads/19700033031.pdf"
     },
     {
       "l": "NASA SP-4029, \"Entry, Splashdown, and Recovery\" table, Apollo 8 column: flotation attitude \"Inverted\" (stable II), uprighting time \"6.0\" minutes (realAfterS 360 s). When the capsule turned over is not given: drawn 3 s after splashdown. Entry range 1,292 n mi (2,393 km), the target range flown: the guided entry flies it inside the atmosphere, as the flown up-control did, with no skip out (6.84 g maximum, splashdown 869 s after entry)",
       "u": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-40_Entry_Splashdown_and_Recovery.htm"
+    },
+    {
+      "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
+      "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
     }
   ],
   "estimatedFields": [

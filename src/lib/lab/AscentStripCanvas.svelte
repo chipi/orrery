@@ -186,7 +186,7 @@
     } else if (guidance) {
       parts.push(
         `${t('lab.f.guidance.handoff')} T+${tplus(guidance.handoffTimeS)}`,
-        `${t('lab.f.guidance.minpitch')} ${deg(guidance.minPitchDeg)}`,
+        `${t('lab.f.guidance.loftpeak')} ${km(Math.round(guidance.loftPeakKm))}`,
       );
     }
     parts.push(events.map((e) => `${evName(e.type)} T+${tplus(e.t)}`).join(', '));

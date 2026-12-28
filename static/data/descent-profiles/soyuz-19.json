@@ -12,8 +12,10 @@
     "flightPathAngleDeg": 1.578
   },
   "entryMassKg": 2900,
-  "entryCdA": 5.44,
+  "entryCdA": 4.62,
   "liftToDragRatio": 0.3,
+  "entryInclinationDeg": 51.75,
+  "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 3000,
   "estimatedFields": [
     "entryMassKg",
@@ -40,6 +42,10 @@
     {
       "l": "Entry state, mass and parachute as Soyuz 11 (the same descent module class; the 7K-TM's own entry mass not found)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
+    },
+    {
+      "l": "Entry inclination 51.75° (Earth's rotation, 0.9.16): NASA JSC-09835, Apollo Soyuz Mission 5-Day Report (1975): Soyuz orbit 51.75°",
+      "u": "https://ntrs.nasa.gov/api/citations/19760006056/downloads/19760006056.pdf"
     }
   ],
   "beats": [

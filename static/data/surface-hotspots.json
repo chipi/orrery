@@ -2108,7 +2108,6 @@
           "confidence": "LROC post 929 text; centred on the lander ring (not visible at this Sun angle); low: elongated roughly north-south; not distinguishable at 78 deg incidence, so the ring cannot be checked against the image"
         }
       ],
-      "hotspot_tier3_panorama": "/images/hotspots/moon/change3/tier3-pan.jpg",
       "hotspot_tier2_regional_source": "/images/hotspots/moon/change3/tier2-regional.jpg",
       "hotspot_tier2_regional_ground_m": 25856,
       "hotspot_tier2_ground_m": 876.2,

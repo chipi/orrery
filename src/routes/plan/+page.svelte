@@ -37,7 +37,9 @@
   import PlanBurns from '$lib/components/PlanBurns.svelte';
   import PlanRocketCheck from '$lib/components/PlanRocketCheck.svelte';
   import { trackFilterChange, trackPlanRun, trackPlanWindowSelect } from '$lib/analytics';
-  import { getRockets, getPorkchopGrid, getMission } from '$lib/data';
+  import { getRockets } from '$lib/data/bodies';
+  import { getPorkchopGrid } from '$lib/data/plan';
+  import { getMission } from '$lib/data/missions';
   import { localeFromPage, localHref } from '$lib/locale';
   import { localizeHref } from '$lib/paraglide/runtime';
   import type { Rocket } from '$types/rocket';

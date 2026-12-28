@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { page } from '$app/state';
-  import { getRockets } from '$lib/data';
+  import { getRockets } from '$lib/data/bodies';
   import type { Rocket } from '$types/rocket';
   import AgencyBadge from '$lib/components/AgencyBadge.svelte';
   import { localeFromPage, localHref } from '$lib/locale';

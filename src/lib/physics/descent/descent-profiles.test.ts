@@ -202,9 +202,14 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
 
   // Gemini VIII on its sourced state, range and drag coefficient (0.9.17): flown 5.4 g (NASA TM
   // X-58100, Table I), reads 5.89 g. Gemini VII reads 5.22 g against its mission report's 4.5 g.
-  it('gemini8 peaks near its flown 5.4 g (±15 %)', () => {
-    const { s } = flight('gemini8');
-    expectInRange(s.entryPeakDecel.g, 5.4 * 0.85, 5.4 * 1.15, 'gemini8 entry peak (5.4 g flown)');
+  // Gemini XII on Table I's state and its derived range (0.9.17): flown 6.2 g, reads 5.35 g. Gemini
+  // III reads 5.33 g against 4.3 (one bank where the crew flew 45-60° with a reversal; not checked).
+  it.each([
+    ['gemini8', 5.4],
+    ['gemini12', 6.2],
+  ])('%s peaks near its flown %s g (±15 %%)', (id, g) => {
+    const { s } = flight(id);
+    expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);
   });
 
   it('covers every authored lifting capsule (>=10)', () => {

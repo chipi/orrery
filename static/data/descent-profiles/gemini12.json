@@ -7,19 +7,18 @@
     "lon": -69.95
   },
   "entryState": {
-    "altitudeM": 122000,
-    "velocityMs": 7820,
-    "flightPathAngleDeg": 1.613
+    "altitudeM": 121920,
+    "velocityMs": 7422.8,
+    "flightPathAngleDeg": 1.55
   },
   "entryMassKg": 2000,
-  "entryCdA": 5.1,
+  "entryCdA": 6.4,
   "liftToDragRatio": 0.19,
   "entryInclinationDeg": 28.87,
-  "entrySpeedFrame": "inertial",
-  "targetDownrangeKm": 2800,
+  "entrySpeedFrame": "relative",
+  "targetDownrangeKm": 2917,
   "estimatedFields": [
     "targetDownrangeKm",
-    "flightPathAngleDeg",
     "entryCdA",
     "parachuteCdA",
     "terminalCdA"
@@ -42,12 +41,22 @@
       "u": "https://www.ibiblio.org/apollo/Documents/Gemini12MissionReport.pdf"
     },
     {
-      "l": "Estimated entry angle retuned 1.5° → 1.575° for the US Standard Atmosphere 1976 table (2026-11-25), and 1.575° → 1.613° for the Gemini drag area recalibrated to Apollo 4's flight-derived Cd 1.25 (2026-12-27), to the flown 6.2-6.4 g (Gemini XII Mission Report)",
+      "l": "Estimated entry angle retuned 1.5° → 1.575° for the US Standard Atmosphere 1976 table (2026-11-25), and 1.575° → 1.613° for the Gemini drag area recalibrated to Apollo 4's flight-derived Cd 1.25 (2026-12-27), to the flown 6.2-6.4 g (Gemini XII Mission Report) (superseded in 0.9.17: Table I's sourced state below)",
       "u": "https://www.pdas.com/bigtables.html"
     },
     {
       "l": "Entry inclination 28.87° (Earth's rotation, 0.9.16): NASA SP-4002, Appendix 1 Table A: inclination at retrofire 28.87°",
       "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
+    },
+    {
+      "l": "NASA TM X-58100 (Whitnah & Howes, 1972), Table I: relative velocity at 400,000 ft 24,353 ft/s, relative flight-path angle 1.55°, maximum load factor 6.2 g. Flown here (0.9.17), Earth-relative.",
+      "u": "https://ntrs.nasa.gov/citations/19730014059"
+    },
+    {
+      "l": "Range 2,917 km (0.9.17), derived: the Gemini XII Mission Report (MSC-G-R-67-1), Table 5.1.5-VII, puts guidance initiate at 28.069 N, 87.319 W and the planned landing at 24° 35' N, 70° 00' W (landed 2.6 n mi off): 953.6 n mi great circle, plus about 606-622 n mi for the 158 s from 400,000 ft to guidance initiate at 24,353 ft/s; about 1,575 n mi."
+    },
+    {
+      "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed)."
     }
   ]
 }

@@ -12,7 +12,7 @@
     "flightPathAngleDeg": 1.624
   },
   "entryMassKg": 2000,
-  "entryCdA": 5.1,
+  "entryCdA": 6.4,
   "liftToDragRatio": 0.19,
   "entryInclinationDeg": 32.53,
   "entrySpeedFrame": "inertial",
@@ -44,6 +44,9 @@
     {
       "l": "Estimated entry angle retuned 1.5° → 1.585° for the US Standard Atmosphere 1976 table (2026-11-25), and 1.585° → 1.624° for the Gemini drag area recalibrated to Apollo 4's flight-derived Cd 1.25 (2026-12-27), to the flown 7.7 g (Gemini IV Mission Report)",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed)."
     }
   ]
 }

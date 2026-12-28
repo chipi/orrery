@@ -53,6 +53,9 @@
       20.5
     ]
   ],
+  "injectionOrbit": {
+    "perigeeAltM": 342000
+  },
   "stages": [
     {
       "name": "P80",
@@ -91,8 +94,8 @@
     },
     {
       "name": "AVUM",
-      "wetKg": 1150,
-      "dryKg": 600,
+      "wetKg": 1200,
+      "dryKg": 650,
       "thrustVacKN": 2.45,
       "ispVacS": 314.6,
       "engines": 1,
@@ -117,7 +120,7 @@
   },
   "provenance": [
     {
-      "l": "Arianespace VV12 (Aeolus) launch kit: P80 separation +1:54, Zefiro 23 separation +3:37, Zefiro 9 ignition +3:51, fairing +3:56, Zefiro 9 separation +6:30, AVUM ignition +8:03 and first cutoff +16:37; Aeolus 1,357 kg plus a 77 kg adapter (1,436 kg, the vehicle payload); sun-synchronous orbit at 96.7 degrees. The vehicle default is this flight; page 8, MISSION PROFILE (0.9.17): P80 separation T=114 s, Z=53 km, V=1,776 m/s; Zefiro 23 separation 217 s, 127 km, 3,906 m/s; Zefiro 9 separation 390 s, 213 km, 7,397 m/s; AVUM first cutoff 997 s, 353 km, 7,752 m/s (V is 0 at liftoff, so Earth-relative). The pitch table is fitted to these four (0.9.17): the model reads 46 km / 1,740 m/s, 136 km / 3,840 m/s, 216 km / 7,473 m/s and a first cutoff at 915 s, 365 km",
+      "l": "Arianespace VV12 (Aeolus) launch kit: P80 separation +1:54, Zefiro 23 separation +3:37, Zefiro 9 ignition +3:51, fairing +3:56, Zefiro 9 separation +6:30, AVUM ignition +8:03 and first cutoff +16:37; Aeolus 1,357 kg plus a 77 kg adapter (1,436 kg, the vehicle payload); sun-synchronous orbit at 96.7 degrees. The vehicle default is this flight; page 8, MISSION PROFILE (0.9.17): P80 separation T=114 s, Z=53 km, V=1,776 m/s; Zefiro 23 separation 217 s, 127 km, 3,906 m/s; Zefiro 9 separation 390 s, 213 km, 7,397 m/s; AVUM first cutoff 997 s, 353 km, 7,752 m/s (V is 0 at liftoff, so Earth-relative). The pitch table is fitted to these four (0.9.17): the model reads 46 km / 1,740 m/s, 136 km / 3,840 m/s, 216 km / 7,473 m/s and a first cutoff at 915 s, 365 km First AVUM burn cutoff (0.9.17), derived: VV12's page-8 cutoff state, 353 km and 7,752 m/s Earth-fixed at 997 s on a 96.7 degree orbit, is circular speed there (about 7,696 m/s inertial against 7,706 m/s circular at the 6,713 km geocentric radius of 353 km above the ellipsoid near 68 N), so the burn ended on a near-circular orbit; on the model's 6,371 km sphere that radius is 342 km, the perigee the AVUM burns to (injectionOrbit.perigeeAltM). Before, the model stopped at the first 140 km perigee (140 x 371 km, 915 s).",
       "u": "https://sky-brokers.com/wp-content/uploads/2025/07/Arianespace-Launchkit-VV12-ESA-Aeolus.pdf"
     },
     {
@@ -137,7 +140,7 @@
       "u": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega_launcher"
     },
     {
-      "l": "Fitted, not published: the AVUM dry mass of 600 kg (the 147 kg figure appears to cover the propulsion module only; Vega C AVUM+ is 695 kg empty), fitted so the first AVUM cutoff lands at VV12 +16:37 and VV06 +16:23; the pitch table, fitted to the VV06 staging altitudes (refitted in 0.9.17 to VV12's own states, below); the coasts between the solid stages (burnout to separation) from the published burn and separation times. The model still reaches Zefiro 9 separation about 0.4 km/s faster than the VV06 figure",
+      "l": "Fitted, not published: the AVUM dry mass of 650 kg (the 147 kg figure appears to cover the propulsion module only; Vega C AVUM+ is 695 kg empty), fitted so the first AVUM cutoff lands at VV12 +16:37 (600 kg until 0.9.17, fitted then to the generic 140 km perigee cutoff, which VV12 did not fly); the pitch table, fitted to the VV06 staging altitudes (refitted in 0.9.17 to VV12's own states, below); the coasts between the solid stages (burnout to separation) from the published burn and separation times. The model still reaches Zefiro 9 separation about 0.4 km/s faster than the VV06 figure",
       "u": "https://en.wikipedia.org/wiki/Vega_(rocket)"
     },
     {

@@ -40,6 +40,10 @@
     {
       "l": "NSSDCA (secondary): \"The sample return cabin was 50 cm in diameter and had a mass of 39 kg\"; \"landed approximately 80 km SE of the city of Dzhezkazgan\" (the point drawn is an estimate from that); entryCdA 0.18 m² = an estimated sphere Cd 0.92 on 0.5 m",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-072A"
+    },
+    {
+      "l": "Entry angle (0.9.17 check): Popov's Russian original names these capsules (\"Спускаемые аппараты автоматических космических аппаратов «Луна-16, -20 и -24»\") and gives the cause of the 350 g: \"Вследствие большого угла входа в атмосферу Земли\" (because of the large entry angle); it prints no angle. For a ballistic body at 11 km/s, 315-350 g needs a near-vertical entry (about 60-90° below horizontal); a 5-6° entry gives about 30 g. A 5-6° figure seen in a search came from a 2020 paper on a crewed lunar-return vehicle, not Luna. The 80° stays a fit to the 350 g.",
+      "u": "https://epizodsspace.narod.ru/bibl/popov_sa/03.html"
     }
   ]
 }

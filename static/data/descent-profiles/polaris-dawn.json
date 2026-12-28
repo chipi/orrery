@@ -16,7 +16,7 @@
   "liftToDragRatio": 0.18,
   "entryInclinationDeg": 51.7,
   "entrySpeedFrame": "inertial",
-  "targetDownrangeKm": 2900,
+  "targetDownrangeKm": 3000,
   "estimatedFields": [
     "targetDownrangeKm",
     "flightPathAngleDeg",
@@ -47,6 +47,9 @@
     {
       "l": "Entry inclination 51.7° (Earth's rotation, 0.9.16): J. McDowell's catalogue post via Wikipedia: 51.7° (second-hand)",
       "u": "https://en.wikipedia.org/wiki/Polaris_Dawn"
+    },
+    {
+      "l": "Estimated range retuned 2,900 → 3,000 km (0.9.17) to Demo-2's flown peak as the crew reported it: \"Under the G-load of about 4.2 Gs\" (Behnken at NASA's post-flight briefing, 4 Aug 2020, quoted by Spaceflight Now, secondary; a Polaris Dawn / Fram2 preprint, arXiv 2610.24216, gives \"approximately 4 g's\"). The 2,900 km and the 1.627° angle had been tuned to keep an older model's 5.68 g, not to any flown value; no primary Dragon entry state or peak was found."
     }
   ]
 }

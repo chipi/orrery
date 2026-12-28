@@ -29,18 +29,33 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   separation 216 km / 7,473 m/s against 213 / 7,397. First-burn orbit 140 x 371 km; apogee band
   300-600 km (owner's go).
 
+- **Open items, 2026-12-29:**
+  - Vega: VV12's first AVUM burn ended on a near-circular orbit (the kit's cutoff state is circular
+    speed), not the 140 km gate. New `injectionOrbit` form with only `perigeeAltM` (342 km) and the
+    AVUM refitted 600 -> 650 kg (owner's go): 995 s / 348 km against 997 s / 353 km; the it.todo is a
+    timeline row again (±10 s).
+  - Crew Dragon: range 2,900 -> 3,000 km on all three (owner's go): 4.29 g against Behnken's "about
+    4.2 Gs" (secondary); checked ±15 %.
+  - Luna 16/24: the 5-6° came from a 2020 paper on a crewed lunar return. Popov's Russian original
+    gives the 350 g "because of the large entry angle"; a ballistic 315-350 g needs 60-90°. The 80°
+    fit stands, now with that note.
+  - Gemini VII: its 4.5 g is a reconstruction; the crew reported 3.9 g (mission report 4.3.1.3). No
+    bank history exists for III or VII. At the reconstruction's 48.8° the model reads 3.98 g but
+    lands 228 km long, and the solved peak does not move with L/D, so the over-read is the
+    constant bank's shape. Documented, not changed.
+  - Proton: ILS PMPG Rev 7 Fig. 2.3.1-1 gives the typical stage states; read as Earth-relative, the
+    model is about 300 m/s fast at stage 3 separation, about half of it the guide's heavier payload.
+    Recorded in the todo and the launcher sources doc.
+
 ## Open
 
-- **Vega's AVUM first cutoff** 915 s against VV12's 997 s (it.todo): the AVUM's fitted 600 kg dry
-  mass and its thrust set it.
-- **Vega C and Proton/Briz-M** cutoffs stay known gaps: no flight's own state data found (VV25, VV21,
-  VV22 kits give times only); P120C and Zefiro 40 nozzle data not found (lead: Bianchi et al., AIAA
-  2021-3703, behind a 403).
-- **Gemini III** reads 25 % over its flown 4.3 g, and VII 16 % over 4.5 g: the model flies one bank,
-  the crews flew 45-60° with reversals.
-- **Liberty Bell 7, Artemis II, Luna 16/24:** no entry heading found. Luna's fitted 80° entry angle
-  was questioned by an unverified search snippet (5-6°); its 351 g peak rests on that fit.
-- **Crew Dragon** reads 5.13 g; a preprint (Polaris Dawn, Fram2) says about 4 g, secondary.
+- **Vega C** cutoff: no flight's own state data, and no P120C or Zefiro 40 nozzle data (Bianchi et al.,
+  AIAA 2021-3703, behind a 403; Betti et al., EUCASS 2025, abstract only).
+- **Proton/Briz-M:** about 150 m/s of stage 3's excess unexplained after the payload difference.
+- **Gemini III** 25 % and **VII** 16 % over (VII 34 % over the crew's 3.9 g): the constant bank.
+- **Liberty Bell 7, Artemis II, Luna 16/24:** no entry heading. Two Luna pages (Roscosmos: 315 g,
+  10,950 m/s; epizodsspace.airbase.ru: 30° from vertical) seen only in search summaries: the first
+  answered 403, the second was refused here.
 
 ## Not run yet
 

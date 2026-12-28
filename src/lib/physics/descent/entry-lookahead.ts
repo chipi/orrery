@@ -145,6 +145,8 @@ export interface EntryLookahead {
 }
 
 const profiles: Partial<Record<EntryFlightId, DescentProfile>> = {};
+// The baked flight is the same at every instant (only its bank label changes): flown once per flight.
+const bakedFlights: Partial<Record<EntryFlightId, LookaheadFlight>> = {};
 const rad = (deg: number): number => (deg * Math.PI) / 180;
 const r1 = (v: number): number => Math.round(v * 10) / 10;
 
@@ -207,7 +209,7 @@ export function entryLookahead(flight: EntryFlightId, instantS: number): EntryLo
     clamped: at !== instantS,
     targetKm: raw.targetDownrangeKm ?? 0,
     bankDeg,
-    baked: fly(flight, baked, bankDeg, 0),
+    baked: { ...(bakedFlights[flight] ??= fly(flight, baked, 0, 0)), bankDeg },
     fan: {
       up: ahead(Math.max(0, bankDeg - FAN_SPREAD_DEG)),
       chosen: ahead(bankDeg),

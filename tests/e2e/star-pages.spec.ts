@@ -56,7 +56,7 @@ test.describe('star pages: hero', () => {
     await expect
       .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
       .toBeGreaterThan(0);
-    await expect(hero.locator('figcaption')).toContainText('H. Bond');
+    await expect(hero.locator('figcaption')).toContainText('H.E. Bond');
     const after = await page.evaluate(() => {
       const fig = document.querySelector('[data-testid="entity-hero"]')!;
       const lede = document.querySelector('.lede')!;

@@ -20,6 +20,10 @@ import { spawn } from 'node:child_process';
 import { createWriteStream, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+// Build as prod and CI do, as preflight-smart does: the Sentry plugin's debug ids add JS to every
+// route, so without it the route budgets pass here and fail on the push and in CI (0.9.16).
+process.env.SENTRY_SOURCEMAPS ??= '1';
+
 /** The gates in order. `needs`: gates that must PASS first, or this one is NOT RUN. */
 export const GATES = [
   {

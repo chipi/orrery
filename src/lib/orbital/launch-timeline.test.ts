@@ -406,7 +406,7 @@ describe('launcher staging timelines vs the real nominal flight', () => {
   // takeover, not chased) removed a runaway climb that had burned off these stacks' excess energy
   // and so hidden it. A thrust refit would need the AVUM at 0.21 of its real 2.45 kN.
   it.todo(
-    "vega: VV12 AVUM first cutoff 997 s (launch kit); the model cuts off at 709 s on 140 x 776 km. The excess is already there at Zefiro 9 separation (7,789 m/s at 156 km); the model flies the solid stages at vacuum thrust and Isp from the pad (no sea-level ratings), which costs altitude more than speed (a 10 % sea-level loss: -24 m/s, -34 km). VV12's own state at Zefiro 9 separation or cutoff would settle it (the kit gives times only)",
+    "vega: VV12 AVUM first cutoff 997 s (launch kit); the model cuts off at 915 s on 140 x 371 km (0.9.17: pitch table fitted to VV12's own states on the kit's page 8, P80 and Zefiro 23 sea-level ratings derived from their nozzles; Zefiro 9 separation 216 km / 7,473 m/s against 213 km / 7,397 m/s flown). The AVUM's fitted dry mass (600 kg) and its 2.45 kN set the rest",
   );
   it.todo(
     "vega-c: AVUM+ first cutoff 1,090 s is the user manual's typical SSO flight (Zefiro 9 ignition 249 s, separation 417 s at 190 km and 7,564 m/s), not VV25, whose timeline the model flies (Zefiro 9 ignition 276 s, separation 428 s) and whose cutoff is not printed; the model cuts off at 876 s on 140 x 1,001 km, reaching Zefiro 9 separation at 178 km and 7,781 m/s. VV25's own state data would settle it",

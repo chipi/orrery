@@ -123,8 +123,10 @@ const ECCENTRIC_COAST: Record<
   // derived). The model's transfer is 140 x 777 km (Vega) and 140 x 1,001 km (Vega C): the Zefiro
   // 9 still runs a little fast. Before 0.9.16 it was 140 x 1,500-1,900 km, mostly PEG chasing its
   // own rising apoapsis (the circularising altitude is now fixed when PEG takes over); owner's go
-  // to move the band, 2026-12-27.
-  vega: { apoKm: [600, 1500] },
+  // to move the band, 2026-12-27. 0.9.17: Vega's pitch table is fitted to VV12's own states (kit
+  // page 8: first AVUM cutoff at 353 km and 7,752 m/s Earth-relative, near circular speed there), so
+  // its transfer is 140 x 371 km; band 300-600 km, owner's go 2026-12-28.
+  vega: { apoKm: [300, 600] },
   'vega-c': { apoKm: [600, 1500] },
   // Spectrum flight 2: SECO-1 onto 180 x 500 km, circularised later (Isar mission updates).
   spectrum: { apoKm: [450, 600] },

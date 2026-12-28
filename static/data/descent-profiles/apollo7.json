@@ -54,8 +54,7 @@
       "u": "https://www.ibiblio.org/apollo/Documents/A07_MissionReport.pdf"
     },
     {
-      "l": "Entry guidance (0.9.17): every Apollo command module flew the CMC's entry program, so this Earth-orbit entry flies the model's CMC port (ADR-104) as the lunar returns do; it flew a constant-bank range solve before (ADR-088), which read low against Apollo 7 and 9's flown peaks (3.09 and 3.21 g against 3.33 and 3.35).",
-      "u": "https://www.nasa.gov/history/afj/ap07fj/"
+      "l": "Entry guidance (0.9.17): every Apollo command module flew the CMC's entry program, so this Earth-orbit entry flies the model's CMC port (ADR-104) as the lunar returns do; it flew a constant-bank range solve before (ADR-088), which read low against Apollo 7 and 9's flown peaks (3.09 and 3.21 g against 3.33 and 3.35)."
     }
   ],
   "beats": [

@@ -15,9 +15,9 @@
   },
   "entryMassKg": 300,
   "entryCdA": 2.5,
-  "liftToDragRatio": 0.35,
+  "liftToDragRatio": 0.25,
   "entryInclinationDeg": 45,
-  "entrySpeedFrame": "inertial",
+  "entrySpeedFrame": "relative",
   "targetDownrangeKm": 6520,
   "entryGuidance": "predictor-corrector",
   "entryComputerNames": "change",
@@ -61,8 +61,8 @@
       "cos": 1
     },
     {
-      "tS": 44,
-      "cos": 0.63681
+      "tS": 48.1,
+      "cos": 0.55533
     }
   ]
 }

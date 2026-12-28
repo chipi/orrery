@@ -675,7 +675,7 @@ test.describe('/lab step 8 entry steering (2026-12-08)', () => {
       'aria-label',
       /Lifting corridor width 2\.69°\. Ballistic corridor width 0\.768°\. Peak deceleration 8\.28 g/,
     );
-    await expect(fig.locator('.ff__readouts')).toContainText('507 s'); // 310 kg/m2 (was 515 s at 400)
+    await expect(fig.locator('.ff__readouts')).toContainText('512 s'); // 366 kg/m2 from TN D-5399 (507 s at 310, 515 s at 400)
     await fig.locator('.st-scrub').fill('80');
     await expect(fig.locator('.ff__readouts')).toContainText('80 s');
   });

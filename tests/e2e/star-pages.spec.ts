@@ -1,6 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
+// The H1's text: strip tags until none are left (a single pass can leave a tag that two halves form).
+const stripTags = (s: string): string => {
+  let prev: string;
+  do {
+    prev = s;
+    s = s.replace(/<[^>]*>/g, '');
+  } while (s !== prev);
+  return s;
+};
+
 /**
  * Star entity pages (/explore/stars/<id>, ADR-096 item 13): static prerendered HTML, so
  * `request.get` is enough. A named star, a named star that hosts planets, and a host-only star
@@ -92,7 +102,7 @@ test.describe('star pages: static HTML', () => {
         const html = await res.text();
 
         const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) =>
-          m[1].replace(/<[^>]*>/g, '').trim(),
+          stripTags(m[1]).trim(),
         );
         expect(h1s).toEqual([nameOf(id, code)]);
 

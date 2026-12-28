@@ -47,12 +47,13 @@ export function moonOrbitalLongitude(id: string, jd: number): number | null {
     if (!s) return null;
     deg = (Math.atan2(s.pos.y, s.pos.x) * 180) / Math.PI;
   } else {
-    const m = TABLE?.moons[id];
-    if (!m) return null;
-    const i = Math.floor((jd - TABLE.startJd) / m.segDays);
+    const table = TABLE;
+    const m = table?.moons[id];
+    if (!table || !m) return null;
+    const i = Math.floor((jd - table.startJd) / m.segDays);
     if (i < 0 || i >= m.segs.length) return null;
     const [c0, c1, c2, s, c, k] = m.segs[i];
-    const tau = jd - (TABLE.startJd + (i + 0.5) * m.segDays);
+    const tau = jd - (table.startJd + (i + 0.5) * m.segDays);
     deg = c0 + c1 * tau + c2 * tau * tau + s * Math.sin(k * tau) + c * Math.cos(k * tau);
   }
   const rad = (deg * Math.PI) / 180;

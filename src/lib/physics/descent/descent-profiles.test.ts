@@ -200,6 +200,13 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
     },
   );
 
+  // Gemini VIII on its sourced state, range and drag coefficient (0.9.17): flown 5.4 g (NASA TM
+  // X-58100, Table I), reads 5.89 g. Gemini VII reads 5.22 g against its mission report's 4.5 g.
+  it('gemini8 peaks near its flown 5.4 g (±15 %)', () => {
+    const { s } = flight('gemini8');
+    expectInRange(s.entryPeakDecel.g, 5.4 * 0.85, 5.4 * 1.15, 'gemini8 entry peak (5.4 g flown)');
+  });
+
   it('covers every authored lifting capsule (>=10)', () => {
     expect(liftingIds.length).toBeGreaterThanOrEqual(10);
   });

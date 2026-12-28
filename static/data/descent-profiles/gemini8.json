@@ -12,7 +12,7 @@
     "flightPathAngleDeg": 1.361
   },
   "entryMassKg": 2000,
-  "entryCdA": 5.1,
+  "entryCdA": 6.4,
   "liftToDragRatio": 0.19,
   "entryInclinationDeg": 29.02,
   "entrySpeedFrame": "relative",
@@ -50,6 +50,10 @@
     {
       "l": "Entry at 400,000 ft (Earth-fixed, telemetry): 24,411.87 ft/s at -1.361°, range to target 1,772.59 nmi (Gemini VIII Mission Report MSC-G-R-66-4, Table 5.1.5-VIII, p. 5-40; read from the Wayback copy)",
       "u": "https://web.archive.org/web/20250202115059if_/https://www.nasa.gov/wp-content/uploads/static/history/alsj/43455667-Gemini-Program-Mission-Report-Gemini-Viii.pdf"
+    },
+    {
+      "l": "Drag area 6.4 m² (0.9.17), an estimate on a sourced coefficient: NASA TM X-58100 (Whitnah & Howes, Summary Analysis of the Gemini Entry Aerodynamics, 1972), Table VII, Gemini VIII flight data: axial-force coefficient 1.48-1.67 through the hypersonic range, at a total angle of attack of about 164-171°; the module's maximum diameter is 90.00 in (p. 5). 1.56 on the 90 in disk (4.10 m²; the report does not state its reference area, so the maximum diameter is assumed) gives 6.4 m². It was 5.1 m² (Cd 1.25 assumed).",
+      "u": "https://ntrs.nasa.gov/citations/19730014059"
     }
   ]
 }

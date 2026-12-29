@@ -56,9 +56,9 @@
       "inclination_deg": 38,
       "orbit_insertion_dv_km_s": 1.62,
       "source": "Viking 1 Mission Operations Report; orbiter MOI on 1976-06-19",
-      "entry_velocity_km_s": 4.5,
+      "entry_velocity_km_s": 4.688,
       "edl_system": "parachute_retro",
-      "edl_duration_s": 352,
+      "edl_duration_s": 427,
       "touchdown_velocity_ms": 2.4
     },
     "totals": {

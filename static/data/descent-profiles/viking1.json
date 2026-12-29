@@ -8,18 +8,19 @@
   },
   "entryState": {
     "altitudeM": 121680,
-    "velocityMs": 4500,
-    "flightPathAngleDeg": 17.6
+    "velocityMs": 4687.9,
+    "flightPathAngleDeg": 13.72
   },
   "entryMassKg": 930,
   "entryCdA": 14.6,
+  "entrySpeedFrame": "relative",
   "liftToDragRatio": 0.18,
   "atmosphere": "viking1",
   "dynamicGamma": true,
   "retroPropellantKg": 130,
   "archetype": "MARS_PARACHUTE_RETRO",
   "params": {
-    "chuteDeployAltM": 6000,
+    "chuteDeployAltM": 5800,
     "terminalHandoffAltM": 1500,
     "parachuteCdA": 90,
     "heatshieldKg": 130,
@@ -50,9 +51,10 @@
       "l": "Viking EDL as researched for pass 2 (docs/research/sources/2026-11-23-mars-landings-record.md): 3.5 m aeroshell; a single disk-gap-band chute (16 m, the record marks it unverified) at about 5.5–6 km; the aeroshell off 8–14 s later (10 s drawn); three throttled engines of 18 nozzles each lit at about 1.5 km with the chute and backshell released; a constant-velocity descent from 17 m at 2.4 m/s (the record also gives 1.5 m/s and about 2 m/s on three legs; 2.4 m/s is the figure the profile and the brief use). The leg deploy (5 s after the aeroshell) and the radar lock (1.7 km) are drawn, not sourced",
       "u": "https://solarviews.com/history/SP-4212/ch8-2.html"
     },
-    {"l": "Mars entry fit (0.9.17): Viking 1 flies its own measured atmosphere (mars-entry-atmospheres.ts, from Viking 1's own reconstruction (VL1_entry_profile.txt, Seiff & Kirk 1977)), entry at 121.7 km above the site (the file's 120.19 km above the reference ellipsoid plus the site's 1.49 km below it), and its aeroshell's lift: 'The Viking landers' radial CG offset (L/D = -0.18, αtrim = 11°)' (NASA, NTRS 20140000600) and 'a lift-to-drag ratio (L/D) of 0.181' (CFD validation). The lift's direction was not found (the navigation report, NTRS 19800012912, describes roll control but not the lift vector), so it is flown lift-up, an estimate. Reads at the chute 219 m/s against about 237 m/s in its file at 5.8 km, but about 70 s early (250 s against about 320 s); with no lift it read 306 m/s at 142 s."},
+    {"l": "Mars entry fit (0.9.17): Viking 1 flies its own measured atmosphere (mars-entry-atmospheres.ts, from Viking 1's own reconstruction (VL1_entry_profile.txt, Seiff & Kirk 1977)), entry at 121.7 km above the site (the file's 120.19 km above the reference ellipsoid plus the site's 1.49 km below it), and its aeroshell's lift: 'The Viking landers' radial CG offset (L/D = -0.18, αtrim = 11°)' (NASA, NTRS 20140000600) and 'a lift-to-drag ratio (L/D) of 0.181' (CFD validation). The lift's direction was not found (the navigation report, NTRS 19800012912, describes roll control but not the lift vector), so it is flown lift-up, an estimate. With the NSSDCA entry state (4,500 m/s at 17.6°) it opened about 70 s early."},
     {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
-    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."},
+    {"l": "Entry state 4,687.9 m/s at 13.72°, air-relative (0.9.17): the first row of its own reconstruction (Seiff & Kirk 1977, VL1_entry_profile.txt: t 11614 s, z 120.19 km, V 4687.9 m/s, -dz/dt 1,112.0 m/s, so sin γ = 1112.0 / 4687.9); NSSDCA's 4.5 km/s at -17.6° is a state at another point. Chute at 5.80 km above the terrain ('deployed parachutes at altitudes of 5.80 and 5.92 km above the terrain', Seiff & Kirk). With these and the lift flown lift-up, the model follows the file's path (within 1 km and 2 % in speed at 100 s) and opens the chute at 328 s against about 320 s in the file: the lift-up direction fits the measured flight, though no source states it."}
   ],
   "beats": [
     {

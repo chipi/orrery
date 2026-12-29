@@ -11,15 +11,7 @@ These are the only items still open. Everything below this section is done or cl
 1. **Close-out gates not run** on this batch: full e2e on the three Playwright projects, coverage,
    cold lint, the production build with route budgets (`npm run close-out`). The three e2e fixes
    from 0.9.16 (lightbox, select-focus, fly-launch phone frame) have not been re-run either.
-2. **Mars entry fit: the remaining gaps** (the fit itself is done, ADR-088 amendment, 2026-12-29).
-   InSight stays up to 4 km above its reconstruction's path after 80 s and opens its chute at about
-   300 m/s against about 352 (cause not found; its drag area is an estimate). Viking 1 opens about
-   70 s early on its lift-up L/D 0.18 (the lift's direction is not sourced). Curiosity's chute phase
-   reads 98 s against 117 and its powered descent 81 s against 56. Pathfinder's reconstructed entry
-   state (207 km above the site) makes the model skip out, so it starts at Braun's 133 km.
-   Perseverance has no tabulated atmosphere (a figure only); Schiaparelli, Tianwen-1 and Mars 3
-   have no reconstruction and keep the exponential and the generic opening.
-3. **Gemini XII's margin:** it reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived
+2. **Gemini XII's margin:** it reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived
    range. Looked into 2026-12-29: TM X-58100 gives its sequence (45° from 400,000 ft, maximum lift
    80-168 s after 300,000 ft, a constant roll to 215 s, reversals), but the model's peak falls in
    the reversal period, whose bank is not given, and Table X's roll and L/D columns are a scan too
@@ -54,6 +46,13 @@ each profile's provenance.
 - **Apollo splashdowns** 1-4 % early (Apollo 11 900 s against 929 flown; 922 s before the reefing):
   the mains already fly close to TN D-7437's 1,171 m² (1,154), and landing on time would need about
   1,350 m². Part of it is the model's drogues opening 19 s after the flown ones.
+- **Mars landers, good enough (2026-12-29):** InSight (trim lift fitted to its own track; 334 m/s
+  and 462 Pa at the chute against about 352 and 511), Viking 1 (on its own file's entry state; 229
+  m/s and 290 Pa against about 237 and 320; its lift direction fits the flight but is not sourced),
+  Curiosity (its chute phase 98 s against 117: the area that fits the time puts its opening load 41 %
+  over), Perseverance (on its reconstruction's entry state with Curiosity's drag area, 452 m/s and
+  651 Pa against 414 and 518, the exponential atmosphere standing in for its unpublished table).
+  Schiaparelli, Tianwen-1 and Mars 3: no reconstruction, so the exponential and the generic opening.
 - **Vostok and Voskhod** keep the generic canopy ramp: no chute sequence found, and their entry
   peaks (8.3-8.5 g) are above any opening.
 - **Shenzhou's main opening** reads 4.43 g, above its 4.00 g entry and CAST's 4 g: it flies Soyuz's

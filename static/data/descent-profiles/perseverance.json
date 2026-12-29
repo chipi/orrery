@@ -7,14 +7,17 @@
     "lon": 77.45173
   },
   "entryState": {
-    "altitudeM": 128220,
+    "altitudeM": 130250,
     "velocityMs": 5333.6,
     "flightPathAngleDeg": 16.18
   },
   "entryMassKg": 3650,
-  "entryCdA": 24,
+  "entryCdA": 26,
+  "entryInclinationDeg": 20.9,
+  "entrySpeedFrame": "relative",
   "liftToDragRatio": 0.18,
   "estimatedFields": [
+    "entryInclinationDeg",
     "params.parachuteOvershoot",
     "params.parachuteFillS",
     "liftToDragRatio",
@@ -51,7 +54,8 @@
       "u": "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission"
     },
     {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band of the same 21.5 m class (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); Mars 2020's own flight reconstruction was not found."},
-    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."},
+    {"l": "Mars entry fit (0.9.17): Karlgaard et al., Mars 2020 EDL trajectory and atmosphere reconstruction (NTRS 20210024320): entry interface where the radius crosses 3,522.2 km, 130.25 km above the 3,391.953 km landing radius (it was 128.22 km, the MOLA altitude), the planet-relative 5,333.6 m/s at -16.18°, heading 100.28°, so Mars's rotation on an inclination of about 20.9° (cos i = cos 18.4° x sin 100.28°, the landing latitude standing in for the entry's, an estimate). Drag area 26 m² as Curiosity's (the same 4.5 m aeroshell; Curiosity's was fitted to its own chute state), borrowed. No tabulated atmosphere was found (the paper has a figure only), so it keeps the exponential; the reconstruction found the air denser than the mean pre-flight model above 40 km. Reads at the chute 249.9 s against 240.6 s, 452 m/s against 414.38 m/s, and 651 Pa against 517.76 Pa (Table 8); it read 217.3 s, 487 m/s and 755 Pa."}
   ],
   "beats": [
     {

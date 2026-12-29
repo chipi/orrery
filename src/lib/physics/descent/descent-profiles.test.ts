@@ -441,7 +441,7 @@ describe('curiosity: the parachute opening load', () => {
 // Table 1), within 35 % (owner's go): each lander flies its own measured atmosphere and fitted entry,
 // MSL's 0.635 s fill and Way's 1.662 overshoot. Way: 'Significant uncertainty exists in many of the
 // values', and the MER loads 'are likely underestimated'. Reads +1 % (Curiosity), -1 %
-// (Opportunity), +10 % (Spirit), +24 % (Phoenix), +31 % (Pathfinder), -33 % (Viking 1). Way's
+// (Opportunity), +10 % (Spirit), +24 % (Phoenix), +31 % (Pathfinder), -26 % (Viking 1). Way's
 // seventh, Viking 2, has no descent profile.
 describe('the Mars landers: parachute opening loads near the reconstructed ones', () => {
   for (const [id, kn] of [

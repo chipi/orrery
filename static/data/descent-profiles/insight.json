@@ -13,6 +13,7 @@
   },
   "entryMassKg": 605.6,
   "entryCdA": 9.3,
+  "liftToDragRatio": -0.03,
   "entrySpeedFrame": "relative",
   "entryInclinationDeg": 14.1,
   "atmosphere": "insight",
@@ -33,6 +34,8 @@
   },
   "source_tier": "flagship",
   "estimatedFields": [
+    "params.parachuteCdA",
+    "liftToDragRatio",
     "params.parachuteOvershoot",
     "params.parachuteFillS",
     "entryInclinationDeg",
@@ -51,9 +54,10 @@
       "l": "InSight EDL timeline as researched for pass 2 (docs/research/sources/2026-11-23-mars-landings-record.md): chute at T−2:57, heat shield T−2:42 (15 s later), legs T−2:32 (25 s after the chute), radar T−1:00 (about 2.4 km), backshell T−0:44 then 12 engines to 2.4 m/s; arrays open 16–32 min after landing (16 min stamped). The record puts the chute at about 11.1 km; the reconstruction above puts it 8.1 km over the site, which the profile keeps. The chute (11.8 m) and the 2.65 m aeroshell are Phoenix-class",
       "u": "https://spaceflightnow.com/2018/11/26/insights-entry-descent-and-landing-timeline/"
     },
-    {"l": "Mars entry fit (0.9.17): InSight flies its own measured atmosphere (mars-entry-atmospheres.ts, from InSight's own reconstruction (PDS4 edl_atmosphere.tab)), entry interface at 129.1 km above the site (126 km over the 3,396.19 km radius plus 3.11 km to the landed radius), Mars's rotation on a 14.1° inclination derived from its track (heading 76.0° at 1.7 N), the sourced 5,542 m/s and 12.57° read as air-relative (its height over the first 80 s then matches the file's), and the chute at the file's 8.8 km above the site. Not matched: after 80 s the model stays up to 4 km above the file's path and reaches the chute at about 300 m/s against about 352 m/s (Karlgaard et al., NTRS 20200003204: 511.3 Pa, Mach 1.522); cause not found."},
+    {"l": "Mars entry fit (0.9.17): InSight flies its own measured atmosphere (mars-entry-atmospheres.ts, from InSight's own reconstruction (PDS4 edl_atmosphere.tab)), entry interface at 129.1 km above the site (126 km over the 3,396.19 km radius plus 3.11 km to the landed radius), Mars's rotation on a 14.1° inclination derived from its track (heading 76.0° at 1.7 N), the sourced 5,542 m/s and 12.57° read as air-relative (its height over the first 80 s then matches the file's), and the chute at the file's 8.8 km above the site. With no lift it stayed up to 4 km above the file's path after 80 s and reached the chute at about 300 m/s."},
     {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
-    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."},
+    {"l": "Trim lift L/D -0.03 (0.9.17), fitted to InSight's own reconstructed track: its body-fixed positions give the air-relative entry state (5,524 m/s at 12.54°, the profile's 5,542 m/s and 12.57°) and its height every second; with this small downward lift the model's height stays within 0.3 km of the file's to the chute (it was up to 4 km above), the chute opens at 210.3 s (about 211 s in the file) at 333 m/s and 461 Pa against about 352 m/s and 511.3 Pa (Karlgaard et al., NTRS 20200003204). Its size is that of the Phoenix-class aeroshell's trim lift in Phoenix's own reconstruction (L/D -0.02 to -0.07 from its CA, CN and angle of attack); which way it pointed is not sourced, so the sign is fitted."}
   ],
   "beats": [
     {

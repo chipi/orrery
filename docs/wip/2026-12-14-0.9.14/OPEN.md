@@ -52,7 +52,7 @@ Branch: `tech-debt/0.9.14`, from `origin/main` at `cb8b2c4e404`.
    Europa time, Apollo 11 LOI and MCC-2, JUICE 2026. Reported, not changed: Shenzhou 5 landing MET
    0.8908 vs 0.8910 (06:23), STS-1 37 vs 36 revolutions, the `agency` "Roscosmos" on 26 Soviet
    records (operator's decision).
-8. `LAUNCHES_BOT_TOKEN`: the operator's (Test and CI health).
+8. ~~`LAUNCHES_BOT_TOKEN`: the operator's (Test and CI health).~~ **Done 2026-12-20** (renewed; 0.9.15 OPEN.md).
 9. Mobile budget: 88.4 of 90 MB (`npm run build:mobile`, no source maps, EXIT=0).
 10. Act opens, SwiftShader, links in view: coast, deploy, docking, winged, the way home 0 each; the
     moon-pass view 5-8 at Enceladus, Io, Europa, 67P, now 0 (`e121ceb1e6d`).
@@ -243,13 +243,13 @@ events or fewer. The artifact page comes over from the operator's other account.
 ## Deferred to this release (operator, 2026-12-08 and 2026-12-10)
 
 - #672: 3D Lambert porkchops.
-- A mini flight map on /fly linking /fly and the Lab (`../2026-12-08-fly-flight-map-next.md`):
+- ~~A mini flight map on /fly linking /fly and the Lab (`../2026-12-08-fly-flight-map-next.md`):~~ **Done** (built in 0.9.14 as the CAPCOM wall's flight map, UXD-059; Apollo 11's LOI and MCC-2 fixed in `d37b6ef54fc`):
   assessment only, decide scope first. It includes two Apollo 11 event times in `apollo11.json`
   that disagree with NASA (LOI, MCC-2).
 
 ## Test and CI health
 
-- Regenerate-snapshots workflow: checkout fails, `LAUNCHES_BOT_TOKEN` refused. The operator renews
+- ~~Regenerate-snapshots workflow: checkout fails, `LAUNCHES_BOT_TOKEN` refused.~~ **Done 2026-12-20** (token renewed). The operator renews
   it in the repo's Actions secrets; the launches bot uses the same secret.
 - /explore specs slower on CI since 0.9.12 (docker-e2e 45645545789 at v0.9.11 against
   49023278576 at v0.9.12): common tests 3,718 → 5,104 s (x1.37), per-test median x1.29; the
@@ -267,9 +267,9 @@ events or fewer. The artifact page comes over from the operator's other account.
     idle drift running, fonts delayed; the drift turns about Sgr A*, so it does not move it). The
     test now measures the label against its own pin, the MW2 claim; with the hover-grown glow put
     back it fails by 20.2 px. What moved the whole scene on CI is not known.
-  - `explore-hud.spec.ts:426` (ar ladder at 393 px): no failure in the 15 runs; the re-clamp and
+  - ~~`explore-hud.spec.ts:426` (ar ladder at 393 px):~~ **Resolved** (no failure since): no failure in the 15 runs; the re-clamp and
     its guard test came in 0.9.12.
-  - `fly-curiosity-phase-markers.spec.ts:130`: no failure in the 15 runs; desktop-only since
+  - ~~`fly-curiosity-phase-markers.spec.ts:130`:~~ **Resolved** (desktop-only, no failure since): no failure in the 15 runs; desktop-only since
     `ce2c2d9a639`.
   - `fly-apollo11-phase-markers.spec.ts`: failed on landscape in two runs, both on commits before
     `78858d23098` (the on-screen check polls); none since.

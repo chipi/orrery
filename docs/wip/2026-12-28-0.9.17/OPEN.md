@@ -6,13 +6,48 @@ pushed yet. Figures are what the model reads at the branch head (2026-12-29); th
 
 ## Open
 
-These are the only items still open. Everything below this section is done or closed.
+These are the items still open. Everything below this section is done or closed.
 
 1. **Close-out gates not run** on this batch: full e2e on the three Playwright projects, coverage,
    cold lint, the production build with route budgets (`npm run close-out`). The three e2e fixes
    from 0.9.16 (lightbox, select-focus, fly-launch phone frame) have not been re-run either.
    Then the release: version bump, the batch's one PR, merge, deploy, validate-prod, tag and
    release (AGENTS.md release order).
+
+### Moved into 0.9.17 (operator, 2026-12-29)
+
+From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):
+
+2. **Phone descent act:** on a phone the descent covers the HUD and CAP tabs, so neither can be
+   reached there (0.9.14 OPEN.md item 14; CAP is disabled in acts with no wall since 0.9.14's 2a,
+   the phone case was left). The coast raises its tabs (`97c280033bb`); the descent's is the
+   operator's call.
+3. **Two phone layout points** reported 2026-12-10, never checked against today's layout: the
+   arrival title over the status card, the play bar over MISSION / EVENTS.
+4. **Push speed** (0.9.15 OPEN.md, operator 2026-12-23: "fully unacceptable"): preflight:coverage
+   about 20 min, full e2e about 4 h for the three projects at one worker. To decide: which checks a
+   push needs and which only a release does; e2e sharding or more workers on separate preview
+   servers; a GPU or a quieter machine; the slowest specs.
+5. **F8 phase 2:** the scrubber layout (descent-timewarp, launch-coast-warp) still follows the old
+   time-warp, not the activity clock (`2026-11-25-f8-activity-clock.md`). Mockups first, the
+   operator picks, then build.
+6. **Itokawa** flies the generic stand-in rock (`src/lib/three/fly-rock.ts`, axes 535:294:209): its
+   own shape model is the Hayabusa team's (to be sourced, with its licence).
+7. **The four Earth missions with two events or fewer:** Vostok 4, Spectrum 1 and 2 (no timed source
+   found in 0.9.14), Artemis III (not flown).
+8. **Tests and CI:**
+   - Re-run the three e2e fixes from 0.9.16 (`410cd11d232` lightbox, `b976550439f` select-focus,
+     `2ba3e7d5a59` fly-launch phone frame) and the open flakes: `explore-readability.spec.ts:144`
+     pin hover (cause unknown), the dev-server-only `plan-to-fly` and `plan-references` failures.
+   - Slow specs never worked on (0.9.14 "e2e trim"): `fly-render-validation` (371 s), the four heavy
+     /explore specs, `footer-dock`, `image-weight`, orbit-ruler locale tests,
+     `surface-selected-site-zoom`'s 800 ms waits.
+   - docker-e2e at the 20-job cap; the build's compression stretches (about 3 min a leg).
+   - Budget headroom: /plan 70.07 of 77 KB, mobile 86.4 of 92 MB; /fly and /moon raised again.
+   - Science-review stamps: `validate-data` reports "2 science section(s) changed since last
+     review: flight-computers, skip-entry": re-review, then `npm run stamp-science-review`.
+   - The timing tests under load: the entry-predictor Lab budget (1,515 ms at load 54) was not
+     followed up after 0.9.16.
 
 ## Closed as documented (owner's go, 2026-12-29)
 

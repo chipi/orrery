@@ -32,9 +32,24 @@ From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):
    about 20 min, full e2e about 4 h for the three projects at one worker. To decide: which checks a
    push needs and which only a release does; e2e sharding or more workers on separate preview
    servers; a GPU or a quieter machine; the slowest specs.
-5. **F8 phase 2:** the scrubber layout (descent-timewarp, launch-coast-warp) still follows the old
+   Looked at 2026-12-29 (no new measurement; the figures are 0.9.15's): a push already runs only
+   the smart preflight (`scripts/preflight-smart.mjs`, checks chosen by what changed), and CI runs
+   on every push to `tech-debt/**`. The hours are the release rule in CLAUDE.md / AGENTS.md: the
+   full local e2e on the three projects at one worker (about 4 h on this machine, SwiftShader, load
+   50-110), plus `preflight:coverage` running the unit suite twice (`npm run preflight && npm run
+   test:coverage`, about 20 min). Options, for the operator:
+   a. Release e2e on CI instead of locally: docker-e2e already runs the three projects in 20
+      shards (31-43 min wall in 0.9.14); the release check becomes "docker-e2e green on the release
+      PR's head", plus a local run of only the specs the batch touched. Needs the CLAUDE.md and
+      AGENTS.md rule changed.
+   b. `preflight:coverage` runs the unit suite once, with coverage (drop the plain run before it):
+      about one suite's time saved.
+   c. Local e2e on more workers, each with its own preview server (the shared one dropped
+      connections at two): engineering work, still on a software renderer.
+   d. A quieter machine or a GPU for e2e (infrastructure).
+5. **Already done (found 2026-12-29):** the scrubber layout follows the activity clock since 0.9.12 (`33ec4685927`: `wallTimeLayout` in `src/lib/fly/fly-clock.ts`, used by /fly's launch and descent bands); the carried note was stale. ~~**F8 phase 2:** the scrubber layout (descent-timewarp, launch-coast-warp) still follows the old
    time-warp, not the activity clock (`2026-11-25-f8-activity-clock.md`). Mockups first, the
-   operator picks, then build.
+   operator picks, then build.~~
 6. **Done 2026-12-29:** Itokawa flies the Gaskell shape model (3,072 triangles, CC0, credited in data-sources). ~~**Itokawa** flies the generic stand-in rock (`src/lib/three/fly-rock.ts`, axes 535:294:209): its
    own shape model is the Hayabusa team's (to be sourced, with its licence).~~
 7. **Done 2026-12-29:** Vostok 4 gained retrofire and ejection (secondary); Spectrum 1's liftoff is Isar's own; Spectrum 2 and Artemis III have no further timed events. ~~**The four Earth missions with two events or fewer:** Vostok 4, Spectrum 1 and 2 (no timed source

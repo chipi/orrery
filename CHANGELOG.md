@@ -18,7 +18,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 - **Gemini** flies a drag area from NASA's flight-derived coefficient (TM X-58100), and Gemini III and XII their sourced entry states: VIII reads 5.89 g (flown 5.4), XII 5.35 g (6.2).
 - **Vega** flies VV12's own flown states, with sea-level ratings for P80 and Zefiro 23: Zefiro 9 separation at 214 km and about 7,440 m/s against 213 km and 7,397 m/s flown (both Earth-relative). Its AVUM's first burn now ends on VV12's near-circular orbit instead of the first stable perigee: cutoff at 995 s and 348 km against 997 s and 353 km flown (915 s before).
 - **Crew Dragon** reads 4.29 g on entry against Demo-2's reported "about 4.2 Gs" (5.13 g before): its estimated range moves from 2,900 to 3,000 km.
-- **Freedom 7 and Hayabusa 2** fly Earth's rotation, on inclinations derived from their tracks.
+- **Freedom 7, Liberty Bell 7 and Hayabusa 2** fly Earth's rotation, on inclinations derived from their tracks.
 - **Smaller first loads:** /lab (−8 KB) and /plan (−7 KB) load their data directly; the mobile app streams the image credits with the images (86.4 of 92 MB).
 
 ## [0.9.16] — 2026-12-28

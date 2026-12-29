@@ -3,8 +3,8 @@
   "siteId": "liberty-bell-7",
   "body": "earth",
   "landingSite": {
-    "lat": 27.5,
-    "lon": -75.5
+    "lat": 27.533,
+    "lon": -75.733
   },
   "entryState": {
     "altitudeM": 122000,
@@ -13,6 +13,8 @@
   },
   "entryMassKg": 1350,
   "entryCdA": 3,
+  "entryInclinationDeg": 30.2,
+  "entrySpeedFrame": "relative",
   "estimatedFields": [
     "velocityMs",
     "flightPathAngleDeg",
@@ -21,7 +23,8 @@
     "terminalCdA",
     "terminalHandoffAltM",
     "beats.airbag_deploy",
-    "afterTouchdown.beats.hatch_blow"
+    "afterTouchdown.beats.hatch_blow",
+    "entryInclinationDeg"
   ],
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
@@ -58,6 +61,14 @@
     {
       "l": "Entry speed at 122 km is not in the flight reports: estimated 1731 m/s (was 2300), the speed at which the unchanged entry angle gives the flown 11.1 g peak in the US Standard Atmosphere 1976 table (2026-11-25)",
       "u": "https://www.pdas.com/bigtables.html"
+    },
+    {
+      "l": "Entry inclination 30.2° (0.9.17), derived, an estimate: no heading or launch azimuth for MR-4 was found. Spacefacts gives the splashdown at 27° 32' N, 75° 44' W (secondary; the landing site moves there from 27.5 N, 75.5 W); the great circle from LC-5 (28.4358 N, 80.5777 W) to it is 262.48 n mi, matching NASA's '262.5 nautical miles downrange from Pad 5', and leaves on an azimuth of 100.8°, so cos i = cos 28.44° × sin 100.8° gives i = 30.2° for the Earth-fixed ground-track plane. The fitted entry speed is flown as Earth-relative, as it was fitted without Earth's rotation.",
+      "u": "https://spacefacts.de/ballistic/english/mercury-4.htm"
+    },
+    {
+      "l": "Downrange distance: 'The impact point was in the Atlantic Ocean, 262.5 nautical miles downrange from Pad 5' (NASA, Mercury 40th anniversary MR-4 page).",
+      "u": "https://www.nasa.gov/history/40thmerc7/MR-4.html"
     }
   ]
 }

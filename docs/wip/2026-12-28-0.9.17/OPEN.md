@@ -68,7 +68,10 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   AIAA 2021-3703, behind a 403; Betti et al., EUCASS 2025, abstract only).
 - **Proton/Briz-M:** about 150 m/s of stage 3's excess unexplained after the payload difference.
 - **Gemini III** 25 % and **VII** 16 % over (VII 34 % over the crew's 3.9 g): the constant bank.
-- **Liberty Bell 7, Artemis II, Luna 16/24:** no entry heading. Two Luna pages (Roscosmos: 315 g,
+- **Artemis II, Luna 16/24:** no entry heading (Liberty Bell 7 got one, 2026-12-29: 30.2°, from
+  spacefacts' splashdown point, whose distance from LC-5 matches NASA's 262.5 n mi; reads 11.01 g
+  against 11.1 flown). For the Luna returns, at 60-80° the along-track share of Earth's rotation
+  (under 300 m/s of 11 km/s) moves the peak by under 5 %, inside what the fitted angle absorbs. Two Luna pages (Roscosmos: 315 g,
   10,950 m/s; epizodsspace.airbase.ru: 30° from vertical) seen only in search summaries: the first
   answered 403, the second was refused here.
   Their web.archive.org copies were refused too (WebFetch: "unable to fetch from web.archive.org").

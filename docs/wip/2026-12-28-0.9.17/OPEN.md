@@ -15,8 +15,11 @@ These are the only items still open. Everything below this section is done or cl
    range. Looked into 2026-12-29: TM X-58100 gives its sequence (45° from 400,000 ft, maximum lift
    80-168 s after 300,000 ft, a constant roll to 215 s, reversals), but the model's peak falls in
    the reversal period, whose bank is not given, and Table X's roll and L/D columns are a scan too
-   coarse to read; its L/D reads near the 0.19 flown. No sourced change raises it. Re-check it
-   after any descent change.
+   coarse to read; its L/D reads near the 0.19 flown. Flown on the sourced sequence it over-ranges
+   whatever the reversal-period bank (by 111 km at zero vertical lift), so the flight's lower L/D
+   ('consistently lower than were anticipated') must matter too: two unknowns, both in Table X.
+   Waiting on homelab to allow a PDF renderer (gs or pdftoppm, refused by lean-ctx's allowlist) to
+   read that scanned table at 300 dpi. Re-check it after any descent change.
 
 ## Closed as documented (owner's go, 2026-12-29)
 
@@ -52,7 +55,11 @@ each profile's provenance.
   Curiosity (its chute phase 98 s against 117: the area that fits the time puts its opening load 41 %
   over), Perseverance (on its reconstruction's entry state with Curiosity's drag area, 452 m/s and
   651 Pa against 414 and 518, the exponential atmosphere standing in for its unpublished table).
-  Schiaparelli, Tianwen-1 and Mars 3: no reconstruction, so the exponential and the generic opening.
+  Searched again (2026-12-29): no tabulated atmosphere for Perseverance (Dutta 2022 slides and
+  Mischna 2022 give figures only; nothing on PDS) or Schiaparelli (Ferri et al. 2018 unreadable here;
+  ESA's archive: 'No public data available yet'). Schiaparelli's chute already sits near ESA's
+  figures: 177.2 s, 511 m/s, Mach 2.13 against 181 s, 480.6 m/s, Mach 2.05. Tianwen-1 and Mars 3:
+  no reconstruction. All keep the exponential atmosphere and the generic opening.
 - **Vostok and Voskhod** keep the generic canopy ramp: no chute sequence found, and their entry
   peaks (8.3-8.5 g) are above any opening.
 - **Shenzhou's main opening** reads 4.43 g, above its 4.00 g entry and CAST's 4 g: it flies Soyuz's

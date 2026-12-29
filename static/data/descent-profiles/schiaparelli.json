@@ -43,7 +43,8 @@
     {
       "l": "Schiaparelli failure (docs/research/sources/2026-11-23-mars-landings-record.md, ESA investigation): an IMU saturation released the chute and backshell early, at about 3.7 km; the thrusters fired 3 s instead of 30 s; about 40 s of free fall; impact at about 150 m/s",
       "u": "https://www.esa.int/Newsroom/Schiaparelli_landing_investigation_completed"
-    }
+    },
+    {"l": "Chute check (0.9.17): the ESA inquiry (DG-I/2017/546/TTN) has entry 'detected at 14:42:22 through accelerometers' and 'At 14:45:23 the parachute deployment was triggered', 181 s later, 'estimated to have occurred at Mach 2.05'; ESA's progress page: 'The parachute deployed normally at an altitude of 12 km and a speed of 1730 km/h' (480.6 m/s; datum and frame not given). The model opens at 177.2 s, 12.0 km, 511 m/s, Mach 2.13. The AMELIA atmosphere reconstruction (Ferri et al. 2018) could not be read, and ESA's archive lists 'No public data available yet', so Schiaparelli keeps the exponential atmosphere and the generic opening."}
   ],
   "beats": [
     {

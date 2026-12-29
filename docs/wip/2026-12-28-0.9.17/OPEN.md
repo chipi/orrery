@@ -54,6 +54,26 @@ These are the items still open. Everything below this section is done or closed.
    Not covered: phone landscape; Philae's touchdown frame on a phone (its descent opens; the
    capture played on past it); pixel diffs are by eye on contact sheets.
 
+4. **Beat links and the beat layout spec** (operator, 2026-12-29: public `?beat=` link, a gate on
+   desktop and phone portrait, screenshots after a green release): `beatWindow()` and
+   `/fly?mission=&beat=` (ADR-101 amendment), and `fly-beats-layout.spec.ts` over 13 key beats.
+   Checked: on the dev server, all 13 links reach their beat on desktop and phone (one phone
+   run lost Webb's separation to a dropped dynamic import under load; the spec passes it). On the
+   production build: `fly-beats-layout` 26 passed (13 desktop, 13 phone portrait, landscape
+   skipped); `fly-iconic-peakhold`, `fly-descent` and `fly-launch` pass on both projects. The
+   caption check is a hit test (`elementFromPoint` over the overlap), because an act's full-frame
+   scene covers the page's tabs and toast beneath it; a caption moved onto the tabs fails it.
+   To run on CI with the batch.
+   Not covered: phone landscape, the canvas, the other 96 beats. Vostok 1's liftoff beat shows
+   its caption but does not clear the frame (`beatFrame` has no liftoff term; the same on 0.9.16).
+   Screenshot baselines (layer 3) wait for a green release.
+   Found on the way, the same on 0.9.16, not fixed: `?descent=1` keeps the play bar at 0 through
+   the whole descent. The bar is banded only once a launch profile has loaded (`bandedBar`), and
+   the descent link never loads it. A beat link to a landing loads the launch first, as a viewer's
+   film does, and sets the mission clock to the landing; then its bar matches the pip-click path.
+   Making the bar banded for any flight with a descent was tried and reverted: it moves every
+   lander's opening pips.
+
 ### Moved into 0.9.17 and closed (operator, 2026-12-29)
 
 From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):

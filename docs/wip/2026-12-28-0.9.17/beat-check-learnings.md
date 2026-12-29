@@ -45,7 +45,19 @@ Existing tools that reach some of them:
 6. **The performance toast** ("Frame time averaging ... Drop to minimal?") sits in every
    SwiftShader frame. A check has to dismiss it or ignore its corner.
 
-## What to unify (proposals, not built)
+7. **Harness traps that cost a re-run each:** a pip row lays out late and merges pips as it does,
+   so a script must wait until the pip count has settled (and is above 0) before choosing one; a
+   descent seek before the descent act has mounted is lost, so enter the act first; a jump to day
+   0 restarts the opening; a beat without an event (Apollo 17's whole Earth) has no caption to
+   wait for, and waiting lets the film play on past it; an effect that waits on a later stage must
+   read that stage's inputs on its first run, or it never runs again.
+
+## What to unify (proposals; the first two built 2026-12-29)
+
+Built: the seek hook became the public `?beat=` link (ADR-101 amendment), and `beatWindow()` is
+the one window, used by `flybyBeatAt` and the link. Still proposals: the storyboard script, the
+baseline helper and the toast flag.
+
 
 - **One dev hook for beats:** `window.__flySeekBeat(index, { lead })` that enters the beat's act,
   seeks to the start of its window (the one definition, from `flight-beats.ts`) and plays. Built on

@@ -10,7 +10,22 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ## [Unreleased]
 
+### Added
+
+- **A link to every signature beat:** `/fly?mission=<id>&beat=<n>` starts the film at that moment, in its own act, and plays into it. The e2e suite uses it to check the layout of 13 key beats on desktop and phone.
+- **Itokawa's real shape:** Hayabusa flies to the Gaskell shape model (3,072 triangles, CC0, credited) instead of a stand-in rock.
+- **More Earth-orbit events:** Vostok 4's retrofire and ejection; Spectrum 1's liftoff time from Isar's own account.
+
+### Fixed
+
+- **Phone /fly:** HUD and CAP sit over the descent act at the top right. The pip tooltip shows only on pointers that can hover. The tabs, sheets, toast and start card clear the pip numbers, and the JPL credit hides under an open sheet.
+- **Beat captions** clear the phone tabs. Apollo 11's touchdown buttons stack under the caption instead of covering it. While a beat is on screen, the performance toast and a note's card wait.
+- **Desktop /fly:** a left HUD column taller than the window scrolls inside its box. The JPL credit is the column's foot instead of covering its last card. Flight-phase labels step down a line instead of overprinting, and on phones the film's end title sits under the top row.
+- **Science:** the skip-entry and flight-computers sections are corrected after review, retranslated into 13 locales and stamped.
+
 ### Changed
+
+- **Release checks:** the release e2e gate is docker-e2e green on the release PR's head, plus the touched specs run locally. The close-out's local run of every spec is opt-in (`--with-full-e2e`), and the unit suite runs once, with coverage.
 
 - **Entry peaks are the entry's own.** The model opens a parachute at once, so its opening read above the entry pulse; the peak a flown value or a load limit is compared with is now the entry phase's. Shenzhou holds CAST's 4 g on entry.
 - **Every Apollo command module flies the CMC**, Earth-orbit entries too: Apollo 7 reads 3.37 g and Apollo 9 3.25 g (flown 3.33 and 3.35); Skylab and Apollo-Soyuz follow.

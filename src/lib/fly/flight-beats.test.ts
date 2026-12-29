@@ -6,6 +6,7 @@ import {
   beatCoastFractions,
   beatRate,
   beatSpan,
+  beatWindow,
   beatStep,
   stopAtWindow,
   easeRateToWindow,
@@ -264,5 +265,49 @@ describe('beat captions and the narrow-angle cut', () => {
     expect(narrowAngleAt(beats, pbd.metS)).toBe(0.42);
     expect(narrowAngleAt(beats, to + 1)).toBeNull();
     expect(narrowAngleAt(flightBeats('bepicolombo'), 1025 * 86_400)).toBeNull();
+  });
+});
+
+describe('beatWindow', () => {
+  const ACT = {
+    flyby: 'cruise',
+    milestone: 'cruise',
+    whole_earth: 'cruise',
+    liftoff: 'ascent',
+    separation: 'ascent',
+    landed: 'descent',
+    caption: 'coast',
+    craft_beam: 'coast',
+    window_sunrise: 'coast',
+    craft_close: 'coast',
+  } as const;
+  it('places every beat in its act, its moment inside its window', () => {
+    let n = 0;
+    for (const beats of Object.values(FLIGHT_BEATS))
+      for (const b of beats) {
+        const w = beatWindow(b);
+        expect(w.act, `${b.view} ${b.event}`).toBe(ACT[b.view]);
+        expect(w.fromS).toBeLessThanOrEqual(w.atS);
+        expect(w.atS).toBeLessThanOrEqual(w.toS);
+        if (w.act === 'coast') expect(w.fromS).toBeGreaterThanOrEqual(b.insertMetS ?? 0);
+        n++;
+      }
+    expect(n).toBe(109);
+  });
+  it("is the flyby's slow passage for a flyby, the beat's span otherwise", () => {
+    const fly = Object.values(FLIGHT_BEATS)
+      .flat()
+      .find((b) => b.view === 'flyby')!;
+    expect(beatWindow(fly)).toEqual({
+      act: 'cruise',
+      fromS: fly.metS - 6 * 86_400,
+      atS: fly.metS,
+      toS: fly.metS + 18 * 86_400,
+    });
+    const ms = Object.values(FLIGHT_BEATS)
+      .flat()
+      .find((b) => b.view === 'milestone')!;
+    const { from, to } = beatSpan(ms);
+    expect(beatWindow(ms)).toMatchObject({ fromS: from, toS: to });
   });
 });

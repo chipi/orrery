@@ -146,6 +146,7 @@
     coastBeatAt,
     coastBeatMet,
     beatEventFor,
+    beatWindow,
     flightBeats,
     frameBeatAt,
   } from '$lib/fly/flight-beats';
@@ -2800,20 +2801,23 @@
     if (passed) showNoteCaption(passed);
   });
   $effect(() => () => clearTimeout(noteCaptionTimer));
-  function seekPip(pip: EventPip<MissionEvent>) {
-    const metDays = Math.max(0, pip.events[0].met);
-    // An event the arrival act plays (JOI) opens the act at that moment of its own clock.
+  /** An event the arrival act plays (JOI) opens the act at that moment of its own clock: true
+   *  when `metDays` is in one. */
+  function seekArrivalAt(metDays: number): boolean {
     const day = arcTimeline.dep_day + metDays;
     const k = actSpans.findIndex((s) => day >= s.start && day < s.end);
-    if (k >= 0) {
-      isPlaying = false;
-      applyScrubTarget({
-        phase: 'arrival',
-        arrivalU: arrivalUAtDay(arrivalActs[k], day, arcTimeline.arr_day),
-        act: k,
-      });
-      return;
-    }
+    if (k < 0) return false;
+    isPlaying = false;
+    applyScrubTarget({
+      phase: 'arrival',
+      arrivalU: arrivalUAtDay(arrivalActs[k], day, arcTimeline.arr_day),
+      act: k,
+    });
+    return true;
+  }
+  function seekPip(pip: EventPip<MissionEvent>) {
+    const metDays = Math.max(0, pip.events[0].met);
+    if (seekArrivalAt(metDays)) return;
     // A seek lands on the note, so the film never passes it: a click on a note shows its caption.
     const note = pip.events.find((e) => e.kind === 'note');
     if (note) showNoteCaption(note);
@@ -2825,6 +2829,74 @@
       seek: { phase: 'cruise', metDays },
     });
   }
+  // ?beat=<n> (n: the beat's index in flight-beats.ts): the film starts at that beat's window, in
+  // its act, and plays into it as a viewer sees it. A shareable moment, and the e2e specs' way to
+  // a beat on a production build (ADR-101).
+  const beatDeepIndex = (() => {
+    const v = launchDeepParams?.get('beat');
+    return v != null && /^\d+$/.test(v) ? Number(v) : null;
+  })();
+  let beatDeepStage: 'wait' | 'entering' | 'done' = beatDeepIndex == null ? 'done' : 'wait';
+  $effect(() => {
+    // Read up front: a stage waits on what the act's entry loads, and the effect only re-runs on
+    // what it has read.
+    const ready = { launch: showLaunch && launchProfile != null, descent: descentSummaryFly };
+    if (beatDeepStage === 'done' || !requestedFlightLoaded || beatDeepIndex == null) return;
+    const b = flightBeats(mission.id ?? '')[beatDeepIndex];
+    if (!b) {
+      beatDeepStage = 'done';
+      return;
+    }
+    const w = beatWindow(b);
+    const play = () => {
+      beatDeepStage = 'done';
+      isPlaying = !reducedMotion;
+    };
+    if (w.act === 'ascent') {
+      if (beatDeepStage === 'wait') {
+        beatDeepStage = 'entering';
+        untrack(startLaunch);
+      } else if (ready.launch) {
+        launchT = w.fromS;
+        play();
+      }
+    } else if (w.act === 'descent') {
+      // The launch loads first, as for a viewer who pressed play: the bar is laid out on it, and
+      // without it a descent stays at the bar's 0. Then the bar's own target, as a pip click.
+      if (beatDeepStage === 'wait' && launchAvailable) {
+        beatDeepStage = 'entering';
+        untrack(startLaunch);
+        return;
+      }
+      if (!ready.descent || (launchAvailable && !ready.launch)) return;
+      const td = ready.descent.events.find((e) => e.type === 'touchdown')?.t;
+      const t = Math.max(0, (td ?? ready.descent.totalDurationS) - 5);
+      untrack(() => {
+        // The mission clock at the landing, where a viewer's film reaches it: the bar's pips and
+        // the events follow it.
+        simDay = arcTimeline.dep_day + w.atS / 86_400;
+        applyScrubTarget({ phase: 'descent', descentT: toDescentBar(t) });
+      });
+      play();
+    } else if (w.act === 'coast') {
+      if (!earthCoast) return;
+      untrack(() =>
+        applyScrubTarget({
+          phase: 'coast',
+          coastMetDays: Math.max(0, (w.fromS - (b.insertMetS ?? 0)) / 86_400),
+        }),
+      );
+      play();
+    } else {
+      const metDays = Math.max(0.01, w.fromS / 86_400);
+      untrack(() => {
+        if (seekArrivalAt(metDays)) return;
+        if (flyAct !== 'cruise') dispatchPhase({ type: 'scrubTo', phase: 'cruise' });
+        jumpToMet(metDays);
+      });
+      play();
+    }
+  });
   /** A click on a marker seeks there. A cruise marker on the cruise-only bar (or in the cruise
    *  act) is the old milestone jump; everything else goes through the unified bar's own scrub,
    *  so a marker lands exactly where the same spot on the bar would. */

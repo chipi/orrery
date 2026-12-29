@@ -62,46 +62,51 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   - Hayabusa 2's speed frame and the Gemini axial-force coefficient worded as the estimates they
     are; Gemini III's 462 s point dated (after retrofire, 276,605 ft).
 
-## Open
+## Closed as documented (2026-12-29, owner's go)
 
-- **Vega C** cutoff: no flight's own state data, and no P120C or Zefiro 40 nozzle data (Bianchi et al.,
-  AIAA 2021-3703, behind a 403; Betti et al., EUCASS 2025, abstract only).
-  Searched again 2026-12-29 for a VV25 or VV26 kit page like VV12's page 8: none found (Arianespace
-  and ESA give only the orbits and the separation times).
-- **Proton/Briz-M:** stage 3's excess, after the payload difference, about 120 m/s unexplained.
-  2026-12-29: the profile had no launch azimuth, so it was credited the full eastward rotation;
-  on the derived 63.6° (51.55° parking orbit) stage 3 separates 30 m/s slower (7,742 m/s inertial)
-  and the Briz-M cuts off at 935 s. Stage times match ExoMars's own (RussianSpaceWeb: 119.7 /
-  327.2 s; 571 s main-engine cutoff, 581.6 s separation after the verniers), so the excess is not
-  a burn-time error. Leads, not applied: the stage masses are Wikipedia's (stage 1 428.3 t of
-  propellant); the AIAA vehicle guide (403 here, search summary only) gives 419.4 t, and 11.4 t
-  and 3.7 t inert for stages 2 and 3 (11.0 and 3.5 in the profile), together roughly 70 m/s;
-  spaceflight101's ExoMars page (403, search summary only) puts insertion at 7.2 km/s near
-  153 km. Neither read in full.
-- **Gemini III** 25 % and **VII** 16 % over (VII 34 % over the crew's 3.9 g). Not the constant
-  bank (2026-12-29): on the CMC's closed loop III reads 5.43 g and VII 5.00 g (VIII 5.54, XII 5.37).
-  The constant-bank solve's peak does not move with L/D (the range fixes the vertical lift). III
-  on its sourced inputs instead, TM X-58100 Table V's flight L/D (0.127 falling to 0.07-0.10 below
-  Mach 15) and its sourced bank sequence (45° backup bank from 400,000 ft, then near lift-up,
-  transcript and Table V's roll angles): 3.92 g at L/D 0.127 and 4.31 g at 0.11, landing 136 and
-  82 km past the derived range. Applied at 0.11 (owner's go, 2026-12-29): reads 4.31 g, checked within 15 % of 4.3. VII has no tabulated
-  roll angles in TM X-58100 (II, III, V, VIII, X, XI, XII do).
-- **Artemis II, Luna 16/24:** no entry heading (Liberty Bell 7 got one, 2026-12-29: 30.2°, from
-  spacefacts' splashdown point, whose distance from LC-5 matches NASA's 262.5 n mi; reads 11.01 g
-  against 11.1 flown). For the Luna returns, at 60-80° the along-track share of Earth's rotation
-  (under 300 m/s of 11 km/s) moves the peak by under 5 %, inside what the fitted angle absorbs. Two Luna pages (Roscosmos: 315 g,
-  10,950 m/s; epizodsspace.airbase.ru: 30° from vertical) seen only in search summaries: the first
-  answered 403, the second was refused here.
-  Their web.archive.org copies were refused too (WebFetch: "unable to fetch from web.archive.org").
-- **Parachute opening:** the canopy opens in one step, so the whole-descent peak is an opening shock
-  the real reefed chutes did not give (Dragon 5.64 g at 1.8 km against 4.29 g on entry).
+Each was researched to the end of the sources found; what is left is recorded here and in the
+profile's provenance, and the model stays as it is.
+
+- **Vega C** cutoff: no flight's own state data (no VV25 or VV26 kit page like VV12's page 8;
+  Arianespace and ESA give only the orbits and separation times), and no P120C or Zefiro 40 nozzle
+  data (Bianchi et al., AIAA 2021-3703, behind a 403; Betti et al., EUCASS 2025, abstract only).
+  The it.todo stays.
+- **Proton/Briz-M:** stage 3's excess, after the payload difference, about 120 m/s unexplained. The
+  profile now launches on the derived 63.6° (51.55° parking orbit): stage 3 separates 30 m/s slower
+  (7,742 m/s inertial), Briz-M cuts off at 935 s. Stage times match ExoMars's own (RussianSpaceWeb:
+  119.7 / 327.2 s; 571 s main-engine cutoff, 581.6 s separation after the verniers), so it is not a
+  burn-time error. The stage masses are the guide's own (PMPG Rev 7 Section A: 30,600 / 428,300 kg,
+  11,000 / 157,300 kg, 3,500 / 46,562 kg; lift-off about 705 t), so not the cause either; the AIAA
+  vehicle guide's different figures (419.4 t, 11.4 t, 3.7 t) are another source's. Unread:
+  spaceflight101's ExoMars page (403; its search summary puts insertion at 7.2 km/s near 153 km).
+  The it.todo stays.
+- **Gemini VII** 16 % over (34 % over the crew's 3.9 g): not the constant bank (the CMC's closed
+  loop reads 5.00 g), and TM X-58100 tabulates no roll angles for VII (II, III, V, VIII, X, XI and
+  XII it does), so there is no sourced bank to fly. Gemini III got its sourced bank and flight
+  L/D (0.11): 4.31 g against 4.3 flown, checked within 15 % (owner's go).
+- **Entry headings:** Liberty Bell 7 got one (30.2°, from spacefacts' splashdown point, whose
+  distance from LC-5 matches NASA's 262.5 n mi; 11.01 g against 11.1 flown). Artemis II: NASA's
+  re-entry log gives the range (3,148 km, already the profile's) but no entry position or heading.
+  Luna 16/24: at 60-80° the along-track share of Earth's rotation (under 300 m/s of 11 km/s) moves
+  the peak by under 5 %, inside what the fitted angle absorbs.
 - **Apollo-Soyuz:** JSC-10607 Table 3-I times entry interface (122 km) to drogues at 937 s (drogues
   deployed by hand, the automatic arming missed); the model takes 742 s on its estimated 1.5° and
   3,725 km. Apollo 7 and 9, on sourced ranges, read 37 and 30 s long. Meeting 937 s needs about
   4,400-4,800 km, and across that window the CMC's peak swings from 2.4 to 4.3 g on small changes,
-  so the timing does not settle the 4.18 g. No entry range or peak in the report. Kept, and the
-  profile labels the peak as not sourced (owner's go, 2026-12-29).
-- **Gemini XII** reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived range.
+  so the timing does not settle the 4.18 g; the profile labels it as not validated.
+
+## Open
+
+- **Parachute opening:** the canopy opens in one step, so the whole-descent peak is an opening shock
+  the real reefed chutes did not give (Dragon 5.64 g at 1.8 km against 4.29 g on entry). The tests,
+  the load-limit solve and the Lab cards use the entry peak; /fly's debug readouts show both. A fix
+  needs each capsule's reefing stages and fill times (research, a model change, an ADR amendment).
+- **Luna 16/24 pages:** two pages (Roscosmos: 315 g, 10,950 m/s; epizodsspace.airbase.ru: 30° from
+  vertical) seen only in search summaries: the first answered 403, the second was refused here, and
+  their web.archive.org copies were refused too. They close only if the owner pastes their text;
+  otherwise the 80° fit stays.
+- **Gemini XII** reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived range: a model
+  change elsewhere can flip its check.
 
 ## Not run yet
 

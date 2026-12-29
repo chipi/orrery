@@ -183,7 +183,9 @@ Done: item 2 (Mars and Titan in the entry corridor), 3 (true moon phases, capped
 radius, scripts audit), 9 (Apollo 14 explained by its PAD), 10 and 11. Item 8 grew into Earth's
 rotation in the descent integrator (ADR-088 amendment) and the predictor-corrector (RFC-047).
 
-Open from that work:
+Open from that work (all followed up in 0.9.17, see [its OPEN.md](../2026-12-28-0.9.17/OPEN.md):
+Chang'e's frame and band, Shenzhou's 4 g via the entry peak, the inclinations, the low-orbit
+peaks, the lunar first pulses; Shenzhou's predictor stays decided, not built):
 - **Chang'e 5's first pulse** reads 5.86 g against 4.98 flown (+18 %, band opened): after its
   initial roll the predictor flies one bank, and Chang'e's own law is unpublished. Its L/D 0.35 is
   above the published trim 0.2–0.25.

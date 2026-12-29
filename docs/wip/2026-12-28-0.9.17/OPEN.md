@@ -66,6 +66,8 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
 
 - **Vega C** cutoff: no flight's own state data, and no P120C or Zefiro 40 nozzle data (Bianchi et al.,
   AIAA 2021-3703, behind a 403; Betti et al., EUCASS 2025, abstract only).
+  Searched again 2026-12-29 for a VV25 or VV26 kit page like VV12's page 8: none found (Arianespace
+  and ESA give only the orbits and the separation times).
 - **Proton/Briz-M:** stage 3's excess, after the payload difference, about 120 m/s unexplained.
   2026-12-29: the profile had no launch azimuth, so it was credited the full eastward rotation;
   on the derived 63.6° (51.55° parking orbit) stage 3 separates 30 m/s slower (7,742 m/s inertial)
@@ -76,7 +78,14 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   and 3.7 t inert for stages 2 and 3 (11.0 and 3.5 in the profile), together roughly 70 m/s;
   spaceflight101's ExoMars page (403, search summary only) puts insertion at 7.2 km/s near
   153 km. Neither read in full.
-- **Gemini III** 25 % and **VII** 16 % over (VII 34 % over the crew's 3.9 g): the constant bank.
+- **Gemini III** 25 % and **VII** 16 % over (VII 34 % over the crew's 3.9 g). Not the constant
+  bank (2026-12-29): on the CMC's closed loop III reads 5.43 g and VII 5.00 g (VIII 5.54, XII 5.37).
+  The constant-bank solve's peak does not move with L/D (the range fixes the vertical lift). III
+  on its sourced inputs instead, TM X-58100 Table V's flight L/D (0.127 falling to 0.07-0.10 below
+  Mach 15) and its sourced bank sequence (45° backup bank from 400,000 ft, then near lift-up,
+  transcript and Table V's roll angles): 3.92 g at L/D 0.127 and 4.31 g at 0.11, landing 136 and
+  82 km past the derived range. Not applied: a model change for the owner. VII has no tabulated
+  roll angles in TM X-58100 (II, III, V, VIII, X, XI, XII do).
 - **Artemis II, Luna 16/24:** no entry heading (Liberty Bell 7 got one, 2026-12-29: 30.2°, from
   spacefacts' splashdown point, whose distance from LC-5 matches NASA's 262.5 n mi; reads 11.01 g
   against 11.1 flown). For the Luna returns, at 60-80° the along-track share of Earth's rotation

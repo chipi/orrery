@@ -35,10 +35,10 @@ From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):
 5. **F8 phase 2:** the scrubber layout (descent-timewarp, launch-coast-warp) still follows the old
    time-warp, not the activity clock (`2026-11-25-f8-activity-clock.md`). Mockups first, the
    operator picks, then build.
-6. **Itokawa** flies the generic stand-in rock (`src/lib/three/fly-rock.ts`, axes 535:294:209): its
-   own shape model is the Hayabusa team's (to be sourced, with its licence).
-7. **The four Earth missions with two events or fewer:** Vostok 4, Spectrum 1 and 2 (no timed source
-   found in 0.9.14), Artemis III (not flown).
+6. **Done 2026-12-29:** Itokawa flies the Gaskell shape model (3,072 triangles, CC0, credited in data-sources). ~~**Itokawa** flies the generic stand-in rock (`src/lib/three/fly-rock.ts`, axes 535:294:209): its
+   own shape model is the Hayabusa team's (to be sourced, with its licence).~~
+7. **Done 2026-12-29:** Vostok 4 gained retrofire and ejection (secondary); Spectrum 1's liftoff is Isar's own; Spectrum 2 and Artemis III have no further timed events. ~~**The four Earth missions with two events or fewer:** Vostok 4, Spectrum 1 and 2 (no timed source
+   found in 0.9.14), Artemis III (not flown).~~
 8. **Tests and CI:**
    - Re-run the three e2e fixes from 0.9.16 (`410cd11d232` lightbox, `b976550439f` select-focus,
      `2ba3e7d5a59` fly-launch phone frame) and the open flakes: `explore-readability.spec.ts:144`

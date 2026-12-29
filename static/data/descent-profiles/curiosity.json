@@ -28,7 +28,8 @@
     "heatshieldKg": 380,
     "backshellKg": 630,
     "ispS": 225,
-    "terminalVelocityMs": 0.75
+    "terminalVelocityMs": 0.75,
+    "parachuteFillS": 0.635
   },
   "source_tier": "flagship",
   "provenance": [
@@ -43,7 +44,8 @@
     {
       "l": "Curiosity confirmed times (docs/research/sources/2026-11-23-mars-landings-record.md, JPL timeline, PDT): chute 22:15:04.9, heat shield 22:15:24.6 (19.7 s later), rover separation 22:17:38.6, touchdown 22:17:57.3",
       "u": "https://www.jpl.nasa.gov/news/timeline-of-major-mission-events-during-curiositys-landing/"
-    }
+    },
+    {"l": "Parachute fill (0.9.17): this disk-gap-band, reconstructed from flight (Reconstruction of the Mars Science Laboratory Parachute Performance and Comparison to the Descent Simulation, NTRS 20130012763): 'the time from suspension lines stretch to first peak force (inflation) was 0.635 s'; unreefed. Before, a generic 2.5 s. Peak opening load reconstructed at 153.8 kN (Way, NTRS 20180006292, Table 1); the model reads 124.8 kN, deploying at 669 Pa where the reconstruction has 474 Pa at peak load (the entry fit, an open item).", "u": "https://ntrs.nasa.gov/api/citations/20130012763/downloads/20130012763.pdf"}
   ],
   "beats": [
     {

@@ -414,6 +414,20 @@ describe('Mars guided-lifting entries (2-DOF, no skip)', () => {
   }
 });
 
+// Curiosity's parachute opening (0.9.17): the disk-gap-band fills in MSL's reconstructed 0.635 s,
+// and the peak opening load is checked against the reconstruction's 153.8 kN (Way, NTRS 20180006292,
+// Table 1) within 25 %. The model reads about 125 kN: it deploys at 669 Pa where the reconstruction
+// has 474 Pa at peak load, and it has no opening overshoot (an open item, the Mars entry fit).
+describe('curiosity: the parachute opening load', () => {
+  it('peaks near the reconstructed 153.8 kN (±25 %)', () => {
+    const s = integrateDescent(expandDescentProfile(loadRaw('curiosity')), { sampleDtS: 0.05 });
+    const dep = s.events.find((e) => e.type === 'parachute_deploy')!;
+    const opening = s.states.filter((x) => x.t >= dep.t && x.t <= dep.t + 20);
+    const peakKn = Math.max(...opening.map((x) => x.dragN)) / 1000;
+    expectInRange(peakKn, 153.8 * 0.75, 153.8 * 1.25, 'curiosity peak opening load (kN)');
+  });
+});
+
 /**
  * Honest provenance (ADR-088 Phase 0b/1a · ADR-089 Phase 2). Every capsule/lifting profile splits
  * its entry fields into SOURCED and MODEL-AUTHORED; the SOURCED ones must NOT be flagged in

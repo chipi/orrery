@@ -100,10 +100,18 @@ profile's provenance, and the model stays as it is.
 - **Parachute opening:** Earth capsules done 2026-12-29 (ADR-088 amendment: reefed stages, sourced
   for Apollo, Orion and Soyuz, borrowed for Dragon, Shenzhou, Gemini, Mercury; Skylab's unsourced
   chute areas replaced; a test that every beat has a type, after a note landed in Apollo-Soyuz's
-  beats in 3c2fbe6). Mars landers in progress: MSL's 0.635 s fill exposes chute areas and deploy
-  points that do not match Way's reconstruction (NTRS 20180006292; Phoenix 73 kN against 44.9,
-  its drag area 120 m² against Way's 109 m² reference area); refit owner-approved. Vostok and
-  Voskhod keep the generic ramp.
+  beats in 3c2fbe6). Mars: Curiosity and Perseverance fill in MSL's 0.635 s; Curiosity's opening
+  load 124.8 kN against 153.8 reconstructed, tested within 25 % (owner's go). Vostok and Voskhod
+  keep the generic ramp.
+- **Mars entry fit** (new, 2026-12-29): the model reaches each chute at the sourced altitude but at
+  the wrong dynamic pressure against Way's reconstruction (NTRS 20180006292, Table 1): Curiosity
+  669 Pa against 474 (+41 %), Viking 1 516 against 320 (+61 %), Phoenix 772 against 466 (+66 %),
+  Spirit and Opportunity 646 against 719-762 (-10 to -16 %), Pathfinder 386 against 588 (-34 %).
+  The chute drag areas were fitted to each flight's sourced chute timing to make up for it (Phoenix
+  120 m² where Way's 109 m² reference area implies about 65). The cause is the entry fits or the
+  Mars atmosphere; with MSL's 0.635 s fill on all landers Phoenix opens at 14.7 g and Mars 3 at
+  23.6 g, so they keep the generic ramp until the refit. The seven-lander opening-load test
+  (owner's choice) waits for it.
 - **Luna 16/24 pages:** two pages (Roscosmos: 315 g, 10,950 m/s; epizodsspace.airbase.ru: 30° from
   vertical) seen only in search summaries: the first answered 403, the second was refused here, and
   their web.archive.org copies were refused too. They close only if the owner pastes their text;

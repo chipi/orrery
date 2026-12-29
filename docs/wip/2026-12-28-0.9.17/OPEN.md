@@ -11,20 +11,20 @@ These are the only items still open. Everything below this section is done or cl
 1. **Close-out gates not run** on this batch: full e2e on the three Playwright projects, coverage,
    cold lint, the production build with route budgets (`npm run close-out`). The three e2e fixes
    from 0.9.16 (lightbox, select-focus, fly-launch phone frame) have not been re-run either.
-2. **Mars entry fit** (found 2026-12-29). Each lander reaches its chute at the sourced altitude
-   but at the wrong dynamic pressure against Way's reconstruction (NTRS 20180006292, Table 1):
-   Curiosity 669 Pa against 474 (+41 %), Viking 1 516 against 320 (+61 %), Phoenix 772 against
-   466 (+66 %), Spirit and Opportunity 646 against 719-762 (-10 to -16 %), Pathfinder 386 against
-   588 (-34 %). The chute drag areas were fitted to each flight's sourced chute timing to make up
-   for it (Phoenix 120 m², where Way's 109 m² reference area implies about 65). The cause is the
-   entry fits or the Mars atmosphere. Until the refit, every Mars lander except Curiosity and
-   Perseverance keeps the generic canopy ramp (with MSL's 0.635 s fill Phoenix would open at
-   14.7 g and Mars 3 at 23.6 g), and the seven-lander opening-load test (owner's choice) waits.
-   On the generic ramp Mars 3's opening already reads 11.88 g, above its 10.83 g entry peak (its
-   chute inputs are estimates; no reconstruction found).
+2. **Mars entry fit: the remaining gaps** (the fit itself is done, ADR-088 amendment, 2026-12-29).
+   InSight stays up to 4 km above its reconstruction's path after 80 s and opens its chute at about
+   300 m/s against about 352 (cause not found; its drag area is an estimate). Viking 1 opens about
+   70 s early on its lift-up L/D 0.18 (the lift's direction is not sourced). Curiosity's chute phase
+   reads 98 s against 117 and its powered descent 81 s against 56. Pathfinder's reconstructed entry
+   state (207 km above the site) makes the model skip out, so it starts at Braun's 133 km.
+   Perseverance has no tabulated atmosphere (a figure only); Schiaparelli, Tianwen-1 and Mars 3
+   have no reconstruction and keep the exponential and the generic opening.
 3. **Gemini XII's margin:** it reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived
-   range. Nothing to fix; a model change elsewhere can tip its check, so re-check it after any
-   descent change.
+   range. Looked into 2026-12-29: TM X-58100 gives its sequence (45° from 400,000 ft, maximum lift
+   80-168 s after 300,000 ft, a constant roll to 215 s, reversals), but the model's peak falls in
+   the reversal period, whose bank is not given, and Table X's roll and L/D columns are a scan too
+   coarse to read; its L/D reads near the 0.19 flown. No sourced change raises it. Re-check it
+   after any descent change.
 
 ## Closed as documented (owner's go, 2026-12-29)
 

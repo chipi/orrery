@@ -7,12 +7,15 @@
     "lon": -5.52608
   },
   "entryState": {
-    "altitudeM": 125000,
+    "altitudeM": 129420,
     "velocityMs": 5700,
     "flightPathAngleDeg": 11.5
   },
   "entryMassKg": 840,
   "entryCdA": 9.35,
+  "entrySpeedFrame": "inertial",
+  "entryInclinationDeg": 4.7,
+  "atmosphere": "opportunity",
   "dynamicGamma": true,
   "retroPropellantKg": 30,
   "archetype": "MARS_AIRBAG",
@@ -23,7 +26,9 @@
     "heatshieldKg": 90,
     "ispS": 200,
     "airbagReleaseMs": 11.5,
-    "finalPhaseAltM": 6.9
+    "finalPhaseAltM": 6.9,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "beats": [
     {
@@ -65,6 +70,9 @@
     ]
   },
   "estimatedFields": [
+    "params.parachuteOvershoot",
+    "params.parachuteFillS",
+    "entryInclinationDeg",
     "retroPropellantKg",
     "afterTouchdown.bounces.firstHeightM",
     "afterTouchdown.bounces.restS",
@@ -87,6 +95,9 @@
     {
       "l": "MER-B Opportunity EDL — JPL Mars Exploration Rover mission overview",
       "u": "https://mars.nasa.gov/mer/mission/timeline/surfaceops/entry-descent-landing/"
-    }
+    },
+    {"l": "Mars entry fit (0.9.17): Opportunity flies its own measured atmosphere (mars-entry-atmospheres.ts, from Opportunity's own reconstruction (PDS3 MER1PROFILES.TAB, Withers & Smith 2006)), entry interface at 129.4 km above the site, and Mars's rotation on a 4.7° inclination derived from its track (heading 86.3° at 2.9 S), the sourced 5,700 m/s read as inertial. Reads at the chute 252.1 s, 402 m/s, 679 Pa against 250.3 s, 429.7 m/s (its file) and 762 Pa (Way)."},
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
   ]
 }

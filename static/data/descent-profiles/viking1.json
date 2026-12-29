@@ -7,12 +7,14 @@
     "lon": 312.0517
   },
   "entryState": {
-    "altitudeM": 120000,
+    "altitudeM": 121680,
     "velocityMs": 4500,
     "flightPathAngleDeg": 17.6
   },
   "entryMassKg": 930,
   "entryCdA": 14.6,
+  "liftToDragRatio": 0.18,
+  "atmosphere": "viking1",
   "dynamicGamma": true,
   "retroPropellantKg": 130,
   "archetype": "MARS_PARACHUTE_RETRO",
@@ -24,10 +26,14 @@
     "backshellKg": 60,
     "ispS": 220,
     "terminalVelocityMs": 2.4,
-    "descentRateGain": 0.141
+    "descentRateGain": 0.141,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "source_tier": "flagship",
   "estimatedFields": [
+    "params.parachuteOvershoot",
+    "params.parachuteFillS",
     "entryState.altitudeM",
     "beats.heatshield_sep",
     "beats.leg_deploy",
@@ -43,7 +49,10 @@
     {
       "l": "Viking EDL as researched for pass 2 (docs/research/sources/2026-11-23-mars-landings-record.md): 3.5 m aeroshell; a single disk-gap-band chute (16 m, the record marks it unverified) at about 5.5–6 km; the aeroshell off 8–14 s later (10 s drawn); three throttled engines of 18 nozzles each lit at about 1.5 km with the chute and backshell released; a constant-velocity descent from 17 m at 2.4 m/s (the record also gives 1.5 m/s and about 2 m/s on three legs; 2.4 m/s is the figure the profile and the brief use). The leg deploy (5 s after the aeroshell) and the radar lock (1.7 km) are drawn, not sourced",
       "u": "https://solarviews.com/history/SP-4212/ch8-2.html"
-    }
+    },
+    {"l": "Mars entry fit (0.9.17): Viking 1 flies its own measured atmosphere (mars-entry-atmospheres.ts, from Viking 1's own reconstruction (VL1_entry_profile.txt, Seiff & Kirk 1977)), entry at 121.7 km above the site (the file's 120.19 km above the reference ellipsoid plus the site's 1.49 km below it), and its aeroshell's lift: 'The Viking landers' radial CG offset (L/D = -0.18, αtrim = 11°)' (NASA, NTRS 20140000600) and 'a lift-to-drag ratio (L/D) of 0.181' (CFD validation). The lift's direction was not found (the navigation report, NTRS 19800012912, describes roll control but not the lift vector), so it is flown lift-up, an estimate. Reads at the chute 219 m/s against about 237 m/s in its file at 5.8 km, but about 70 s early (250 s against about 320 s); with no lift it read 306 m/s at 142 s."},
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
   ],
   "beats": [
     {

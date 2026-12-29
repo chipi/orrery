@@ -423,10 +423,10 @@ describe('Mars guided-lifting entries (2-DOF, no skip)', () => {
   }
 });
 
-// Curiosity's parachute opening (0.9.17): the disk-gap-band fills in MSL's reconstructed 0.635 s,
-// and the peak opening load is checked against the reconstruction's 153.8 kN (Way, NTRS 20180006292,
-// Table 1) within 25 %. The model reads about 125 kN: it deploys at 669 Pa where the reconstruction
-// has 474 Pa at peak load, and it has no opening overshoot (an open item, the Mars entry fit).
+// Curiosity's parachute opening (0.9.17): the disk-gap-band fills in MSL's reconstructed 0.635 s
+// with Way's 1.662 overshoot (over-inflation 1.407 times the Mach efficiency at Mach 1.7), on its
+// own measured atmosphere; the peak opening load is checked against the reconstruction's 153.8 kN
+// (Way, NTRS 20180006292, Table 1) within 25 %. Reads 155.2 kN.
 describe('curiosity: the parachute opening load', () => {
   it('peaks near the reconstructed 153.8 kN (±25 %)', () => {
     const s = integrateDescent(expandDescentProfile(loadRaw('curiosity')), { sampleDtS: 0.05 });
@@ -435,6 +435,31 @@ describe('curiosity: the parachute opening load', () => {
     const peakKn = Math.max(...opening.map((x) => x.dragN)) / 1000;
     expectInRange(peakKn, 153.8 * 0.75, 153.8 * 1.25, 'curiosity peak opening load (kN)');
   });
+});
+
+// The Mars landers' parachute opening loads (0.9.17) against Way's reconstruction (NTRS 20180006292,
+// Table 1), within 35 % (owner's go): each lander flies its own measured atmosphere and fitted entry,
+// MSL's 0.635 s fill and Way's 1.662 overshoot. Way: 'Significant uncertainty exists in many of the
+// values', and the MER loads 'are likely underestimated'. Reads +1 % (Curiosity), -1 %
+// (Opportunity), +10 % (Spirit), +24 % (Phoenix), +31 % (Pathfinder), -33 % (Viking 1). Way's
+// seventh, Viking 2, has no descent profile.
+describe('the Mars landers: parachute opening loads near the reconstructed ones', () => {
+  for (const [id, kn] of [
+    ['curiosity', 153.8],
+    ['phoenix', 44.9],
+    ['spirit', 51.13],
+    ['opportunity', 58.73],
+    ['mars-pathfinder', 35.5],
+    ['viking1', 50.2],
+  ] as const) {
+    it(`${id} peaks near ${kn} kN (±35 %)`, () => {
+      const s = integrateDescent(expandDescentProfile(loadRaw(id)), { sampleDtS: 0.05 });
+      const dep = s.events.find((e) => e.type === 'parachute_deploy')!;
+      const opening = s.states.filter((x) => x.t >= dep.t && x.t <= dep.t + 20);
+      const peakKn = Math.max(...opening.map((x) => x.dragN)) / 1000;
+      expectInRange(peakKn, kn * 0.65, kn * 1.35, `${id} peak opening load (kN)`);
+    });
+  }
 });
 
 /**
@@ -453,8 +478,10 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
   // are directly sourced.
   // Starship Flight 5: L/D fitted to its sourced timeline (no published value).
   const ESTIMATED_LD = new Set(['curiosity', 'perseverance', 'tianwen1', 'starship-flight-5']);
-  // Cd·A sourced only for the Apollo CM family (NASA TN D-5399: Cd about 1.25 on 12.02 m², 0.9.16);
-  // estimated/tuned for everyone else.
+  // Cd·A sourced for the Apollo CM family (NASA TN D-5399: Cd about 1.25 on 12.02 m², 0.9.16) and
+  // Viking 1 (930 kg over its sourced ballistic coefficient of 63.7 kg/m², Soffen & Snyder 1976 via
+  // NSSDCA; listed in 0.9.17 when it began to fly its sourced L/D, owner's go); estimated/tuned for
+  // everyone else.
   const SOURCED_CDA = new Set([
     'apollo7',
     'apollo8',
@@ -471,6 +498,7 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
     'skylab-2',
     'skylab-3',
     'skylab-4',
+    'viking1',
   ]);
   // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835;
   // Apollo 10: 1,295; Apollo 13: 1,250 n mi); Gemini VI-A, VII and VIII's range to target at

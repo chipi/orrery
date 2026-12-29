@@ -15,6 +15,7 @@
   "entryCdA": 24,
   "liftToDragRatio": 0.18,
   "estimatedFields": [
+    "params.parachuteOvershoot",
     "params.parachuteFillS",
     "liftToDragRatio",
     "entryCdA",
@@ -32,7 +33,8 @@
     "ispS": 225,
     "terminalVelocityMs": 0.75,
     "descentRateGain": 0.1,
-    "parachuteFillS": 0.635
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "source_tier": "flagship",
   "provenance": [
@@ -48,7 +50,8 @@
       "l": "Perseverance as researched for pass 2 (docs/research/sources/2026-11-23-mars-landings-record.md): 21.5 m chute (Range Trigger), heat shield 20 s after it, terrain-relative navigation between 4.2 and 2.2 km (the window ends at the backshell separation, 2.22 km in this profile; the start is placed at 4.2 km). The record puts the chute at about 11 km against 12.6 km here: not changed",
       "u": "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission"
     },
-    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band of the same 21.5 m class (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); Mars 2020's own flight reconstruction was not found."}
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band of the same 21.5 m class (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); Mars 2020's own flight reconstruction was not found."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
   ],
   "beats": [
     {

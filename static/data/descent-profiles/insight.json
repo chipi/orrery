@@ -7,27 +7,35 @@
     "lon": 135.62053
   },
   "entryState": {
-    "altitudeM": 128000,
+    "altitudeM": 129060,
     "velocityMs": 5542,
     "flightPathAngleDeg": 12.57
   },
   "entryMassKg": 605.6,
   "entryCdA": 9.3,
+  "entrySpeedFrame": "relative",
+  "entryInclinationDeg": 14.1,
+  "atmosphere": "insight",
   "dynamicGamma": true,
   "retroPropellantKg": 45,
   "archetype": "MARS_PARACHUTE_RETRO",
   "params": {
-    "chuteDeployAltM": 8100,
+    "chuteDeployAltM": 8800,
     "terminalHandoffAltM": 1100,
     "parachuteCdA": 120,
     "heatshieldKg": 60,
     "backshellKg": 100,
     "ispS": 225,
     "terminalVelocityMs": 2.4,
-    "descentRateGain": 0.15
+    "descentRateGain": 0.15,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "source_tier": "flagship",
   "estimatedFields": [
+    "params.parachuteOvershoot",
+    "params.parachuteFillS",
+    "entryInclinationDeg",
     "entryCdA"
   ],
   "provenance": [
@@ -42,7 +50,10 @@
     {
       "l": "InSight EDL timeline as researched for pass 2 (docs/research/sources/2026-11-23-mars-landings-record.md): chute at T−2:57, heat shield T−2:42 (15 s later), legs T−2:32 (25 s after the chute), radar T−1:00 (about 2.4 km), backshell T−0:44 then 12 engines to 2.4 m/s; arrays open 16–32 min after landing (16 min stamped). The record puts the chute at about 11.1 km; the reconstruction above puts it 8.1 km over the site, which the profile keeps. The chute (11.8 m) and the 2.65 m aeroshell are Phoenix-class",
       "u": "https://spaceflightnow.com/2018/11/26/insights-entry-descent-and-landing-timeline/"
-    }
+    },
+    {"l": "Mars entry fit (0.9.17): InSight flies its own measured atmosphere (mars-entry-atmospheres.ts, from InSight's own reconstruction (PDS4 edl_atmosphere.tab)), entry interface at 129.1 km above the site (126 km over the 3,396.19 km radius plus 3.11 km to the landed radius), Mars's rotation on a 14.1° inclination derived from its track (heading 76.0° at 1.7 N), the sourced 5,542 m/s and 12.57° read as air-relative (its height over the first 80 s then matches the file's), and the chute at the file's 8.8 km above the site. Not matched: after 80 s the model stays up to 4 km above the file's path and reaches the chute at about 300 m/s against about 352 m/s (Karlgaard et al., NTRS 20200003204: 511.3 Pa, Mach 1.522); cause not found."},
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
   ],
   "beats": [
     {

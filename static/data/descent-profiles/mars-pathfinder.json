@@ -13,6 +13,9 @@
   },
   "entryMassKg": 585.3,
   "entryCdA": 9.38,
+  "entrySpeedFrame": "relative",
+  "entryInclinationDeg": 152.3,
+  "atmosphere": "mars-pathfinder",
   "dynamicGamma": true,
   "retroPropellantKg": 15,
   "archetype": "MARS_AIRBAG",
@@ -20,10 +23,12 @@
     "chuteDeployAltM": 9000,
     "terminalHandoffAltM": 60,
     "finalPhaseAltM": 21,
-    "parachuteCdA": 70,
+    "parachuteCdA": 67,
     "heatshieldKg": 60,
     "ispS": 200,
-    "airbagReleaseMs": 12
+    "airbagReleaseMs": 12,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "beats": [
     { "type": "heatshield_sep", "after": "parachute_deploy", "afterS": 22 },
@@ -36,7 +41,10 @@
     "bounces": { "count": 15, "firstHeightM": 16.7, "rollM": 1000, "restS": 150 },
     "beats": [{ "type": "petals_open", "afterS": 8, "realAfterS": 5220 }]
   },
-  "estimatedFields": ["params.terminalHandoffAltM", "params.parachuteCdA", "afterTouchdown.bounces.rollM"],
+  "estimatedFields": [
+    "params.parachuteOvershoot",
+    "params.parachuteFillS",
+    "entryInclinationDeg","params.terminalHandoffAltM", "params.parachuteCdA", "afterTouchdown.bounces.rollM"],
   "source_tier": "flagship",
   "provenance": [
     {
@@ -58,6 +66,10 @@
     {
       "l": "Mars Pathfinder EDL — Golombek et al. (1997)",
       "u": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-068A"
-    }
+    },
+    {"l": "Mars entry fit (0.9.17): Pathfinder flies its own measured atmosphere (mars-entry-atmospheres.ts, from Pathfinder's own reconstruction (PDS3 edl_ddr.tab, ASI/MET)) and Mars's rotation on a retrograde 152.3° inclination derived from its track (heading -106.1° at 22.9 N), the sourced 7,479 m/s relative. The reconstruction's entry state at radius 3,597.2 km (207 km above the site) is not used: from there the model skips out, so the entry stays at Braun et al.'s 133 km. Reads at the chute 171.0 s, 356 m/s, 508 Pa against 171 s (Braun), about 376 m/s (Mach 1.71, Cruz, secondary) and 588 Pa (Way)."},
+    {"l": "Parachute drag area 67 m² (0.9.17), fitted again to the sourced 135 s from chute to first impact once the entry and its own atmosphere were fitted (the chute now opens at 356 m/s, not 296); it was 70."},
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
   ]
 }

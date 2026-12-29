@@ -12,6 +12,7 @@
  * viking1 → viking1-lander, tianwen1 → zhurong).
  */
 
+import { MARS_ENTRY_ATMOSPHERES } from './mars-entry-atmospheres';
 import type {
   AfterTouchdown,
   DescentBeatSpec,
@@ -78,6 +79,8 @@ export interface ArchetypeParams {
    *  disk-gap-band on Mars): EDLPhase.reefing / fillS (ADR-088 amendment, 0.9.17). */
   parachuteReefing?: { frac: number; untilS: number }[];
   parachuteFillS?: number;
+  /** The first parachute's opening overshoot (EDLPhase.openingOvershoot). */
+  parachuteOvershoot?: number;
   /** An Earth capsule's main canopies: their reefing stages and fill time. */
   mainReefing?: { frac: number; untilS: number }[];
   mainFillS?: number;
@@ -142,9 +145,14 @@ type ArchetypeBuilder = (p: ArchetypeParams) => EDLPhase[];
  *  a braking burn at a shallow angle down to the high-gate speed, an approach, a vertical
  *  final from low gate; without it, a single vertical terminal burn (the short-form profile). */
 /** The staged opening of a canopy, when the profile gives one (ADR-088 amendment, 0.9.17). */
-const opening = (reefing?: { frac: number; untilS: number }[], fillS?: number) => ({
+const opening = (
+  reefing?: { frac: number; untilS: number }[],
+  fillS?: number,
+  openingOvershoot?: number,
+) => ({
   ...(reefing ? { reefing } : {}),
   ...(fillS !== undefined ? { fillS } : {}),
+  ...(openingOvershoot !== undefined ? { openingOvershoot } : {}),
 });
 
 const LUNAR_POWERED: ArchetypeBuilder = (p) => {
@@ -277,7 +285,7 @@ const MARS_PARACHUTE_RETRO: ArchetypeBuilder = (p) => {
       kind: 'parachute',
       endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 1500 },
       cdA: p.parachuteCdA ?? 120,
-      ...opening(p.parachuteReefing, p.parachuteFillS),
+      ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
       jettisonKg: p.heatshieldKg ?? 100,
       events: ['parachute_deploy', 'heatshield_sep'],
     },
@@ -291,7 +299,7 @@ const MARS_AIRBAG: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 300 },
     cdA: p.parachuteCdA ?? 60,
-    ...opening(p.parachuteReefing, p.parachuteFillS),
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 90,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -353,7 +361,7 @@ const MARS_SKYCRANE: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 1800 },
     cdA: p.parachuteCdA ?? 200,
-    ...opening(p.parachuteReefing, p.parachuteFillS),
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 380,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -383,7 +391,7 @@ const VENUS_AEROSHELL: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 47000 },
     cdA: p.parachuteCdA ?? 24,
-    ...opening(p.parachuteReefing, p.parachuteFillS),
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     events: ['parachute_deploy'],
   },
   {
@@ -463,7 +471,7 @@ const TITAN_PARACHUTE: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 120000 },
     cdA: p.parachuteCdA ?? 12,
-    ...opening(p.parachuteReefing, p.parachuteFillS),
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 80,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -489,7 +497,7 @@ const JUPITER_PROBE: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 50000 },
     cdA: p.parachuteCdA ?? 8,
-    ...opening(p.parachuteReefing, p.parachuteFillS),
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 150,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -524,7 +532,7 @@ const EARTH_CAPSULE_REENTRY: ArchetypeBuilder = (p) => [
     kind: 'parachute', // drogue — stabilises through the transonic band
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 3000 },
     cdA: p.parachuteCdA ?? 30,
-    ...opening(p.parachuteReefing, p.parachuteFillS),
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 0,
     events: ['parachute_deploy'],
   },
@@ -637,6 +645,8 @@ export interface RawDescentProfile {
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
   entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  /** A key into MARS_ENTRY_ATMOSPHERES: the lander flies its own entry-measured atmosphere. */
+  atmosphere?: string;
   entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
   /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
    *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
@@ -685,6 +695,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
     ...(raw.entryBankSchedule ? { entryBankSchedule: raw.entryBankSchedule } : {}),
+    ...(raw.atmosphere ? { atmosphere: MARS_ENTRY_ATMOSPHERES[raw.atmosphere] } : {}),
     ...(raw.entryInitialRollDeg != null ? { entryInitialRollDeg: raw.entryInitialRollDeg } : {}),
     ...(raw.entryDirect ? { entryDirect: true } : {}),
     ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),

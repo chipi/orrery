@@ -36,7 +36,7 @@ import {
   SURFACE_DENSITY_KGM3,
 } from './descent-physics-constants';
 import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
-import { EARTH_SIDEREAL_DAY_S } from '../util/constants';
+import { EARTH_SIDEREAL_DAY_S, MARS_SIDEREAL_DAY_S } from '../util/constants';
 // Powered-descent throttle law now lives in the kernel SYSTEMS layer (ADR-087).
 import { poweredDescentThrottle } from '../systems/powered-descent';
 // Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
@@ -223,6 +223,11 @@ export interface EDLPhase {
    *  Set with `reefing`, or alone (Mars's unreefed disk-gap-band, MSL's 0.635 s). Absent with no
    *  reefing: the generic ramp below. */
   fillS?: number;
+  /** The opening's overshoot (0.9.17): over the full-open stage's fill the drag area rises to
+   *  this many times its steady value, then settles back over one more fill time (an
+   *  infinite-mass supersonic opening: MSL's Cx 1.407 times its Mach efficiency, 1.662 at Mach
+   *  1.7, Way NTRS 20180006292). Absent: 1, no overshoot. */
+  openingOvershoot?: number;
   /** Flight-path angle below horizontal (deg). Default: entry keeps the profile
    *  entry angle; every other kind goes near-vertical (90°). */
   flightPathAngleDeg?: number;
@@ -316,6 +321,9 @@ export interface DescentProfile {
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
   entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  /** The lander's own measured atmosphere, [height above the site (m), kg·m⁻³, Pa] rows, in place
+   *  of the body's (0.9.17: the Mars landers' entry reconstructions, mars-entry-atmospheres.ts). */
+  atmosphere?: readonly (readonly [number, number, number])[];
   entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
   /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
    *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
@@ -685,15 +693,15 @@ export function integrateDescent(
   // prograde track, and the centrifugal ω²·r·cos²φ outward (0.03 m/s², but near orbital speed
   // ~3 % of what gravity nets over v²/r; φ taken as the landing latitude). An inertial entry state
   // is converted to air-relative here.
-  const rotOmegaCosI =
-    body === 'earth' && profile.entryInclinationDeg != null
-      ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg * DEG2RAD)) / EARTH_SIDEREAL_DAY_S
-      : 0;
+  // Mars's rotation the same way (0.9.17): a Mars lander with an entry inclination flies it.
+  const siderealDayS =
+    body === 'earth' ? EARTH_SIDEREAL_DAY_S : body === 'mars' ? MARS_SIDEREAL_DAY_S : undefined;
+  const rotating = siderealDayS !== undefined && profile.entryInclinationDeg != null;
+  const rotOmegaCosI = rotating
+    ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg! * DEG2RAD)) / siderealDayS!
+    : 0;
   const airAlong = (alt: number) => rotOmegaCosI * (R_BODY_M[body] + alt);
-  const omegaSq =
-    body === 'earth' && profile.entryInclinationDeg != null
-      ? ((2 * Math.PI) / EARTH_SIDEREAL_DAY_S) ** 2
-      : 0;
+  const omegaSq = rotating ? ((2 * Math.PI) / siderealDayS!) ** 2 : 0;
   const cos2Lat = Math.cos(profile.landingSite.lat * DEG2RAD) ** 2;
   /** The centrifugal acceleration outward (m/s²) at height `alt`. */
   const centrifugalUp = (alt: number) => omegaSq * (R_BODY_M[body] + alt) * cos2Lat;
@@ -737,6 +745,11 @@ export function integrateDescent(
   // ramp; a jettison (area drop) is instant.
   let deployFromCdA = profile.phases[0]?.cdA ?? profile.entryCdA;
   let lastCdA: number; // the drag area flown on the last step
+  // A lander's own measured atmosphere where it has one, else the body's.
+  const atm = profile.atmosphere;
+  const airDensity = (hm: number) => (atm ? interpAtm(atm, hm, 1) : bodyAirDensity(hm, body));
+  const ambientPressure = (hm: number) =>
+    atm ? interpAtm(atm, hm, 2) : bodyAmbientPressurePa(hm, body);
   // Base chute-inflation time. Real reefed mains disreef over several seconds;
   // bigger area jumps take longer to inflate, so the per-deploy time scales
   // (mildly) with the area ratio — this spreads the opening shock to the
@@ -785,7 +798,7 @@ export function integrateDescent(
   const makeState = (): DescentState => {
     const phase = profile.phases[phaseIndex];
     const sinG = Math.sin(gammaRad); // the live 2-DOF flight-path angle
-    const rho = bodyAirDensity(h, body);
+    const rho = airDensity(h);
     return {
       t,
       altKm: h / 1000,
@@ -845,7 +858,7 @@ export function integrateDescent(
     if (!dynamicalGamma) gammaRad = gammaDegFor(phase, profile) * DEG2RAD;
     const sinG = Math.sin(gammaRad);
     const cosG = Math.cos(gammaRad);
-    const rho = bodyAirDensity(h, body);
+    const rho = airDensity(h);
     const g = bodyGravity(h, body);
     // Cd·A with inflation ramp: a deploy grows the drag area from the prior
     // phase's over INFLATION_S; a jettison (smaller area) applies instantly.
@@ -868,7 +881,17 @@ export function integrateDescent(
       const to = areaOf(k);
       const fill = phase.fillS ?? 1;
       const frac = Math.min(1, (el - stageStart) / Math.max(1e-3, fill));
-      cdA = to > fromCdA ? fromCdA + (to - fromCdA) * frac : to;
+      const over = k === stages.length ? (phase.openingOvershoot ?? 1) : 1;
+      if (over !== 1 && to > fromCdA) {
+        const peak = to * over;
+        const into = (el - stageStart) / Math.max(1e-3, fill);
+        cdA =
+          into < 1
+            ? fromCdA + (peak - fromCdA) * into
+            : into < 2
+              ? peak + (to - peak) * (into - 1)
+              : to;
+      } else cdA = to > fromCdA ? fromCdA + (to - fromCdA) * frac : to;
     } else if (targetCdA > deployFromCdA) {
       const ratio = targetCdA / Math.max(1e-6, deployFromCdA);
       const inflationS = Math.min(8, INFLATION_BASE_S * Math.sqrt(Math.max(1, ratio)) * 0.25);
@@ -1135,7 +1158,7 @@ export function integrateDescent(
     // pressure crushes the probe, not at a ground the body doesn't have. Let the
     // probe sink below the datum until the pressure trigger fires.
     if (phase.endTrigger.type === 'pressure_pa') {
-      if (bodyAmbientPressurePa(h, body) >= phase.endTrigger.value) {
+      if (ambientPressure(h) >= phase.endTrigger.value) {
         pushEvent('probe_signal_lost');
         break;
       }
@@ -1152,7 +1175,7 @@ export function integrateDescent(
     // triggers advance to the next phase (staying on the last if exhausted).
     if (
       phase.endTrigger.type !== 'ground' &&
-      triggerMet(phase.endTrigger, h, v, t - phaseStartT, bodyAmbientPressurePa(h, body))
+      triggerMet(phase.endTrigger, h, v, t - phaseStartT, ambientPressure(h))
     ) {
       if ((opts.stopAtEntryEnd || opts.stopAtChute) && phaseIndex === 0) {
         stoppedEarly = true;

@@ -67,7 +67,7 @@
       "orbit_insertion_dv_km_s": null,
       "source": "JPL Phoenix EDL Reconstruction (2008); direct atmospheric entry",
       "edl_system": "parachute_retro",
-      "edl_duration_s": 442,
+      "edl_duration_s": 443,
       "touchdown_velocity_ms": 2.4
     },
     "totals": {

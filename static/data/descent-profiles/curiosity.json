@@ -7,21 +7,25 @@
     "lon": 137.44022
   },
   "entryState": {
-    "altitudeM": 125000,
+    "altitudeM": 131060,
     "velocityMs": 5845.4,
     "flightPathAngleDeg": 15.474
   },
   "entryMassKg": 3300,
-  "entryCdA": 24,
+  "entryCdA": 26,
+  "entrySpeedFrame": "inertial",
+  "entryInclinationDeg": 5.2,
+  "atmosphere": "curiosity",
   "liftToDragRatio": 0.17,
   "estimatedFields": [
+    "entryInclinationDeg",
     "entryCdA",
     "liftToDragRatio"
   ],
   "retroPropellantKg": 450,
   "archetype": "MARS_SKYCRANE",
   "params": {
-    "chuteDeployAltM": 11900,
+    "chuteDeployAltM": 12061,
     "terminalHandoffAltM": 1670,
     "finalPhaseAltM": 21,
     "parachuteCdA": 200,
@@ -29,7 +33,8 @@
     "backshellKg": 630,
     "ispS": 225,
     "terminalVelocityMs": 0.75,
-    "parachuteFillS": 0.635
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "source_tier": "flagship",
   "provenance": [
@@ -45,7 +50,9 @@
       "l": "Curiosity confirmed times (docs/research/sources/2026-11-23-mars-landings-record.md, JPL timeline, PDT): chute 22:15:04.9, heat shield 22:15:24.6 (19.7 s later), rover separation 22:17:38.6, touchdown 22:17:57.3",
       "u": "https://www.jpl.nasa.gov/news/timeline-of-major-mission-events-during-curiositys-landing/"
     },
-    {"l": "Parachute fill (0.9.17): this disk-gap-band, reconstructed from flight (Reconstruction of the Mars Science Laboratory Parachute Performance and Comparison to the Descent Simulation, NTRS 20130012763): 'the time from suspension lines stretch to first peak force (inflation) was 0.635 s'; unreefed. Before, a generic 2.5 s. Peak opening load reconstructed at 153.8 kN (Way, NTRS 20180006292, Table 1); the model reads 124.8 kN, deploying at 669 Pa where the reconstruction has 474 Pa at peak load (the entry fit, an open item).", "u": "https://ntrs.nasa.gov/api/citations/20130012763/downloads/20130012763.pdf"}
+    {"l": "Parachute fill (0.9.17): this disk-gap-band, reconstructed from flight (Reconstruction of the Mars Science Laboratory Parachute Performance and Comparison to the Descent Simulation, NTRS 20130012763): 'the time from suspension lines stretch to first peak force (inflation) was 0.635 s'; unreefed. Before, a generic 2.5 s. Peak opening load reconstructed at 153.8 kN (Way, NTRS 20180006292, Table 1); the model reads 124.8 kN, deploying at 669 Pa where the reconstruction has 474 Pa at peak load (the entry fit, an open item).", "u": "https://ntrs.nasa.gov/api/citations/20130012763/downloads/20130012763.pdf"},
+    {"l": "Mars entry fit (0.9.17): Curiosity flies its own measured atmosphere (mars-entry-atmospheres.ts, from MSL's own reconstruction (PDS4 msledl_bundle, BU_PDS_EDLdata.tab)), entry interface at 131.1 km above the site (radius 3,522.2 km less the file's 3,391.1 km; it was 125 km), Mars's rotation on a 5.2° inclination derived from its track (heading 93.4° at 3.9 S), the sourced 5,845.4 m/s read as inertial, and mortar fire at the file's 12.06 km (the parachute reconstruction's 7,118 m is geodetic). The estimated drag area goes 24 -> 26 m² (about Cd 1.65 on the 4.5 m aeroshell), fitted to the chute state: 252.6 s, 436 m/s, 515 Pa against 259 s, about 404 m/s and 493.6 Pa (NTRS 20130012763); touchdown 433 s against 431.5."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17): over its fill the drag area rises to 1.662 times its steady value and settles back over one more fill time. Way (NTRS 20180006292): 'For MSL the over-inflation factor was estimated as CX = 1.407', and at Mach 1.7 the opening 'would be estimated by assuming an effective supersonic drag coefficient that was 66.2% higher than the steady-state, incompressible drag coefficient'. Peak opening load 155.3 kN against the reconstructed 153.8 kN (Way, Table 1)."}
   ],
   "beats": [
     {

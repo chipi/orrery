@@ -8,9 +8,11 @@ pushed yet. Figures are what the model reads at the branch head (2026-12-29); th
 
 These are the items still open. Everything below this section is done or closed.
 
-1. **Close-out gates not run** on this batch: full e2e on the three Playwright projects, coverage,
-   cold lint, the production build with route budgets (`npm run close-out`). The three e2e fixes
-   from 0.9.16 (lightbox, select-focus, fly-launch phone frame) have not been re-run either.
+1. **Close-out gates not run** on this batch: `npm run close-out` (tooling, preflight with coverage,
+   cold lint, the production build with route budgets), then docker-e2e on the release PR's head
+   (all three projects) for the release, per the 2026-12-29 rule. The three e2e fixes from 0.9.16
+   (lightbox, select-focus, fly-launch phone frame) and the Tests and CI items (item 8) are checked
+   there: on CI after the push (operator: wait for CI).
    Then the release: version bump, the batch's one PR, merge, deploy, validate-prod, tag and
    release (AGENTS.md release order).
 
@@ -28,7 +30,11 @@ From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):
    status card and off the edge after a tap), the tabs raised clear of the pip numbers (with the
    sheets, toast and start card), the JPL credit hidden under an open sheet. **Two phone layout points** reported 2026-12-10, never checked against today's layout: the
    arrival title over the status card, the play bar over MISSION / EVENTS.
-4. **Push speed** (0.9.15 OPEN.md, operator 2026-12-23: "fully unacceptable"): preflight:coverage
+4. **Decided 2026-12-29 (operator: a and b), done:** release e2e is docker-e2e green on the release
+   PR's head plus the touched specs locally (AGENTS.md and CLAUDE.md rewritten; `npm run
+   close-out` runs its full-e2e gates only with `--with-full-e2e`); `preflight:coverage` and the
+   close-out run the unit suite once, with coverage (`preflight-smart.mjs --with-coverage`,
+   `preflight:full:coverage:body`; `--plan-only` prints a plan without running it). **Push speed** (0.9.15 OPEN.md, operator 2026-12-23: "fully unacceptable"): preflight:coverage
    about 20 min, full e2e about 4 h for the three projects at one worker. To decide: which checks a
    push needs and which only a release does; e2e sharding or more workers on separate preview
    servers; a GPU or a quieter machine; the slowest specs.

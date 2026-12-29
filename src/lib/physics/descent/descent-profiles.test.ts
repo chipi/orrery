@@ -204,10 +204,12 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
   // X-58100, Table I), reads 5.89 g. Gemini VII reads 5.22 g against its mission report's 4.5 g
   // (a reconstruction; the crew reported 3.9 g, MSC-G-R-66-1 4.3.1.3; not checked).
   // Gemini XII on Table I's state and its derived range (0.9.17): flown 6.2 g, reads 5.35 g. Gemini
-  // III reads 5.33 g against 4.3 (one bank where the crew flew 45-60° with a reversal; not checked).
+  // III on its flight L/D (TM X-58100 Table V) and sourced bank sequence (0.9.17): flown 4.3 g,
+  // reads 4.31 g; the bank is flown, not solved, so its range is not fitted to the peak.
   it.each([
     ['gemini8', 5.4],
     ['gemini12', 6.2],
+    ['gemini3', 4.3],
   ])('%s peaks near its flown %s g (±15 %%)', (id, g) => {
     const { s } = flight(id);
     expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);

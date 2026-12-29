@@ -15,7 +15,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 - **Entry peaks are the entry's own.** The model opens a parachute at once, so its opening read above the entry pulse; the peak a flown value or a load limit is compared with is now the entry phase's. Shenzhou holds CAST's 4 g on entry.
 - **Every Apollo command module flies the CMC**, Earth-orbit entries too: Apollo 7 reads 3.37 g and Apollo 9 3.25 g (flown 3.33 and 3.35); Skylab and Apollo-Soyuz follow.
 - **Chang'e 5 and 6** fly their entry speed in its sourced Earth-fixed frame at L/D 0.25: pulses 5.35 / 4.10 g against 4.98 / 3.97 flown (was +18 % on the first).
-- **Gemini** flies a drag area from NASA's flight-derived coefficient (TM X-58100), and Gemini III and XII their sourced entry states: VIII reads 5.89 g (flown 5.4), XII 5.35 g (6.2).
+- **Gemini** flies a drag area from NASA's flight-derived coefficient (TM X-58100), and Gemini III and XII their sourced entry states: VIII reads 5.89 g (flown 5.4), XII 5.35 g (6.2). Gemini III flies its flight-derived L/D (0.11) and its sourced bank sequence: 4.31 g against 4.3 flown (5.33 before).
 - **Vega** flies VV12's own flown states, with sea-level ratings for P80 and Zefiro 23: Zefiro 9 separation at 214 km and about 7,440 m/s against 213 km and 7,397 m/s flown (both Earth-relative). Its AVUM's first burn now ends on VV12's near-circular orbit instead of the first stable perigee: cutoff at 995 s and 348 km against 997 s and 353 km flown (915 s before).
 - **Crew Dragon** reads 4.29 g on entry against Demo-2's reported "about 4.2 Gs" (5.13 g before): its estimated range moves from 2,900 to 3,000 km.
 - **Freedom 7, Liberty Bell 7 and Hayabusa 2** fly Earth's rotation, on inclinations derived from their tracks.

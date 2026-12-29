@@ -84,7 +84,7 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   on its sourced inputs instead, TM X-58100 Table V's flight L/D (0.127 falling to 0.07-0.10 below
   Mach 15) and its sourced bank sequence (45° backup bank from 400,000 ft, then near lift-up,
   transcript and Table V's roll angles): 3.92 g at L/D 0.127 and 4.31 g at 0.11, landing 136 and
-  82 km past the derived range. Not applied: a model change for the owner. VII has no tabulated
+  82 km past the derived range. Applied at 0.11 (owner's go, 2026-12-29): reads 4.31 g, checked within 15 % of 4.3. VII has no tabulated
   roll angles in TM X-58100 (II, III, V, VIII, X, XI, XII do).
 - **Artemis II, Luna 16/24:** no entry heading (Liberty Bell 7 got one, 2026-12-29: 30.2°, from
   spacefacts' splashdown point, whose distance from LC-5 matches NASA's 262.5 n mi; reads 11.01 g
@@ -99,7 +99,8 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   deployed by hand, the automatic arming missed); the model takes 742 s on its estimated 1.5° and
   3,725 km. Apollo 7 and 9, on sourced ranges, read 37 and 30 s long. Meeting 937 s needs about
   4,400-4,800 km, and across that window the CMC's peak swings from 2.4 to 4.3 g on small changes,
-  so the timing does not settle the 4.18 g. No entry range or peak in the report.
+  so the timing does not settle the 4.18 g. No entry range or peak in the report. Kept, and the
+  profile labels the peak as not sourced (owner's go, 2026-12-29).
 - **Gemini XII** reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived range.
 
 ## Not run yet

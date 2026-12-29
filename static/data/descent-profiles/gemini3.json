@@ -13,12 +13,15 @@
   },
   "entryMassKg": 2000,
   "entryCdA": 6.4,
-  "liftToDragRatio": 0.19,
+  "liftToDragRatio": 0.11,
+  "entryBankSchedule": [
+    { "tS": 0, "cos": 0.707 },
+    { "tS": 330, "cos": 0.97 }
+  ],
   "entryInclinationDeg": 32.6,
   "entrySpeedFrame": "relative",
-  "targetDownrangeKm": 3176,
   "estimatedFields": [
-    "targetDownrangeKm",
+    "entryBankSchedule",
     "entryCdA",
     "chuteDeployAltM",
     "terminalHandoffAltM",
@@ -56,6 +59,7 @@
     },
     {
       "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed). The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent."
-    }
+    },
+    {"l": "Lift-to-drag 0.11 and the bank sequence (0.9.17), from flight data, estimates in their details: TM X-58100 Table V gives Gemini III's flight-derived L/D as 0.127 at the start of its data (572 s after retrofire, Mach 23.8), falling to about 0.07-0.10 below Mach 15 (the 'decrease of approximately 35 percent' of SP-138); 0.11 is taken across the pulse. The bank: the 45° backup bank from 400,000 ft (air-ground transcript, 'Bank left 45'), then near lift-up, Table V's roll angles running mostly 0-15°, flown as 14° (cos 0.97) from 330 s after 400,000 ft (Table V's first point; 250 s gives the same peak). The bank no longer solves for a range, so the profile carries no range target: the flight lands 82 km past the derived 3,176 km (the range note above) and peaks at 4.31 g against 4.3 flown (5.33 g before, on 0.19 and a solved bank)."}
   ]
 }

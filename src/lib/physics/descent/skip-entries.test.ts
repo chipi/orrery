@@ -93,10 +93,9 @@ describe("Chang'e 5: the returner skips out and enters again (CAST flight result
   });
   it('peaks at 4.984 g and 3.973 g within 15%', () => {
     const [p1, p2] = pulses(flight('change5-return').s);
-    // On the predictor-corrector (RFC-047) the first pulse reads 5.86 g: after its initial roll the
-    // predictor flies one bank (a deterministic model never needs to revise it), and Chang'e's own
-    // law, which spread its lift otherwise, is unpublished. Ceiling +18 %, owner's go 2026-12-27.
-    expectInRange(p1, 4.984 * 0.85, 4.984 * 1.18, 'first pulse (g)');
+    // Reads 5.35 g (+7 %) since 0.9.17 flies Meng 2015's speed as Earth-relative. The +18 % ceiling
+    // opened 2026-12-27 for the 5.86 g that frame error gave went back to 15 %, owner's go 2026-12-29.
+    within(p1, 4.984, 0.15, 'first pulse (g)');
     within(p2, 3.973, 0.15, 'second pulse (g)');
   });
   it('leaves the air between the two entries', () => {

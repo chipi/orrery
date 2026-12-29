@@ -48,7 +48,7 @@
       "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
     },
     {
-      "l": "Drag area 6.4 m² (0.9.17), an estimate on a sourced coefficient: NASA TM X-58100 (Whitnah & Howes, Summary Analysis of the Gemini Entry Aerodynamics, 1972), Table VII, Gemini VIII flight data: axial-force coefficient 1.48-1.67 through the hypersonic range, at a total angle of attack of about 164-171°; the module's maximum diameter is 90.00 in (p. 5). 1.56 on the 90 in disk (4.10 m²; the report does not state its reference area, so the maximum diameter is assumed) gives 6.4 m². It was 5.1 m² (Cd 1.25 assumed).",
+      "l": "Drag area 6.4 m² (0.9.17), an estimate on a sourced coefficient: NASA TM X-58100 (Whitnah & Howes, Summary Analysis of the Gemini Entry Aerodynamics, 1972), Table VII, Gemini VIII flight data: axial-force coefficient 1.48-1.67 through the hypersonic range, at a total angle of attack of about 164-171°; the module's maximum diameter is 90.00 in (p. 5). 1.56 on the 90 in disk (4.10 m²; the report does not state its reference area, so the maximum diameter is assumed) gives 6.4 m². The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent. It was 5.1 m² (Cd 1.25 assumed).",
       "u": "https://ntrs.nasa.gov/citations/19730014059"
     }
   ]

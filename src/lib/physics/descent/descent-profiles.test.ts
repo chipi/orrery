@@ -208,11 +208,24 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
   it.each([
     ['gemini8', 5.4],
     ['gemini12', 6.2],
-    // Crew Dragon Demo-2: 'about 4.2 Gs' (Behnken, NASA post-flight briefing; secondary), 0.9.17.
-    ['crew-dragon-demo-2', 4.2],
   ])('%s peaks near its flown %s g (±15 %%)', (id, g) => {
     const { s } = flight(id);
     expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);
+  });
+
+  // A regression pin, not a check against flight: Demo-2's estimated range (3,000 km) was set so
+  // the entry peak meets 'about 4.2 Gs' (Behnken, NASA post-flight briefing; secondary), and the
+  // range is the entry's only free input. NASA's published timeline (drogues 2:44, mains 2:45,
+  // splashdown 2:48 p.m. EDT) times only the chute phase, whose altitudes are inputs too, so it
+  // gives no independent check of the entry (0.9.17).
+  it('crew-dragon-demo-2 stays at the 4.29 g its range was set for', () => {
+    const { s } = flight('crew-dragon-demo-2');
+    expectInRange(
+      s.entryPeakDecel.g,
+      4.2 * 0.95,
+      4.2 * 1.05,
+      'crew-dragon-demo-2 entry peak (pin)',
+    );
   });
 
   it('covers every authored lifting capsule (>=10)', () => {

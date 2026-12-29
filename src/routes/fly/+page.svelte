@@ -3766,7 +3766,10 @@
           ? {
               t: descentT,
               durationS: descentDurationS,
-              peakG: descentSummaryFly.peakDecel.g,
+              // Entry peak (before the first parachute); the canopy opens in one step in the model,
+              // so the whole-descent peak is the chute's opening shock (ADR-088 amendment, 0.9.17).
+              peakG: descentSummaryFly.entryPeakDecel.g,
+              descentPeakG: descentSummaryFly.peakDecel.g,
               touchdownMs: descentSummaryFly.touchdownVelocityMs,
               success: descentSummaryFly.touchdownSuccess,
             }
@@ -4874,11 +4877,11 @@
       {#if descentSummaryFly}
         <div class="t1-row">
           <strong>re-entry</strong>
-          t {descentT.toFixed(0)}/{descentDurationS.toFixed(0)}s · peak {descentSummaryFly.peakDecel.g.toFixed(
+          t {descentT.toFixed(0)}/{descentDurationS.toFixed(0)}s · entry peak {descentSummaryFly.entryPeakDecel.g.toFixed(
             1,
-          )}g · TD {descentSummaryFly.touchdownVelocityMs.toFixed(1)} m/s · {descentSummaryFly.touchdownSuccess
-            ? 'SURVIVE'
-            : 'IMPACT'}
+          )}g · descent peak {descentSummaryFly.peakDecel.g.toFixed(1)}g · TD {descentSummaryFly.touchdownVelocityMs.toFixed(
+            1,
+          )} m/s · {descentSummaryFly.touchdownSuccess ? 'SURVIVE' : 'IMPACT'}
         </div>
       {/if}
       {#if showRecovery}<div class="t1-row">
@@ -4915,8 +4918,10 @@
       </div>
       <div class="t1-row">
         <strong>outcome</strong>
-        peak {descentSummaryFly.peakDecel.g.toFixed(1)}g @ {descentSummaryFly.peakDecel.altKm.toFixed(
+        entry peak {descentSummaryFly.entryPeakDecel.g.toFixed(1)}g @ {descentSummaryFly.entryPeakDecel.altKm.toFixed(
           0,
+        )} km · descent peak {descentSummaryFly.peakDecel.g.toFixed(1)}g @ {descentSummaryFly.peakDecel.altKm.toFixed(
+          1,
         )} km · TD {descentSummaryFly.touchdownVelocityMs.toFixed(1)} m/s · {descentSummaryFly.touchdownSuccess
           ? 'SURVIVE'
           : 'IMPACT'} · downrange {descentSummaryFly.landingDownrangeKm.toFixed(0)} km

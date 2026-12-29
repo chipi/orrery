@@ -46,7 +46,7 @@
       "u": "https://www.pdas.com/bigtables.html"
     },
     {
-      "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed)."
+      "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed). The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent."
     }
   ]
 }

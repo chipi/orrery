@@ -26,8 +26,9 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   image credits stream with the images, 92.0 -> 86.4 MB of 92.
 - **Items 1-2, Vega:** the pitch table is fitted to VV12's flown states (kit page 8), and P80 and
   Zefiro 23 carry sea-level ratings derived from their nozzles (secondary source). Zefiro 9
-  separation 216 km / 7,473 m/s against 213 / 7,397. First-burn orbit 140 x 371 km; apogee band
-  300-600 km (owner's go).
+  separation 216 km / 7,473 m/s against 213 / 7,397 (214 km / about 7,440 after the cutoff fix
+  below, both Earth-relative). First-burn orbit 140 x 371 km; apogee band 300-600 km (owner's
+  go).
 
 - **Open items, 2026-12-29:**
   - Vega: VV12's first AVUM burn ended on a near-circular orbit (the kit's cutoff state is circular
@@ -47,6 +48,20 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
     model is about 300 m/s fast at stage 3 separation, about half of it the guide's heavier payload.
     Recorded in the todo and the launcher sources doc.
 
+- **Advisor review, 2026-12-29** (fable, read-only; 722 tests on the 8 touched files passed), and
+  what came of it:
+  - Chang'e first-pulse band back from +18 % to 15 % (owner's go; reads +7.3 %).
+  - Crew Dragon: the ±15 % check against 4.2 g was a pin (the range was set to meet it); now a
+    labelled pin at ±5 %. NASA's timeline (drogues 2:44, mains 2:45, splashdown 2:48 p.m. EDT)
+    times only the chute phase, whose altitudes are inputs, so it gives no independent check.
+  - /fly's debug readouts and `descent-report` show the entry peak, with the whole-descent peak
+    (the canopy's one-step opening) beside it.
+  - Vega: CHANGELOG compared the model's inertial 7,385 m/s with the kit's Earth-relative 7,397;
+    the model reads about 7,440 Earth-relative (+42). The profile note and test comment updated;
+    the cutoff latitude behind the 342 km perigee is not in the kit (at 50 N it would be 348 km).
+  - Hayabusa 2's speed frame and the Gemini axial-force coefficient worded as the estimates they
+    are; Gemini III's 462 s point dated (after retrofire, 276,605 ft).
+
 ## Open
 
 - **Vega C** cutoff: no flight's own state data, and no P120C or Zefiro 40 nozzle data (Bianchi et al.,
@@ -56,6 +71,15 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
 - **Liberty Bell 7, Artemis II, Luna 16/24:** no entry heading. Two Luna pages (Roscosmos: 315 g,
   10,950 m/s; epizodsspace.airbase.ru: 30° from vertical) seen only in search summaries: the first
   answered 403, the second was refused here.
+  Their web.archive.org copies were refused too (WebFetch: "unable to fetch from web.archive.org").
+- **Parachute opening:** the canopy opens in one step, so the whole-descent peak is an opening shock
+  the real reefed chutes did not give (Dragon 5.64 g at 1.8 km against 4.29 g on entry).
+- **Apollo-Soyuz:** JSC-10607 Table 3-I times entry interface (122 km) to drogues at 937 s (drogues
+  deployed by hand, the automatic arming missed); the model takes 742 s on its estimated 1.5° and
+  3,725 km. Apollo 7 and 9, on sourced ranges, read 37 and 30 s long. Meeting 937 s needs about
+  4,400-4,800 km, and across that window the CMC's peak swings from 2.4 to 4.3 g on small changes,
+  so the timing does not settle the 4.18 g. No entry range or peak in the report.
+- **Gemini XII** reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived range.
 
 ## Not run yet
 

@@ -51,11 +51,11 @@
       "u": "https://ntrs.nasa.gov/citations/19730014059"
     },
     {
-      "l": "Range 3,176 km (0.9.17), derived: TRW's reconstruction (Supplemental Report 4) puts the intended impact at 22.025 N, 69.88 W and the spacecraft 59 n mi short of it; SP-138 gives the miss as 60 n mi short (L/D about 35 % below prediction). From 400,000 ft to the intended impact is about 1,775 n mi (875.6 n mi great circle from the 462 s point plus about 900 n mi from 400,000 ft to it), so the flight flew about 1,715 n mi to where it landed. The model flies one bank where the crew flew 45-60° with a reversal, and reads above the flown 4.3 g.",
+      "l": "Range 3,176 km (0.9.17), derived: TRW's reconstruction (Supplemental Report 4) puts the intended impact at 22.025 N, 69.88 W and the spacecraft 59 n mi short of it; SP-138 gives the miss as 60 n mi short (L/D about 35 % below prediction). From 400,000 ft to the intended impact is about 1,775 n mi (875.6 n mi great circle from the reconstruction's first point, 462 s after retrofire at 276,605 ft, plus about 900 n mi from 400,000 ft down to it: 916 n mi along a flight-path angle going from -1.05° to -1.52°, a little less over the ground), so the flight flew about 1,715 n mi to where it landed. The model flies one bank where the crew flew 45-60° with a reversal, and reads above the flown 4.3 g.",
       "u": "https://www.ibiblio.org/apollo/Documents/19790076801_1979076801.pdf"
     },
     {
-      "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed)."
+      "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed). The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent."
     }
   ]
 }

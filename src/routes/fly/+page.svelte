@@ -3207,6 +3207,8 @@
   // An act with no wall (opening, launch, descent, recovery) leaves CAP unpressed and disabled:
   // a pressed CAP there opened nothing (operator 2026-12-17). A beat does not: the wall returns.
   let capAvailable = $derived(wallVisible(flyAct, false));
+  // The phone's tabs ride above the full-frame acts that have their own HUD (coast, descent).
+  const tabsOverAct = $derived(showCoast || showDescent);
   // W3.6 cut overlay opacity — driven by animate() each frame.
   let cutBlackOpacity = $state(0);
   // #82 end-of-mission epilogue — fades in from black to a wide top-
@@ -5859,6 +5861,7 @@
   {#if !(showLaunch || showCoast || showDescent || showArrival || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
     <a
       class="fly-source"
+      class:sheet-open={mobilePanel !== null}
       href={localHref('/credits#src-data-catalogues')}
       aria-label={m.fly_jpl_source()}
       ><span class="src-long">{m.fly_jpl_source()}</span><span class="src-short"
@@ -6177,15 +6180,17 @@
   <!-- Mobile (≤767 px): bottom tab accordion — one HUD panel open at a time
        so the 3D scene stays the hero. MISSION / EVENTS / PHASE fold in the
        free-floating panels; PHASE is lens-gated. -->
-  <!-- Over the coast act (a full-frame film with its own HUD) a phone keeps HUD and CAPCOM, raised
-       above the scene on the right: MISSION and PHASE would cover the coast's readouts (UXD-059). -->
+  <!-- Over the coast and descent acts (full-frame scenes with their own HUD) a phone keeps HUD and
+       CAPCOM, raised above the scene on the right: MISSION and PHASE would cover the act's readouts
+       (UXD-059; the descent since 0.9.17, operator, where CAP stays disabled: it has no wall). -->
   <div
     class="fly-mtabs"
-    class:over-coast={showCoast}
+    class:over-coast={tabsOverAct}
+    class:over-descent={showDescent}
     role="group"
     aria-label={m.fly_view_toggles_aria()}
   >
-    {#if !showCoast}
+    {#if !tabsOverAct}
       <button
         type="button"
         class="fly-mtab"
@@ -6196,7 +6201,7 @@
         {m.fleet_mission_cta_label()}
       </button>
     {:else}
-      <!-- The coast's HUD toggle sits beside CAPCOM, in the desktop's order (HUD, CAP). -->
+      <!-- The act's HUD toggle sits beside CAPCOM, in the desktop's order (HUD, CAP). -->
       <button
         type="button"
         class="fly-mtab"
@@ -6219,7 +6224,7 @@
     >
       CAP
     </button>
-    {#if lensOnState && !showCoast}
+    {#if lensOnState && !tabsOverAct}
       <button
         type="button"
         class="fly-mtab"
@@ -6688,8 +6693,8 @@
   .fly-source {
     position: fixed;
     left: 16px;
-    /* Phones: above the MISSION / EVENTS strip (bottom 80px). */
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
+    /* Phones: above the MISSION / CAP tabs. */
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 146px);
     z-index: 39;
     max-width: calc(100vw - 32px);
     font-size: var(--size-label);
@@ -6715,6 +6720,10 @@
   }
   /* Touch: a 44 px tap strip around the 15 px line, no layout move (the MISSION / EVENTS strip is
      a clear 38 px below it). */
+  /* A phone's open sheet covers where the line sits: it steps aside (0.9.17). */
+  :global(html[data-touch]) .fly-source.sheet-open {
+    display: none;
+  }
   :global(html[data-touch]) .fly-source::before {
     content: '';
     position: absolute;
@@ -6872,6 +6881,20 @@
       height: min(
         92vh,
         calc(100dvh - 2 * max(var(--nav-height) + 8px, var(--fly-bar-clear, 0px) + 8px))
+      );
+    }
+    /* A portrait phone's MISSION / CAP tabs sit 68-108 px up (0.9.17): the card stops above them. */
+    :global(html[data-touch]:not([data-orientation='landscape'])) .opening-stack {
+      height: min(
+        92vh,
+        calc(
+          100dvh - 2 *
+            max(
+              var(--nav-height) + 8px,
+              var(--fly-bar-clear, 0px) + 8px,
+              116px + env(safe-area-inset-bottom, 0px)
+            )
+        )
       );
     }
   }
@@ -8153,7 +8176,14 @@
     backdrop-filter: blur(4px);
     text-align: left;
   }
-  .milestone-tick-button:hover .milestone-tooltip,
+  /* Hover only where there is a pointer that hovers: a phone keeps :hover after a tap, and the
+     tooltip then sat over the act's status card and off the screen's edge (0.9.17); a tap on a
+     pip shows the note caption instead. Keyboard focus shows it everywhere. */
+  @media (hover: hover) and (pointer: fine) {
+    .milestone-tick-button:hover .milestone-tooltip {
+      opacity: 1;
+    }
+  }
   .milestone-tick-button:focus-visible .milestone-tooltip {
     opacity: 1;
   }
@@ -8508,7 +8538,8 @@
     .fly-mtabs {
       display: flex;
       position: fixed;
-      bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+      /* Clear of the play bar's pip numbers (53-64 px up), 0.9.17. */
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       left: 8px;
       right: 8px;
       gap: 5px;
@@ -8570,7 +8601,7 @@
     .fly-bottom-strips.m-open {
       position: fixed;
       top: auto;
-      bottom: calc(102px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(116px + env(safe-area-inset-bottom, 0px));
       left: 8px;
       right: 8px;
       width: auto;
@@ -8604,7 +8635,7 @@
     /* The performance toast rides above the tab bar (and over an open sheet), not
        over the tabs or the play bar. */
     .perf-toast {
-      bottom: calc(102px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(116px + env(safe-area-inset-bottom, 0px));
       right: 8px;
       max-width: calc(100vw - 16px);
       z-index: 42;
@@ -8660,6 +8691,17 @@
   /* HUD and CAPCOM sit together on the right, as on a desktop (operator 2026-12-16). */
   :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-coast {
     left: auto;
+  }
+  /* Over the descent the status strip fills the bottom: the tabs sit at the top right, under the
+     act's clock (0.9.17). */
+  :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-descent {
+    top: calc(96px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+  /* Two tabs at their own width, not squeezed by the flex rule for four (0.9.17). */
+  :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-coast .fly-mtab {
+    flex: 0 0 auto;
+    padding: 6px 14px;
   }
   /* ─── ≥ 768 px — capcom-panel becomes right-pinned 320 px column ─
      Mobile-first inversion: phone bottom-sheet is the base; desktop

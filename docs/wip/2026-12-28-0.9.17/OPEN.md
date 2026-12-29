@@ -18,11 +18,15 @@ These are the items still open. Everything below this section is done or closed.
 
 From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):
 
-2. **Phone descent act:** on a phone the descent covers the HUD and CAP tabs, so neither can be
+2. **Done 2026-12-29:** ~~**Phone descent act:**~~ HUD and CAP ride over the descent at the top
+   right (CAP disabled: no wall), sized at their own width. **Phone descent act:** on a phone the descent covers the HUD and CAP tabs, so neither can be
    reached there (0.9.14 OPEN.md item 14; CAP is disabled in acts with no wall since 0.9.14's 2a,
    the phone case was left). The coast raises its tabs (`97c280033bb`); the descent's is the
    operator's call.
-3. **Two phone layout points** reported 2026-12-10, never checked against today's layout: the
+3. **Done 2026-12-29:** ~~**Two phone layout points**~~ checked on a Pixel 5 (portrait and
+   landscape) and fixed: the pip tooltip only on hover-capable pointers (it stuck over the arrival's
+   status card and off the edge after a tap), the tabs raised clear of the pip numbers (with the
+   sheets, toast and start card), the JPL credit hidden under an open sheet. **Two phone layout points** reported 2026-12-10, never checked against today's layout: the
    arrival title over the status card, the play bar over MISSION / EVENTS.
 4. **Push speed** (0.9.15 OPEN.md, operator 2026-12-23: "fully unacceptable"): preflight:coverage
    about 20 min, full e2e about 4 h for the three projects at one worker. To decide: which checks a

@@ -62,6 +62,21 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
   - Hayabusa 2's speed frame and the Gemini axial-force coefficient worded as the estimates they
     are; Gemini III's 462 s point dated (after retrofire, 276,605 ft).
 
+- **Second advisor review, 2026-12-29** (fable, read-only; 579 descent and predictor tests passed),
+  and what came of it:
+  - Reefed stages had taken `frac` of the whole drag area, so a reefed drogue flew with less drag
+    than the bare capsule (Gemini VIII sped from 204 to 213 m/s under its drogue): `frac` is now of
+    the area the canopy adds. Gemini's drogue phase (6.0 m² under the new 6.4 m² body, my error),
+    Chang'e 5/6's and OSIRIS-REx's (canopy areas used as totals, older) are now body plus canopy.
+  - Soyuz refitted to the new rule: 0.13 (34 m/s, about 126 kN; 1 % more at finer steps).
+  - Apollo splashdowns 1-4 % sooner than before the reefing (Apollo 11 900 s against 929 flown);
+    not refitted, the mains already fly TN D-7437's area. Test comments refreshed.
+  - Gemini III's check is partly fitted (its L/D picked with the 4.3 g in view; the bank leg moves
+    the peak only 4.23-4.60 g): its own labelled test, like Dragon's pin.
+  - estimatedFields now carry the fill times, the borrowed stages and Soyuz's fitted stage; Orion's
+    reefing ratios are CPAS's drag-area ratios (Ray, NTRS 20170004357), not an assumption.
+  - Not changed: Soyuz's heat-shield beat at 2,000 m (an estimate, now long after the main opens).
+
 ## Closed as documented (2026-12-29, owner's go)
 
 Each was researched to the end of the sources found; what is left is recorded here and in the

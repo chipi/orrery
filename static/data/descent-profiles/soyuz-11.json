@@ -18,6 +18,8 @@
   "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 3000,
   "estimatedFields": [
+    "params.mainReefing",
+    "params.mainFillS",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
     "params.terminalHandoffAltM",
@@ -34,7 +36,7 @@
     "terminalHandoffAltM": 7500,
     "parachuteCdA": 13.4,
     "terminalCdA": 726,
-    "mainReefing": [{"frac": 0.15, "untilS": 4}],
+    "mainReefing": [{"frac": 0.13, "untilS": 4}],
     "mainFillS": 1.0
   },
   "source_tier": "flagship",
@@ -51,7 +53,7 @@
       "l": "Entry inclination 51.6° (Earth's rotation, 0.9.16): Salyut 1's orbit, Wikipedia: 51.6° (second-hand)",
       "u": "https://en.wikipedia.org/wiki/Soyuz_11"
     },
-    {"l": "Parachute sequence (0.9.17), from Lobanov, 'From Space on a Parachute' (NASA TM-75577, NTRS 19780025197): a 14 m² braking chute 'at altitudes of 11 to 9 km' slows the module to 90 m/s; the 1,000 m² main then opens 'in a reefed condition', and 'the partially filled parachute in 4 seconds slows the rate of the apparatus to 35 m/s, then spreads'; its load does not exceed 13 tons. Flown here: the drogue from 10 km (the middle of 11-9 km) at 13.4 m² (fitted so it reaches 90 m/s), the main from 7.5 km (where it does) reefed to 0.15 of its drag area for 4 s with a 1 s fill (fitted to the 35 m/s): 34 m/s after 4 s, a 127.9 kN peak against the 13-ton (127.5 kN) limit. Before, one 193 m² chute opened at 7 km and 154 m/s (5.89 g)."}
+    {"l": "Parachute sequence (0.9.17), from Lobanov, 'From Space on a Parachute' (NASA TM-75577, NTRS 19780025197): a 14 m² braking chute 'at altitudes of 11 to 9 km' slows the module to 90 m/s; the 1,000 m² main then opens 'in a reefed condition', and 'the partially filled parachute in 4 seconds slows the rate of the apparatus to 35 m/s, then spreads'; its load does not exceed 13 tons. Flown here: the drogue from 10 km (the middle of 11-9 km) at 13.4 m² (fitted so it reaches 90 m/s), the main from 7.5 km (where it does) reefed for 4 s to 0.13 of the area it adds over the drogue, with a 1 s fill (fitted to the 35 m/s and the 13-ton limit): 34 m/s after 4 s, a peak of about 126 kN against the 13-ton (127.5 kN) limit (about 1 % more at finer integration steps). Before, one 193 m² chute opened at 7 km and 154 m/s (5.89 g)."}
   ],
   "beats": [
     {

@@ -18,6 +18,10 @@
   "entrySpeedFrame": "relative",
   "targetDownrangeKm": 3282.8,
   "estimatedFields": [
+    "params.parachuteReefing",
+    "params.mainReefing",
+    "params.parachuteFillS",
+    "params.mainFillS",
     "entryCdA",
     "parachuteCdA",
     "terminalCdA"
@@ -26,7 +30,7 @@
   "params": {
     "chuteDeployAltM": 15240,
     "terminalHandoffAltM": 3050,
-    "parachuteCdA": 6,
+    "parachuteCdA": 7.3,
     "terminalCdA": 227,
     "parachuteReefing": [{"frac": 0.57, "untilS": 8}],
     "parachuteFillS": 1.0,
@@ -59,6 +63,7 @@
       "l": "Drag area 6.4 m² (0.9.17), an estimate on a sourced coefficient: NASA TM X-58100 (Whitnah & Howes, Summary Analysis of the Gemini Entry Aerodynamics, 1972), Table VII, Gemini VIII flight data: axial-force coefficient 1.48-1.67 through the hypersonic range, at a total angle of attack of about 164-171°; the module's maximum diameter is 90.00 in (p. 5). 1.56 on the 90 in disk (4.10 m²; the report does not state its reference area, so the maximum diameter is assumed) gives 6.4 m². The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent. It was 5.1 m² (Cd 1.25 assumed).",
       "u": "https://ntrs.nasa.gov/citations/19730014059"
     },
-    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."}
+    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."},
+    {"l": "Drogue phase drag area 7.3 m² (0.9.17): the body's 6.4 m² plus the drogue's 0.9 m² over the body it carried before this batch (6.0 on 5.1); the drogue phase's area is the total, and left at 6.0 under the new 6.4 m² body the capsule sped up on its drogue."}
   ]
 }

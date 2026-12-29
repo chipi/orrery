@@ -55,9 +55,11 @@
       "l": "Entry inclination 29.43° (Earth's rotation, 0.9.16): Apollo 10 Mission Report MSC-00126, Table 6-VII: entry heading 71.89° at 23.60° S",
       "u": "https://www.ibiblio.org/apollo/Documents/A10_MissionReport.pdf"
     },
-    {"l": "Parachute opening (0.9.17): NASA TN D-7437 (Apollo Earth landing system, NTRS 19740003586): two 16.5 ft drogues 'reefed at 42.8 percent of their nominal diameter for 10 seconds', drag area 65 ft² reefed of 114 ft² full (0.570); three 83.5 ft mains in two reefing stages, 285 ft² and 1080 ft² of 4200 ft² full (0.068 and 0.257), disreefing at 6 s and 10 s. Fill times are estimates: 1 s for the drogues (Northrop NVR-6431's drop tests give 0.5-1.2 s for midgore-reefed drogues) and 2 s per main stage (not found)."}
+    {"l": "Parachute opening (0.9.17): NASA TN D-7437 (Apollo Earth landing system, NTRS 19740003586): two 16.5 ft drogues 'reefed at 42.8 percent of their nominal diameter for 10 seconds', drag area 65 ft² reefed of 114 ft² full (0.570, flown as that share of the area the canopies add); three 83.5 ft mains in two reefing stages, 285 ft² and 1080 ft² of 4200 ft² full (0.068 and 0.257), disreefing at 6 s and 10 s. Fill times are estimates: 1 s for the drogues (Northrop NVR-6431's drop tests give 0.5-1.2 s for midgore-reefed drogues) and 2 s per main stage (not found)."}
   ],
   "estimatedFields": [
+    "params.parachuteFillS",
+    "params.mainFillS",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
     "params.terminalCdA",

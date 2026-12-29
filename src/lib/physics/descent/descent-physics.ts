@@ -215,8 +215,9 @@ export interface EDLPhase {
   ispS?: number;
   /** Effective drag area Cd·A (m²) — parachute/aeroshell override the entry value. */
   cdA?: number;
-  /** A reefed canopy's stages (ADR-088 amendment, 0.9.17): it holds `frac` of its full drag
-   *  area until `untilS` after deploy, stage after stage, then opens fully. Absent: one stage. */
+  /** A reefed canopy's stages (ADR-088 amendment, 0.9.17): it holds `frac` of the drag area it
+   *  adds (above the area it opens from) until `untilS` after deploy, stage after stage, then
+   *  opens fully. Absent: one stage. */
   reefing?: { frac: number; untilS: number }[];
   /** Time (s) the canopy takes to fill to each stage's drag area, linearly from the previous one.
    *  Set with `reefing`, or alone (Mars's unreefed disk-gap-band, MSL's 0.635 s). Absent with no
@@ -856,7 +857,12 @@ export function integrateDescent(
       const stages = phase.reefing ?? [];
       let k = stages.findIndex((st) => el < st.untilS);
       if (k < 0) k = stages.length;
-      const areaOf = (i: number) => (i < stages.length ? stages[i].frac * targetCdA : targetCdA);
+      // A stage's `frac` is of what the canopy adds to the area it opens from (the body, or the
+      // drogue a main replaces), so a reefed stage never flies with less drag than before it.
+      const areaOf = (i: number) =>
+        i < stages.length
+          ? deployFromCdA + stages[i].frac * (targetCdA - deployFromCdA)
+          : targetCdA;
       const fromCdA = k === 0 ? deployFromCdA : areaOf(k - 1);
       const stageStart = k === 0 ? 0 : stages[k - 1].untilS;
       const to = areaOf(k);

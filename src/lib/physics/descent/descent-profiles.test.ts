@@ -204,15 +204,22 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
   // X-58100, Table I), reads 5.89 g. Gemini VII reads 5.22 g against its mission report's 4.5 g
   // (a reconstruction; the crew reported 3.9 g, MSC-G-R-66-1 4.3.1.3; not checked).
   // Gemini XII on Table I's state and its derived range (0.9.17): flown 6.2 g, reads 5.35 g. Gemini
-  // III on its flight L/D (TM X-58100 Table V) and sourced bank sequence (0.9.17): flown 4.3 g,
-  // reads 4.31 g; the bank is flown, not solved, so its range is not fitted to the peak.
+  // III: see its own, partly fitted check below.
   it.each([
     ['gemini8', 5.4],
     ['gemini12', 6.2],
-    ['gemini3', 4.3],
   ])('%s peaks near its flown %s g (±15 %%)', (id, g) => {
     const { s } = flight(id);
     expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);
+  });
+
+  // Partly fitted: Gemini III flies TM X-58100 Table V's flight L/D and its sourced bank sequence
+  // (0.9.17), but its L/D of 0.11 was picked inside Table V's 0.127 falling to 0.07-0.10 with the
+  // flown 4.3 g in view (0.127 reads 3.92 g); the bank leg is an estimate the peak barely depends on
+  // (0-30 deg gives 4.23-4.60 g). Reads 4.31 g.
+  it('gemini3 on its flight L/D (partly fitted) stays within 15 % of its flown 4.3 g', () => {
+    const { s } = flight('gemini3');
+    expectInRange(s.entryPeakDecel.g, 4.3 * 0.85, 4.3 * 1.15, 'gemini3 entry peak (partly fitted)');
   });
 
   // A regression pin, not a check against flight: Demo-2's estimated range (3,000 km) was set so
@@ -278,8 +285,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // 6.73 g, minimum 0.48 g, second maximum 6.00 g, splashdown 929 s after entry interface. Every
   // input is sourced (L/D 0.282, range 2,772 km). Under the CMC's closed loop (ADR-104) the model
   // flies UPCONTROL, as Apollo 11 did (P65); with Earth's rotation and Comanche 055's targeting
-  // (0.9.16) it reads 6.13 / 0.63 / 5.43 g, splashing down at 922 s (before: 6.64 / 0.67 / 5.68 g,
-  // 912 s).
+  // (0.9.16) it reads 6.13 / 0.63 / 5.43 g, splashing down at 900 s (before: 6.64 / 0.67 / 5.68 g,
+  // 912 s; 922 s until the reefed mains of 0.9.17, which reach the water 22 s sooner: the flown
+  // drogues open 19 s before the model's, and the mains' 1,154 m² is TN D-7437's 1,171 m²).
   it('Apollo 11 flies lift-up through the first pulse, dips, pulses again and splashes on time', () => {
     const { s } = flight('apollo11-splashdown');
     const g = s.states.map((st) => st.decelG);
@@ -297,8 +305,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // Apollo 12, 14, 15, 16 and 17: SP-4029 compilation inputs only (no postflight analysis found): L/D
   // 0.309, 0.280, 0.290, 0.286, 0.290, range 1,250 / 1,234 / 1,184 / 1,190 / 1,190 n.mi. Flown: peak
   // 6.57, 6.76, 6.23, 7.19, 6.49 g, splashdown 846, 853, 778, 814, 801 s after entry. Under the CMC's
-  // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 1% early to 4%
-  // late. Apollo 14's first pulse reads 5.74 g against 6.76 flown (−15%; −10.5% before the 0.9.16
+  // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 4 % early to
+  // 1 % late (Apollo 14 -3.7 %, Apollo 15 +1.3 %; on the reefed mains of 0.9.17, 1-4 % earlier than
+  // before). Apollo 14's first pulse reads 5.74 g against 6.76 flown (−15%; −10.5% before the 0.9.16
   // drag area), the same lift-up pulse as before ADR-104, so its band opens to −16%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
   // three-main flight the model flies is compared with 778 + 32 = 810 s.
   for (const [id, peak, splash] of [

@@ -15,6 +15,7 @@
   "entryCdA": 24,
   "liftToDragRatio": 0.18,
   "estimatedFields": [
+    "params.parachuteFillS",
     "liftToDragRatio",
     "entryCdA",
     "beats.terrain_nav"

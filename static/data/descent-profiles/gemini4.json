@@ -18,6 +18,10 @@
   "entrySpeedFrame": "inertial",
   "entryRolling": true,
   "estimatedFields": [
+    "params.parachuteReefing",
+    "params.mainReefing",
+    "params.parachuteFillS",
+    "params.mainFillS",
     "flightPathAngleDeg",
     "entryCdA",
     "parachuteCdA",
@@ -28,7 +32,7 @@
   "params": {
     "chuteDeployAltM": 12190,
     "terminalHandoffAltM": 3231,
-    "parachuteCdA": 6,
+    "parachuteCdA": 7.3,
     "terminalCdA": 268,
     "parachuteReefing": [{"frac": 0.57, "untilS": 8}],
     "parachuteFillS": 1.0,
@@ -52,6 +56,7 @@
     {
       "l": "Drag area 6.4 m² (0.9.17), as Gemini VIII: NASA TM X-58100, Table VII, axial-force coefficient 1.48-1.67 hypersonic; 1.56 on the 90 in disk (4.10 m², reference area assumed). The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent."
     },
-    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."}
+    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."},
+    {"l": "Drogue phase drag area 7.3 m² (0.9.17): the body's 6.4 m² plus the drogue's 0.9 m² over the body it carried before this batch (6.0 on 5.1); the drogue phase's area is the total, and left at 6.0 under the new 6.4 m² body the capsule sped up on its drogue."}
   ]
 }

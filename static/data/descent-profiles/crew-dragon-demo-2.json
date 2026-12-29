@@ -18,6 +18,10 @@
   "entrySpeedFrame": "inertial",
   "targetDownrangeKm": 3000,
   "estimatedFields": [
+    "params.parachuteReefing",
+    "params.mainReefing",
+    "params.parachuteFillS",
+    "params.mainFillS",
     "landingSite",
     "entryMassKg",
     "entryCdA",

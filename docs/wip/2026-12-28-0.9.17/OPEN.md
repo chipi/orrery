@@ -11,15 +11,8 @@ These are the only items still open. Everything below this section is done or cl
 1. **Close-out gates not run** on this batch: full e2e on the three Playwright projects, coverage,
    cold lint, the production build with route budgets (`npm run close-out`). The three e2e fixes
    from 0.9.16 (lightbox, select-focus, fly-launch phone frame) have not been re-run either.
-2. **Gemini XII's margin:** it reads 0.863 of its flown 6.2 g against a 0.85 floor, on a derived
-   range. Looked into 2026-12-29: TM X-58100 gives its sequence (45° from 400,000 ft, maximum lift
-   80-168 s after 300,000 ft, a constant roll to 215 s, reversals), but the model's peak falls in
-   the reversal period, whose bank is not given, and Table X's roll and L/D columns are a scan too
-   coarse to read; its L/D reads near the 0.19 flown. Flown on the sourced sequence it over-ranges
-   whatever the reversal-period bank (by 111 km at zero vertical lift), so the flight's lower L/D
-   ('consistently lower than were anticipated') must matter too: two unknowns, both in Table X.
-   Waiting on homelab to allow a PDF renderer (gs or pdftoppm, refused by lean-ctx's allowlist) to
-   read that scanned table at 300 dpi. Re-check it after any descent change.
+   Then the release: version bump, the batch's one PR, merge, deploy, validate-prod, tag and
+   release (AGENTS.md release order).
 
 ## Closed as documented (owner's go, 2026-12-29)
 
@@ -60,6 +53,13 @@ each profile's provenance.
   ESA's archive: 'No public data available yet'). Schiaparelli's chute already sits near ESA's
   figures: 177.2 s, 511 m/s, Mach 2.13 against 181 s, 480.6 m/s, Mach 2.05. Tianwen-1 and Mars 3:
   no reconstruction. All keep the exponential atmosphere and the generic opening.
+- **Gemini XII's margin** (closed 2026-12-29, owner's go): it reads 0.863 of its flown 6.2 g
+  against a 0.85 floor, on a derived range. TM X-58100 gives its sequence (45° from 400,000 ft,
+  maximum lift 80-168 s after 300,000 ft, a constant roll to 215 s, reversals), but the peak falls
+  in the reversal period, whose bank is not given; flown on that sequence it over-ranges whatever
+  that bank (by 111 km at zero vertical lift), so the flight's lower L/D matters too. Both are in
+  Table X, a scan that needs a PDF renderer lean-ctx does not allow (gs, pdftoppm). Re-check its
+  check after any descent change.
 - **Vostok and Voskhod** keep the generic canopy ramp: no chute sequence found, and their entry
   peaks (8.3-8.5 g) are above any opening.
 - **Shenzhou's main opening** reads 4.43 g, above its 4.00 g entry and CAST's 4 g: it flies Soyuz's

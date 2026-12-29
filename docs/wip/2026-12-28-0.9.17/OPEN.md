@@ -27,6 +27,28 @@ These are the items still open. Everything below this section is done or closed.
    (/plan 70.07 of 77 KB, mobile 86.4 of 92 MB); the entry-predictor Lab timing under load (1,515
    ms at load 54).
 
+3. **Every signature beat checked, 2026-12-29** (operator: "find all missions that have moments and
+   run each one"): the 109 beats of 28 missions, desktop 1280 x 800 and Pixel 5 portrait, played into
+   on this branch and on a 0.9.16 branch-point server side by side (`beat-check-learnings.md`).
+   No 0.9.17 regression on desktop. Found and fixed (this commit):
+   - phone: the cruise and coast beat captions ran under the tabs raised in `0d75dd94f8d` (Gemini 8,
+     Pioneer 10): both captions now sit at `--fly-caption-bottom`, 120 px up in portrait;
+   - Apollo 11's touchdown (on 0.9.16 too): the two buttons covered the caption's last line on
+     desktop, and on a phone (two rows) the readout strip and the caption; they now stack, measured;
+   - desktop (on 0.9.16 too): the JPL credit, a fixed four-line block, covered a tall left column's
+     last card; it is now the column's foot, one line under 1000 px of height.
+   Still open, for the operator:
+   - at 1280 x 800, Cassini's left column runs under the play bar (its Flight Params "Active" event
+     is long; to 822 px against the column's 720); on 0.9.16 too;
+   - the performance toast sits under the phone beat captions (seen with SwiftShader; a slow phone
+     would see it too); on 0.9.16 too;
+   - Gemini 8's docking: the pip's event box at the top repeats the caption's text; on 0.9.16 too;
+   - `fly-arrival.spec.ts` "the Moon" on the branch's dev server: desktop failed, failed, passed, passed;
+     phone failed, failed, passed (its 5 s poll for `__flyMissionId`; the hook installs in 3-6 s at
+     load 35-50); the baseline passed 1 of 1, desktop. To watch on CI's production build.
+   Not covered: phone landscape; Philae's touchdown frame on a phone (its descent opens; the
+   capture played on past it); pixel diffs are by eye on contact sheets.
+
 ### Moved into 0.9.17 and closed (operator, 2026-12-29)
 
 From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):

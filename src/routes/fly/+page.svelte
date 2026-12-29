@@ -3209,6 +3209,20 @@
   let capAvailable = $derived(wallVisible(flyAct, false));
   // The phone's tabs ride above the full-frame acts that have their own HUD (coast, descent).
   const tabsOverAct = $derived(showCoast || showDescent);
+  // The JPL credit: the cruise's frames only, never a film frame or an act's own scene.
+  const showJplSource = $derived(
+    !(
+      showLaunch ||
+      showCoast ||
+      showDescent ||
+      showArrival ||
+      inCinematicHeldBeat ||
+      wayHome ||
+      deploying ||
+      coastDocking ||
+      wingedActive
+    ),
+  );
   // W3.6 cut overlay opacity — driven by animate() each frame.
   let cutBlackOpacity = $state(0);
   // #82 end-of-mission epilogue — fades in from black to a wide top-
@@ -5855,10 +5869,24 @@
          under hud-systems so it shares the column with identity /
          navigation / flight-params / systems. -->
     <SpacecraftInfoCard {heliocentricKms} {distFromEarthAu} {distFromTargetAu} metDays={met} />
+    <!-- Desktop: the JPL credit is the column's last line, at its foot when there is room, so a tall
+         column never runs under it (0.9.17; the fixed line below covered its last card). -->
+    {#if showJplSource}
+      <a
+        class="fly-source-col"
+        href={localHref('/credits#src-data-catalogues')}
+        aria-label={m.fly_jpl_source()}
+        title={m.fly_jpl_source()}
+        ><span class="col-long">{m.fly_jpl_source()}</span><span class="col-short"
+          >{m.jpl_source_short()}</span
+        ></a
+      >
+    {/if}
   </div>
 
-  <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame. -->
-  {#if !(showLaunch || showCoast || showDescent || showArrival || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
+  <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame.
+       Phones and coarse pointers: the short line, fixed above the tabs. -->
+  {#if showJplSource}
     <a
       class="fly-source"
       class:sheet-open={mobilePanel !== null}
@@ -6730,9 +6758,44 @@
     inset: -15px -8px;
   }
   .fly-source:hover,
-  .fly-source:focus-visible {
+  .fly-source:focus-visible,
+  .fly-source-col:hover,
+  .fly-source-col:focus-visible {
     color: var(--color-state);
     text-decoration: underline;
+  }
+  .fly-source-col {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fly-source {
+      display: none;
+    }
+    .fly-source-col {
+      display: block;
+      margin-top: auto;
+      padding: 0 2px;
+      max-width: 260px;
+      pointer-events: auto;
+      font-size: var(--size-label);
+      line-height: 1.35;
+      color: var(--color-text-label);
+      text-decoration: none;
+    }
+    /* Under 1000 px of height the column has no room for the four-line sentence (Cassini's cruise
+       column runs 735 px at 1280 x 900): one line, the sentence kept as the link's label and
+       tooltip. */
+    .fly-source-col .col-long {
+      display: none;
+    }
+    @media (min-height: 1000px) {
+      .fly-source-col .col-long {
+        display: inline;
+      }
+      .fly-source-col .col-short {
+        display: none;
+      }
+    }
   }
   :global(html:has(.fly.beat-frame) nav:not(.fly nav)),
   :global(html:has(.fly.beat-frame) .site-footer) {
@@ -8468,6 +8531,12 @@
      layout pins a 260 px HUD rail left and a 320 px CAPCOM column right, which
      cannot both fit under ~640 px and so used to cover each other. */
   @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    /* A beat's caption (the cruise's BeatCaption, the coast's) clears the tabs, 68-112 px up in
+       portrait: at 96 px their last line ran under HUD / CAP (Gemini 8, 0.9.17). Set on the root:
+       the coast scene renders outside .fly. */
+    :global(html:not([data-orientation='landscape'])) {
+      --fly-caption-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    }
     .fly-toggle-rows-desktop {
       display: none;
     }

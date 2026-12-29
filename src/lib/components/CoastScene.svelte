@@ -748,7 +748,8 @@
   .beat-caption {
     position: absolute;
     left: 50%;
-    bottom: 96px;
+    /* Above the phone tabs where /fly sets it (fly/+page.svelte, --fly-caption-bottom). */
+    bottom: var(--fly-caption-bottom, 96px);
     transform: translateX(-50%);
     width: min(560px, calc(100vw - 32px));
     margin: 0;

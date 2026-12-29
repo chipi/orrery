@@ -66,7 +66,16 @@ Branch `tech-debt/0.9.17` from main `8908e66ea82`. One PR for the batch, at the 
 
 - **Vega C** cutoff: no flight's own state data, and no P120C or Zefiro 40 nozzle data (Bianchi et al.,
   AIAA 2021-3703, behind a 403; Betti et al., EUCASS 2025, abstract only).
-- **Proton/Briz-M:** about 150 m/s of stage 3's excess unexplained after the payload difference.
+- **Proton/Briz-M:** stage 3's excess, after the payload difference, about 120 m/s unexplained.
+  2026-12-29: the profile had no launch azimuth, so it was credited the full eastward rotation;
+  on the derived 63.6° (51.55° parking orbit) stage 3 separates 30 m/s slower (7,742 m/s inertial)
+  and the Briz-M cuts off at 935 s. Stage times match ExoMars's own (RussianSpaceWeb: 119.7 /
+  327.2 s; 571 s main-engine cutoff, 581.6 s separation after the verniers), so the excess is not
+  a burn-time error. Leads, not applied: the stage masses are Wikipedia's (stage 1 428.3 t of
+  propellant); the AIAA vehicle guide (403 here, search summary only) gives 419.4 t, and 11.4 t
+  and 3.7 t inert for stages 2 and 3 (11.0 and 3.5 in the profile), together roughly 70 m/s;
+  spaceflight101's ExoMars page (403, search summary only) puts insertion at 7.2 km/s near
+  153 km. Neither read in full.
 - **Gemini III** 25 % and **VII** 16 % over (VII 34 % over the crew's 3.9 g): the constant bank.
 - **Artemis II, Luna 16/24:** no entry heading (Liberty Bell 7 got one, 2026-12-29: 30.2°, from
   spacefacts' splashdown point, whose distance from LC-5 matches NASA's 262.5 n mi; reads 11.01 g

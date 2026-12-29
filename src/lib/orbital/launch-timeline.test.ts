@@ -412,7 +412,7 @@ describe('launcher staging timelines vs the real nominal flight', () => {
     "vega-c: AVUM+ first cutoff 1,090 s is the user manual's typical SSO flight (Zefiro 9 ignition 249 s, separation 417 s at 190 km and 7,564 m/s), not VV25, whose timeline the model flies (Zefiro 9 ignition 276 s, separation 428 s) and whose cutoff is not printed; the model cuts off at 876 s on 140 x 1,001 km, reaching Zefiro 9 separation at 178 km and 7,781 m/s. VV25's own state data would settle it",
   );
   it.todo(
-    'proton-m-briz-m: Briz-M first-burn cutoff 960-1,019 s (ExoMars, spaceflight101); the model cuts off at 942 s, its stage 3 ending ~100-150 m/s too energetic (cause not found), no longer masked by the runaway climb. ILS PMPG Rev 7 Fig. 2.3.1-1 (a typical GTO flight, Earth-relative, 0.9.17): stage separations 123 s / 42 km / 1,724 m/s, 335 s / 120 km / 4,463 m/s, 588 s / 151 km / 7,182 m/s, about 7,470 m/s inertial; the model reaches 7,772 m/s inertial at 572 s, about 300 m/s over, of which the heavier typical payload of the guide explains roughly half',
+    'proton-m-briz-m: Briz-M first-burn cutoff 960-1,019 s (ExoMars, spaceflight101); the model cuts off at 935 s, its stage 3 ending too energetic (cause not found), no longer masked by the runaway climb. ILS PMPG Rev 7 Fig. 2.3.1-1 (a typical GTO flight, Earth-relative, 0.9.17): stage separations 123 s / 42 km / 1,724 m/s, 335 s / 120 km / 4,463 m/s, 588 s / 151 km / 7,182 m/s, about 7,470 m/s inertial; the model reaches 7,742 m/s inertial at 572 s (on the derived 63.6 deg azimuth; 7,772 on the old 90 deg), about 270 m/s over, of which the heavier typical payload of the guide explains roughly half',
   );
 
   // Atlas-Centaur AC-20 (NASA TM X-2278): it launched Mariner VI (412 kg) on 24 February 1969

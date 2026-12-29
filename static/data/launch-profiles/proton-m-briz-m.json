@@ -10,6 +10,7 @@
   "refAreaM2": 43,
   "cd": 0.3,
   "launchSite": { "lat": 46.0336, "lon": 63.0289, "name": "Site 200/39 · Baikonur Cosmodrome" },
+  "launchAzimuthDeg": 63.6,
   "pitchProgram": [
     [0, 90],
     [12, 88],
@@ -78,7 +79,8 @@
     {
       "l": "ILS — Proton Launch System Mission Planner's Guide Rev 7 (July 2009), Table 2.3.1-1 and Figure 2.3.1-1: PLF jettison T+348.2 s (text: 340-350 s at 121-125 km), stage 3 / OU separation 588.4 s, Briz-M first burn 680-1129 s. The fairing is jettisoned at that time (backlog F3)",
       "u": "https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%202.pdf"
-    }
+    },
+    {"l": "Launch azimuth 63.6° (0.9.17), derived: ExoMars 2016's parking orbit is inclined 51.55° (RussianSpaceWeb; 51.5° in ESA's Rocket Science blog), so from Site 200/39 (46.03 N) sin Az = cos 51.55° / cos 46.03° gives 63.6°. Before, the default 90° credited the full eastward 323 m/s of Earth's rotation at liftoff; on 63.6° it is 289 m/s, and stage 3 separates 30 m/s slower (7,742 m/s inertial). RussianSpaceWeb's ExoMars timeline: stage I separation 119.7 s, stage II 327.2 s, fairing 346.7 s, stage III separation 581.6 s.", "u": "https://russianspaceweb.com/exomars2016-launch.html"}
   ],
   "pitchTableStages": 3,
   "targetOrbitAltM": 175000

@@ -40,9 +40,11 @@ These are the items still open. Everything below this section is done or closed.
    Still open, for the operator:
    - at 1280 x 800, Cassini's left column runs under the play bar (its Flight Params "Active" event
      is long; to 822 px against the column's 720); on 0.9.16 too;
-   - the performance toast sits under the phone beat captions (seen with SwiftShader; a slow phone
-     would see it too); on 0.9.16 too;
-   - Gemini 8's docking: the pip's event box at the top repeats the caption's text; on 0.9.16 too;
+   - ~~the performance toast under the phone beat captions; Gemini 8's docking text twice (the note
+     card and the beat caption)~~ fixed (operator's go): while a beat is on screen the toast waits
+     and a note's card stays back (`beatOnScreen`);
+   - the film's end title ("Mission flight path · Pioneer 10") over the phone's top status card, and
+     the cruise's event labels near Earth ("Separation", "Cruise") on top of each other; on 0.9.16 too;
    - `fly-arrival.spec.ts` "the Moon" on the branch's dev server: desktop failed, failed, passed, passed;
      phone failed, failed, passed (its 5 s poll for `__flyMissionId`; the hook installs in 3-6 s at
      load 35-50); the baseline passed 1 of 1, desktop. To watch on CI's production build.

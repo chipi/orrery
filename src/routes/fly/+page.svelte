@@ -3231,6 +3231,13 @@
   // The "where Cassini went" beat.
   let epilogueStartedAt = 0;
   let epilogueActive = $state(false);
+  // A beat on screen: the frame is clean (beat-frame), and its caption is the only text over it. The
+  // performance toast waits until it ends (it lay under the phone captions), and a note's caption
+  // card stays back (Gemini 8's docking is a note and a beat: the same lines twice). 0.9.17.
+  const beatFrame = $derived(
+    !!(frameBeat || earthriseFrame || coastBeat || launchSepBeat) && !epilogueActive,
+  );
+  const beatOnScreen = $derived(beatFrame || !!flybyBeatEvent?.note);
   let epilogueBlackOpacity = $state(0);
   let epilogueCaptionOpacity = $state(0);
   // #86 cinematic opening — mirrors the epilogue tableau but at the
@@ -5077,11 +5084,7 @@
   />
 {/if}
 
-<div
-  class="fly"
-  class:hud-hidden={hudHidden}
-  class:beat-frame={(frameBeat || earthriseFrame || coastBeat || launchSepBeat) && !epilogueActive}
->
+<div class="fly" class:hud-hidden={hudHidden} class:beat-frame={beatFrame}>
   <!-- Mobile HUD-collapse toggle. Always rendered, hidden on desktop
        via CSS @media. Tapping it hides hud-stack + capcom-panel so the
        canvas is visible; tap again to restore. -->
@@ -5145,7 +5148,7 @@
        bottom-right when the rolling-average frame time has stayed over
        budget. Suggests the next-lower quality tier; user decides. It steps aside while the
        speed menu is open: on a phone it lay over the menu's pills and took their taps. -->
-  {#if perfToastVisible && perfToastSuggestedTier && !speedPopoverOpen}
+  {#if perfToastVisible && perfToastSuggestedTier && !speedPopoverOpen && !beatOnScreen}
     <div class="perf-toast" role="status" aria-live="polite">
       <div class="perf-toast-title">{m.fly_perf_title()}</div>
       <div class="perf-toast-body">
@@ -6114,7 +6117,7 @@
   </div>
 
   <div class="note-caption-region" role="status" data-testid="fly-note-caption">
-    {#if noteCaption && !inCinematicHeldBeat}
+    {#if noteCaption && !inCinematicHeldBeat && !beatOnScreen}
       <div class="note-caption">
         <span class="note-caption-head">{noteCaption.n} · {noteCaption.label}</span>
         {#if noteCaption.note}<span class="note-caption-body">{noteCaption.note}</span>{/if}

@@ -27,7 +27,11 @@
     "chuteDeployAltM": 9100,
     "terminalHandoffAltM": 3050,
     "parachuteCdA": 3.9,
-    "terminalCdA": 294
+    "terminalCdA": 294,
+    "parachuteReefing": [{"frac": 0.57, "untilS": 8}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.068, "untilS": 8}, {"frac": 0.257, "untilS": 16}],
+    "mainFillS": 2.0
   },
   "beats": [
     {
@@ -53,6 +57,7 @@
     {
       "l": "Entry inclination 32.54° (Earth's rotation, 0.9.16): NASA, Results of the First U.S. Manned Orbital Space Flight, Table 6-I: inclination 32.54°",
       "u": "https://www.nasa.gov/wp-content/uploads/2026/01/ma06-tec.pdf"
-    }
+    },
+    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."}
   ]
 }

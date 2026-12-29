@@ -215,6 +215,13 @@ export interface EDLPhase {
   ispS?: number;
   /** Effective drag area Cd·A (m²) — parachute/aeroshell override the entry value. */
   cdA?: number;
+  /** A reefed canopy's stages (ADR-088 amendment, 0.9.17): it holds `frac` of its full drag
+   *  area until `untilS` after deploy, stage after stage, then opens fully. Absent: one stage. */
+  reefing?: { frac: number; untilS: number }[];
+  /** Time (s) the canopy takes to fill to each stage's drag area, linearly from the previous one.
+   *  Set with `reefing`, or alone (Mars's unreefed disk-gap-band, MSL's 0.635 s). Absent with no
+   *  reefing: the generic ramp below. */
+  fillS?: number;
   /** Flight-path angle below horizontal (deg). Default: entry keeps the profile
    *  entry angle; every other kind goes near-vertical (90°). */
   flightPathAngleDeg?: number;
@@ -728,6 +735,7 @@ export function integrateDescent(
   // explicit Euler turns into a spurious multi-g opening spike). Only increases
   // ramp; a jettison (area drop) is instant.
   let deployFromCdA = profile.phases[0]?.cdA ?? profile.entryCdA;
+  let lastCdA: number; // the drag area flown on the last step
   // Base chute-inflation time. Real reefed mains disreef over several seconds;
   // bigger area jumps take longer to inflate, so the per-deploy time scales
   // (mildly) with the area ratio — this spreads the opening shock to the
@@ -842,12 +850,26 @@ export function integrateDescent(
     // phase's over INFLATION_S; a jettison (smaller area) applies instantly.
     const targetCdA = phase.cdA ?? profile.entryCdA;
     let cdA = targetCdA;
-    if (targetCdA > deployFromCdA) {
+    if (phase.reefing || phase.fillS !== undefined) {
+      // Staged opening: each stage's area, reached over `fillS` from the one before.
+      const el = t - phaseStartT;
+      const stages = phase.reefing ?? [];
+      let k = stages.findIndex((st) => el < st.untilS);
+      if (k < 0) k = stages.length;
+      const areaOf = (i: number) => (i < stages.length ? stages[i].frac * targetCdA : targetCdA);
+      const fromCdA = k === 0 ? deployFromCdA : areaOf(k - 1);
+      const stageStart = k === 0 ? 0 : stages[k - 1].untilS;
+      const to = areaOf(k);
+      const fill = phase.fillS ?? 1;
+      const frac = Math.min(1, (el - stageStart) / Math.max(1e-3, fill));
+      cdA = to > fromCdA ? fromCdA + (to - fromCdA) * frac : to;
+    } else if (targetCdA > deployFromCdA) {
       const ratio = targetCdA / Math.max(1e-6, deployFromCdA);
       const inflationS = Math.min(8, INFLATION_BASE_S * Math.sqrt(Math.max(1, ratio)) * 0.25);
       const inflateFrac = Math.min(1, (t - phaseStartT) / inflationS);
       cdA = deployFromCdA + (targetCdA - deployFromCdA) * inflateFrac;
     }
+    lastCdA = cdA;
     const drag = 0.5 * rho * v * v * cdA;
 
     curMode = undefined;
@@ -1131,8 +1153,10 @@ export function integrateDescent(
         break;
       }
       if (phaseIndex < profile.phases.length - 1) {
-        // Remember the drag area we're leaving so the next phase inflates FROM it.
-        deployFromCdA = phase.cdA ?? profile.entryCdA;
+        // Remember the drag area we're leaving so the next phase inflates FROM it (a staged
+        // canopy cut while still reefed leaves at its reefed area).
+        deployFromCdA =
+          phase.reefing || phase.fillS !== undefined ? lastCdA : (phase.cdA ?? profile.entryCdA);
         phaseIndex += 1;
         phaseStartT = t;
         mass = Math.max(1, mass - (profile.phases[phaseIndex].jettisonKg ?? 0));

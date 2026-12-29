@@ -31,7 +31,11 @@
     "chuteDeployAltM": 5000,
     "terminalHandoffAltM": 3553,
     "parachuteCdA": 24.7,
-    "terminalCdA": 225
+    "terminalCdA": 225,
+    "parachuteReefing": [{"frac": 0.57, "untilS": 8}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.068, "untilS": 8}, {"frac": 0.257, "untilS": 16}],
+    "mainFillS": 2.0
   },
   "beats": [
     {
@@ -69,6 +73,7 @@
     {
       "l": "Downrange distance: 'The impact point was in the Atlantic Ocean, 262.5 nautical miles downrange from Pad 5' (NASA, Mercury 40th anniversary MR-4 page).",
       "u": "https://www.nasa.gov/history/40thmerc7/MR-4.html"
-    }
+    },
+    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."}
   ]
 }

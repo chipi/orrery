@@ -97,10 +97,13 @@ profile's provenance, and the model stays as it is.
 
 ## Open
 
-- **Parachute opening:** the canopy opens in one step, so the whole-descent peak is an opening shock
-  the real reefed chutes did not give (Dragon 5.64 g at 1.8 km against 4.29 g on entry). The tests,
-  the load-limit solve and the Lab cards use the entry peak; /fly's debug readouts show both. A fix
-  needs each capsule's reefing stages and fill times (research, a model change, an ADR amendment).
+- **Parachute opening:** Earth capsules done 2026-12-29 (ADR-088 amendment: reefed stages, sourced
+  for Apollo, Orion and Soyuz, borrowed for Dragon, Shenzhou, Gemini, Mercury; Skylab's unsourced
+  chute areas replaced; a test that every beat has a type, after a note landed in Apollo-Soyuz's
+  beats in 3c2fbe6). Mars landers in progress: MSL's 0.635 s fill exposes chute areas and deploy
+  points that do not match Way's reconstruction (NTRS 20180006292; Phoenix 73 kN against 44.9,
+  its drag area 120 m² against Way's 109 m² reference area); refit owner-approved. Vostok and
+  Voskhod keep the generic ramp.
 - **Luna 16/24 pages:** two pages (Roscosmos: 315 g, 10,950 m/s; epizodsspace.airbase.ru: 30° from
   vertical) seen only in search summaries: the first answered 403, the second was refused here, and
   their web.archive.org copies were refused too. They close only if the owner pastes their text;

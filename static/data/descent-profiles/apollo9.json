@@ -28,7 +28,11 @@
     "chuteDeployAltM": 7000,
     "terminalHandoffAltM": 3000,
     "parachuteCdA": 28,
-    "terminalCdA": 1087
+    "terminalCdA": 1087,
+    "parachuteReefing": [{"frac": 0.57, "untilS": 10}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.068, "untilS": 6}, {"frac": 0.257, "untilS": 10}],
+    "mainFillS": 2.0
   },
   "source_tier": "flagship",
   "provenance": [
@@ -54,7 +58,8 @@
     },
     {
       "l": "Entry guidance (0.9.17): every Apollo command module flew the CMC's entry program, so this Earth-orbit entry flies the model's CMC port (ADR-104) as the lunar returns do; it flew a constant-bank range solve before (ADR-088), which read low against Apollo 7 and 9's flown peaks (3.09 and 3.21 g against 3.33 and 3.35)."
-    }
+    },
+    {"l": "Parachute opening (0.9.17): NASA TN D-7437 (Apollo Earth landing system, NTRS 19740003586): two 16.5 ft drogues 'reefed at 42.8 percent of their nominal diameter for 10 seconds', drag area 65 ft² reefed of 114 ft² full (0.570); three 83.5 ft mains in two reefing stages, 285 ft² and 1080 ft² of 4200 ft² full (0.068 and 0.257), disreefing at 6 s and 10 s. Fill times are estimates: 1 s for the drogues (Northrop NVR-6431's drop tests give 0.5-1.2 s for midgore-reefed drogues) and 2 s per main stage (not found)."}
   ],
   "beats": [
     {

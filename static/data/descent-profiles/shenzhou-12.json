@@ -18,6 +18,8 @@
   "entrySpeedFrame": "inertial",
   "entryLoadLimitG": 4,
   "estimatedFields": [
+    "params.chuteDeployAltM",
+    "params.terminalHandoffAltM",
     "entryMassKg",
     "entryCdA",
     "flightPathAngleDeg",
@@ -42,10 +44,12 @@
   ],
   "archetype": "EARTH_CAPSULE_REENTRY",
   "params": {
-    "chuteDeployAltM": 7000,
-    "terminalHandoffAltM": 3000,
-    "parachuteCdA": 216,
-    "terminalCdA": 811
+    "chuteDeployAltM": 10000,
+    "terminalHandoffAltM": 7500,
+    "parachuteCdA": 15.0,
+    "terminalCdA": 811,
+    "mainReefing": [{"frac": 0.15, "untilS": 4}],
+    "mainFillS": 1.0
   },
   "source_tier": "flagship",
   "provenance": [
@@ -64,6 +68,7 @@
     {
       "l": "Maximum entry load 4 g: 神舟飞船返回舱采用半弹道直接再入方式……最大再入过载 4g (Ye Peijian et al., CAST, Scientia Sinica Technologica 45(3):229-238, 2015, p. 232); flown here as the entry's load limit in place of a range target (0.9.16)",
       "u": "https://files.sciengine.com/pdfs/1674-7259/PEuFGC9Npur3LN6Ms.pdf"
-    }
+    },
+    {"l": "Parachute sequence (0.9.17), borrowed from Soyuz, not sourced for Shenzhou: its guide, drogue and main chutes open in turn ('伞的面积从几平方米到1200平方米', Xinhua) and the main 'cannot open all at once' (Chinese media), but no altitudes, reefing or fill times were found. It flies Soyuz's sourced sequence (Lobanov, NASA TM-75577): drogue from 10 km (15.0 m², Soyuz's 13.4 m² scaled to this module's mass for the same 90 m/s), main from 7.5 km reefed to 0.15 for 4 s with a 1 s fill. Before, one 216 m² chute opened at 7 km (5.33 g)."}
   ]
 }

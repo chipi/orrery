@@ -19,6 +19,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 - **Vega** flies VV12's own flown states, with sea-level ratings for P80 and Zefiro 23: Zefiro 9 separation at 214 km and about 7,440 m/s against 213 km and 7,397 m/s flown (both Earth-relative). Its AVUM's first burn now ends on VV12's near-circular orbit instead of the first stable perigee: cutoff at 995 s and 348 km against 997 s and 353 km flown (915 s before).
 - **Crew Dragon** reads 4.29 g on entry against Demo-2's reported "about 4.2 Gs" (5.13 g before): its estimated range moves from 2,900 to 3,000 km.
 - **Freedom 7, Liberty Bell 7 and Hayabusa 2** fly Earth's rotation, on inclinations derived from their tracks.
+- **Parachutes open in reefed stages** instead of one step: Apollo's and Orion's sourced stages, Soyuz's sourced sequence (drogue to 90 m/s, a main reefed for 4 s to 35 m/s), borrowed stages for Dragon, Shenzhou, Gemini and Mercury. No capsule's chute opening reads above its entry peak any more except Shenzhou's reefed main (4.48 g against 4.00; Dragon 5.64 g and Soyuz 5.89 g before). Skylab's unsourced chute areas replaced by Apollo's.
 - **Proton/Briz-M** launches on its derived 63.6° azimuth (ExoMars 2016's 51.55° parking orbit) instead of due east: stage 3 separates 30 m/s slower.
 - **Smaller first loads:** /lab (−8 KB) and /plan (−7 KB) load their data directly; the mobile app streams the image credits with the images (86.4 of 92 MB).
 

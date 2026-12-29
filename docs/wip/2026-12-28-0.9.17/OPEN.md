@@ -11,68 +11,46 @@ These are the items still open. Everything below this section is done or closed.
 1. **Close-out gates not run** on this batch: `npm run close-out` (tooling, preflight with coverage,
    cold lint, the production build with route budgets), then docker-e2e on the release PR's head
    (all three projects) for the release, per the 2026-12-29 rule. The three e2e fixes from 0.9.16
-   (lightbox, select-focus, fly-launch phone frame) and the Tests and CI items (item 8) are checked
+   (lightbox, select-focus, fly-launch phone frame) and the Tests and CI items (item 2) are checked
    there: on CI after the push (operator: wait for CI).
    Then the release: version bump, the batch's one PR, merge, deploy, validate-prod, tag and
    release (AGENTS.md release order).
 
-### Moved into 0.9.17 (operator, 2026-12-29)
+2. **The Tests and CI items, on CI after the push** (operator, 2026-12-29: wait for CI): re-run
+   the three 0.9.16 e2e fixes (`410cd11d232` lightbox, `b976550439f` select-focus, `2ba3e7d5a59`
+   fly-launch phone frame) and the open flakes (`explore-readability.spec.ts:144` pin hover; the
+   dev-server-only `plan-to-fly` and `plan-references`; `essays-head`, `gallery-head` and
+   `science-tabs` from the 2026-12-29 dev-server phone run); time the slow specs never worked on
+   (`fly-render-validation` 371 s, the four heavy /explore specs, `footer-dock`, `image-weight`, the
+   orbit-ruler locale tests, `surface-selected-site-zoom`'s 800 ms waits); docker-e2e at its 20-job
+   cap and the build's compression (about 3 min a leg); the route and mobile budget headroom
+   (/plan 70.07 of 77 KB, mobile 86.4 of 92 MB); the entry-predictor Lab timing under load (1,515
+   ms at load 54).
+
+### Moved into 0.9.17 and closed (operator, 2026-12-29)
 
 From the earlier releases' carried lists (0.9.13-0.9.16 OPEN.md):
 
-2. **Done 2026-12-29:** ~~**Phone descent act:**~~ HUD and CAP ride over the descent at the top
-   right (CAP disabled: no wall), sized at their own width. **Phone descent act:** on a phone the descent covers the HUD and CAP tabs, so neither can be
-   reached there (0.9.14 OPEN.md item 14; CAP is disabled in acts with no wall since 0.9.14's 2a,
-   the phone case was left). The coast raises its tabs (`97c280033bb`); the descent's is the
-   operator's call.
-3. **Done 2026-12-29:** ~~**Two phone layout points**~~ checked on a Pixel 5 (portrait and
-   landscape) and fixed: the pip tooltip only on hover-capable pointers (it stuck over the arrival's
-   status card and off the edge after a tap), the tabs raised clear of the pip numbers (with the
-   sheets, toast and start card), the JPL credit hidden under an open sheet. **Two phone layout points** reported 2026-12-10, never checked against today's layout: the
-   arrival title over the status card, the play bar over MISSION / EVENTS.
-4. **Decided 2026-12-29 (operator: a and b), done:** release e2e is docker-e2e green on the release
-   PR's head plus the touched specs locally (AGENTS.md and CLAUDE.md rewritten; `npm run
-   close-out` runs its full-e2e gates only with `--with-full-e2e`); `preflight:coverage` and the
-   close-out run the unit suite once, with coverage (`preflight-smart.mjs --with-coverage`,
-   `preflight:full:coverage:body`; `--plan-only` prints a plan without running it). **Push speed** (0.9.15 OPEN.md, operator 2026-12-23: "fully unacceptable"): preflight:coverage
-   about 20 min, full e2e about 4 h for the three projects at one worker. To decide: which checks a
-   push needs and which only a release does; e2e sharding or more workers on separate preview
-   servers; a GPU or a quieter machine; the slowest specs.
-   Looked at 2026-12-29 (no new measurement; the figures are 0.9.15's): a push already runs only
-   the smart preflight (`scripts/preflight-smart.mjs`, checks chosen by what changed), and CI runs
-   on every push to `tech-debt/**`. The hours are the release rule in CLAUDE.md / AGENTS.md: the
-   full local e2e on the three projects at one worker (about 4 h on this machine, SwiftShader, load
-   50-110), plus `preflight:coverage` running the unit suite twice (`npm run preflight && npm run
-   test:coverage`, about 20 min). Options, for the operator:
-   a. Release e2e on CI instead of locally: docker-e2e already runs the three projects in 20
-      shards (31-43 min wall in 0.9.14); the release check becomes "docker-e2e green on the release
-      PR's head", plus a local run of only the specs the batch touched. Needs the CLAUDE.md and
-      AGENTS.md rule changed.
-   b. `preflight:coverage` runs the unit suite once, with coverage (drop the plain run before it):
-      about one suite's time saved.
-   c. Local e2e on more workers, each with its own preview server (the shared one dropped
-      connections at two): engineering work, still on a software renderer.
-   d. A quieter machine or a GPU for e2e (infrastructure).
-5. **Already done (found 2026-12-29):** the scrubber layout follows the activity clock since 0.9.12 (`33ec4685927`: `wallTimeLayout` in `src/lib/fly/fly-clock.ts`, used by /fly's launch and descent bands); the carried note was stale. ~~**F8 phase 2:** the scrubber layout (descent-timewarp, launch-coast-warp) still follows the old
-   time-warp, not the activity clock (`2026-11-25-f8-activity-clock.md`). Mockups first, the
-   operator picks, then build.~~
-6. **Done 2026-12-29:** Itokawa flies the Gaskell shape model (3,072 triangles, CC0, credited in data-sources). ~~**Itokawa** flies the generic stand-in rock (`src/lib/three/fly-rock.ts`, axes 535:294:209): its
-   own shape model is the Hayabusa team's (to be sourced, with its licence).~~
-7. **Done 2026-12-29:** Vostok 4 gained retrofire and ejection (secondary); Spectrum 1's liftoff is Isar's own; Spectrum 2 and Artemis III have no further timed events. ~~**The four Earth missions with two events or fewer:** Vostok 4, Spectrum 1 and 2 (no timed source
-   found in 0.9.14), Artemis III (not flown).~~
-8. **Tests and CI:**
-   - Re-run the three e2e fixes from 0.9.16 (`410cd11d232` lightbox, `b976550439f` select-focus,
-     `2ba3e7d5a59` fly-launch phone frame) and the open flakes: `explore-readability.spec.ts:144`
-     pin hover (cause unknown), the dev-server-only `plan-to-fly` and `plan-references` failures.
-   - Slow specs never worked on (0.9.14 "e2e trim"): `fly-render-validation` (371 s), the four heavy
-     /explore specs, `footer-dock`, `image-weight`, orbit-ruler locale tests,
-     `surface-selected-site-zoom`'s 800 ms waits.
-   - docker-e2e at the 20-job cap; the build's compression stretches (about 3 min a leg).
-   - Budget headroom: /plan 70.07 of 77 KB, mobile 86.4 of 92 MB; /fly and /moon raised again.
-   - Science-review stamps: `validate-data` reports "2 science section(s) changed since last
-     review: flight-computers, skip-entry": re-review, then `npm run stamp-science-review`.
-   - The timing tests under load: the entry-predictor Lab budget (1,515 ms at load 54) was not
-     followed up after 0.9.16.
+- **Phone descent act:** done. HUD and CAP ride over the descent at the top right (CAP disabled,
+  no wall), at their own width (`0d75dd94f8d`).
+- **Two phone layout points** (2026-12-10): done. Checked on a Pixel 5 portrait and landscape: the
+  pip tooltip only on hover-capable pointers (it stuck over the arrival's status card and off the
+  edge after a tap), the tabs raised clear of the pip numbers with the sheets, toast and start
+  card, the JPL credit hidden under an open sheet (`0d75dd94f8d`).
+- **Push speed** (operator 2026-12-23: "fully unacceptable"): decided a and b, done
+  (`c0fe06362e6`). Release e2e is docker-e2e green on the release PR's head plus the touched specs
+  locally (AGENTS.md and CLAUDE.md); `npm run close-out` runs its full-e2e gates only with
+  `--with-full-e2e`; `preflight:coverage` and close-out run the unit suite once, with coverage
+  (`preflight-smart.mjs --with-coverage`, `--plan-only` to print a plan). Not chosen: more local
+  workers on separate preview servers, a quieter machine or a GPU.
+- **F8 phase 2:** already built in 0.9.12 (`33ec4685927`: `wallTimeLayout`, the launch and descent
+  bands laid out by watching time); the carried note was stale.
+- **Itokawa:** done. The Gaskell shape model, 3,072 triangles, CC0, credited (`69d713f9cf8`).
+- **The four Earth missions with two events or fewer:** done. Vostok 4 gained retrofire and
+  ejection (secondary); Spectrum 1's liftoff is Isar's own; Spectrum 2 and Artemis III have no
+  further timed events, Artemis III not flown (`07fbf383fcf`).
+- **Science-review stamps:** done. skip-entry and flight-computers reviewed, fixed, retranslated
+  in 13 locales and stamped (`07fbf383fcf`).
 
 ## Closed as documented (owner's go, 2026-12-29)
 

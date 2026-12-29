@@ -11356,10 +11356,14 @@
     "delta_v": "dba9cc13e9",
     "description": "819115345c",
     "dispatch": "c6968549a4",
-    "events.eject-land.label": "7a829b4dc4",
+    "events.eject-land.label": "062b45fc77",
     "events.eject-land.note": "2751d2e34a",
+    "events.ejection.label": "c8a81fc6cc",
+    "events.ejection.note": "3f8a857147",
     "events.launch.label": "89006102d3",
     "events.launch.note": "1eab806fc1",
+    "events.retrofire.label": "95a7e867a3",
+    "events.retrofire.note": "dfbb1f9563",
     "first": "ecef12e1e4",
     "name": "2934c7e034",
     "payload": "643815c086",
@@ -21555,8 +21559,8 @@
     "title": "b15b263d64"
   },
   "science/mission-phases/flight-computers.json": {
-    "body_paragraphs.0": "81c0ad4bf7",
-    "body_paragraphs.1": "9a003c72d6",
+    "body_paragraphs.0": "d4bd1b96fe",
+    "body_paragraphs.1": "75c82efbd3",
     "body_paragraphs.2": "198bb8c334",
     "intro_sentence": "023243c6e4",
     "narrative_101.0": "51393bc8ac",
@@ -21684,15 +21688,15 @@
     "title": "0381a506ab"
   },
   "science/mission-phases/skip-entry.json": {
-    "body_paragraphs.0": "ad1e1cd530",
-    "body_paragraphs.1": "dce645a4de",
+    "body_paragraphs.0": "f62a7fa3ba",
+    "body_paragraphs.1": "a5cf4323e6",
     "body_paragraphs.2": "2bb40eb0a5",
-    "body_paragraphs.3": "48233f119c",
+    "body_paragraphs.3": "1d6ff5ff16",
     "diagram_caption": "250cc4ce5a",
     "intro_sentence": "6446a45172",
     "narrative_101.0": "73b386ef0c",
     "narrative_101.1": "61ff2e2a93",
-    "narrative_101.2": "1eb99f0f79",
+    "narrative_101.2": "f4b217e3ad",
     "title": "f18f370252"
   },
   "science/mission-phases/skycrane.json": {

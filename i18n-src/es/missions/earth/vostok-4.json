@@ -1,6 +1,9 @@
 {
   "crew": [
-    { "name": "Pável Popóvich", "surname": "Popóvich" }
+    {
+      "name": "Pável Popóvich",
+      "surname": "Popóvich"
+    }
   ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
@@ -15,8 +18,16 @@
       "label": "LANZAMIENTO",
       "note": "Vostok-K desde el sitio 1 de Baikonur, 1962-08-12 08:02 UTC."
     },
+    "retrofire": {
+      "label": "RETROCOHETE",
+      "note": "El retrocohete se enciende para el regreso, hacia las 06:16 UTC del 15 de agosto de 1962 (hora aproximada)."
+    },
+    "ejection": {
+      "label": "EYECCIÓN",
+      "note": "Popóvich es eyectado de la esfera de descenso y desciende con su propio paracaídas, a las 06:46 UTC."
+    },
     "eject-land": {
-      "label": "EXPULSIÓN + ATERRIZAJE",
+      "label": "ATERRIZAJE",
       "note": "Aterrizó cerca de Karaganda el 1962-08-15 a las 06:59 UTC."
     }
   }

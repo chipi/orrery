@@ -1,6 +1,9 @@
 {
   "crew": [
-    { "name": "Pavel Popovič", "surname": "Popovič" }
+    {
+      "name": "Pavel Popovič",
+      "surname": "Popovič"
+    }
   ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
@@ -15,8 +18,16 @@
       "label": "LANCIO",
       "note": "Vostok-K da Bajkonur, sito 1 1962-08-12 08:02 UTC."
     },
+    "retrofire": {
+      "label": "ACCENSIONE DEI RETRORAZZI",
+      "note": "Il retrorazzo si accende per il rientro, intorno alle 1962-08-15 06:16 UTC (orario approssimativo)."
+    },
+    "ejection": {
+      "label": "EIEZIONE",
+      "note": "Popovich viene eiettato dalla sfera di discesa e scende con il proprio paracadute, alle 06:46 UTC."
+    },
     "eject-land": {
-      "label": "EIEZIONE + ATTERRAGGIO",
+      "label": "ATTERRAGGIO",
       "note": "Atterrato vicino a Karaganda il 1962-08-15 06:59 UTC."
     }
   }

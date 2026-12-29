@@ -38,13 +38,16 @@ These are the items still open. Everything below this section is done or closed.
    - desktop (on 0.9.16 too): the JPL credit, a fixed four-line block, covered a tall left column's
      last card; it is now the column's foot, one line under 1000 px of height.
    Still open, for the operator:
-   - at 1280 x 800, Cassini's left column runs under the play bar (its Flight Params "Active" event
-     is long; to 822 px against the column's 720); on 0.9.16 too;
+   - ~~at 1280 x 800, Cassini's left column ran under the play bar~~ fixed (operator's go): a
+     desktop column taller than its box scrolls inside it (the wheel over a card scrolls it, 102 px
+     for Cassini; no sideways scroll); Flight Params' Why? opens in the corner;
    - ~~the performance toast under the phone beat captions; Gemini 8's docking text twice (the note
      card and the beat caption)~~ fixed (operator's go): while a beat is on screen the toast waits
      and a note's card stays back (`beatOnScreen`);
-   - the film's end title ("Mission flight path · Pioneer 10") over the phone's top status card, and
-     the cruise's event labels near Earth ("Separation", "Cruise") on top of each other; on 0.9.16 too;
+   - ~~the film's end title over the phone's top status card; the flight-phase labels near Earth
+     ("Separation", "Cruise") overprinting~~ fixed (operator's go): the end title sits under the
+     top row on phones; the phase labels step down a line as the milestone labels did
+     (`$lib/fly/label-stack`, shared by both);
    - `fly-arrival.spec.ts` "the Moon" on the branch's dev server: desktop failed, failed, passed, passed;
      phone failed, failed, passed (its 5 s poll for `__flyMissionId`; the hook installs in 3-6 s at
      load 35-50); the baseline passed 1 of 1, desktop. To watch on CI's production build.

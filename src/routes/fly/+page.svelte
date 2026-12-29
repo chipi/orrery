@@ -137,6 +137,7 @@
   import { type PlanetId as FlybyPlanetId } from '$lib/orbital/flyby-camera-plan';
   import { type ShotKind } from '$lib/orbital/flyby-shots';
   import { installFlyTestHooks } from '$lib/fly/fly-test-hooks';
+  import { stackLabelOffsets } from '$lib/fly/label-stack';
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
@@ -2378,22 +2379,24 @@
   let activeMilestone = $derived(milestoneScreens.find((m) => m.state === 'active') ?? null);
   // Milestone labels that land on each other (Curiosity's cruise-stage separation and EDL sit
   // 7 minutes apart, the same spot on the arc) stack one line down instead of overprinting.
-  const MILESTONE_LINE_PX = 13;
-  let milestoneLabelDy = $derived.by(() => {
-    const placed: { x: number; y: number }[] = [];
-    return milestoneScreens.map((m) => {
-      if (!m.screen.onScreen) return 0;
-      let y = m.screen.y + 12;
-      while (
-        placed.some(
-          (p) => Math.abs(p.x - m.screen.x) < 140 && Math.abs(p.y - y) < MILESTONE_LINE_PX,
-        )
-      )
-        y += MILESTONE_LINE_PX;
-      placed.push({ x: m.screen.x, y });
-      return y - m.screen.y;
-    });
-  });
+  let milestoneLabelDy = $derived(
+    stackLabelOffsets(
+      milestoneScreens.map((m) => m.screen),
+      { gap: 12, line: 13, reach: 140 },
+    ),
+  );
+  // The flight-phase labels the same way (Pioneer 10's separation and cruise near Earth at the
+  // film's end overprinted, 0.9.17): their 16 px line.
+  let fdPhaseLabelDy = $derived(
+    stackLabelOffsets(
+      fdPhaseMarkerScreens.map((m) => ({
+        x: m.tickScreen.x,
+        y: m.tickScreen.y,
+        onScreen: m.tickScreen.onScreen && m.revealed && m.showTick,
+      })),
+      { gap: 10, line: 16, reach: 140 },
+    ),
+  );
 
   function toggleView() {
     view = view === '3d' ? '2d' : '3d';
@@ -5231,6 +5234,7 @@
           label={marker.label}
           revealed={marker.revealed}
           {slot}
+          labelDy={fdPhaseLabelDy[slot]}
         />
       {/each}
     </div>
@@ -5749,7 +5753,7 @@
           <div class="flight-caveat-banner" role="note">
             {flightCaveat}
             {#if flightCaveatWhy}
-              <WhyPopover title={m.why_caveat_title()} body={flightCaveatWhy} />
+              <WhyPopover title={m.why_caveat_title()} body={flightCaveatWhy} corner />
             {/if}
           </div>
         {/if}
@@ -7841,6 +7845,13 @@
     }
     .hud-stack {
       bottom: 80px;
+      /* A column taller than its box scrolls inside it: on a 1280 x 800 window Cassini's ran
+         102 px under the play bar (0.9.17). The cards keep their pointer events, so the wheel over
+         them scrolls it; the column's only popover (Flight Params' Why?) opens in the corner. */
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
     }
     .fly :global(.hud-collapse) {
       display: none;
@@ -8550,6 +8561,11 @@
       display: none;
     }
     /* Top-left: 2D/3D view toggle (rest of the toggles fold into the tabs). */
+    /* The end title under the top row (nav + 8 px, the mini HUD about 55 px tall): at 12 % it lay
+       over the mini HUD (Pioneer 10, 0.9.17). */
+    .epilogue-caption {
+      top: max(12%, calc(var(--nav-height) + 80px));
+    }
     .fly-top-mobile {
       display: flex;
       position: fixed;

@@ -82,19 +82,25 @@ const precached = new Set(
   urls.map((u) => decodeURIComponent(u.replace(/^\//, '').replace(/^orrery\//, ''))),
 );
 const maps = [];
-for (const loc of readdirSync(I18N_DIR)) {
+// The app build (MOBILE=1) ships every locale's UI messages inline (ADR-098 is off there), so it
+// has no route maps to precache; the web build must have them.
+const mobile = process.env.MOBILE === '1';
+for (const loc of mobile ? [] : readdirSync(I18N_DIR)) {
   for (const f of readdirSync(join(I18N_DIR, loc))) {
     if (/^routes\..+\.json$/.test(f)) maps.push(`_app/immutable/i18n/${loc}/${f}`);
   }
 }
 const unprecached = maps.filter((m) => !precached.has(m));
-if (maps.length === 0 || unprecached.length > 0) {
+if (mobile) {
+  console.log('  i18n route maps: none in the app build (messages inline, ADR-098)');
+} else if (maps.length === 0 || unprecached.length > 0) {
   console.error(
     `✗ ${unprecached.length} of ${maps.length} i18n route maps are not in the precache (e.g. ${unprecached[0] ?? 'none built'}). A page an older service worker serves then fails on its first load after a deploy. Add them to globPatterns in vite.config.ts.`,
   );
   process.exit(1);
+} else {
+  console.log(`✓ all ${maps.length} i18n route maps precached`);
 }
-console.log(`✓ all ${maps.length} i18n route maps precached`);
 
 if (mb > BUDGET_MB) {
   console.error(

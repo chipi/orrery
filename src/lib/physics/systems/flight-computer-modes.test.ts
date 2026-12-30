@@ -62,7 +62,9 @@ describe('each trajectory sample says which flight computer flew it', () => {
     const s = descent('soyuz-tm-31');
     expect(s.states.some((x) => x.guidanceMode === 'range')).toBe(true);
     expect(s.states.some((x) => x.guidanceMode === 'final')).toBe(false);
-  });
+    // The range solve flies about ten full Soyuz descents: 2.0 s with coverage locally; CI ran this
+    // file 7.9 s and timed this case out at 5 s in three of four runs (PR 686, 0.9.17).
+  }, 15_000);
 
   it("Apollo 11's landing: the throttle flies the powered descent", () => {
     const s = descent('apollo11');

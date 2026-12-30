@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { test, expect, type Route } from '@playwright/test';
 
 /**
  * Layer 1 mobile e2e — asserts the stream-heavy `__MOBILE__` contract baked
@@ -16,6 +17,19 @@ import { test, expect } from '@playwright/test';
  */
 
 const CDN = 'https://www.orrerylearn.com';
+
+/** The stubbed CDN: images empty, streamed data JSON (the image credits since 0.9.17) the repo's
+ *  own file, so a page that reads its data from the CDN still renders. */
+function stubCdn(route: Route): Promise<void> {
+  const path = new URL(route.request().url()).pathname;
+  if (path.startsWith('/data/') && path.endsWith('.json'))
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: readFileSync(`static${path}`),
+    });
+  return route.fulfill({ status: 200, contentType: 'image/webp', body: Buffer.from([]) });
+}
 
 test.describe('mobile stream-heavy contract', () => {
   test('landing hero image is served from the stream CDN, not the local bundle', async ({
@@ -95,7 +109,7 @@ test.describe('mobile stream-heavy contract', () => {
     const cdn: string[] = [];
     await page.route(`${CDN}/**`, (route) => {
       if (route.request().url().includes('/credit-thumbs/')) cdn.push(route.request().url());
-      return route.fulfill({ status: 200, contentType: 'image/webp', body: Buffer.from([]) });
+      return stubCdn(route);
     });
     page.on('request', (req) => {
       const u = new URL(req.url());
@@ -125,9 +139,7 @@ test.describe('mobile stream-heavy contract', () => {
   });
 
   test('a /credits Sources link lands on its block and the images there load', async ({ page }) => {
-    await page.route(`${CDN}/**`, (route) =>
-      route.fulfill({ status: 200, contentType: 'image/webp', body: Buffer.from([]) }),
-    );
+    await page.route(`${CDN}/**`, stubCdn);
     await page.goto('/credits');
     await page.waitForLoadState('networkidle');
     // DOM click: a Playwright tap waits for a stable layout, which a page of

@@ -51,12 +51,25 @@ Existing tools that reach some of them:
    0 restarts the opening; a beat without an event (Apollo 17's whole Earth) has no caption to
    wait for, and waiting lets the film play on past it; an effect that waits on a later stage must
    read that stage's inputs on its first run, or it never runs again.
+8. **A production build breaks a dev server running from the same checkout** (2026-12-30):
+   `npm run build` recompiles `src/lib/paraglide`, and the running dev server then answers 404 for
+   the message modules and fails its route imports, so every beat after that times out. Run the
+   storyboard on a preview build (`npx vite preview`), or restart the dev server after a build.
 
-## What to unify (proposals; the first two built 2026-12-29)
+## What to unify (all built: the first two 2026-12-29, the rest 2026-12-30)
 
 Built: the seek hook became the public `?beat=` link (ADR-101 amendment), and `beatWindow()` is
-the one window, used by `flybyBeatAt` and the link. Still proposals: the storyboard script, the
-baseline helper and the toast flag.
+the one window, used by `flybyBeatAt` and the link. On 2026-12-30 (operator's go):
+
+- the storyboard is `scripts/fly/beat-storyboard.ts` (through the `?beat=` link, so it compares
+  0.9.17 and later only; the frames stay out of git until the operator picks where a release's
+  set lives);
+- the baseline helper is `scripts/baseline-worktree.mjs` (refuses a different lockfile);
+- the toast flag is the comment's own promise, made true: the toast is offered only when the
+  tier was not chosen (`offersDemotion`), so a viewer's Settings pick or a `?quality=` link keeps
+  it away; the storyboard passes `?quality=low`, the tier a software renderer starts on.
+
+Usage of both scripts: `scripts/README.md`, "Flight films". The original proposals follow.
 
 
 - **One dev hook for beats:** `window.__flySeekBeat(index, { lead })` that enters the beat's act,

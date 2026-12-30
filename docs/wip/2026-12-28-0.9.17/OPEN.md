@@ -71,6 +71,15 @@ These are the items still open. Everything below this section is done or closed.
    joins `beatFrame`; the spec now also requires the clean frame on every captioned beat (it
    failed Vostok 1 on the old build and passes all 26 on the new).
    Screenshot baselines (layer 3) wait for a green release.
+   The beat-check tooling (operator, 2026-12-30): `scripts/fly/beat-storyboard.ts` and
+   `scripts/baseline-worktree.mjs` built, and the toast kept away when the tier was chosen
+   (`offersDemotion`; the storyboard passes `?quality=low`). Checked: the helper's refusals (no
+   dir, a dir inside the checkout, a bad ref, a worktree at another commit) exit 2; a fresh
+   prepare at 8908e66 took 1 m 29 s, served 0.9.16 on its own port, and `--remove` left this
+   checkout's node_modules whole; the storyboard on a preview build, Gemini 8 and Apollo 11 on
+   both viewports, twice (the second `--against` the first): 4 of 4 shown each time, sheets read.
+   Not run: a full storyboard of all 109 beats (about 2 h); where a release's set of frames is
+   kept is the operator's decision.
    ~~Found on the way, the same on 0.9.16: `?descent=1` keeps the play bar at 0 through
    the whole descent. The bar is banded only once a launch profile has loaded (`bandedBar`), and
    the descent link never loads it. A beat link to a landing loads the launch first, as a viewer's

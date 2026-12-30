@@ -394,6 +394,13 @@ export function resolveQualitySource(url?: URL): QualityResolutionSource {
   return 'fallback';
 }
 
+/** Whether a struggling frame rate may suggest a lower tier: only when the tier was not chosen.
+ *  A viewer's pick in Settings, or a `?quality=` link (an automated run's way to keep its frames
+ *  free of the toast), is respected and never second-guessed. */
+export function offersDemotion(source: QualityResolutionSource): boolean {
+  return source === 'detect-gpu' || source === 'fallback';
+}
+
 /** Run detect-gpu in the background; cache the result for the next
  *  call to `resolveQualitySync`. Call this from app mount so first-
  *  ever visit's detection is ready by the second visit. */

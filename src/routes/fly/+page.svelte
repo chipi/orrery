@@ -128,7 +128,7 @@
   import RenderingDebugRegistrar from '$lib/components/RenderingDebugRegistrar.svelte';
   import QualitySettingsModal from '$lib/components/QualitySettingsModal.svelte';
   import type { QualitySource } from '$lib/components/debug-panel-context';
-  import { resolveQualitySource } from '$lib/quality/quality-tier';
+  import { offersDemotion, resolveQualitySource } from '$lib/quality/quality-tier';
   import type { QualityConfig } from '$lib/quality/quality-tier';
   import type { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
   import type { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
@@ -3938,11 +3938,12 @@
     // The onStruggle callback surfaces a toast suggesting a demotion;
     // user decides whether to apply. Skip entirely on the `minimal`
     // tier (we're already at the floor — nothing to suggest) and when
-    // the user has explicitly picked a non-auto tier (respect intent).
+    // the tier was chosen, in Settings or by ?quality= (respect intent).
+    const demotionOffered = offersDemotion(resolveQualitySource(page.url));
     const frameMonitor = attachFrameMonitor({
       onStruggle: (avg: number) => {
         const next = nextLowerTier(quality.tier);
-        if (!next) return;
+        if (!next || !demotionOffered) return;
         perfToastAvgMs = avg;
         perfToastSuggestedTier = next;
         perfToastVisible = true;

@@ -12,12 +12,14 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ### Added
 
+- Tools: `scripts/fly/beat-storyboard.ts` (every signature beat on desktop and a phone, contact sheets, `--against` an earlier run) and `scripts/baseline-worktree.mjs` (the site at an earlier commit on its own port).
 - **A link to every signature beat:** `/fly?mission=<id>&beat=<n>` starts the film at that moment, in its own act, and plays into it. The e2e suite uses it to check the layout of 13 key beats on desktop and phone.
 - **Itokawa's real shape:** Hayabusa flies to the Gaskell shape model (3,072 triangles, CC0, credited) instead of a stand-in rock.
 - **More Earth-orbit events:** Vostok 4's retrofire and ejection; Spectrum 1's liftoff time from Isar's own account.
 
 ### Fixed
 
+- /fly: the performance toast no longer asks a viewer who chose a quality tier (in Settings, or by a `?quality=` link) to drop it, as its code always said it would not.
 - /fly: Vostok 1's liftoff beat clears the frame while Gagarin's caption shows, as every other beat does.
 - /fly: the `?descent=1` link's play bar runs through the descent's part of the bar instead of standing at 0.
 - **Phone /fly:** HUD and CAP sit over the descent act at the top right. The pip tooltip shows only on pointers that can hover. The tabs, sheets, toast and start card clear the pip numbers, and the JPL credit hides under an open sheet.

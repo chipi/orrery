@@ -15,6 +15,15 @@ These are the items still open. Everything below this section is done or closed.
    there: on CI after the push (operator: wait for CI).
    Then the release: version bump, the batch's one PR, merge, deploy, validate-prod, tag and
    release (AGENTS.md release order).
+   The storyboard (operator, 2026-12-30: frames kept out of git, a zip on the release). After
+   docker-e2e is green on the release PR's head and before the tag: serve that commit's
+   production build (`node scripts/baseline-worktree.mjs <sha> --dir <scratchpad>/rel-0917`),
+   run `npx tsx scripts/fly/beat-storyboard.ts --base <url> --out
+   ~/.cache/orrery/storyboards/v0.9.17 --vp both` over all 109 beats (about 2 h, in the open
+   with Monitor), and read every sheet by eye. A beat that fails or looks wrong is fixed before
+   the tag. After `gh release create v0.9.17`, zip that folder and attach it:
+   `gh release upload v0.9.17 storyboard-v0.9.17.zip`. 0.9.17's run is the first baseline; from
+   0.9.18 the run passes `--against ~/.cache/orrery/storyboards/v0.9.17`.
 
 2. **The Tests and CI items, on CI after the push** (operator, 2026-12-29: wait for CI): re-run
    the three 0.9.16 e2e fixes (`410cd11d232` lightbox, `b976550439f` select-focus, `2ba3e7d5a59`
@@ -94,9 +103,9 @@ These are the items still open. Everything below this section is done or closed.
    240 x 520; the clean-frame flag read when the beat shows; trial `--against` the earlier run, 4
    of 4. Accepted as they are: the toast steps down once (Apply is a chosen tier, the operator's
    rule); the `?descent=1` prefetch's silent catch (the opening's prefetch does the same).
-   Where a release's frames live: the advisor recommends a local copy
-   (`~/.cache/orrery/storyboards/<tag>/`) plus one zip on the GitHub Release, never the repo;
-   operator to decide.
+   Where a release's frames live, decided (operator, 2026-12-30): a local copy in
+   `~/.cache/orrery/storyboards/<tag>/` plus one zip on the GitHub Release, never the repo; the
+   steps are in item 1.
    ~~Found on the way, the same on 0.9.16: `?descent=1` keeps the play bar at 0 through
    the whole descent. The bar is banded only once a launch profile has loaded (`bandedBar`), and
    the descent link never loads it. A beat link to a landing loads the launch first, as a viewer's

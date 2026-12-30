@@ -62,8 +62,8 @@ Built: the seek hook became the public `?beat=` link (ADR-101 amendment), and `b
 the one window, used by `flybyBeatAt` and the link. On 2026-12-30 (operator's go):
 
 - the storyboard is `scripts/fly/beat-storyboard.ts` (through the `?beat=` link, so it compares
-  0.9.17 and later only; the frames stay out of git until the operator picks where a release's
-  set lives);
+  0.9.17 and later only; a release's frames live in `~/.cache/orrery/storyboards/<tag>/` with one
+  zip on its GitHub Release, never in git: operator, 2026-12-30);
 - the baseline helper is `scripts/baseline-worktree.mjs` (refuses a different lockfile);
 - the toast flag is the comment's own promise, made true: the toast is offered only when the
   tier was not chosen (`offersDemotion`), so a viewer's Settings pick or a `?quality=` link keeps

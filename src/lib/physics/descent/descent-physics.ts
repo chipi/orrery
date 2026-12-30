@@ -322,7 +322,7 @@ export interface DescentProfile {
    *  acceleration; no guidance runs in the browser. */
   entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
   /** The lander's own measured atmosphere, [height above the site (m), kg·m⁻³, Pa] rows, in place
-   *  of the body's (0.9.17: the Mars landers' entry reconstructions, mars-entry-atmospheres.ts). */
+   *  of the body's (0.9.17: the Mars landers' entry reconstructions, in their profiles' `atmosphere`). */
   atmosphere?: readonly (readonly [number, number, number])[];
   entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
   /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°

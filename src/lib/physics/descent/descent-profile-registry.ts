@@ -12,7 +12,6 @@
  * viking1 → viking1-lander, tianwen1 → zhurong).
  */
 
-import { MARS_ENTRY_ATMOSPHERES } from './mars-entry-atmospheres';
 import type {
   AfterTouchdown,
   DescentBeatSpec,
@@ -645,8 +644,13 @@ export interface RawDescentProfile {
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
   entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
-  /** A key into MARS_ENTRY_ATMOSPHERES: the lander flies its own entry-measured atmosphere. */
-  atmosphere?: string;
+  /** The lander's own atmosphere, reconstructed from its entry accelerometers (0.9.17, ADR-088
+   *  amendment), carried in its profile so only that mission's visit loads it. `rows` are [height
+   *  above the landing site (m), density kg/m3, pressure Pa], every 1 km to 40 km and every 5 km
+   *  above (log-median of the source rows within +-0.25 / +-1 km), plus the lowest measured row;
+   *  below it, on to the surface hydrostatically on that row's own scale height (H = p / rho g).
+   *  `source` names the data set and how its heights were put on the landing-site datum. */
+  atmosphere?: { source: string; rows: [number, number, number][] };
   entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
   /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
    *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
@@ -695,7 +699,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
     ...(raw.entryBankSchedule ? { entryBankSchedule: raw.entryBankSchedule } : {}),
-    ...(raw.atmosphere ? { atmosphere: MARS_ENTRY_ATMOSPHERES[raw.atmosphere] } : {}),
+    ...(raw.atmosphere ? { atmosphere: raw.atmosphere.rows } : {}),
     ...(raw.entryInitialRollDeg != null ? { entryInitialRollDeg: raw.entryInitialRollDeg } : {}),
     ...(raw.entryDirect ? { entryDirect: true } : {}),
     ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),

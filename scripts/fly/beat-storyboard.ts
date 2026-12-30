@@ -21,6 +21,7 @@
  */
 import { mkdirSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium, devices, type Browser, type Page } from '@playwright/test';
 import { FLIGHT_BEATS, type FlightBeat } from '../../src/lib/fly/flight-beats';
 
@@ -37,7 +38,16 @@ if (!base || !out) {
   );
   process.exit(2);
 }
-const vps = (arg('--vp') ?? 'both') === 'both' ? ['desktop', 'phone'] : [arg('--vp')!];
+const vpArg = arg('--vp') ?? 'both';
+if (!['both', 'desktop', 'phone'].includes(vpArg)) {
+  console.error(`--vp must be desktop, phone or both, not ${vpArg}`);
+  process.exit(2);
+}
+const vps = vpArg === 'both' ? ['desktop', 'phone'] : [vpArg];
+if (against && resolve(against) === resolve(out)) {
+  console.error('--against must be an earlier run, not the --out folder (it would be emptied)');
+  process.exit(2);
+}
 const only = arg('--missions')?.split(',');
 const frames = Number(arg('--frames') ?? 3);
 mkdirSync(resolve(out, 'frames'), { recursive: true });
@@ -51,6 +61,7 @@ interface Shot {
   vp: string;
   ok: boolean;
   secs: number;
+  /** The page's clean-frame state when the beat showed (a second after its caption). */
   frame: boolean;
   caption: string | null;
   errors: string[];
@@ -87,8 +98,16 @@ async function shoot(browser: Browser, mission: string, n: number, b: FlightBeat
     const ok = await open(page, b);
     const secs = Math.round((Date.now() - t0) / 1000);
     const files: string[] = [];
+    let frame = false;
+    let caption: string | null = null;
     if (ok) {
       await page.waitForTimeout(1000);
+      frame = await page.evaluate(
+        () => !!document.querySelector('.fly.beat-frame, .descent.beat-clean'),
+      );
+      caption = await page.evaluate(
+        () => document.querySelector('.beat-caption')?.textContent?.trim().slice(0, 80) ?? null,
+      );
       for (let k = 0; k < frames; k++) {
         if (k) await page.waitForTimeout(4000);
         const f = `frames/${name}-${k}.png`;
@@ -103,12 +122,8 @@ async function shoot(browser: Browser, mission: string, n: number, b: FlightBeat
       vp,
       ok,
       secs,
-      frame: await page.evaluate(
-        () => !!document.querySelector('.fly.beat-frame, .descent.beat-clean'),
-      ),
-      caption: await page.evaluate(
-        () => document.querySelector('.beat-caption')?.textContent?.trim().slice(0, 80) ?? null,
-      ),
+      frame,
+      caption,
       errors,
       files,
     };
@@ -119,9 +134,13 @@ async function shoot(browser: Browser, mission: string, n: number, b: FlightBeat
 }
 
 function sheet(vp: string, shots: Shot[], k: number): string {
+  // A phone frame is tall: a landscape cell would show it 138 px wide.
+  const [w, h] = vp === 'phone' ? [240, 520] : [480, 300];
   const cell = (src: string | null, label: string) =>
-    `<figure style="margin:0;width:480px"><div style="height:300px;background:#000">${
-      src ? `<img src="file://${src}" style="width:480px;height:300px;object-fit:contain">` : ''
+    `<figure style="margin:0;width:${w}px"><div style="height:${h}px;background:#000">${
+      src
+        ? `<img src="${pathToFileURL(src).href}" style="width:${w}px;height:${h}px;object-fit:contain">`
+        : ''
     }</div><figcaption style="color:#ff0;font:12px sans-serif">${label}</figcaption></figure>`;
   const rows = shots
     .filter((s) => s.files.length)
@@ -138,7 +157,7 @@ function sheet(vp: string, shots: Shot[], k: number): string {
         .join(''),
     );
   const cols = (against ? 2 : 1) * frames;
-  return `<html><body style="margin:0;background:#222;display:grid;grid-template-columns:repeat(${cols},480px);gap:4px">${rows.join('')}</body></html><!-- ${vp} ${k} -->`;
+  return `<html><body style="margin:0;background:#222;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:4px">${rows.join('')}</body></html><!-- ${vp} ${k} -->`;
 }
 
 const browser = await chromium.launch({
@@ -167,8 +186,8 @@ for (const vp of vps) {
   for (let k = 0; k * 8 < mine.length; k++) {
     const html = resolve(out, `sheets/${vp}-${String(k).padStart(2, '0')}.html`);
     writeFileSync(html, sheet(vp, mine.slice(k * 8, k * 8 + 8), k));
-    await page.goto(`file://${html}`);
-    await page.waitForTimeout(300);
+    await page.goto(pathToFileURL(html).href, { waitUntil: 'load' });
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete));
     await page.screenshot({ path: html.replace(/\.html$/, '.png'), fullPage: true });
   }
 }

@@ -38,13 +38,17 @@ const KEY_BEATS: KeyBeat[] = [
   },
 ];
 
+// Checked by a hit test: each has clickable children, and an act's full-frame scene (z 200)
+// legitimately covers it. The test relies on the caption being `pointer-events: none`.
 const OVER_CAPTION = [
   '.scrubber',
   '.fly-mtabs',
   '.perf-toast',
   '[data-testid="descent-landed-actions"]',
-  '[data-testid="fly-note-caption"]',
 ];
+// A note's card (top of the screen, `pointer-events: none`, so no hit test sees it) stays back
+// while a beat is on screen: Gemini 8's docking is a note and a beat, and showed its lines twice.
+const NOTE_CARD = '[data-testid="fly-note-caption"] .note-caption';
 
 type Box = { x: number; y: number; width: number; height: number };
 const overlaps = (a: Box, b: Box) =>
@@ -102,7 +106,7 @@ test.describe('fly beats: layout of the key beats', () => {
       await page.goto(`/fly?mission=${k.mission}&beat=${n}`);
       if (k.uncaptioned) {
         await expect(page.locator('.fly.beat-frame')).toBeAttached({ timeout: 120_000 });
-        for (const sel of ['.perf-toast', '[data-testid="fly-note-caption"]'])
+        for (const sel of ['.perf-toast', NOTE_CARD])
           expect(await visibleBoxes(page, sel), `${sel} over the frame`).toEqual([]);
         return;
       }
@@ -121,6 +125,9 @@ test.describe('fly beats: layout of the key beats', () => {
       // full-frame scene covers the page's tabs and toast beneath it.
       for (const sel of OVER_CAPTION)
         expect(await drawnOver(page, sel, cap), `${sel} over the caption`).toBe(false);
+      expect(await visibleBoxes(page, NOTE_CARD), 'a note card beside the beat caption').toEqual(
+        [],
+      );
 
       if (testInfo.project.name === 'desktop-chromium') {
         const credit = await visibleBoxes(page, '.fly-source-col');

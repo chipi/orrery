@@ -78,8 +78,25 @@ These are the items still open. Everything below this section is done or closed.
    prepare at 8908e66 took 1 m 29 s, served 0.9.16 on its own port, and `--remove` left this
    checkout's node_modules whole; the storyboard on a preview build, Gemini 8 and Apollo 11 on
    both viewports, twice (the second `--against` the first): 4 of 4 shown each time, sheets read.
-   Not run: a full storyboard of all 109 beats (about 2 h); where a release's set of frames is
-   kept is the operator's decision.
+   Not run: a full storyboard of all 109 beats (about 2 h).
+   Advisor review (2026-12-30) and the fixes (operator's go): the helper reused or removed any
+   worktree of the repository, this checkout included, with `--force`; it now acts only on a
+   worktree it made (a marker in the worktree's git folder), refuses one with changes before
+   touching it, and serves a preview build unless `--dev` (a baseline dev server shares the
+   linked `node_modules/.vite`). Checked: this checkout and a plain-git decoy worktree refused for
+   reuse and removal (the real 0.9.16 worktree was not used as a target); a changed tree refused
+   with its node_modules link intact; its own worktree reused and removed. The spec's note-card
+   check could not fail (the card is `pointer-events: none`, invisible to the hit test, and sits at
+   the top, never over the caption); it now requires no note card while a beat shows, and a mutant
+   without the `beatOnScreen` gate failed Gemini 8 on desktop and phone ("a note card beside the
+   beat caption"); restored, the spec passed 26 of 26. Storyboard: `--out` equal to `--against`
+   and an unknown `--vp` refused; file URLs encoded; sheets wait for their images; phone cells
+   240 x 520; the clean-frame flag read when the beat shows; trial `--against` the earlier run, 4
+   of 4. Accepted as they are: the toast steps down once (Apply is a chosen tier, the operator's
+   rule); the `?descent=1` prefetch's silent catch (the opening's prefetch does the same).
+   Where a release's frames live: the advisor recommends a local copy
+   (`~/.cache/orrery/storyboards/<tag>/`) plus one zip on the GitHub Release, never the repo;
+   operator to decide.
    ~~Found on the way, the same on 0.9.16: `?descent=1` keeps the play bar at 0 through
    the whole descent. The bar is banded only once a launch profile has loaded (`bandedBar`), and
    the descent link never loads it. A beat link to a landing loads the launch first, as a viewer's

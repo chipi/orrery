@@ -19,7 +19,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ### Fixed
 
-- /fly: the performance toast no longer asks a viewer who chose a quality tier (in Settings, or by a `?quality=` link) to drop it, as its code always said it would not.
+- /fly: the performance toast no longer asks a viewer who chose a quality tier (in Settings, or by a `?quality=` link) to drop it, as its code always said it would not. Applying its suggestion counts as a choice, so it asks once.
 - /fly: Vostok 1's liftoff beat clears the frame while Gagarin's caption shows, as every other beat does.
 - /fly: the `?descent=1` link's play bar runs through the descent's part of the bar instead of standing at 0.
 - **Phone /fly:** HUD and CAP sit over the descent act at the top right. The pip tooltip shows only on pointers that can hover. The tabs, sheets, toast and start card clear the pip numbers, and the JPL credit hides under an open sheet.

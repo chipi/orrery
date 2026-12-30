@@ -8,7 +8,19 @@ pushed yet. Figures are what the model reads at the branch head (2026-12-29); th
 
 These are the items still open. Everything below this section is done or closed.
 
-1. **Close-out gates not run** on this batch: `npm run close-out` (tooling, preflight with coverage,
+1. **Close-out, 2026-12-30: all gates PASS** (tooling; preflight 797 s; lint-cold 146 s), after
+   these fixes, each the batch's own: two term misses kept (ru / sr-Cyrl render the stage's burn
+   as its firing); link provenance regenerated (the skip-entry NTRS paper); InSight cut on a phone
+   (its new events moved the seeded ground-shot angle 0.56 -> 0.76 rad and the lens hit its 80
+   degree cap: the camera now backs off); Shenzhou's load-limit solve stopped at the chute
+   (532 -> 248 ms, results byte-identical); the Mars atmospheres moved from the /fly bundle into
+   the profiles (432 -> 430 KB) and the /fly JS budget raised 429 -> 431 KB (operator's go: 0.9.16
+   was 427, the beat link +0.9, staged canopies +0.4, a Rollup chunk split +0.7). Four unit
+   timeouts in one run were machine load (load 43.6 on 32 cores, another session's tests): the
+   coverage run passed 12,074 tests when it fell. Touched e2e specs (fly-descent,
+   fly-beats-layout, pwa, pwa-update) 57 passed on desktop and phone. Also fixed today: the
+   precached i18n route maps (Firefox on iOS "500 Internal Error").
+   Was: **Close-out gates not run** on this batch: `npm run close-out` (tooling, preflight with coverage,
    cold lint, the production build with route budgets), then docker-e2e on the release PR's head
    (all three projects) for the release, per the 2026-12-29 rule. The three e2e fixes from 0.9.16
    (lightbox, select-focus, fly-launch phone frame) and the Tests and CI items (item 2) are checked

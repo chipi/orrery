@@ -2015,6 +2015,10 @@
     "why": "burn is 'burns the crew up', not an engine firing",
     "tr": "2ef996c0b1"
   },
+  "burn|ru|science/mission-phases/flight-computers.json :: body_paragraphs.0": {
+    "why": "\"the second stage's burn\" rendered as «работы второй ступени» (the stage's firing); natural, no separate burn noun needed",
+    "tr": "852aed3bd0"
+  },
   "burn|ru|science/observation/hertzsprung-russell.json :: body_paragraphs.0": {
     "why": "burn here means combustion / burning up / burn rate, not an engine firing",
     "tr": "a3f179b916"
@@ -2182,6 +2186,10 @@
   "burn|sr-Cyrl|science/mission-phases/deorbit-corridor.json :: intro_sentence": {
     "why": "burn means combustion / stars burning / burn profile, not an engine firing",
     "tr": "8e78a2c4b5"
+  },
+  "burn|sr-Cyrl|science/mission-phases/flight-computers.json :: body_paragraphs.0": {
+    "why": "\"the second stage's burn\" rendered as «рада другог степена» (the stage's firing); natural, no separate burn noun needed",
+    "tr": "d9a2d7b7f5"
   },
   "burn|sr-Cyrl|science/observation/hertzsprung-russell.json :: body_paragraphs.0": {
     "why": "burn means combustion / stars burning / burn profile, not an engine firing",

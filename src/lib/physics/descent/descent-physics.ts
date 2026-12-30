@@ -1260,6 +1260,15 @@ function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): 
   const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
+  // A load-limit trial needs only the entry's peak, which ends at the chute: flying each trial
+  // on to the ground under staged canopies made Shenzhou's solve ten full flights (0.9.17).
+  const entryOnly = (u: number): DescentSummary =>
+    integrateDescent(profile, {
+      ...opts,
+      entryBankCos: u,
+      holdLiftUpThroughPulse,
+      stopAtChute: true,
+    });
   const limitG = profile.entryLoadLimitG;
   if (profile.targetDownrangeKm != null) {
     const s = solveRangeControlBank(profile.targetDownrangeKm, run);
@@ -1269,35 +1278,30 @@ function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): 
         guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
       };
     }
-    return loadLimitedEntry(run, limitG, s.entryBankCos);
+    return loadLimitedEntry(run, entryOnly, limitG, s.entryBankCos);
   }
-  return loadLimitedEntry(run, limitG ?? Infinity, -1);
+  return loadLimitedEntry(run, entryOnly, limitG ?? Infinity, -1);
 }
 
 /** The bank that keeps an entry's peak at its load limit: the peak falls as the lift turns up, so
  *  a bisection on cos(bank) between `fromCos` and full lift-up; full lift-up if even that is over. */
 function loadLimitedEntry(
   run: (u: number) => DescentSummary,
+  entryOnly: (u: number) => DescentSummary,
   limitG: number,
   fromCos: number,
 ): DescentSummary {
-  const top = run(1);
-  if (top.entryPeakDecel.g >= limitG) {
-    return { ...top, guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
+  if (entryOnly(1).entryPeakDecel.g >= limitG) {
+    return { ...run(1), guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
   }
   let lo = fromCos;
   let hi = 1;
-  let res = top;
   for (let i = 0; i < RANGE_CONTROL.bisectionIters; i += 1) {
     const mid = (lo + hi) / 2;
-    const r = run(mid);
-    if (r.entryPeakDecel.g > limitG) lo = mid;
-    else {
-      hi = mid;
-      res = r;
-    }
+    if (entryOnly(mid).entryPeakDecel.g > limitG) lo = mid;
+    else hi = mid;
   }
-  return { ...res, guidance: { entryBankCos: hi, targetReachable: false, loadLimited: true } };
+  return { ...run(hi), guidance: { entryBankCos: hi, targetReachable: false, loadLimited: true } };
 }
 
 /** The last hop of a bounce series (m): below this the ball reads as rolling. */

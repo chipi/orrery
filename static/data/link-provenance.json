@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:56:58.725Z",
+  "generated_at": "2026-12-30T21:12:59.846Z",
   "script_version": "build-link-provenance@1.0.0",
-  "commit_sha": "a18843135efd26c35f79f64d91ea54a09b514c6a",
+  "commit_sha": "b0881dec424a962365d82909d3bb9cff23b1285b",
   "entries": [
     {
       "id": "30-doradus__4f141b763a84",
@@ -6949,6 +6949,20 @@
       "last_verified": "2026-11-12"
     },
     {
+      "id": "entry-closed-loop__e5ba3d218b23",
+      "entity_id": "entry-closed-loop",
+      "category": "lab-formula",
+      "route": "/lab",
+      "url": "https://en.wikipedia.org/wiki/Apollo_PGNCS",
+      "label": "Fixed bank or closed loop",
+      "tier": "core",
+      "source_id": "wikipedia",
+      "language": "en",
+      "kind": "encyclopedic",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-30"
+    },
+    {
       "id": "entry-corridor__dfb9ca17b802",
       "entity_id": "entry-corridor",
       "category": "lab-formula",
@@ -6975,6 +6989,20 @@
       "kind": "encyclopedic",
       "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
       "last_verified": "2026-09-11"
+    },
+    {
+      "id": "entry-predictor__f4280b9a221d",
+      "entity_id": "entry-predictor",
+      "category": "lab-formula",
+      "route": "/lab",
+      "url": "https://en.wikipedia.org/wiki/Predictor%E2%80%93corrector_method",
+      "label": "Fly ahead, then pick the bank",
+      "tier": "core",
+      "source_id": "wikipedia",
+      "language": "en",
+      "kind": "encyclopedic",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "entry-range-control__5bf68f16c2c1",
@@ -20543,6 +20571,20 @@
       "last_verified": "2026-09-11"
     },
     {
+      "id": "mission-dv__7af93d965d4d",
+      "entity_id": "mission-dv",
+      "category": "lab-formula",
+      "route": "/lab",
+      "url": "https://en.wikipedia.org/wiki/Delta-v_budget",
+      "label": "Mission Δv",
+      "tier": "core",
+      "source_id": "wikipedia",
+      "language": "en",
+      "kind": "encyclopedic",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-30"
+    },
+    {
       "id": "mission-phases/aerobraking__6e0cbd8e8b72",
       "entity_id": "mission-phases/aerobraking",
       "category": "science",
@@ -21313,18 +21355,18 @@
       "last_verified": "2026-11-14"
     },
     {
-      "id": "mission-phases/skip-entry__ae503718fb16",
+      "id": "mission-phases/skip-entry__e10561530585",
       "entity_id": "mission-phases/skip-entry",
       "category": "science",
       "route": "/science/mission-phases/skip-entry",
-      "url": "https://www.nasa.gov/humans-in-space/orion-spacecraft/",
-      "label": "NASA · Orion, Artemis I re-entry (skip guidance)",
+      "url": "https://ntrs.nasa.gov/citations/20240000024",
+      "label": "NASA NTRS · Orion Artemis I Entry Performance (AAS 24-174)",
       "tier": "core",
       "source_id": "nasa",
       "language": "en",
       "kind": "agency-official",
       "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
-      "last_verified": "2026-11-14"
+      "last_verified": "2026-12-30"
     },
     {
       "id": "mission-phases/skycrane__fd363c60a5d9",
@@ -29277,6 +29319,20 @@
       "kind": "vendor-official",
       "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
       "last_verified": "2026-10-22"
+    },
+    {
+      "id": "rocket-lift__a0fd36400ffa",
+      "entity_id": "rocket-lift",
+      "category": "lab-formula",
+      "route": "/lab",
+      "url": "https://en.wikipedia.org/wiki/Characteristic_energy",
+      "label": "Rocket capacity",
+      "tier": "core",
+      "source_id": "wikipedia",
+      "language": "en",
+      "kind": "encyclopedic",
+      "fair_use_rationale": "External reference; no copyrighted material redistributed; rendered with rel=noopener noreferrer external",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "rocket-sizing__906c2408fcb8",

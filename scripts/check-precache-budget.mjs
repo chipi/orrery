@@ -13,7 +13,7 @@
 // precache (runtime-cache it instead) — see vite.config.ts workbox config.
 //
 // Run after `vite build` (needs build/sw.js). Wired into `npm run build`.
-import { readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const BUILD_DIR = 'build';
@@ -72,6 +72,29 @@ if (rasters > 5 * 1048576) {
     `  ⚠ ${fmt(rasters)} of raster imagery is in the precache — imagery should be runtime-cached, not precached.`,
   );
 }
+
+// Every route map must be precached (2026-12-30, Firefox on iOS showed "500 Internal Error"): a
+// page served by an older service worker runs that build's code, which fetches its own
+// `routes.<version>.json`. A deploy removes it from the server, so unless the old worker holds it,
+// the root layout's load fails before anything renders.
+const I18N_DIR = join(BUILD_DIR, '_app/immutable/i18n');
+const precached = new Set(
+  urls.map((u) => decodeURIComponent(u.replace(/^\//, '').replace(/^orrery\//, ''))),
+);
+const maps = [];
+for (const loc of readdirSync(I18N_DIR)) {
+  for (const f of readdirSync(join(I18N_DIR, loc))) {
+    if (/^routes\..+\.json$/.test(f)) maps.push(`_app/immutable/i18n/${loc}/${f}`);
+  }
+}
+const unprecached = maps.filter((m) => !precached.has(m));
+if (maps.length === 0 || unprecached.length > 0) {
+  console.error(
+    `✗ ${unprecached.length} of ${maps.length} i18n route maps are not in the precache (e.g. ${unprecached[0] ?? 'none built'}). A page an older service worker serves then fails on its first load after a deploy. Add them to globPatterns in vite.config.ts.`,
+  );
+  process.exit(1);
+}
+console.log(`✓ all ${maps.length} i18n route maps precached`);
 
 if (mb > BUDGET_MB) {
   console.error(

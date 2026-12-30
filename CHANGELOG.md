@@ -19,6 +19,7 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ### Fixed
 
+- A returning visitor whose browser still held an older build's offline copy could get "500 Internal Error" on the first load after a deploy (seen on Firefox for iOS, 2026-12-30): the old copy's code asked for its own i18n route map, which the deploy had removed. The route maps are now precached with the rest of the app shell, and the build fails if one is missing.
 - /fly: the performance toast no longer asks a viewer who chose a quality tier (in Settings, or by a `?quality=` link) to drop it, as its code always said it would not. Applying its suggestion counts as a choice, so it asks once.
 - /fly: Vostok 1's liftoff beat clears the frame while Gagarin's caption shows, as every other beat does.
 - /fly: the `?descent=1` link's play bar runs through the descent's part of the bar instead of standing at 0.

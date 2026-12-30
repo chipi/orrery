@@ -48,9 +48,11 @@ These are the items still open. Everything below this section is done or closed.
      ("Separation", "Cruise") overprinting~~ fixed (operator's go): the end title sits under the
      top row on phones; the phase labels step down a line as the milestone labels did
      (`$lib/fly/label-stack`, shared by both);
-   - `fly-arrival.spec.ts` "the Moon" on the branch's dev server: desktop failed, failed, passed, passed;
+   - ~~`fly-arrival.spec.ts` "the Moon" on the branch's dev server: desktop failed, failed, passed, passed;
      phone failed, failed, passed (its 5 s poll for `__flyMissionId`; the hook installs in 3-6 s at
-     load 35-50); the baseline passed 1 of 1, desktop. To watch on CI's production build.
+     load 35-50)~~ settled (operator, 2026-12-30): on the production build it passed 9 of 9
+     (`--repeat-each=3 --retries=0`, all three projects, 13.6-16.7 s each); the misses were the dev
+     server's slow start under load, no spec change.
    Not covered: phone landscape; Philae's touchdown frame on a phone (its descent opens; the
    capture played on past it); pixel diffs are by eye on contact sheets.
 
@@ -64,15 +66,21 @@ These are the items still open. Everything below this section is done or closed.
    caption check is a hit test (`elementFromPoint` over the overlap), because an act's full-frame
    scene covers the page's tabs and toast beneath it; a caption moved onto the tabs fails it.
    To run on CI with the batch.
-   Not covered: phone landscape, the canvas, the other 96 beats. Vostok 1's liftoff beat shows
-   its caption but does not clear the frame (`beatFrame` has no liftoff term; the same on 0.9.16).
+   Not covered: phone landscape, the canvas, the other 96 beats. ~~Vostok 1's liftoff beat shows
+   its caption but does not clear the frame~~ fixed (operator, 2026-12-30): `launchLiftoffBeat`
+   joins `beatFrame`; the spec now also requires the clean frame on every captioned beat (it
+   failed Vostok 1 on the old build and passes all 26 on the new).
    Screenshot baselines (layer 3) wait for a green release.
-   Found on the way, the same on 0.9.16, not fixed: `?descent=1` keeps the play bar at 0 through
+   ~~Found on the way, the same on 0.9.16: `?descent=1` keeps the play bar at 0 through
    the whole descent. The bar is banded only once a launch profile has loaded (`bandedBar`), and
    the descent link never loads it. A beat link to a landing loads the launch first, as a viewer's
    film does, and sets the mission clock to the landing; then its bar matches the pip-click path.
    Making the bar banded for any flight with a descent was tried and reverted: it moves every
-   lander's opening pips.
+   lander's opening pips.~~ Fixed (operator, 2026-12-30): the descent link fetches the launch
+   profile alongside (the opening's own preparation, no launch act), so the bar is banded; Apollo
+   11's opens at 0.804 and runs on (0.9.16: 0 throughout). `fly-descent` "the play bar runs in the
+   descent band" failed on the old build (received 0) and passes; `fly-descent` and `fly-launch`
+   63 passed, 51 skipped, all three projects.
 
 ### Moved into 0.9.17 and closed (operator, 2026-12-29)
 

@@ -420,6 +420,15 @@
       launchT >= separationBeat.metS &&
       launchT <= separationBeat.metS + separationBeat.spanS,
   );
+  // The liftoff beat (Gagarin's "Poyekhali!") clears the frame while its caption shows, as the
+  // separation beat does (LaunchScene's liftoffBeatLive: the same event and span).
+  let launchLiftoffBeat = $derived.by(
+    () =>
+      flyAct === 'ascent' &&
+      !!liftoffBeatEvent?.note &&
+      launchT >= 0 &&
+      launchT <= liftoffBeatEvent.spanS,
+  );
   // A coast beat (Webb unfolding, Glenn's fireflies) clears the frame the same way.
   let coastBeat = $derived.by(() =>
     flyAct === 'coast' ? coastBeatAt(mission.id ?? '', coastMetDays) : null,
@@ -1229,6 +1238,26 @@
       dispatchPhase({ type: 'startDescent' });
       descentT = 0;
     }
+  });
+  // The play bar is banded (ascent … descent) once the launch profile is in; a viewer's film has
+  // it from the opening, the descent link fetches it alongside (same preparation, no launch act),
+  // so the bar runs through the descent's band instead of standing at 0.
+  $effect(() => {
+    if (!wantDescentDeep || !requestedFlightLoaded || !launchAvailable || launchProfile) return;
+    const launcher = resolveLauncher(mission.fleet_refs, mission.vehicle);
+    if (!launcher) return;
+    const id = mission.id;
+    void untrack(() => prepareLaunch(launcher))
+      .then((prep) => {
+        if (!prep || mission.id !== id || launchProfile) return;
+        launchInstant = prep.instant;
+        launchSiteName = prep.siteName;
+        launchPadSpec = prep.padSpec;
+        launchSepDelayS = prep.sepDelayS;
+        launchProfile = prep.profile;
+      })
+      // A failed fetch leaves the bar unbanded, as before; the descent itself does not need it.
+      .catch(() => {});
   });
 
   // ─── Rendering debug bridge (#334) ───────────────────────────────
@@ -3310,7 +3339,8 @@
   // performance toast waits until it ends (it lay under the phone captions), and a note's caption
   // card stays back (Gemini 8's docking is a note and a beat: the same lines twice). 0.9.17.
   const beatFrame = $derived(
-    !!(frameBeat || earthriseFrame || coastBeat || launchSepBeat) && !epilogueActive,
+    !!(frameBeat || earthriseFrame || coastBeat || launchSepBeat || launchLiftoffBeat) &&
+      !epilogueActive,
   );
   const beatOnScreen = $derived(beatFrame || !!flybyBeatEvent?.note);
   let epilogueBlackOpacity = $state(0);

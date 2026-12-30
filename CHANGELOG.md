@@ -18,6 +18,8 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 
 ### Fixed
 
+- /fly: Vostok 1's liftoff beat clears the frame while Gagarin's caption shows, as every other beat does.
+- /fly: the `?descent=1` link's play bar runs through the descent's part of the bar instead of standing at 0.
 - **Phone /fly:** HUD and CAP sit over the descent act at the top right. The pip tooltip shows only on pointers that can hover. The tabs, sheets, toast and start card clear the pip numbers, and the JPL credit hides under an open sheet.
 - **Beat captions** clear the phone tabs. Apollo 11's touchdown buttons stack under the caption instead of covering it. While a beat is on screen, the performance toast and a note's card wait.
 - **Desktop /fly:** a left HUD column taller than the window scrolls inside its box. The JPL credit is the column's foot instead of covering its last card. Flight-phase labels step down a line instead of overprinting, and on phones the film's end title sits under the top row.

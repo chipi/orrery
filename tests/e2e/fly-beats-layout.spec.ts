@@ -107,6 +107,9 @@ test.describe('fly beats: layout of the key beats', () => {
         return;
       }
       const caption = await shownCaption(page);
+      // A beat clears the frame to its picture: the page's (beat-frame) or, at a landing, the
+      // descent's own (beat-clean).
+      await expect(page.locator('.fly.beat-frame, .descent.beat-clean').first()).toBeAttached();
       const cap = (await caption.boundingBox())!;
       const vp = page.viewportSize()!;
       expect(cap.y, 'caption top on screen').toBeGreaterThanOrEqual(0);

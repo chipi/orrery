@@ -57,6 +57,15 @@ test.describe('descent EDL HUD (desktop)', () => {
     await expect(page.locator('.descent .readouts')).toContainText(/DECEL/);
   });
 
+  // The descent link's play bar runs in the descent's band (the last fifth), as a viewer's film
+  // does; it stood at 0 for the whole descent until 0.9.17 (the launch profile never loaded).
+  test('the play bar runs in the descent band', async ({ page }) => {
+    await enterDescent(page, 'apollo11');
+    await expect
+      .poll(async () => Number(await page.locator('input.scrub').inputValue()), { timeout: 20_000 })
+      .toBeGreaterThanOrEqual(0.79);
+  });
+
   // The CAPCOM wall is for the cruise and the coast: over the descent CAP read pressed and opened
   // nothing (operator 2026-12-17: unavailable there).
   test('CAP is disabled and unpressed over the descent', async ({ page }) => {

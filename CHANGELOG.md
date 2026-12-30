@@ -8,7 +8,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md). For locked architectural decisions, see [`docs/adr/`](docs/adr/).
 
-## [Unreleased]
+## [0.9.17] — 2026-12-30
 
 ### Added
 
@@ -27,6 +27,8 @@ For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md
 - **Beat captions** clear the phone tabs. Apollo 11's touchdown buttons stack under the caption instead of covering it. While a beat is on screen, the performance toast and a note's card wait.
 - **Desktop /fly:** a left HUD column taller than the window scrolls inside its box. The JPL credit is the column's foot instead of covering its last card. Flight-phase labels step down a line instead of overprinting, and on phones the film's end title sits under the top row.
 - **Science:** the skip-entry and flight-computers sections are corrected after review, retranslated into 13 locales and stamped.
+- **Phone /fly descents:** the ground shot backs the camera off when the lens would need to be wider than its limit, so a wide lander's arrays (InSight) stay in the narrow frame.
+- **Load-limited entries solve faster:** a load-limit trial stops at the chute, since it needs only the entry's peak (Shenzhou's descents about twice as fast, results unchanged).
 
 ### Changed
 

@@ -312,7 +312,9 @@ export interface LaunchProfile {
    * An elliptical injection by the final stage (plan item 4, 2026-11-19): it climbs to orbit at
    * `perigeeAltM` as usual, then keeps burning prograde, raising the apogee, and cuts off when the
    * apogee reaches `apogeeAltM` (LVM3 C25 into Chandrayaan-3's 170 x 36,500 km, one continuous
-   * burn), or when it reaches the escape energy `c3Km2S2` (a direct escape injection). Absent =
+   * burn), or when it reaches the escape energy `c3Km2S2` (a direct escape injection). With
+   * neither, it cuts off when the perigee reaches `perigeeAltM`: a burn that ends on a
+   * near-circular orbit above the 140 km gate (Vega VV12's first AVUM burn). Absent =
    * the stage cuts off at the first stable orbit (a circular parking orbit).
    */
   injectionOrbit?: {
@@ -1325,7 +1327,8 @@ export function integrateAscent(profile: LaunchProfile, opts: AscentOptions = {}
       stageIndex === profile.stages.length - 1 &&
       inj &&
       ((inj.apogeeAltM != null && apoapsisAltM >= inj.apogeeAltM) ||
-        (inj.c3Km2S2 != null && (2 * energy) / 1e6 >= inj.c3Km2S2))
+        (inj.c3Km2S2 != null && (2 * energy) / 1e6 >= inj.c3Km2S2) ||
+        (inj.apogeeAltM == null && inj.c3Km2S2 == null && perigeeAltM >= inj.perigeeAltM))
     ) {
       pushEvent('seco', `${profile.stages[stageIndex].name} — injection orbit`);
       stageIndex = -1;

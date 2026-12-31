@@ -12,12 +12,16 @@
     "flightPathAngleDeg": 1.392
   },
   "entryMassKg": 2000,
-  "entryCdA": 5.1,
+  "entryCdA": 6.4,
   "liftToDragRatio": 0.19,
   "entryInclinationDeg": 28.89,
   "entrySpeedFrame": "relative",
   "targetDownrangeKm": 3289.9,
   "estimatedFields": [
+    "params.parachuteReefing",
+    "params.mainReefing",
+    "params.parachuteFillS",
+    "params.mainFillS",
     "entryCdA",
     "parachuteCdA",
     "terminalCdA"
@@ -26,8 +30,12 @@
   "params": {
     "chuteDeployAltM": 15240,
     "terminalHandoffAltM": 3231,
-    "parachuteCdA": 6,
-    "terminalCdA": 227
+    "parachuteCdA": 7.3,
+    "terminalCdA": 227,
+    "parachuteReefing": [{"frac": 0.57, "untilS": 8}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.068, "untilS": 8}, {"frac": 0.257, "untilS": 16}],
+    "mainFillS": 2.0
   },
   "source_tier": "flagship",
   "provenance": [
@@ -36,7 +44,7 @@
       "u": "https://nssdc.gsfc.nasa.gov/nmc/"
     },
     {
-      "l": "Gemini VII Mission Report (MSC-G-R-66-1): 4.5 g; drogue 330:29:30 at 50,000 ft, main 330:31:03 at 10,600 ft, landing 330:35:01; entry ~7,433 m/s, -1.40° (IBM reconstruction). Entry at 400,000 ft (Earth-fixed, telemetry): 24,407.805 ft/s at -1.392°, range to target 1,776.4 nmi, bank command -60° (Gemini VII Mission Report MSC-G-R-66-1, Table 5.1.5-VIII, p. 5-36)",
+      "l": "Gemini VII Mission Report (MSC-G-R-66-1): 4.5 g (a simulated reentry fitted to the landing point and post-blackout telemetry, with a 48.8° bank and reverse bank; the same paragraph, 4.3.1.3, gives the crew's reported maximum of 3.9 g, and the report says an actual reentry trajectory could not be obtained); drogue 330:29:30 at 50,000 ft, main 330:31:03 at 10,600 ft, landing 330:35:01; entry ~7,433 m/s, -1.40° (IBM reconstruction). Entry at 400,000 ft (Earth-fixed, telemetry): 24,407.805 ft/s at -1.392°, range to target 1,776.4 nmi, bank command -60° (Gemini VII Mission Report MSC-G-R-66-1, Table 5.1.5-VIII, p. 5-36)",
       "u": "https://www.ibiblio.org/apollo/Documents/Gemini7MissionReport.pdf"
     },
     {
@@ -46,6 +54,12 @@
     {
       "l": "Entry inclination 28.89° (Earth's rotation, 0.9.16): NASA SP-4002, Appendix 1 Table A: inclination at retrofire 28.89°",
       "u": "https://ntrs.nasa.gov/api/citations/19690027123/downloads/19690027123.pdf"
-    }
+    },
+    {
+      "l": "Drag area 6.4 m² (0.9.17), an estimate on a sourced coefficient: NASA TM X-58100 (Whitnah & Howes, Summary Analysis of the Gemini Entry Aerodynamics, 1972), Table VII, Gemini VIII flight data: axial-force coefficient 1.48-1.67 through the hypersonic range, at a total angle of attack of about 164-171°; the module's maximum diameter is 90.00 in (p. 5). 1.56 on the 90 in disk (4.10 m²; the report does not state its reference area, so the maximum diameter is assumed) gives 6.4 m². The axial-force coefficient is taken as the drag coefficient: 9-16° off the axis the two differ by a few percent. It was 5.1 m² (Cd 1.25 assumed).",
+      "u": "https://ntrs.nasa.gov/citations/19730014059"
+    },
+    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."},
+    {"l": "Drogue phase drag area 7.3 m² (0.9.17): the body's 6.4 m² plus the drogue's 0.9 m² over the body it carried before this batch (6.0 on 5.1); the drogue phase's area is the total, and left at 6.0 under the new 6.4 m² body the capsule sped up on its drogue."}
   ]
 }

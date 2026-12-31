@@ -352,7 +352,9 @@ const TIMELINES: Record<string, Row[]> = {
     { event: 'Zefiro 23 sep', type: 'staging', nth: 1, real: 217, tol: 10 },
     { event: 'fairing (scheduled input)', type: 'fairing_jettison', real: 236, tol: 10 },
     { event: 'Zefiro 9 sep', type: 'staging', nth: 2, real: 390, tol: 10 },
-    // The AVUM first cutoff (997 s) is a known gap since 0.9.16: see the it.todo below.
+    // AVUM first cutoff +16:37: the burn ends on VV12's near-circular orbit (perigee 342 km,
+    // derived from the kit's cutoff state), not at the 140 km gate (0.9.17).
+    { event: 'AVUM first cutoff', type: 'seco', real: 997, tol: 10 },
   ],
   'vega-c': [
     // Arianespace VV25 (Sentinel-1C) launch kit: P120C separation +2:22, Zefiro 40 separation
@@ -404,15 +406,13 @@ describe('launcher staging timelines vs the real nominal flight', () => {
 
   // Known gaps (owner, 2026-12-27): the PEG fix of 0.9.16 (the circularising altitude fixed at
   // takeover, not chased) removed a runaway climb that had burned off these stacks' excess energy
-  // and so hidden it. A thrust refit would need the AVUM at 0.21 of its real 2.45 kN.
-  it.todo(
-    "vega: VV12 AVUM first cutoff 997 s (launch kit); the model cuts off at 709 s on 140 x 776 km. The excess is already there at Zefiro 9 separation (7,789 m/s at 156 km); the model flies the solid stages at vacuum thrust and Isp from the pad (no sea-level ratings), which costs altitude more than speed (a 10 % sea-level loss: -24 m/s, -34 km). VV12's own state at Zefiro 9 separation or cutoff would settle it (the kit gives times only)",
-  );
+  // and so hidden it. (Vega's own gap closed in 0.9.17: VV12's AVUM burned on to a near-circular
+  // orbit, not to the 140 km gate.)
   it.todo(
     "vega-c: AVUM+ first cutoff 1,090 s is the user manual's typical SSO flight (Zefiro 9 ignition 249 s, separation 417 s at 190 km and 7,564 m/s), not VV25, whose timeline the model flies (Zefiro 9 ignition 276 s, separation 428 s) and whose cutoff is not printed; the model cuts off at 876 s on 140 x 1,001 km, reaching Zefiro 9 separation at 178 km and 7,781 m/s. VV25's own state data would settle it",
   );
   it.todo(
-    'proton-m-briz-m: Briz-M first-burn cutoff 960-1,019 s (ExoMars, spaceflight101); the model cuts off at 942 s, its stage 3 ending ~100-150 m/s too energetic (cause not found), no longer masked by the runaway climb',
+    'proton-m-briz-m: Briz-M first-burn cutoff 960-1,019 s (ExoMars, spaceflight101); the model cuts off at 935 s, its stage 3 ending too energetic (cause not found), no longer masked by the runaway climb. ILS PMPG Rev 7 Fig. 2.3.1-1 (a typical GTO flight, Earth-relative, 0.9.17): stage separations 123 s / 42 km / 1,724 m/s, 335 s / 120 km / 4,463 m/s, 588 s / 151 km / 7,182 m/s, about 7,470 m/s inertial; the model reaches 7,742 m/s inertial at 572 s (on the derived 63.6 deg azimuth; 7,772 on the old 90 deg), about 270 m/s over, of which the heavier typical payload of the guide explains roughly half',
   );
 
   // Atlas-Centaur AC-20 (NASA TM X-2278): it launched Mariner VI (412 kg) on 24 February 1969

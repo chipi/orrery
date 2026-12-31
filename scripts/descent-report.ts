@@ -1,8 +1,9 @@
 /**
  * descent-report.ts — what the descent model produces for a set of profiles, as a table:
- * duration from entry interface, peak g (and its altitude), each beat's time and altitude, and
- * the touchdown speed. The input to fitting a profile against a sourced timeline (the handover
- * method: research JSON → fit `estimatedFields` → re-derive arrival → test bands).
+ * duration from entry interface, the entry peak g and the whole-descent peak g (each with its
+ * altitude), each beat's time and altitude, and the touchdown speed. The input to fitting a
+ * profile against a sourced timeline (the handover method: research JSON → fit `estimatedFields`
+ * → re-derive arrival → test bands).
  *
  *   npx tsx scripts/descent-report.ts                 # every profile
  *   npx tsx scripts/descent-report.ts --body earth    # one body
@@ -39,6 +40,9 @@ for (const id of ids.sort()) {
     id,
     body: raw.body,
     durationS: Math.round(s.totalDurationS),
+    entryPeakG: +s.entryPeakDecel.g.toFixed(2),
+    entryPeakGAltKm: +s.entryPeakDecel.altKm.toFixed(1),
+    // Whole descent: for a parachute capsule, the canopy's one-step opening (ADR-088 amendment).
     peakG: +s.peakDecel.g.toFixed(2),
     peakGAltKm: +s.peakDecel.altKm.toFixed(1),
     touchdownMs: +s.touchdownVelocityMs.toFixed(1),
@@ -57,7 +61,7 @@ if (json) {
   for (const r of rows) {
     const ev = r.events.map((e) => `${e.type}@${e.t}s/${e.altKm}km`).join(' ');
     console.log(
-      `${r.id.padEnd(16)} ${String(r.durationS).padStart(6)} s  peak ${String(r.peakG).padStart(5)} g @${r.peakGAltKm} km  TD ${r.touchdownMs} m/s ${r.success ? '' : 'CRASH'}\n    ${ev}`,
+      `${r.id.padEnd(16)} ${String(r.durationS).padStart(6)} s  entry peak ${String(r.entryPeakG).padStart(5)} g @${r.entryPeakGAltKm} km  descent peak ${String(r.peakG).padStart(5)} g @${r.peakGAltKm} km  TD ${r.touchdownMs} m/s ${r.success ? '' : 'CRASH'}\n    ${ev}`,
     );
   }
 }

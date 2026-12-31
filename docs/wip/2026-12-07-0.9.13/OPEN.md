@@ -11,7 +11,7 @@ not repeated here. New missions are out of scope (`candidate-missions.md`).
 - /explore comparison lines: the five with published sources ship (sources in `ScaleStrip.svelte`);
   the Cosmic Web line (our own lookback integration) is dropped, as are the three design ideas.
 - Lab entry heights for Venus and Jupiter: kept as labelled model settings.
-- Lab figure pieces never built (speed arrows, Mars 2020's flown transfer, drag handles, the
+- ~~Lab figure pieces never built~~ **Dropped by the operator 2026-12-10:** (speed arrows, Mars 2020's flown transfer, drag handles, the
   launch-window play control and the rest of the 2026-12-07 list): dropped.
 - The launch-window and cislunar caveats: a sentence each in the card text.
 - Lab constants: all labelled model settings on their figures or sourced; the descent footer now
@@ -79,12 +79,12 @@ Test and CI health:
 - Arabic scale-ladder test flaky on CI (`explore-hud.spec.ts:426`, ar, Milky Way, 393 px): right
   edge 412.5625 against 386, the same value on two CI runs; passes locally. Reproduce in the
   docker-e2e image on the dev engine.
-- Curiosity phase-marker flake (`fly-curiosity-phase-markers.spec.ts:130`, once on main's
+- ~~Curiosity phase-marker flake~~ **Resolved in 0.9.14** (no failure in 15 runs): (`fly-curiosity-phase-markers.spec.ts:130`, once on main's
   docker-e2e for `33ec4685927`, passed on retry); first-attempt error not read.
 - /explore specs about 1.5x slower per test on CI since 0.9.12 (landscape shard 2: 319 s to 450 s
   for the same 40 tests). Time the same specs on local `v0.9.11` and `v0.9.12` builds.
 - docker-e2e is at 20 jobs, the concurrent limit: another shard means rebalancing.
-- Regenerate-snapshots workflow broken: checkout fails, `LAUNCHES_BOT_TOKEN` refused (repo
+- ~~Regenerate-snapshots workflow broken:~~ **Done 2026-12-20** (token renewed): checkout fails, `LAUNCHES_BOT_TOKEN` refused (repo
   settings: operator).
 - Mobile on-device budget 86 MB, measured 83.7: 2.3 MB of headroom.
 
@@ -102,7 +102,7 @@ Carried from the 0.9.12 plan:
 Deferred to the next release (operator):
 
 - #672: 3D Lambert porkchops.
-- A mini flight map on /fly linking /fly and the Lab (`../2026-12-08-fly-flight-map-next.md`),
+- ~~A mini flight map on /fly linking /fly and the Lab~~ **Done** (0.9.14, UXD-059; LOI and MCC-2 fixed in `d37b6ef54fc`): (`../2026-12-08-fly-flight-map-next.md`),
   including two Apollo 11 event times in `apollo11.json` that disagree with NASA (LOI, MCC-2).
 
 ## Release (when 0.9.13 is cut)

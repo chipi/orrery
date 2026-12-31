@@ -1,6 +1,9 @@
 {
   "crew": [
-    { "name": "Pavel Popovitch", "surname": "Popovitch" }
+    {
+      "name": "Pavel Popovitch",
+      "surname": "Popovitch"
+    }
   ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
@@ -15,8 +18,16 @@
       "label": "LANCEMENT",
       "note": "Vostok-K depuis le site 1 de Baïkonour 1962-08-12 08:02 UTC."
     },
+    "retrofire": {
+      "label": "RÉTROFUSÉE",
+      "note": "La rétrofusée s'allume pour le retour, vers 1962-08-15 06:16 UTC (heure approximative)."
+    },
+    "ejection": {
+      "label": "ÉJECTION",
+      "note": "Popovitch s'éjecte de la sphère de descente et redescend sous son propre parachute, à 06:46 UTC."
+    },
     "eject-land": {
-      "label": "ÉJECTION + ATTERRISSAGE",
+      "label": "ATTERRISSAGE",
       "note": "Atterrissage près de Karaganda 1962-08-15 06:59 UTC."
     }
   }

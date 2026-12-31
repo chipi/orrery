@@ -15,9 +15,9 @@
   },
   "entryMassKg": 300,
   "entryCdA": 2.5,
-  "liftToDragRatio": 0.35,
+  "liftToDragRatio": 0.25,
   "entryInclinationDeg": 45,
-  "entrySpeedFrame": "inertial",
+  "entrySpeedFrame": "relative",
   "targetDownrangeKm": 6520,
   "entryGuidance": "predictor-corrector",
   "entryComputerNames": "change",
@@ -25,7 +25,7 @@
   "params": {
     "chuteDeployAltM": 10000,
     "terminalHandoffAltM": 8000,
-    "parachuteCdA": 1.2,
+    "parachuteCdA": 3.7,
     "terminalCdA": 28.5
   },
   "estimatedFields": [
@@ -53,7 +53,8 @@
     {
       "l": "No Chang'e 6 engineering values are published: the entry speed, angle, range, mass, L/D and drag area are Chang'e 5's (same capsule and guidance, see change5-return) and the landing point is the banner's seat; the touchdown limit is Chang'e 5's 13 m/s design landing speed; the clock times above are the checks. Entry inclination 45° (Earth's rotation, 0.9.16): Chen et al. 2021 (Chang'e 5's return-orbit design, about 45°), applied to Chang'e 6's same capsule by analogy",
       "u": "https://jdse.bit.edu.cn/fileSKTCXB/journal/article/sktcxb/2021/3/PDF/sktcxb-8-3-chenchunliang.pdf"
-    }
+    },
+    {"l": "Drogue phase drag area 3.7 m² (0.9.17): the body's 2.5 m² plus the drogue's estimated 1.2 m²; the phase's area is the capsule's total, and 1.2 alone made it speed up under its drogue."}
   ],
   "entryBankSchedule": [
     {
@@ -61,8 +62,8 @@
       "cos": 1
     },
     {
-      "tS": 44,
-      "cos": 0.63681
+      "tS": 48.1,
+      "cos": 0.55533
     }
   ]
 }

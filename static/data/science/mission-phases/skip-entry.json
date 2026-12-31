@@ -7,8 +7,13 @@
   "see_in_app": [
     {
       "route": "/fly",
+      "query": "?mission=artemis1&descent=1&leg=return",
+      "context_key": "Fly Artemis I's Orion home on its skip entry: two dips and a coast between them"
+    },
+    {
+      "route": "/fly",
       "query": "?mission=apollo8&descent=1",
-      "context_key": "Fly Apollo 8's 11 km/s lunar-return entry and watch the skip profile"
+      "context_key": "Fly Apollo 8's 11 km/s lunar-return entry: two g pulses from one dip, no skip"
     }
   ],
   "links": [
@@ -18,11 +23,11 @@
       "t": "intro"
     },
     {
-      "l": "NASA · Orion, Artemis I re-entry (skip guidance)",
-      "u": "https://www.nasa.gov/humans-in-space/orion-spacecraft/",
+      "l": "NASA NTRS · Orion Artemis I Entry Performance (AAS 24-174)",
+      "u": "https://ntrs.nasa.gov/citations/20240000024",
       "t": "core"
     }
   ],
-  "reviewed_at": "2026-10-17",
-  "review_hash": "777c418cea4f"
+  "reviewed_at": "2026-12-29",
+  "review_hash": "882804c596b4"
 }

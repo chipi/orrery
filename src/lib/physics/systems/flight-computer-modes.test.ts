@@ -49,11 +49,22 @@ describe('each trajectory sample says which flight computer flew it', () => {
     expect(cd.t).toBeLessThan(s.peakDecel.t);
   });
 
-  it('Apollo 7 at orbital speed: the fixed-bank range control, not the CMC closed loop', () => {
+  // Every Apollo CM flew the CMC's entry program, Earth-orbit entries too (0.9.17): below VFINAL1
+  // (27,000 ft/s) HUNTEST hands to KEP2, which idles until Q7F's drag, then the final phase.
+  it('Apollo 7 at orbital speed: the CMC closed loop, initial roll then the final phase', () => {
     const s = descent('apollo7');
+    expect(s.states.some((x) => x.guidanceMode === 'final')).toBe(true);
+    expect(s.states.some((x) => x.guidanceMode === 'upcontrol')).toBe(false);
+    expect(s.states.some((x) => x.guidanceMode === 'range')).toBe(false);
+  });
+
+  it('Soyuz at orbital speed: the fixed-bank range control, not the CMC closed loop', () => {
+    const s = descent('soyuz-tm-31');
     expect(s.states.some((x) => x.guidanceMode === 'range')).toBe(true);
     expect(s.states.some((x) => x.guidanceMode === 'final')).toBe(false);
-  });
+    // The range solve flies about ten full Soyuz descents: 2.0 s with coverage locally; CI ran this
+    // file 7.9 s and timed this case out at 5 s in three of four runs (PR 686, 0.9.17).
+  }, 15_000);
 
   it("Apollo 11's landing: the throttle flies the powered descent", () => {
     const s = descent('apollo11');

@@ -1,6 +1,9 @@
 {
   "crew": [
-    { "name": "Pavlo Popovytsj", "surname": "Popovytsj" }
+    {
+      "name": "Pavlo Popovytsj",
+      "surname": "Popovytsj"
+    }
   ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
@@ -15,8 +18,16 @@
       "label": "LANCERING",
       "note": "Vostok-K van Bajkonoer, platform 1 1962-08-12 08:02 UTC."
     },
+    "retrofire": {
+      "label": "RETRORAKET",
+      "note": "De retroraket ontbrandt voor de terugkeer, rond 1962-08-15 06:16 UTC (een benaderend tijdstip)."
+    },
+    "ejection": {
+      "label": "UITWERPING",
+      "note": "Popovich wordt uit de afdalingsbol geworpen en daalt af met zijn eigen parachute, 06:46 UTC."
+    },
     "eject-land": {
-      "label": "UITWERPING + LANDING",
+      "label": "LANDING",
       "note": "Geland in de buurt van Karaganda 1962-08-15 06:59 UTC."
     }
   }

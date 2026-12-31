@@ -149,6 +149,11 @@ async function targets() {
     if (existsSync(sitemap)) list.push(sitemap);
   }
 
+  // The image credits (~6 MB, 0.9.17): every image they credit streams from STREAM_ORIGIN, so
+  // on-device the manifest streams with them (STREAMED_DATA in asset-url.ts, via dataOrigin).
+  const imageProvenance = path.join(BUILD, 'data', 'image-provenance.json');
+  if (existsSync(imageProvenance)) list.push(imageProvenance);
+
   // /c/* card share stubs (#547) are crawler/unfurl surfaces — 499
   // prerendered pages (~7.5 MB) the Capacitor shell never serves: shares
   // built on-device point at the PUBLIC origin (share.ts STREAM_ORIGIN),

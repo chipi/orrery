@@ -1,0 +1,16 @@
+[
+  {
+    "term": "burn",
+    "loc": "ru",
+    "rel": "science/mission-phases/flight-computers.json",
+    "at": "body_paragraphs.0",
+    "why": "\"the second stage's burn\" rendered as «работы второй ступени» (the stage's firing); natural, no separate burn noun needed"
+  },
+  {
+    "term": "burn",
+    "loc": "sr-Cyrl",
+    "rel": "science/mission-phases/flight-computers.json",
+    "at": "body_paragraphs.0",
+    "why": "\"the second stage's burn\" rendered as «рада другог степена» (the stage's firing); natural, no separate burn noun needed"
+  }
+]

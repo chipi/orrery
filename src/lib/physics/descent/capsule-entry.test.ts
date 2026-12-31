@@ -82,7 +82,9 @@ describe('solveEntryBankForRange (the kernel guided entry)', () => {
       expect(s.bankCos).toBeGreaterThanOrEqual(-1);
       expect(s.bankCos).toBeLessThanOrEqual(1);
     }
-  });
+    // Four range solves of about ten kernel flights each: 1.5 s with coverage locally; CI ran this
+    // file 11.2 s and timed this case out at 5 s in three of four runs (PR 686, 0.9.17).
+  }, 15_000);
 
   it('clamps an out-of-footprint target and says so', () => {
     const s = solveEntryBankForRange(LEO, 9000 * 1000);

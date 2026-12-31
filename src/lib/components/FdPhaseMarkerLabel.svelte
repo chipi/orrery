@@ -27,8 +27,19 @@
     revealed: boolean;
     /** Unused — retained so call-sites don't churn. */
     slot?: number;
+    /** The label's offset below the tick (px): 10, or a line lower where it would land on an
+     *  earlier label ($lib/fly/label-stack). */
+    labelDy?: number;
   }
-  let { tickScreenX, tickScreenY, onScreen, showTick, label, revealed }: Props = $props();
+  let {
+    tickScreenX,
+    tickScreenY,
+    onScreen,
+    showTick,
+    label,
+    revealed,
+    labelDy = 10,
+  }: Props = $props();
 </script>
 
 {#if onScreen && revealed && showTick}
@@ -39,8 +50,10 @@
     style="left: {tickScreenX}px; top: {tickScreenY}px;"
     aria-hidden="true"
   ></span>
-  <span class="label" style="left: {tickScreenX}px; top: {tickScreenY + 10}px;" aria-hidden="true"
-    >{label}</span
+  <span
+    class="label"
+    style="left: {tickScreenX}px; top: {tickScreenY + labelDy}px;"
+    aria-hidden="true">{label}</span
   >
 {/if}
 

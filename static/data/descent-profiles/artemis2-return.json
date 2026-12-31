@@ -25,9 +25,15 @@
     "chuteDeployAltM": 7132,
     "terminalHandoffAltM": 1646,
     "parachuteCdA": 39,
-    "terminalCdA": 2288
+    "terminalCdA": 2288,
+    "parachuteReefing": [{"frac": 0.48, "untilS": 8}, {"frac": 0.7, "untilS": 16}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.035, "untilS": 8}, {"frac": 0.11, "untilS": 16}],
+    "mainFillS": 2.0
   },
   "estimatedFields": [
+    "params.parachuteFillS",
+    "params.mainFillS",
     "entryState.flightPathAngleDeg",
     "entryMassKg",
     "entryCdA",
@@ -59,7 +65,8 @@
     {
       "l": "Guidance (0.9.16, ADR-113): Orion's PredGuid, the Apollo CMC with a numeric predictor in up control and the coast and its initial roll limited to 15° (Rea, McNamara & Kane, AAS 24-174, Artemis I); on this direct entry neither predictor phase occurs, so it flies the CMC's initial roll, energy management and final phase, baked as a bank schedule",
       "u": "https://ntrs.nasa.gov/api/citations/20240000024/downloads/AAS_24_174_Orion_Artemis_I_Entry_Performance.pdf"
-    }
+    },
+    {"l": "Parachute opening (0.9.17): Orion's CPAS reefs its two drogues and three mains in three stages each, the cutters firing 'at 8 seconds post-deploy and the other two at 16 seconds' (Daum, Artemis II CPAS, NTRS 20260003320). The reefing ratios are the development drop tests' (Romero 2015, NTRS 20150003469): mains 3.5 % / 11 % / 100 %, drogues 48 % / 70 % / 100 % (that test's drogue cutters fired at 14 and 28 s), CPAS's reefing ratio being a drag-area ratio, ε = (CDS)R/(CDS)o (CPAS reefing analysis, NTRS 20170004357), of the area each canopy adds. Fill times are estimates: 1 s for the drogues, 2 s per main stage."}
   ],
   "entryBankSchedule": [
     {

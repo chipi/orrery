@@ -67,8 +67,8 @@
       "orbit_insertion_dv_km_s": null,
       "source": "JPL MER-A EDL Reconstruction (2004); direct atmospheric entry",
       "edl_system": "airbag",
-      "edl_duration_s": 329,
-      "touchdown_velocity_ms": 13.95
+      "edl_duration_s": 341,
+      "touchdown_velocity_ms": 14.01
     },
     "totals": {
       "total_dv_km_s": 5.5,

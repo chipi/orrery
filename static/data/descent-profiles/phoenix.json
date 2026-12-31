@@ -7,24 +7,29 @@
     "lon": -125.756
   },
   "entryState": {
-    "altitudeM": 125000,
+    "altitudeM": 144800,
     "velocityMs": 5516,
-    "flightPathAngleDeg": 13.16
+    "flightPathAngleDeg": 13.04
   },
   "entryMassKg": 572.7,
   "entryCdA": 8.81,
+  "entrySpeedFrame": "relative",
+  "entryInclinationDeg": 69.9,
+  "atmosphere": {"source":"Phoenix, 25 May 2008. PDS4 PHX ase_bundle, PHXPROFILES.TAB: RADIAL_DISTANCE less the landed radius 3,377.4 km (the file's last row); to mortar fire at 12.4 km.","rows":[[0,0.021642,814.13],[1000,0.01961,737.67],[2000,0.017768,668.39],[3000,0.016099,605.62],[4000,0.014587,548.74],[5000,0.013217,497.2],[6000,0.011976,450.51],[7000,0.010851,408.2],[8000,0.0098321,369.86],[9000,0.0089087,335.12],[10000,0.0080721,303.65],[11000,0.0073139,275.13],[12000,0.006627,249.29],[12400,0.0063707,239.65],[13000,0.0061904,226.48],[14000,0.0056516,204.53],[15000,0.0051408,184.54],[16000,0.0046985,166.34],[17000,0.0043023,149.69],[18000,0.0039215,134.52],[19000,0.0035613,120.72],[20000,0.0032587,108.16],[21000,0.0029119,96.753],[22000,0.0026294,86.524],[23000,0.0023778,77.319],[24000,0.0021314,69.018],[25000,0.0019177,61.571],[26000,0.0017206,54.88],[27000,0.0015355,48.908],[28000,0.0013862,43.553],[29000,0.0012437,38.731],[30000,0.0011247,34.389],[31000,0.0010056,30.481],[32000,0.00089655,27],[33000,0.00080088,23.891],[34000,0.00071158,21.127],[35000,0.00063111,18.669],[36000,0.00056172,16.49],[37000,0.00049629,14.558],[38000,0.00043826,12.851],[39000,0.00039017,11.344],[40000,0.0003463,10.026],[45000,0.00018133,5.376],[50000,0.00010044,2.902],[55000,0.000055172,1.5354],[60000,0.000029047,0.77902],[65000,0.000014436,0.4045],[70000,0.0000069624,0.22434],[75000,0.0000041761,0.12712],[80000,0.0000022883,0.070647],[85000,0.000001318,0.03933],[90000,7.3145e-7,0.021717],[95000,4.3291e-7,0.011679],[100000,2.3787e-7,0.0058596],[105000,1.1312e-7,0.0028838],[110000,5.5171e-8,0.0014696],[115000,2.7788e-8,0.00077323],[120000,1.4542e-8,0.00041888],[125000,7.5962e-9,0.00023266],[130000,4.3153e-9,0.00013216]]},
   "dynamicGamma": true,
   "retroPropellantKg": 45,
   "archetype": "MARS_PARACHUTE_RETRO",
   "params": {
-    "chuteDeployAltM": 13430,
+    "chuteDeployAltM": 12400,
     "terminalHandoffAltM": 960,
-    "parachuteCdA": 120,
+    "parachuteCdA": 80,
     "heatshieldKg": 60,
     "backshellKg": 100,
     "ispS": 225,
     "terminalVelocityMs": 2.4,
-    "descentRateGain": 0.1
+    "descentRateGain": 0.1,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "source_tier": "flagship",
   "provenance": [
@@ -39,7 +44,11 @@
     {
       "l": "Phoenix EDL as researched for pass 2 (docs/research/sources/2026-11-23-mars-landings-record.md): 11.8 m disk-gap-band at about 12.6 km (13.4 km above the site in the reconstruction above); heat shield 15–25 s later (20 s drawn) with the legs out; separation from the backshell at about 980 m (960 m in the reconstruction); 12 pulsed thrusters to 2.4 m/s. The leg-deploy delay, the radar lock (2.4 km, InSight's figure) and the time the arrays opened are drawn, not sourced",
       "u": "https://spaceflightnow.com/mars/phoenix/080521edl.html"
-    }
+    },
+    {"l": "Mars entry fit (0.9.17): Phoenix flies its own measured atmosphere (mars-entry-atmospheres.ts, from Phoenix's own reconstruction (PDS4 PHX ase_bundle, PHXPROFILES.TAB)), and the file's own geometry: entry interface at 144.8 km above the site (radius 3,522.2 km less the landed 3,377.4 km; it was 125 km), the air-relative entry angle 13.04° its track shows over the first 10 s (the source's 13.16° steepened it), Mars's rotation on a 69.9° inclination derived from its track (heading 77.7° at 69.4 N), and mortar fire at 12.4 km above the site where the file puts it (13.43 km was an areodetic height). Reads at mortar fire 217.8 s, 409 m/s, 533 Pa against Desai et al.'s 227.84 s, 390.9 m/s and 488.9 Pa (AIAA 2008-7346); it read 165 s and 772 Pa."},
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."},
+    {"l": "Parachute drag area 80 m² (0.9.17), fitted to the sourced chute phase once the entry was fitted: 175.9 s from mortar fire to backshell separation against 177 s (227.84 s to 404.85 s), touchdown 443 s against 446 s; it was 120, fitted on the exponential atmosphere. The 11.8 m canopy's 109 m² reference area (Way) times a subsonic drag coefficient near 0.6 gives about 65 for the canopy alone."}
   ],
   "beats": [
     {
@@ -66,6 +75,10 @@
     ]
   },
   "estimatedFields": [
+    "params.parachuteOvershoot",
+    "params.parachuteFillS",
+    "entryInclinationDeg",
+    "entryState.flightPathAngleDeg",
     "beats.heatshield_sep",
     "beats.leg_deploy",
     "beats.radar_lock",

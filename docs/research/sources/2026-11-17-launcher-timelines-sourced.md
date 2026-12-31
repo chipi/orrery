@@ -1354,3 +1354,16 @@ Orrery (missions: Mariner 2, 4, 9, 10); Mariner 69-3 / 69-2 are only catalogue r
 `orrery_mission_ref: null`. The test keeps flying AC-20 with the flight's payload and C3.
 
 Searches: 1 WebSearch, 3 WebFetch, 4 direct downloads.
+
+## Vega AVUM first cutoff (0.9.17)
+
+| Vehicle | Event | Real | Model | How |
+| --- | --- | --- | --- | --- |
+| Vega (VV12) | AVUM first cutoff | 997 s, 353 km | 995 s, 348 km (915 s before) | new `injectionOrbit` form with `perigeeAltM` only: the final stage cuts off when the perigee reaches it. VV12's kit (page 8) gives 353 km and 7,752 m/s Earth-fixed at the cutoff on a 96.7° orbit, which is circular speed there (about 7,696 m/s inertial against 7,706 m/s circular at 6,713 km from Earth's centre), so the burn ended on a near-circular orbit, 342 km on the model's sphere. The AVUM's fitted dry mass went from 600 to 650 kg: the 600 kg had been fitted to 997 s under the 140 km perigee gate, which VV12 did not fly. |
+
+Proton-M / Briz-M stage states: ILS PMPG Rev 7 Figure 2.3.1-1 prints a typical GTO flight's
+separations (123 s / 42 km / 1,724 m/s, 335 s / 120 km / 4,463 m/s, 588 s / 151 km / 7,182 m/s). Max-q
+at 465 m/s and 11 km reads as Earth-relative speed; Figure 2.3.1-3, captioned inertial velocity, starts
+at zero and reaches about 7,700 m/s, so the two figures disagree on the frame. Read as Earth-relative,
+stage 3 separates near 7,470 m/s inertial against the model's 7,772 m/s; the guide's heavier typical
+payload accounts for about half of the difference. Kept as the known gap.

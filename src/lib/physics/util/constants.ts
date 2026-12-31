@@ -43,6 +43,8 @@ export const R_EARTH_EQ_KM = 6378.1366;
 export const J2_EARTH = 1.08263e-3;
 /** Earth's sidereal day (s): one turn against the stars. */
 export const EARTH_SIDEREAL_DAY_S = 86_164.0905;
+/** Mars's sidereal rotation period (s): 24.6229 h (IAU WGCCRE 2015, 350.89198226 deg/day). */
+export const MARS_SIDEREAL_DAY_S = 88_642.66;
 /** Standard gravity g₀ (m/s²) — the reference for Isp and Earth-relative weights. */
 export const G0 = 9.80665;
 

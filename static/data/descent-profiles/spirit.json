@@ -7,12 +7,15 @@
     "lon": 175.47685
   },
   "entryState": {
-    "altitudeM": 125000,
+    "altitudeM": 129940,
     "velocityMs": 5630,
     "flightPathAngleDeg": 11.5
   },
   "entryMassKg": 840,
   "entryCdA": 9.35,
+  "entrySpeedFrame": "inertial",
+  "entryInclinationDeg": 21.0,
+  "atmosphere": {"source":"MER-A Spirit, 4 Jan 2004. PDS3 MER2PROFILES.TAB (Withers & Smith 2006): RADIAL_DISTANCE less a landed radius set so the last row, the chute deploy, sits at the profile's sourced 7.54 km (MER EDL reconstruction); the file gives no landed radius.","rows":[[0,0.017526,712.27],[1000,0.015997,650.13],[2000,0.014601,593.41],[3000,0.013327,541.63],[4000,0.012165,494.38],[5000,0.011103,451.25],[6000,0.010135,411.88],[7000,0.0092504,375.94],[7540,0.0088055,357.86],[8000,0.0083933,342],[9000,0.0076389,312.53],[10000,0.0070237,285.77],[11000,0.0065002,261.11],[12000,0.0059421,237.82],[13000,0.0054368,217.07],[14000,0.0049555,197.69],[15000,0.0045159,180.45],[16000,0.0041434,164.37],[17000,0.0037786,149.95],[18000,0.0034515,136.44],[19000,0.0031284,124.39],[20000,0.0028467,113.54],[21000,0.0025998,103.56],[22000,0.0023686,94.547],[23000,0.0021601,86.145],[24000,0.0019707,78.681],[25000,0.0017984,71.827],[26000,0.0016612,65.498],[27000,0.0015032,59.645],[28000,0.0013831,54.526],[29000,0.0012679,49.598],[30000,0.0011554,45.163],[31000,0.0010578,41.044],[32000,0.00097696,37.326],[33000,0.00090056,33.982],[34000,0.00082672,30.744],[35000,0.00076205,27.996],[36000,0.0006949,25.22],[37000,0.00063896,22.907],[38000,0.00058043,20.7],[39000,0.0005313,18.597],[40000,0.00047467,16.916],[45000,0.00029848,10.044],[50000,0.00018038,5.7714],[55000,0.00010492,3.2475],[60000,0.00006058,1.8123],[65000,0.000033779,0.98069],[70000,0.000018631,0.53358],[75000,0.000010183,0.28249],[80000,0.0000051821,0.14707],[85000,0.0000029179,0.077435],[90000,0.000001469,0.040727],[95000,8.1915e-7,0.021546],[100000,4.4296e-7,0.010749],[105000,2.3647e-7,0.0051123],[110000,1.1629e-7,0.00223],[115000,3.9409e-8,0.00093687]]},
   "dynamicGamma": true,
   "retroPropellantKg": 30,
   "archetype": "MARS_AIRBAG",
@@ -23,7 +26,9 @@
     "heatshieldKg": 90,
     "ispS": 200,
     "airbagReleaseMs": 11.5,
-    "finalPhaseAltM": 8.5
+    "finalPhaseAltM": 8.5,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "beats": [
     {
@@ -65,6 +70,9 @@
     ]
   },
   "estimatedFields": [
+    "params.parachuteOvershoot",
+    "params.parachuteFillS",
+    "entryInclinationDeg",
     "retroPropellantKg",
     "afterTouchdown.bounces.firstHeightM"
   ],
@@ -85,6 +93,9 @@
     {
       "l": "MER-A Spirit EDL — JPL Mars Exploration Rover mission overview",
       "u": "https://mars.nasa.gov/mer/mission/timeline/surfaceops/entry-descent-landing/"
-    }
+    },
+    {"l": "Mars entry fit (0.9.17): Spirit flies its own measured atmosphere (mars-entry-atmospheres.ts, from Spirit's own reconstruction (PDS3 MER2PROFILES.TAB, Withers & Smith 2006)), entry interface at 129.9 km above the site (radius 3,522.2 km; it was 125 km), and Mars's rotation on a 21.0° inclination derived from its track (heading 78.4° at 17.7 S), the sourced 5,630 m/s read as inertial. Reads at the chute 252.3 s, 389 m/s, 666 Pa against 251 s (MER reconstruction), 411 m/s (its file) and 719 Pa (Way, NTRS 20180006292)."},
+    {"l": "Parachute fill (0.9.17), borrowed from Curiosity's disk-gap-band (MSL reconstruction, NTRS 20130012763: inflation 0.635 s); this lander's own fill time was not found. Before, a generic 2-3 s."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17), borrowed from MSL's (Way, NTRS 20180006292: over-inflation CX = 1.407 times the Mach efficiency at Mach 1.7, an effective drag coefficient '66.2% higher than the steady-state'); this lander's own was not found."}
   ]
 }

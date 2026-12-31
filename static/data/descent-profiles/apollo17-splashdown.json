@@ -21,7 +21,11 @@
     "chuteDeployAltM": 7300,
     "terminalHandoffAltM": 3000,
     "parachuteCdA": 24.2,
-    "terminalCdA": 1154
+    "terminalCdA": 1154,
+    "parachuteReefing": [{"frac": 0.57, "untilS": 10}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.068, "untilS": 6}, {"frac": 0.257, "untilS": 10}],
+    "mainFillS": 2.0
   },
   "source_tier": "flagship",
   "provenance": [
@@ -40,9 +44,12 @@
     {
       "l": "NASA TN D-5399, Hillje, Entry Aerodynamics at Lunar Return Conditions Obtained from the Flight of Apollo 4 (AS-501) (Oct 1969): reference area S = 129.35 ft² (12.02 m²), p.4; flight-derived hypersonic drag coefficient about 1.25 (read from Fig. 18(c); 1.13-1.17 at Mach 6, Fig. 13), so Cd·A ≈ 15.0 m²",
       "u": "https://ntrs.nasa.gov/api/citations/19690029435/downloads/19690029435.pdf"
-    }
+    },
+    {"l": "Parachute opening (0.9.17): NASA TN D-7437 (Apollo Earth landing system, NTRS 19740003586): two 16.5 ft drogues 'reefed at 42.8 percent of their nominal diameter for 10 seconds', drag area 65 ft² reefed of 114 ft² full (0.570, flown as that share of the area the canopies add); three 83.5 ft mains in two reefing stages, 285 ft² and 1080 ft² of 4200 ft² full (0.068 and 0.257), disreefing at 6 s and 10 s. Fill times are estimates: 1 s for the drogues (Northrop NVR-6431's drop tests give 0.5-1.2 s for midgore-reefed drogues) and 2 s per main stage (not found)."}
   ],
   "estimatedFields": [
+    "params.parachuteFillS",
+    "params.mainFillS",
     "params.chuteDeployAltM",
     "params.parachuteCdA",
     "params.terminalCdA",

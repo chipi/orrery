@@ -91,6 +91,7 @@ describe('interplanetaryMoonDv — honesty bar (ADR-086)', () => {
     expect(best.vInfHost).toBeLessThan(8);
   });
 
+  // Four grid searches: 1.0 s alone, 5,033 ms on one CI run (2026-12-28), past the 5 s default: 20 s.
   it('Galilean gradient: inner moons cost more than outer (Io > Europa > Ganymede > Callisto)', () => {
     // Deeper in Jupiter's well = higher arrival speed = more expensive capture.
     const io = minTotal(moon('io')).total;
@@ -100,7 +101,7 @@ describe('interplanetaryMoonDv — honesty bar (ADR-086)', () => {
     expect(io).toBeGreaterThan(eu);
     expect(eu).toBeGreaterThan(ga);
     expect(ga).toBeGreaterThan(ca);
-  });
+  }, 20_000);
 
   it('Mars moons are cheap (shallow well): Phobos/Deimos total < the Galileans', () => {
     const phobos = minTotal(moon('phobos')).total;

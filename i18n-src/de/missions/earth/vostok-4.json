@@ -1,6 +1,9 @@
 {
   "crew": [
-    { "name": "Pawel Popowitsch", "surname": "Popowitsch" }
+    {
+      "name": "Pawel Popowitsch",
+      "surname": "Popowitsch"
+    }
   ],
   "name": "Vostok 4",
   "vehicle": "Vostok-K (8K72K)",
@@ -15,8 +18,16 @@
       "label": "START",
       "note": "Vostok-K von Baikonur Startplatz 1 am 1962-08-12 08:02 UTC."
     },
+    "retrofire": {
+      "label": "RETROZÜNDUNG",
+      "note": "Die Bremsrakete zündet für die Rückkehr, etwa am 15.08.1962 um 06:16 UTC (ein Näherungswert)."
+    },
+    "ejection": {
+      "label": "AUSWURF",
+      "note": "Popowitsch wird aus der Abstiegskugel ausgeworfen und landet an seinem eigenen Fallschirm, 06:46 UTC."
+    },
     "eject-land": {
-      "label": "AUSSTOSS + LANDUNG",
+      "label": "LANDUNG",
       "note": "Landung in der Nähe von Karaganda am 1962-08-15 06:59 UTC."
     }
   }

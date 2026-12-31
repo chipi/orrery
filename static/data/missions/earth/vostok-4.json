@@ -13,7 +13,11 @@
   "round_trip": true,
   "vehicle": "Vostok-K (8K72K)",
   "crew": [
-    { "name": "Pavel Popovich", "surname": "Popovich", "role": "pilot" }
+    {
+      "name": "Pavel Popovich",
+      "surname": "Popovich",
+      "role": "pilot"
+    }
   ],
   "payload": "4728 kg launch mass",
   "delta_v": "~9.4 km/s (LEO)",
@@ -52,6 +56,22 @@
         "id": "launch",
         "met_days": 0,
         "time_precision": "minute",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "retrofire",
+        "met_days": 2.926,
+        "time_precision": "hour",
+        "source": "https://www.orbitalfocus.uk/Diaries/Vostok/Vostok.php ('Approx time - Vostok 4 retro-rocket fires', about 06:16 UTC 15 Aug; secondary, approximate)",
+        "kind": "note",
+        "severity": "nominal"
+      },
+      {
+        "id": "ejection",
+        "met_days": 2.9468,
+        "time_precision": "minute",
+        "source": "https://www.orbitalfocus.uk/Diaries/Vostok/Vostok.php ('Vostok 4 ejector seat operates and Popovich continues descent under a parachute', 06:46 UTC 15 Aug; secondary)",
         "kind": "note",
         "severity": "nominal"
       },

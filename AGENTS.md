@@ -894,17 +894,17 @@ Hooks self-activate after `npm install` via the `prepare` script (`git config co
 
 ---
 
-### Before tagging or releasing — full local e2e on BOTH projects
+### Before tagging or releasing — docker-e2e green on the release PR
 
 **The pre-push hook is not enough to ship a release.** It runs preflight, which excludes e2e. The CI e2e gate (`ci.yml` → `docker-e2e.yml`, per ADR-071) is what proves a commit is safe to deploy; the prod deploy itself is a manual dispatch, so a red docker-e2e on the tagged commit is only caught if you look. Check it before dispatching "Deploy to prod VPS (orrery)".
 
-**Rule: before moving a tag or cutting a GitHub Release, run the full e2e suite locally against both viewports until both are clean.**
+**Rule (operator, 2026-12-29): before moving a tag or cutting a GitHub Release, `docker-e2e` must be green on the release PR's head commit.** It runs all three Playwright projects (desktop-chromium, mobile-chromium, mobile-landscape-chromium) in the CI image, in 20 shards (31-43 min of wall time in 0.9.14). Locally, run only the specs the batch touched, on the projects they run on, at one worker. The full local run of every spec on every project (about 4 h on the shared workstation: one worker, no GPU) is no longer required: a push or a release must not take hours (operator, 2026-12-23 and 2026-12-29).
 
 ```bash
-# Two viewports (desktop-chromium + mobile-chromium) — both must be green.
-npm run test:e2e -- --workers=1                  # all specs, both projects
-# Or while iterating on a subset:
+# Locally: the specs the batch touched, on the projects they run on.
 npx playwright test --workers=1 --project=mobile-chromium tests/e2e/i18n-de.spec.ts ...
+# On CI: docker-e2e on the release PR's head (it runs on the PR; or dispatch it):
+gh workflow run docker-e2e.yml --ref <branch>
 ```
 
 **Why `--workers=1`:** the vite preview server is shared across workers. With the default 2 local workers, concurrent rAF + canvas tests destabilise the preview server enough that it sometimes crashes mid-run (`net::ERR_CONNECTION_REFUSED` on subsequent tests). Single worker is slower (~3 min for the full suite) but deterministic. CI already uses one worker; matching it locally also matches CI failure modes.
@@ -926,7 +926,7 @@ The bot regenerates the four linux baselines (credits-head + science-tabs × des
 **Pre-tag dry run checklist:**
 
 1. `npm run preflight` — green (it now includes `npm run docs:build`, the VitePress site; a docs build error otherwise first shows up in Deploy docs after the merge)
-2. `npm run test:e2e -- --workers=1` — both projects green (or known-broken specs explicitly skipped with a comment); for the release push also in the CI image, `npm run docker:e2e -- --ci-image -- --project=<each project>` (four specs passed on the host and timed out on the CI runners in 0.9.9)
+2. The specs the batch touched, locally at `--workers=1`, on the projects they run on; then `docker-e2e` green on the release PR's head commit, all three projects (known-broken specs explicitly skipped with a comment)
 3. `git push` — pre-push hook runs preflight again, must pass
 4. Push completes — wait for CI + e2e workflows on main, confirm both green
 5. Only then move the tag / cut the GitHub Release

@@ -69,7 +69,8 @@ describe('the circumlunar free return, flown in 3D against the Moon model', () =
 describe('from a parking orbit inclined as Apollo 11 flew from Kennedy (32.521°, R34)', () => {
   const K = { ...TARGETS, parkingInclinationDeg: apollo.parkingInclination.value };
 
-  // one solve a test (~0.6 s each): four in one test ran 2.3 s alone, near the 5 s default under load
+  // one solve a test (~0.6 s each): four in one test ran 2.3 s alone, near the 5 s default under load.
+  // 2026-12-28: the 4 d case ran 1.2 s alone and 5.2 s at machine load 39 (the pre-push hook): 20 s.
   it.each([0, 4, 23, 27])(
     'solves on 2026-01-01 + %i d, a day an arc-aimed plane missed, at the asked inclination',
     (d) => {
@@ -78,8 +79,10 @@ describe('from a parking orbit inclined as Apollo 11 flew from Kennedy (32.521°
       expect(Math.abs(r.periluneAltKm - 250)).toBeLessThan(1);
       expect(r.parkingToEquatorDeg).toBeCloseTo(32.521, 6);
     },
+    20_000,
   );
 
+  // 2026-12-28: 1.4 s alone, 5.2 s at machine load 39 (the pre-push hook), past the 5 s default: 20 s.
   it("Apollo 11's own flight: its date, parking orbit and desired pericynthion", () => {
     const r = cislunarTransfer.compute({
       trajectory: 'free-return-apollo11',
@@ -94,7 +97,7 @@ describe('from a parking orbit inclined as Apollo 11 flew from Kennedy (32.521°
     // measured 2.93 d to perilune, the plane aimed at the flown coast (0.55 s, was 3.0 s with the 2.7 d aim first); Apollo 11 flew 3.04 d from TLI cutoff to LOI ignition (R5)
     expect(f.periluneDays).toBeGreaterThan(2.85);
     expect(f.periluneDays).toBeLessThan(3.1);
-  });
+  }, 20_000);
 });
 
 describe('the reach-the-Moon card, trajectory = free-return', () => {

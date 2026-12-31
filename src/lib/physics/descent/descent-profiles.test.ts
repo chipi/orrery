@@ -180,10 +180,60 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
   it('Gemini IV, a rolling entry after its computer failed, reads near its flown 7.7 g (±15 %)', () => {
     const { s } = flight('gemini4');
     expectInRange(
-      s.peakDecel.g,
+      s.entryPeakDecel.g,
       7.7 * 0.85,
       7.7 * 1.15,
       'gemini4 rolling-entry peak (7.7 g flown)',
+    );
+  });
+
+  // Apollo 7 and 9 fly the CMC from Earth orbit (0.9.17): flown 3.33 and 3.35 g (mission reports),
+  // read 3.37 and 3.25 g; the constant-bank solve read 3.09 and 3.21.
+  it.each([
+    ['apollo7', 3.33],
+    ['apollo9', 3.35],
+  ])(
+    '%s, an Apollo CM from Earth orbit on the CMC, peaks near its flown %s g (±15 %%)',
+    (id, g) => {
+      const { s } = flight(id);
+      expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);
+    },
+  );
+
+  // Gemini VIII on its sourced state, range and drag coefficient (0.9.17): flown 5.4 g (NASA TM
+  // X-58100, Table I), reads 5.89 g. Gemini VII reads 5.22 g against its mission report's 4.5 g
+  // (a reconstruction; the crew reported 3.9 g, MSC-G-R-66-1 4.3.1.3; not checked).
+  // Gemini XII on Table I's state and its derived range (0.9.17): flown 6.2 g, reads 5.35 g. Gemini
+  // III: see its own, partly fitted check below.
+  it.each([
+    ['gemini8', 5.4],
+    ['gemini12', 6.2],
+  ])('%s peaks near its flown %s g (±15 %%)', (id, g) => {
+    const { s } = flight(id);
+    expectInRange(s.entryPeakDecel.g, g * 0.85, g * 1.15, `${id} entry peak (${g} g flown)`);
+  });
+
+  // Partly fitted: Gemini III flies TM X-58100 Table V's flight L/D and its sourced bank sequence
+  // (0.9.17), but its L/D of 0.11 was picked inside Table V's 0.127 falling to 0.07-0.10 with the
+  // flown 4.3 g in view (0.127 reads 3.92 g); the bank leg is an estimate the peak barely depends on
+  // (0-30 deg gives 4.23-4.60 g). Reads 4.31 g.
+  it('gemini3 on its flight L/D (partly fitted) stays within 15 % of its flown 4.3 g', () => {
+    const { s } = flight('gemini3');
+    expectInRange(s.entryPeakDecel.g, 4.3 * 0.85, 4.3 * 1.15, 'gemini3 entry peak (partly fitted)');
+  });
+
+  // A regression pin, not a check against flight: Demo-2's estimated range (3,000 km) was set so
+  // the entry peak meets 'about 4.2 Gs' (Behnken, NASA post-flight briefing; secondary), and the
+  // range is the entry's only free input. NASA's published timeline (drogues 2:44, mains 2:45,
+  // splashdown 2:48 p.m. EDT) times only the chute phase, whose altitudes are inputs too, so it
+  // gives no independent check of the entry (0.9.17).
+  it('crew-dragon-demo-2 stays at the 4.29 g its range was set for', () => {
+    const { s } = flight('crew-dragon-demo-2');
+    expectInRange(
+      s.entryPeakDecel.g,
+      4.2 * 0.95,
+      4.2 * 1.05,
+      'crew-dragon-demo-2 entry peak (pin)',
     );
   });
 
@@ -195,7 +245,8 @@ describe('lifting re-entries fly the calibrated lifting band (all capsules)', ()
     it(`${id} rides its lift vector, peak-g in the lifting band`, () => {
       const raw = loadRaw(id);
       const { s } = flight(id);
-      expectInRange(s.peakDecel.g, 3, 8, `${id} lifting peak decel (g)`);
+      // the entry pulse: the model opens a canopy at once, so its opening is not compared (0.9.17)
+      expectInRange(s.entryPeakDecel.g, 3, 8, `${id} lifting peak decel (g)`);
       if (raw.targetDownrangeKm != null) {
         expect(s.guidance?.targetReachable).toBe(true);
         expectInRange(
@@ -234,8 +285,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // 6.73 g, minimum 0.48 g, second maximum 6.00 g, splashdown 929 s after entry interface. Every
   // input is sourced (L/D 0.282, range 2,772 km). Under the CMC's closed loop (ADR-104) the model
   // flies UPCONTROL, as Apollo 11 did (P65); with Earth's rotation and Comanche 055's targeting
-  // (0.9.16) it reads 6.13 / 0.63 / 5.43 g, splashing down at 922 s (before: 6.64 / 0.67 / 5.68 g,
-  // 912 s).
+  // (0.9.16) it reads 6.13 / 0.63 / 5.43 g, splashing down at 900 s (before: 6.64 / 0.67 / 5.68 g,
+  // 912 s; 922 s until the reefed mains of 0.9.17, which reach the water 22 s sooner: the flown
+  // drogues open 19 s before the model's, and the mains' 1,154 m² is TN D-7437's 1,171 m²).
   it('Apollo 11 flies lift-up through the first pulse, dips, pulses again and splashes on time', () => {
     const { s } = flight('apollo11-splashdown');
     const g = s.states.map((st) => st.decelG);
@@ -253,8 +305,9 @@ describe('apollo8 and the Apollo splashdowns: lunar-return guided entries (shipp
   // Apollo 12, 14, 15, 16 and 17: SP-4029 compilation inputs only (no postflight analysis found): L/D
   // 0.309, 0.280, 0.290, 0.286, 0.290, range 1,250 / 1,234 / 1,184 / 1,190 / 1,190 n.mi. Flown: peak
   // 6.57, 6.76, 6.23, 7.19, 6.49 g, splashdown 846, 853, 778, 814, 801 s after entry. Under the CMC's
-  // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 1% early to 4%
-  // late. Apollo 14's first pulse reads 5.74 g against 6.76 flown (−15%; −10.5% before the 0.9.16
+  // closed loop (ADR-104) the first pulse is the maximum and the splashdowns land from 4 % early to
+  // 1 % late (Apollo 14 -3.7 %, Apollo 15 +1.3 %; on the reefed mains of 0.9.17, 1-4 % earlier than
+  // before). Apollo 14's first pulse reads 5.74 g against 6.76 flown (−15%; −10.5% before the 0.9.16
   // drag area), the same lift-up pulse as before ADR-104, so its band opens to −16%. Apollo 15 landed on two mains (one deflated at 6,000 ft, MR15 14.1.9), "about 32 seconds earlier" than on three, so the
   // three-main flight the model flies is compared with 778 + 32 = 810 s.
   for (const [id, peak, splash] of [
@@ -370,6 +423,45 @@ describe('Mars guided-lifting entries (2-DOF, no skip)', () => {
   }
 });
 
+// Curiosity's parachute opening (0.9.17): the disk-gap-band fills in MSL's reconstructed 0.635 s
+// with Way's 1.662 overshoot (over-inflation 1.407 times the Mach efficiency at Mach 1.7), on its
+// own measured atmosphere; the peak opening load is checked against the reconstruction's 153.8 kN
+// (Way, NTRS 20180006292, Table 1) within 25 %. Reads 155.2 kN.
+describe('curiosity: the parachute opening load', () => {
+  it('peaks near the reconstructed 153.8 kN (±25 %)', () => {
+    const s = integrateDescent(expandDescentProfile(loadRaw('curiosity')), { sampleDtS: 0.05 });
+    const dep = s.events.find((e) => e.type === 'parachute_deploy')!;
+    const opening = s.states.filter((x) => x.t >= dep.t && x.t <= dep.t + 20);
+    const peakKn = Math.max(...opening.map((x) => x.dragN)) / 1000;
+    expectInRange(peakKn, 153.8 * 0.75, 153.8 * 1.25, 'curiosity peak opening load (kN)');
+  });
+});
+
+// The Mars landers' parachute opening loads (0.9.17) against Way's reconstruction (NTRS 20180006292,
+// Table 1), within 35 % (owner's go): each lander flies its own measured atmosphere and fitted entry,
+// MSL's 0.635 s fill and Way's 1.662 overshoot. Way: 'Significant uncertainty exists in many of the
+// values', and the MER loads 'are likely underestimated'. Reads +1 % (Curiosity), -1 %
+// (Opportunity), +10 % (Spirit), +24 % (Phoenix), +31 % (Pathfinder), -26 % (Viking 1). Way's
+// seventh, Viking 2, has no descent profile.
+describe('the Mars landers: parachute opening loads near the reconstructed ones', () => {
+  for (const [id, kn] of [
+    ['curiosity', 153.8],
+    ['phoenix', 44.9],
+    ['spirit', 51.13],
+    ['opportunity', 58.73],
+    ['mars-pathfinder', 35.5],
+    ['viking1', 50.2],
+  ] as const) {
+    it(`${id} peaks near ${kn} kN (±35 %)`, () => {
+      const s = integrateDescent(expandDescentProfile(loadRaw(id)), { sampleDtS: 0.05 });
+      const dep = s.events.find((e) => e.type === 'parachute_deploy')!;
+      const opening = s.states.filter((x) => x.t >= dep.t && x.t <= dep.t + 20);
+      const peakKn = Math.max(...opening.map((x) => x.dragN)) / 1000;
+      expectInRange(peakKn, kn * 0.65, kn * 1.35, `${id} peak opening load (kN)`);
+    });
+  }
+});
+
 /**
  * Honest provenance (ADR-088 Phase 0b/1a · ADR-089 Phase 2). Every capsule/lifting profile splits
  * its entry fields into SOURCED and MODEL-AUTHORED; the SOURCED ones must NOT be flagged in
@@ -386,8 +478,10 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
   // are directly sourced.
   // Starship Flight 5: L/D fitted to its sourced timeline (no published value).
   const ESTIMATED_LD = new Set(['curiosity', 'perseverance', 'tianwen1', 'starship-flight-5']);
-  // Cd·A sourced only for the Apollo CM family (NASA TN D-5399: Cd about 1.25 on 12.02 m², 0.9.16);
-  // estimated/tuned for everyone else.
+  // Cd·A sourced for the Apollo CM family (NASA TN D-5399: Cd about 1.25 on 12.02 m², 0.9.16) and
+  // Viking 1 (930 kg over its sourced ballistic coefficient of 63.7 kg/m², Soffen & Snyder 1976 via
+  // NSSDCA; listed in 0.9.17 when it began to fly its sourced L/D, owner's go); estimated/tuned for
+  // everyone else.
   const SOURCED_CDA = new Set([
     'apollo7',
     'apollo8',
@@ -404,6 +498,7 @@ describe('model-authored entry fields are declared as estimates, sourced ones ar
     'skylab-2',
     'skylab-3',
     'skylab-4',
+    'viking1',
   ]);
   // Range flown, from NASA SP-4029's entry table (Apollo 7: 1,594; Apollo 8: 1,292; Apollo 9: 1,835;
   // Apollo 10: 1,295; Apollo 13: 1,250 n mi); Gemini VI-A, VII and VIII's range to target at

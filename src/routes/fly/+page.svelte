@@ -128,7 +128,7 @@
   import RenderingDebugRegistrar from '$lib/components/RenderingDebugRegistrar.svelte';
   import QualitySettingsModal from '$lib/components/QualitySettingsModal.svelte';
   import type { QualitySource } from '$lib/components/debug-panel-context';
-  import { resolveQualitySource } from '$lib/quality/quality-tier';
+  import { offersDemotion, resolveQualitySource } from '$lib/quality/quality-tier';
   import type { QualityConfig } from '$lib/quality/quality-tier';
   import type { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
   import type { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
@@ -137,6 +137,7 @@
   import { type PlanetId as FlybyPlanetId } from '$lib/orbital/flyby-camera-plan';
   import { type ShotKind } from '$lib/orbital/flyby-shots';
   import { installFlyTestHooks } from '$lib/fly/fly-test-hooks';
+  import { stackLabelOffsets } from '$lib/fly/label-stack';
   import { trajectoryType, type TrajectoryType } from '$lib/fly/trajectory-type';
   import { missionSignature, missionTone } from '$lib/fly/mission-direction';
   import { LANDED_HOLD_S } from '$lib/fly/landed-hold';
@@ -145,6 +146,7 @@
     coastBeatAt,
     coastBeatMet,
     beatEventFor,
+    beatWindow,
     flightBeats,
     frameBeatAt,
   } from '$lib/fly/flight-beats';
@@ -417,6 +419,15 @@
       !!separationBeat &&
       launchT >= separationBeat.metS &&
       launchT <= separationBeat.metS + separationBeat.spanS,
+  );
+  // The liftoff beat (Gagarin's "Poyekhali!") clears the frame while its caption shows, as the
+  // separation beat does (LaunchScene's liftoffBeatLive: the same event and span).
+  let launchLiftoffBeat = $derived.by(
+    () =>
+      flyAct === 'ascent' &&
+      !!liftoffBeatEvent?.note &&
+      launchT >= 0 &&
+      launchT <= liftoffBeatEvent.spanS,
   );
   // A coast beat (Webb unfolding, Glenn's fireflies) clears the frame the same way.
   let coastBeat = $derived.by(() =>
@@ -1227,6 +1238,26 @@
       dispatchPhase({ type: 'startDescent' });
       descentT = 0;
     }
+  });
+  // The play bar is banded (ascent … descent) once the launch profile is in; a viewer's film has
+  // it from the opening, the descent link fetches it alongside (same preparation, no launch act),
+  // so the bar runs through the descent's band instead of standing at 0.
+  $effect(() => {
+    if (!wantDescentDeep || !requestedFlightLoaded || !launchAvailable || launchProfile) return;
+    const launcher = resolveLauncher(mission.fleet_refs, mission.vehicle);
+    if (!launcher) return;
+    const id = mission.id;
+    void untrack(() => prepareLaunch(launcher))
+      .then((prep) => {
+        if (!prep || mission.id !== id || launchProfile) return;
+        launchInstant = prep.instant;
+        launchSiteName = prep.siteName;
+        launchPadSpec = prep.padSpec;
+        launchSepDelayS = prep.sepDelayS;
+        launchProfile = prep.profile;
+      })
+      // A failed fetch leaves the bar unbanded, as before; the descent itself does not need it.
+      .catch(() => {});
   });
 
   // ─── Rendering debug bridge (#334) ───────────────────────────────
@@ -2378,22 +2409,24 @@
   let activeMilestone = $derived(milestoneScreens.find((m) => m.state === 'active') ?? null);
   // Milestone labels that land on each other (Curiosity's cruise-stage separation and EDL sit
   // 7 minutes apart, the same spot on the arc) stack one line down instead of overprinting.
-  const MILESTONE_LINE_PX = 13;
-  let milestoneLabelDy = $derived.by(() => {
-    const placed: { x: number; y: number }[] = [];
-    return milestoneScreens.map((m) => {
-      if (!m.screen.onScreen) return 0;
-      let y = m.screen.y + 12;
-      while (
-        placed.some(
-          (p) => Math.abs(p.x - m.screen.x) < 140 && Math.abs(p.y - y) < MILESTONE_LINE_PX,
-        )
-      )
-        y += MILESTONE_LINE_PX;
-      placed.push({ x: m.screen.x, y });
-      return y - m.screen.y;
-    });
-  });
+  let milestoneLabelDy = $derived(
+    stackLabelOffsets(
+      milestoneScreens.map((m) => m.screen),
+      { gap: 12, line: 13, reach: 140 },
+    ),
+  );
+  // The flight-phase labels the same way (Pioneer 10's separation and cruise near Earth at the
+  // film's end overprinted, 0.9.17): their 16 px line.
+  let fdPhaseLabelDy = $derived(
+    stackLabelOffsets(
+      fdPhaseMarkerScreens.map((m) => ({
+        x: m.tickScreen.x,
+        y: m.tickScreen.y,
+        onScreen: m.tickScreen.onScreen && m.revealed && m.showTick,
+      })),
+      { gap: 10, line: 16, reach: 140 },
+    ),
+  );
 
   function toggleView() {
     view = view === '3d' ? '2d' : '3d';
@@ -2797,20 +2830,23 @@
     if (passed) showNoteCaption(passed);
   });
   $effect(() => () => clearTimeout(noteCaptionTimer));
-  function seekPip(pip: EventPip<MissionEvent>) {
-    const metDays = Math.max(0, pip.events[0].met);
-    // An event the arrival act plays (JOI) opens the act at that moment of its own clock.
+  /** An event the arrival act plays (JOI) opens the act at that moment of its own clock: true
+   *  when `metDays` is in one. */
+  function seekArrivalAt(metDays: number): boolean {
     const day = arcTimeline.dep_day + metDays;
     const k = actSpans.findIndex((s) => day >= s.start && day < s.end);
-    if (k >= 0) {
-      isPlaying = false;
-      applyScrubTarget({
-        phase: 'arrival',
-        arrivalU: arrivalUAtDay(arrivalActs[k], day, arcTimeline.arr_day),
-        act: k,
-      });
-      return;
-    }
+    if (k < 0) return false;
+    isPlaying = false;
+    applyScrubTarget({
+      phase: 'arrival',
+      arrivalU: arrivalUAtDay(arrivalActs[k], day, arcTimeline.arr_day),
+      act: k,
+    });
+    return true;
+  }
+  function seekPip(pip: EventPip<MissionEvent>) {
+    const metDays = Math.max(0, pip.events[0].met);
+    if (seekArrivalAt(metDays)) return;
     // A seek lands on the note, so the film never passes it: a click on a note shows its caption.
     const note = pip.events.find((e) => e.kind === 'note');
     if (note) showNoteCaption(note);
@@ -2822,6 +2858,82 @@
       seek: { phase: 'cruise', metDays },
     });
   }
+  // ?beat=<n> (n: the beat's index in flight-beats.ts): the film starts at that beat's window, in
+  // its act, and plays into it as a viewer sees it. A shareable moment, and the e2e specs' way to
+  // a beat on a production build (ADR-101).
+  const beatDeepIndex = (() => {
+    const v = launchDeepParams?.get('beat');
+    return v != null && /^\d+$/.test(v) ? Number(v) : null;
+  })();
+  let beatDeepStage: 'wait' | 'entering' | 'done' = beatDeepIndex == null ? 'done' : 'wait';
+  $effect(() => {
+    // Read up front: a stage waits on what the act's entry loads, and the effect only re-runs on
+    // what it has read.
+    const ready = { launch: showLaunch && launchProfile != null, descent: descentSummaryFly };
+    if (beatDeepStage === 'done' || !requestedFlightLoaded || beatDeepIndex == null) return;
+    const b = flightBeats(mission.id ?? '')[beatDeepIndex];
+    if (!b) {
+      beatDeepStage = 'done';
+      return;
+    }
+    const w = beatWindow(b);
+    const play = () => {
+      beatDeepStage = 'done';
+      isPlaying = !reducedMotion;
+    };
+    if (w.act === 'ascent') {
+      if (beatDeepStage === 'wait') {
+        beatDeepStage = 'entering';
+        untrack(startLaunch);
+      } else if (ready.launch) {
+        launchT = w.fromS;
+        play();
+      }
+    } else if (w.act === 'descent') {
+      // The launch loads first, as for a viewer who pressed play: the bar is laid out on it, and
+      // without it a descent stays at the bar's 0. Then the bar's own target, as a pip click.
+      if (beatDeepStage === 'wait' && launchAvailable) {
+        beatDeepStage = 'entering';
+        untrack(startLaunch);
+        return;
+      }
+      if (!ready.descent || (launchAvailable && !ready.launch)) return;
+      const td = ready.descent.events.find((e) => e.type === 'touchdown')?.t;
+      // A second landed beat (Chang'e 3's Yutu, hours after touchdown) is drawn in the descent
+      // seconds after it, at the rover's egress; the clock stays at the landing, where the film is.
+      const landedBeats = flightBeats(mission.id ?? '').filter((x) => x.view === 'landed');
+      const egressT = ready.descent.events.find((e) => e.type === 'rover_egress')?.t;
+      const egress = landedBeats.indexOf(b) > 0 && egressT != null;
+      const t = egress
+        ? Math.max(0, egressT - 3)
+        : Math.max(0, (td ?? ready.descent.totalDurationS) - 5);
+      const landingS = egress ? landedBeats[0].metS : w.atS;
+      untrack(() => {
+        // The mission clock at the landing, where a viewer's film reaches it: the bar's pips and
+        // the events follow it.
+        simDay = arcTimeline.dep_day + landingS / 86_400;
+        applyScrubTarget({ phase: 'descent', descentT: toDescentBar(t) });
+      });
+      play();
+    } else if (w.act === 'coast') {
+      if (!earthCoast) return;
+      untrack(() =>
+        applyScrubTarget({
+          phase: 'coast',
+          coastMetDays: Math.max(0, (w.fromS - (b.insertMetS ?? 0)) / 86_400),
+        }),
+      );
+      play();
+    } else {
+      const metDays = Math.max(0.01, w.fromS / 86_400);
+      untrack(() => {
+        if (seekArrivalAt(metDays)) return;
+        if (flyAct !== 'cruise') dispatchPhase({ type: 'scrubTo', phase: 'cruise' });
+        jumpToMet(metDays);
+      });
+      play();
+    }
+  });
   /** A click on a marker seeks there. A cruise marker on the cruise-only bar (or in the cruise
    *  act) is the old milestone jump; everything else goes through the unified bar's own scrub,
    *  so a marker lands exactly where the same spot on the bar would. */
@@ -3207,6 +3319,22 @@
   // An act with no wall (opening, launch, descent, recovery) leaves CAP unpressed and disabled:
   // a pressed CAP there opened nothing (operator 2026-12-17). A beat does not: the wall returns.
   let capAvailable = $derived(wallVisible(flyAct, false));
+  // The phone's tabs ride above the full-frame acts that have their own HUD (coast, descent).
+  const tabsOverAct = $derived(showCoast || showDescent);
+  // The JPL credit: the cruise's frames only, never a film frame or an act's own scene.
+  const showJplSource = $derived(
+    !(
+      showLaunch ||
+      showCoast ||
+      showDescent ||
+      showArrival ||
+      inCinematicHeldBeat ||
+      wayHome ||
+      deploying ||
+      coastDocking ||
+      wingedActive
+    ),
+  );
   // W3.6 cut overlay opacity — driven by animate() each frame.
   let cutBlackOpacity = $state(0);
   // #82 end-of-mission epilogue — fades in from black to a wide top-
@@ -3215,6 +3343,14 @@
   // The "where Cassini went" beat.
   let epilogueStartedAt = 0;
   let epilogueActive = $state(false);
+  // A beat on screen: the frame is clean (beat-frame), and its caption is the only text over it. The
+  // performance toast waits until it ends (it lay under the phone captions), and a note's caption
+  // card stays back (Gemini 8's docking is a note and a beat: the same lines twice). 0.9.17.
+  const beatFrame = $derived(
+    !!(frameBeat || earthriseFrame || coastBeat || launchSepBeat || launchLiftoffBeat) &&
+      !epilogueActive,
+  );
+  const beatOnScreen = $derived(beatFrame || !!flybyBeatEvent?.note);
   let epilogueBlackOpacity = $state(0);
   let epilogueCaptionOpacity = $state(0);
   // #86 cinematic opening — mirrors the epilogue tableau but at the
@@ -3766,7 +3902,10 @@
           ? {
               t: descentT,
               durationS: descentDurationS,
-              peakG: descentSummaryFly.peakDecel.g,
+              // Entry peak (before the first parachute); the canopy opens in one step in the model,
+              // so the whole-descent peak is the chute's opening shock (ADR-088 amendment, 0.9.17).
+              peakG: descentSummaryFly.entryPeakDecel.g,
+              descentPeakG: descentSummaryFly.peakDecel.g,
               touchdownMs: descentSummaryFly.touchdownVelocityMs,
               success: descentSummaryFly.touchdownSuccess,
             }
@@ -3807,11 +3946,12 @@
     // The onStruggle callback surfaces a toast suggesting a demotion;
     // user decides whether to apply. Skip entirely on the `minimal`
     // tier (we're already at the floor — nothing to suggest) and when
-    // the user has explicitly picked a non-auto tier (respect intent).
+    // the tier was chosen, in Settings or by ?quality= (respect intent).
+    const demotionOffered = offersDemotion(resolveQualitySource(page.url));
     const frameMonitor = attachFrameMonitor({
       onStruggle: (avg: number) => {
         const next = nextLowerTier(quality.tier);
-        if (!next) return;
+        if (!next || !demotionOffered) return;
         perfToastAvgMs = avg;
         perfToastSuggestedTier = next;
         perfToastVisible = true;
@@ -4874,11 +5014,11 @@
       {#if descentSummaryFly}
         <div class="t1-row">
           <strong>re-entry</strong>
-          t {descentT.toFixed(0)}/{descentDurationS.toFixed(0)}s · peak {descentSummaryFly.peakDecel.g.toFixed(
+          t {descentT.toFixed(0)}/{descentDurationS.toFixed(0)}s · entry peak {descentSummaryFly.entryPeakDecel.g.toFixed(
             1,
-          )}g · TD {descentSummaryFly.touchdownVelocityMs.toFixed(1)} m/s · {descentSummaryFly.touchdownSuccess
-            ? 'SURVIVE'
-            : 'IMPACT'}
+          )}g · descent peak {descentSummaryFly.peakDecel.g.toFixed(1)}g · TD {descentSummaryFly.touchdownVelocityMs.toFixed(
+            1,
+          )} m/s · {descentSummaryFly.touchdownSuccess ? 'SURVIVE' : 'IMPACT'}
         </div>
       {/if}
       {#if showRecovery}<div class="t1-row">
@@ -4915,8 +5055,10 @@
       </div>
       <div class="t1-row">
         <strong>outcome</strong>
-        peak {descentSummaryFly.peakDecel.g.toFixed(1)}g @ {descentSummaryFly.peakDecel.altKm.toFixed(
+        entry peak {descentSummaryFly.entryPeakDecel.g.toFixed(1)}g @ {descentSummaryFly.entryPeakDecel.altKm.toFixed(
           0,
+        )} km · descent peak {descentSummaryFly.peakDecel.g.toFixed(1)}g @ {descentSummaryFly.peakDecel.altKm.toFixed(
+          1,
         )} km · TD {descentSummaryFly.touchdownVelocityMs.toFixed(1)} m/s · {descentSummaryFly.touchdownSuccess
           ? 'SURVIVE'
           : 'IMPACT'} · downrange {descentSummaryFly.landingDownrangeKm.toFixed(0)} km
@@ -5056,11 +5198,7 @@
   />
 {/if}
 
-<div
-  class="fly"
-  class:hud-hidden={hudHidden}
-  class:beat-frame={(frameBeat || earthriseFrame || coastBeat || launchSepBeat) && !epilogueActive}
->
+<div class="fly" class:hud-hidden={hudHidden} class:beat-frame={beatFrame}>
   <!-- Mobile HUD-collapse toggle. Always rendered, hidden on desktop
        via CSS @media. Tapping it hides hud-stack + capcom-panel so the
        canvas is visible; tap again to restore. -->
@@ -5124,7 +5262,7 @@
        bottom-right when the rolling-average frame time has stayed over
        budget. Suggests the next-lower quality tier; user decides. It steps aside while the
        speed menu is open: on a phone it lay over the menu's pills and took their taps. -->
-  {#if perfToastVisible && perfToastSuggestedTier && !speedPopoverOpen}
+  {#if perfToastVisible && perfToastSuggestedTier && !speedPopoverOpen && !beatOnScreen}
     <div class="perf-toast" role="status" aria-live="polite">
       <div class="perf-toast-title">{m.fly_perf_title()}</div>
       <div class="perf-toast-body">
@@ -5207,6 +5345,7 @@
           label={marker.label}
           revealed={marker.revealed}
           {slot}
+          labelDy={fdPhaseLabelDy[slot]}
         />
       {/each}
     </div>
@@ -5725,7 +5864,7 @@
           <div class="flight-caveat-banner" role="note">
             {flightCaveat}
             {#if flightCaveatWhy}
-              <WhyPopover title={m.why_caveat_title()} body={flightCaveatWhy} />
+              <WhyPopover title={m.why_caveat_title()} body={flightCaveatWhy} corner />
             {/if}
           </div>
         {/if}
@@ -5848,12 +5987,27 @@
          under hud-systems so it shares the column with identity /
          navigation / flight-params / systems. -->
     <SpacecraftInfoCard {heliocentricKms} {distFromEarthAu} {distFromTargetAu} metDays={met} />
+    <!-- Desktop: the JPL credit is the column's last line, at its foot when there is room, so a tall
+         column never runs under it (0.9.17; the fixed line below covered its last card). -->
+    {#if showJplSource}
+      <a
+        class="fly-source-col"
+        href={localHref('/credits#src-data-catalogues')}
+        aria-label={m.fly_jpl_source()}
+        title={m.fly_jpl_source()}
+        ><span class="col-long">{m.fly_jpl_source()}</span><span class="col-short"
+          >{m.jpl_source_short()}</span
+        ></a
+      >
+    {/if}
   </div>
 
-  <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame. -->
-  {#if !(showLaunch || showCoast || showDescent || showArrival || inCinematicHeldBeat || wayHome || deploying || coastDocking || wingedActive)}
+  <!-- Where the positions and paths come from (JPL), above the scrubber; never in a film frame.
+       Phones and coarse pointers: the short line, fixed above the tabs. -->
+  {#if showJplSource}
     <a
       class="fly-source"
+      class:sheet-open={mobilePanel !== null}
       href={localHref('/credits#src-data-catalogues')}
       aria-label={m.fly_jpl_source()}
       ><span class="src-long">{m.fly_jpl_source()}</span><span class="src-short"
@@ -6078,7 +6232,7 @@
   </div>
 
   <div class="note-caption-region" role="status" data-testid="fly-note-caption">
-    {#if noteCaption && !inCinematicHeldBeat}
+    {#if noteCaption && !inCinematicHeldBeat && !beatOnScreen}
       <div class="note-caption">
         <span class="note-caption-head">{noteCaption.n} · {noteCaption.label}</span>
         {#if noteCaption.note}<span class="note-caption-body">{noteCaption.note}</span>{/if}
@@ -6172,15 +6326,17 @@
   <!-- Mobile (≤767 px): bottom tab accordion — one HUD panel open at a time
        so the 3D scene stays the hero. MISSION / EVENTS / PHASE fold in the
        free-floating panels; PHASE is lens-gated. -->
-  <!-- Over the coast act (a full-frame film with its own HUD) a phone keeps HUD and CAPCOM, raised
-       above the scene on the right: MISSION and PHASE would cover the coast's readouts (UXD-059). -->
+  <!-- Over the coast and descent acts (full-frame scenes with their own HUD) a phone keeps HUD and
+       CAPCOM, raised above the scene on the right: MISSION and PHASE would cover the act's readouts
+       (UXD-059; the descent since 0.9.17, operator, where CAP stays disabled: it has no wall). -->
   <div
     class="fly-mtabs"
-    class:over-coast={showCoast}
+    class:over-coast={tabsOverAct}
+    class:over-descent={showDescent}
     role="group"
     aria-label={m.fly_view_toggles_aria()}
   >
-    {#if !showCoast}
+    {#if !tabsOverAct}
       <button
         type="button"
         class="fly-mtab"
@@ -6191,7 +6347,7 @@
         {m.fleet_mission_cta_label()}
       </button>
     {:else}
-      <!-- The coast's HUD toggle sits beside CAPCOM, in the desktop's order (HUD, CAP). -->
+      <!-- The act's HUD toggle sits beside CAPCOM, in the desktop's order (HUD, CAP). -->
       <button
         type="button"
         class="fly-mtab"
@@ -6214,7 +6370,7 @@
     >
       CAP
     </button>
-    {#if lensOnState && !showCoast}
+    {#if lensOnState && !tabsOverAct}
       <button
         type="button"
         class="fly-mtab"
@@ -6683,8 +6839,8 @@
   .fly-source {
     position: fixed;
     left: 16px;
-    /* Phones: above the MISSION / EVENTS strip (bottom 80px). */
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 132px);
+    /* Phones: above the MISSION / CAP tabs. */
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 146px);
     z-index: 39;
     max-width: calc(100vw - 32px);
     font-size: var(--size-label);
@@ -6710,15 +6866,54 @@
   }
   /* Touch: a 44 px tap strip around the 15 px line, no layout move (the MISSION / EVENTS strip is
      a clear 38 px below it). */
+  /* A phone's open sheet covers where the line sits: it steps aside (0.9.17). */
+  :global(html[data-touch]) .fly-source.sheet-open {
+    display: none;
+  }
   :global(html[data-touch]) .fly-source::before {
     content: '';
     position: absolute;
     inset: -15px -8px;
   }
   .fly-source:hover,
-  .fly-source:focus-visible {
+  .fly-source:focus-visible,
+  .fly-source-col:hover,
+  .fly-source-col:focus-visible {
     color: var(--color-state);
     text-decoration: underline;
+  }
+  .fly-source-col {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fly-source {
+      display: none;
+    }
+    .fly-source-col {
+      display: block;
+      margin-top: auto;
+      padding: 0 2px;
+      max-width: 260px;
+      pointer-events: auto;
+      font-size: var(--size-label);
+      line-height: 1.35;
+      color: var(--color-text-label);
+      text-decoration: none;
+    }
+    /* Under 1000 px of height the column has no room for the four-line sentence (Cassini's cruise
+       column runs 735 px at 1280 x 900): one line, the sentence kept as the link's label and
+       tooltip. */
+    .fly-source-col .col-long {
+      display: none;
+    }
+    @media (min-height: 1000px) {
+      .fly-source-col .col-long {
+        display: inline;
+      }
+      .fly-source-col .col-short {
+        display: none;
+      }
+    }
   }
   :global(html:has(.fly.beat-frame) nav:not(.fly nav)),
   :global(html:has(.fly.beat-frame) .site-footer) {
@@ -6867,6 +7062,20 @@
       height: min(
         92vh,
         calc(100dvh - 2 * max(var(--nav-height) + 8px, var(--fly-bar-clear, 0px) + 8px))
+      );
+    }
+    /* A portrait phone's MISSION / CAP tabs sit 68-108 px up (0.9.17): the card stops above them. */
+    :global(html[data-touch]:not([data-orientation='landscape'])) .opening-stack {
+      height: min(
+        92vh,
+        calc(
+          100dvh - 2 *
+            max(
+              var(--nav-height) + 8px,
+              var(--fly-bar-clear, 0px) + 8px,
+              116px + env(safe-area-inset-bottom, 0px)
+            )
+        )
       );
     }
   }
@@ -7747,6 +7956,13 @@
     }
     .hud-stack {
       bottom: 80px;
+      /* A column taller than its box scrolls inside it: on a 1280 x 800 window Cassini's ran
+         102 px under the play bar (0.9.17). The cards keep their pointer events, so the wheel over
+         them scrolls it; the column's only popover (Flight Params' Why?) opens in the corner. */
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
     }
     .fly :global(.hud-collapse) {
       display: none;
@@ -8148,7 +8364,14 @@
     backdrop-filter: blur(4px);
     text-align: left;
   }
-  .milestone-tick-button:hover .milestone-tooltip,
+  /* Hover only where there is a pointer that hovers: a phone keeps :hover after a tap, and the
+     tooltip then sat over the act's status card and off the screen's edge (0.9.17); a tap on a
+     pip shows the note caption instead. Keyboard focus shows it everywhere. */
+  @media (hover: hover) and (pointer: fine) {
+    .milestone-tick-button:hover .milestone-tooltip {
+      opacity: 1;
+    }
+  }
   .milestone-tick-button:focus-visible .milestone-tooltip {
     opacity: 1;
   }
@@ -8433,6 +8656,12 @@
      layout pins a 260 px HUD rail left and a 320 px CAPCOM column right, which
      cannot both fit under ~640 px and so used to cover each other. */
   @media (hover: none), (pointer: coarse), (max-width: 640px) {
+    /* A beat's caption (the cruise's BeatCaption, the coast's) clears the tabs, 68-112 px up in
+       portrait: at 96 px their last line ran under HUD / CAP (Gemini 8, 0.9.17). Set on the root:
+       the coast scene renders outside .fly. */
+    :global(html:not([data-orientation='landscape'])) {
+      --fly-caption-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    }
     .fly-toggle-rows-desktop {
       display: none;
     }
@@ -8443,6 +8672,11 @@
       display: none;
     }
     /* Top-left: 2D/3D view toggle (rest of the toggles fold into the tabs). */
+    /* The end title under the top row (nav + 8 px, the mini HUD about 55 px tall): at 12 % it lay
+       over the mini HUD (Pioneer 10, 0.9.17). */
+    .epilogue-caption {
+      top: max(12%, calc(var(--nav-height) + 80px));
+    }
     .fly-top-mobile {
       display: flex;
       position: fixed;
@@ -8503,7 +8737,8 @@
     .fly-mtabs {
       display: flex;
       position: fixed;
-      bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+      /* Clear of the play bar's pip numbers (53-64 px up), 0.9.17. */
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       left: 8px;
       right: 8px;
       gap: 5px;
@@ -8565,7 +8800,7 @@
     .fly-bottom-strips.m-open {
       position: fixed;
       top: auto;
-      bottom: calc(102px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(116px + env(safe-area-inset-bottom, 0px));
       left: 8px;
       right: 8px;
       width: auto;
@@ -8599,7 +8834,7 @@
     /* The performance toast rides above the tab bar (and over an open sheet), not
        over the tabs or the play bar. */
     .perf-toast {
-      bottom: calc(102px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(116px + env(safe-area-inset-bottom, 0px));
       right: 8px;
       max-width: calc(100vw - 16px);
       z-index: 42;
@@ -8655,6 +8890,17 @@
   /* HUD and CAPCOM sit together on the right, as on a desktop (operator 2026-12-16). */
   :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-coast {
     left: auto;
+  }
+  /* Over the descent the status strip fills the bottom: the tabs sit at the top right, under the
+     act's clock (0.9.17). */
+  :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-descent {
+    top: calc(96px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+  /* Two tabs at their own width, not squeezed by the flex rule for four (0.9.17). */
+  :global(html[data-touch]:not([data-orientation='landscape'])) .fly-mtabs.over-coast .fly-mtab {
+    flex: 0 0 auto;
+    padding: 6px 14px;
   }
   /* ─── ≥ 768 px — capcom-panel becomes right-pinned 320 px column ─
      Mobile-first inversion: phone bottom-sheet is the base; desktop

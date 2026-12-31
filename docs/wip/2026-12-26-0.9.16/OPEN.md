@@ -127,7 +127,7 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
 
 ## New items (2026-12-27)
 
-- **Sea-level ratings for Vega's solid stages.** P80, Zefiro 23, P120C and Zefiro 40 carry only a
+- ~~**Sea-level ratings for Vega's solid stages.**~~ **Done in 0.9.17** (P80 and Zefiro 23 from their nozzles; P120C and Zefiro 40 closed, no nozzle data). P80, Zefiro 23, P120C and Zefiro 40 carry only a
   vacuum thrust and Isp, so the model flies them at vacuum ratings from the pad. Find sourced
   sea-level thrust and Isp (or nozzle exit data) and set `thrustSlKN` / `ispSlS`. Measured effect
   of an assumed 10 % sea-level loss on the first stage: about -24 m/s and -34 km at Zefiro 9
@@ -136,7 +136,7 @@ items (entry corridor for Mars and Titan, wall-clock moons, Earth's two equatori
   test-firing releases give one Isp, 278.5-280 s, with no sea-level/vacuum split); the only
   sea-level thrust found, P80 2,261 kN, is RussianSpaceWeb's (secondary). Nozzle exit data would
   let it be derived.
-- **Per-flight state data for VV12 and VV25.** The PEG fix removed a runaway climb that had hidden
+- ~~**Per-flight state data for VV12 and VV25.**~~ **Done in 0.9.17** (VV12's kit page 8 used, cutoff 995 s against 997; VV25 closed, not published). The PEG fix removed a runaway climb that had hidden
   these stacks' excess energy; Vega's AVUM first cutoff is now 709 s (VV12 kit: 997 s), Vega C's
   876 s (the manual's typical flight: 1,090 s; VV25's own is not printed), Proton's Briz-M 942 s
   (960-1,019 s). The three rows are `it.todo` known gaps in `launch-timeline.test.ts`. The model
@@ -183,7 +183,9 @@ Done: item 2 (Mars and Titan in the entry corridor), 3 (true moon phases, capped
 radius, scripts audit), 9 (Apollo 14 explained by its PAD), 10 and 11. Item 8 grew into Earth's
 rotation in the descent integrator (ADR-088 amendment) and the predictor-corrector (RFC-047).
 
-Open from that work:
+Open from that work (all followed up in 0.9.17, see [its OPEN.md](../2026-12-28-0.9.17/OPEN.md):
+Chang'e's frame and band, Shenzhou's 4 g via the entry peak, the inclinations, the low-orbit
+peaks, the lunar first pulses; Shenzhou's predictor stays decided, not built):
 - **Chang'e 5's first pulse** reads 5.86 g against 4.98 flown (+18 %, band opened): after its
   initial roll the predictor flies one bank, and Chang'e's own law is unpublished. Its L/D 0.35 is
   above the published trim 0.2–0.25.
@@ -191,9 +193,9 @@ Open from that work:
   not the guidance.
 - **Artemis I and II: done** (ADR-113 amendment): PredGuid, the CMC with the numeric predictor
   through the skip (Artemis I), its direct mode (Artemis II).
-- **Shenzhou and the predictor: decided, not built.** No landing range is published (searched twice);
+- ~~**Shenzhou and the predictor: decided, not built.**~~ **Closed as documented in 0.9.17.** No landing range is published (searched twice);
   a predictor aimed at the 3,000 km estimate would only reproduce it.
-- **Six Earth profiles fly without rotation** (no inclination found): Artemis II, Hayabusa 2, Luna
+- ~~**Six Earth profiles fly without rotation**~~ **Done in 0.9.17** for Freedom 7, Liberty Bell 7 and Hayabusa 2; Artemis II and Luna 16/24 closed as documented. (no inclination found): Artemis II, Hayabusa 2, Luna
   16 and 24, Freedom 7, Liberty Bell 7.
 - **The low-orbit capsules' peaks** still run above flown (Gemini VII 5.36 vs 4.5 g with sourced
   state and target; Soyuz and Dragon on estimated targets).

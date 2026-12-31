@@ -274,6 +274,12 @@ export default defineConfig(({ mode, command }) => {
             // MOBILE the other bundles are additionally pruned off-device
             // (streamed via S3), so referencing them here would 404 the install.
             'client/data/i18n/en-US.*.json',
+            // Each locale's i18n route map (14 files, under 1 KB each). The page an older service
+            // worker serves runs that build's code, which fetches its own routes.<version>.json; a
+            // deploy removes it from the server, so without this the first load after a deploy
+            // fails with "500 Internal Error" (Firefox on iOS, 2026-12-30). check-precache-budget
+            // fails the build if one is missing.
+            'client/_app/immutable/i18n/*/routes.*.json',
             // Keep a `prerendered/`-prefixed pattern here: @vite-pwa's
             // buildGlobPatterns force-adds prerendered/**/*.{html,json} (~60 MB
             // of data JSON → blows the precache budget) UNLESS some pattern

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
  * Close-out gates: everything a branch must pass before it is pushed for release, in one run, with
- * one PASS / FAIL / NOT RUN table at the end. It is `preflight:full` plus the three gaps CLAUDE.md
- * names (§"Preflight is NOT a byte-for-byte CI mirror": stale tooling after a rebase, lint caches,
- * the coverage gate) and the full e2e on every Playwright project (§"Before tagging or releasing").
+ * one PASS / FAIL / NOT RUN table at the end. It is `preflight:full` with the unit suite run once,
+ * with coverage, plus the gaps CLAUDE.md names (§"Preflight is NOT a byte-for-byte CI mirror": stale
+ * tooling after a rebase, lint caches). The full e2e on every Playwright project is opt-in since
+ * 0.9.17 (operator: release e2e runs on CI's docker-e2e, AGENTS.md §"Before tagging or releasing").
  *
- *   npm run close-out                       # every gate
+ *   npm run close-out                       # every gate but the full e2e
+ *   npm run close-out -- --with-full-e2e    # and the full e2e on the three projects here
  *   npm run close-out -- --skip=e2e,docs    # leave gates out (they show NOT RUN)
  *   npm run close-out -- --only=tooling,lint-cold
  *   npm run close-out -- --list             # the gates, nothing run
@@ -33,8 +35,16 @@ export const GATES = [
   },
   {
     id: 'preflight',
-    what: 'preflight:full (typecheck, lint, tests, data, build with route budgets, docs)',
-    run: ['npm', 'run', 'preflight:full'],
+    what: 'preflight:full with coverage (typecheck, lint, the unit suite once with the coverage gate, data, build with route budgets, docs)',
+    run: [
+      'node',
+      'scripts/with-lock.mjs',
+      'preflight',
+      '--',
+      'npm',
+      'run',
+      'preflight:full:coverage:body',
+    ],
   },
   {
     id: 'lint-cold',
@@ -42,16 +52,12 @@ export const GATES = [
     run: ['bash', '-c', 'npx prettier --check --no-cache . && npx eslint --no-cache .'],
   },
   {
-    id: 'coverage',
-    what: 'the coverage gate (vite.config.ts thresholds)',
-    run: ['npm', 'run', 'test:coverage'],
-  },
-  {
     id: 'e2e-desktop',
     what: 'full Playwright suite, desktop-chromium, one worker',
     run: ['npx', 'playwright', 'test', '--workers=1', '--project=desktop-chromium'],
     needs: ['preflight'],
     group: 'e2e',
+    optIn: true,
   },
   {
     id: 'e2e-mobile',
@@ -59,6 +65,7 @@ export const GATES = [
     run: ['npx', 'playwright', 'test', '--workers=1', '--project=mobile-chromium'],
     needs: ['preflight'],
     group: 'e2e',
+    optIn: true,
   },
   {
     id: 'e2e-landscape',
@@ -66,6 +73,7 @@ export const GATES = [
     run: ['npx', 'playwright', 'test', '--workers=1', '--project=mobile-landscape-chromium'],
     needs: ['preflight'],
     group: 'e2e',
+    optIn: true,
   },
 ];
 
@@ -78,9 +86,11 @@ export function planGates(args, gates = GATES) {
   const only = listArg(args, 'only');
   const skip = listArg(args, 'skip');
   const named = (g, names) => names.includes(g.id) || (g.group && names.includes(g.group));
+  const optIn = args.includes('--with-full-e2e');
   return gates.map((g) => ({
     ...g,
-    selected: (only.length === 0 || named(g, only)) && !named(g, skip),
+    // An opt-in gate (the full local e2e) runs only when asked for by name or --with-full-e2e.
+    selected: (only.length === 0 ? !g.optIn || optIn : named(g, only)) && !named(g, skip),
   }));
 }
 
@@ -141,7 +151,12 @@ async function main() {
   const results = new Map();
   for (const g of plan) {
     if (!g.selected) {
-      results.set(g.id, { status: 'NOT RUN', note: 'skipped by option' });
+      results.set(g.id, {
+        status: 'NOT RUN',
+        note: g.optIn
+          ? 'release e2e runs on CI (docker-e2e); --with-full-e2e to run here'
+          : 'skipped by option',
+      });
       continue;
     }
     const unmet = (g.needs ?? []).filter((n) => results.get(n)?.status !== 'PASS');

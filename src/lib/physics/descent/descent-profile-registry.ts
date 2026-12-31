@@ -74,6 +74,15 @@ export interface ArchetypeParams {
   parachuteCdA?: number;
   /** Terminal-descent drag area Cd·A (m²) for the Venus aeroshell coast. */
   terminalCdA?: number;
+  /** The first parachute's reefing stages and fill time (the drogue on an Earth capsule, the
+   *  disk-gap-band on Mars): EDLPhase.reefing / fillS (ADR-088 amendment, 0.9.17). */
+  parachuteReefing?: { frac: number; untilS: number }[];
+  parachuteFillS?: number;
+  /** The first parachute's opening overshoot (EDLPhase.openingOvershoot). */
+  parachuteOvershoot?: number;
+  /** An Earth capsule's main canopies: their reefing stages and fill time. */
+  mainReefing?: { frac: number; untilS: number }[];
+  mainFillS?: number;
   /** Beagle 2: altitude (m) the pilot chute goes and the main opens (absent: one chute). */
   mainChuteAltM?: number;
   /** Beagle 2: the pilot chute's drag area with the body it pulls (m²). */
@@ -134,6 +143,17 @@ type ArchetypeBuilder = (p: ArchetypeParams) => EDLPhase[];
 /** Lunar powered descent. With `brakingFpaDeg` it flies from orbit like the real landers —
  *  a braking burn at a shallow angle down to the high-gate speed, an approach, a vertical
  *  final from low gate; without it, a single vertical terminal burn (the short-form profile). */
+/** The staged opening of a canopy, when the profile gives one (ADR-088 amendment, 0.9.17). */
+const opening = (
+  reefing?: { frac: number; untilS: number }[],
+  fillS?: number,
+  openingOvershoot?: number,
+) => ({
+  ...(reefing ? { reefing } : {}),
+  ...(fillS !== undefined ? { fillS } : {}),
+  ...(openingOvershoot !== undefined ? { openingOvershoot } : {}),
+});
+
 const LUNAR_POWERED: ArchetypeBuilder = (p) => {
   const common = {
     kind: 'powered_retro' as const,
@@ -264,6 +284,7 @@ const MARS_PARACHUTE_RETRO: ArchetypeBuilder = (p) => {
       kind: 'parachute',
       endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 1500 },
       cdA: p.parachuteCdA ?? 120,
+      ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
       jettisonKg: p.heatshieldKg ?? 100,
       events: ['parachute_deploy', 'heatshield_sep'],
     },
@@ -277,6 +298,7 @@ const MARS_AIRBAG: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 300 },
     cdA: p.parachuteCdA ?? 60,
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 90,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -338,6 +360,7 @@ const MARS_SKYCRANE: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 1800 },
     cdA: p.parachuteCdA ?? 200,
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 380,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -367,6 +390,7 @@ const VENUS_AEROSHELL: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 47000 },
     cdA: p.parachuteCdA ?? 24,
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     events: ['parachute_deploy'],
   },
   {
@@ -446,6 +470,7 @@ const TITAN_PARACHUTE: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 120000 },
     cdA: p.parachuteCdA ?? 12,
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 80,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -471,6 +496,7 @@ const JUPITER_PROBE: ArchetypeBuilder = (p) => [
     kind: 'parachute',
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 50000 },
     cdA: p.parachuteCdA ?? 8,
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 150,
     events: ['parachute_deploy', 'heatshield_sep'],
   },
@@ -505,6 +531,7 @@ const EARTH_CAPSULE_REENTRY: ArchetypeBuilder = (p) => [
     kind: 'parachute', // drogue — stabilises through the transonic band
     endTrigger: { type: 'altitude_m', value: p.terminalHandoffAltM ?? 3000 },
     cdA: p.parachuteCdA ?? 30,
+    ...opening(p.parachuteReefing, p.parachuteFillS, p.parachuteOvershoot),
     jettisonKg: p.heatshieldKg ?? 0,
     events: ['parachute_deploy'],
   },
@@ -512,6 +539,7 @@ const EARTH_CAPSULE_REENTRY: ArchetypeBuilder = (p) => [
     kind: 'parachute', // main canopies — the drogue is released as they open
     endTrigger: { type: 'ground', value: 0 },
     cdA: p.terminalCdA ?? 900,
+    ...opening(p.mainReefing, p.mainFillS),
     events: ['parachute_jettison'],
   },
 ];
@@ -616,6 +644,13 @@ export interface RawDescentProfile {
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
   entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  /** The lander's own atmosphere, reconstructed from its entry accelerometers (0.9.17, ADR-088
+   *  amendment), carried in its profile so only that mission's visit loads it. `rows` are [height
+   *  above the landing site (m), density kg/m3, pressure Pa], every 1 km to 40 km and every 5 km
+   *  above (log-median of the source rows within +-0.25 / +-1 km), plus the lowest measured row;
+   *  below it, on to the surface hydrostatically on that row's own scale height (H = p / rho g).
+   *  `source` names the data set and how its heights were put on the landing-site datum. */
+  atmosphere?: { source: string; rows: [number, number, number][] };
   entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
   /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
    *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
@@ -664,6 +699,7 @@ export function expandDescentProfile(raw: RawDescentProfile): DescentProfile {
     targetDownrangeKm: raw.targetDownrangeKm,
     ...(raw.entryGuidance ? { entryGuidance: raw.entryGuidance } : {}),
     ...(raw.entryBankSchedule ? { entryBankSchedule: raw.entryBankSchedule } : {}),
+    ...(raw.atmosphere ? { atmosphere: raw.atmosphere.rows } : {}),
     ...(raw.entryInitialRollDeg != null ? { entryInitialRollDeg: raw.entryInitialRollDeg } : {}),
     ...(raw.entryDirect ? { entryDirect: true } : {}),
     ...(raw.entryInclinationDeg != null ? { entryInclinationDeg: raw.entryInclinationDeg } : {}),

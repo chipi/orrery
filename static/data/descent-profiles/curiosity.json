@@ -7,28 +7,34 @@
     "lon": 137.44022
   },
   "entryState": {
-    "altitudeM": 125000,
+    "altitudeM": 131060,
     "velocityMs": 5845.4,
     "flightPathAngleDeg": 15.474
   },
   "entryMassKg": 3300,
-  "entryCdA": 24,
+  "entryCdA": 26,
+  "entrySpeedFrame": "inertial",
+  "entryInclinationDeg": 5.2,
+  "atmosphere": {"source":"MSL (Curiosity), 6 Aug 2012. PDS4 msledl_bundle, BU_PDS_EDLdata.tab (NMSU PDS Atmospheres Node): 'Height is measured above the MSL landing site'; 134.1 km to mortar fire at 12.06 km.","rows":[[0,0.016382,661.62],[1000,0.014944,603.55],[2000,0.013632,550.58],[3000,0.012436,502.26],[4000,0.011344,458.18],[5000,0.010349,417.97],[6000,0.0094405,381.28],[7000,0.0086119,347.82],[8000,0.0078561,317.29],[9000,0.0071666,289.44],[10000,0.0065376,264.04],[11000,0.0059638,240.87],[12000,0.0054404,219.73],[12061,0.00541,218.5],[13000,0.004926,197.3],[14000,0.004478,178.1],[15000,0.004601,182],[16000,0.00437,171.7],[17000,0.004087,157.2],[18000,0.00378,143.2],[19000,0.00357,131.7],[20000,0.003251,118.1],[21000,0.0029795,106.8],[22000,0.0027205,96.695],[23000,0.002496,87.13],[24000,0.0022655,78.4],[25000,0.002045,70.51],[26000,0.001858,63.35],[27000,0.0016775,56.88],[28000,0.001521,51.04],[29000,0.0013715,45.75],[30000,0.0012495,40.96],[31000,0.001123,36.62],[32000,0.0009961,32.76],[33000,0.0008931,29.34],[34000,0.000806,26.25],[35000,0.0007224,23.47],[36000,0.0006496,20.97],[37000,0.0005859,18.72],[38000,0.000527,16.7],[39000,0.0004719,14.885],[40000,0.000424,13.27],[45000,0.0002387,7.4115],[50000,0.0001376,4.1315],[55000,0.00007393,2.2675],[60000,0.00004191,1.266],[65000,0.00002508,0.6733],[70000,0.00001365,0.3336],[75000,0.000007121,0.1558],[80000,0.0000033965,0.065715],[85000,0.000001284,0.026435],[90000,4.887e-7,0.01221],[95000,2.445e-7,0.006032],[100000,1.189e-7,0.002975],[105000,6.142e-8,0.001467],[110000,3.0285e-8,0.0007004],[115000,1.468e-8,0.0003317],[120000,7.453e-9,0.000143],[125000,2.903e-9,0.00005723],[130000,9.999e-10,0.00002524]]},
   "liftToDragRatio": 0.17,
   "estimatedFields": [
+    "entryInclinationDeg",
     "entryCdA",
     "liftToDragRatio"
   ],
   "retroPropellantKg": 450,
   "archetype": "MARS_SKYCRANE",
   "params": {
-    "chuteDeployAltM": 11900,
+    "chuteDeployAltM": 12061,
     "terminalHandoffAltM": 1670,
     "finalPhaseAltM": 21,
     "parachuteCdA": 200,
     "heatshieldKg": 380,
     "backshellKg": 630,
     "ispS": 225,
-    "terminalVelocityMs": 0.75
+    "terminalVelocityMs": 0.75,
+    "parachuteFillS": 0.635,
+    "parachuteOvershoot": 1.662
   },
   "source_tier": "flagship",
   "provenance": [
@@ -43,7 +49,10 @@
     {
       "l": "Curiosity confirmed times (docs/research/sources/2026-11-23-mars-landings-record.md, JPL timeline, PDT): chute 22:15:04.9, heat shield 22:15:24.6 (19.7 s later), rover separation 22:17:38.6, touchdown 22:17:57.3",
       "u": "https://www.jpl.nasa.gov/news/timeline-of-major-mission-events-during-curiositys-landing/"
-    }
+    },
+    {"l": "Parachute fill (0.9.17): this disk-gap-band, reconstructed from flight (Reconstruction of the Mars Science Laboratory Parachute Performance and Comparison to the Descent Simulation, NTRS 20130012763): 'the time from suspension lines stretch to first peak force (inflation) was 0.635 s'; unreefed. Before, a generic 2.5 s. Peak opening load reconstructed at 153.8 kN (Way, NTRS 20180006292, Table 1); the model reads 124.8 kN, deploying at 669 Pa where the reconstruction has 474 Pa at peak load (the entry fit, an open item).", "u": "https://ntrs.nasa.gov/api/citations/20130012763/downloads/20130012763.pdf"},
+    {"l": "Mars entry fit (0.9.17): Curiosity flies its own measured atmosphere (mars-entry-atmospheres.ts, from MSL's own reconstruction (PDS4 msledl_bundle, BU_PDS_EDLdata.tab)), entry interface at 131.1 km above the site (radius 3,522.2 km less the file's 3,391.1 km; it was 125 km), Mars's rotation on a 5.2° inclination derived from its track (heading 93.4° at 3.9 S), the sourced 5,845.4 m/s read as inertial, and mortar fire at the file's 12.06 km (the parachute reconstruction's 7,118 m is geodetic). The estimated drag area goes 24 -> 26 m² (about Cd 1.65 on the 4.5 m aeroshell), fitted to the chute state: 252.6 s, 436 m/s, 515 Pa against 259 s, about 404 m/s and 493.6 Pa (NTRS 20130012763); touchdown 433 s against 431.5."},
+    {"l": "Parachute opening overshoot 1.662 (0.9.17): over its fill the drag area rises to 1.662 times its steady value and settles back over one more fill time. Way (NTRS 20180006292): 'For MSL the over-inflation factor was estimated as CX = 1.407', and at Mach 1.7 the opening 'would be estimated by assuming an effective supersonic drag coefficient that was 66.2% higher than the steady-state, incompressible drag coefficient'. Peak opening load 155.3 kN against the reconstructed 153.8 kN (Way, Table 1)."}
   ],
   "beats": [
     {

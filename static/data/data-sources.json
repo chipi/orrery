@@ -2923,6 +2923,21 @@
           "u": "https://commons.wikimedia.org/wiki/File:X-37b_at_NASA_Kennedy_Space_Center_Shuttle_Landing_Facility_2019,_Oct._27.jpg"
         }
       ]
+    },
+    {
+      "id": "gaskell-itokawa-shape",
+      "name": "Gaskell Itokawa Shape Model (Hayabusa AMICA)",
+      "catalog": "Gaskell, R., Saito, J., Ishiguro, M., Kubota, T., Hashimoto, T., Hirata, N., Abe, S., Barnouin-Jha, O., and Scheeres, D., Gaskell Itokawa Shape Model V1.0. HAY-A-AMICA-5-ITOKAWASHAPE-V1.0. NASA Planetary Data System, 2008",
+      "version": "1.0",
+      "category": "planetary-model",
+      "description": "Asteroid 25143 Itokawa's shape, built from 775 images of Hayabusa's AMICA camera. /fly draws Itokawa with it, the Q=64 model thinned to every fourth vertex (3,072 triangles); the other small bodies stay drawn rocks on their published axis ratios.",
+      "source_url": "https://arcnav.psi.edu/urn:nasa:pds:gaskell.ast-itokawa.shape-model",
+      "license_short": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_rationale": "The PDS Small Bodies Node publishes the dataset as public domain under CC0 1.0; the citation above is the one the dataset asks for.",
+      "used_on": [
+        "fly"
+      ]
     }
   ]
 }

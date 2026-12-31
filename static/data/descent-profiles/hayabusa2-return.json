@@ -16,6 +16,8 @@
   },
   "entryMassKg": 16,
   "entryCdA": 0.144,
+  "entryInclinationDeg": 63,
+  "entrySpeedFrame": "relative",
   "params": {
     "chuteDeployAltM": 10000,
     "terminalHandoffAltM": 9900,
@@ -30,7 +32,8 @@
     "entryMassKg",
     "entryCdA",
     "params.parachuteCdA",
-    "params.terminalCdA"
+    "params.terminalCdA",
+    "entryInclinationDeg"
   ],
   "provenance": [
     {
@@ -40,6 +43,10 @@
     {
       "l": "Secondary: \"The SRC re-entered the atmosphere at approximately a 12° angle\" (seismic study, 2025); mass 16 kg and diameter 0.4 m from the review, Atmosphere 2023; landing point near Woomera, about 31 S 136 E, an estimate; entry altitude, drag area and chute size estimated",
       "u": "https://arxiv.org/pdf/2505.16072"
+    },
+    {
+      "l": "Entry inclination 63° (0.9.17), derived, an estimate (60-66°): JAXA's fireball guide has the capsule 'fly from the northwest direction' to the Woomera range, and Sansom et al. (arXiv 2111.02235) put the 57 km re-entry point almost directly above Coober Pedy (29.01 S, 134.75 E); the great circle from there to the landing area (31 S, 136 E) heads 148°, so cos i = cos 30° × sin 148° gives i = 63°. The 12 km/s is JAXA's stated entry speed with no frame given; reading it as Earth-relative is an estimate.",
+      "u": "https://arxiv.org/abs/2111.02235"
     }
   ]
 }

@@ -36,7 +36,7 @@ import {
   SURFACE_DENSITY_KGM3,
 } from './descent-physics-constants';
 import { ATM_PROFILE, interpAtm } from './descent-atmosphere-tables';
-import { EARTH_SIDEREAL_DAY_S } from '../util/constants';
+import { EARTH_SIDEREAL_DAY_S, MARS_SIDEREAL_DAY_S } from '../util/constants';
 // Powered-descent throttle law now lives in the kernel SYSTEMS layer (ADR-087).
 import { poweredDescentThrottle } from '../systems/powered-descent';
 // Entry range control (the bank solve and the lift-up hold) lives there too (ADR-087, 2026-12-09).
@@ -215,6 +215,19 @@ export interface EDLPhase {
   ispS?: number;
   /** Effective drag area Cd·A (m²) — parachute/aeroshell override the entry value. */
   cdA?: number;
+  /** A reefed canopy's stages (ADR-088 amendment, 0.9.17): it holds `frac` of the drag area it
+   *  adds (above the area it opens from) until `untilS` after deploy, stage after stage, then
+   *  opens fully. Absent: one stage. */
+  reefing?: { frac: number; untilS: number }[];
+  /** Time (s) the canopy takes to fill to each stage's drag area, linearly from the previous one.
+   *  Set with `reefing`, or alone (Mars's unreefed disk-gap-band, MSL's 0.635 s). Absent with no
+   *  reefing: the generic ramp below. */
+  fillS?: number;
+  /** The opening's overshoot (0.9.17): over the full-open stage's fill the drag area rises to
+   *  this many times its steady value, then settles back over one more fill time (an
+   *  infinite-mass supersonic opening: MSL's Cx 1.407 times its Mach efficiency, 1.662 at Mach
+   *  1.7, Way NTRS 20180006292). Absent: 1, no overshoot. */
+  openingOvershoot?: number;
   /** Flight-path angle below horizontal (deg). Default: entry keeps the profile
    *  entry angle; every other kind goes near-vertical (90°). */
   flightPathAngleDeg?: number;
@@ -308,6 +321,9 @@ export interface DescentProfile {
    *  next. A profile carrying it flies it, the roll chasing each command at the CM's roll
    *  acceleration; no guidance runs in the browser. */
   entryBankSchedule?: { tS: number; cos: number; rollDeg?: number; mode?: string }[];
+  /** The lander's own measured atmosphere, [height above the site (m), kg·m⁻³, Pa] rows, in place
+   *  of the body's (0.9.17: the Mars landers' entry reconstructions, in their profiles' `atmosphere`). */
+  atmosphere?: readonly (readonly [number, number, number])[];
   entryGuidance?: 'apollo-cmc' | 'predictor-corrector' | 'predguid';
   /** The CMC's initial roll (deg) in place of lift-up: Orion's PredGuid limits its pre-selected 0°
    *  bank to 15° (AAS 24-174, flown flat at 15° on Artemis I). */
@@ -438,8 +454,12 @@ export interface DescentSummary {
   /** Beats in chronological order. */
   events: DescentEvent[];
   totalDurationS: number;
-  /** Peak felt deceleration. */
+  /** Peak felt deceleration over the whole descent, the parachute openings included. */
   peakDecel: { t: number; g: number; altKm: number };
+  /** Peak felt deceleration of the entry phase alone (phase 0, before the first parachute or
+   *  jettison): what a flown entry peak and an entry load limit describe. The model opens a canopy
+   *  at once, with no inflation time, so its opening can read above the entry pulse. */
+  entryPeakDecel: { t: number; g: number; altKm: number };
   /** Peak aero-heating proxy. */
   peakHeat: { t: number; altKm: number; flux: number };
   /** Speed at touchdown (m·s⁻¹). */
@@ -673,15 +693,15 @@ export function integrateDescent(
   // prograde track, and the centrifugal ω²·r·cos²φ outward (0.03 m/s², but near orbital speed
   // ~3 % of what gravity nets over v²/r; φ taken as the landing latitude). An inertial entry state
   // is converted to air-relative here.
-  const rotOmegaCosI =
-    body === 'earth' && profile.entryInclinationDeg != null
-      ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg * DEG2RAD)) / EARTH_SIDEREAL_DAY_S
-      : 0;
+  // Mars's rotation the same way (0.9.17): a Mars lander with an entry inclination flies it.
+  const siderealDayS =
+    body === 'earth' ? EARTH_SIDEREAL_DAY_S : body === 'mars' ? MARS_SIDEREAL_DAY_S : undefined;
+  const rotating = siderealDayS !== undefined && profile.entryInclinationDeg != null;
+  const rotOmegaCosI = rotating
+    ? (2 * Math.PI * Math.cos(profile.entryInclinationDeg! * DEG2RAD)) / siderealDayS!
+    : 0;
   const airAlong = (alt: number) => rotOmegaCosI * (R_BODY_M[body] + alt);
-  const omegaSq =
-    body === 'earth' && profile.entryInclinationDeg != null
-      ? ((2 * Math.PI) / EARTH_SIDEREAL_DAY_S) ** 2
-      : 0;
+  const omegaSq = rotating ? ((2 * Math.PI) / siderealDayS!) ** 2 : 0;
   const cos2Lat = Math.cos(profile.landingSite.lat * DEG2RAD) ** 2;
   /** The centrifugal acceleration outward (m/s²) at height `alt`. */
   const centrifugalUp = (alt: number) => omegaSq * (R_BODY_M[body] + alt) * cos2Lat;
@@ -724,6 +744,12 @@ export function integrateDescent(
   // explicit Euler turns into a spurious multi-g opening spike). Only increases
   // ramp; a jettison (area drop) is instant.
   let deployFromCdA = profile.phases[0]?.cdA ?? profile.entryCdA;
+  let lastCdA: number; // the drag area flown on the last step
+  // A lander's own measured atmosphere where it has one, else the body's.
+  const atm = profile.atmosphere;
+  const airDensity = (hm: number) => (atm ? interpAtm(atm, hm, 1) : bodyAirDensity(hm, body));
+  const ambientPressure = (hm: number) =>
+    atm ? interpAtm(atm, hm, 2) : bodyAmbientPressurePa(hm, body);
   // Base chute-inflation time. Real reefed mains disreef over several seconds;
   // bigger area jumps take longer to inflate, so the per-deploy time scales
   // (mildly) with the area ratio — this spreads the opening shock to the
@@ -766,12 +792,13 @@ export function integrateDescent(
   const states: DescentState[] = [];
   const events: DescentEvent[] = [];
   let peakDecel = { t: 0, g: 0, altKm: h / 1000 };
+  let entryPeakDecel = { t: 0, g: 0, altKm: h / 1000 };
   let peakHeat = { t: 0, altKm: h / 1000, flux: 0 };
 
   const makeState = (): DescentState => {
     const phase = profile.phases[phaseIndex];
     const sinG = Math.sin(gammaRad); // the live 2-DOF flight-path angle
-    const rho = bodyAirDensity(h, body);
+    const rho = airDensity(h);
     return {
       t,
       altKm: h / 1000,
@@ -831,18 +858,47 @@ export function integrateDescent(
     if (!dynamicalGamma) gammaRad = gammaDegFor(phase, profile) * DEG2RAD;
     const sinG = Math.sin(gammaRad);
     const cosG = Math.cos(gammaRad);
-    const rho = bodyAirDensity(h, body);
+    const rho = airDensity(h);
     const g = bodyGravity(h, body);
     // Cd·A with inflation ramp: a deploy grows the drag area from the prior
     // phase's over INFLATION_S; a jettison (smaller area) applies instantly.
     const targetCdA = phase.cdA ?? profile.entryCdA;
     let cdA = targetCdA;
-    if (targetCdA > deployFromCdA) {
+    if (phase.reefing || phase.fillS !== undefined) {
+      // Staged opening: each stage's area, reached over `fillS` from the one before.
+      const el = t - phaseStartT;
+      const stages = phase.reefing ?? [];
+      let k = stages.findIndex((st) => el < st.untilS);
+      if (k < 0) k = stages.length;
+      // A stage's `frac` is of what the canopy adds to the area it opens from (the body, or the
+      // drogue a main replaces), so a reefed stage never flies with less drag than before it.
+      const areaOf = (i: number) =>
+        i < stages.length
+          ? deployFromCdA + stages[i].frac * (targetCdA - deployFromCdA)
+          : targetCdA;
+      const fromCdA = k === 0 ? deployFromCdA : areaOf(k - 1);
+      const stageStart = k === 0 ? 0 : stages[k - 1].untilS;
+      const to = areaOf(k);
+      const fill = phase.fillS ?? 1;
+      const frac = Math.min(1, (el - stageStart) / Math.max(1e-3, fill));
+      const over = k === stages.length ? (phase.openingOvershoot ?? 1) : 1;
+      if (over !== 1 && to > fromCdA) {
+        const peak = to * over;
+        const into = (el - stageStart) / Math.max(1e-3, fill);
+        cdA =
+          into < 1
+            ? fromCdA + (peak - fromCdA) * into
+            : into < 2
+              ? peak + (to - peak) * (into - 1)
+              : to;
+      } else cdA = to > fromCdA ? fromCdA + (to - fromCdA) * frac : to;
+    } else if (targetCdA > deployFromCdA) {
       const ratio = targetCdA / Math.max(1e-6, deployFromCdA);
       const inflationS = Math.min(8, INFLATION_BASE_S * Math.sqrt(Math.max(1, ratio)) * 0.25);
       const inflateFrac = Math.min(1, (t - phaseStartT) / inflationS);
       cdA = deployFromCdA + (targetCdA - deployFromCdA) * inflateFrac;
     }
+    lastCdA = cdA;
     const drag = 0.5 * rho * v * v * cdA;
 
     curMode = undefined;
@@ -1028,6 +1084,8 @@ export function integrateDescent(
     }
 
     if (curDecelG > peakDecel.g) peakDecel = { t, g: curDecelG, altKm: h / 1000 };
+    if (phaseIndex === 0 && curDecelG > entryPeakDecel.g)
+      entryPeakDecel = { t, g: curDecelG, altKm: h / 1000 };
     if (opts.stopAtFinalPhase && t > opts.stopAtFinalPhase.afterS) {
       const aeroFps2 = ((curDragN / Math.max(1, mass)) * Math.hypot(1, liftBonus)) / 0.3048;
       if (aeroFps2 < opts.stopAtFinalPhase.exitFps2) belowFinalExit = true;
@@ -1100,7 +1158,7 @@ export function integrateDescent(
     // pressure crushes the probe, not at a ground the body doesn't have. Let the
     // probe sink below the datum until the pressure trigger fires.
     if (phase.endTrigger.type === 'pressure_pa') {
-      if (bodyAmbientPressurePa(h, body) >= phase.endTrigger.value) {
+      if (ambientPressure(h) >= phase.endTrigger.value) {
         pushEvent('probe_signal_lost');
         break;
       }
@@ -1117,15 +1175,17 @@ export function integrateDescent(
     // triggers advance to the next phase (staying on the last if exhausted).
     if (
       phase.endTrigger.type !== 'ground' &&
-      triggerMet(phase.endTrigger, h, v, t - phaseStartT, bodyAmbientPressurePa(h, body))
+      triggerMet(phase.endTrigger, h, v, t - phaseStartT, ambientPressure(h))
     ) {
       if ((opts.stopAtEntryEnd || opts.stopAtChute) && phaseIndex === 0) {
         stoppedEarly = true;
         break;
       }
       if (phaseIndex < profile.phases.length - 1) {
-        // Remember the drag area we're leaving so the next phase inflates FROM it.
-        deployFromCdA = phase.cdA ?? profile.entryCdA;
+        // Remember the drag area we're leaving so the next phase inflates FROM it (a staged
+        // canopy cut while still reefed leaves at its reefed area).
+        deployFromCdA =
+          phase.reefing || phase.fillS !== undefined ? lastCdA : (phase.cdA ?? profile.entryCdA);
         phaseIndex += 1;
         phaseStartT = t;
         mass = Math.max(1, mass - (profile.phases[phaseIndex].jettisonKg ?? 0));
@@ -1167,6 +1227,7 @@ export function integrateDescent(
     events,
     totalDurationS: states[states.length - 1].t,
     peakDecel,
+    entryPeakDecel,
     peakHeat,
     touchdownVelocityMs,
     touchdownSuccess: touchdownVelocityMs <= survivable,
@@ -1199,44 +1260,48 @@ function integrateGuidedDescent(profile: DescentProfile, opts: DescentOptions): 
   const holdLiftUpThroughPulse = holdsLiftUpThroughPulse(profile.entryState.velocityMs);
   const run = (u: number): DescentSummary =>
     integrateDescent(profile, { ...opts, entryBankCos: u, holdLiftUpThroughPulse });
+  // A load-limit trial needs only the entry's peak, which ends at the chute: flying each trial
+  // on to the ground under staged canopies made Shenzhou's solve ten full flights (0.9.17).
+  const entryOnly = (u: number): DescentSummary =>
+    integrateDescent(profile, {
+      ...opts,
+      entryBankCos: u,
+      holdLiftUpThroughPulse,
+      stopAtChute: true,
+    });
   const limitG = profile.entryLoadLimitG;
   if (profile.targetDownrangeKm != null) {
     const s = solveRangeControlBank(profile.targetDownrangeKm, run);
-    if (limitG == null || s.result.peakDecel.g <= limitG) {
+    if (limitG == null || s.result.entryPeakDecel.g <= limitG) {
       return {
         ...s.result,
         guidance: { entryBankCos: s.entryBankCos, targetReachable: s.targetReachable },
       };
     }
-    return loadLimitedEntry(run, limitG, s.entryBankCos);
+    return loadLimitedEntry(run, entryOnly, limitG, s.entryBankCos);
   }
-  return loadLimitedEntry(run, limitG ?? Infinity, -1);
+  return loadLimitedEntry(run, entryOnly, limitG ?? Infinity, -1);
 }
 
 /** The bank that keeps an entry's peak at its load limit: the peak falls as the lift turns up, so
  *  a bisection on cos(bank) between `fromCos` and full lift-up; full lift-up if even that is over. */
 function loadLimitedEntry(
   run: (u: number) => DescentSummary,
+  entryOnly: (u: number) => DescentSummary,
   limitG: number,
   fromCos: number,
 ): DescentSummary {
-  const top = run(1);
-  if (top.peakDecel.g >= limitG) {
-    return { ...top, guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
+  if (entryOnly(1).entryPeakDecel.g >= limitG) {
+    return { ...run(1), guidance: { entryBankCos: 1, targetReachable: false, loadLimited: true } };
   }
   let lo = fromCos;
   let hi = 1;
-  let res = top;
   for (let i = 0; i < RANGE_CONTROL.bisectionIters; i += 1) {
     const mid = (lo + hi) / 2;
-    const r = run(mid);
-    if (r.peakDecel.g > limitG) lo = mid;
-    else {
-      hi = mid;
-      res = r;
-    }
+    if (entryOnly(mid).entryPeakDecel.g > limitG) lo = mid;
+    else hi = mid;
   }
-  return { ...res, guidance: { entryBankCos: hi, targetReachable: false, loadLimited: true } };
+  return { ...run(hi), guidance: { entryBankCos: hi, targetReachable: false, loadLimited: true } };
 }
 
 /** The last hop of a bounce series (m): below this the ball reads as rolling. */

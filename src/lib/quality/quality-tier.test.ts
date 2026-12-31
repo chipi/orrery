@@ -6,6 +6,7 @@ import {
   ALL_TIERS,
   resolveQualitySync,
   resolveQualitySource,
+  offersDemotion,
   detectAutoTier,
   resolveQuality,
   kickOffBackgroundDetect,
@@ -286,5 +287,14 @@ describe('earthDayMap', () => {
       'high',
       'cinematic',
     ]);
+  });
+});
+
+describe('offersDemotion', () => {
+  it('suggests a lower tier only when the tier was not chosen', () => {
+    expect(offersDemotion('detect-gpu')).toBe(true);
+    expect(offersDemotion('fallback')).toBe(true);
+    expect(offersDemotion('user-choice')).toBe(false);
+    expect(offersDemotion('url')).toBe(false);
   });
 });

@@ -233,8 +233,18 @@ function runShell(label, line) {
   }
 }
 
+// --with-coverage (`npm run preflight:coverage`, 0.9.17, operator): the unit suite runs once, with
+// coverage, in place of the plain or --changed run; it used to run the suite and then again for
+// coverage.
+const WITH_COVERAGE = process.argv.includes('--with-coverage');
+const COVERAGE_STEP = ['tests (coverage)', 'npm', ['run', 'test:coverage']];
+
 const PLAN_TO_STEPS = {
-  full: [['Full preflight (mirror of CI)', 'npm', ['run', 'preflight:full:body']]],
+  full: [
+    WITH_COVERAGE
+      ? ['Full preflight with coverage', 'npm', ['run', 'preflight:full:coverage:body']]
+      : ['Full preflight (mirror of CI)', 'npm', ['run', 'preflight:full:body']],
+  ],
   docs: [['check-no-secrets', 'npm', ['run', 'check-no-secrets:all']]],
   noop: [['noop', 'true', []]],
 };
@@ -242,6 +252,15 @@ const PLAN_TO_STEPS = {
 // Build the dispatch steps for mode "code", "tests", "data", "messages",
 // "audio", "static". Each mode is materialised as a list of [label, cmd, args].
 function planSteps(mode) {
+  const steps = planStepsPlain(mode);
+  if (!WITH_COVERAGE || mode === 'full') return steps;
+  // The coverage run replaces the --changed run, or is added where a mode has no tests step.
+  const i = steps.findIndex(([label]) => label === 'tests (--changed)');
+  if (i >= 0) return steps.map((st, k) => (k === i ? COVERAGE_STEP : st));
+  return [...steps.filter(([label]) => label !== 'noop'), COVERAGE_STEP];
+}
+
+function planStepsPlain(mode) {
   if (PLAN_TO_STEPS[mode]) return PLAN_TO_STEPS[mode];
   switch (mode) {
     case 'code':
@@ -294,7 +313,10 @@ fetchBase();
 const files = getChangedFiles();
 if (files === null) {
   // Defensive: couldn't read git → run full.
-  run('Full preflight (could not read git diff)', 'npm', ['run', 'preflight:full:body']);
+  run('Full preflight (could not read git diff)', 'npm', [
+    'run',
+    WITH_COVERAGE ? 'preflight:full:coverage:body' : 'preflight:full:body',
+  ]);
   process.exit(0);
 }
 
@@ -305,7 +327,7 @@ const plan = pickPlan({ cats, otherFiles });
 console.log(`▶ smart-preflight plan: ${plan.mode.toUpperCase()} — ${plan.reason}`);
 console.log(`  cats: ${JSON.stringify(cats)}`);
 
-if (plan.mode === 'noop') {
+if (plan.mode === 'noop' && !WITH_COVERAGE) {
   console.log('✓ nothing to do');
   process.exit(0);
 }
@@ -313,6 +335,11 @@ if (plan.mode === 'noop') {
 const steps = [...planSteps(plan.mode)];
 if (files.some((f) => f.startsWith('docs/')) && !steps.some(([l]) => l.startsWith('Full'))) {
   steps.push(['docs build (VitePress)', 'npm', ['run', 'docs:build']]);
+}
+// --plan-only: print the steps this diff would run, and run none.
+if (process.argv.includes('--plan-only')) {
+  for (const [label, cmd, args] of steps) console.log(`${label}: ${cmd} ${args.join(' ')}`);
+  process.exit(0);
 }
 for (const [label, cmd, args] of steps) {
   if (cmd === 'sh') runShell(label, args[0]);

@@ -12,8 +12,16 @@
       "label": "LAUNCH",
       "note": "Vostok-K from Baikonur Site 1 1962-08-12 08:02 UTC."
     },
+    "retrofire": {
+      "label": "RETROFIRE",
+      "note": "The retrorocket fires for the return, at about 1962-08-15 06:16 UTC (an approximate time)."
+    },
+    "ejection": {
+      "label": "EJECTION",
+      "note": "Popovich ejects from the descent sphere and comes down under his own parachute, 06:46 UTC."
+    },
     "eject-land": {
-      "label": "EJECT + LAND",
+      "label": "LANDING",
       "note": "Landed near Karaganda 1962-08-15 06:59 UTC."
     }
   }

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { isRockBody, rockAxes, rockGeometry, silhouette } from './fly-rock';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import {
+  hasShapeModel,
+  isRockBody,
+  rockAxes,
+  rockGeometry,
+  shapeModelGeometry,
+  silhouette,
+} from './fly-rock';
 
 describe('fly-rock', () => {
   it('keeps a unit-sphere volume and the published long axis', () => {
@@ -52,5 +61,49 @@ describe('silhouette — the shapes the sources name', () => {
   });
   it('a body without a named shape keeps its rock', () => {
     expect(silhouette('vesta', at(0.3, 1, 0))).toBe(1);
+  });
+});
+
+// Itokawa's published shape (0.9.17): the Gaskell model, thinned to 3,072 triangles.
+describe('Itokawa flies its shape model', () => {
+  const doc = JSON.parse(
+    readFileSync(resolve(process.cwd(), 'static/data/shape-models/itokawa.json'), 'utf8'),
+  ) as { positions: number[]; indices: number[] };
+
+  it('the file is the thinned model: 3,072 triangles, closed, long axis on x', () => {
+    expect(doc.indices.length / 3).toBe(3072);
+    const geo = shapeModelGeometry(doc);
+    geo.computeBoundingBox();
+    const s = new THREE.Vector3();
+    geo.boundingBox!.getSize(s);
+    expect(s.x).toBeGreaterThan(s.y);
+    expect(s.y).toBeGreaterThan(s.z);
+    // 558 x 301 x 241 m in the model; the published extents are 535 x 294 x 209 m.
+    expect(s.x / s.z).toBeGreaterThan(2);
+    expect(s.x / s.z).toBeLessThan(2.7);
+  });
+
+  it("is scaled to a unit sphere's volume, as the stand-in rocks are", () => {
+    const geo = shapeModelGeometry(doc);
+    const p = geo.attributes.position.array as Float32Array;
+    const ix = geo.index!.array;
+    let vol = 0;
+    for (let t = 0; t < ix.length; t += 3) {
+      const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3];
+      vol +=
+        (p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) -
+          p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) +
+          p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c])) /
+        6;
+    }
+    // Positive: every triangle faces out.
+    expect(vol).toBeCloseTo((4 / 3) * Math.PI, 3);
+  });
+
+  it('the stand-in shows until the model loads, and only Itokawa has one', () => {
+    expect(hasShapeModel('itokawa')).toBe(true);
+    expect(hasShapeModel('bennu')).toBe(false);
+    // The stand-in is the icosphere (detail 5), not the 1,617-vertex model.
+    expect(rockGeometry('itokawa').attributes.position.count).not.toBe(1617);
   });
 });

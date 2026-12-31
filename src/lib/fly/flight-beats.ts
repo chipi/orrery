@@ -1380,9 +1380,10 @@ export function flybyBeatAt(id: string, metDays: number): FlightBeat | null {
   let best: FlightBeat | null = null;
   for (const b of flightBeats(id)) {
     if (b.view !== 'flyby') continue;
-    const off = metDays - b.metS / 86_400;
-    if (off < FLYBY_SLOWMO_FROM_DAYS || off > FLYBY_SLOWMO_TO_DAYS) continue;
-    if (!best || Math.abs(off) < Math.abs(metDays - best.metS / 86_400)) best = b;
+    const w = beatWindow(b);
+    if (metDays * 86_400 < w.fromS || metDays * 86_400 > w.toS) continue;
+    if (!best || Math.abs(metDays - b.metS / 86_400) < Math.abs(metDays - best.metS / 86_400))
+      best = b;
   }
   return best;
 }
@@ -1412,6 +1413,37 @@ export function beatSpan(b: FlightBeat): { from: number; to: number } {
 /** The share of a narrow-angle beat's span that plays from behind the craft before the cut: the
  *  moment itself (a third in) is in the camera's view. */
 export const NARROW_ANGLE_CUT = 0.25;
+
+/** The act a beat plays in. */
+export type BeatAct = 'ascent' | 'coast' | 'cruise' | 'descent';
+
+/** Where and when a beat plays, in mission seconds: its act, and the window the film slows into
+ *  (a flyby's slow passage, else `beatSpan`). A `landed` beat's moment is the descent's
+ *  touchdown, which only the loaded descent knows: its window here is the mission file's. */
+export function beatWindow(b: FlightBeat): {
+  act: BeatAct;
+  fromS: number;
+  atS: number;
+  toS: number;
+} {
+  if (b.view === 'flyby')
+    return {
+      act: 'cruise',
+      fromS: b.metS + FLYBY_SLOWMO_FROM_DAYS * 86_400,
+      atS: b.metS,
+      toS: b.metS + FLYBY_SLOWMO_TO_DAYS * 86_400,
+    };
+  const { from, to } = beatSpan(b);
+  const act: BeatAct =
+    b.view === 'liftoff' || b.view === 'separation'
+      ? 'ascent'
+      : b.view === 'landed'
+        ? 'descent'
+        : b.insertMetS != null
+          ? 'coast'
+          : 'cruise';
+  return { act, fromS: from, atS: b.metS, toS: to };
+}
 
 /** The narrow-angle camera's field of view (degrees) at `metS`, or null outside its cut. */
 export function narrowAngleAt(beats: readonly FlightBeat[], metS: number): number | null {

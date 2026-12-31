@@ -346,7 +346,12 @@ function shotPoseAt(
     // frame's foot and the dust a line on the horizon.
     const { cy, r } = subject.core;
     const ground = -altKm;
-    const d = Math.max(r * 3.6, (cy - ground) * 2.2);
+    // A phone's narrow frame needs a lens wider than the 80-degree cap for the craft's width at
+    // 3.6 radii: there the camera backs off instead, or a wide craft's arrays run past the edges
+    // (InSight on a phone, 0.9.17).
+    const W_MAX = 40 * DEG;
+    const dW = (r * 1.6) / (Math.tan(W_MAX) * Math.min(1, aspect));
+    const d = Math.max(r * 3.6, (cy - ground) * 2.2, dW);
     const x = Math.sin(sh.az) * d;
     const z = Math.cos(sh.az) * d;
     const pos: [number, number, number] = [x, floor + r * 0.25, z];

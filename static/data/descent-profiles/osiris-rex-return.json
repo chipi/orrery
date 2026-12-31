@@ -21,7 +21,7 @@
   "params": {
     "chuteDeployAltM": 1500,
     "terminalHandoffAltM": 1400,
-    "parachuteCdA": 0.25,
+    "parachuteCdA": 1.02,
     "terminalCdA": 33
   },
   "estimatedFields": [
@@ -45,6 +45,7 @@
     {
       "l": "Entry inclination 43.95° (Earth's rotation, 0.9.16): Estimate: the bearing from the entry point to the landing site (64.8°) at 37.33° N; entry point from NASA AAS 24-058 (Wibben et al.), heading not printed",
       "u": "https://ntrs.nasa.gov/api/citations/20240000803/downloads/OREx_ER_Entry_Targeting_Strategy_and_Man_Perf_v3.pdf"
-    }
+    },
+    {"l": "Drogue phase drag area 1.02 m² (0.9.17): the body's 0.77 m² plus the drogue's estimated 0.25 m²; the phase's area is the capsule's total, and 0.25 alone made it speed up under its drogue."}
   ]
 }

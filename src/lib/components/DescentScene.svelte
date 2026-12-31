@@ -284,6 +284,10 @@
 
   // Begin the touchdown flash. The real handoff (onComplete) fires when it ends.
   let landed = $state(false);
+  // The touchdown buttons wrap to two rows on a phone and their height follows the language: the
+  // readout strip and the caption stack above what they measure (0.9.17: they covered both).
+  let actionsH = $state(0);
+  let mstripH = $state(0);
   let holding = $state(false);
   // Invisible until the first frame is drawn: the scene starts only once the models are loaded, and
   // the opaque panel and HUD before that opened /fly's descent on a dark frame (Apollo 17, storyboard
@@ -456,6 +460,9 @@
   class:beat-clean={shownCaption != null}
   class:external={externalClock}
   class:unpainted={!painted}
+  class:has-actions={landed && !!landedActions && actionsH > 0}
+  style:--actions-h="{actionsH}px"
+  style:--mstrip-h="{mstripH}px"
   data-warm={warmNote}
   data-testid="descent-scene"
 >
@@ -662,7 +669,7 @@
   </div>
 
   {#if landed && landedActions}
-    <div class="landed-actions" data-testid="descent-landed-actions">
+    <div class="landed-actions" data-testid="descent-landed-actions" bind:offsetHeight={actionsH}>
       {@render landedActions()}
     </div>
   {/if}
@@ -674,7 +681,7 @@
   <!-- Compact always-on mobile strip — phase + altitude + velocity, shown on
        touch viewports where the full HUD is decluttered so mobile still gets
        the key EDL telemetry. -->
-  <div class="descent-mstrip" data-testid="descent-mstrip">
+  <div class="descent-mstrip" data-testid="descent-mstrip" bind:offsetHeight={mstripH}>
     <span class="ms-phase">{hudLabel(status)}</span>
     <span class="ms-val"
       >{alt.value}<i>{alt.unit === 'KM' ? m.hud_unit_km() : m.hud_unit_m()}</i></span
@@ -967,6 +974,10 @@
     gap: 10px;
     width: min(92vw, 560px);
   }
+  /* The buttons sit 76 px up: the caption stacks above them (8 px apart). */
+  .descent.has-actions .beat-caption {
+    bottom: calc(76px + var(--actions-h) + 8px);
+  }
   .continue {
     position: absolute;
     right: 22px;
@@ -1004,6 +1015,13 @@
        touchdown caption covered it. */
     .beat-caption {
       bottom: 148px;
+    }
+    /* Phones: buttons, then the readout strip, then the caption, from the bottom up. */
+    .descent.has-actions .descent-mstrip {
+      bottom: calc(76px + var(--actions-h) + 8px);
+    }
+    .descent.has-actions .beat-caption {
+      bottom: calc(76px + var(--actions-h) + 8px + var(--mstrip-h) + 8px);
     }
     .descent-mstrip {
       position: fixed;

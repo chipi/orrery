@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -24,6 +24,22 @@ const MVP_IDS = ['apollo11', 'curiosity', 'perseverance', 'viking1'];
 const MVP: [string, RawDescentProfile][] = MVP_IDS.map((id) => [id, loadRaw(id)]);
 const viking1 = loadRaw('viking1');
 const apollo11 = loadRaw('apollo11');
+
+// A provenance note once landed inside a profile's beats (0.9.17), where it flew as a beat with
+// no type and turned the descent's duration into NaN: every beat names its type.
+describe('every descent profile beat has a type', () => {
+  const dir = resolve(ROOT, 'static/data/descent-profiles');
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+    it(f, () => {
+      const raw = JSON.parse(readFileSync(resolve(dir, f), 'utf-8')) as {
+        beats?: { type?: unknown }[];
+        afterTouchdown?: { beats?: { type?: unknown }[] };
+      };
+      for (const b of [...(raw.beats ?? []), ...(raw.afterTouchdown?.beats ?? [])])
+        expect(typeof b.type, JSON.stringify(b).slice(0, 80)).toBe('string');
+    });
+  }
+});
 
 describe('hasDescentProfile gate', () => {
   it('covers the landers + Tier-1 Earth re-entry (incl. apollo8 lunar return), rejects the rest', () => {

@@ -10,6 +10,7 @@
  */
 import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { get } from '$lib/data/core';
 
 const AXES: Record<string, [number, number, number]> = {
   eros: [34.4, 11.2, 11.2],
@@ -107,8 +108,89 @@ export function rockAxes(id: string): [number, number, number] {
   return [a / g, b / g, c / g];
 }
 
-/** A rock of about unit radius for `id`: smooth normals, vertex shading by height. */
+/**
+ * The bodies with a published shape model (0.9.17): Itokawa, the Gaskell model from Hayabusa's
+ * AMICA images (HAY-A-AMICA-5-ITOKAWASHAPE-V1.0, NASA PDS, CC0), its Q=64 grid thinned to every
+ * fourth vertex (3,072 triangles), in `static/data/shape-models/<id>.json`. Loaded on demand; the
+ * stand-in rock shows until it arrives.
+ */
+const SHAPE_MODELS = new Set(['itokawa']);
+const shapes = new Map<string, THREE.BufferGeometry>();
+const shapeLoads = new Map<string, Promise<THREE.BufferGeometry | null>>();
+
+export function hasShapeModel(id: string): boolean {
+  return SHAPE_MODELS.has(id);
+}
+
+/**
+ * A shape model's geometry: centred, scaled so its volume is a unit sphere's (as the stand-in's
+ * axes are), shaded by height as the stand-in is.
+ */
+export function shapeModelGeometry(doc: {
+  positions: number[];
+  indices: number[];
+}): THREE.BufferGeometry {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(doc.positions);
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(doc.indices);
+  // Volume by the divergence theorem over the closed mesh.
+  let vol = 0;
+  const ix = doc.indices;
+  for (let t = 0; t < ix.length; t += 3) {
+    const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3];
+    vol +=
+      (pos[a] * (pos[b + 1] * pos[c + 2] - pos[b + 2] * pos[c + 1]) -
+        pos[a + 1] * (pos[b] * pos[c + 2] - pos[b + 2] * pos[c]) +
+        pos[a + 2] * (pos[b] * pos[c + 1] - pos[b + 1] * pos[c])) /
+      6;
+  }
+  const k = Math.cbrt(((4 / 3) * Math.PI) / Math.abs(vol));
+  geo.scale(k, k, k);
+  const p = geo.attributes.position;
+  const col = new Float32Array(p.count * 3);
+  const d = new THREE.Vector3();
+  let mean = 0;
+  for (let i = 0; i < p.count; i++) mean += d.fromBufferAttribute(p, i).length() / p.count;
+  for (let i = 0; i < p.count; i++) {
+    const v = THREE.MathUtils.clamp(
+      0.8 + (d.fromBufferAttribute(p, i).length() / mean - 1) * 1.2,
+      0.45,
+      1.15,
+    );
+    col.set([v, v, v], i * 3);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Load a body's shape model once; null when it has none or the file fails (the stand-in stays). */
+export function loadRockShape(id: string): Promise<THREE.BufferGeometry | null> {
+  if (!SHAPE_MODELS.has(id)) return Promise.resolve(null);
+  let load = shapeLoads.get(id);
+  if (!load) {
+    load = get<{ positions: number[]; indices: number[] }>(`shape-models/${id}.json`)
+      .then((doc) => {
+        const geo = shapeModelGeometry(doc);
+        shapes.set(id, geo);
+        return geo;
+      })
+      .catch(() => null);
+    shapeLoads.set(id, load);
+  }
+  return load;
+}
+
+/** A rock of about unit radius for `id`: its shape model once loaded, else the stand-in. */
 export function rockGeometry(id: string): THREE.BufferGeometry {
+  const shape = shapes.get(id);
+  if (shape) return shape.clone();
+  return standInGeometry(id);
+}
+
+/** The stand-in: a lumpy, cratered rock on the body's axis ratios, shaded by height. */
+function standInGeometry(id: string): THREE.BufferGeometry {
   const r = rng(id);
   const lumps: [THREE.Vector3, number][] = Array.from({ length: 10 }, () => [
     randomDir(r),

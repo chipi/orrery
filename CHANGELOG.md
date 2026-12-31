@@ -8,6 +8,44 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md). For locked architectural decisions, see [`docs/adr/`](docs/adr/).
 
+## [0.9.17] — 2026-12-30
+
+### Added
+
+- Tools: `scripts/fly/beat-storyboard.ts` (every signature beat on desktop and a phone, contact sheets, `--against` an earlier run) and `scripts/baseline-worktree.mjs` (the site at an earlier commit on its own port).
+- **A link to every signature beat:** `/fly?mission=<id>&beat=<n>` starts the film at that moment, in its own act, and plays into it. The e2e suite uses it to check the layout of 13 key beats on desktop and phone.
+- **Itokawa's real shape:** Hayabusa flies to the Gaskell shape model (3,072 triangles, CC0, credited) instead of a stand-in rock.
+- **More Earth-orbit events:** Vostok 4's retrofire and ejection; Spectrum 1's liftoff time from Isar's own account.
+
+### Fixed
+
+- A returning visitor whose browser still held an older build's offline copy could get "500 Internal Error" on the first load after a deploy (seen on Firefox for iOS, 2026-12-30): the old copy's code asked for its own i18n route map, which the deploy had removed. The route maps are now precached with the rest of the app shell, and the build fails if one is missing.
+- /fly: the performance toast no longer asks a viewer who chose a quality tier (in Settings, or by a `?quality=` link) to drop it, as its code always said it would not. Applying its suggestion counts as a choice, so it asks once.
+- /fly: Vostok 1's liftoff beat clears the frame while Gagarin's caption shows, as every other beat does.
+- /fly: the `?descent=1` link's play bar runs through the descent's part of the bar instead of standing at 0.
+- **Phone /fly:** HUD and CAP sit over the descent act at the top right. The pip tooltip shows only on pointers that can hover. The tabs, sheets, toast and start card clear the pip numbers, and the JPL credit hides under an open sheet.
+- **Beat captions** clear the phone tabs. Apollo 11's touchdown buttons stack under the caption instead of covering it. While a beat is on screen, the performance toast and a note's card wait.
+- **Desktop /fly:** a left HUD column taller than the window scrolls inside its box. The JPL credit is the column's foot instead of covering its last card. Flight-phase labels step down a line instead of overprinting, and on phones the film's end title sits under the top row.
+- **Science:** the skip-entry and flight-computers sections are corrected after review, retranslated into 13 locales and stamped.
+- **Phone /fly descents:** the ground shot backs the camera off when the lens would need to be wider than its limit, so a wide lander's arrays (InSight) stay in the narrow frame.
+- **Load-limited entries solve faster:** a load-limit trial stops at the chute, since it needs only the entry's peak (Shenzhou's descents about twice as fast, results unchanged).
+
+### Changed
+
+- **Release checks:** the release e2e gate is docker-e2e green on the release PR's head, plus the touched specs run locally. The close-out's local run of every spec is opt-in (`--with-full-e2e`), and the unit suite runs once, with coverage.
+
+- **Entry peaks are the entry's own.** The model opens a parachute at once, so its opening read above the entry pulse; the peak a flown value or a load limit is compared with is now the entry phase's. Shenzhou holds CAST's 4 g on entry.
+- **Every Apollo command module flies the CMC**, Earth-orbit entries too: Apollo 7 reads 3.37 g and Apollo 9 3.25 g (flown 3.33 and 3.35); Skylab and Apollo-Soyuz follow.
+- **Chang'e 5 and 6** fly their entry speed in its sourced Earth-fixed frame at L/D 0.25: pulses 5.35 / 4.10 g against 4.98 / 3.97 flown (was +18 % on the first).
+- **Gemini** flies a drag area from NASA's flight-derived coefficient (TM X-58100), and Gemini III and XII their sourced entry states: VIII reads 5.89 g (flown 5.4), XII 5.35 g (6.2). Gemini III flies its flight-derived L/D (0.11) and its sourced bank sequence: 4.31 g against 4.3 flown (5.33 before).
+- **Vega** flies VV12's own flown states, with sea-level ratings for P80 and Zefiro 23: Zefiro 9 separation at 214 km and about 7,440 m/s against 213 km and 7,397 m/s flown (both Earth-relative). Its AVUM's first burn now ends on VV12's near-circular orbit instead of the first stable perigee: cutoff at 995 s and 348 km against 997 s and 353 km flown (915 s before).
+- **Crew Dragon** reads 4.29 g on entry against Demo-2's reported "about 4.2 Gs" (5.13 g before): its estimated range moves from 2,900 to 3,000 km.
+- **Freedom 7, Liberty Bell 7 and Hayabusa 2** fly Earth's rotation, on inclinations derived from their tracks.
+- **Parachutes open in reefed stages** instead of one step: Apollo's and Orion's sourced stages, Soyuz's sourced sequence (drogue to 90 m/s, a main reefed for 4 s to 35 m/s), borrowed stages for Dragon, Shenzhou, Gemini and Mercury. No capsule's chute opening reads above its entry peak any more except Shenzhou's reefed main (4.43 g against 4.00; Dragon 5.64 g and Soyuz 5.89 g before). Skylab's unsourced chute areas replaced by Apollo's; Gemini's, Chang'e's and OSIRIS-REx's drogue phases no longer fly with less drag than the bare capsule. Descents change length: Apollo splashdowns 1-4 % sooner, Soyuz and Shenzhou about 230 s longer (their mains open at 7.5 km). On Mars, Curiosity's and Perseverance's parachutes fill in MSL's reconstructed 0.635 s: Curiosity's opening load reads 124.8 kN against 153.8 reconstructed.
+- **Mars landers fly their own measured atmospheres** (from their PDS entry reconstructions), Mars's rotation, and their sourced entry and chute heights: Curiosity, Phoenix, Spirit, Opportunity and Pathfinder now reach their chutes at the reconstructed time, speed and dynamic pressure (Phoenix 409 m/s against 391, was 511), and their parachute opening loads are within 35 % of NASA's reconstructions (Curiosity 155.2 kN against 153.8). Viking 1 flies its aeroshell's L/D 0.18 from its own reconstruction's entry state, InSight a trim lift fitted to its own track, Perseverance its reconstruction's entry state.
+- **Proton/Briz-M** launches on its derived 63.6° azimuth (ExoMars 2016's 51.55° parking orbit) instead of due east: stage 3 separates 30 m/s slower.
+- **Smaller first loads:** /lab (−8 KB) and /plan (−7 KB) load their data directly; the mobile app streams the image credits with the images (86.4 of 92 MB).
+
 ## [0.9.16] — 2026-12-28
 
 ### Changed

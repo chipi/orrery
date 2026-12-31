@@ -101,4 +101,11 @@ describe('resolveDataOrigin (RFC-045 loop grids)', () => {
     for (const d of [2000, 2020, 2040])
       expect(resolveDataOrigin(`ephemeris/moon-${d}.json`, true, '')).toBe('');
   });
+
+  it('streams the image credits on the device, as the images they credit (0.9.17)', () => {
+    expect(resolveDataOrigin('image-provenance.json', true, '')).toBe(STREAM_ORIGIN);
+    expect(resolveDataOrigin('image-provenance.json', false, '/b')).toBe('/b');
+    expect(resolveDataOrigin('image-provenance.json', true, '', true)).toBe('');
+    expect(resolveDataOrigin('link-provenance.json', true, '')).toBe('');
+  });
 });

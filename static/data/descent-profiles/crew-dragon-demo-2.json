@@ -16,8 +16,12 @@
   "liftToDragRatio": 0.18,
   "entryInclinationDeg": 51.6,
   "entrySpeedFrame": "inertial",
-  "targetDownrangeKm": 2900,
+  "targetDownrangeKm": 3000,
   "estimatedFields": [
+    "params.parachuteReefing",
+    "params.mainReefing",
+    "params.parachuteFillS",
+    "params.mainFillS",
     "landingSite",
     "entryMassKg",
     "entryCdA",
@@ -30,7 +34,11 @@
     "chuteDeployAltM": 5490,
     "terminalHandoffAltM": 1830,
     "parachuteCdA": 19.1,
-    "terminalCdA": 1927
+    "terminalCdA": 1927,
+    "parachuteReefing": [{"frac": 0.57, "untilS": 8}],
+    "parachuteFillS": 1.0,
+    "mainReefing": [{"frac": 0.068, "untilS": 8}, {"frac": 0.257, "untilS": 16}],
+    "mainFillS": 2.0
   },
   "source_tier": "flagship",
   "provenance": [
@@ -49,6 +57,11 @@
     {
       "l": "Entry inclination 51.6° (Earth's rotation, 0.9.16): NASA: the ISS's orbit, 51.6° (the station Demo-2 left)",
       "u": "https://www.nasa.gov/reference/international-space-station/"
-    }
+    },
+    {
+      "l": "Estimated range retuned 2,900 → 3,000 km (0.9.17) to Demo-2's flown peak as the crew reported it: \"Under the G-load of about 4.2 Gs\" (Behnken at NASA's post-flight briefing, 4 Aug 2020, quoted by Spaceflight Now, secondary; a Polaris Dawn / Fram2 preprint, arXiv 2610.24216, gives \"approximately 4 g's\"). The 2,900 km and the 1.627° angle had been tuned to keep an older model's 5.68 g, not to any flown value; no primary Dragon entry state or peak was found.",
+      "u": "https://spaceflightnow.com/2020/08/04/dragon-astronauts-describe-sounds-and-sensations-of-returning-to-earth/"
+    },
+    {"l": "Parachute opening (0.9.17), borrowed, not sourced: this capsule's reefing stages and fill times were not found, so it flies the nearest sourced analogue, Apollo's stage areas (NASA TN D-7437: drogues at 0.570 of full drag area; mains at 0.068, then 0.257, then full) on Orion's disreef times (CPAS: 8 s and 16 s after deploy), with fill times of 1 s (drogues) and 2 s per main stage (estimates). Without it the model opened each canopy in one step."}
   ]
 }

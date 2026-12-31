@@ -21,7 +21,7 @@ import { heroEnvironment } from '$lib/three/hero-materials';
 import type { QualityConfig } from '$lib/quality/quality-tier';
 import type { DestinationId } from '$lib/physics/transfer/lambert-grid.constants';
 import { SCALE_3D, SUN_SCENE_RADIUS } from '$lib/fly-scene-constants';
-import { isRockBody, rockGeometry } from '$lib/three/fly-rock';
+import { hasShapeModel, isRockBody, loadRockShape, rockGeometry } from '$lib/three/fly-rock';
 import { earthOrbitPath, orbitPath } from '$lib/physics/transfer/mission-arc';
 import { MOON_SIDEREAL_PERIOD_DAYS, SIM_DAY_0_JD } from '$lib/physics/util/constants';
 import { moonOrbitSense, moonOrbitalLongitude } from '$lib/physics/ephemeris/moon-phases';
@@ -1126,6 +1126,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       ? rockGeometry(id).scale(style.size, style.size, style.size)
       : // 96 segments: a horizon shot at a few radii showed the 32-segment limb's facets.
         new THREE.SphereGeometry(style.size, 96, 64);
+    // A body with a shape model swaps it in when it arrives (fly-rock.ts), if still shown.
+    if (rock && hasShapeModel(id))
+      void loadRockShape(id).then((geo) => {
+        if (!geo || activeDestinationId !== id) return;
+        destinationMesh.geometry.dispose();
+        destinationMesh.geometry = rockGeometry(id).scale(style.size, style.size, style.size);
+      });
     // Material — swap to the destination's texture (or null + fallback
     // colour if no texture is shipped for this body).
     const mat = destinationMesh.material as THREE.MeshPhongMaterial;
@@ -1223,6 +1230,13 @@ export function buildHelioScene(opts: HelioSceneOptions): HelioSceneHandles {
       // body's axis ratios when fly-rock knows them, else stretched by √stretch.
       encounterMesh.geometry.dispose();
       encounterMesh.geometry = body.round ? roundGeometry() : rockGeometry(body.id);
+      const shapeId = body.id;
+      if (!body.round && hasShapeModel(shapeId))
+        void loadRockShape(shapeId).then((geo) => {
+          if (!geo || encounterId !== shapeId) return;
+          encounterMesh.geometry.dispose();
+          encounterMesh.geometry = rockGeometry(shapeId);
+        });
       const k = isRockBody(body.id) ? 1 : Math.sqrt(body.stretch);
       encounterMesh.scale.set(body.size * k, body.size / k, body.size / k);
       encounterMesh.rotation.set(0.3, 0.7, 0.2);

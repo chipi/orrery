@@ -30,6 +30,13 @@ const KEY_BEATS: KeyBeat[] = [
   { name: 'Webb separation', mission: 'jwst', pick: (b) => b.view === 'separation' },
   { name: 'Webb unfolding', mission: 'jwst', pick: (b) => b.event === 'phasing-2' },
   { name: 'Apollo 11 touchdown', mission: 'apollo11', pick: (b) => b.view === 'landed' },
+  // The second landed beat, hours after touchdown but drawn seconds after it in the descent: its
+  // link stood paused before touchdown until 0.9.17's storyboard found it.
+  {
+    name: "Yutu's roll-off",
+    mission: 'change3',
+    pick: (b) => b.view === 'landed' && b.event == null,
+  },
   {
     name: 'whole Earth',
     mission: 'apollo17',

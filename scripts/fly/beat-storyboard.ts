@@ -72,7 +72,7 @@ async function open(page: Page, b: FlightBeat): Promise<boolean> {
   // A beat without an event has no caption: its clean frame shows instead.
   const shown =
     b.event == null
-      ? page.locator('.fly.beat-frame')
+      ? page.locator('.fly.beat-frame, .descent.beat-clean').first()
       : page.locator('[data-testid$="beat-caption"]:visible').first();
   try {
     await shown.waitFor({ state: b.event == null ? 'attached' : 'visible', timeout: 150_000 });

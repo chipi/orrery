@@ -2899,11 +2899,19 @@
       }
       if (!ready.descent || (launchAvailable && !ready.launch)) return;
       const td = ready.descent.events.find((e) => e.type === 'touchdown')?.t;
-      const t = Math.max(0, (td ?? ready.descent.totalDurationS) - 5);
+      // A second landed beat (Chang'e 3's Yutu, hours after touchdown) is drawn in the descent
+      // seconds after it, at the rover's egress; the clock stays at the landing, where the film is.
+      const landedBeats = flightBeats(mission.id ?? '').filter((x) => x.view === 'landed');
+      const egressT = ready.descent.events.find((e) => e.type === 'rover_egress')?.t;
+      const egress = landedBeats.indexOf(b) > 0 && egressT != null;
+      const t = egress
+        ? Math.max(0, egressT - 3)
+        : Math.max(0, (td ?? ready.descent.totalDurationS) - 5);
+      const landingS = egress ? landedBeats[0].metS : w.atS;
       untrack(() => {
         // The mission clock at the landing, where a viewer's film reaches it: the bar's pips and
         // the events follow it.
-        simDay = arcTimeline.dep_day + w.atS / 86_400;
+        simDay = arcTimeline.dep_day + landingS / 86_400;
         applyScrubTarget({ phase: 'descent', descentT: toDescentBar(t) });
       });
       play();

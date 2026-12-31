@@ -8,36 +8,33 @@ pushed yet. Figures are what the model reads at the branch head (2026-12-29); th
 
 These are the items still open. Everything below this section is done or closed.
 
-1. **Close-out, 2026-12-30: all gates PASS** (tooling; preflight 797 s; lint-cold 146 s), after
-   these fixes, each the batch's own: two term misses kept (ru / sr-Cyrl render the stage's burn
-   as its firing); link provenance regenerated (the skip-entry NTRS paper); InSight cut on a phone
-   (its new events moved the seeded ground-shot angle 0.56 -> 0.76 rad and the lens hit its 80
-   degree cap: the camera now backs off); Shenzhou's load-limit solve stopped at the chute
-   (532 -> 248 ms, results byte-identical); the Mars atmospheres moved from the /fly bundle into
-   the profiles (432 -> 430 KB) and the /fly JS budget raised 429 -> 431 KB (operator's go: 0.9.16
-   was 427, the beat link +0.9, staged canopies +0.4, a Rollup chunk split +0.7). Four unit
-   timeouts in one run were machine load (load 43.6 on 32 cores, another session's tests): the
-   coverage run passed 12,074 tests when it fell. Touched e2e specs (fly-descent,
-   fly-beats-layout, pwa, pwa-update) 57 passed on desktop and phone. Also fixed today: the
-   precached i18n route maps (Firefox on iOS "500 Internal Error").
-   Was: **Close-out gates not run** on this batch: `npm run close-out` (tooling, preflight with coverage,
-   cold lint, the production build with route budgets), then docker-e2e on the release PR's head
-   (all three projects) for the release, per the 2026-12-29 rule. The three e2e fixes from 0.9.16
-   (lightbox, select-focus, fly-launch phone frame) and the Tests and CI items (item 2) are checked
-   there: on CI after the push (operator: wait for CI).
-   Then the release: version bump, the batch's one PR, merge, deploy, validate-prod, tag and
-   release (AGENTS.md release order).
-   The storyboard (operator, 2026-12-30: frames kept out of git, a zip on the release). After
-   docker-e2e is green on the release PR's head and before the tag: serve that commit's
-   production build (`node scripts/baseline-worktree.mjs <sha> --dir <scratchpad>/rel-0917`),
-   run `npx tsx scripts/fly/beat-storyboard.ts --base <url> --out
-   ~/.cache/orrery/storyboards/v0.9.17 --vp both` over all 109 beats (about 2 h, in the open
-   with Monitor), and read every sheet by eye. A beat that fails or looks wrong is fixed before
-   the tag. After `gh release create v0.9.17`, zip that folder and attach it:
-   `gh release upload v0.9.17 storyboard-v0.9.17.zip`. 0.9.17's run is the first baseline; from
-   0.9.18 the run passes `--against ~/.cache/orrery/storyboards/v0.9.17`.
+1. **Shipped, 2026-12-31.** PR #686 squash-merged as `47d870e` (CI on its head `45df705`:
+   VERDICT GREEN, 31 success, 4 skipped, all 20 docker-e2e shards). Main's CI on `47d870e`:
+   VERDICT GREEN, 33 success, 1 skipped. Deployed by run 52931425059 (success, its validate job
+   too); validate-prod "77 passed · 0 warn · 0 failed", footer v0.9.17. Tagged v0.9.17 on
+   `47d870e`; release https://github.com/chipi/orrery/releases/tag/v0.9.17 with
+   `storyboard-v0.9.17.zip` (180 MB, the 0.9.18 baseline; local copy
+   `~/.cache/orrery/storyboards/v0.9.17`).
+   Close-out (2026-12-30): tooling, preflight (797 s) and lint-cold (146 s) PASS after the batch's
+   own fixes: two term keeps (ru / sr-Cyrl), link provenance regenerated, InSight's phone ground
+   shot (the lens hit its 80 degree cap; the camera now backs off), Shenzhou's load-limit solve
+   stopped at the chute (532 -> 248 ms, byte-identical), the Mars atmospheres moved into the
+   profiles and the /fly JS budget 429 -> 431 KB (operator's go). On the PR: the route-map
+   precache check skips the app build (android / ios / mobile-e2e), two solve tests at a measured
+   15 s timeout and the mobile streaming stub serving the streamed data (operator's go), and the
+   beat link to Yutu's roll-off starting at the egress (the storyboard's only failure). Also in:
+   the precached i18n route maps (Firefox on iOS "500 Internal Error").
+   Storyboard: 218 captures (109 beats, desktop and phone), 0 failed after the Chang'e 3 rerun;
+   every sheet read by eye.
 
-2. **The Tests and CI items, on CI after the push** (operator, 2026-12-29: wait for CI): re-run
+2. **For 0.9.18: Juno's Perijove 1 beat** (`flyby-2`, milestone, sight `moon_pass` with no moon,
+   span 6 h, 6 s of wall time): its caption is gone within 1 s on desktop and phone, the only such
+   row in the storyboard's index.jsonl. Data unchanged since `d37b6ef54fc` (2026-12-12); 0.9.16
+   has no `?beat=` link to compare. Likely cause, not confirmed: a moon_pass with no moon. Fix it
+   and add it to `fly-beats-layout.spec.ts`. Also seen, not acted on: Galileo's beat 5 shows the
+   probe under its parachute captioned "Jupiter orbit insertion" (same day).
+
+3. **The Tests and CI items, on CI after the push** (operator, 2026-12-29: wait for CI): re-run
    the three 0.9.16 e2e fixes (`410cd11d232` lightbox, `b976550439f` select-focus, `2ba3e7d5a59`
    fly-launch phone frame) and the open flakes (`explore-readability.spec.ts:144` pin hover; the
    dev-server-only `plan-to-fly` and `plan-references`; `essays-head`, `gallery-head` and
@@ -48,7 +45,7 @@ These are the items still open. Everything below this section is done or closed.
    (/plan 70.07 of 77 KB, mobile 86.4 of 92 MB); the entry-predictor Lab timing under load (1,515
    ms at load 54).
 
-3. **Every signature beat checked, 2026-12-29** (operator: "find all missions that have moments and
+4. **Every signature beat checked, 2026-12-29** (operator: "find all missions that have moments and
    run each one"): the 109 beats of 28 missions, desktop 1280 x 800 and Pixel 5 portrait, played into
    on this branch and on a 0.9.16 branch-point server side by side (`beat-check-learnings.md`).
    No 0.9.17 regression on desktop. Found and fixed (this commit):
@@ -77,7 +74,7 @@ These are the items still open. Everything below this section is done or closed.
    Not covered: phone landscape; Philae's touchdown frame on a phone (its descent opens; the
    capture played on past it); pixel diffs are by eye on contact sheets.
 
-4. **Beat links and the beat layout spec** (operator, 2026-12-29: public `?beat=` link, a gate on
+5. **Beat links and the beat layout spec** (operator, 2026-12-29: public `?beat=` link, a gate on
    desktop and phone portrait, screenshots after a green release): `beatWindow()` and
    `/fly?mission=&beat=` (ADR-101 amendment), and `fly-beats-layout.spec.ts` over 13 key beats.
    Checked: on the dev server, all 13 links reach their beat on desktop and phone (one phone

@@ -48,12 +48,13 @@ on:
         required: false
         default: ""
       target:
-        # prod-apps-2 (arm64, infra IADR-012) is the new box. It is checked on the box over the
-        # tailnet, then the orrerylearn.com record moves to it in Cloudflare (and back if it fails).
+        # prod-apps-2 (arm64, infra IADR-012) serves orrerylearn.com since 2027-01-01 21:42Z and is
+        # the default. prod-podcast is kept only as the rollback until orrery is removed from it:
+        # deploying there would start its lab-api again on the old state.
         description: "Box to deploy to"
         type: choice
-        options: [prod-podcast, prod-apps-2]
-        default: prod-podcast
+        options: [prod-apps-2, prod-podcast]
+        default: prod-apps-2
 
 permissions:
   actions: read
@@ -128,7 +129,7 @@ jobs:
         id: target
         if: steps.preflight.outputs.skip != 'true'
         env:
-          TARGET: ${{ github.event.inputs.target || 'prod-podcast' }}
+          TARGET: ${{ github.event.inputs.target || 'prod-apps-2' }}
           PROD_TAILNET_FQDN: ${{ vars.PROD_TAILNET_FQDN }}
           PROD_SSH_HOST_KEY: ${{ vars.PROD_SSH_HOST_KEY }}
         run: |

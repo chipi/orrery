@@ -306,8 +306,9 @@ tailnet name `prod-apps-2`. The operator's route: deploy there, check it on the 
 (the app on `127.0.0.1:8090`), then move the orrerylearn.com record in Cloudflare to it, and point it
 back if it fails. prod-podcast keeps serving until the record moves.
 
-- **Trigger:** `gh workflow run "Deploy to prod VPS (orrery)" --ref main -f target=prod-apps-2`. The
-  default target stays `prod-podcast`.
+- **Trigger:** `gh workflow run "Deploy to prod VPS (orrery)" --ref main` (prod-apps-2 is the default
+  since the switch, 2027-01-01 21:42Z). `-f target=prod-podcast` is only for a rollback while
+  orrery still runs there; it starts prod-podcast's lab-api again on the old state.
 - **Images:** all built on GitHub (operator's rule): mcp, lab-api and web publish amd64 + arm64 under
   `:main` / `:sha-<7>` (ci.yml `mcp-image`, `lab-api-image`, `web-image`, then `images-arm64` and
   `images-manifest`); pipeline-runner was already multi-arch (docker-e2e publish). The box pulls the

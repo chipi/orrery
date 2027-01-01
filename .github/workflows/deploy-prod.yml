@@ -140,17 +140,19 @@ jobs:
           case "$TARGET" in
             prod-podcast)
               HOST="$PROD_TAILNET_FQDN"; ROOT=/srv/orrery; KEY="$PROD_SSH_HOST_KEY"
-              ALLOY_D=/opt/vps-observability/config.d ;;
+              ALLOY_D=/opt/vps-observability/config.d; ORIGIN_TLS='' ;;
             prod-apps-2)
               HOST="prod-apps-2.${TAILNET}"; ROOT=/home/deploy/orrery
               # Pinned in chipi/infra config/prod-settings.env (PROD_APPS_2_SSH_HOST_KEY).
               KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFLSu5mnNe0hqtjfFkakNKLYwavHNLj1aHVp7O8PF0PX'
-              ALLOY_D=/home/deploy/observability/config.d ;;
+              ALLOY_D=/home/deploy/observability/config.d
+              # Cloudflare Origin CA cert made on the box (infra), not Let's Encrypt.
+              ORIGIN_TLS=orrerylearn.com ;;
             *) echo "::error::unknown target $TARGET"; exit 1 ;;
           esac
           {
             echo "name=$TARGET"; echo "host=$HOST"; echo "root=$ROOT"; echo "host_key=$KEY"
-            echo "alloy_d=$ALLOY_D"
+            echo "alloy_d=$ALLOY_D"; echo "origin_tls=$ORIGIN_TLS"
           } >> "$GITHUB_OUTPUT"
           echo "::notice::Deploying to $TARGET ($ROOT)"
 
@@ -509,6 +511,7 @@ jobs:
           SSH_TARGET: deploy@${{ steps.target.outputs.host }}
           ROOT: ${{ steps.target.outputs.root }}
           PROD_TAILNET_FQDN: ${{ vars.PROD_TAILNET_FQDN }}
+          ORIGIN_TLS: ${{ steps.target.outputs.origin_tls }}
         run: |
           # The telemetry/analytics vhosts proxy to the caddy-tailscale TLS nodes
           # (glitchtip.<tailnet> / umami.<tailnet>) and carry a __TAILNET__ placeholder —
@@ -524,7 +527,7 @@ jobs:
              sed -i 's/__TAILNET__/${TAILNET}/g' ops/caddy/orrery-telemetry.caddy ops/caddy/orrery-analytics.caddy; \
              if grep -l __TAILNET__ ops/caddy/orrery-telemetry.caddy ops/caddy/orrery-analytics.caddy; then \
                echo '::error::__TAILNET__ placeholder unresolved after sed'; exit 1; fi; \
-             bash ops/deploy_caddy_vhosts.sh"
+             ORRERY_ORIGIN_TLS='${ORIGIN_TLS}' bash ops/deploy_caddy_vhosts.sh"
 
       - name: Prime + schedule the on-VPS launch-data refresh (RFC-035)
         # Prod serves the launch manifest live from the /data overlay, but only

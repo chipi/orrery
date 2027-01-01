@@ -321,8 +321,11 @@ back if it fails. prod-podcast keeps serving until the record moves.
 - **Alloy:** the drop-in dir is `/home/deploy/observability/config.d` (the apps-observability
   `alloy` container, host root at `/rootfs`). Until chipi/infra #191 is on the box, its collector
   lacks the `discovery.docker "app"` component orrery.alloy reads.
-- **Vhosts:** the real ones, as on prod-podcast. Their Let's Encrypt certificates come by HTTP-01,
-  which reaches the box only once the record points there.
+- **Vhosts:** the real ones, as on prod-podcast, but with a Cloudflare Origin CA certificate for
+  orrerylearn.com and `*.orrerylearn.com` (made on the box by infra; the operator's choice, so there is
+  no 526 window at the switch under Full (strict)). The installer adds `import origin_tls
+  orrerylearn.com` to each site block (`ORRERY_ORIGIN_TLS`); the engine Caddyfile defines the
+  snippet. prod-podcast stays on Let's Encrypt.
 - **Not there:** the tailscale-serve wrapper and the `:8443` probe (prod-podcast only). The validate
   job checks `https://www.orrerylearn.com`, which is prod-apps-2 only after the record moves.
 - **At the switch:** the lab-api state (`lab-api-state/`: signing keys, allowlist) copied from

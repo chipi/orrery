@@ -302,28 +302,32 @@ Until then, every push needs a manual `gh workflow run`.
 ## Second target: prod-apps-2 (the move off prod-podcast)
 
 Orrery moves from prod-podcast to prod-apps-2 (chipi/infra IADR-012): a Hetzner CAX11, **arm64**,
-tailnet name `prod-apps-2`. The operator's order: deploy there and check it under the test hostname
-`next.orrerylearn.com` through Cloudflare first; the real hostnames move only after that passes, and
-prod-podcast keeps serving until then.
+tailnet name `prod-apps-2`. The operator's route: deploy there, check it on the box over the tailnet
+(the app on `127.0.0.1:8090`), then move the orrerylearn.com record in Cloudflare to it, and point it
+back if it fails. prod-podcast keeps serving until the record moves.
 
 - **Trigger:** `gh workflow run "Deploy to prod VPS (orrery)" --ref main -f target=prod-apps-2`. The
   default target stays `prod-podcast`.
-- **Images:** mcp and lab-api publish amd64 + arm64 under `:main` / `:sha-<7>` (ci.yml
-  `images-arm64` + `images-manifest`); pipeline-runner was already multi-arch (docker-e2e publish).
-  The web image is still built on the box (`alpine` + `apk add nginx`, no compile).
+- **Images:** all built on GitHub (operator's rule): mcp, lab-api and web publish amd64 + arm64 under
+  `:main` / `:sha-<7>` (ci.yml `mcp-image`, `lab-api-image`, `web-image`, then `images-arm64` and
+  `images-manifest`); pipeline-runner was already multi-arch (docker-e2e publish). The box pulls the
+  web image; it no longer builds it. A rollback (`override_image_sha`) to a commit from before this
+  change is refused: that commit has no `orrery-web` image.
 - **Checkout:** deploy@ has no sudo there beyond the caddy grant, so the checkout is
   `/home/deploy/orrery`, cloned by the workflow's bootstrap step on the first deploy. The box scripts
   (`ops/deploy_stack.sh`, `ops/refresh-prod-data.sh`) take their root from their own location.
 - **Host key:** pinned in the workflow's "Resolve the target box" step (and in chipi/infra
   `config/prod-settings.env` as `PROD_APPS_2_SSH_HOST_KEY`).
-- **Vhosts:** only `orrery-next.caddy` (`ORRERY_VHOSTS=orrery-next`): the real names still point at
-  prod-podcast, and a vhost for them would fail ACME there every hour.
-- **Not there:** the tailscale-serve wrapper and the `:8443` probe (prod-podcast only; the stack's
-  loopback health checks and the validate job, against `https://next.orrerylearn.com`, stand in). The
-  Alloy drop-in is installed only if `/opt/vps-observability/config.d` exists and is writable.
-- **At the switch (not done yet):** the real vhosts on prod-apps-2 (drop `ORRERY_VHOSTS`), the
-  lab-api state (`lab-api-state/`: signing keys, allowlist) copied from prod-podcast so issued tokens
-  stay valid, the DNS move, then the default target.
+- **Alloy:** the drop-in dir is `/home/deploy/observability/config.d` (the apps-observability
+  `alloy` container, host root at `/rootfs`). Until chipi/infra #191 is on the box, its collector
+  lacks the `discovery.docker "app"` component orrery.alloy reads.
+- **Vhosts:** the real ones, as on prod-podcast. Their Let's Encrypt certificates come by HTTP-01,
+  which reaches the box only once the record points there.
+- **Not there:** the tailscale-serve wrapper and the `:8443` probe (prod-podcast only). The validate
+  job checks `https://www.orrerylearn.com`, which is prod-apps-2 only after the record moves.
+- **At the switch:** the lab-api state (`lab-api-state/`: signing keys, allowlist) copied from
+  prod-podcast so issued tokens stay valid, then the record, then validate-prod, then the default
+  target.
 
 ## Troubleshooting
 

@@ -33,9 +33,9 @@ docker run --rm -v "$ROOT/static/data:/d" -v "$ROOT/.launches-cache:/c" alpine:3
   chown -R "${RUN_UID}:${RUN_GID}" /d /c ||
   echo "::warning::chown of static/data + .launches-cache failed — the non-root pipeline-runner may not be able to write them"
 
-# ── Warm caches + (re)build the web image.
+# ── Warm caches + pull the web image (built by CI, never on the box).
 "${COMPOSE[@]}" --profile manual pull pipeline-runner
-"${COMPOSE[@]}" build web
+"${COMPOSE[@]}" pull web
 
 # ── lab-api state bootstrap (idempotent; Fable-5 M3). Create the state dir +
 #    seed allowlist.json AS deploy@ (0644 — the container only readFileSyncs it),
@@ -145,15 +145,15 @@ fi
 #    (ADR-094), so loading it before the new images serve it reads `up==0` during
 #    the gap (the ordering podcast's base.alloy records). The previous config keeps
 #    shipping logs until the HUP.
-ALLOY_D=/opt/vps-observability/config.d
+# prod-podcast: /opt/vps-observability/config.d; prod-apps-2: the workflow passes
+# /home/deploy/observability/config.d (the apps-observability `alloy` container).
+ALLOY_D="${ORRERY_ALLOY_D:-/opt/vps-observability/config.d}"
 if [ -d "$ALLOY_D" ] && [ -w "$ALLOY_D" ]; then
   # The refresh log's host path follows the checkout (Alloy sees the host root at /rootfs).
   sed "s#/rootfs/srv/orrery/#/rootfs${ROOT}/#" ops/observability/orrery.alloy > "$ALLOY_D/orrery.alloy"
   docker rm -f orrery-grafana-agent 2>/dev/null || true
   docker kill -s HUP alloy 2>/dev/null || true
 else
-  # prod-apps-2's Alloy is set up by infra; until it has a deploy-writable drop-in dir,
-  # orrery's log rules are not loaded there.
   echo "::warning::$ALLOY_D missing or not writable: orrery.alloy not installed (logs and /metrics not shipped from this box)"
 fi
 

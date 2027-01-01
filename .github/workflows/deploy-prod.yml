@@ -48,8 +48,8 @@ on:
         required: false
         default: ""
       target:
-        # prod-apps-2 (arm64, infra IADR-012) is the new box: until the switch it serves only
-        # the test hostname next.orrerylearn.com, and prod-podcast keeps the real names.
+        # prod-apps-2 (arm64, infra IADR-012) is the new box. It is checked on the box over the
+        # tailnet, then the orrerylearn.com record moves to it in Cloudflare (and back if it fails).
         description: "Box to deploy to"
         type: choice
         options: [prod-podcast, prod-apps-2]
@@ -92,7 +92,6 @@ jobs:
       # Surfaced so the post-deploy `validate` job can skip when the deploy
       # itself no-op'd (missing prereqs → nothing new was published).
       skipped: ${{ steps.preflight.outputs.skip }}
-      validate_url: ${{ steps.target.outputs.validate_url }}
     steps:
       - name: Pre-flight — required secrets/variables present?
         id: preflight
@@ -123,9 +122,9 @@ jobs:
 
       - name: Resolve the target box
         # Everything box-specific in one place. prod-podcast: the shared box, /srv/orrery made
-        # by podcast's cloud-init, the real hostnames, the tailscale-serve wrapper. prod-apps-2:
-        # deploy@ has no sudo beyond the caddy grant, so the checkout lives in its home, and
-        # until the switch only the test vhost is installed (the real names point elsewhere).
+        # by podcast's cloud-init, the tailscale-serve wrapper. prod-apps-2: deploy@ has no sudo
+        # beyond the caddy grant, so the checkout lives in its home, and its Alloy drop-in dir is
+        # the apps-observability one.
         id: target
         if: steps.preflight.outputs.skip != 'true'
         env:
@@ -141,22 +140,22 @@ jobs:
           case "$TARGET" in
             prod-podcast)
               HOST="$PROD_TAILNET_FQDN"; ROOT=/srv/orrery; KEY="$PROD_SSH_HOST_KEY"
-              VHOSTS=''; URL='https://www.orrerylearn.com' ;;
+              ALLOY_D=/opt/vps-observability/config.d ;;
             prod-apps-2)
               HOST="prod-apps-2.${TAILNET}"; ROOT=/home/deploy/orrery
               # Pinned in chipi/infra config/prod-settings.env (PROD_APPS_2_SSH_HOST_KEY).
               KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFLSu5mnNe0hqtjfFkakNKLYwavHNLj1aHVp7O8PF0PX'
-              VHOSTS='orrery-next'; URL='https://next.orrerylearn.com' ;;
+              ALLOY_D=/home/deploy/observability/config.d ;;
             *) echo "::error::unknown target $TARGET"; exit 1 ;;
           esac
           {
             echo "name=$TARGET"; echo "host=$HOST"; echo "root=$ROOT"; echo "host_key=$KEY"
-            echo "vhosts=$VHOSTS"; echo "validate_url=$URL"
+            echo "alloy_d=$ALLOY_D"
           } >> "$GITHUB_OUTPUT"
-          echo "::notice::Deploying to $TARGET ($ROOT), validating $URL"
+          echo "::notice::Deploying to $TARGET ($ROOT)"
 
       - name: Resolve target image tag
-        # One tag drives the mcp, lab-api AND pipeline-runner images (written to .env
+        # One tag drives the mcp, lab-api, web AND pipeline-runner images (written to .env
         # below). It is the deployed commit's `sha-<7>` (#599): `:main` meant a deploy of
         # commit X ran whatever backend image happened to be newest, possibly from a later
         # commit or one whose e2e failed. ci.yml (mcp/lab-api, after green unit) and
@@ -201,7 +200,7 @@ jobs:
         run: |
           set -euo pipefail
           missing=""
-          for img in orrery-mcp orrery-lab-api orrery-pipeline-runner; do
+          for img in orrery-mcp orrery-lab-api orrery-pipeline-runner orrery-web; do
             tok=$(curl -fsS "https://ghcr.io/token?scope=repository:chipi/${img}:pull" | sed -E 's/.*"token":"([^"]+)".*/\1/')
             code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${tok}" \
               -H 'Accept: application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.v2+json,application/vnd.docker.distribution.manifest.list.v2+json' \
@@ -435,6 +434,7 @@ jobs:
             # Backend images roll forward/back with the deploy tag (main | sha-<7>).
             printf '%s=%s\n' ORRERY_MCP_IMAGE_TAG      "$IMAGE_TAG"
             printf '%s=%s\n' ORRERY_LAB_API_IMAGE_TAG  "$IMAGE_TAG"
+            printf '%s=%s\n' ORRERY_WEB_IMAGE_TAG      "$IMAGE_TAG"
             # lab-api auth secrets — empty → web-only bring-up (deploy_stack.sh gate).
             printf '%s=%s\n' ORRERY_LAB_GOOGLE_CLIENT_ID     "$LAB_GOOGLE_CLIENT_ID"
             printf '%s=%s\n' ORRERY_LAB_GOOGLE_CLIENT_SECRET "$LAB_GOOGLE_CLIENT_SECRET"
@@ -483,13 +483,14 @@ jobs:
         env:
           SSH_TARGET: deploy@${{ steps.target.outputs.host }}
           ROOT: ${{ steps.target.outputs.root }}
+          ALLOY_D: ${{ steps.target.outputs.alloy_d }}
         run: |
           ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
             "set -euo pipefail; cd '${ROOT}'; \
              git fetch --depth=50 origin '+refs/heads/main:refs/remotes/origin/main'; \
              git reset --hard origin/main; \
-             bash ops/deploy_stack.sh"
+             ORRERY_ALLOY_D='${ALLOY_D}' bash ops/deploy_stack.sh"
 
       - name: Deploy orrery Caddy routing (own the vhosts — ADR-114 tenant ownership)
         # Orrery owns its three public vhosts (orrerylearn.com, telemetry.*, analytics.*).
@@ -508,7 +509,6 @@ jobs:
           SSH_TARGET: deploy@${{ steps.target.outputs.host }}
           ROOT: ${{ steps.target.outputs.root }}
           PROD_TAILNET_FQDN: ${{ vars.PROD_TAILNET_FQDN }}
-          ORRERY_VHOSTS: ${{ steps.target.outputs.vhosts }}
         run: |
           # The telemetry/analytics vhosts proxy to the caddy-tailscale TLS nodes
           # (glitchtip.<tailnet> / umami.<tailnet>) and carry a __TAILNET__ placeholder —
@@ -524,7 +524,7 @@ jobs:
              sed -i 's/__TAILNET__/${TAILNET}/g' ops/caddy/orrery-telemetry.caddy ops/caddy/orrery-analytics.caddy; \
              if grep -l __TAILNET__ ops/caddy/orrery-telemetry.caddy ops/caddy/orrery-analytics.caddy; then \
                echo '::error::__TAILNET__ placeholder unresolved after sed'; exit 1; fi; \
-             ORRERY_VHOSTS='${ORRERY_VHOSTS}' bash ops/deploy_caddy_vhosts.sh"
+             bash ops/deploy_caddy_vhosts.sh"
 
       - name: Prime + schedule the on-VPS launch-data refresh (RFC-035)
         # Prod serves the launch manifest live from the /data overlay, but only
@@ -641,6 +641,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Validate the live public deployment
         env:
-          # The target's public URL (prod-apps-2: the test hostname, until the switch).
-          VALIDATE_URL: ${{ needs.deploy.outputs.validate_url || vars.PROD_PUBLIC_URL || 'https://www.orrerylearn.com' }}
+          VALIDATE_URL: ${{ vars.PROD_PUBLIC_URL || 'https://www.orrerylearn.com' }}
         run: npm run validate-prod

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # deploy_caddy_vhosts.sh — install orrery's Caddy vhosts + validate + reload-if-valid.
 #
-# Runs ON THE BOX as deploy@ from the /srv/orrery checkout (invoked by
+# Runs ON THE BOX as deploy@ from the orrery checkout (/srv/orrery, or /home/deploy/orrery; invoked by
 # .github/workflows/deploy-prod.yml AFTER the "Deploy" step has `git reset --hard`ed the
 # checkout — so ops/caddy/*.caddy is already present, same as ops/observability/orrery.alloy).
 #
@@ -49,9 +49,22 @@ for v in orrery-lab-api orrery-mcp; do
   fi
 done
 SRC="${1:-ops/caddy}"          # repo checkout dir, read-only — NEVER deleted
+if [ -n "${ORRERY_ORIGIN_TLS:-}" ]; then
+  # prod-apps-2 (infra IADR-012): a Cloudflare Origin CA cert for ORRERY_ORIGIN_TLS and its
+  # wildcard, made on the box, instead of Let's Encrypt (no 526 window at the record switch). The
+  # engine Caddyfile defines `(origin_tls)`; each site block gets `import origin_tls <name>` as its
+  # first line. Rendered into a temp dir; the checkout's vhosts stay as they are.
+  case "$ORRERY_ORIGIN_TLS" in *[!a-z0-9.-]*) echo "::error::bad ORRERY_ORIGIN_TLS"; exit 1 ;; esac
+  RENDERED="$(mktemp -d)"
+  for f in "$SRC"/*.caddy; do
+    sed -E "s/^([^[:space:]#].*\{)$/\1\n\timport origin_tls ${ORRERY_ORIGIN_TLS}/" "$f" > "$RENDERED/$(basename "$f")"
+  done
+  SRC="$RENDERED"
+  echo "  origin TLS: every site block imports origin_tls ${ORRERY_ORIGIN_TLS}"
+fi
 SITES=/etc/caddy/sites
 BK="$(mktemp -d)"
-cleanup() { rm -rf "$BK"; }    # only the backup tmp; never touch $SRC or $SITES
+cleanup() { rm -rf "$BK" "${RENDERED:-}"; }    # only our tmp dirs; never the checkout or $SITES
 trap cleanup EXIT
 
 # Every tenant on the shared edge serialises install → adapt → reload on this lock, so two

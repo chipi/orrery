@@ -299,6 +299,39 @@ Until then, every push needs a manual `gh workflow run`.
 
 ---
 
+## Second target: prod-apps-2 (the move off prod-podcast)
+
+Orrery moves from prod-podcast to prod-apps-2 (chipi/infra IADR-012): a Hetzner CAX11, **arm64**,
+tailnet name `prod-apps-2`. The operator's route: deploy there, check it on the box over the tailnet
+(the app on `127.0.0.1:8090`), then move the orrerylearn.com record in Cloudflare to it, and point it
+back if it fails. prod-podcast keeps serving until the record moves.
+
+- **Trigger:** `gh workflow run "Deploy to prod VPS (orrery)" --ref main -f target=prod-apps-2`. The
+  default target stays `prod-podcast`.
+- **Images:** all built on GitHub (operator's rule): mcp, lab-api and web publish amd64 + arm64 under
+  `:main` / `:sha-<7>` (ci.yml `mcp-image`, `lab-api-image`, `web-image`, then `images-arm64` and
+  `images-manifest`); pipeline-runner was already multi-arch (docker-e2e publish). The box pulls the
+  web image; it no longer builds it. A rollback (`override_image_sha`) to a commit from before this
+  change is refused: that commit has no `orrery-web` image.
+- **Checkout:** deploy@ has no sudo there beyond the caddy grant, so the checkout is
+  `/home/deploy/orrery`, cloned by the workflow's bootstrap step on the first deploy. The box scripts
+  (`ops/deploy_stack.sh`, `ops/refresh-prod-data.sh`) take their root from their own location.
+- **Host key:** pinned in the workflow's "Resolve the target box" step (and in chipi/infra
+  `config/prod-settings.env` as `PROD_APPS_2_SSH_HOST_KEY`).
+- **Alloy:** the drop-in dir is `/home/deploy/observability/config.d` (the apps-observability
+  `alloy` container, host root at `/rootfs`). Until chipi/infra #191 is on the box, its collector
+  lacks the `discovery.docker "app"` component orrery.alloy reads.
+- **Vhosts:** the real ones, as on prod-podcast, but with a Cloudflare Origin CA certificate for
+  orrerylearn.com and `*.orrerylearn.com` (made on the box by infra; the operator's choice, so there is
+  no 526 window at the switch under Full (strict)). The installer adds `import origin_tls
+  orrerylearn.com` to each site block (`ORRERY_ORIGIN_TLS`); the engine Caddyfile defines the
+  snippet. prod-podcast stays on Let's Encrypt.
+- **Not there:** the tailscale-serve wrapper and the `:8443` probe (prod-podcast only). The validate
+  job checks `https://www.orrerylearn.com`, which is prod-apps-2 only after the record moves.
+- **At the switch:** the lab-api state (`lab-api-state/`: signing keys, allowlist) copied from
+  prod-podcast so issued tokens stay valid, then the record, then validate-prod, then the default
+  target.
+
 ## Troubleshooting
 
 ### Workflow fails on "Missing prereqs"

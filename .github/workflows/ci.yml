@@ -138,9 +138,10 @@ jobs:
   # mcp-image (S4 · #462) — builds the MCP server container cold and
   # round-trips it with a real Streamable HTTP request, so a kernel or
   # bundling change that breaks the bare-Node consumer surfaces HERE,
-  # not on the VPS. On main pushes the verified image publishes to GHCR
-  # (:main + :sha-<short>, amd64-only — the VPS is amd64 and the bundle
-  # is pure JS; no native deps, so no multi-arch matrix needed).
+  # not on the VPS. On main pushes the verified amd64 image publishes to
+  # GHCR as :sha-<short>-amd64; images-arm64 adds the arm64 build (prod-apps-2
+  # is arm64, infra IADR-012) and images-manifest tags both as :main and
+  # :sha-<short>, the tags compose and deploy-prod read.
   # ════════════════════════════════════════════════════════════════════
   mcp-image:
     # `needs: ci` (holistic MINOR-4): without it a main push with red unit
@@ -215,10 +216,9 @@ jobs:
           set -euo pipefail
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
-          docker tag orrery-mcp:ci ghcr.io/chipi/orrery-mcp:main
-          docker tag orrery-mcp:ci "ghcr.io/chipi/orrery-mcp:sha-${SHORT}"
-          docker push ghcr.io/chipi/orrery-mcp:main
-          docker push "ghcr.io/chipi/orrery-mcp:sha-${SHORT}"
+          # The amd64 leg only; images-manifest publishes :main and :sha-<short>.
+          docker tag orrery-mcp:ci "ghcr.io/chipi/orrery-mcp:sha-${SHORT}-amd64"
+          docker push "ghcr.io/chipi/orrery-mcp:sha-${SHORT}-amd64"
 
   # ════════════════════════════════════════════════════════════════════
   # lab-api-image (D · #533) — cold container build + curl-level round-trip
@@ -277,7 +277,149 @@ jobs:
           set -euo pipefail
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
-          docker tag orrery-lab-api:ci ghcr.io/chipi/orrery-lab-api:main
-          docker tag orrery-lab-api:ci "ghcr.io/chipi/orrery-lab-api:sha-${SHORT}"
-          docker push ghcr.io/chipi/orrery-lab-api:main
-          docker push "ghcr.io/chipi/orrery-lab-api:sha-${SHORT}"
+          # The amd64 leg only; images-manifest publishes :main and :sha-<short>.
+          docker tag orrery-lab-api:ci "ghcr.io/chipi/orrery-lab-api:sha-${SHORT}-amd64"
+          docker push "ghcr.io/chipi/orrery-lab-api:sha-${SHORT}-amd64"
+
+  # ════════════════════════════════════════════════════════════════════
+  # web-image — the nginx web tier (ops/docker/Dockerfile.web: alpine nginx +
+  # brotli + the baked nginx.conf). All image building is on GitHub (operator,
+  # infra IADR-012), so the box pulls this instead of building it. Proves the
+  # config loads and serves a bundle; main pushes publish the amd64 leg.
+  # ════════════════════════════════════════════════════════════════════
+  web-image:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+      - name: Build image
+        run: docker build -f ops/docker/Dockerfile.web -t orrery-web:ci .
+      - name: Serve a bundle
+        run: bash scripts/ci/web-image-smoke.sh orrery-web:ci
+      - name: Publish to GHCR (main pushes only)
+        if: github.repository == 'chipi/orrery' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
+          # The amd64 leg only; images-manifest publishes :main and :sha-<short>.
+          docker tag orrery-web:ci "ghcr.io/chipi/orrery-web:sha-${SHORT}-amd64"
+          docker push "ghcr.io/chipi/orrery-web:sha-${SHORT}-amd64"
+
+  # ════════════════════════════════════════════════════════════════════
+  # images-arm64 + images-manifest — the arm64 leg of the mcp and lab-api
+  # images (prod-apps-2 is a Hetzner CAX11, arm64; infra IADR-012), built on a
+  # native arm64 runner as docker-e2e's pipeline-runner publish is (no QEMU).
+  # Main pushes only, after the amd64 jobs proved the image. The manifest job
+  # then tags amd64 + arm64 together as :main and :sha-<short>, so a missing leg
+  # leaves those tags unpublished and deploy-prod refuses the commit.
+  # ════════════════════════════════════════════════════════════════════
+  images-arm64:
+    needs: [mcp-image, lab-api-image, web-image]
+    if: github.repository == 'chipi/orrery' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - image: mcp
+            port: 8091
+          - image: lab-api
+            port: 8093
+          - image: web
+            port: 80
+    name: image arm64 (${{ matrix.image }})
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+      - name: Build image
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          if [ "$IMAGE" = web ]; then F=ops/docker/Dockerfile.web; else F="Dockerfile.$IMAGE"; fi
+          docker build -f "$F" -t "orrery-$IMAGE:ci" .
+      # The full round-trips ran on amd64 (same source, same Dockerfile); this proves
+      # the arm64 image starts and serves /health.
+      - name: Health on arm64
+        env:
+          IMAGE: ${{ matrix.image }}
+          PORT: ${{ matrix.port }}
+        run: |
+          set -euo pipefail
+          trap 'docker rm -f smoke >/dev/null 2>&1 || true' EXIT
+          if [ "$IMAGE" = web ]; then
+            bash scripts/ci/web-image-smoke.sh "orrery-$IMAGE:ci"
+            test "$(docker image inspect "orrery-$IMAGE:ci" --format '{{.Architecture}}')" = arm64
+            exit 0
+          fi
+          if [ "$IMAGE" = mcp ]; then
+            docker run -d --name smoke \
+              -e MCP_JWKS_URL=http://127.0.0.1:9/jwks.json \
+              -e MCP_AUTH_ISSUER=https://lab-api.orrerylearn.com \
+              -e MCP_RESOURCE=https://mcp.orrerylearn.com \
+              -p "$PORT:$PORT" "orrery-$IMAGE:ci"
+          else
+            docker run -d --name smoke \
+              -e LAB_ISSUER="http://127.0.0.1:$PORT" \
+              -e LAB_GOOGLE_CLIENT_ID=ci -e LAB_GOOGLE_CLIENT_SECRET=ci \
+              -e LAB_CLAUDE_CLIENT_SECRET=ci-secret \
+              -e LITELLM_BASE_URL=http://127.0.0.1:4001 \
+              -p "$PORT:$PORT" "orrery-$IMAGE:ci"
+          fi
+          for _ in $(seq 1 30); do
+            curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && break
+            sleep 1
+          done
+          curl -sf "http://127.0.0.1:$PORT/health" | grep -q '"ok":true' \
+            || { docker logs smoke; exit 1; }
+          test "$(docker image inspect "orrery-$IMAGE:ci" --format '{{.Architecture}}')" = arm64
+      - name: Publish the arm64 leg
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
+          docker tag "orrery-$IMAGE:ci" "ghcr.io/chipi/orrery-$IMAGE:sha-${SHORT}-arm64"
+          docker push "ghcr.io/chipi/orrery-$IMAGE:sha-${SHORT}-arm64"
+
+  images-manifest:
+    needs: images-arm64
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [mcp, lab-api, web]
+    name: image manifest (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Tag amd64 + arm64 as :main and :sha-<short>
+        env:
+          IMAGE: ghcr.io/chipi/orrery-${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
+          docker buildx imagetools create \
+            --tag "${IMAGE}:sha-${SHORT}" \
+            --tag "${IMAGE}:main" \
+            "${IMAGE}:sha-${SHORT}-amd64" \
+            "${IMAGE}:sha-${SHORT}-arm64"
+          RAW=$(docker buildx imagetools inspect "${IMAGE}:sha-${SHORT}" --raw)
+          for ARCH in amd64 arm64; do
+            echo "$RAW" | grep -q "\"architecture\": *\"${ARCH}\"" \
+              || { echo "::error::${IMAGE}:sha-${SHORT} has no linux/${ARCH}"; exit 1; }
+          done
+          echo "::notice::${IMAGE}:sha-${SHORT} carries linux/amd64 + linux/arm64"

@@ -8,6 +8,15 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 For deep-dive engineering rationale, see [`IMPLEMENTATION.md`](IMPLEMENTATION.md). For locked architectural decisions, see [`docs/adr/`](docs/adr/).
 
+## [Unreleased]
+
+### Added
+
+- A second deploy target, prod-apps-2 (arm64; chipi/infra IADR-012): `deploy-prod.yml -f
+  target=prod-apps-2` deploys to `/home/deploy/orrery` there; prod-podcast stays the default. The
+  mcp, lab-api and web images now publish for amd64 and arm64, and the box pulls the web image
+  instead of building it.
+
 ## [0.9.17] — 2026-12-30
 
 ### Added

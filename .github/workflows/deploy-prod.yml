@@ -47,6 +47,13 @@ on:
         description: "Image :sha-<7> tag to deploy (blank = current main HEAD short SHA)"
         required: false
         default: ""
+      target:
+        # prod-apps-2 (arm64, infra IADR-012) is the new box. It is checked on the box over the
+        # tailnet, then the orrerylearn.com record moves to it in Cloudflare (and back if it fails).
+        description: "Box to deploy to"
+        type: choice
+        options: [prod-podcast, prod-apps-2]
+        default: prod-podcast
 
 permissions:
   actions: read
@@ -113,8 +120,44 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Resolve the target box
+        # Everything box-specific in one place. prod-podcast: the shared box, /srv/orrery made
+        # by podcast's cloud-init, the tailscale-serve wrapper. prod-apps-2: deploy@ has no sudo
+        # beyond the caddy grant, so the checkout lives in its home, and its Alloy drop-in dir is
+        # the apps-observability one.
+        id: target
+        if: steps.preflight.outputs.skip != 'true'
+        env:
+          TARGET: ${{ github.event.inputs.target || 'prod-podcast' }}
+          PROD_TAILNET_FQDN: ${{ vars.PROD_TAILNET_FQDN }}
+          PROD_SSH_HOST_KEY: ${{ vars.PROD_SSH_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          TAILNET="${PROD_TAILNET_FQDN#*.}"
+          if [ -z "$TAILNET" ] || [ "$TAILNET" = "$PROD_TAILNET_FQDN" ]; then
+            echo "::error::could not derive TAILNET from PROD_TAILNET_FQDN"; exit 1
+          fi
+          case "$TARGET" in
+            prod-podcast)
+              HOST="$PROD_TAILNET_FQDN"; ROOT=/srv/orrery; KEY="$PROD_SSH_HOST_KEY"
+              ALLOY_D=/opt/vps-observability/config.d; ORIGIN_TLS='' ;;
+            prod-apps-2)
+              HOST="prod-apps-2.${TAILNET}"; ROOT=/home/deploy/orrery
+              # Pinned in chipi/infra config/prod-settings.env (PROD_APPS_2_SSH_HOST_KEY).
+              KEY='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFLSu5mnNe0hqtjfFkakNKLYwavHNLj1aHVp7O8PF0PX'
+              ALLOY_D=/home/deploy/observability/config.d
+              # Cloudflare Origin CA cert made on the box (infra), not Let's Encrypt.
+              ORIGIN_TLS=orrerylearn.com ;;
+            *) echo "::error::unknown target $TARGET"; exit 1 ;;
+          esac
+          {
+            echo "name=$TARGET"; echo "host=$HOST"; echo "root=$ROOT"; echo "host_key=$KEY"
+            echo "alloy_d=$ALLOY_D"; echo "origin_tls=$ORIGIN_TLS"
+          } >> "$GITHUB_OUTPUT"
+          echo "::notice::Deploying to $TARGET ($ROOT)"
+
       - name: Resolve target image tag
-        # One tag drives the mcp, lab-api AND pipeline-runner images (written to .env
+        # One tag drives the mcp, lab-api, web AND pipeline-runner images (written to .env
         # below). It is the deployed commit's `sha-<7>` (#599): `:main` meant a deploy of
         # commit X ran whatever backend image happened to be newest, possibly from a later
         # commit or one whose e2e failed. ci.yml (mcp/lab-api, after green unit) and
@@ -159,7 +202,7 @@ jobs:
         run: |
           set -euo pipefail
           missing=""
-          for img in orrery-mcp orrery-lab-api orrery-pipeline-runner; do
+          for img in orrery-mcp orrery-lab-api orrery-pipeline-runner orrery-web; do
             tok=$(curl -fsS "https://ghcr.io/token?scope=repository:chipi/${img}:pull" | sed -E 's/.*"token":"([^"]+)".*/\1/')
             code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${tok}" \
               -H 'Accept: application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.v2+json,application/vnd.docker.distribution.manifest.list.v2+json' \
@@ -265,8 +308,8 @@ jobs:
         if: steps.preflight.outputs.skip != 'true'
         env:
           PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
-          PROD_SSH_HOST_KEY: ${{ vars.PROD_SSH_HOST_KEY }}
-          PROD_TAILNET_FQDN_PIN: ${{ vars.PROD_TAILNET_FQDN }}
+          PROD_SSH_HOST_KEY: ${{ steps.target.outputs.host_key }}
+          PROD_TAILNET_FQDN_PIN: ${{ steps.target.outputs.host }}
         run: |
           set -euo pipefail
           mkdir -p ~/.ssh
@@ -287,24 +330,40 @@ jobs:
           # build. A VPS rebuild generates new host keys: re-pin per
           # docs/ops/deploy-prod-vps.md §"Re-pin the SSH host key".
           if [ -z "${PROD_SSH_HOST_KEY:-}" ]; then
-            echo "::error::vars.PROD_SSH_HOST_KEY (prod environment) is not set."
+            echo "::error::the target's SSH host key is not set (prod-podcast: vars.PROD_SSH_HOST_KEY in the prod environment)."
             exit 1
           fi
           printf '%s %s\n' "${PROD_TAILNET_FQDN_PIN}" "${PROD_SSH_HOST_KEY}" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+
+      - name: Bootstrap the checkout (first deploy to a box)
+        # prod-podcast's /srv/orrery comes from podcast's cloud-init. On a box without one
+        # (prod-apps-2) deploy@ clones it into its own home; a box that has it is untouched.
+        if: steps.preflight.outputs.skip != 'true'
+        env:
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
+        run: |
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
+            "set -euo pipefail; \
+             if [ -d '${ROOT}/.git' ]; then echo 'checkout present: ${ROOT}'; \
+             else git clone --depth=50 https://github.com/chipi/orrery.git '${ROOT}'; fi; \
+             mkdir -p '${ROOT}/build' '${ROOT}/static/data'"
 
       - name: Rsync static bundle to VPS
         # ADR-063: web container is stock nginx:alpine + bind-mount of
         # ./build. CI builds, VPS rsyncs.
         if: steps.preflight.outputs.skip != 'true'
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
         run: |
           set -euo pipefail
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
                   -o StrictHostKeyChecking=yes -o BatchMode=yes" \
-            build/ "${SSH_TARGET}:/srv/orrery/build/"
+            build/ "${SSH_TARGET}:${ROOT}/build/"
 
       - name: Seed the /data overlay on the VPS with the built data
         # nginx serves `/data/` from the `./static/data` bind-mount overlay
@@ -322,15 +381,16 @@ jobs:
         # post-build, so tracked files are just re-confirmed.
         if: steps.preflight.outputs.skip != 'true'
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
         run: |
           set -euo pipefail
           rsync -avz \
             -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
                   -o StrictHostKeyChecking=yes -o BatchMode=yes" \
-            build/data/ "${SSH_TARGET}:/srv/orrery/static/data/"
+            build/data/ "${SSH_TARGET}:${ROOT}/static/data/"
 
-      - name: Stage /srv/orrery/.env from GH Secrets (#263)
+      - name: Stage the checkout's .env from GH Secrets (#263)
         # Mirror of podcast_scraper deploy.yml lines 147-218. Renders
         # the host-side .env from `prod`-scoped GH secrets every deploy.
         # GH Secrets is the source of truth; .env is a transient artifact
@@ -345,7 +405,8 @@ jobs:
         # shell-safe (no interpolation of secret content).
         if: steps.preflight.outputs.skip != 'true'
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
           IMAGE_TAG: ${{ steps.sha.outputs.tag }}
           # Backend auth secrets (D/E · #464). Empty when unset → deploy_stack.sh
           # brings up web-only + a warning (lab-api crash-loops without them).
@@ -375,6 +436,7 @@ jobs:
             # Backend images roll forward/back with the deploy tag (main | sha-<7>).
             printf '%s=%s\n' ORRERY_MCP_IMAGE_TAG      "$IMAGE_TAG"
             printf '%s=%s\n' ORRERY_LAB_API_IMAGE_TAG  "$IMAGE_TAG"
+            printf '%s=%s\n' ORRERY_WEB_IMAGE_TAG      "$IMAGE_TAG"
             # lab-api auth secrets — empty → web-only bring-up (deploy_stack.sh gate).
             printf '%s=%s\n' ORRERY_LAB_GOOGLE_CLIENT_ID     "$LAB_GOOGLE_CLIENT_ID"
             printf '%s=%s\n' ORRERY_LAB_GOOGLE_CLIENT_SECRET "$LAB_GOOGLE_CLIENT_SECRET"
@@ -402,10 +464,10 @@ jobs:
           } > "$ENVTMP"
           scp -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes \
-            "$ENVTMP" "${SSH_TARGET}:/srv/orrery/.env.deploy-staged"
+            "$ENVTMP" "${SSH_TARGET}:${ROOT}/.env.deploy-staged"
           ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
-            "set -euo pipefail; cd /srv/orrery; \
+            "set -euo pipefail; cd '${ROOT}'; \
              mv .env.deploy-staged .env; chmod 600 .env"
 
       - name: Deploy (fetch + reset + whole-stack up + healthcheck)
@@ -421,14 +483,16 @@ jobs:
         # routing is the separate step below.
         if: steps.preflight.outputs.skip != 'true'
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
+          ALLOY_D: ${{ steps.target.outputs.alloy_d }}
         run: |
           ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
-            "set -euo pipefail; cd /srv/orrery; \
+            "set -euo pipefail; cd '${ROOT}'; \
              git fetch --depth=50 origin '+refs/heads/main:refs/remotes/origin/main'; \
              git reset --hard origin/main; \
-             bash ops/deploy_stack.sh"
+             ORRERY_ALLOY_D='${ALLOY_D}' bash ops/deploy_stack.sh"
 
       - name: Deploy orrery Caddy routing (own the vhosts — ADR-114 tenant ownership)
         # Orrery owns its three public vhosts (orrerylearn.com, telemetry.*, analytics.*).
@@ -444,8 +508,10 @@ jobs:
         # Runs after web is up so orrery.caddy's 127.0.0.1:8090 upstream is live.
         if: steps.preflight.outputs.skip != 'true'
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
           PROD_TAILNET_FQDN: ${{ vars.PROD_TAILNET_FQDN }}
+          ORIGIN_TLS: ${{ steps.target.outputs.origin_tls }}
         run: |
           # The telemetry/analytics vhosts proxy to the caddy-tailscale TLS nodes
           # (glitchtip.<tailnet> / umami.<tailnet>) and carry a __TAILNET__ placeholder —
@@ -457,11 +523,11 @@ jobs:
             || { echo "::error::could not derive TAILNET from PROD_TAILNET_FQDN='$PROD_TAILNET_FQDN'"; exit 1; }
           ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
-            "set -euo pipefail; cd /srv/orrery; \
+            "set -euo pipefail; cd '${ROOT}'; \
              sed -i 's/__TAILNET__/${TAILNET}/g' ops/caddy/orrery-telemetry.caddy ops/caddy/orrery-analytics.caddy; \
              if grep -l __TAILNET__ ops/caddy/orrery-telemetry.caddy ops/caddy/orrery-analytics.caddy; then \
                echo '::error::__TAILNET__ placeholder unresolved after sed'; exit 1; fi; \
-             bash ops/deploy_caddy_vhosts.sh"
+             ORRERY_ORIGIN_TLS='${ORIGIN_TLS}' bash ops/deploy_caddy_vhosts.sh"
 
       - name: Prime + schedule the on-VPS launch-data refresh (RFC-035)
         # Prod serves the launch manifest live from the /data overlay, but only
@@ -477,15 +543,18 @@ jobs:
         if: steps.preflight.outputs.skip != 'true'
         continue-on-error: true
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
         run: |
           ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
-            'set -euo pipefail; cd /srv/orrery; \
-             bash ops/refresh-prod-data.sh; \
-             CRON="17 1-23/6 * * * /usr/bin/env bash /srv/orrery/ops/refresh-prod-data.sh >> /srv/orrery/data-refresh.log 2>&1"; \
-             ( crontab -l 2>/dev/null | grep -vF refresh-prod-data.sh || true; echo "$CRON" ) | crontab -; \
-             if crontab -l | grep -qF refresh-prod-data.sh; then echo "cron installed:"; crontab -l | grep -F refresh-prod-data.sh; else echo "WARN: cron not installed"; fi'
+            "ROOT='${ROOT}' bash -s" <<'REMOTE'
+          set -euo pipefail; cd "$ROOT"
+          bash ops/refresh-prod-data.sh
+          CRON="17 1-23/6 * * * /usr/bin/env bash $ROOT/ops/refresh-prod-data.sh >> $ROOT/data-refresh.log 2>&1"
+          ( crontab -l 2>/dev/null | grep -vF refresh-prod-data.sh || true; echo "$CRON" ) | crontab -
+          if crontab -l | grep -qF refresh-prod-data.sh; then echo "cron installed:"; crontab -l | grep -F refresh-prod-data.sh; else echo "WARN: cron not installed"; fi
+          REMOTE
 
       - name: Re-arm tailscale serve via root-owned wrapper (NOPASSWD sudo)
         # Mirrors podcast_scraper/infra/deploy/deploy.sh:131-144 exactly.
@@ -503,9 +572,12 @@ jobs:
         # 3-attempt retry, WARN on final failure, does NOT fail the
         # deploy. The External health probe step that follows is the
         # actual end-to-end check.
-        if: steps.preflight.outputs.skip != 'true'
+        # prod-podcast only: the wrapper and the :8443 serve exist there alone; on prod-apps-2
+        # deploy_stack.sh's loopback health checks and the validate job cover it.
+        if: steps.preflight.outputs.skip != 'true' && steps.target.outputs.name == 'prod-podcast'
         env:
-          SSH_TARGET: deploy@${{ vars.PROD_TAILNET_FQDN }}
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+          ROOT: ${{ steps.target.outputs.root }}
         run: |
           ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
@@ -528,7 +600,9 @@ jobs:
         # VPS's :ORRERY_PORT loopback. This probes via tailnet MagicDNS
         # so `tailscale serve` is also validated end-to-end.
         # 60s timeout (12 × 5s).
-        if: steps.preflight.outputs.skip != 'true'
+        # prod-podcast only: the wrapper and the :8443 serve exist there alone; on prod-apps-2
+        # deploy_stack.sh's loopback health checks and the validate job cover it.
+        if: steps.preflight.outputs.skip != 'true' && steps.target.outputs.name == 'prod-podcast'
         env:
           PROBE_URL: https://${{ vars.PROD_TAILNET_FQDN }}:8443/
         run: |

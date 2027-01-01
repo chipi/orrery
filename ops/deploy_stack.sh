@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy_stack.sh — bring up the orrery stack on the VPS (run as deploy@ from
-# /srv/orrery AFTER the workflow's `git fetch + reset --hard` (origin/main, or the
+# its checkout (/srv/orrery, or /home/deploy/orrery on prod-apps-2) AFTER the workflow's `git fetch + reset --hard` (origin/main, or the
 # release_tag commit on a rollback), so this file is the fresh checkout). Extracted
 # from deploy-prod.yml's inline ssh
 # (Fable-5: the gated whole-stack bring-up + state bootstrap outgrew a safely
@@ -11,7 +11,8 @@
 # restart:unless-stopped is a crash-loop, so a secrets-less deploy degrades to
 # web-only + a warning instead of reddening the run (Fable-5 B2).
 set -euo pipefail
-cd /srv/orrery
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" # /srv/orrery on prod-podcast, /home/deploy/orrery on prod-apps-2
+cd "$ROOT"
 
 COMPOSE=(docker compose -f compose/docker-compose.prod.yml --project-directory . --env-file .env)
 
@@ -28,13 +29,13 @@ printf '%s=%s\n' ORRERY_RUNNER_UID "$RUN_UID" ORRERY_RUNNER_GID "$RUN_GID" >> .e
 chmod --reference=.env .env.tmp # .env holds secrets: keep its mode
 mv .env.tmp .env
 mkdir -p .launches-cache
-docker run --rm -v /srv/orrery/static/data:/d -v /srv/orrery/.launches-cache:/c alpine:3.20 \
+docker run --rm -v "$ROOT/static/data:/d" -v "$ROOT/.launches-cache:/c" alpine:3.20 \
   chown -R "${RUN_UID}:${RUN_GID}" /d /c ||
   echo "::warning::chown of static/data + .launches-cache failed — the non-root pipeline-runner may not be able to write them"
 
-# ── Warm caches + (re)build the web image.
+# ── Warm caches + pull the web image (built by CI, never on the box).
 "${COMPOSE[@]}" --profile manual pull pipeline-runner
-"${COMPOSE[@]}" build web
+"${COMPOSE[@]}" pull web
 
 # ── lab-api state bootstrap (idempotent; Fable-5 M3). Create the state dir +
 #    seed allowlist.json AS deploy@ (0644 — the container only readFileSyncs it),
@@ -67,7 +68,7 @@ LAB_API_TAG="${LAB_API_TAG:-main}"
 LABUID="$(docker run --rm "ghcr.io/chipi/orrery-lab-api:${LAB_API_TAG}" id -u 2>/dev/null || echo '')"
 DEPLOY_GID="$(id -g)"
 if [ -n "$LABUID" ]; then
-  docker run --rm -v /srv/orrery/lab-api-state:/s alpine:3.20 sh -c \
+  docker run --rm -v "$ROOT/lab-api-state:/s" alpine:3.20 sh -c \
     "chown -R ${LABUID}:${DEPLOY_GID} /s && chmod 770 /s && chmod 660 /s/allowlist.json" || true
 fi
 
@@ -144,8 +145,16 @@ fi
 #    (ADR-094), so loading it before the new images serve it reads `up==0` during
 #    the gap (the ordering podcast's base.alloy records). The previous config keeps
 #    shipping logs until the HUP.
-cp ops/observability/orrery.alloy /opt/vps-observability/config.d/orrery.alloy
-docker rm -f orrery-grafana-agent 2>/dev/null || true
-docker kill -s HUP alloy 2>/dev/null || true
+# prod-podcast: /opt/vps-observability/config.d; prod-apps-2: the workflow passes
+# /home/deploy/observability/config.d (the apps-observability `alloy` container).
+ALLOY_D="${ORRERY_ALLOY_D:-/opt/vps-observability/config.d}"
+if [ -d "$ALLOY_D" ] && [ -w "$ALLOY_D" ]; then
+  # The refresh log's host path follows the checkout (Alloy sees the host root at /rootfs).
+  sed "s#/rootfs/srv/orrery/#/rootfs${ROOT}/#" ops/observability/orrery.alloy > "$ALLOY_D/orrery.alloy"
+  docker rm -f orrery-grafana-agent 2>/dev/null || true
+  docker kill -s HUP alloy 2>/dev/null || true
+else
+  echo "::warning::$ALLOY_D missing or not writable: orrery.alloy not installed (logs and /metrics not shipped from this box)"
+fi
 
 echo "deploy_stack: $STACK stack up"

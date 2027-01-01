@@ -13,13 +13,14 @@
 # current file, run the fetch, and keep the result only if it's plausibly
 # non-empty — otherwise restore the backup.
 set -euo pipefail
-cd /srv/orrery
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" # /srv/orrery on prod-podcast, /home/deploy/orrery on prod-apps-2
+cd "$ROOT"
 
 # The deploy@ crontab appends this script's output to data-refresh.log forever.
 # Trim it in place (not mv: cron's `>>` already holds the file open and would
 # keep writing to the moved one) once it passes 2 MB, keeping the last 5,000
 # lines. VictoriaLogs keeps the full history (job orrery-data-refresh).
-LOG=/srv/orrery/data-refresh.log
+LOG="$ROOT/data-refresh.log"
 if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 2000000 ]; then
   tail -n 5000 "$LOG" > "$LOG.trim" && cat "$LOG.trim" > "$LOG" && rm -f "$LOG.trim"
   echo "[refresh-prod-data] $(date -u +%FT%TZ) trimmed $LOG to its last 5000 lines"

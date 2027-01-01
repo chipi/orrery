@@ -550,10 +550,38 @@ jobs:
             -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" \
             "ROOT='${ROOT}' bash -s" <<'REMOTE'
           set -euo pipefail; cd "$ROOT"
-          bash ops/refresh-prod-data.sh
+          # </dev/null: this script arrives on ssh's stdin, and the refresh (docker compose run)
+          # would read the rest of it, so the crontab lines below never ran (prod-apps-2's first
+          # deploy, run 53182315842).
+          bash ops/refresh-prod-data.sh </dev/null
           CRON="17 1-23/6 * * * /usr/bin/env bash $ROOT/ops/refresh-prod-data.sh >> $ROOT/data-refresh.log 2>&1"
           ( crontab -l 2>/dev/null | grep -vF refresh-prod-data.sh || true; echo "$CRON" ) | crontab -
           if crontab -l | grep -qF refresh-prod-data.sh; then echo "cron installed:"; crontab -l | grep -F refresh-prod-data.sh; else echo "WARN: cron not installed"; fi
+          REMOTE
+
+      - name: On-box check (read-only)
+        # What a viewer would get from this box, asked on the box itself: the web container, the
+        # site through this box's own Caddy (--resolve to loopback, so it works before the DNS
+        # record points here; -k because the Origin CA cert is not publicly trusted), the backends,
+        # the containers and the refresh cron. The check an operator runs before the record switch
+        # (infra IADR-012); on prod-podcast it repeats what the tailnet probe covers. Fails the run
+        # if the web container does not answer 200 with a version.
+        if: steps.preflight.outputs.skip != 'true'
+        env:
+          SSH_TARGET: deploy@${{ steps.target.outputs.host }}
+        run: |
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_TARGET" bash -s <<'REMOTE'
+          set -uo pipefail
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/)
+          ver=$(curl -s http://127.0.0.1:8090/ | grep -o 'v0\.[0-9]*\.[0-9]*' | head -1)
+          echo "web 127.0.0.1:8090: HTTP $code, footer ${ver:-none}"
+          echo "www via this box's caddy: HTTP $(curl -sk -o /dev/null -w '%{http_code}' --resolve www.orrerylearn.com:443:127.0.0.1 https://www.orrerylearn.com/)"
+          echo "mcp :8091/health: $(curl -s --max-time 5 http://127.0.0.1:8091/health | head -c 120)"
+          echo "lab-api :8094/health: $(curl -s --max-time 5 http://127.0.0.1:8094/health | head -c 120)"
+          docker ps --format '{{.Names}} {{.Status}}' | grep orrery || echo "no orrery containers"
+          crontab -l 2>/dev/null | grep -F refresh-prod-data.sh || echo "no refresh cron"
+          [ "$code" = 200 ] && [ -n "$ver" ] || { echo "::error::web container did not answer 200 with a version"; exit 1; }
           REMOTE
 
       - name: Re-arm tailscale serve via root-owned wrapper (NOPASSWD sudo)
